@@ -15,7 +15,10 @@
      2,
      1.3
     ],
-    "cart": "front"
+    "cart": "front",
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "end": {
     "pos": [
@@ -23,8 +26,30 @@
      -6,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     -3.2,
+     0.9
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_memo",
+      "xyz": [
+       -0.07,
+       -0.07,
+       0.34
+      ],
+      "rot": [
+       -18,
+       0,
+       8
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "note": "통로를 보다가 카트 속 폰(메모)으로 시선을 내림"
   },
@@ -37,8 +62,30 @@
      -6,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     -3.2,
+     0.9
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_memo",
+      "xyz": [
+       -0.07,
+       -0.07,
+       0.34
+      ],
+      "rot": [
+       -18,
+       0,
+       8
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "end": {
     "pos": [
@@ -51,7 +98,10 @@
      4,
      0.195
     ],
-    "cart": "front"
+    "cart": "front",
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "note": "폰에서 고개를 들어 오른쪽을 잠깐 봤다가 정면으로 (끝 화면은 S1-1 시작과 같음)"
   },
@@ -137,7 +187,35 @@
       6.4
      ],
      "rot": 0
-    }
+    },
+    "held": [
+     {
+      "prop": "meat_a",
+      "xyz": [
+       -0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       6
+      ]
+     },
+     {
+      "prop": "meat_b",
+      "xyz": [
+       0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       -6
+      ]
+     }
+    ]
    },
    "end": {
     "pos": [
@@ -156,7 +234,35 @@
       6.4
      ],
      "rot": 0
-    }
+    },
+    "held": [
+     {
+      "prop": "meat_a",
+      "xyz": [
+       -0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       6
+      ]
+     },
+     {
+      "prop": "meat_b",
+      "xyz": [
+       0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       -6
+      ]
+     }
+    ]
    },
    "note": "쇼케이스 앞, 고기 두 구역"
   },
@@ -270,8 +376,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_notify",
+      "xyz": [
+       0,
+       -0.085,
+       0.5
+      ],
+      "rot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "end": {
     "pos": [
@@ -279,8 +407,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_notify",
+      "xyz": [
+       0,
+       -0.01,
+       0.42
+      ],
+      "rot": [
+       -6,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "note": "카트 속 폰 (알림 내용은 화면에 덧씌움)"
   },
@@ -324,8 +474,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_photo",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "end": {
     "pos": [
@@ -333,8 +505,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_photo",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "note": "폰 사진첩"
   },
@@ -510,8 +704,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_call",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "end": {
     "pos": [
@@ -519,8 +735,30 @@
      0,
      1.6
     ],
-    "target": "phone",
-    "cart": "front"
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_call",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
    },
    "note": "친구 전화 (어느 분기에서 오든 같은 화면)"
   },

@@ -8,6 +8,9 @@ BlenderMCP에서: exec(open('Tools/blender_cut_frames.py').read()) 뒤에
 프레임 값:
   pos    카메라 위치 [x, y, z]
   target 바라보는 점 [x, y, z] 또는 "phone"(카트 속 폰) / "cart"(카트 안 가운데)
+  (컷 값) state "post" = 식사 후 배치 / show = 이 컷에서만 보일 물건 이름 목록
+  held   손에 든 소품 [{"prop": 이름, "xyz": [오른쪽, 위, 앞], "rot": [x, y, z]}] (카메라 기준, m·도)
+  hide   이 프레임에서 숨길 물건 이름 목록 (예: 손에 든 폰과 겹치는 카트 속 폰)
   cart   "front"(이 프레임의 시선 방향 앞) / "front_start"(시작 프레임 때 자리 그대로) / "none"(숨김) / {"pos":[x,y],"rot":도}
 """
 import bpy, json, math, os
@@ -44,6 +47,43 @@ def _local(pos, rot, loc):
     return Vector((pos.x + loc[0] * math.cos(rot) - loc[1] * math.sin(rot), pos.y + loc[0] * math.sin(rot) + loc[1] * math.cos(rot), loc[2]))
 
 
+def _held(cam, items):
+    """손에 든 소품을 카메라 기준 위치에 놓는다 (Tools/blender_held_props.py로 만든 HELD 컬렉션)."""
+    from mathutils import Matrix, Euler
+    hc = bpy.data.collections.get("HELD")
+    if not hc:
+        return
+    for o in hc.objects:
+        o.hide_render = True
+    bpy.context.view_layer.update()
+    for it in items:
+        r = bpy.data.objects.get("HELD_" + it["prop"])
+        if not r:
+            continue
+        x, y, d = it["xyz"]; rot = [math.radians(v) for v in it.get("rot", [0, 0, 0])]
+        r.matrix_world = cam.matrix_world @ Matrix.Translation((x, y, -d)) @ Euler(rot, "XYZ").to_matrix().to_4x4()
+        for o in [r] + list(r.children_recursive):
+            o.hide_render = False
+
+
+_SHOWN = []
+
+
+def _state(state, show):
+    """식사 전(pre)·후(post) 물건 묶음을 켜고 끄고, 이 컷에서만 보일 물건(show)을 켠다."""
+    pre = bpy.data.collections.get("STATE_pre"); post = bpy.data.collections.get("STATE_post")
+    if pre: pre.hide_render = (state == "post")
+    if post: post.hide_render = (state != "post")
+    for n in list(_SHOWN):
+        o = bpy.data.objects.get(n)
+        if o: o.hide_render = True
+        _SHOWN.remove(n)
+    for n in show:
+        o = bpy.data.objects.get(n)
+        if o:
+            o.hide_render = False; _SHOWN.append(n)
+
+
 def render_cuts(ids=None, pct=19, samples=8):
     s = bpy.context.scene
     root = _root()
@@ -58,6 +98,7 @@ def render_cuts(ids=None, pct=19, samples=8):
     for cut in data["cuts"]:
         if ids and cut["id"] not in ids:
             continue
+        _state(cut.get("state", "pre"), cut.get("show", []))
         for which in ("start", "end"):
             fr = cut[which]
             name = f"CAM_{cut['id']}_{which}"
@@ -81,14 +122,20 @@ def render_cuts(ids=None, pct=19, samples=8):
                 t = _local(base[0], base[1], PHONE_LOCAL if t == "phone" else BASKET_LOCAL)
             cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
             cam["note"] = cut.get("note", "")
+            _held(cam, fr.get("held", []))
+            hidden = [bpy.data.objects[n] for n in fr.get("hide", []) if n in bpy.data.objects and not bpy.data.objects[n].hide_render]
+            for o in hidden: o.hide_render = True
             s.camera = cam
             s.render.filepath = os.path.join(out, f"{cut['id']}_{which}.png")
             bpy.ops.render.render(write_still=True)
+            for o in hidden: o.hide_render = False
         done.append(cut["id"])
     if cart:
         for o in [cart] + list(cart.children_recursive):
             if not o.name.startswith("PROP_phone_glow"):
                 o.hide_render = False
         cart.location, cart.rotation_euler = cart_home
+    _state("pre", [])
+    _held(None, [])
     s.camera, s.render.resolution_percentage, s.eevee.taa_render_samples, s.render.filepath = keep
     return done
