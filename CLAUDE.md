@@ -1,0 +1,30 @@
+# 졸업전시 ADHD
+
+(한 줄 소개와 장르를 적는다.)
+
+## 환경
+- Unity **6000.6.8f1**
+- 결정 기록: `Docs/DESIGN_LOG.md` (규칙이나 설계를 바꾸면 여기에 먼저 적는다)
+
+## 폴더 규칙
+- 작업 파일은 전부 `Assets/_Project/` 안에. 외부 에셋만 `Assets/` 바로 아래.
+- 예외: Blender 원본(.blend), 렌더, 영상 원본·중간 파일은 저장소 루트의 `Art/`에 둔다 (Unity가 .blend를 임포트하지 않도록 `Assets/` 밖). 규칙은 `blender-safe-ops`, `shot-pipeline`, `video-finish` 스킬.
+- `Library/`, `Temp/`, `Logs/`는 건드리지 않는다. `.meta`는 직접 지우지 않는다 (훅이 막는다).
+
+## Unity 작업 방식
+- unityMCP 작업 규칙은 `unity-mcp-safe-ops` 스킬을 따른다. 특히:
+  - 오브젝트 생성과 씬 저장은 별도 호출로
+  - 타임아웃이 나면 재시도 전에 `find_in_file`로 실제 반영 여부부터 확인
+- C# 스크립트를 고친 뒤에는 반드시 `read_console`로 컴파일 에러를 확인한다 (안 하면 종료 훅이 막는다).
+
+## 이펙트(VFX)는 pixelfx로
+- 도구 위치와 사용법은 pixelfx 스킬을 따른다. 시트는 `--fps 12` 이하로 내보낸다.
+- PNG와 JSON을 `Assets/_Project/Art/VFX/pixelfx/`에 넣는다. **JSON을 먼저, PNG를 나중에** 넣는다.
+- 임포터(`PixelfxSheetImporter`)가 분할·피벗·`.anim` 클립을 자동으로 만든다.
+- 새로 쓴 효과는 `Docs/CREDITS.md`에 "pixelfx (MIT, Patch / Hugo Duprez) — <id>" 한 줄 추가.
+- 캐릭터·타일·배경은 pixelfx로 만들지 않는다.
+
+## 완료 기준
+1. `read_console` 에러 0
+2. 플레이 모드에서 바뀐 동작을 직접 확인 (무엇을 확인했는지 보고에 적기)
+3. 결정이 바뀌었으면 `DESIGN_LOG.md`에 한 줄
