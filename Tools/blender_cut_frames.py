@@ -78,10 +78,9 @@ def _state(state, show):
         o = bpy.data.objects.get(n)
         if o: o.hide_render = True
         _SHOWN.remove(n)
-    for n in show:
-        o = bpy.data.objects.get(n)
-        if o:
-            o.hide_render = False; _SHOWN.append(n)
+    for o in bpy.data.objects:      # 이름이 show의 어느 값으로 시작하면 켠다
+        if show and o.name.startswith(tuple(show)):
+            o.hide_render = False; _SHOWN.append(o.name)
 
 
 def render_cuts(ids=None, pct=19, samples=8):
@@ -112,7 +111,7 @@ def render_cuts(ids=None, pct=19, samples=8):
             if cart:
                 hide = xf is None
                 for o in [cart] + list(cart.children_recursive):
-                    if not o.name.startswith("PROP_phone_glow"):
+                    if not o.name.startswith(("PROP_phone_glow", "PROP_cartvar")):
                         o.hide_render = hide
                 if xf:
                     cart.location = (xf[0].x, xf[0].y, cart_home[0].z); cart.rotation_euler = (0, 0, xf[1])
@@ -123,7 +122,7 @@ def render_cuts(ids=None, pct=19, samples=8):
             cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
             cam["note"] = cut.get("note", "")
             _held(cam, fr.get("held", []))
-            hidden = [bpy.data.objects[n] for n in fr.get("hide", []) if n in bpy.data.objects and not bpy.data.objects[n].hide_render]
+            hidden = [o for o in bpy.data.objects if fr.get("hide") and o.name.startswith(tuple(fr["hide"])) and not o.hide_render]
             for o in hidden: o.hide_render = True
             s.camera = cam
             s.render.filepath = os.path.join(out, f"{cut['id']}_{which}.png")
@@ -132,7 +131,7 @@ def render_cuts(ids=None, pct=19, samples=8):
         done.append(cut["id"])
     if cart:
         for o in [cart] + list(cart.children_recursive):
-            if not o.name.startswith("PROP_phone_glow"):
+            if not o.name.startswith(("PROP_phone_glow", "PROP_cartvar")):
                 o.hide_render = False
         cart.location, cart.rotation_euler = cart_home
     _state("pre", [])

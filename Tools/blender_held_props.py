@@ -2,7 +2,7 @@
 
 BlenderMCP에서 exec(open(이 파일).read()) 뒤 build_held() 를 한 번 부르면 HELD 컬렉션에 소품이 생긴다 (평소에는 렌더에서 숨김).
 컷 좌표 파일에서 프레임마다 "held": [{"prop": "phone_memo", "xyz": [오른쪽, 위, 앞], "rot": [x, y, z]}] 로 카메라 기준 위치를 적는다.
-소품: phone_memo / phone_notify / phone_call / phone_photo / meat_a / meat_b / tongs
+소품: phone_memo / phone_notify / phone_call / phone_photo / meat_a / meat_b / tongs / sausage / mallow / toybox / can
 """
 import bpy, math
 
@@ -57,5 +57,18 @@ def build_held():
     for i, a in enumerate((-4, 4)):
         o = part(r, f"arm{i}", (0.012 * (1 if a > 0 else -1), 0.15, 0), (0.014, 0.3, 0.005), metal); o.rotation_euler.z = math.radians(-a)
     part(r, "hinge", (0, 0.0, 0), (0.03, 0.02, 0.012), dark)
+    # 소시지 묶음, 마시멜로 봉지, 블록 장난감 상자, 콜라보 캔
+    saus = emit("HELD_saus", "#C8703A", 1.0)
+    r = root("sausage"); part(r, "tray", (0, 0, 0), (0.2, 0.13, 0.02), off)
+    for i in range(5): part(r, f"s{i}", (-0.072 + 0.036 * i, 0.008, 0.02), (0.028, 0.1, 0.022), saus)
+    part(r, "label", (0, -0.05, 0.012), (0.12, 0.022, 0.002), scr); part(r, "bar", (0.02, -0.05, 0.014), (0.05, 0.01, 0.001), ink)
+    r = root("mallow"); part(r, "bag", (0, 0, 0), (0.17, 0.24, 0.06), off); part(r, "label", (0, 0.02, 0.031), (0.12, 0.09, 0.002), warml)
+    for i in range(3): part(r, f"m{i}", (-0.04 + 0.04 * i, -0.06, 0.031), (0.028, 0.028, 0.002), scr)
+    part(r, "top", (0, 0.125, 0), (0.17, 0.02, 0.012), grey)
+    r = root("toybox"); part(r, "box", (0, 0, 0), (0.3, 0.22, 0.07), off); part(r, "band", (0, 0.08, 0.036), (0.29, 0.045, 0.002), ink)
+    part(r, "tent", (0, -0.02, 0.036), (0.1, 0.08, 0.002), warm); part(r, "ground", (0, -0.075, 0.036), (0.22, 0.02, 0.002), grey)
+    for i in range(4): part(r, f"stud{i}", (-0.09 + 0.06 * i, 0.08, 0.038), (0.02, 0.02, 0.002), scr)
+    r = root("can"); part(r, "body", (0, 0, 0), (0.066, 0.12, 0.066), warm); part(r, "top", (0, 0.062, 0), (0.06, 0.006, 0.06), metal)
+    part(r, "mark", (0, 0, 0.034), (0.03, 0.045, 0.002), ink); part(r, "band", (0, -0.045, 0.034), (0.066, 0.012, 0.002), scr)
     c.hide_viewport = True
     return [o.name for o in c.objects if o.parent is None]

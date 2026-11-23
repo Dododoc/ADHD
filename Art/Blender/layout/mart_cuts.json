@@ -348,7 +348,22 @@
       3.7
      ],
      "rot": 0
-    }
+    },
+    "held": [
+     {
+      "prop": "sausage",
+      "xyz": [
+       0.06,
+       -0.05,
+       0.5
+      ],
+      "rot": [
+       -30,
+       0,
+       -8
+      ]
+     }
+    ]
    },
    "end": {
     "pos": [
@@ -365,7 +380,11 @@
      "rot": 0
     }
    },
-   "note": "시식대 소시지 → 카트 안"
+   "note": "시식대 소시지 → 카트 안",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_sausage"
+   ]
   },
   {
    "id": "M3-1",
@@ -552,7 +571,22 @@
       2.35
      ],
      "rot": 0
-    }
+    },
+    "held": [
+     {
+      "prop": "mallow",
+      "xyz": [
+       0.05,
+       -0.04,
+       0.5
+      ],
+      "rot": [
+       -20,
+       0,
+       10
+      ]
+     }
+    ]
    },
    "end": {
     "pos": [
@@ -569,7 +603,11 @@
      "rot": 0
     }
    },
-   "note": "왼쪽 캠핑 시즌 매대의 마시멜로 → 카트 안"
+   "note": "왼쪽 캠핑 시즌 매대의 마시멜로 → 카트 안",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_mallow"
+   ]
   },
   {
    "id": "M5-1",
@@ -616,7 +654,22 @@
      12.4,
      0.75
     ],
-    "cart": "none"
+    "cart": "none",
+    "held": [
+     {
+      "prop": "toybox",
+      "xyz": [
+       0,
+       -0.03,
+       0.55
+      ],
+      "rot": [
+       -12,
+       0,
+       0
+      ]
+     }
+    ]
    },
    "end": {
     "pos": [
@@ -629,7 +682,22 @@
      12.4,
      0.75
     ],
-    "cart": "none"
+    "cart": "none",
+    "held": [
+     {
+      "prop": "toybox",
+      "xyz": [
+       0,
+       -0.03,
+       0.55
+      ],
+      "rot": [
+       -12,
+       0,
+       0
+      ]
+     }
+    ]
    },
    "note": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)"
   },
@@ -691,7 +759,22 @@
      4.25,
      1.26
     ],
-    "cart": "none"
+    "cart": "none",
+    "held": [
+     {
+      "prop": "can",
+      "xyz": [
+       0.07,
+       -0.05,
+       0.42
+      ],
+      "rot": [
+       -80,
+       0,
+       0
+      ]
+     }
+    ]
    },
    "note": "냉장고 속 캔 (천천히 다가감)"
   },
@@ -841,7 +924,91 @@
     "target": "cart",
     "cart": "front"
    },
-   "note": "카트 안 근접 (K2a~d 공통 구도, 물건만 바뀜)"
+   "note": "카트 안 근접. 친구가 채운 고기 팩 (M3·M5)",
+   "show": [
+    "PROP_cartvar_meat"
+   ]
+  },
+  {
+   "id": "K2b-1",
+   "lens": 50,
+   "start": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "end": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "note": "카트 안 근접. 소시지 묶음 (M2)",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_sausage"
+   ]
+  },
+  {
+   "id": "K2c-1",
+   "lens": 50,
+   "start": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "end": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "note": "카트 안 근접. 마시멜로 (M4)",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_mallow"
+   ]
+  },
+  {
+   "id": "K2d-1",
+   "lens": 50,
+   "start": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "end": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "note": "카트 안 근접. 콜라보 맥주 (M6)",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_beer"
+   ]
   },
   {
    "id": "K3-1",

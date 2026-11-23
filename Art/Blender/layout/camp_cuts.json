@@ -391,7 +391,10 @@
      3.8,
      0.7
     ],
-    "cart": "none"
+    "cart": "none",
+    "hide": [
+     "PROP_pork"
+    ]
    },
    "end": {
     "pos": [
@@ -404,9 +407,15 @@
      1.15,
      0.6
     ],
-    "cart": "none"
+    "cart": "none",
+    "hide": [
+     "PROP_pork"
+    ]
    },
-   "note": "화로대 쪽 → 그릴"
+   "note": "화로대 쪽 → 그릴",
+   "show": [
+    "PROP_burntpork"
+   ]
   },
   {
    "id": "T-2",
@@ -437,6 +446,9 @@
        0
       ]
      }
+    ],
+    "hide": [
+     "PROP_pork"
     ]
    },
    "end": {
@@ -465,9 +477,15 @@
        0
       ]
      }
+    ],
+    "hide": [
+     "PROP_pork"
     ]
    },
-   "note": "탄 고기 근접"
+   "note": "탄 고기 근접",
+   "show": [
+    "PROP_burntpork"
+   ]
   },
   {
    "id": "E1-1",
