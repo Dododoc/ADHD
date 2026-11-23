@@ -1,12 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
 <rect width="960" height="540" fill="#0B0D14"/>
 <polygon points="-54.1,-11.5 -5.8,-36.9 427.9,-15.0 432.5,225.5 54.0,295.1 -9.1,213.5" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-514.6,411.6 -468.5,364.7 -147.4,310.1 -110.5,448.3 -106.7,493.1 -436.0,589.1" fill="#E8A33D" fill-opacity="0.62" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="-1373.4,462.2 -1112.2,371.7 -738.4,323.0 -643.1,505.8 -743.2,600.3 -1165.8,708.5" fill="#6B7280" fill-opacity="0.74" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-433.6,349.8 -398.0,311.1 -10.3,253.8 4.4,277.3 32.5,418.0 -364.7,524.2" fill="#E8A33D" fill-opacity="0.53" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-636.8,278.4 -579.7,250.3 -406.3,232.2 -328.8,444.3 -348.5,488.2 -518.5,530.7" fill="#E8A33D" fill-opacity="0.60" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-1272.0,427.1 -1048.2,349.5 -704.5,306.6 -616.8,481.0 -705.7,564.8 -1090.3,658.7" fill="#6B7280" fill-opacity="0.69" stroke="#6B7280" stroke-width="1"/>
 <polygon points="-585.9,555.8 -476.8,427.1 -156.6,362.5 -100.5,564.8 -90.0,687.6 -443.8,836.4" fill="#6B7280" fill-opacity="0.86" stroke="#6B7280" stroke-width="1"/>
 <polygon points="-1706.0,863.4 -1251.6,622.7 -739.6,511.9 -658.9,654.1 -804.1,828.8 -1466.1,1060.7" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
 <polygon points="-200556.2,47263.7 -6610.6,1560.2 -3089.9,895.5 -2365.5,1253.6 -4073.0,2189.6 -12922.4,5634.0" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<text x="60" y="306" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="60" y="250" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="60" y="228" fill="#F5E6C8" font-size="12" text-anchor="middle">그루터기와 도끼</text>
 <text x="60" y="508" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
 <line x1="0" y1="37" x2="960" y2="37" stroke="#334" stroke-dasharray="2 6"/>
 <line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>

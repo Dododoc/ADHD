@@ -1,19 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
 <rect width="960" height="540" fill="#0B0D14"/>
 <polygon points="-279.9,-211.9 138.5,-242.4 360.0,-154.6 375.3,66.9 208.9,134.2 -142.7,112.2" fill="#6B7280" fill-opacity="0.29" stroke="#6B7280" stroke-width="1"/>
-<polygon points="323.9,107.1 402.6,70.5 490.4,73.8 489.5,204.6 443.0,278.6 340.9,267.9" fill="#E8A33D" fill-opacity="0.62" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="237.8,82.4 365.6,43.4 448.7,45.7 451.2,169.5 369.5,258.8 264.6,248.2" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D" stroke-width="1"/>
 <polygon points="585.6,268.7 601.0,76.8 609.7,53.1 765.3,57.7 797.5,84.1 754.9,285.2" fill="#6B7280" fill-opacity="0.65" stroke="#6B7280" stroke-width="1"/>
+<polygon points="79.0,15.0 167.9,6.1 272.3,7.9 304.5,252.3 250.2,299.3 148.6,287.1" fill="#E8A33D" fill-opacity="0.72" stroke="#E8A33D" stroke-width="1"/>
 <polygon points="297.3,297.2 399.4,197.4 618.3,214.8 606.4,333.3 587.7,517.8 322.0,471.2" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="-384.2,182.6 -53.8,110.5 150.6,122.7 206.0,368.7 28.2,535.2 -197.2,485.8" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-462.3,174.8 -115.3,106.9 78.9,118.5 145.0,359.8 -51.5,517.8 -264.0,471.2" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
 <polygon points="1924.2,752.0 1927.6,750.1 2131.4,785.7 2745.6,1127.5 2737.8,1129.0 2419.7,1059.3" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<polygon points="2581.8,639.8 3397.5,273.6 4486.1,330.8 18587.8,1698.4 6244.6,1620.2 4365.1,1267.2" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="2091.2,560.3 2619.6,224.7 3398.4,264.4 8423.5,823.2 4328.0,1215.3 3153.4,1002.3" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="1544.3,848.9 1609.1,804.1 1731.0,828.6 1886.7,953.3 1792.7,995.5 1661.0,964.4" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
 <polygon points="1997.4,702.7 2225.9,570.1 2379.9,589.6 2986.4,810.2 2551.9,944.3 2374.9,910.4" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="2928.6,997.4 2953.7,991.4 3409.1,1076.0 4005.6,1317.2 3958.7,1320.8 3371.4,1198.9" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
 <polygon points="2562.4,889.8 2682.7,849.7 3343.1,961.1 6526.8,2144.1 5776.9,2074.6 4162.9,1667.1" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<text x="415" y="67" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="356" y="39" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="204" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">그루터기와 도끼</text>
 <text x="472" y="193" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
+<text x="900" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">두루마리 휴지</text>
 <text x="900" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">블루투스 스피커</text>
-<text x="900" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">엎어 둔 폰</text>
 <line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
 <text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
 <text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_C5_chair · 24mm · 높이 1.05m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
