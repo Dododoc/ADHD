@@ -53,21 +53,39 @@
 
 ---
 
-## 4. 작업 순서
+## 4. 작업 순서 (11/23 갱신: 이미지 먼저 → 모델링 원칙과 합침)
+
+원래 순서는 "ChatGPT 이미지로 느낌을 먼저 정하고 → 그걸 참고해 모델링"이었다. 지금은 **블록아웃을 먼저 하고, 그 렌더를 구도 기준으로 넣어 이미지를 생성**한다. 이미지가 먼저라는 원칙은 그대로이고, 이미지의 구도만 실제 맵에 묶인다.
+
+- 이미지만 먼저 뽑으면 AI가 그린 공간은 크기·배치가 제멋대로라 그대로 지을 수 없고, 허브 화면에 계기 물건이 다 들어온다는 보장도 없다.
+- 블록아웃은 박스뿐이라 스타일과 무관하다 (3장). 버릴 작업이 없다.
+- 블록아웃 렌더를 넣고 이미지를 만들면 **우리 카메라·배치 그대로** 느낌만 입힌 그림이 나온다 → 세부 모델링의 정확한 목표 그림이 된다.
+- 스타일 3안 비교도 Blender에서 세 번 만드는 대신 **이미지 생성으로 싸게** 한다.
 
 | 기간 | 작업 | 결과물 |
 | --- | --- | --- |
-| 11/23–24 | **블록아웃**: 마트 P1·캠핑 C1 허브를 JSON 좌표대로 박스로 짓고 카메라 배치 | 회색 허브 렌더 2장 (스토리보드 그림 겸 멘토링 자료) |
-| 11/24 멘토링③ | 블록아웃 + 위 시안 두 개를 함께 보여주고 방향 피드백 | — |
-| 11/24–26 | **스타일 테스트**: 같은 P1 허브 한 장을 3가지로 렌더 → 위 화면 시안 이미지와 **세로로 합쳐** 비교 ① 로우키 실사 ② 2D 리미티드 팔레트 ③ ② + 도트 그림자 | 비교 시트 1장 → 팀 결정 |
-| 11/26 | 스타일 결정 → `DESIGN_LOG.md`, 룩 바이블 갱신 | — |
-| 11/26–30 | 정한 스타일로 세부 모델링·재질·조명, 첫 경로(시작 → M3 → C4 → E6) 키 프레임 | 키 프레임 약 14장 |
+| 11/23 ✅ | 블록아웃 (마트 P1, 캠핑 C1) | 허브 블록아웃 렌더 2장 (`Art/Renders/`) |
+| 11/24 멘토링③ | 블록아웃 + 위 시안 두 개로 방향 피드백 | — |
+| 11/24–25 | **ChatGPT 이미지**: 블록아웃 렌더 + 한국 레퍼런스 사진을 넣고 스타일 3안(실사 / 2D 리미티드 팔레트 / 2D + 도트 그림자)을 생성 → 위 화면 시안과 세로로 합쳐 비교 시트 | 허브 2곳 × 3안 = 6장 |
+| 회의 | 시안·스타일 결정 → `DESIGN_LOG.md`, 룩 바이블 갱신 | — |
+| 결정 후 | 고른 이미지를 목표로 세부 모델링·재질·조명, 첫 경로(시작 → M3 → C4 → E6) 키 프레임 | 키 프레임 약 14장 |
 | 12/01 멘토링④ | 첫 경로 영상 | — |
-| 12/02~ | 나머지 클립 | `PRODUCTION_PIPELINE.md` 10장 일정 |
 
-스타일 테스트에서 **영상 방식도 같이 확인**한다: M3(카메라가 뒤로 빠지는 클립)를 ② 스타일로 Blender 애니메이션 렌더 vs 생성 영상 1개씩 뽑아 비교.
+### ChatGPT 프롬프트 (블록아웃 렌더를 첫 번째 이미지로 첨부)
 
----
+공통 앞부분:
+> `Image 1 is a grey 3D blockout of my scene. Keep its exact camera angle, lens, horizon height and the position and size of every object. Replace the grey boxes with real objects as described. Use the other attached photos only as reference for how a Korean hypermarket / Korean auto-campsite looks. No readable text, no logos, no faces. 16:9.`
+
+마트 허브에서 박스가 무엇인지:
+> `Boxes: center = butcher counter with refrigerated showcase of packed pork belly; left = food sampling booth with a little steam; right front = promotion pallet stacked with bundled snack packs and a 1+1 sign without letters; right back = toy island with brick-toy boxes; left and right edges = tall shelves densely packed with colorful products; top = two hanging aisle category signs (blank), exposed dark ceiling with rows of bright linear lights; bottom = front of my chrome wire shopping cart with red corner caps. A few shoppers blurred.`
+
+캠핑 허브에서 박스가 무엇인지:
+> `Boxes: bottom center = low charcoal brazier with a grill grate and pork belly, my right hand holding tongs; behind it = low wooden roll table with stainless bowls, lettuce and perilla leaves, kimchi, paper cups, a supermarket plastic bag, a phone face down and a small bluetooth speaker; right = fire pit with flames and a stack of firewood; left = beige dome tent glowing from inside and a beige hexa tarp with warm string lights and a hanging lantern; empty low relax chairs; gravel ground; night, dark navy sky with far pine silhouettes, thin grill smoke rising into the open sky in the top center.`
+
+스타일 끝부분 (하나씩 바꿔서 3번 생성):
+1. 실사: `Cinematic photograph, 24mm, low-key, warm practical lights, subtle film grain.`
+2. 2D 리미티드 팔레트: `Flat 2D motion-graphic illustration, cel shading with 2-3 tones, large graphic shadow shapes, clean simplified silhouettes, limited palette of near-black navy #0B0D14, mid grey, off-white highlights and one accent color [시안1: violet #8E6CFF / 시안2: none, only warm light], low saturation, moody.`
+3. 2D + 도트 그림자: 2번 끝에 `Shadows and dark areas rendered as a regular halftone dot pattern, like dot-matrix typography.`
 
 ## 5. 같이 정해야 할 것
 - ~~위 화면을 어디서 그리나~~ → Unity로 확정 (11/23). 연출 명세는 팀이 Unity 기준으로 수정.
