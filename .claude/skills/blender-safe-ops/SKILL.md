@@ -38,6 +38,7 @@ description: BlenderMCP(mcp__blender__*)로 Blender 장면을 만들거나 렌�
 - 읽히는 글자가 있는 포장·간판 텍스처는 쓰지 않거나 글자를 지운다.
 
 ## 렌더 프리셋
+- **2D 툰 (11/23 결정 스타일)**: `exec(open('Tools/blender_toon_lib.py').read())` 후 `toon()`·`emit()`·`box()`·`render_preview()` 사용. 색 관리 Standard. 미리보기 25~40%·8~16샘플(약 2초~20초), 허브 확인 50%·32샘플(약 100초). 도트는 렌더에 넣지 않는다 (Unity 후처리).
 - 미리보기: EEVEE, 1280×720, 샘플 16.
 - 키 프레임: EEVEE, 2560×1440, 샘플 64, 패스 = Combined + Z(깊이) + Freestyle 또는 라인아트(구조 레퍼런스용).
 - 허브(Cycles): 샘플 256, 디노이즈 OpenImageDenoise, 라이트 패스 최대 바운스 6. 이 PC에서는 밤새 배치로 돌린다.
