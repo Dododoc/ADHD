@@ -118,6 +118,18 @@ def secs(c):
     m = re.match(r"(\d+)초", c.get("예상 시간", "")); return int(m.group(1)) if m else 0
 
 
+def conti(cid):
+    """Blender에서 잡은 1인칭 구도 화면(시작·끝)이 있으면 카드에 붙인다."""
+    from PIL import Image
+    out = []
+    for w, label in (("start", "시작"), ("end", "끝")):
+        f = os.path.join(ROOT, "Art", "Renders", "conti", f"{cid}_{w}.png")
+        if os.path.exists(f):
+            buf = io.BytesIO(); Image.open(f).convert("RGB").save(buf, "JPEG", quality=72)
+            out.append(f'<figure><img src="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}" alt="{cid} {label} 구도"><figcaption>{label}</figcaption></figure>')
+    return f'<div class="conti"><b>1인칭 구도 (Blender)</b><div>{"".join(out)}</div></div>' if out else ""
+
+
 def card(c):
     lens = re.search(r"(\d+)mm", c["spec"]); lens = lens.group(1) if lens else ""
     move = c.get("카메라 무빙", ""); move = move.split(". ", 1)[1] if ". " in move else move
@@ -129,6 +141,7 @@ def card(c):
 <h4>{e(c['title'])}</h4>
 <p>{e(c.get('상황 설명', ''))}</p>
 <dl><dt>카메라</dt><dd>{e(move)}</dd><dt>소리</dt><dd>{e(c.get('대사 · 사운드', ''))}</dd></dl>
+{conti(c['id'])}
 <div class="note {cls}"><b>{kind}</b> {e(note)}</div></div></article>"""
 
 
@@ -192,13 +205,14 @@ section{{margin-top:44px}}section>header{{display:flex;flex-wrap:wrap;align-item
 .note{{font-size:14px;border-left:3px solid var(--ok);padding:6px 10px;background:color-mix(in srgb,var(--ok) 8%,transparent);border-radius:0 6px 6px 0}}.note b{{margin-right:6px}}
 .note.must{{border-color:var(--must);background:color-mix(in srgb,var(--must) 10%,transparent)}}.note.must b{{color:var(--must)}}.note.fix{{border-color:var(--fix);background:color-mix(in srgb,var(--fix) 10%,transparent)}}.note.fix b{{color:var(--fix)}}
 .note.ask{{border-color:var(--ask);background:color-mix(in srgb,var(--ask) 10%,transparent)}}.note.ask b{{color:var(--ask)}}.note.cut,.note.rec{{border-color:var(--cut);background:color-mix(in srgb,var(--cut) 10%,transparent)}}.note.cut b,.note.rec b{{color:var(--cut)}}
+.conti{{margin:10px 0}}.conti b{{font-size:13px;color:var(--accent)}}.conti div{{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}}.conti img{{aspect-ratio:16/9}}.conti figcaption{{font-size:12px}}
 .pause{{margin:26px 0 0;padding:14px 16px;border:2px dashed var(--accent);border-radius:12px;color:var(--ink)}}.pause b{{color:var(--accent);margin-right:8px}}
 .dbox{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}}.dbox h3{{margin:0 0 10px}}.dbox p{{color:var(--ink);max-width:80ch}}
 .pair{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}figure{{margin:0}}figure img{{width:100%;border-radius:8px;display:block}}figcaption{{font-size:14px;color:var(--sub);margin-top:4px}}
 .legend{{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--sub);margin-top:10px}}.legend i{{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}}
 </style></head><body><main>
 <h1>스토리보드 한눈에</h1>
-<p class="lead">팀 스토리보드 51컷을 이야기 순서대로 다시 정리했어요. 컷마다 무슨 일이 일어나는지, 카메라가 어떻게 움직이는지, 그리고 점검하면서 찾은 고칠 점을 한 줄씩 붙였어요. 그림은 구도 참고용이고 실제 화면은 1인칭으로 다시 잡아요.</p>
+<p class="lead">팀 스토리보드 51컷을 이야기 순서대로 다시 정리했어요. 컷마다 무슨 일이 일어나는지, 카메라가 어떻게 움직이는지, 그리고 점검하면서 찾은 고칠 점을 한 줄씩 붙였어요. 위 그림은 팀 스토리보드의 참고 그림이고, 카드 안의 '1인칭 구도'가 Blender에서 실제로 잡은 화면이에요. 구도 의견은 컷 ID와 함께 알려 주세요.</p>
 <div class="facts"><div><b>51컷</b><span>전체 컷 수</span></div><div><b>약 {one_path // 60}분 {one_path % 60}초</b><span>관객 한 명이 보는 영상 길이</span></div><div><b>2번</b><span>관객이 생각을 고르는 횟수</span></div><div><b>31초 · 37초</b><span>조작 전에 보기만 하는 시간 (마트 · 캠핑)</span></div></div>
 <ol class="flow"><li><a href="#S0-1">1 시작</a></li><li class="p">생각 고르기</li><li><a href="#M1-1">2 마트 결과</a></li><li><a href="#K0-1">3 캠핑장으로</a></li><li><a href="#C0-1">4 굽기 시작</a></li><li class="p">생각 고르기</li><li><a href="#C1-1">5 캠핑 결과</a></li><li><a href="#T-1">6 탄 고기</a></li><li><a href="#E1-1">7 엔딩</a></li></ol>
 <div class="legend"><span><i style="background:var(--must)"></i>꼭 고침: 인터랙션이 성립하려면 필요</span><span><i style="background:var(--fix)"></i>고침: 사람 없는 화면 · 시나리오와 맞춤</span><span><i style="background:var(--ask)"></i>질문: 팀이 정할 것</span><span><i style="background:var(--cut)"></i>빼거나 합치는 안 · 추천안</span></div>
