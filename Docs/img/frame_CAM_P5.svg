@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="-846.2,-150.7 1806.2,-150.7 1530.1,1102.7 -570.1,1102.7" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<text x="480" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">장난감 섬</text>
+<line x1="0" y1="170" x2="960" y2="170" stroke="#334" stroke-dasharray="2 6"/>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_P5 · 28mm · 높이 1.1m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>

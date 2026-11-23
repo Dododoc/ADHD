@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="-34.6,174.2 -11.4,174.2 5.7,175.4 13.4,286.7 -3.1,289.4 -26.0,289.4" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="705.7,281.3 710.4,142.6 821.6,110.4 1132.2,110.4 1112.9,315.2 811.5,315.2" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-219.1,162.4 39.8,162.4 166.2,175.8 171.3,285.8 49.7,316.0 -203.4,316.0" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-129.3,134.4 276.9,134.4 355.5,163.4 357.9,295.0 283.2,347.6 -110.4,347.6" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="515.7,334.8 516.2,251.6 588.5,251.6 602.2,257.0 600.5,350.5 520.2,350.5" fill="#6B7280" fill-opacity="0.32" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-369.5,-27.3 347.0,-27.3 417.1,97.4 417.1,102.3 78.5,102.3 -368.2,-16.6" fill="#6B7280" fill-opacity="0.33" stroke="#6B7280" stroke-width="1"/>
+<polygon points="698.9,353.5 701.6,271.8 812.3,271.8 843.7,277.7 838.8,366.9 719.2,366.9" fill="#E8A33D" fill-opacity="0.36" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="569.7,366.9 570.6,300.2 661.2,300.2 691.0,315.2 688.5,392.5 584.3,392.5" fill="#E8A33D" fill-opacity="0.40" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="83.3,59.8 513.1,59.8 513.0,68.2 512.6,70.0 88.8,70.0 83.8,68.2" fill="#6B7280" fill-opacity="0.41" stroke="#6B7280" stroke-width="1"/>
+<polygon points="345.0,277.0 365.6,266.7 463.7,266.7 463.9,378.7 461.1,408.6 347.6,408.6" fill="#6B7280" fill-opacity="0.44" stroke="#6B7280" stroke-width="1"/>
+<polygon points="312.6,125.1 349.8,125.1 357.0,129.7 357.7,174.1 322.8,174.1 313.8,172.1" fill="#E8A33D" fill-opacity="0.45" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="784.5,387.6 790.0,269.7 893.3,269.7 972.4,281.3 962.2,421.1 841.6,421.1" fill="#6B7280" fill-opacity="0.46" stroke="#6B7280" stroke-width="1"/>
+<polygon points="514.2,382.3 514.4,333.8 555.8,333.8 558.5,338.2 557.9,388.4 515.4,388.4" fill="#E8A33D" fill-opacity="0.70" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="186.2,427.9 257.9,374.6 571.5,374.6 601.0,427.9 598.4,566.1 192.4,566.1" fill="#E8A33D" fill-opacity="0.74" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="455.0,400.0 457.9,378.1 531.6,378.1 538.3,400.0 538.1,419.5 455.1,419.5" fill="#6B7280" fill-opacity="0.78" stroke="#6B7280" stroke-width="1"/>
+<polygon points="248.1,352.3 269.8,338.9 359.9,338.9 360.9,397.6 348.8,416.8 250.4,416.8" fill="#E8A33D" fill-opacity="0.78" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="498.5,403.9 498.5,400.9 523.1,400.9 526.7,416.8 526.6,420.0 500.0,420.0" fill="#E8A33D" fill-opacity="0.80" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="590.2,596.7 590.3,595.0 700.5,595.0 729.0,644.8 728.9,646.7 604.4,646.7" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-187.9,498.6 -74.9,449.6 77.5,449.6 90.0,653.9 13.5,741.1 -163.0,741.1" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="372.1,487.9 396.2,425.6 611.7,425.6 649.5,487.9 647.3,575.8 373.6,575.8" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-1770.8,1057.0 -720.2,661.3 -270.2,661.3 -234.5,962.8 -806.4,1566.0 -1578.2,1566.0" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<text x="172" y="130" fill="#F5E6C8" font-size="12" text-anchor="middle">베이지 돔 텐트</text>
+<text x="769" y="268" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="628" y="296" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
+<text x="336" y="121" fill="#F5E6C8" font-size="12" text-anchor="middle">타프 모서리에 매단 랜턴</text>
+<text x="536" y="330" fill="#F5E6C8" font-size="12" text-anchor="middle">블루투스 스피커</text>
+<text x="401" y="371" fill="#F5E6C8" font-size="12" text-anchor="middle">로우 롤테이블</text>
+<text x="306" y="335" fill="#F5E6C8" font-size="12" text-anchor="middle">상태값 소품 자리</text>
+<text x="512" y="397" fill="#F5E6C8" font-size="12" text-anchor="middle">엎어 둔 폰</text>
+<text x="508" y="422" fill="#F5E6C8" font-size="12" text-anchor="middle">낮은 화로대 + 석쇠 + 고기</text>
+<line x1="0" y1="209" x2="960" y2="209" stroke="#334" stroke-dasharray="2 6"/>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_C1_hub · 24mm · 높이 1.05m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>

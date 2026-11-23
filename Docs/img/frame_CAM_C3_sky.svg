@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="632.1,1110.9 771.2,1042.4 1152.2,1059.7 1532.8,1730.9 955.0,1779.8 693.1,1606.8" fill="#6B7280" fill-opacity="0.36" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1435.5,1774.4 -824.7,1168.6 -768.0,1169.7 -730.9,1174.7 -1261.6,1744.5 -1345.7,1769.1" fill="#6B7280" fill-opacity="0.46" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-899.7,692.2 -873.4,676.6 164.6,764.3 194.2,986.7 191.4,997.6 -385.6,969.7" fill="#6B7280" fill-opacity="0.49" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-2594.5,2088.2 -1245.9,1117.2 -610.0,1132.5 -365.1,1182.5 -704.3,1707.5 -1345.6,1981.5" fill="#6B7280" fill-opacity="0.53" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-2586.4,2449.3 -902.5,1035.4 -73.8,1065.3 36.9,1151.0 -165.9,1735.4 -602.1,2201.4" fill="#E8A33D" fill-opacity="0.59" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-314.1,895.7 -301.0,878.8 348.3,919.1 346.3,935.0 345.3,938.4 -308.6,899.8" fill="#6B7280" fill-opacity="0.59" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-53.6,1176.1 0.6,1043.9 64.6,1046.5 72.6,1058.5 29.4,1184.1 -38.5,1182.8" fill="#E8A33D" fill-opacity="0.78" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="222.7,2124.4 225.0,1989.0 286.6,1478.3 440.3,1474.1 468.7,1497.6 464.5,2093.2" fill="#6B7280" fill-opacity="0.78" stroke="#6B7280" stroke-width="1"/>
+<polygon points="678.1,1559.8 895.4,1550.5 962.3,1575.3 1124.3,2146.6 811.9,2194.9 739.7,2083.3" fill="#E8A33D" fill-opacity="0.87" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="367.1,2263.7 392.3,1730.9 607.0,1716.1 685.0,1802.6 757.3,2481.9 406.5,2552.9" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="850.5,1542.8 1040.9,1534.9 1201.7,1580.7 1652.8,2647.5 1311.5,2740.7 1034.4,2370.7" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-679.7,3042.3 -161.1,1625.5 -86.1,1565.2 155.6,1555.7 -18.8,2460.0 -117.8,2907.6" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="157.2,2549.8 162.2,2471.8 222.2,1981.2 341.0,1968.6 346.5,2003.4 314.1,2519.3" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-187.6,3118.5 -115.7,2769.2 -40.4,2456.3 230.4,2409.1 228.9,2693.7 200.3,3014.4" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1344.7,3370.1 -771.5,2272.0 -610.3,2117.4 -281.7,2080.3 -538.0,2822.7 -736.5,3211.4" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="26.3,3071.2 59.9,2789.4 66.7,2742.2 167.1,2720.0 154.5,2978.6 148.2,3038.3" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<text x="60" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">베이지 돔 텐트</text>
+<text x="60" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">타프 모서리에 매단 랜턴</text>
+<text x="869" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="536" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
+<text x="257" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">블루투스 스피커</text>
+<text x="60" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">상태값 소품 자리</text>
+<text x="104" y="536" fill="#F5E6C8" font-size="12" text-anchor="middle">엎어 둔 폰</text>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_C3_sky · 24mm · 높이 1.05m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>

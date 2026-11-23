@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="532.1,-33.3 542.1,-351.0 986.6,-522.4 1075.8,-490.9 929.1,25.6 853.4,37.3" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="79.9,-125.0 314.5,-127.6 359.9,-124.7 369.8,17.7 128.1,41.5 112.4,15.7" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="1135.4,104.4 1287.4,-243.9 5397.9,-556.3 2963.8,514.2" fill="#6B7280" fill-opacity="0.47" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-5739.7,-1483.3 -183.6,-530.0 -171.6,-506.9 17.9,107.9 18.1,119.4 -1984.4,382.3" fill="#6B7280" fill-opacity="0.50" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-3169.2,125.7 -1962.0,22.2 -51.1,-58.5 18.8,160.7 20.0,224.9 -2008.1,596.8" fill="#E8A33D" fill-opacity="0.56" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="63.2,39.8 594.5,-10.2 996.4,84.5 808.4,638.5 307.0,956.3 126.1,276.2" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="743.5,-1236.9 809.8,-1952.4 871.5,-2092.2 1379.8,-1251.9 1259.7,-870.5 1213.9,-843.9" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<text x="227" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">장난감 섬</text>
+<text x="60" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">정육 냉장 쇼케이스</text>
+<text x="483" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">할인 팔레트</text>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_P4 · 28mm · 높이 1.6m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>

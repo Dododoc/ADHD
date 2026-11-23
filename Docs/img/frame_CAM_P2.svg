@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="853.9,54.3 901.1,-134.6 1235.3,-134.6 1463.3,-125.3 1324.5,111.3 950.8,111.3" fill="#E8A33D" fill-opacity="0.30" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="1442.3,22.1 1804.5,-552.9 41539.9,-12174.4 46726.4,-12174.4 4131.0,466.5 3721.6,466.5" fill="#6B7280" fill-opacity="0.42" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1542.7,-1126.3 1621.0,-1126.3 1018.2,287.6 -474.1,287.6" fill="#6B7280" fill-opacity="0.67" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-11745.4,692.2 -2194.3,22.1 -1113.8,22.1 -868.0,257.7 -3494.1,1082.1 -6188.4,1082.1" fill="#6B7280" fill-opacity="0.83" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1557.6,263.3 -503.6,41.5 1463.6,41.5 2517.6,263.3 1644.3,814.8 -684.3,814.8" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<text x="900" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">장난감 섬</text>
+<text x="480" y="37" fill="#F5E6C8" font-size="12" text-anchor="middle">정육 냉장 쇼케이스</text>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_P2 · 28mm · 높이 1.6m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 780" width="732" height="780" font-family="sans-serif">
+<rect width="732" height="780" fill="#FAFAF7"/>
+<rect x="30" y="30" width="672" height="720" fill="none" stroke="#222" stroke-width="2"/>
+<line x1="30" y1="30" x2="30" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="78" y1="30" x2="78" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="126" y1="30" x2="126" y2="750" stroke="#000" stroke-opacity="0.12"/>
+<line x1="174" y1="30" x2="174" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="222" y1="30" x2="222" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="270" y1="30" x2="270" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="318" y1="30" x2="318" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="366" y1="30" x2="366" y2="750" stroke="#000" stroke-opacity="0.12"/>
+<line x1="414" y1="30" x2="414" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="462" y1="30" x2="462" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="510" y1="30" x2="510" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="558" y1="30" x2="558" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="606" y1="30" x2="606" y2="750" stroke="#000" stroke-opacity="0.12"/>
+<line x1="654" y1="30" x2="654" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="702" y1="30" x2="702" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="750" x2="702" y2="750" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="702" x2="702" y2="702" stroke="#000" stroke-opacity="0.12"/>
+<line x1="30" y1="654" x2="702" y2="654" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="606" x2="702" y2="606" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="558" x2="702" y2="558" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="510" x2="702" y2="510" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="462" x2="702" y2="462" stroke="#000" stroke-opacity="0.12"/>
+<line x1="30" y1="414" x2="702" y2="414" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="366" x2="702" y2="366" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="318" x2="702" y2="318" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="270" x2="702" y2="270" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="222" x2="702" y2="222" stroke="#000" stroke-opacity="0.12"/>
+<line x1="30" y1="174" x2="702" y2="174" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="126" x2="702" y2="126" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="78" x2="702" y2="78" stroke="#000" stroke-opacity="0.04"/>
+<line x1="30" y1="30" x2="702" y2="30" stroke="#000" stroke-opacity="0.04"/>
+<rect x="126" y="78" width="480" height="528" fill="#DDE6F0" fill-opacity="0.5"/>
+<text x="130" y="91" fill="#5A6B80" font-size="11">사이트 (파쇄석)</text>
+<rect x="166.79999999999998" y="138.0" width="168.00000000000003" height="168.0" fill="#DDE6F0" fill-opacity="0.5"/>
+<text x="170.79999999999998" y="151.0" fill="#5A6B80" font-size="11">타프 아래</text>
+<defs><clipPath id="cl"><rect x="30" y="30" width="672" height="720"/></clipPath></defs>
+<polygon clip-path="url(#cl)" points="366,462 -786.0,-1074.0 1518.0,-1074.0" fill="#E8A33D" fill-opacity="0.10" stroke="#E8A33D" stroke-dasharray="4 4"/>
+<rect x="357.6" y="399.6" width="21.6" height="14.4" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="368.4" y="425.0" fill="#222" font-size="10" text-anchor="middle">낮은 화로대 + 석쇠 + 고기</text>
+<rect x="325.2" y="346.8" width="57.6" height="28.8" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="354.0" y="386.6" fill="#222" font-size="10" text-anchor="middle">로우 롤테이블</text>
+<rect x="332.4" y="361.2" width="14.4" height="9.6" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="339.6" y="381.8" fill="#222" font-size="10" text-anchor="middle">상태값 소품 자리</text>
+<rect x="368.9" y="364.6" width="3.8" height="7.7" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="370.8" y="383.2" fill="#222" font-size="10" text-anchor="middle">엎어 둔 폰</text>
+<rect x="372.0" y="352.1" width="7.2" height="3.8" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="375.6" y="366.9" fill="#222" font-size="10" text-anchor="middle">블루투스 스피커</text>
+<rect x="394.8" y="260.4" width="28.8" height="28.8" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="409.2" y="300.2" fill="#222" font-size="10" text-anchor="middle">화로대</text>
+<rect x="442.8" y="241.2" width="38.4" height="19.2" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="462.0" y="271.4" fill="#222" font-size="10" text-anchor="middle">장작 더미</text>
+<rect x="322.8" y="284.4" width="9.6" height="9.6" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="327.6" y="305.0" fill="#222" font-size="10" text-anchor="middle">타프 모서리에 매단 랜턴</text>
+<rect x="166.8" y="138.0" width="168.0" height="168.0" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="250.8" y="317.0" fill="#222" font-size="10" text-anchor="middle">베이지 헥사 타프</text>
+<rect x="150.0" y="87.6" width="144.0" height="144.0" fill="#E8A33D" fill-opacity="0.55" stroke="#E8A33D"/>
+<text x="222.0" y="242.6" fill="#222" font-size="10" text-anchor="middle">베이지 돔 텐트</text>
+<rect x="351.6" y="454.8" width="28.8" height="28.8" fill="#4F8FD6" fill-opacity="0.55" stroke="#4F8FD6"/>
+<text x="366.0" y="494.6" fill="#222" font-size="10" text-anchor="middle">내 의자</text>
+<rect x="332.4" y="274.8" width="28.8" height="28.8" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="346.8" y="314.6" fill="#222" font-size="10" text-anchor="middle">빈 의자</text>
+<rect x="452.4" y="284.4" width="28.8" height="28.8" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="466.8" y="324.2" fill="#222" font-size="10" text-anchor="middle">빈 의자</text>
+<rect x="380.4" y="207.6" width="28.8" height="28.8" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="394.8" y="247.4" fill="#222" font-size="10" text-anchor="middle">빈 의자</text>
+<rect x="289.2" y="423.6" width="28.8" height="19.2" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="303.6" y="453.8" fill="#222" font-size="10" text-anchor="middle">아이스박스</text>
+<rect x="304.8" y="393.6" width="16.8" height="12.0" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="313.2" y="416.6" fill="#222" font-size="10" text-anchor="middle">가방</text>
+<rect x="46.8" y="46.8" width="14.4" height="14.4" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="54.0" y="72.2" fill="#222" font-size="10" text-anchor="middle">옆 사이트 랜턴 불빛</text>
+<rect x="362.4" y="360.0" width="12.0" height="12.0" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="368.4" y="383.0" fill="#222" font-size="10" text-anchor="middle">접시 더미</text>
+<rect x="380.4" y="382.8" width="14.4" height="9.6" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="387.6" y="403.4" fill="#222" font-size="10" text-anchor="middle">바닥 얼룩</text>
+<rect x="390.0" y="450.0" width="28.8" height="28.8" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="404.4" y="489.8" fill="#222" font-size="10" text-anchor="middle">옆자리 친구 의자</text>
+<rect x="250.8" y="268.8" width="124.8" height="2.4" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="313.2" y="282.2" fill="#222" font-size="10" text-anchor="middle">타프 가장자리 전구 줄조명</text>
+<rect x="42.0" y="42.0" width="120.0" height="120.0" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="102.0" y="173.0" fill="#222" font-size="10" text-anchor="middle">옆 사이트 텐트</text>
+<rect x="524.4" y="15.6" width="144.0" height="144.0" fill="#6B7280" fill-opacity="0.55" stroke="#6B7280"/>
+<text x="596.4" y="170.6" fill="#222" font-size="10" text-anchor="middle">옆 사이트 쉘터</text>
+<line x1="198.0" y1="678.0" x2="227.0" y2="628.2" stroke="#111" stroke-width="2"/>
+<circle cx="198.0" cy="678.0" r="4" fill="#111"/>
+<text x="205.0" y="672.0" fill="#111" font-size="11" font-weight="bold">C0</text>
+<line x1="366.0" y1="462.0" x2="366.0" y2="404.4" stroke="#C2410C" stroke-width="2"/>
+<circle cx="366.0" cy="462.0" r="6" fill="#C2410C"/>
+<text x="373.0" y="456.0" fill="#C2410C" font-size="11" font-weight="bold">C1_hub</text>
+<line x1="409.2" y1="332.4" x2="409.2" y2="274.8" stroke="#111" stroke-width="2"/>
+<circle cx="409.2" cy="332.4" r="4" fill="#111"/>
+<text x="416.2" y="326.4" fill="#111" font-size="11" font-weight="bold">C2_fire</text>
+<line x1="366.0" y1="462.0" x2="377.3" y2="405.5" stroke="#111" stroke-width="2"/>
+<circle cx="366.0" cy="462.0" r="4" fill="#111"/>
+<text x="373.0" y="456.0" fill="#111" font-size="11" font-weight="bold">C3_sky</text>
+<line x1="366.0" y1="392.4" x2="377.3" y2="335.9" stroke="#111" stroke-width="2"/>
+<circle cx="366.0" cy="392.4" r="4" fill="#111"/>
+<text x="373.0" y="386.4" fill="#111" font-size="11" font-weight="bold">C4_phone</text>
+<line x1="346.8" y1="289.2" x2="402.9" y2="276.2" stroke="#111" stroke-width="2"/>
+<circle cx="346.8" cy="289.2" r="4" fill="#111"/>
+<text x="353.8" y="283.2" fill="#111" font-size="11" font-weight="bold">C5_chair</text>
+<line x1="366.0" y1="438.0" x2="370.4" y2="380.6" stroke="#111" stroke-width="2"/>
+<circle cx="366.0" cy="438.0" r="4" fill="#111"/>
+<text x="373.0" y="432.0" fill="#111" font-size="11" font-weight="bold">T0_grill</text>
+<line x1="344.4" y1="428.4" x2="302.1" y2="389.3" stroke="#111" stroke-width="2"/>
+<circle cx="344.4" cy="428.4" r="4" fill="#111"/>
+<text x="351.4" y="422.4" fill="#111" font-size="11" font-weight="bold">E6_bag</text>
+<line x1="378.0" y1="416.4" x2="396.2" y2="361.8" stroke="#111" stroke-width="2"/>
+<circle cx="378.0" cy="416.4" r="4" fill="#111"/>
+<text x="385.0" y="410.4" fill="#111" font-size="11" font-weight="bold">E6_floor</text>
+<line x1="366.0" y1="462.0" x2="378.5" y2="405.8" stroke="#111" stroke-width="2"/>
+<circle cx="366.0" cy="462.0" r="4" fill="#111"/>
+<text x="373.0" y="456.0" fill="#111" font-size="11" font-weight="bold">E4_legs</text>
+<line x1="366.0" y1="462.0" x2="341.2" y2="410.0" stroke="#111" stroke-width="2"/>
+<circle cx="366.0" cy="462.0" r="4" fill="#111"/>
+<text x="373.0" y="456.0" fill="#111" font-size="11" font-weight="bold">E2_tent</text>
+<line x1="490.8" y1="414.0" x2="526.8" y2="369.0" stroke="#111" stroke-width="2"/>
+<circle cx="490.8" cy="414.0" r="4" fill="#111"/>
+<text x="497.8" y="408.0" fill="#111" font-size="11" font-weight="bold">E5_sparkler</text>
+<text x="30" y="772" fill="#444" font-size="11">캠핑장 사이트 1개 · 격자 1m · 위가 북(허브 정면) · 주황 부채꼴 = 허브 카메라 화각</text>
+</svg>

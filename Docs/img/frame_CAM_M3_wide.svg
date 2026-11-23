@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
+<rect width="960" height="540" fill="#0B0D14"/>
+<polygon points="135.3,136.1 215.3,125.5 362.9,131.5 364.9,176.5 302.1,195.8 141.4,183.5" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="794.0,175.8 801.5,112.8 930.3,116.1 945.3,122.1 932.8,194.3 796.0,186.5" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="439.8,25.6 762.6,21.5 762.8,22.1 744.8,200.2 744.3,203.1 442.1,183.5" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="486.4,205.6 486.6,139.3 504.6,133.7 749.5,143.3 742.6,212.5 740.4,224.4" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="1114.1,183.7 1162.4,-17.0 1387.1,-56.4 1521.5,-61.2 1405.6,259.6 1290.0,251.6" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="73.9,136.5 221.2,118.6 260.4,120.0 268.0,213.8 135.6,256.4 91.2,251.2" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="289.2,-30.7 400.4,-35.6 403.7,-34.8 404.8,7.1 295.7,9.5 291.8,9.2" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="367.4,181.1 390.9,173.6 467.9,178.3 468.2,247.6 449.2,259.9 370.4,251.8" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="764.9,286.0 765.5,264.6 776.5,166.3 882.0,171.4 894.1,184.5 876.4,297.1" fill="#E8A33D" fill-opacity="0.25" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="942.3,-2.1 950.6,-53.1 952.5,-54.2 1149.2,-62.4 1136.3,-6.8 1132.3,-6.1" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="223.3,111.4 258.8,107.5 421.8,112.5 426.0,306.1 401.8,323.9 241.3,302.0" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="703.0,365.0 724.5,127.9 728.4,121.7 990.4,129.6 1012.0,137.4 960.0,400.1" fill="#6B7280" fill-opacity="0.25" stroke="#6B7280" stroke-width="1"/>
+<polygon points="460.8,293.1 502.7,260.5 567.2,267.0 563.4,378.7 531.4,428.9 461.7,416.5" fill="#4F8FD6" fill-opacity="0.27" stroke="#4F8FD6" stroke-width="1"/>
+<polygon points="1412.7,304.6 1484.1,112.1 1610.1,114.5 2569.8,186.7 2265.0,571.0 1995.7,534.7" fill="#6B7280" fill-opacity="0.27" stroke="#6B7280" stroke-width="1"/>
+<text x="867" y="109" fill="#F5E6C8" font-size="12" text-anchor="middle">장난감 섬</text>
+<text x="618" y="130" fill="#F5E6C8" font-size="12" text-anchor="middle">정육 냉장 쇼케이스</text>
+<text x="419" y="170" fill="#F5E6C8" font-size="12" text-anchor="middle">시식 코너</text>
+<text x="827" y="162" fill="#F5E6C8" font-size="12" text-anchor="middle">할인 팔레트</text>
+<line x1="0" y1="52" x2="960" y2="52" stroke="#334" stroke-dasharray="2 6"/>
+<line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
+<text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
+<text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_M3_wide · 28mm · 높이 2.7m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>
+</svg>
