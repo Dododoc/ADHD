@@ -23,6 +23,11 @@ description: BlenderMCP(mcp__blender__*)로 Blender 장면을 만들거나 렌�
 - 오브젝트 이름은 규칙대로: `SET_` (구조물), `PROP_` (소품), `CAM_P1_hub` (카메라), `LGT_` (조명), `CHR_hero` / `CHR_friend` (손·몸).
 - 컬렉션: `SET`, `PROP`, `PROP_variant` (상태값 소품: 과자·마시멜로·맥주), `CHR`, `LGT`, `CAM`.
 
+## 검수 (눈으로 확인)
+- 배치를 바꾸면 `python Tools/layout_preview.py`로 허브 화면 계기 검사.
+- 카메라를 바꾸면 `bash Tools/camera_sheet.sh {장소}`로 **모든 카메라 시점 회색 렌더를 한 장**(`Art/Renders/{장소}/{장소}_camera_sheet.png`)으로 뽑아 직접 본다. 한 시점만 보면 다른 카메라의 문제(물건에 박힘, 화면이 한 면으로 꽉 참)를 놓친다.
+- 좌표의 기준은 `Art/Blender/layout/*_layout.json`. 카메라를 고치면 JSON을 먼저 고치고 `Tools/blender_sync_cameras.py`로 장면에 적용한다.
+
 ## 카메라
 - 센서 36mm, 초점거리 24~28mm. 서 있을 때 높이 1.6m, 앉아 있을 때 1.1m.
 - 카메라는 클립 ID별로 하나씩 두고 이름에 ID를 넣는다. 렌더 전에 활성 카메라를 확인한다.

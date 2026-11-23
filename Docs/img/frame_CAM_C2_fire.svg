@@ -1,19 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
 <rect width="960" height="540" fill="#0B0D14"/>
-<polygon points="-738.0,-258.9 -689.6,-258.9 -627.6,-254.0 -479.2,-12.4 -525.4,-5.0 -567.0,-5.0" fill="#6B7280" fill-opacity="0.31" stroke="#6B7280" stroke-width="1"/>
-<polygon points="768.8,-26.2 824.8,-331.9 1167.7,-497.3 2027.4,-497.3 1595.8,73.7 975.9,73.7" fill="#6B7280" fill-opacity="0.36" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-1549.5,-319.1 -886.3,-319.1 -293.1,-252.5 -191.1,-14.7 -597.0,76.6 -1119.9,76.6" fill="#6B7280" fill-opacity="0.37" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-2187.3,-508.7 -705.5,-508.7 43.2,-292.0 115.0,10.5 -293.1,207.4 -1259.6,207.4" fill="#E8A33D" fill-opacity="0.50" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="241.5,-27.5 293.1,-57.4 480.0,-57.4 480.0,221.8 279.2,221.8" fill="#6B7280" fill-opacity="0.69" stroke="#6B7280" stroke-width="1"/>
-<polygon points="723.7,237.4 763.6,22.1 1087.8,22.1 1228.1,65.4 1102.4,314.8 770.4,314.8" fill="#E8A33D" fill-opacity="0.88" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="267.6,285.3 337.6,136.7 622.4,136.7 692.4,285.3 654.8,509.1 305.2,509.1" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
-<polygon points="-1304.6,221.8 -525.9,52.8 -148.7,52.8 -4.7,395.6 -250.5,680.1 -688.8,680.1" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<polygon points="971.4,466.5 1142.1,90.0 1583.5,90.0 2735.0,356.6 1798.6,852.1 1271.2,852.1" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-3477.3,-1484.5 -359.4,-1484.5 -305.0,-1398.9 -276.4,-1291.4 -3085.7,-1291.4 -3323.4,-1366.4" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-2580.9,-1149.9 -2240.8,-1149.9 -1472.6,-872.0 -1139.2,-458.5 -1341.6,-458.5 -1898.5,-548.0" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-591.6,-130.9 -549.0,-130.9 -497.9,-127.1 -402.8,79.1 -444.2,85.4 -482.5,85.4" fill="#6B7280" fill-opacity="0.28" stroke="#6B7280" stroke-width="1"/>
+<polygon points="746.3,67.4 782.0,-190.7 1043.4,-309.4 1747.6,-309.4 1494.1,151.1 930.7,151.1" fill="#6B7280" fill-opacity="0.32" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1233.4,-175.6 -673.4,-175.6 -203.3,-125.9 -137.8,77.2 -498.4,153.5 -973.4,153.5" fill="#6B7280" fill-opacity="0.33" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1573.4,-302.2 -432.6,-302.2 100.0,-157.1 145.2,98.5 -209.3,259.5 -1070.9,259.5" fill="#E8A33D" fill-opacity="0.44" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="279.1,55.9 318.9,34.3 480.0,34.3 480.0,270.9 301.4,270.9" fill="#6B7280" fill-opacity="0.61" stroke="#6B7280" stroke-width="1"/>
+<polygon points="696.3,283.2 720.0,95.9 994.3,95.9 1098.6,126.2 1026.6,343.6 735.1,343.6" fill="#E8A33D" fill-opacity="0.76" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-11972.9,-3278.6 -3342.2,-3278.6 150.7,-331.4 152.5,-318.4 -586.9,-318.4 -11205.7,-2953.8" fill="#6B7280" fill-opacity="0.83" stroke="#6B7280" stroke-width="1"/>
+<polygon points="310.3,285.6 360.2,185.7 599.8,185.7 649.7,285.6 629.5,489.4 330.5,489.4" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
+<polygon points="-784.1,204.8 -318.8,109.7 -19.2,109.7 59.1,405.2 -130.3,611.6 -496.5,611.6" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="902.5,458.1 992.2,132.5 1333.6,132.5 1950.6,267.0 1557.0,729.0 1126.2,729.0" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1828.4,-777.8 -9.7,-777.8 10.5,-747.9 18.8,-699.9 -1694.4,-699.9 -1786.2,-727.1" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-1178.2,-555.6 -994.0,-555.6 -721.9,-462.9 -612.6,-239.6 -749.2,-239.6 -997.1,-277.1" fill="#E8A33D" fill-opacity="0.90" stroke="#E8A33D" stroke-width="1"/>
 <text x="60" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">베이지 돔 텐트</text>
-<text x="900" y="18" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
-<text x="480" y="133" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
+<text x="878" y="92" fill="#F5E6C8" font-size="12" text-anchor="middle">장작 더미</text>
+<text x="480" y="182" fill="#F5E6C8" font-size="12" text-anchor="middle">화로대</text>
 <text x="60" y="14" fill="#F5E6C8" font-size="12" text-anchor="middle">타프 모서리에 매단 랜턴</text>
 <line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
 <text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>

@@ -90,10 +90,10 @@
 <line x1="366.0" y1="462.0" x2="366.0" y2="404.4" stroke="#C2410C" stroke-width="2"/>
 <circle cx="366.0" cy="462.0" r="6" fill="#C2410C"/>
 <text x="373.0" y="456.0" fill="#C2410C" font-size="11" font-weight="bold">C1_hub</text>
-<line x1="409.2" y1="332.4" x2="409.2" y2="274.8" stroke="#111" stroke-width="2"/>
-<circle cx="409.2" cy="332.4" r="4" fill="#111"/>
-<text x="416.2" y="326.4" fill="#111" font-size="11" font-weight="bold">C2_fire</text>
-<line x1="366.0" y1="462.0" x2="377.3" y2="405.5" stroke="#111" stroke-width="2"/>
+<line x1="409.2" y1="346.8" x2="409.2" y2="289.2" stroke="#111" stroke-width="2"/>
+<circle cx="409.2" cy="346.8" r="4" fill="#111"/>
+<text x="416.2" y="340.8" fill="#111" font-size="11" font-weight="bold">C2_fire</text>
+<line x1="366.0" y1="462.0" x2="371.7" y2="404.7" stroke="#111" stroke-width="2"/>
 <circle cx="366.0" cy="462.0" r="4" fill="#111"/>
 <text x="373.0" y="456.0" fill="#111" font-size="11" font-weight="bold">C3_sky</text>
 <line x1="366.0" y1="392.4" x2="377.3" y2="335.9" stroke="#111" stroke-width="2"/>

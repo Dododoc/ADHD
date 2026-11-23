@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="sans-serif">
 <rect width="960" height="540" fill="#0B0D14"/>
-<polygon points="3870.4,419.1 4412.3,-114.0 28700.1,-1497.8 29171.8,-1497.8 13843.3,1308.2 13623.6,1308.2" fill="#6B7280" fill-opacity="0.72" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-13470.0,-3090.0 -5647.6,-3090.0 -1529.8,-939.6 -878.0,582.8 -2007.4,976.0 -5182.9,976.0" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<polygon points="-1513.2,-353.3 2473.2,-353.3 1779.4,1076.5 -819.4,1076.5" fill="#6B7280" fill-opacity="0.90" stroke="#6B7280" stroke-width="1"/>
-<line x1="0" y1="110" x2="960" y2="110" stroke="#334" stroke-dasharray="2 6"/>
+<polygon points="3323.4,391.8 3634.7,-44.4 10814.2,-450.9 10986.9,-450.9 8213.5,823.4 8086.4,823.4" fill="#6B7280" fill-opacity="0.53" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-5068.0,-1130.6 -1957.0,-1130.6 -859.1,-560.8 -571.9,498.2 -1148.0,697.6 -3226.4,697.6" fill="#6B7280" fill-opacity="0.67" stroke="#6B7280" stroke-width="1"/>
+<polygon points="-526.3,-98.2 1486.3,-98.2 1298.1,739.0 -338.1,739.0" fill="#6B7280" fill-opacity="0.71" stroke="#6B7280" stroke-width="1"/>
+<line x1="0" y1="134" x2="960" y2="134" stroke="#334" stroke-dasharray="2 6"/>
 <line x1="0" y1="135" x2="960" y2="135" stroke="#9AA4C7" stroke-dasharray="8 6"/>
 <text x="8" y="129" fill="#9AA4C7" font-size="12">위 1/4: 어둡게 비움 (떨어지는 생각이 내려앉는 자리)</text>
 <text x="8" y="532" fill="#9AA4C7" font-size="12">CAM_P7 · 28mm · 높이 1.6m · 박스 미리보기 (주황=생각 계기, 회색=세트, 파랑=나)</text>

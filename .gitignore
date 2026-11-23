@@ -44,3 +44,6 @@ desktop.ini
 # Blender 자동 백업
 *.blend1
 *.blend2
+
+# 카메라 검수 중간 파일 (시트만 커밋)
+Art/Renders/*/cams/
