@@ -220,7 +220,8 @@ details{{margin-top:8px;font-size:13px;color:var(--sub)}}details img.ref{{width:
 <div class="box"><h2>진행 상태</h2><ul>
 <li>구도 완료: {done}컷 / 전체 {len([c for c in cuts if c['id'] not in DROPPED])}컷</li>
 <li>아직 없는 소품: 분기별 카트 물건, 탄 고기, 손에 드는 소시지·마시멜로·블록 상자·캔</li>
-<li>마트 손님은 넣지 않은 상태임 (표현 방식 미정)</li>
+<li>회색 마네킹 = 자리 표시용 사람 (정육 직원, 시식 직원, 계산원, 손님 4명). 위치·키·방향만 정한 것이고 이미지 생성 때 캐릭터 레퍼런스로 바꿈</li>
+<li>지나가는 손님은 시작·끝 화면에 넣지 않음. 영상 프롬프트로 넣을 예정</li>
 <li>식사 뒤 엔딩(E1, E3, E4, E6)은 식사 후 배치(그릴을 옆으로 치움, 먹고 난 접시)로 잡음</li>
 </ul></div></div>
 <ol class="flow"><li><a href="#S0-1">1 시작</a></li><li class="p">생각 고르기</li><li><a href="#M1-1">2 마트 결과</a></li><li><a href="#K0-1">3 캠핑장으로</a></li><li><a href="#C0-1">4 굽기 시작</a></li><li class="p">생각 고르기</li><li><a href="#C1-1">5 캠핑 결과</a></li><li><a href="#T-1">6 탄 고기</a></li><li><a href="#E1-1">7 엔딩</a></li></ol>
