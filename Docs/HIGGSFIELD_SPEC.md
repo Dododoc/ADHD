@@ -1,0 +1,102 @@
+# Higgsfield 영상 생성 명세서
+
+> 영상은 팀원이 Higgsfield에서 직접 생성한다. 이 문서는 그대로 따라 할 수 있게 컷마다 입력 파일, 프롬프트, 설정, 확인할 점을 적는다.
+> 시작·끝 프레임은 Blender에서 렌더해 저장소에 올려 둔다 (경로는 저장소 루트 기준).
+> 생성할 때마다 `Docs/SHOT_LOG.md`에 한 줄 적는다: 컷 / 버전 / 모델 / 길이 / 크레딧 / 결과(채택·버림) / 메모.
+
+## 공통 규칙
+
+| 항목 | 값 |
+| --- | --- |
+| 화면비 · 해상도 | 16:9, 1080p (모델이 지원하는 가장 높은 값) |
+| 길이 | 컷의 예상 시간에 가장 가까운 값 (보통 5초) |
+| 모델 | **시작 프레임과 끝 프레임을 둘 다 넣을 수 있는 모델**을 고른다. 고른 모델 이름을 SHOT_LOG에 적는다 |
+| 소리 | 끔 (소리는 따로 만든다) |
+| 프롬프트 | 영어. 움직임 하나만 쓴다. 장소·물건 묘사는 프레임이 이미 갖고 있으니 반복하지 않는다 |
+| 저장 | `Art/Video/{test 또는 장소}/{컷ID}_{시험ID}_v{번호}.mp4` |
+| 다시 생성 | 같은 설정으로 최대 2번까지. 그래도 안 되면 메모를 남기고 멈춘다 |
+
+프롬프트 끝에 항상 붙이는 문장 (스타일 고정):
+```
+Keep the flat 2D illustration style of the input frames exactly: flat solid colors, 2-3 tone cel shading, no gradients, no added texture, no film grain, no lighting change. Objects stay rigid and keep their shape; nothing morphs, appears or disappears. No readable text changes.
+```
+
+---
+
+## 시험 1회차: 어느 방식으로 갈지 정하기 (컷: M1 접근)
+
+**컷 내용**: 허브 화면에서 카트를 밀고 정육 쇼케이스 앞까지 걸어간다 (약 5m, 5초). 허브에서 출발하는 컷이라 결과가 여섯 분기 전부에 적용된다.
+
+두 방식을 **같은 모델, 같은 프롬프트, 같은 길이**로 한 번씩 만든다.
+
+### T1. 회색 구도 렌더 + 키비주얼 레퍼런스 (먼저 해 보기로 한 방식)
+
+1단계: 이미지 (스타일 입히기, 2장)
+
+| | 구도 입력 | 스타일 레퍼런스 | 결과 저장 |
+| --- | --- | --- | --- |
+| 시작 | `Art/Renders/mart/hf_test/M1_start_grey.png` | `Art/Concept/style_test/mart_flat_s2_v01.png` | `Art/Renders/mart/hf_test/M1_start_styled.png` |
+| 끝 | `Art/Renders/mart/hf_test/M1_end_grey.png` | 위와 같음 + **방금 만든 시작 결과**도 레퍼런스로 | `Art/Renders/mart/hf_test/M1_end_styled.png` |
+
+이미지 프롬프트:
+```
+Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of the reference image: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources and the meat. Do not add or remove any object. No people. No readable text. 16:9.
+```
+
+2단계: 영상
+
+| 시작 프레임 | 끝 프레임 | 저장 |
+| --- | --- | --- |
+| `M1_start_styled.png` | `M1_end_styled.png` | `Art/Video/test/M1_T1_v01.mp4` |
+
+### T2. Blender에서 색까지 입힌 렌더 (비교용)
+
+| 시작 프레임 | 끝 프레임 | 저장 |
+| --- | --- | --- |
+| `Art/Renders/mart/hf_test/M1_start_toon.png` | `Art/Renders/mart/hf_test/M1_end_toon.png` | `Art/Video/test/M1_T2_v01.mp4` |
+
+### 영상 프롬프트 (T1, T2 공통)
+```
+First-person view. I slowly push the shopping cart forward and walk toward the butcher counter, then come to a gentle stop in front of it. Natural human walking: subtle head bob, steady gaze on the meat showcase, smooth start and smooth stop. The cart stays in front of me at the bottom of the frame.
+```
++ 공통 규칙의 스타일 고정 문장.
+
+### T2b. 사람이 지나가는지 (선택, T2가 괜찮을 때만)
+T2와 같은 입력에 프롬프트 한 문장을 더한다. 저장: `Art/Video/test/M1_T2b_v01.mp4`
+```
+One shopper, seen from behind and drawn in the same flat illustration style, walks across the far background from right to left and exits the frame before the end. Slightly out of focus.
+```
+
+### 확인할 점 (영상마다 ○ / △ / ×)
+
+| # | 볼 것 | 왜 |
+| --- | --- | --- |
+| 1 | 마지막 프레임이 끝 프레임과 같은가 | 다음 컷과 이어 붙일 수 있는지 |
+| 2 | 첫 프레임이 허브 화면과 같은가 | 허브 화면에서 생각 고르기가 끝나고 바로 이어지는지 |
+| 3 | 선반 상품, 시계 숫자, 1+1 표지, 카트 철망이 일그러지거나 깜빡이지 않는가 | 평면 그림에서 가장 잘 깨지는 곳 |
+| 4 | 평면 색이 유지되는가 (그라데이션·질감·그림자가 새로 생기지 않는가) | 스타일 유지 |
+| 5 | 걷는 느낌이 사람 같은가 (출발·정지, 흔들림) | Blender 직접 렌더와 비교할 핵심 |
+| 6 | (T1만) 시작과 끝에서 같은 물건의 모양·개수가 같은가 | 두 장을 따로 스타일 입힌 방식의 약점 |
+| 7 | (T2b만) 사람이 자연스럽고, 끝나기 전에 화면에서 나가는가 | 사람을 프롬프트로 넣을 수 있는지 |
+
+### 결과에 따라
+| 결과 | 다음 |
+| --- | --- |
+| T1이 1~6 모두 괜찮음 | Blender는 형태와 구도까지만. 색은 이미지 단계에서 입힌다. 단, 허브 화면 두 장은 한 번 만든 이미지를 고정해서 계속 쓴다 |
+| T2만 괜찮음 | Blender에서 색까지 입히고 시작·끝 프레임을 렌더. 영상 생성은 움직임만 맡는다 |
+| 둘 다 3·4번에서 깨짐 | Blender 직접 렌더 (1인칭 카메라 규칙 `Tools/blender_fp_camera.py`) |
+| 5번만 아쉬움 | 프롬프트의 걷는 묘사를 고쳐 한 번 더 |
+
+---
+
+## 컷 명세 양식 (시험 뒤 본 제작에서 사용)
+
+```
+### {컷ID} {제목}
+- 시작 프레임: 
+- 끝 프레임: 
+- 길이: 
+- 영상 프롬프트: 
+- 특히 볼 것: 
+- 저장: 
+```
