@@ -39,7 +39,8 @@ def load():
     return cuts
 
 
-POSTURE = {"stand": (0.34, 0.27 - 0.11), "sit": (0.30, 0.22 - 0.11), "car": (0.30, 0.24 - 0.11)}   # 보는 점 = 물건보다 11cm 위
+POSTURE = {("stand", True): (0.21, 0.12), ("sit", True): (0.21, 0.11), ("car", True): (0.20, 0.12),
+           ("stand", False): (0.27, 0.16), ("sit", False): (0.26, 0.15), ("car", False): (0.26, 0.15)}   # 보는 점 = 물건보다 3cm 위
 
 
 def direction(fr):
@@ -48,7 +49,10 @@ def direction(fr):
         return t
     ch = fr.get("chest")
     if ch and ch.get("look", True):   # 가슴 높이를 내려다보는 자세: 실제로 보는 점을 계산
-        fwd, drop = POSTURE[ch.get("posture", "stand")]
+        near = ch.get("near", any(str(it["prop"]).startswith("phone_") for it in ch["items"]))
+        fwd, drop = POSTURE[(ch.get("posture", "stand"), bool(near))]
+        if "fwd" in ch: fwd = ch["fwd"]
+        if "drop" in ch: drop = ch["drop"] - (0.03 if ch.get("look", True) else 0)
         h = [t[0] - fr["pos"][0], t[1] - fr["pos"][1]]; n = math.hypot(*h) or 1
         t = [fr["pos"][0] + h[0] / n * fwd, fr["pos"][1] + h[1] / n * fwd, fr["pos"][2] - drop]
     d = [t[i] - fr["pos"][i] for i in range(3)]

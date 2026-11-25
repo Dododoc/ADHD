@@ -37,6 +37,7 @@
      "look": true
     },
     "hide": [
+     "CAR_bag",
      "CAR_guardrail",
      "CAR_hills",
      "CAR_lamp_",
@@ -74,6 +75,7 @@
      "look": true
     },
     "hide": [
+     "CAR_bag",
      "CAR_guardrail",
      "CAR_hills",
      "CAR_lamp_",
@@ -109,6 +111,7 @@
     ],
     "cart": "none",
     "hide": [
+     "CAR_bag",
      "CAR_guardrail",
      "CAR_hills",
      "CAR_lamp_",
@@ -130,6 +133,7 @@
     ],
     "cart": "none",
     "hide": [
+     "CAR_bag",
      "CAR_guardrail",
      "CAR_hills",
      "CAR_lamp_",
@@ -1374,7 +1378,9 @@
         0
        ]
       }
-     ]
+     ],
+     "fwd": 0.34,
+     "drop": 0.3
     }
    },
    "note": "테이블의 라면 봉지를 집어 가슴 앞으로 들고 뜯기 시작함 (동작 도중에 컷)",
