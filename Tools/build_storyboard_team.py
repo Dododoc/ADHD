@@ -121,6 +121,19 @@ for c in cuts:
         x = dict(x0); x["title"] = TITLE[x["id"]]; x["ref"] = None; _all.append(x)
 cuts = _all
 
+# 좌표 파일에만 있는 변형 컷("after" 값이 있는 컷)을 원래 컷 뒤에 끼워 넣는다
+import json as _json
+_known = {c["id"] for c in cuts}
+_auto = []
+for _sc in ("mart", "camp"):
+    _f = os.path.join(ROOT, "Art", "Blender", "layout", f"{_sc}_cuts.json")
+    if os.path.exists(_f):
+        _auto += [c for c in _json.load(open(_f, encoding="utf-8"))["cuts"] if c["id"] not in _known and c.get("after")]
+for _c in _auto:
+    _i = max(i for i, c in enumerate(cuts) if c["id"] == _c["after"] or c.get("_after") == _c["after"])
+    cuts.insert(_i + 1, {"id": _c["id"], "title": _c.get("title", _c["id"]), "spec": f"{_c['lens']}mm / 변형", "sec": _c.get("sec", 5), "ref": None, "_after": _c["after"]})
+    INFO.setdefault(_c["id"], (_c.get("note", ""), "변형 컷. " + _c.get("diff", "일부만 다름")))
+
 
 def frames(cid):
     out = []

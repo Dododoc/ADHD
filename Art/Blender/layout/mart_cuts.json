@@ -625,7 +625,7 @@
     "cart": "front",
     "held": [
      {
-      "prop": "phone_photo",
+      "prop": "phone_mallow",
       "xyz": [
        0,
        -0.13,
@@ -656,7 +656,7 @@
     "cart": "front",
     "held": [
      {
-      "prop": "phone_photo",
+      "prop": "phone_mallow",
       "xyz": [
        0,
        -0.13,
@@ -673,7 +673,7 @@
      "PROP_phone_back"
     ]
    },
-   "note": "사진을 계속 넘기는 사이 시계만 넘어감 (아무것도 안 담음)"
+   "note": "마시멜로 굽던 사진을 보는 사이 시계만 넘어감 (꼬리 생각 '그때 마시멜로 구워 먹었지')"
   },
   {
    "id": "M5-1",
@@ -836,13 +836,13 @@
      1.6
     ],
     "target": [
-     8.8,
-     4.3,
-     1.25
+     8.4,
+     7.2,
+     1.0
     ],
     "cart": "front_start"
    },
-   "note": "할인 안내판 → 오른쪽 주류 냉장고"
+   "note": "할인 안내판 → 사은품 보냉백 (꼬리 생각 '보냉백 콜라보네?')"
   },
   {
    "id": "M6-2",
@@ -1036,7 +1036,7 @@
     "target": "cart",
     "cart": "front"
    },
-   "note": "친구가 고기를 채움 (M3 · M5)",
+   "note": "쌈 · 고기. 친구가 고기를 채운 뒤(M3 · M5), 또는 M1 · M4의 카트",
    "show": [
     "PROP_cartvar_meat"
    ]
@@ -1123,6 +1123,519 @@
     "cart": "front_start"
    },
    "note": "카트 → 계산대 컨베이어"
+  },
+  {
+   "id": "M1-1m",
+   "lens": 50,
+   "start": {
+    "pos": [
+     -0.6,
+     5.7,
+     1.6
+    ],
+    "target": [
+     -0.6,
+     8.5,
+     1.0
+    ],
+    "cart": {
+     "pos": [
+      -0.5,
+      6.4
+     ],
+     "rot": 0
+    },
+    "held": [
+     {
+      "prop": "phone_memo",
+      "xyz": [
+       0,
+       -0.02,
+       0.36
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     -0.6,
+     5.7,
+     1.6
+    ],
+    "target": [
+     -0.6,
+     8.5,
+     1.0
+    ],
+    "cart": {
+     "pos": [
+      -0.5,
+      6.4
+     ],
+     "rot": 0
+    },
+    "held": [
+     {
+      "prop": "meat_a",
+      "xyz": [
+       -0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       6
+      ]
+     },
+     {
+      "prop": "meat_b",
+      "xyz": [
+       0.13,
+       -0.03,
+       0.78
+      ],
+      "rot": [
+       -25,
+       0,
+       -6
+      ]
+     }
+    ]
+   },
+   "note": "M1-1 앞에 재생. 폰 메모(쌈 ✓ · 고기 ☐ · 음료 ☐)를 들여다본 뒤 고기로",
+   "after": "M1-1",
+   "title": "폰 메모를 다시 봄",
+   "diff": "시작에 폰 메모를 든 화면"
+  },
+  {
+   "id": "M1-3",
+   "lens": 35,
+   "start": {
+    "pos": [
+     -0.6,
+     5.7,
+     1.6
+    ],
+    "target": "cart",
+    "cart": {
+     "pos": [
+      -0.5,
+      6.4
+     ],
+     "rot": 0
+    }
+   },
+   "end": {
+    "pos": [
+     -0.6,
+     5.7,
+     1.6
+    ],
+    "target": "cart",
+    "cart": {
+     "pos": [
+      -0.5,
+      6.4
+     ],
+     "rot": 0
+    }
+   },
+   "note": "M1-2 뒤에 재생. 카트 안에 고기가 두 팩",
+   "after": "M1-2",
+   "title": "고기를 넉넉히 담음",
+   "diff": "카트 속 고기 두 팩",
+   "show": [
+    "PROP_cartvar_meat",
+    "PROP_cartvar_xmeat"
+   ]
+  },
+  {
+   "id": "M3-1s",
+   "lens": 85,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_shop",
+      "xyz": [
+       0,
+       -0.085,
+       0.5
+      ],
+      "rot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_shop",
+      "xyz": [
+       0,
+       -0.01,
+       0.42
+      ],
+      "rot": [
+       -6,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "note": "꼬리 생각 '코팡이 더 싸네'",
+   "after": "M3-1",
+   "title": "폰: 쇼핑 앱",
+   "diff": "폰 화면만 다름"
+  },
+  {
+   "id": "M3-1c",
+   "lens": 85,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_chat",
+      "xyz": [
+       0,
+       -0.085,
+       0.5
+      ],
+      "rot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_chat",
+      "xyz": [
+       0,
+       -0.01,
+       0.42
+      ],
+      "rot": [
+       -6,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "note": "꼬리 생각 '언제 카톡이 이렇게 쌓였지'",
+   "after": "M3-1",
+   "title": "폰: 메신저 목록",
+   "diff": "폰 화면만 다름"
+  },
+  {
+   "id": "M3-1g",
+   "lens": 85,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_group",
+      "xyz": [
+       0,
+       -0.085,
+       0.5
+      ],
+      "rot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_group",
+      "xyz": [
+       0,
+       -0.01,
+       0.42
+      ],
+      "rot": [
+       -6,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "note": "꼬리 생각 '팀플 단톡 답장해야 하는데'",
+   "after": "M3-1",
+   "title": "폰: 단체 대화방",
+   "diff": "폰 화면만 다름"
+  },
+  {
+   "id": "M3-1n",
+   "lens": 85,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_notice",
+      "xyz": [
+       0,
+       -0.085,
+       0.5
+      ],
+      "rot": [
+       -10,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.25
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_notice",
+      "xyz": [
+       0,
+       -0.01,
+       0.42
+      ],
+      "rot": [
+       -6,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "note": "꼬리 생각 '갑자기 웬 공지?'",
+   "after": "M3-1",
+   "title": "폰: 공지 글",
+   "diff": "폰 화면만 다름"
+  },
+  {
+   "id": "M4-1g",
+   "lens": 50,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_grid",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.6
+    ],
+    "target": [
+     0,
+     8,
+     1.2
+    ],
+    "cart": "front",
+    "held": [
+     {
+      "prop": "phone_grid",
+      "xyz": [
+       0,
+       -0.02,
+       0.34
+      ],
+      "rot": [
+       -8,
+       0,
+       0
+      ]
+     }
+    ],
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "note": "꼬리 생각 '그때 사진 찍어놓은 거 있었는데 어딨지'",
+   "after": "M4-1",
+   "title": "폰: 사진첩을 넘김",
+   "diff": "폰 화면만 다름"
+  },
+  {
+   "id": "K2g-1",
+   "lens": 50,
+   "start": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "end": {
+    "pos": [
+     -1.0,
+     -9.0,
+     1.6
+    ],
+    "target": "cart",
+    "cart": "front"
+   },
+   "note": "M3가 계산대에 도착했을 때. 고기가 없어 친구가 '야 고기는??'",
+   "show": [
+    "PROP_cartvar_drink"
+   ],
+   "after": "K2a-1",
+   "title": "카트: 쌈 · 음료 (M3 도착 시)",
+   "diff": "카트 물건만 다름"
   }
  ]
 }
