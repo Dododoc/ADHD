@@ -6,7 +6,7 @@
 | 최종 시나리오 정리, 연결 표, 꼬리 생각별 설계, 시작 장면 | `SCENARIO_FINAL_REVIEW.md` | 직접 씀 |
 | 분기 데이터 (초기 생각 → 꼬리 생각 → 결과 → 컷 → 엔딩) | `Assets/_Project/Data/flow.json` | `python Tools/build_flow.py` |
 | 컷별 1인칭 구도 (팀 전달용) | `storyboard_view.html` | `python Tools/build_storyboard_team.py` |
-| 클릭해서 넘겨 보는 콘티 | `conti_play.html` | `python Tools/build_conti_play.py` |
+| 클릭해서 넘겨 보는 콘티 (직접 넘기기 · 자막 · 추천 경로) | `conti_play.html` | `python Tools/build_conti_play.py` |
 | 컷 카메라 좌표 | `Art/Blender/layout/mart_cuts.json`, `camp_cuts.json` | 직접 고침 → Blender에서 `Tools/blender_cut_frames.py` |
 | 프레임 연결 검사 | — | `python Tools/check_frame_chain.py` |
 | 결정 기록 | `DESIGN_LOG.md` | 결정이 바뀌면 먼저 적음 |

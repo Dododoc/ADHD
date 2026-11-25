@@ -30,6 +30,11 @@ def b64(cid, which):
 
 
 frames = {cid: [b64(cid, "start"), b64(cid, "end")] for cid in sorted(used)}
+subs = {}
+for sc in ("mart", "camp"):
+    for c in json.load(open(os.path.join(ROOT, "Art", "Blender", "layout", f"{sc}_cuts.json"), encoding="utf-8"))["cuts"]:
+        t = c.get("title") or c.get("note", "").split(". ")[0].split(" (")[0]
+        subs[c["id"]] = t[:46]
 
 HTML = r"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>클릭 콘티</title><style>
@@ -42,36 +47,40 @@ button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var
 button:hover{border-color:var(--accent)}button.ini{border-color:var(--blue);color:var(--blue)}button.tail{border-color:var(--green);color:var(--green)}button.back{color:var(--sub)}
 #stage{position:relative;background:#000;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;aspect-ratio:16/9}
 #stage img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .5s}#stage.dim img{filter:brightness(.35) saturate(.4)}
+#sub{position:absolute;left:0;right:0;bottom:5%;text-align:center;padding:0 16px}#sub span{background:rgba(0,0,0,.72);color:#fff;font-size:17px;padding:5px 12px;border-radius:6px;line-height:1.9}
 #fall{position:absolute;left:0;right:0;top:8%;text-align:center;font-weight:700;font-size:18px;color:var(--accent);text-shadow:0 2px 8px #000;padding:0 12px}
 #cap{display:flex;gap:10px;align-items:baseline;padding:10px 2px;min-height:52px}#cid{font-family:Consolas,monospace;color:var(--accent);font-weight:700;white-space:nowrap}#note{color:var(--sub);font-size:14px}
 #bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}#log{margin-top:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--sub);white-space:pre-line}
 label{font-size:13px;color:var(--sub)}
 </style></head><body><main>
-<h1>클릭 콘티</h1><p class="lead">초기 생각을 클릭하면 그쪽으로 다가가고, 그 자리에서 이어지는 생각을 클릭하면 결과로 넘어감 (전시에서는 바라보기). 화면은 구도 확인용 임시 그림임.</p>
-<div id="upper"></div><div id="stage"><img id="img" alt=""><div id="fall"></div></div>
+<h1>클릭 콘티</h1><p class="lead">→ 키나 "다음"으로 한 장씩 넘기며 흐름을 봄. 고르기 귀찮으면 "추천 경로 바로 보기". 초기 생각을 클릭하면 그쪽으로 다가가고, 그 자리에서 이어지는 생각을 클릭하면 결과로 넘어감 (전시에서는 바라보기). 화면은 구도 확인용 임시 그림임.</p>
+<div id="upper"></div><div id="stage"><img id="img" alt=""><div id="fall"></div><div id="sub"></div></div>
 <div id="cap"><span id="cid"></span><span id="note"></span></div>
-<div id="bar"><button id="skip">다음 컷 ▶</button><button id="restart">처음부터</button><label>속도 <select id="speed"><option value="1.6">느리게</option><option value="1" selected>보통</option><option value="0.5">빠르게</option></select></label></div>
+<div id="bar"><label>넘기기 <select id="mode"><option value="manual" selected>직접 (← → 키)</option><option value="auto">자동</option></select></label><button id="prev">◀ 이전</button><button id="skip">다음 ▶</button><button id="restart">처음부터</button><button id="route">추천 경로 바로 보기 (M3 → C4 → E4)</button><label>속도 <select id="speed"><option value="1.6">느리게</option><option value="1" selected>보통</option><option value="0.5">빠르게</option></select></label></div>
 <div id="log"></div>
 <script>
-const FLOW = __FLOW__, FR = __FRAMES__, NOTE = __NOTES__;
+const FLOW = __FLOW__, FR = __FRAMES__, NOTE = __NOTES__, SUB = __SUBS__;
+let hist = [], auto = null;
 const $ = id => document.getElementById(id);
 let timer = null, queue = [], after = null, picked = {}, log = [];
 function speed(){ return parseFloat($('speed').value); }
-function show(cid, which){ $('img').src = 'data:image/jpeg;base64,' + FR[cid][which]; $('cid').textContent = cid; $('note').textContent = NOTE[cid] || ''; }
+function show(cid, which){ $('img').src = 'data:image/jpeg;base64,' + FR[cid][which]; $('cid').textContent = cid + (which ? ' 끝' : ' 시작'); $('note').textContent = NOTE[cid] || ''; $('sub').innerHTML = SUB[cid] ? '<span>' + SUB[cid] + '</span>' : ''; }
+function manual(){ return $('mode').value === 'manual'; }
 function say(t){ log.push(t); $('log').textContent = log.join('\n'); }
 function upper(html){ $('upper').innerHTML = html; }
 function stop(){ if (timer) { clearTimeout(timer); timer = null; } }
 // 컷 여러 개를 순서대로: 시작 화면 → 끝 화면 → 다음 컷
 function play(clips, then){ stop(); queue = clips.map(c => [c, 0]).flatMap(x => [[x[0], 0], [x[0], 1]]); after = then; $('stage').classList.remove('dim'); upper('<span class="hint">영상 재생 중 · ' + clips.join(' → ') + '</span>'); step(); }
-function step(){ stop(); if (!queue.length) { const f = after; after = null; if (f) f(); return; } const [cid, w] = queue.shift(); show(cid, w); timer = setTimeout(() => { $('fall').textContent = ''; step(); }, (w ? 1500 : 1000) * speed()); }
-function nextCut(){ if (queue.length) { if (queue[0][1] === 1) queue.shift(); step(); } }
+function step(){ stop(); if (!queue.length) { const f = after; after = null; if (f) f(); return; } const it = queue.shift(); hist.push(it); show(it[0], it[1]); if (!manual()) timer = setTimeout(() => { $('fall').textContent = ''; step(); }, (it[1] ? 1500 : 1000) * speed()); }
+function nextCut(){ $('fall').textContent = ''; if (manual()) { if (queue.length || after) step(); } else if (queue.length) { if (queue[0][1] === 1) queue.shift(); step(); } }
+function prevCut(){ if (hist.length < 2) return; stop(); queue.unshift(hist.pop()); const it = hist[hist.length - 1]; show(it[0], it[1]); }
 // 생각 고르기: 초기 생각 → 꼬리 생각
 function think(scene, then){ stop(); const S = FLOW[scene]; show(S.hub, 1); $('stage').classList.add('dim');
   upper('<span class="hint">화면이 멈춤. 초기 생각 하나를 고름 (파랑)</span>' + S.initial.map((x, i) => '<button class="ini" data-i="' + i + '">' + x.text + '</button>').join(''));
   $('upper').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.i === undefined) return; const x = S.initial[+b.dataset.i]; $('upper').onclick = null; $('fall').textContent = x.text; say((scene === 'mart' ? '마트' : '캠핑장') + ' 초기 생각: "' + x.text + '"');
     play(x.approach, () => { $('stage').classList.add('dim'); upper('<span class="hint">그 자리에서 멈춤. 이어지는 생각 하나를 고름 (연두)</span>' + x.tails.map(k => '<button class="tail" data-k="' + k + '">' + S.tails[k].text + '</button>').join(''));
       $('upper').onclick = e2 => { const b2 = e2.target.closest('button'); if (!b2 || !b2.dataset.k) return; const t = S.tails[b2.dataset.k]; $('upper').onclick = null; $('fall').textContent = t.text; then(t, x.approach); }; }); }; }
-function start(){ stop(); log = []; picked = {}; $('log').textContent = ''; $('fall').textContent = ''; $('img').removeAttribute('src'); $('cid').textContent = ''; $('note').textContent = '시작 장면: 연습 생각을 골라 조작법을 익힘'; $('stage').classList.add('dim');
+function start(){ stop(); log = []; hist = []; queue = []; after = null; picked = {}; $('log').textContent = ''; $('fall').textContent = ''; $('img').removeAttribute('src'); $('cid').textContent = ''; $('note').textContent = '시작 장면: 연습 생각을 골라 조작법을 익힘'; $('stage').classList.add('dim');
   const T = FLOW.tutorial;
   upper('<span class="hint">연습 · 생각을 클릭</span><button class="ini" id="t1">' + T.initial + '</button>');
   $('upper').onclick = e => { const b = e.target.closest('button'); if (!b) return;
@@ -85,10 +94,16 @@ function ending(){ const M = FLOW.mart.results[picked.m.result], C = FLOW.camp.r
   let clips = E.clips; if (M.extra === '맥주' && E['맥주']) clips = E['맥주']; else if (M.type === '빠뜨림' && M.drink && E.drink) clips = E.drink;
   say('엔딩: ' + C.family + ' × ' + M.type + '형 → ' + id + ' "' + E.name + '"');
   play(clips, () => { upper('<span class="hint">끝 · ' + id + ' "' + E.name + '"</span><button id="again">다른 생각으로 다시</button>'); $('upper').onclick = e => { if (e.target.id === 'again') start(); }; }); }
-$('skip').onclick = nextCut; $('restart').onclick = start; start();
+$('skip').onclick = nextCut; $('prev').onclick = prevCut; $('restart').onclick = () => { auto = null; start(); };
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nextCut(); else if (e.key === 'ArrowLeft') prevCut(); });
+// 추천 경로: 생각을 대신 골라 줌 (첫 제작 경로 M3 → C4 → E4)
+function pick(match){ const btn = [...document.querySelectorAll('#upper button')].find(b => b.textContent.includes(match)); if (btn) btn.click(); return !!btn; }
+$('route').onclick = () => { auto = ['드디어', '맞다, 급하게', '(진동)', '카톡이 이렇게', '연기 엄청', '별 많다']; start(); tick(); };
+function tick(){ if (!auto || !auto.length) return; if (pick(auto[0])) auto.shift(); setTimeout(tick, 120); }
+start();
 </script></main></body></html>"""
 
-page = HTML.replace("__FLOW__", json.dumps(flow, ensure_ascii=False)).replace("__FRAMES__", json.dumps(frames)).replace("__NOTES__", json.dumps(notes, ensure_ascii=False))
+page = HTML.replace("__FLOW__", json.dumps(flow, ensure_ascii=False)).replace("__FRAMES__", json.dumps(frames)).replace("__NOTES__", json.dumps(notes, ensure_ascii=False)).replace("__SUBS__", json.dumps(subs, ensure_ascii=False))
 out = os.path.join(ROOT, "Docs", "conti_play.html")
 open(out, "w", encoding="utf-8").write(page)
 print(len(frames), "cuts,", round(os.path.getsize(out) / 1e6, 2), "MB")
