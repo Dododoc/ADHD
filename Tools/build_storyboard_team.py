@@ -15,7 +15,7 @@ e = html.escape
 
 # 컷별 (내용, 원본에서 바뀐 점). 바뀐 점이 없으면 빈 문자열
 INFO = {
- "S0-1": ("통로를 보다가 손에 든 폰 메모로 시선을 내림", "폰을 손에 든 위치에 배치함. 손은 이미지 생성 때 프롬프트로 넣음. 메모는 체크리스트(쌈 ✓ · 고기 ☐ · 음료 ☐)"),
+ "S0-1": ("통로를 보다가 손에 든 폰 메모를 잠깐 확인함", "시작 장면(O-3)에서 메모를 이미 봤으니 짧게 줄임. 폰은 손에 든 위치에 배치함. 메모는 쌈 ✓ · 고기 ☐ · 음료 ☐"),
  "S0-2": ("폰에서 고개를 들어 오른쪽을 잠깐 봤다가 정면으로", "친구 소매 삭제, 목소리만. 이 뒤에 폰을 카트 안에 뒤집어 둠"),
  "S1-1": ("카트를 밀고 허브 지점까지 전진", "자동문·손님 실루엣 삭제"),
  "S1-2": ("친구가 다른 진열대로 감", "삭제. S0-2와 내용이 같음"),
@@ -82,6 +82,7 @@ DROPPED = {"S1-2", "C0-3", "K2c-1", "C6-1"}
 TITLE = {"M2-1b": "라면을 한 입 먹어 봄", "M5-3": "고양이 인형을 발견함", "C2b-1": "웃음소리 쪽을 봄", "E5-1": "브레이크 고장 — 추가 물건에 꽂힘", "E5-2": "바로 뜯고 올림", "E3-1": "다음, 다음! — 이야기가 시작됨", "E3-2": "화제가 계속 넘어감", "K3-2": "차창 밖으로 시간이 흐름", "C1b-1": "장작 더미에 시선이 감", "C1c-1": "옆 사이트 가족을 봄", "C6a-1": "친구들 눈치를 살핌", "C6b-1": "장 본 봉지를 들고 민수에게", "C6c-1": "스피커를 찾으러 감", "T-3": "친구 반응 — 키친타월 좀 갖다줘"}
 EXTRA = {"M2-1": [{"id": "M2-1b", "spec": "50mm / STATIC → 컵을 들어 올림", "sec": 5}], "M5-2": [{"id": "M5-3", "spec": "50mm / STATIC → 인형을 듦", "sec": 5}], "C2-1": [{"id": "C2b-1", "spec": "24mm / PAN LEFT", "sec": 9}], "K3-1": [{"id": "K3-2", "spec": "35mm / TILT UP → HOLD", "sec": 5}], "C1-1": [{"id": "C1b-1", "spec": "35mm / SLOW PAN", "sec": 9}, {"id": "C1c-1", "spec": "35mm / SLOW PAN", "sec": 9}], "C6-1": [{"id": "C6a-1", "spec": "35mm / PAN LEFT", "sec": 9}, {"id": "C6b-1", "spec": "35mm / STAND UP → WALK", "sec": 9}, {"id": "C6c-1", "spec": "35mm / STAND UP → WALK", "sec": 9}], "T-2": [{"id": "T-3", "spec": "35mm / PAN LEFT", "sec": 6}]}
 GROUPS = [
+ ("O", "0. 시작 장면", "공통", "타이틀(O-1) → 연습 생각(O-2): 위 화면에 '드디어 캠핑 가는 날이네' 하나만 뜸. 바라보면 '맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지...'가 피어나고, 그걸 바라보면 아래로 떨어지며 O-3이 시작됨. 실패 없는 연습이자 오늘의 전제"),
  ("S", "1. 시작", "공통", "마트 안. 목록 확인 → 친구와 헤어짐 → 허브까지 이동"),
  ("M", "2. 마트 결과", "6개 중 1개 재생", "관객이 고른 생각에 따라 2컷짜리 결과 하나"),
  ("K", "3. 마트 → 캠핑장", "공통", "친구 전화 → 계산대 → 캠핑장 도착. K2a~d는 해당하는 하나만"),
@@ -129,6 +130,10 @@ for _sc in ("mart", "camp"):
     _f = os.path.join(ROOT, "Art", "Blender", "layout", f"{_sc}_cuts.json")
     if os.path.exists(_f):
         _auto += [c for c in _json.load(open(_f, encoding="utf-8"))["cuts"] if c["id"] not in _known and c.get("after")]
+_open = [c for c in _json.load(open(os.path.join(ROOT, "Art", "Blender", "layout", "camp_cuts.json"), encoding="utf-8"))["cuts"] if c["id"].startswith("O-")]
+for _c in reversed(_open):
+    cuts.insert(0, {"id": _c["id"], "title": _c.get("title", _c["id"]), "spec": f"{_c['lens']}mm / 조수석 고정", "sec": _c.get("sec", 5), "ref": None})
+    INFO.setdefault(_c["id"], (_c.get("note", ""), "새 컷. 전시 시작 장면"))
 for _c in _auto:
     _i = max(i for i, c in enumerate(cuts) if c["id"] == _c["after"] or c.get("_after") == _c["after"])
     cuts.insert(_i + 1, {"id": _c["id"], "title": _c.get("title", _c["id"]), "spec": f"{_c['lens']}mm / 변형", "sec": _c.get("sec", 5), "ref": None, "_after": _c["after"]})
@@ -256,7 +261,7 @@ details{{margin-top:8px;font-size:13px;color:var(--sub)}}details img.ref{{width:
 <li>이야기 순서나 대사에 대한 의견은 따로 "스토리"라고 적어 구분함</li>
 <li>모은 의견은 한 번에 반영함. 반영 후 이 페이지가 새 화면으로 바뀜</li>
 </ul></div>
-<ol class="flow"><li><a href="#S0-1">1 시작</a></li><li class="p">생각 고르기</li><li><a href="#M1-1">2 마트 결과</a></li><li><a href="#K0-1">3 캠핑장으로</a></li><li><a href="#C0-1">4 굽기 시작</a></li><li class="p">생각 고르기</li><li><a href="#C1-1">5 캠핑 결과</a></li><li><a href="#T-1">6 탄 고기</a></li><li><a href="#E1-1">7 엔딩</a></li></ol>
+<ol class="flow"><li><a href="#O-3">0 시작 장면</a></li><li><a href="#S0-1">1 시작</a></li><li class="p">생각 고르기</li><li><a href="#M1-1">2 마트 결과</a></li><li><a href="#K0-1">3 캠핑장으로</a></li><li><a href="#C0-1">4 굽기 시작</a></li><li class="p">생각 고르기</li><li><a href="#C1-1">5 캠핑 결과</a></li><li><a href="#T-1">6 탄 고기</a></li><li><a href="#E1-1">7 엔딩</a></li></ol>
 {''.join(parts)}
 </main></body></html>"""
 out = os.path.join(ROOT, "Docs", "storyboard_view.html")
