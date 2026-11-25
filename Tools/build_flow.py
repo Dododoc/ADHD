@@ -75,6 +75,20 @@ CAMP_INITIAL = [
  ("테이블 세팅해놓으니까 캠핑 기분 나네", ["c_pop", "c_table", "c_angry", "c_minsu", "c_speaker"]),
  ("인생 힘들다", ["c_grad", "c_future", "c_tomorrow", "c_pop", "c_angry"]),
 ]
+# 두 단계 구조: 초기 생각 → 다가가는 컷(approach) → 그 자리에서 꼬리 생각 → 결과 컷
+APPROACH = {
+ "일단 고기 담으러 가볼까": ["MA-1"], "아까 사려던 게 뭐였더라 (폰 메모)": ["MA-2"], "저기 ○○ 세일 행사하네? [설문S1]": ["MA-3"],
+ "와 라면 시식코너다 하나만 먹고 갈까": ["M2-1"], "(진동) 뭐지 연락왔나": ["MA-5"], "아까 주차장에서 본 고양이 사진...": ["MA-6"],
+ "오 레고 코너다": ["M5-1"], "지난번 캠핑 진짜 재밌었는데": ["MA-8"], "[설문S3] 어? ○○다!": ["M6-1"],
+ "날씨가 좋아서 그런가 다른 가족들도 많이 왔네": ["C1c-1"], "타닥타닥 불 소리 좋다": ["C1-1"], "연기 엄청 나오네.. (하늘로 시선 이동)": ["C4-1"],
+ "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?": ["CA-4"], "노래 좀 틀까?": ["CA-5"], "테이블 세팅해놓으니까 캠핑 기분 나네": ["CA-6"], "인생 힘들다": ["CA-7"],
+}
+# 다가가는 컷으로도 쓰이는 결과 컷은 뒤에 이어질 컷을 붙인다 (다가가는 컷에서 이미 본 컷은 결과에서 건너뜀)
+CAMP_TAILS["c_family"] = (CAMP_TAILS["c_family"][0], "C1", ["C1c-1", "C1c-2"])
+CAMP_TAILS["c_warm"] = (CAMP_TAILS["c_warm"][0], "C1", ["C1-1", "C3-1"])
+for _k in ("c_tomorrow", "c_star", "c_space"):
+    CAMP_TAILS[_k] = (CAMP_TAILS[_k][0], "C4", ["C4-1", "C4-2"])
+
 MART_RESULTS = {  # 유형: 빠뜨림 = 추가 물건 없음 / 더함 = 추가 물건 있음. cart = 계산대 카트 컷
  "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2a-1"]},
  "M2": {"name": "시식 · 라면", "type": "더함", "meat": True, "drink": True, "extra": "라면", "cart": ["K2b-1"]},
@@ -107,12 +121,12 @@ SEQ = {
 
 def build():
     flow = {
-        "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것",
+        "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 꼬리 생각의 clips 중 approach에 없는 컷",
         "tutorial": {"initial": "드디어 캠핑 가는 날이네", "tail": "맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지..."},
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [{"text": t, "tails": ts} for t, ts in MART_INITIAL],
+        "mart": {"hub": "S1-3", "initial": [{"text": t, "approach": APPROACH[t], "tails": ts} for t, ts in MART_INITIAL],
                  "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
-        "camp": {"hub": "C0-2", "initial": [{"text": t, "tails": ts} for t, ts in CAMP_INITIAL],
+        "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "tails": ts} for t, ts in CAMP_INITIAL],
                  "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
         "ending_rule": ENDING_RULE, "endings": ENDINGS,
     }
@@ -133,7 +147,9 @@ def check(flow):
             if t["result"] not in flow[sc]["results"]: problems.append(f"{k}: 결과 {t['result']} 없음")
         linked = set()
         for ini in flow[sc]["initial"]:
+            used.update(ini["approach"])
             for k in ini["tails"]:
+                if k in tails and not [c for c in tails[k]["clips"] if c not in ini["approach"]]: problems.append(f"{k}: 다가가는 컷을 빼면 결과 컷이 없음")
                 linked.add(k)
                 if k not in tails: problems.append(f"초기 생각 '{ini['text'][:10]}': 꼬리 생각 {k} 없음")
         for k in tails:

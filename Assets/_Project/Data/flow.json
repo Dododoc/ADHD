@@ -1,5 +1,5 @@
 {
- "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것",
+ "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 꼬리 생각의 clips 중 approach에 없는 컷",
  "tutorial": {
   "initial": "드디어 캠핑 가는 날이네",
   "tail": "맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지..."
@@ -36,6 +36,9 @@
   "initial": [
    {
     "text": "일단 고기 담으러 가볼까",
+    "approach": [
+     "MA-1"
+    ],
     "tails": [
      "m_color",
      "m_howmuch",
@@ -47,6 +50,9 @@
    },
    {
     "text": "아까 사려던 게 뭐였더라 (폰 메모)",
+    "approach": [
+     "MA-2"
+    ],
     "tails": [
      "m_howmuch",
      "m_list",
@@ -57,6 +63,9 @@
    },
    {
     "text": "저기 ○○ 세일 행사하네? [설문S1]",
+    "approach": [
+     "MA-3"
+    ],
     "tails": [
      "m_smell",
      "m_taste",
@@ -66,6 +75,9 @@
    },
    {
     "text": "와 라면 시식코너다 하나만 먹고 갈까",
+    "approach": [
+     "M2-1"
+    ],
     "tails": [
      "m_smell",
      "m_taste",
@@ -75,6 +87,9 @@
    },
    {
     "text": "(진동) 뭐지 연락왔나",
+    "approach": [
+     "MA-5"
+    ],
     "tails": [
      "m_katalk",
      "m_homework",
@@ -85,6 +100,9 @@
    },
    {
     "text": "아까 주차장에서 본 고양이 사진...",
+    "approach": [
+     "MA-6"
+    ],
     "tails": [
      "m_where",
      "m_longtime",
@@ -95,6 +113,9 @@
    },
    {
     "text": "오 레고 코너다",
+    "approach": [
+     "M5-1"
+    ],
     "tails": [
      "m_pricey",
      "m_kids",
@@ -105,6 +126,9 @@
    },
    {
     "text": "지난번 캠핑 진짜 재밌었는데",
+    "approach": [
+     "MA-8"
+    ],
     "tails": [
      "m_mallow",
      "m_where",
@@ -114,6 +138,9 @@
    },
    {
     "text": "[설문S3] 어? ○○다!",
+    "approach": [
+     "M6-1"
+    ],
     "tails": [
      "m_bag",
      "m_dmart",
@@ -385,6 +412,9 @@
   "initial": [
    {
     "text": "날씨가 좋아서 그런가 다른 가족들도 많이 왔네",
+    "approach": [
+     "C1c-1"
+    ],
     "tails": [
      "c_warm",
      "c_family",
@@ -395,6 +425,9 @@
    },
    {
     "text": "타닥타닥 불 소리 좋다",
+    "approach": [
+     "C1-1"
+    ],
     "tails": [
      "c_warm",
      "c_wood",
@@ -406,6 +439,9 @@
    },
    {
     "text": "연기 엄청 나오네.. (하늘로 시선 이동)",
+    "approach": [
+     "C4-1"
+    ],
     "tails": [
      "c_grad",
      "c_future",
@@ -416,6 +452,9 @@
    },
    {
     "text": "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?",
+    "approach": [
+     "CA-4"
+    ],
     "tails": [
      "c_grad",
      "c_webtoon",
@@ -426,6 +465,9 @@
    },
    {
     "text": "노래 좀 틀까?",
+    "approach": [
+     "CA-5"
+    ],
     "tails": [
      "c_webtoon",
      "c_pop",
@@ -436,6 +478,9 @@
    },
    {
     "text": "테이블 세팅해놓으니까 캠핑 기분 나네",
+    "approach": [
+     "CA-6"
+    ],
     "tails": [
      "c_pop",
      "c_table",
@@ -446,6 +491,9 @@
    },
    {
     "text": "인생 힘들다",
+    "approach": [
+     "CA-7"
+    ],
     "tails": [
      "c_grad",
      "c_future",
@@ -460,7 +508,8 @@
     "text": "따뜻하다. 얼굴 탈 것 같기도 하고?",
     "result": "C1",
     "clips": [
-     "C1-1"
+     "C1-1",
+     "C3-1"
     ]
    },
    "c_wood": {
@@ -474,7 +523,8 @@
     "text": "우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?",
     "result": "C1",
     "clips": [
-     "C1c-1"
+     "C1c-1",
+     "C1c-2"
     ]
    },
    "c_grad": {
@@ -523,21 +573,24 @@
     "text": "내일 해야 하는 게 뭐였더라..",
     "result": "C4",
     "clips": [
-     "C4-1"
+     "C4-1",
+     "C4-2"
     ]
    },
    "c_star": {
     "text": "아 별 많다. 저 별자리 이름이 뭐지",
     "result": "C4",
     "clips": [
-     "C4-1"
+     "C4-1",
+     "C4-2"
     ]
    },
    "c_space": {
     "text": "우주는 끝이 있을까",
     "result": "C4",
     "clips": [
-     "C4-1"
+     "C4-1",
+     "C4-2"
     ]
    },
    "c_pop": {
