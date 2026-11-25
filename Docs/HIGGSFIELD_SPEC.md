@@ -89,6 +89,37 @@ One shopper, seen from behind and drawn in the same flat illustration style, wal
 
 ---
 
+## 시험 2회차 (11/25 결정): B 방식 한 컷 — S1-1
+
+**순서가 바뀜**: 색 입힌 렌더(B)를 한 컷만 먼저 뽑아 보고, 별로면 바로 A(회색 렌더 → 이미지에 비주얼 → 영상)로 간다. 위의 1회차(M1 접근)는 하지 않아도 된다.
+담당: 성민수 (Higgsfield 유료 계정).
+
+| 항목 | 값 |
+| --- | --- |
+| 컷 | S1-1. 카트를 밀고 통로를 걸어 허브 지점에서 멈춤 (약 6m) |
+| 시작 프레임 | `Art/Renders/mart/hf_test/S1-1_start_toon.png` (1280×720) |
+| 끝 프레임 | `Art/Renders/mart/hf_test/S1-1_end_toon.png` (= 허브 화면) |
+| 길이 | 5초 (가능하면 7초) |
+| 모델 | 시작·끝 프레임을 둘 다 넣을 수 있는 모델. 고른 이름을 SHOT_LOG에 적기 |
+| 저장 | `Art/Video/test/S1-1_B_v01.mp4` |
+
+영상 프롬프트:
+```
+First-person view. I push a shopping cart forward down a supermarket aisle and walk about six meters, then slow down and stop at the open area in front of the butcher counter. Natural human walking: subtle head bob, steady gaze ahead, smooth start and a gentle stop. The cart stays in front of me at the bottom of the frame. The grey mannequin figures stand still.
+```
++ 공통 규칙의 스타일 고정 문장.
+
+확인할 점 (○ / △ / ×):
+1. 마지막 프레임이 끝 프레임(허브 화면)과 같은가 — 여기서 화면이 멈추고 생각 고르기가 시작됨
+2. 양옆 선반의 상품, 시계 숫자(15:02), 1+1 표지, 카트 철망이 일그러지거나 깜빡이지 않는가
+3. 평면 색이 유지되는가 (그라데이션·질감·새 그림자가 생기지 않는가)
+4. 걷는 느낌이 사람 같은가
+5. 회색 마네킹이 멋대로 움직이거나 모양이 바뀌지 않는가
+
+1~3 중 하나라도 ×면 B는 접고 A로 간다. 4만 아쉬우면 프롬프트를 고쳐 한 번 더.
+
+---
+
 ## 컷 명세 양식 (시험 뒤 본 제작에서 사용)
 
 ```
