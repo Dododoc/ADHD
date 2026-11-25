@@ -162,6 +162,23 @@ for _sc in ("mart", "camp"):
             LENS[_c["id"]] = f"{_c['lens']}mm · "
 
 
+KIND = {}
+for _sc in ("mart", "camp"):
+    _f = os.path.join(ROOT, "Art", "Blender", "layout", f"{_sc}_cuts.json")
+    if os.path.exists(_f):
+        for _c in json.load(open(_f, encoding="utf-8"))["cuts"]:
+            if _c.get("kind"): KIND[_c["id"]] = (_c["kind"], _c["level"], _c.get("how", ""))
+KLABEL = {"video": "영상", "insert": "근접 이미지", "phone": "폰 화면"}
+
+
+def kindtag(cid):
+    k = KIND.get(cid)
+    if not k:
+        return ""
+    lv = {"쉬움": "easy", "보통": "mid", "어려움": "hard"}[k[1]]
+    return f'<span class="b k-{lv}" title="{e(k[2])}">{KLABEL[k[0]]} · {k[1]}</span>'
+
+
 def link(cid):
     """다음 컷과의 연결 (Tools/check_frame_chain.py 결과)."""
     r = CHAIN.get(cid)
@@ -186,8 +203,8 @@ def card(c):
     chg = f'<p class="chg"><b>바뀐 점</b> {e(change)}</p>' if change else ""
     ref = f'<details><summary>원본 참고 그림</summary><img class="ref" src="data:image/jpeg;base64,{c["ref"]}" alt=""></details>' if c.get("ref") and cid not in TITLE else ""
     return f"""<article class="card{' dropped' if dropped else ''}" id="{cid}">{pics}
-<div class="body"><div class="meta"><span class="cid">{cid}</span>{badge}<span>{c['sec']}초</span><span>{LENS.get(cid, '')}{e(c['spec'].split(' / ')[-1])}</span></div>
-<h4>{e(c['title'])}</h4><p>{e(what)}</p>{chg}{'' if dropped else link(cid)}
+<div class="body"><div class="meta"><span class="cid">{cid}</span>{badge}{kindtag(cid)}<span>{c['sec']}초</span><span>{LENS.get(cid, '')}{e(c['spec'].split(' / ')[-1])}</span></div>
+<h4>{e(c['title'])}</h4><p>{e(what)}</p>{chg}{'' if dropped else link(cid)}{'' if dropped or not KIND.get(cid) or KIND[cid][1] == '쉬움' else '<p class="how">만드는 법: ' + e(KIND[cid][2]) + '</p>'}
 {ref}</div></article>"""
 
 
@@ -227,6 +244,7 @@ section{{margin-top:40px}}section>header{{display:flex;flex-wrap:wrap;align-item
 .body{{padding:10px 14px 12px}}.meta{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--sub)}}.cid{{font-weight:700;color:var(--accent);font-family:Consolas,monospace}}
 .b{{font-size:12px;font-weight:600;border-radius:4px;padding:0 6px;border:1px solid currentColor}}.b.chg{{color:var(--chg)}}.b.drop{{color:var(--drop)}}.b.keep{{color:var(--keep)}}
 p.chg{{font-size:14px;border-left:3px solid var(--chg);padding:2px 0 2px 9px;margin-top:8px}}p.chg b{{color:var(--chg);margin-right:6px}}.dropped p.chg{{border-color:var(--drop)}}.dropped p.chg b{{color:var(--drop)}}
+.b.k-easy{{color:#6fae7f}}.b.k-mid{{color:#c9a24a}}.b.k-hard{{color:#d9645a}}.how{{font-size:13px;color:var(--sub);margin-top:4px}}
 .link{{font-size:13px;color:var(--sub);margin-top:6px}}.link.ok{{color:var(--accent)}}.link.bad{{color:var(--drop)}}
 details{{margin-top:8px;font-size:13px;color:var(--sub)}}details img.ref{{width:100%;max-width:260px;border-radius:6px;margin-top:6px;display:block}}
 .pause{{margin:24px 0 0;padding:12px 16px;border:2px dashed var(--accent);border-radius:12px}}.pause b{{color:var(--accent);margin-right:8px}}
@@ -244,6 +262,9 @@ details{{margin-top:8px;font-size:13px;color:var(--sub)}}details img.ref{{width:
 <li>최종 시나리오(11/25) 반영 중: 담당 물건은 고기 · 쌈 · 음료, 시식과 M2는 라면, M4는 아무것도 안 담음. 마트 쪽은 반영됨</li>
 <li>엔딩은 캠핑 결과의 계열 × 마트 추가 물건 유무로 정해짐: 부주의(C1 · C3) → E1 / E2, 과잉행동(C2 · C4) → E4 / E3, 충동(C5 · C6) → E6 / E5 (앞이 추가 물건 없음, 뒤가 라면 · 맥주)</li>
 <li>두 단계 구조: 허브에서 초기 생각을 고름 → 다가가는 컷 → 그 자리에서 꼬리 생각을 고름 → 결과 컷</li>
+<li>카드의 배지: 만드는 방식(영상 / 근접 이미지 / 폰 화면)과 난이도(쉬움 / 보통 / 어려움). 보통 · 어려움 컷은 만드는 법을 적어 둠</li>
+<li>폰 화면: 폰을 드는 영상(장면마다 하나) → 엄지가 가장자리에 걸친 폰 근접 이미지 → 화면 내용은 Unity가 그림. 넘김은 화면 내용이 움직이고, 누를 때만 엄지가 움직임</li>
+<li>손 동작은 건너뛰지 않고 동작 도중에 컷을 바꿈 (예: 컵이 올라오다 컷 → 컵이 내려가며 '맛있네')</li>
 <li>원칙: 고른 생각이 성립하는 순간(보는 것, 먹는 것, 폰 화면)이 결과 영상 안에 반드시 들어 있어야 함</li>
 <li>꼬리 생각에 따라 행동이 갈리는 결과는 나눔: C1(불 / 장작 / 옆 사이트), C6(눈치 / 봉지 / 스피커). 탄 고기 뒤에 친구 반응 컷(T-3) 추가</li>
 <li>엔딩 5는 '한 군데만 더'(설거지)로 교체함 (E5-1~3). K3-1 뒤에 차창 컷(K3-2) 추가함</li>
