@@ -85,6 +85,7 @@ def flow_chains():
             ap = ini["approach"]; out.append(["HUB:" + sc] + ap)
             for k in ini["tails"]:
                 rest = [c for c in flow[sc]["tails"][k]["clips"] if c not in ap]
+                if ini.get("return") and rest and rest[0] in flow.get("hub_start", []): rest = [ini["return"]] + rest
                 out.append([ap[-1]] + rest + (["K0-1"] if sc == "mart" else ["T-1"]))
     return out
 

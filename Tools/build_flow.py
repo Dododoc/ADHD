@@ -13,7 +13,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MART_TAILS = {
  "m_color": ("와 이거 때깔 좋다", "M1", ["M1-1", "M1-2"]),
  "m_howmuch": ("삼겹살 몇 근, 목살 몇 근?", "M1", ["M1-1", "M1-2"]),
- "m_list": ("잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "M1", ["M1-1m", "M1-1", "M1-2"]),
+ "m_list": ("잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "M1", ["M1-1m", "M1-1mr", "M1-1", "M1-2"]),
  "m_plenty": ("저번에 고기 좀 부족했으니까 넉넉히 담자", "M1", ["M1-1", "M1-2", "M1-3"]),
  "m_smell": ("아 라면냄새 장난 아니다", "M2", ["M2-1", "M2-1b", "M2-1c", "M2-2"]),
  "m_taste": ("이쪽으로 온 김에 라면 시식이나 하고 가자", "M2", ["M2-1", "M2-1b", "M2-1c", "M2-2"]),
@@ -83,6 +83,9 @@ APPROACH = {
  "날씨가 좋아서 그런가 다른 가족들도 많이 왔네": ["C1c-1"], "타닥타닥 불 소리 좋다": ["C1-1"], "연기 엄청 나오네.. (하늘로 시선 이동)": ["C4-1"],
  "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?": ["CA-4"], "노래 좀 틀까?": ["CA-5", "CA-5r"], "테이블 세팅해놓으니까 캠핑 기분 나네": ["CA-6", "CA-6r"], "인생 힘들다": ["CA-7", "CA-7r"],
 }
+# 다가가는 컷이 폰을 든 자세로 끝나면, 결과가 허브 화면에서 시작할 때만 이 컷을 먼저 재생한다
+RETURN = {"아까 사려던 게 뭐였더라 (폰 메모)": "MA-2r", "(진동) 뭐지 연락왔나": "MA-5r", "아까 주차장에서 본 고양이 사진...": "MA-6r",
+          "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?": "CA-4r"}
 # 다가가는 컷으로도 쓰이는 결과 컷은 뒤에 이어질 컷을 붙인다 (다가가는 컷에서 이미 본 컷은 결과에서 건너뜀)
 CAMP_TAILS["c_family"] = (CAMP_TAILS["c_family"][0], "C1", ["C1c-1", "C1c-2"])
 CAMP_TAILS["c_warm"] = (CAMP_TAILS["c_warm"][0], "C1", ["C1-1", "C3-1"])
@@ -119,16 +122,28 @@ SEQ = {
 }
 
 
+def hub_start():
+    """허브 화면에서 시작하는 컷 목록 (돌아오는 컷을 넣을지 판단용)."""
+    out = []
+    for sc, hub in (("mart", ([0, 0, 1.6], [0, 10, 0.195])), ("camp", ([0, 0, 1.05], [0, 10, 0.1]))):
+        for c in json.load(open(os.path.join(ROOT, "Art", "Blender", "layout", f"{sc}_cuts.json"), encoding="utf-8"))["cuts"]:
+            st = c["start"]
+            if st.get("pos") == hub[0] and st.get("target") == hub[1] and not st.get("chest"):
+                out.append(c["id"])
+    return out
+
+
 def build():
     flow = {
         "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 꼬리 생각의 clips 중 approach에 없는 컷",
         "tutorial": {"initial": "드디어 캠핑 가는 날이네", "tail": "맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지..."},
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [{"text": t, "approach": APPROACH[t], "tails": ts} for t, ts in MART_INITIAL],
+        "mart": {"hub": "S1-3", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in MART_INITIAL],
                  "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
-        "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "tails": ts} for t, ts in CAMP_INITIAL],
+        "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],
                  "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
         "ending_rule": ENDING_RULE, "endings": ENDINGS,
+        "hub_start": hub_start(),
     }
     return flow
 
@@ -148,6 +163,7 @@ def check(flow):
         linked = set()
         for ini in flow[sc]["initial"]:
             used.update(ini["approach"])
+            if ini.get("return"): used.add(ini["return"])
             for k in ini["tails"]:
                 if k in tails and not [c for c in tails[k]["clips"] if c not in ini["approach"]]: problems.append(f"{k}: 다가가는 컷을 빼면 결과 컷이 없음")
                 linked.add(k)

@@ -17,7 +17,9 @@ for sc in ("mart", "camp"):
 used = set(sum(flow["sequences"].values(), []))
 for sc in ("mart", "camp"):
     for t in flow[sc]["tails"].values(): used.update(t["clips"])
-    for ini in flow[sc]["initial"]: used.update(ini["approach"])
+    for ini in flow[sc]["initial"]:
+        used.update(ini["approach"])
+        if ini.get("return"): used.add(ini["return"])
 for r in flow["mart"]["results"].values(): used.update(r["cart"])
 for en in flow["endings"].values():
     for k in ("clips", "맥주", "drink"): used.update(en.get(k, []))
@@ -75,21 +77,22 @@ function step(){ stop(); if (!queue.length) { const f = after; after = null; if 
 function nextCut(){ $('fall').textContent = ''; if (manual()) { if (queue.length || after) step(); } else if (queue.length) { if (queue[0][1] === 1) queue.shift(); step(); } }
 function prevCut(){ if (hist.length < 2) return; stop(); queue.unshift(hist.pop()); const it = hist[hist.length - 1]; show(it[0], it[1]); }
 // 생각 고르기: 초기 생각 → 꼬리 생각
+function withRet(clips, rt){ return (rt && clips.length && FLOW.hub_start.includes(clips[0])) ? [rt].concat(clips) : clips; }
 function think(scene, then){ stop(); const S = FLOW[scene]; show(S.hub, 1); $('stage').classList.add('dim');
   upper('<span class="hint">화면이 멈춤. 초기 생각 하나를 고름 (파랑)</span>' + S.initial.map((x, i) => '<button class="ini" data-i="' + i + '">' + x.text + '</button>').join(''));
   $('upper').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.i === undefined) return; const x = S.initial[+b.dataset.i]; $('upper').onclick = null; $('fall').textContent = x.text; say((scene === 'mart' ? '마트' : '캠핑장') + ' 초기 생각: "' + x.text + '"');
     play(x.approach, () => { $('stage').classList.add('dim'); upper('<span class="hint">그 자리에서 멈춤. 이어지는 생각 하나를 고름 (연두)</span>' + x.tails.map(k => '<button class="tail" data-k="' + k + '">' + S.tails[k].text + '</button>').join(''));
-      $('upper').onclick = e2 => { const b2 = e2.target.closest('button'); if (!b2 || !b2.dataset.k) return; const t = S.tails[b2.dataset.k]; $('upper').onclick = null; $('fall').textContent = t.text; then(t, x.approach); }; }); }; }
+      $('upper').onclick = e2 => { const b2 = e2.target.closest('button'); if (!b2 || !b2.dataset.k) return; const t = S.tails[b2.dataset.k]; $('upper').onclick = null; $('fall').textContent = t.text; then(t, x.approach, x['return']); }; }); }; }
 function start(){ stop(); log = []; hist = []; queue = []; after = null; picked = {}; $('log').textContent = ''; $('fall').textContent = ''; $('img').removeAttribute('src'); $('cid').textContent = ''; $('note').textContent = '시작 장면: 연습 생각을 골라 조작법을 익힘'; $('stage').classList.add('dim');
   const T = FLOW.tutorial;
   upper('<span class="hint">연습 · 생각을 클릭</span><button class="ini" id="t1">' + T.initial + '</button>');
   $('upper').onclick = e => { const b = e.target.closest('button'); if (!b) return;
     if (b.id === 't1') upper('<span class="hint">' + T.initial + ' →</span><button class="tail" id="t2">' + T.tail + '</button>');
     else if (b.id === 't2') { $('upper').onclick = null; $('fall').textContent = T.tail; say('연습: ' + T.tail); play(FLOW.sequences.opening, mart); } }; }
-function mart(){ think('mart', (t, ap) => { picked.m = t; const R = FLOW.mart.results[t.result]; say('마트: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.type + '형' + (R.extra ? ', +' + R.extra : '') + ')');
-  play(t.clips.filter(c => !ap.includes(c)).concat(FLOW.sequences.to_checkout, R.cart, FLOW.sequences.to_camp), camp); }); }
-function camp(){ think('camp', (t, ap) => { picked.c = t; const R = FLOW.camp.results[t.result]; say('캠핑장: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.family + ')');
-  play(t.clips.filter(c => !ap.includes(c)).concat(FLOW.sequences.burnt), ending); }); }
+function mart(){ think('mart', (t, ap, rt) => { picked.m = t; const R = FLOW.mart.results[t.result]; say('마트: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.type + '형' + (R.extra ? ', +' + R.extra : '') + ')');
+  play(withRet(t.clips.filter(c => !ap.includes(c)), rt).concat(FLOW.sequences.to_checkout, R.cart, FLOW.sequences.to_camp), camp); }); }
+function camp(){ think('camp', (t, ap, rt) => { picked.c = t; const R = FLOW.camp.results[t.result]; say('캠핑장: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.family + ')');
+  play(withRet(t.clips.filter(c => !ap.includes(c)), rt).concat(FLOW.sequences.burnt), ending); }); }
 function ending(){ const M = FLOW.mart.results[picked.m.result], C = FLOW.camp.results[picked.c.result]; const id = FLOW.ending_rule[C.family][M.type], E = FLOW.endings[id];
   let clips = E.clips; if (M.extra === '맥주' && E['맥주']) clips = E['맥주']; else if (M.type === '빠뜨림' && M.drink && E.drink) clips = E.drink;
   say('엔딩: ' + C.family + ' × ' + M.type + '형 → ' + id + ' "' + E.name + '"');

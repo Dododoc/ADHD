@@ -1980,6 +1980,62 @@
    "how": "폰을 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"
   },
   {
+   "id": "CA-4r",
+   "lens": 24,
+   "after": "CA-4",
+   "title": "폰을 내리고 정면을 봄",
+   "sec": 2,
+   "start": {
+    "pos": [
+     0,
+     0,
+     1.05
+    ],
+    "target": [
+     0,
+     10,
+     1.05
+    ],
+    "cart": "none",
+    "chest": {
+     "posture": "sit",
+     "items": [
+      {
+       "prop": "phone_date",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
+    "hide": [
+     "PROP_phone_back"
+    ]
+   },
+   "end": {
+    "pos": [
+     0,
+     0,
+     1.05
+    ],
+    "target": [
+     0,
+     10,
+     0.1
+    ],
+    "cart": "none"
+   },
+   "note": "CA-4에서 이어짐 (결과가 허브에서 시작할 때만)",
+   "diff": "카메라만 움직임",
+   "kind": "video",
+   "level": "쉬움",
+   "how": "카메라만 움직임"
+  },
+  {
    "id": "CA-5",
    "lens": 24,
    "after": "C5-1",
