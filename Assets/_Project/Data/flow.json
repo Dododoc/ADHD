@@ -1,0 +1,693 @@
+{
+ "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것",
+ "tutorial": {
+  "initial": "드디어 캠핑 가는 날이네",
+  "tail": "맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지..."
+ },
+ "sequences": {
+  "opening": [
+   "O-3",
+   "O-4",
+   "S0-1",
+   "S0-2",
+   "S1-1",
+   "S1-3"
+  ],
+  "to_checkout": [
+   "K0-1",
+   "K1-1"
+  ],
+  "to_camp": [
+   "K3-1",
+   "K3-2",
+   "K4-1",
+   "K4-2",
+   "C0-1",
+   "C0-2"
+  ],
+  "burnt": [
+   "T-1",
+   "T-2",
+   "T-3"
+  ]
+ },
+ "mart": {
+  "hub": "S1-3",
+  "initial": [
+   {
+    "text": "일단 고기 담으러 가볼까",
+    "tails": [
+     "m_color",
+     "m_howmuch",
+     "m_list",
+     "m_plenty",
+     "m_smell",
+     "m_taste"
+    ]
+   },
+   {
+    "text": "아까 사려던 게 뭐였더라 (폰 메모)",
+    "tails": [
+     "m_howmuch",
+     "m_list",
+     "m_katalk",
+     "m_homework",
+     "m_notice"
+    ]
+   },
+   {
+    "text": "저기 ○○ 세일 행사하네? [설문S1]",
+    "tails": [
+     "m_smell",
+     "m_taste",
+     "m_put",
+     "m_shop"
+    ]
+   },
+   {
+    "text": "와 라면 시식코너다 하나만 먹고 갈까",
+    "tails": [
+     "m_smell",
+     "m_taste",
+     "m_yum",
+     "m_put"
+    ]
+   },
+   {
+    "text": "(진동) 뭐지 연락왔나",
+    "tails": [
+     "m_katalk",
+     "m_homework",
+     "m_team",
+     "m_notice",
+     "m_longtime"
+    ]
+   },
+   {
+    "text": "아까 주차장에서 본 고양이 사진...",
+    "tails": [
+     "m_where",
+     "m_longtime",
+     "m_catdoll",
+     "m_katalk",
+     "m_notice"
+    ]
+   },
+   {
+    "text": "오 레고 코너다",
+    "tails": [
+     "m_pricey",
+     "m_kids",
+     "m_catdoll",
+     "m_s2",
+     "m_where"
+    ]
+   },
+   {
+    "text": "지난번 캠핑 진짜 재밌었는데",
+    "tails": [
+     "m_mallow",
+     "m_where",
+     "m_longtime",
+     "m_plenty"
+    ]
+   },
+   {
+    "text": "[설문S3] 어? ○○다!",
+    "tails": [
+     "m_bag",
+     "m_dmart",
+     "m_cute",
+     "m_kids"
+    ]
+   }
+  ],
+  "tails": {
+   "m_color": {
+    "text": "와 이거 때깔 좋다",
+    "result": "M1",
+    "clips": [
+     "M1-1",
+     "M1-2"
+    ]
+   },
+   "m_howmuch": {
+    "text": "삼겹살 몇 근, 목살 몇 근?",
+    "result": "M1",
+    "clips": [
+     "M1-1",
+     "M1-2"
+    ]
+   },
+   "m_list": {
+    "text": "잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..",
+    "result": "M1",
+    "clips": [
+     "M1-1m",
+     "M1-1",
+     "M1-2"
+    ]
+   },
+   "m_plenty": {
+    "text": "저번에 고기 좀 부족했으니까 넉넉히 담자",
+    "result": "M1",
+    "clips": [
+     "M1-1",
+     "M1-2",
+     "M1-3"
+    ]
+   },
+   "m_smell": {
+    "text": "아 라면냄새 장난 아니다",
+    "result": "M2",
+    "clips": [
+     "M2-1",
+     "M2-1b",
+     "M2-2"
+    ]
+   },
+   "m_taste": {
+    "text": "이쪽으로 온 김에 라면 시식이나 하고 가자",
+    "result": "M2",
+    "clips": [
+     "M2-1",
+     "M2-1b",
+     "M2-2"
+    ]
+   },
+   "m_yum": {
+    "text": "맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?",
+    "result": "M2",
+    "clips": [
+     "M2-1",
+     "M2-1b",
+     "M2-2"
+    ]
+   },
+   "m_put": {
+    "text": "아 이거 담을까 말까",
+    "result": "M2",
+    "clips": [
+     "M2-1",
+     "M2-1b",
+     "M2-2"
+    ]
+   },
+   "m_shop": {
+    "text": "코팡이 더 싸네, 장바구니 담아놔야겠다",
+    "result": "M3",
+    "clips": [
+     "M3-1s",
+     "M3-2"
+    ]
+   },
+   "m_katalk": {
+    "text": "언제 카톡이 이렇게 쌓였지",
+    "result": "M3",
+    "clips": [
+     "M3-1c",
+     "M3-2"
+    ]
+   },
+   "m_homework": {
+    "text": "아 맞다 이번 주 과제…",
+    "result": "M3",
+    "clips": [
+     "M3-1",
+     "M3-2"
+    ]
+   },
+   "m_team": {
+    "text": "팀플 단톡 답장해야 하는데",
+    "result": "M3",
+    "clips": [
+     "M3-1g",
+     "M3-2"
+    ]
+   },
+   "m_notice": {
+    "text": "갑자기 웬 공지? 중간 성적은 언제 올라오지?",
+    "result": "M3",
+    "clips": [
+     "M3-1n",
+     "M3-2"
+    ]
+   },
+   "m_mallow": {
+    "text": "그때 마시멜로 구워 먹었지",
+    "result": "M4",
+    "clips": [
+     "M4-1",
+     "M4-2"
+    ]
+   },
+   "m_where": {
+    "text": "아 그때 사진 찍어놓은 거 있었는데 어딨지",
+    "result": "M4",
+    "clips": [
+     "M4-1g",
+     "M4-1",
+     "M4-2"
+    ]
+   },
+   "m_longtime": {
+    "text": "오? 이 사진 진짜 오랜만이다ㅋㅋㅋㅋㅋ",
+    "result": "M4",
+    "clips": [
+     "M4-1",
+     "M4-2"
+    ]
+   },
+   "m_pricey": {
+    "text": "어릴 땐 엄청 비싸 보였는데",
+    "result": "M5",
+    "clips": [
+     "M5-1",
+     "M5-2"
+    ]
+   },
+   "m_kids": {
+    "text": "요즘 애들은 뭐 갖고 노나",
+    "result": "M5",
+    "clips": [
+     "M5-1",
+     "M5-2"
+    ]
+   },
+   "m_catdoll": {
+    "text": "오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네",
+    "result": "M5",
+    "clips": [
+     "M5-1",
+     "M5-3"
+    ]
+   },
+   "m_s2": {
+    "text": "[설문S2] ○○ 아직도 나오네?",
+    "result": "M5",
+    "clips": [
+     "M5-1",
+     "M5-2"
+    ]
+   },
+   "m_bag": {
+    "text": "보냉백 콜라보네? 이거 맥주 사면 ○○ 보냉백 사은품으로 주는건가?",
+    "result": "M6",
+    "clips": [
+     "M6-1",
+     "M6-2"
+    ]
+   },
+   "m_dmart": {
+    "text": "앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지",
+    "result": "M6",
+    "clips": [
+     "M6-1",
+     "M6-2"
+    ]
+   },
+   "m_cute": {
+    "text": "아 귀엽다.. 맥주 살 겸 이걸로 하나 살까",
+    "result": "M6",
+    "clips": [
+     "M6-1",
+     "M6-2"
+    ]
+   }
+  },
+  "results": {
+   "M1": {
+    "name": "고기 비교에 빠짐",
+    "type": "빠뜨림",
+    "meat": true,
+    "drink": false,
+    "extra": null,
+    "cart": [
+     "K2a-1"
+    ]
+   },
+   "M2": {
+    "name": "시식 · 라면",
+    "type": "더함",
+    "meat": true,
+    "drink": true,
+    "extra": "라면",
+    "cart": [
+     "K2b-1"
+    ]
+   },
+   "M3": {
+    "name": "폰에 빠짐",
+    "type": "빠뜨림",
+    "meat": false,
+    "drink": true,
+    "extra": null,
+    "cart": [
+     "K2g-1",
+     "K2a-1"
+    ]
+   },
+   "M4": {
+    "name": "갤러리 추억",
+    "type": "빠뜨림",
+    "meat": true,
+    "drink": false,
+    "extra": null,
+    "cart": [
+     "K2a-1"
+    ]
+   },
+   "M5": {
+    "name": "장난감 코너",
+    "type": "빠뜨림",
+    "meat": false,
+    "drink": false,
+    "extra": null,
+    "cart": [
+     "K2-1",
+     "K2a-1"
+    ]
+   },
+   "M6": {
+    "name": "콜라보 맥주",
+    "type": "더함",
+    "meat": true,
+    "drink": true,
+    "extra": "맥주",
+    "cart": [
+     "K2d-1"
+    ]
+   }
+  }
+ },
+ "camp": {
+  "hub": "C0-2",
+  "initial": [
+   {
+    "text": "날씨가 좋아서 그런가 다른 가족들도 많이 왔네",
+    "tails": [
+     "c_warm",
+     "c_family",
+     "c_laugh",
+     "c_child",
+     "c_table"
+    ]
+   },
+   {
+    "text": "타닥타닥 불 소리 좋다",
+    "tails": [
+     "c_warm",
+     "c_wood",
+     "c_family",
+     "c_future",
+     "c_child",
+     "c_asmr"
+    ]
+   },
+   {
+    "text": "연기 엄청 나오네.. (하늘로 시선 이동)",
+    "tails": [
+     "c_grad",
+     "c_future",
+     "c_tomorrow",
+     "c_star",
+     "c_space"
+    ]
+   },
+   {
+    "text": "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?",
+    "tails": [
+     "c_grad",
+     "c_webtoon",
+     "c_tomorrow",
+     "c_pop",
+     "c_insta"
+    ]
+   },
+   {
+    "text": "노래 좀 틀까?",
+    "tails": [
+     "c_webtoon",
+     "c_pop",
+     "c_insta",
+     "c_table",
+     "c_speaker"
+    ]
+   },
+   {
+    "text": "테이블 세팅해놓으니까 캠핑 기분 나네",
+    "tails": [
+     "c_pop",
+     "c_table",
+     "c_angry",
+     "c_minsu",
+     "c_speaker"
+    ]
+   },
+   {
+    "text": "인생 힘들다",
+    "tails": [
+     "c_grad",
+     "c_future",
+     "c_tomorrow",
+     "c_pop",
+     "c_angry"
+    ]
+   }
+  ],
+  "tails": {
+   "c_warm": {
+    "text": "따뜻하다. 얼굴 탈 것 같기도 하고?",
+    "result": "C1",
+    "clips": [
+     "C1-1"
+    ]
+   },
+   "c_wood": {
+    "text": "장작 저거 직접 하신건가..? (내가 도끼질 하는 상상)",
+    "result": "C1",
+    "clips": [
+     "C1b-1"
+    ]
+   },
+   "c_family": {
+    "text": "우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?",
+    "result": "C1",
+    "clips": [
+     "C1c-1"
+    ]
+   },
+   "c_grad": {
+    "text": "벌써 날짜가.. 이제 졸업도 얼마 안 남았구나",
+    "result": "C2",
+    "clips": [
+     "C2-1"
+    ]
+   },
+   "c_future": {
+    "text": "앞으로 뭘 하며 살아야할까",
+    "result": "C2",
+    "clips": [
+     "C2-1"
+    ]
+   },
+   "c_laugh": {
+    "text": "애들은 잘 정리하고 있나? 왜 이리 웃음 소리가 들리지",
+    "result": "C2",
+    "clips": [
+     "C2b-1"
+    ]
+   },
+   "c_child": {
+    "text": "어릴 때 가족들이랑 캠핑 갔었던 게 생각나네",
+    "result": "C3",
+    "clips": [
+     "C3-1"
+    ]
+   },
+   "c_asmr": {
+    "text": "맞다 시험기간에 모닥불 asmr 들으면서 공부했었는데ㅋㅋㅋ",
+    "result": "C3",
+    "clips": [
+     "C3-1"
+    ]
+   },
+   "c_webtoon": {
+    "text": "예전에 봤던 그 웹툰 제목이 뭐였지?",
+    "result": "C3",
+    "clips": [
+     "C3-1"
+    ]
+   },
+   "c_tomorrow": {
+    "text": "내일 해야 하는 게 뭐였더라..",
+    "result": "C4",
+    "clips": [
+     "C4-1"
+    ]
+   },
+   "c_star": {
+    "text": "아 별 많다. 저 별자리 이름이 뭐지",
+    "result": "C4",
+    "clips": [
+     "C4-1"
+    ]
+   },
+   "c_space": {
+    "text": "우주는 끝이 있을까",
+    "result": "C4",
+    "clips": [
+     "C4-1"
+    ]
+   },
+   "c_pop": {
+    "text": "아 갑자기 팝송 듣고 싶다",
+    "result": "C5",
+    "clips": [
+     "C5-1m"
+    ]
+   },
+   "c_insta": {
+    "text": "맞다, 전에 나중에 보려고 인별에 저장해놓은 거 있었는데",
+    "result": "C5",
+    "clips": [
+     "C5-1i"
+    ]
+   },
+   "c_table": {
+    "text": "캠핑테이블 괜찮다 무슨 제품이지",
+    "result": "C5",
+    "clips": [
+     "C5-1s"
+    ]
+   },
+   "c_angry": {
+    "text": "아까 늦어서 애들 화 많이 났을까?",
+    "result": "C6",
+    "clips": [
+     "C6a-1"
+    ]
+   },
+   "c_minsu": {
+    "text": "민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다",
+    "result": "C6",
+    "clips": [
+     "C6b-1"
+    ]
+   },
+   "c_speaker": {
+    "text": "스피커가 어딨지?",
+    "result": "C6",
+    "clips": [
+     "C6c-1"
+    ]
+   }
+  },
+  "results": {
+   "C1": {
+    "name": "다른 곳에 시선",
+    "family": "부주의"
+   },
+   "C3": {
+    "name": "친구 말을 흘려들음",
+    "family": "부주의"
+   },
+   "C2": {
+    "name": "걱정이 휘몰아침",
+    "family": "과잉행동"
+   },
+   "C4": {
+    "name": "별 → 우주",
+    "family": "과잉행동"
+   },
+   "C5": {
+    "name": "폰으로 이것저것",
+    "family": "충동"
+   },
+   "C6": {
+    "name": "친구들 테이블로",
+    "family": "충동"
+   }
+  }
+ },
+ "ending_rule": {
+  "부주의": {
+   "빠뜨림": "E1",
+   "더함": "E2"
+  },
+  "과잉행동": {
+   "빠뜨림": "E4",
+   "더함": "E3"
+  },
+  "충동": {
+   "빠뜨림": "E6",
+   "더함": "E5"
+  }
+ },
+ "endings": {
+  "E1": {
+   "name": "뭐였더라?",
+   "clips": [
+    "E1-1",
+    "E1-2"
+   ],
+   "drink": [
+    "E1-1d",
+    "E1-2"
+   ]
+  },
+  "E2": {
+   "name": "놓치지 않을 거예요",
+   "clips": [
+    "E2-1",
+    "E2-2"
+   ],
+   "맥주": [
+    "E2-1b",
+    "E2-2"
+   ]
+  },
+  "E3": {
+   "name": "다음, 다음!",
+   "clips": [
+    "E3-1",
+    "E3-2"
+   ],
+   "맥주": [
+    "E3-1b",
+    "E3-2"
+   ]
+  },
+  "E4": {
+   "name": "가만히 있는데도 바빠",
+   "clips": [
+    "E4-1",
+    "E4-2"
+   ]
+  },
+  "E5": {
+   "name": "브레이크 고장",
+   "clips": [
+    "E5-1",
+    "E5-2"
+   ],
+   "맥주": [
+    "E5-1b",
+    "E5-2b"
+   ]
+  },
+  "E6": {
+   "name": "더 중요한 것 같았어",
+   "clips": [
+    "E6-1",
+    "E6-2",
+    "E6-3"
+   ],
+   "drink": [
+    "E6-1d",
+    "E6-2",
+    "E6-3"
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# 문서 지도 (11/25 기준)
+
+## 지금 기준인 것
+| 무엇 | 파일 | 만드는 법 |
+| --- | --- | --- |
+| 최종 시나리오 정리, 연결 표, 꼬리 생각별 설계, 시작 장면 | `SCENARIO_FINAL_REVIEW.md` | 직접 씀 |
+| 분기 데이터 (초기 생각 → 꼬리 생각 → 결과 → 컷 → 엔딩) | `Assets/_Project/Data/flow.json` | `python Tools/build_flow.py` |
+| 컷별 1인칭 구도 (팀 전달용) | `storyboard_view.html` | `python Tools/build_storyboard_team.py` |
+| 클릭해서 넘겨 보는 콘티 | `conti_play.html` | `python Tools/build_conti_play.py` |
+| 컷 카메라 좌표 | `Art/Blender/layout/mart_cuts.json`, `camp_cuts.json` | 직접 고침 → Blender에서 `Tools/blender_cut_frames.py` |
+| 프레임 연결 검사 | — | `python Tools/check_frame_chain.py` |
+| 결정 기록 | `DESIGN_LOG.md` | 결정이 바뀌면 먼저 적음 |
+| 스타일, 모델링 목표치 | `STYLE_TEST.md` | |
+| 맵 배치 | `MAP_LAYOUT.md`, `Art/Blender/layout/*_layout.json` | |
+| 위 화면 작업 순서와 시작 장면 연출 | `THOUGHT_SCREEN.md` | |
+| 영상 생성 명세 | `HIGGSFIELD_SPEC.md` | 컷 확정 뒤 갱신 |
+
+## 지난 버전 (참고만)
+`STORYBOARD.md`, `SCENARIO.md`, `STORYBOARD_REVIEW.md`(카메라 규칙 10장은 유효), `CODEX_STYLE_IMAGES.md`
+
+## 고치는 순서
+시나리오가 바뀌면: `build_flow.py`의 표 수정 → 실행(검사 통과 확인) → 컷 좌표 수정 → Blender 렌더 → `check_frame_chain.py` → 두 HTML 다시 만들기.
