@@ -27,9 +27,9 @@ def build_held():
         r = root(name)
         part(r, "body", (0, 0, 0), (0.075, 0.155, 0.009), ink); part(r, "screen", (0, 0, 0.005), (0.067, 0.143, 0.002), scr)
         return r
-    # 메모: 체크리스트 3줄 (장작 ✓ · 쌈 ✓ · 고기 ☐)
+    # 메모: 체크리스트 3줄 (쌈 ✓ · 고기 ☐ · 음료 ☐)
     r = phone("phone_memo"); part(r, "title", (-0.012, 0.052, 0.0065), (0.034, 0.008, 0.001), ink)
-    for i, done in enumerate((True, True, False)):
+    for i, done in enumerate((True, False, False)):   # 쌈 ✓ · 고기 ☐ · 음료 ☐
         y = 0.028 - 0.026 * i
         part(r, f"box{i}", (-0.022, y, 0.0065), (0.012, 0.012, 0.001), warm if done else grey); part(r, f"line{i}", (0.008, y, 0.0065), (0.036, 0.006, 0.001), ink if not done else grey)
     # 알림: 카드 3장
@@ -70,5 +70,8 @@ def build_held():
     for i in range(4): part(r, f"stud{i}", (-0.09 + 0.06 * i, 0.08, 0.038), (0.02, 0.02, 0.002), scr)
     r = root("can"); part(r, "body", (0, 0, 0), (0.066, 0.12, 0.066), warm); part(r, "top", (0, 0.062, 0), (0.06, 0.006, 0.06), metal)
     part(r, "mark", (0, 0, 0.034), (0.03, 0.045, 0.002), ink); part(r, "band", (0, -0.045, 0.034), (0.066, 0.012, 0.002), scr)
+    # 라면 묶음 (M2)
+    r = root("ramen"); part(r, "bag", (0, 0, 0), (0.26, 0.2, 0.07), warm); part(r, "label", (0, 0.015, 0.036), (0.17, 0.1, 0.002), scr)
+    part(r, "bowl", (0, 0.015, 0.038), (0.08, 0.05, 0.002), ink); part(r, "band", (0, -0.075, 0.036), (0.26, 0.03, 0.002), ink)
     c.hide_viewport = True
     return [o.name for o in c.objects if o.parent is None]
