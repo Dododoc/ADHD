@@ -37,6 +37,12 @@
      "look": true
     },
     "hide": [
+     "CAR_guardrail",
+     "CAR_hills",
+     "CAR_lamp_",
+     "CAR_road",
+     "CAR_sky",
+     "CAR_tree_",
      "PROP_phone_back"
     ]
    },
@@ -68,6 +74,12 @@
      "look": true
     },
     "hide": [
+     "CAR_guardrail",
+     "CAR_hills",
+     "CAR_lamp_",
+     "CAR_road",
+     "CAR_sky",
+     "CAR_tree_",
      "PROP_phone_back"
     ]
    },
@@ -95,7 +107,15 @@
      -29.6,
      0.85
     ],
-    "cart": "none"
+    "cart": "none",
+    "hide": [
+     "CAR_guardrail",
+     "CAR_hills",
+     "CAR_lamp_",
+     "CAR_road",
+     "CAR_sky",
+     "CAR_tree_"
+    ]
    },
    "end": {
     "pos": [
@@ -108,7 +128,15 @@
      -29.95,
      0.15
     ],
-    "cart": "none"
+    "cart": "none",
+    "hide": [
+     "CAR_guardrail",
+     "CAR_hills",
+     "CAR_lamp_",
+     "CAR_road",
+     "CAR_sky",
+     "CAR_tree_"
+    ]
    },
    "note": "창 쪽으로 몸을 기울여 창밖을 봄 → 주차장 바닥의 고양이를 내려다봄 ('아까 주차장에서 본 고양이 사진...'의 복선)",
    "kind": "video",

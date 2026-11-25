@@ -125,12 +125,12 @@ def render_cuts(ids=None, pct=19, samples=8):
             ch = fr.get("chest")
             if ch:
                 # 가슴 높이에 들고 고개를 숙여 보는 자세. 앞으로 fwd, 눈에서 drop 아래, 옆으로 side (m)
-                post = {"stand": (0.33, 0.42), "sit": (0.30, 0.33), "car": (0.30, 0.36)}[ch.get("posture", "stand")]
+                post = {"stand": (0.34, 0.27), "sit": (0.30, 0.22), "car": (0.30, 0.24)}[ch.get("posture", "stand")]   # 가슴 위쪽 높이
                 d = Vector(t) - cam.location; d.z = 0
                 d = d.normalized() if d.length > 1e-6 else Vector((0, 1, 0))
                 right = Vector((d.y, -d.x, 0))
                 center = cam.location + d * post[0] - Vector((0, 0, post[1]))
-                look = center + right * ch.get("look_side", 0.0)
+                look = center + right * ch.get("look_side", 0.0) + Vector((0, 0, ch.get("look_up", 0.11)))   # 고개는 덜 숙이고 눈이 더 내려봄 → 물건은 화면 아래쪽
                 if ch.get("look", True):
                     t = look
                 cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()

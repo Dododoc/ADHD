@@ -39,7 +39,7 @@ def load():
     return cuts
 
 
-POSTURE = {"stand": (0.33, 0.42), "sit": (0.30, 0.33), "car": (0.30, 0.36)}
+POSTURE = {"stand": (0.34, 0.27 - 0.11), "sit": (0.30, 0.22 - 0.11), "car": (0.30, 0.24 - 0.11)}   # 보는 점 = 물건보다 11cm 위
 
 
 def direction(fr):
