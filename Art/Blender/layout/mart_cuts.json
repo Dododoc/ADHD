@@ -28,25 +28,25 @@
     ],
     "target": [
      0,
-     -3.2,
-     0.9
+     4,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_memo",
-      "xyz": [
-       -0.07,
-       -0.07,
-       0.34
-      ],
-      "rot": [
-       -18,
-       0,
-       8
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_memo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -67,25 +67,25 @@
     ],
     "target": [
      0,
-     -3.2,
-     0.9
+     4,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_memo",
-      "xyz": [
-       -0.07,
-       -0.07,
-       0.34
-      ],
-      "rot": [
-       -18,
-       0,
-       8
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_memo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -181,7 +181,7 @@
   },
   {
    "id": "M1-1",
-   "lens": 50,
+   "lens": 24,
    "start": {
     "pos": [
      -0.6,
@@ -199,35 +199,7 @@
       6.4
      ],
      "rot": 0
-    },
-    "held": [
-     {
-      "prop": "meat_a",
-      "xyz": [
-       -0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       6
-      ]
-     },
-     {
-      "prop": "meat_b",
-      "xyz": [
-       0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       -6
-      ]
-     }
-    ]
+    }
    },
    "end": {
     "pos": [
@@ -238,7 +210,7 @@
     "target": [
      -0.6,
      8.5,
-     1.0
+     1.6
     ],
     "cart": {
      "pos": [
@@ -247,34 +219,30 @@
      ],
      "rot": 0
     },
-    "held": [
-     {
-      "prop": "meat_a",
-      "xyz": [
-       -0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       6
-      ]
-     },
-     {
-      "prop": "meat_b",
-      "xyz": [
-       0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       -6
-      ]
-     }
-    ]
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "meat_a",
+       "side": -0.12,
+       "rot": [
+        -10,
+        0,
+        8
+       ]
+      },
+      {
+       "prop": "meat_b",
+       "side": 0.12,
+       "rot": [
+        -10,
+        0,
+        -8
+       ]
+      }
+     ],
+     "look": true
+    }
    },
    "note": "쇼케이스 앞, 고기 두 구역",
    "kind": "video",
@@ -491,7 +459,7 @@
   },
   {
    "id": "M2-2",
-   "lens": 50,
+   "lens": 35,
    "start": {
     "pos": [
      -1.5,
@@ -501,7 +469,7 @@
     "target": [
      -2.78,
      4.82,
-     1.05
+     1.6
     ],
     "cart": {
      "pos": [
@@ -510,21 +478,21 @@
      ],
      "rot": 0
     },
-    "held": [
-     {
-      "prop": "ramen",
-      "xyz": [
-       0.06,
-       -0.05,
-       0.5
-      ],
-      "rot": [
-       -30,
-       0,
-       -8
-      ]
-     }
-    ]
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "ramen",
+       "side": 0,
+       "rot": [
+        -15,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    }
    },
    "end": {
     "pos": [
@@ -551,7 +519,7 @@
   },
   {
    "id": "M3-1",
-   "lens": 85,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -560,25 +528,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_notify",
-      "xyz": [
-       0,
-       -0.085,
-       0.5
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_notify",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -591,25 +559,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_notify",
-      "xyz": [
-       0,
-       -0.01,
-       0.42
-      ],
-      "rot": [
-       -6,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_notify",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -655,7 +623,7 @@
   },
   {
    "id": "M4-1",
-   "lens": 50,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -664,25 +632,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_photo",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_photo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -695,25 +663,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_photo",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_photo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -733,26 +701,26 @@
      1.6
     ],
     "target": [
-     0.2,
+     0,
      10,
-     1.5
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_mallow",
-      "xyz": [
-       0.0,
-       -0.085,
-       0.26
-      ],
-      "rot": [
-       -18,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_mallow",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -764,26 +732,26 @@
      1.6
     ],
     "target": [
-     0.2,
-     10,
-     1.5
+     0.9,
+     9.74,
+     3.0
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_mallow",
-      "xyz": [
-       0.0,
-       -0.085,
-       0.26
-      ],
-      "rot": [
-       -18,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_mallow",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": false
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -829,62 +797,47 @@
   },
   {
    "id": "M5-2",
-   "lens": 50,
+   "lens": 35,
    "start": {
     "pos": [
      3.5,
-     10.4,
+     10.6,
      0.85
     ],
     "target": [
      3.5,
      12.4,
-     0.75
+     0.6
     ],
-    "cart": "none",
-    "held": [
-     {
-      "prop": "toybox",
-      "xyz": [
-       0,
-       -0.03,
-       0.55
-      ],
-      "rot": [
-       -12,
-       0,
-       0
-      ]
-     }
-    ]
+    "cart": "none"
    },
    "end": {
     "pos": [
      3.5,
-     10.9,
+     10.6,
      0.85
     ],
     "target": [
      3.5,
      12.4,
-     0.75
+     0.85
     ],
     "cart": "none",
-    "held": [
-     {
-      "prop": "toybox",
-      "xyz": [
-       0,
-       -0.03,
-       0.55
-      ],
-      "rot": [
-       -12,
-       0,
-       0
-      ]
-     }
-    ]
+    "chest": {
+     "posture": "sit",
+     "items": [
+      {
+       "prop": "toybox",
+       "side": 0,
+       "rot": [
+        -12,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    }
    },
    "note": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)",
    "kind": "video",
@@ -893,7 +846,7 @@
   },
   {
    "id": "M5-3",
-   "lens": 50,
+   "lens": 35,
    "start": {
     "pos": [
      4.3,
@@ -916,24 +869,24 @@
     "target": [
      4.4,
      13.0,
-     1.7
+     1.6
     ],
     "cart": "none",
-    "held": [
-     {
-      "prop": "catdoll",
-      "xyz": [
-       0.0,
-       -0.06,
-       0.8
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ]
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "catdoll",
+       "side": 0,
+       "rot": [
+        -10,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    }
    },
    "note": "장난감 섬 위의 고양이 인형 → 들고 봄 ('고양이랑 똑같이 생겼네'가 성립하는 순간)",
    "kind": "video",
@@ -976,12 +929,12 @@
   },
   {
    "id": "M6-2",
-   "lens": 50,
+   "lens": 35,
    "start": {
     "pos": [
      6.9,
      4.25,
-     1.45
+     1.6
     ],
     "target": [
      8.86,
@@ -994,29 +947,29 @@
     "pos": [
      7.4,
      4.25,
-     1.45
+     1.6
     ],
     "target": [
      8.86,
      4.25,
-     1.26
+     1.6
     ],
     "cart": "none",
-    "held": [
-     {
-      "prop": "can",
-      "xyz": [
-       0.07,
-       -0.05,
-       0.42
-      ],
-      "rot": [
-       -80,
-       0,
-       0
-      ]
-     }
-    ]
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "can",
+       "side": 0.05,
+       "rot": [
+        -18,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    }
    },
    "note": "냉장고 속 캔 (천천히 다가감)",
    "kind": "video",
@@ -1025,7 +978,7 @@
   },
   {
    "id": "K0-1",
-   "lens": 50,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1034,25 +987,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_call",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_call",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1065,25 +1018,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_call",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_call",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1280,7 +1233,7 @@
   },
   {
    "id": "M1-1m",
-   "lens": 50,
+   "lens": 24,
    "start": {
     "pos": [
      -0.6,
@@ -1290,7 +1243,7 @@
     "target": [
      -0.6,
      8.5,
-     1.0
+     1.6
     ],
     "cart": {
      "pos": [
@@ -1299,21 +1252,21 @@
      ],
      "rot": 0
     },
-    "held": [
-     {
-      "prop": "phone_memo",
-      "xyz": [
-       0,
-       -0.02,
-       0.36
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_memo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1335,37 +1288,9 @@
       6.4
      ],
      "rot": 0
-    },
-    "held": [
-     {
-      "prop": "meat_a",
-      "xyz": [
-       -0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       6
-      ]
-     },
-     {
-      "prop": "meat_b",
-      "xyz": [
-       0.13,
-       -0.03,
-       0.78
-      ],
-      "rot": [
-       -25,
-       0,
-       -6
-      ]
-     }
-    ]
+    }
    },
-   "note": "M1-1 앞에 재생. 폰 메모(쌈 ✓ · 고기 ☐ · 음료 ☐)를 들여다본 뒤 고기로",
+   "note": "M1-1 앞에 재생. 가슴 높이의 폰 메모를 내려다봄 → 고개를 들어 쇼케이스",
    "after": "M1-1",
    "title": "폰 메모를 다시 봄",
    "diff": "시작에 폰 메모를 든 화면",
@@ -1420,7 +1345,7 @@
   },
   {
    "id": "M3-1s",
-   "lens": 85,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1429,25 +1354,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_shop",
-      "xyz": [
-       0,
-       -0.085,
-       0.5
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_shop",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1460,25 +1385,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_shop",
-      "xyz": [
-       0,
-       -0.01,
-       0.42
-      ],
-      "rot": [
-       -6,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_shop",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1493,7 +1418,7 @@
   },
   {
    "id": "M3-1c",
-   "lens": 85,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1502,25 +1427,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_chat",
-      "xyz": [
-       0,
-       -0.085,
-       0.5
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_chat",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1533,25 +1458,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_chat",
-      "xyz": [
-       0,
-       -0.01,
-       0.42
-      ],
-      "rot": [
-       -6,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_chat",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1566,7 +1491,7 @@
   },
   {
    "id": "M3-1g",
-   "lens": 85,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1575,25 +1500,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_group",
-      "xyz": [
-       0,
-       -0.085,
-       0.5
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_group",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1606,25 +1531,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_group",
-      "xyz": [
-       0,
-       -0.01,
-       0.42
-      ],
-      "rot": [
-       -6,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_group",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1639,7 +1564,7 @@
   },
   {
    "id": "M3-1n",
-   "lens": 85,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1648,25 +1573,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_notice",
-      "xyz": [
-       0,
-       -0.085,
-       0.5
-      ],
-      "rot": [
-       -10,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_notice",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1679,25 +1604,25 @@
     ],
     "target": [
      0,
-     8,
-     1.25
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_notice",
-      "xyz": [
-       0,
-       -0.01,
-       0.42
-      ],
-      "rot": [
-       -6,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_notice",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1712,7 +1637,7 @@
   },
   {
    "id": "M4-1g",
-   "lens": 50,
+   "lens": 24,
    "start": {
     "pos": [
      0,
@@ -1721,25 +1646,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_grid",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_grid",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1752,25 +1677,25 @@
     ],
     "target": [
      0,
-     8,
-     1.2
+     10,
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_grid",
-      "xyz": [
-       0,
-       -0.02,
-       0.34
-      ],
-      "rot": [
-       -8,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_grid",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1887,24 +1812,24 @@
     "target": [
      0,
      10,
-     0.195
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_memo",
-      "xyz": [
-       0,
-       -0.075,
-       0.3
-      ],
-      "rot": [
-       -16,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_memo",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -1981,24 +1906,24 @@
     "target": [
      0,
      10,
-     0.195
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_lock",
-      "xyz": [
-       0,
-       -0.075,
-       0.3
-      ],
-      "rot": [
-       -16,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_lock",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]
@@ -2037,24 +1962,24 @@
     "target": [
      0,
      10,
-     0.195
+     1.6
     ],
     "cart": "front",
-    "held": [
-     {
-      "prop": "phone_cat",
-      "xyz": [
-       0,
-       -0.075,
-       0.3
-      ],
-      "rot": [
-       -16,
-       0,
-       0
-      ]
-     }
-    ],
+    "chest": {
+     "posture": "stand",
+     "items": [
+      {
+       "prop": "phone_cat",
+       "side": 0.0,
+       "rot": [
+        -8,
+        0,
+        0
+       ]
+      }
+     ],
+     "look": true
+    },
     "hide": [
      "PROP_phone_back"
     ]

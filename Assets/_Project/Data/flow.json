@@ -470,7 +470,8 @@
    {
     "text": "노래 좀 틀까?",
     "approach": [
-     "CA-5"
+     "CA-5",
+     "CA-5r"
     ],
     "tails": [
      "c_webtoon",
@@ -483,7 +484,8 @@
    {
     "text": "테이블 세팅해놓으니까 캠핑 기분 나네",
     "approach": [
-     "CA-6"
+     "CA-6",
+     "CA-6r"
     ],
     "tails": [
      "c_pop",
@@ -496,7 +498,8 @@
    {
     "text": "인생 힘들다",
     "approach": [
-     "CA-7"
+     "CA-7",
+     "CA-7r"
     ],
     "tails": [
      "c_grad",

@@ -10,6 +10,8 @@ BlenderMCP에서: exec(open('Tools/blender_cut_frames.py').read()) 뒤에
   target 바라보는 점 [x, y, z] 또는 "phone"(카트 속 폰) / "cart"(카트 안 가운데)
   (컷 값) state "post" = 식사 후 배치 / show = 이 컷에서만 보일 물건 이름 목록
   held   손에 든 소품 [{"prop": 이름, "xyz": [오른쪽, 위, 앞], "rot": [x, y, z]}] (카메라 기준, m·도)
+  chest  가슴 높이에 들고 고개를 숙여 봄 {"posture": "stand"|"sit"|"car", "items": [{"prop", "side", "up", "rot"}], "look": true}
+         target은 몸이 향한 방향만 정함. look이 false면 target을 보고 물건은 가슴 높이에 둠
   hide   이 프레임에서 숨길 물건 이름 목록 (예: 손에 든 폰과 겹치는 카트 속 폰)
   cart   "front"(이 프레임의 시선 방향 앞) / "front_start"(시작 프레임 때 자리 그대로) / "none"(숨김) / {"pos":[x,y],"rot":도}
 """
@@ -119,9 +121,29 @@ def render_cuts(ids=None, pct=19, samples=8):
             if isinstance(t, str):
                 base = xf if xf else (Vector((fr["pos"][0], fr["pos"][1], 0)), 0.0)
                 t = _local(base[0], base[1], PHONE_LOCAL if t == "phone" else BASKET_LOCAL)
-            cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
+            items = list(fr.get("held", []))
+            ch = fr.get("chest")
+            if ch:
+                # 가슴 높이에 들고 고개를 숙여 보는 자세. 앞으로 fwd, 눈에서 drop 아래, 옆으로 side (m)
+                post = {"stand": (0.33, 0.42), "sit": (0.30, 0.33), "car": (0.30, 0.36)}[ch.get("posture", "stand")]
+                d = Vector(t) - cam.location; d.z = 0
+                d = d.normalized() if d.length > 1e-6 else Vector((0, 1, 0))
+                right = Vector((d.y, -d.x, 0))
+                center = cam.location + d * post[0] - Vector((0, 0, post[1]))
+                look = center + right * ch.get("look_side", 0.0)
+                if ch.get("look", True):
+                    t = look
+                cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
+                bpy.context.view_layer.update()
+                inv = cam.matrix_world.inverted()
+                for it in ch["items"]:
+                    w = center + right * it.get("side", 0.0) + Vector((0, 0, it.get("up", 0.0)))
+                    pc = inv @ w
+                    items.append({"prop": it["prop"], "xyz": [pc.x, pc.y, -pc.z], "rot": it.get("rot", [-8, 0, 0])})
+            else:
+                cam.rotation_euler = (Vector(t) - cam.location).to_track_quat("-Z", "Y").to_euler()
             cam["note"] = cut.get("note", "")
-            _held(cam, fr.get("held", []))
+            _held(cam, items)
             hidden = [o for o in bpy.data.objects if fr.get("hide") and o.name.startswith(tuple(fr["hide"])) and not o.hide_render]
             for o in hidden: o.hide_render = True
             s.camera = cam
@@ -138,3 +160,26 @@ def render_cuts(ids=None, pct=19, samples=8):
     _held(None, [])
     s.camera, s.render.resolution_percentage, s.eevee.taa_render_samples, s.render.filepath = keep
     return done
+
+
+def render_cuts_async(ids=None, pct=19, samples=8, done_name="_RENDER_DONE"):
+    """MCP 호출이 막히지 않게 타이머로 한 컷씩 렌더한다. 끝나면 Art/Renders/conti/_RENDER_DONE 파일이 생긴다."""
+    s = bpy.context.scene
+    root = _root()
+    data = json.load(open(os.path.join(root, "Art", "Blender", "layout", f"{s.name}_cuts.json"), encoding="utf-8"))
+    todo = [c["id"] for c in data["cuts"] if not ids or c["id"] in ids]
+    flag = os.path.join(root, "Art", "Renders", "conti", done_name)
+    if os.path.exists(flag):
+        os.remove(flag)
+    state = {"i": 0}
+
+    def tick():
+        if state["i"] >= len(todo):
+            bpy.ops.wm.save_mainfile()
+            open(flag, "w").write(f"{s.name} {len(todo)}")
+            return None
+        render_cuts(ids=[todo[state["i"]]], pct=pct, samples=samples)
+        state["i"] += 1
+        return 0.05
+    bpy.app.timers.register(tick, first_interval=0.2)
+    return len(todo)

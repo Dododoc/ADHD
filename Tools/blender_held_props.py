@@ -4,7 +4,7 @@ BlenderMCP에서 exec(open(이 파일).read()) 뒤 build_held() 를 한 번 부�
 컷 좌표 파일에서 프레임마다 "held": [{"prop": "phone_memo", "xyz": [오른쪽, 위, 앞], "rot": [x, y, z]}] 로 카메라 기준 위치를 적는다.
 소품: phone_memo / phone_notify / phone_call / phone_photo / meat_a / meat_b / tongs / sausage / mallow / toybox / can
 """
-import bpy, math
+import bpy, bmesh, math
 
 exec(open(__import__("os").path.join(__import__("os").path.dirname(bpy.data.filepath), "..", "..", "..", "Tools", "blender_toon_lib.py"), encoding="utf-8").read())
 
@@ -19,6 +19,27 @@ def build_held():
 
     def root(name):
         r = bpy.data.objects.new("HELD_" + name, None); c.objects.link(r); r.hide_render = True; return r
+
+    def _mesh(r, n, loc, bm, mat, smooth=True):
+        for f in bm.faces: f.smooth = smooth
+        me = bpy.data.meshes.new(f"{r.name}_{n}"); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+        o = bpy.data.objects.new(f"{r.name}_{n}", me); c.objects.link(o); o.location = loc; o.parent = r; o.visible_shadow = False; o.hide_render = True
+        return o
+
+    def rnd(r, n, loc, rad, h, mat, axis="y"):
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=rad, radius2=rad, depth=h)
+        o = _mesh(r, n, loc, bm, mat)
+        if axis == "y": o.rotation_euler.x = math.radians(90)
+        return o
+
+    def ell(r, n, loc, size, mat):
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=18, v_segments=12, radius=0.5)
+        for v in bm.verts: v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+        return _mesh(r, n, loc, bm, mat)
+
+    def ear(r, n, loc, mat, sx):
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.032, radius2=0.002, depth=0.06)
+        o = _mesh(r, n, loc, bm, mat); o.rotation_euler = (math.radians(-90), 0, math.radians(-12 * sx)); return o
 
     def part(r, n, loc, size, mat):
         o = box(f"{r.name}_{n}", loc, size, mat, "HELD"); o.parent = r; o.visible_shadow = False; o.hide_render = True; return o
@@ -68,8 +89,11 @@ def build_held():
     r = root("toybox"); part(r, "box", (0, 0, 0), (0.3, 0.22, 0.07), off); part(r, "band", (0, 0.08, 0.036), (0.29, 0.045, 0.002), ink)
     part(r, "tent", (0, -0.02, 0.036), (0.1, 0.08, 0.002), warm); part(r, "ground", (0, -0.075, 0.036), (0.22, 0.02, 0.002), grey)
     for i in range(4): part(r, f"stud{i}", (-0.09 + 0.06 * i, 0.08, 0.038), (0.02, 0.02, 0.002), scr)
-    r = root("can"); part(r, "body", (0, 0, 0), (0.066, 0.12, 0.066), warm); part(r, "top", (0, 0.062, 0), (0.06, 0.006, 0.06), metal)
-    part(r, "mark", (0, 0, 0.034), (0.03, 0.045, 0.002), ink); part(r, "band", (0, -0.045, 0.034), (0.066, 0.012, 0.002), scr)
+    # 캔: 원통 (축 = 로컬 y), 위 뚜껑과 따개, 캐릭터 실루엣 라벨
+    r = root("can")
+    rnd(r, "body", (0, 0, 0), 0.033, 0.12, warm); rnd(r, "top", (0, 0.061, 0), 0.03, 0.004, metal); rnd(r, "neck", (0, 0.055, 0), 0.031, 0.01, metal)
+    rnd(r, "band", (0, -0.042, 0), 0.0335, 0.016, scr); part(r, "tab", (0.008, 0.064, 0.006), (0.012, 0.002, 0.018), grey)
+    rnd(r, "mark", (0, 0.004, 0.031), 0.012, 0.004, ink, axis="z"); part(r, "markear", (0, 0.02, 0.032), (0.022, 0.012, 0.003), ink)
     # 라면 묶음 (M2)
     r = root("ramen"); part(r, "bag", (0, 0, 0), (0.26, 0.2, 0.07), warm); part(r, "label", (0, 0.015, 0.036), (0.17, 0.1, 0.002), scr)
     part(r, "bowl", (0, 0.015, 0.038), (0.08, 0.05, 0.002), ink); part(r, "band", (0, -0.075, 0.036), (0.26, 0.03, 0.002), ink)
@@ -77,11 +101,13 @@ def build_held():
     noodle = emit("HELD_noodle", "#F2C97A", 1.0)
     r = root("samplecup"); part(r, "cup", (0, 0, -0.04), (0.075, 0.075, 0.08), off); part(r, "rim", (0, 0, 0.001), (0.082, 0.082, 0.004), scr)
     part(r, "noodle", (0, 0, 0.004), (0.06, 0.06, 0.004), noodle); part(r, "pick", (0.02, 0.03, 0.02), (0.004, 0.09, 0.004), warml)
-    r = root("catdoll"); part(r, "body", (0, -0.06, 0), (0.17, 0.18, 0.09), grey); part(r, "head", (0, 0.09, 0.01), (0.16, 0.13, 0.09), grey)
+    # 고양이 인형: 둥근 몸통·머리, 세모 귀, 흰 앞발, 눈·코 (정면이 카메라 쪽 = 로컬 +z)
+    r = root("catdoll")
+    ell(r, "body", (0, -0.06, 0), (0.17, 0.19, 0.11), grey); ell(r, "head", (0, 0.085, 0.012), (0.17, 0.14, 0.11), grey)
     for sx in (-1, 1):
-        part(r, f"ear{sx}", (0.055 * sx, 0.165, 0.01), (0.045, 0.045, 0.06), grey); part(r, f"eye{sx}", (0.035 * sx, 0.1, 0.056), (0.018, 0.022, 0.002), ink)
-        part(r, f"paw{sx}", (0.05 * sx, -0.14, 0.03), (0.05, 0.05, 0.05), scr)
-    part(r, "nose", (0, 0.07, 0.056), (0.014, 0.01, 0.002), warm)
+        ear(r, f"ear{sx}", (0.052 * sx, 0.16, 0.012), grey, sx)
+        ell(r, f"eye{sx}", (0.034 * sx, 0.095, 0.066), (0.02, 0.026, 0.006), ink); ell(r, f"paw{sx}", (0.045 * sx, -0.135, 0.04), (0.05, 0.045, 0.04), scr)
+    ell(r, "nose", (0, 0.072, 0.067), (0.014, 0.01, 0.005), warm); ell(r, "muzzle", (0, 0.068, 0.06), (0.05, 0.035, 0.012), scr)
     # 폰 화면 변형 (같은 구도에서 화면만 다름). 항목 = (x, y, 폭, 높이, 재질)
     def screen(name, items):
         r = phone(name)

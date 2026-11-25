@@ -39,10 +39,18 @@ def load():
     return cuts
 
 
+POSTURE = {"stand": (0.33, 0.42), "sit": (0.30, 0.33), "car": (0.30, 0.36)}
+
+
 def direction(fr):
     t = fr["target"]
     if isinstance(t, str):
         return t
+    ch = fr.get("chest")
+    if ch and ch.get("look", True):   # 가슴 높이를 내려다보는 자세: 실제로 보는 점을 계산
+        fwd, drop = POSTURE[ch.get("posture", "stand")]
+        h = [t[0] - fr["pos"][0], t[1] - fr["pos"][1]]; n = math.hypot(*h) or 1
+        t = [fr["pos"][0] + h[0] / n * fwd, fr["pos"][1] + h[1] / n * fwd, fr["pos"][2] - drop]
     d = [t[i] - fr["pos"][i] for i in range(3)]
     n = math.sqrt(sum(v * v for v in d)) or 1
     return [v / n for v in d]
@@ -67,6 +75,20 @@ def compare(a, la, b, lb):
     return "어긋남", ", ".join(why)
 
 
+def flow_chains():
+    f = os.path.join(ROOT, "Assets", "_Project", "Data", "flow.json")
+    if not os.path.exists(f):
+        return []
+    flow = json.load(open(f, encoding="utf-8")); out = []
+    for sc in ("mart", "camp"):
+        for ini in flow[sc]["initial"]:
+            ap = ini["approach"]; out.append(["HUB:" + sc] + ap)
+            for k in ini["tails"]:
+                rest = [c for c in flow[sc]["tails"][k]["clips"] if c not in ap]
+                out.append([ap[-1]] + rest + (["K0-1"] if sc == "mart" else ["T-1"]))
+    return out
+
+
 def main():
     cuts = load(); report = {}; rows = []
     def frame(node, which):
@@ -74,7 +96,7 @@ def main():
             h = HUB[node[4:]]; return h, h["lens"]
         c = cuts.get(node)
         return (c[which], c["lens"]) if c else (None, None)
-    for chain in CHAINS:
+    for chain in [c for c in CHAINS if not (len(c) > 1 and c[0].startswith('HUB:'))] + flow_chains():
         for a, b in zip(chain, chain[1:]):
             fa, la = frame(a, "end"); fb, lb = frame(b, "start")
             if fa is None or fb is None:
