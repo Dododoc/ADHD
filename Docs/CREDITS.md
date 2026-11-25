@@ -1,1 +1,2 @@
 - 3D 모델 "Cat Sitting" by chaitanyak (Sketchfab, CC BY 4.0) — 주차장 고양이(`CARDAY_cat`), 장난감 섬 고양이 인형(`PROP_toy_cat`, `HELD_catdoll`). 형태만 쓰고 색은 평면 3단으로 바꿈. https://sketchfab.com/3d-models/f668e55f12d8460f898545855b0f244d
+- 사람 모델: MPFB 애드온 + MakeHuman system assets (CC0) — 마트 직원 · 손님(`CHR_staff_*`, `CHR_shopper_*`), 캠핑 친구(`CHR_friend_*`). 몸 · 옷 · 머리 형태만 쓰고 색은 평면 3단으로 바꿈. https://static.makehumancommunity.org/

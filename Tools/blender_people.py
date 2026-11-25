@@ -1,0 +1,90 @@
+"""자리 표시용 마네킹을 사람 모델로 바꾼다 (MPFB + MakeHuman CC0 옷·머리). 평면 3단 색으로 칠한다.
+
+BlenderMCP에서 exec(open(이 파일).read()) 뒤
+  person(name, x, y, face_deg, sex="male", height=1.72, clothes=[...], hair="short02", pose="stand", colors={...})
+pose: "stand"(팔을 내림) / "work"(팔꿈치를 굽혀 앞으로) / "push"(두 팔을 앞으로 뻗음) / "pocket"(한 손은 내림, 한 손은 굽힘)
+만든 뒤 메쉬로 굳혀 리그를 지운다 (가벼움). 얼굴은 보이지 않게 배치하는 규칙은 그대로.
+"""
+import bpy, math, os
+from mathutils import Euler
+
+exec(open(os.path.join(os.path.dirname(bpy.data.filepath), "..", "..", "..", "Tools", "blender_toon_lib.py"), encoding="utf-8").read())
+from bl_ext.blender_org.mpfb.services.assetservice import AssetService
+from bl_ext.blender_org.mpfb.services.humanservice import HumanService
+
+
+def _asset(kind, stem):
+    for p in AssetService.list_mhclo_assets(kind):
+        if os.path.basename(p).startswith(stem):
+            return str(p)
+    return None
+
+
+POSES = {   # 뼈 이름 → (x, y, z) 도. MPFB 기본 리그의 쉼 자세는 팔이 45도 벌어진 A자세 (측정값으로 맞춤)
+    "stand": {"upperarm01.L": (0, 0, -32), "upperarm01.R": (0, 0, 32)},
+    "work": {"upperarm01.L": (0, 0, -40), "upperarm01.R": (0, 0, 40), "lowerarm01.L": (60, 0, 0), "lowerarm01.R": (60, 0, 0)},
+    "push": {"upperarm01.L": (25, 0, -38), "upperarm01.R": (25, 0, 38), "lowerarm01.L": (35, 0, 0), "lowerarm01.R": (35, 0, 0)},
+    "pocket": {"upperarm01.L": (0, 0, -32), "upperarm01.R": (0, 0, 40), "lowerarm01.R": (70, 0, 0)},
+}
+
+
+def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casualsuit01", "shoes01"), hair="short02",
+           pose="stand", colors=None, collection="CHR", night=False):
+    colors = colors or {}
+    for o in list(bpy.data.objects):
+        if o.name == name or o.name.startswith(name + "_"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    before = set(bpy.data.objects)
+    bpy.ops.mpfb.create_human()
+    basemesh = next(o for o in bpy.data.objects if o not in before and o.type == "MESH")
+    HumanService.set_character_value(basemesh, "gender", 1.0 if sex == "male" else 0.0) if hasattr(HumanService, "set_character_value") else None
+    bpy.context.view_layer.objects.active = basemesh
+    bpy.ops.mpfb.add_standard_rig()
+    bpy.context.view_layer.objects.active = basemesh
+    for c in clothes:
+        p = _asset("clothes", c)
+        if p:
+            bpy.ops.mpfb.load_library_clothes(filepath=p, object_type="Clothes", material_type="MAKESKIN")
+    if hair:
+        p = _asset("hair", hair)
+        if p:
+            bpy.ops.mpfb.load_library_clothes(filepath=p, object_type="Hair", material_type="MAKESKIN")
+    rig = next((o for o in bpy.data.objects if o not in before and o.type == "ARMATURE"), None)
+    if rig:
+        for bn, rot in POSES.get(pose, {}).items():
+            b = rig.pose.bones.get(bn)
+            if b:
+                b.rotation_mode = "XYZ"; b.rotation_euler = Euler(tuple(math.radians(a) for a in rot))
+    bpy.context.view_layer.update()
+    # 메쉬로 굳히기: 몸·옷·머리를 평가된 메쉬로 복사, 원본과 리그는 지움
+    kw = dict(t_dark=0.02, t_lit=0.16) if night else {}
+    col = {"skin": colors.get("skin", "#C9A48A"), "top": colors.get("top", "#6E727A"), "bottom": colors.get("bottom", "#3A3D45"),
+           "hair": colors.get("hair", "#1E2129"), "shoes": colors.get("shoes", "#1E2129")}
+    dg = bpy.context.evaluated_depsgraph_get()
+    new_objs = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
+    parts = []
+    for o in new_objs:
+        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        n = o.name.lower()
+        key = "hair" if ("hair" in n or hair and hair in n) else "shoes" if "shoe" in n else "skin" if o == basemesh else "top"
+        me.materials.clear()
+        if key == "top":   # 옷은 높이로 위아래 색을 나눈다 (허리 아래 = 하의)
+            me.materials.append(toon(f"TOON_{name}_top", col["top"], **kw)); me.materials.append(toon(f"TOON_{name}_bottom", col["bottom"], **kw))
+            zs = [v.co.z for v in me.vertices]; zc = min(zs) + (max(zs) - min(zs)) * 0.0 if zs else 0
+            for p in me.polygons:
+                p.material_index = 1 if (o.matrix_world @ me.vertices[p.vertices[0]].co).z < 0.98 else 0
+        else:
+            me.materials.append(toon(f"TOON_{name}_{key}", col[key], **kw))
+        for p in me.polygons:
+            p.use_smooth = True
+        ob = bpy.data.objects.new(f"{name}_{key}_{len(parts)}", me); coll(collection).objects.link(ob)
+        ob.matrix_world = o.matrix_world.copy(); parts.append(ob)
+    for o in [o for o in bpy.data.objects if o not in before and o not in parts]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    root = bpy.data.objects.new(name, None); coll(collection).objects.link(root)
+    for ob in parts:
+        ob.parent = root
+    k = height / 1.75
+    root.scale = (k, k, k); root.location = (x, y, 0); root.rotation_euler.z = math.radians(face_deg + 180)   # MPFB 사람은 -y를 봄. face_deg 0 = +y를 봄 (마네킹과 같은 규칙)
+    root["placeholder"] = "사람 모델(MPFB, MakeHuman CC0). 이미지 생성 때 캐릭터 레퍼런스로 다듬음"
+    return root
