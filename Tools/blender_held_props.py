@@ -73,5 +73,14 @@ def build_held():
     # 라면 묶음 (M2)
     r = root("ramen"); part(r, "bag", (0, 0, 0), (0.26, 0.2, 0.07), warm); part(r, "label", (0, 0.015, 0.036), (0.17, 0.1, 0.002), scr)
     part(r, "bowl", (0, 0.015, 0.038), (0.08, 0.05, 0.002), ink); part(r, "band", (0, -0.075, 0.036), (0.26, 0.03, 0.002), ink)
+    # 시식 종이컵 (위에서 본 모습: 컵 입구가 카메라 쪽), 고양이 인형 (정면)
+    noodle = emit("HELD_noodle", "#F2C97A", 1.0)
+    r = root("samplecup"); part(r, "cup", (0, 0, -0.04), (0.075, 0.075, 0.08), off); part(r, "rim", (0, 0, 0.001), (0.082, 0.082, 0.004), scr)
+    part(r, "noodle", (0, 0, 0.004), (0.06, 0.06, 0.004), noodle); part(r, "pick", (0.02, 0.03, 0.02), (0.004, 0.09, 0.004), warml)
+    r = root("catdoll"); part(r, "body", (0, -0.06, 0), (0.17, 0.18, 0.09), grey); part(r, "head", (0, 0.09, 0.01), (0.16, 0.13, 0.09), grey)
+    for sx in (-1, 1):
+        part(r, f"ear{sx}", (0.055 * sx, 0.165, 0.01), (0.045, 0.045, 0.06), grey); part(r, f"eye{sx}", (0.035 * sx, 0.1, 0.056), (0.018, 0.022, 0.002), ink)
+        part(r, f"paw{sx}", (0.05 * sx, -0.14, 0.03), (0.05, 0.05, 0.05), scr)
+    part(r, "nose", (0, 0.07, 0.056), (0.014, 0.01, 0.002), warm)
     c.hide_viewport = True
     return [o.name for o in c.objects if o.parent is None]
