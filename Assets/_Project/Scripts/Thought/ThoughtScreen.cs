@@ -5,11 +5,12 @@ using ADHD.Flow;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// 위 화면(생각). 고를 수 있는 생각을 좌·중·우 3구역에 하나씩 띄운다 (한 구역에 겹치지 않게, THOUGHT_SCREEN.md 2장).
+/// 위 화면(생각)의 간단한 버전 (글자만). 입자 미디어아트는 ThoughtField.
+/// 고를 수 있는 생각을 좌·중·우 3구역에 하나씩 띄운다 (한 구역에 겹치지 않게, THOUGHT_SCREEN.md 2장).
 /// 생각이 3개보다 많으면 구역마다 차례로 바뀌어 뜬다 (바라보는 구역은 바뀌지 않음). 나머지는 흐린 배경 딴생각으로 떠다님.
 /// 응시하면 커지며 진행 막대가 차고, 다 차면 그 생각이 아래 화면 위쪽으로 떨어진다.
 /// 연출 값은 인스펙터에서 조정 (지우가 직접 맞출 수 있게).
-public class ThoughtScreen : MonoBehaviour
+public class ThoughtScreen : ThoughtView
 {
     [SerializeField] RectTransform area;
     [SerializeField] GazeSelector selector;
@@ -40,11 +41,17 @@ public class ThoughtScreen : MonoBehaviour
                            22, TextAnchor.UpperCenter, new Color(1, 1, 1, 0.35f));
     }
 
-    public void SetHint(string s) => hint.text = s;
+    public override void SetHint(string s) => hint.text = s;
 
     int forced = -1;
     /// 자동 진행(시연·테스트)용: 응시 없이 options의 i번째를 고른 것으로 처리 (떨어지는 연출은 같음)
-    public void ForcePick(int optionIndex) => forced = optionIndex;
+    public override void ForcePick(int optionIndex) => forced = optionIndex;
+
+    public override void ResetView()
+    {
+        StopAllCoroutines();
+        foreach (Transform c in area) if (c.name == "Choice") Destroy(c.gameObject);
+    }
 
     class Slot
     {
@@ -53,7 +60,7 @@ public class ThoughtScreen : MonoBehaviour
     }
 
     /// options 중 하나를 응시로 고르면 onChosen(번호)을 부르고 끝난다.
-    public IEnumerator Choose(IList<string> options, Action<int> onChosen)
+    public override IEnumerator Choose(IList<string> options, Action<int> onChosen, ChooseMode mode)
     {
         var root = UiKit.Rect("Choice", area, Vector2.zero, Vector2.one);
         var slots = new Slot[3];

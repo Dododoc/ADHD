@@ -14,7 +14,7 @@ namespace ADHD.Flow
     public class FlowRunner : MonoBehaviour
     {
         [SerializeField] TextAsset flowJson;
-        [SerializeField] ThoughtScreen thoughts;
+        [SerializeField] ThoughtView thoughts;
         [SerializeField] LowerScreen lower;
 
         [Header("진행")]
@@ -48,8 +48,7 @@ namespace ADHD.Flow
         void Restart()
         {
             if (run != null) StopCoroutine(run);
-            thoughts.StopAllCoroutines();
-            foreach (Transform c in thoughts.transform) if (c.name == "Choice") Destroy(c.gameObject);
+            thoughts.ResetView();
             run = StartCoroutine(Run());
         }
 
@@ -72,8 +71,9 @@ namespace ADHD.Flow
             // 0. 연습 생각 (실패 없음): 하나만 뜨고, 바라보면 꼬리 생각이 이어 뜸
             var T = F["tutorial"];
             thoughts.SetHint("연습 · 떠오른 생각을 바라보세요");
-            yield return Choose(new[] { (string)T["initial"] }, _ => { });
-            yield return Choose(new[] { (string)T["tail"] }, _ => { });
+            yield return Choose(new[] { (string)T["initial"] }, _ => { }, ThoughtView.ChooseMode.Paper);
+            if (thoughts.BeginFragments((string)T["initial"], 2.6f / speed)) yield return new WaitForSeconds(2.6f / speed);
+            yield return Choose(new[] { (string)T["tail"] }, _ => { }, ThoughtView.ChooseMode.Tail);
             lower.Land((string)T["tail"]);
             Say("연습: " + T["tail"]);
             yield return Play(Seq("opening"));
@@ -117,14 +117,16 @@ namespace ADHD.Flow
             var S = (JObject)F[scene];
             lower.ClearLand();
             lower.Hold((string)S["hub"]); lower.SetDim(true);
+            thoughts.SetMood(scene);
             var initial = ((JArray)S["initial"]).Cast<JObject>().ToList();
             thoughts.SetHint(scene == "mart" ? "마트 · 떠오른 생각 하나를 바라보세요" : "캠핑장 · 떠오른 생각 하나를 바라보세요");
             int pick = -1;
-            yield return Choose(initial.Select(x => (string)x["text"]).ToList(), i => pick = i);
+            yield return Choose(initial.Select(x => (string)x["text"]).ToList(), i => pick = i, ThoughtView.ChooseMode.Paper);
             var x0 = initial[pick];
             Say($"{scene} 초기 생각: {x0["text"]}");
             lower.Land((string)x0["text"]);
             var ap = Arr(x0["approach"]).ToArray();
+            thoughts.BeginFragments((string)x0["text"], ap.Sum(c => lower.CutSeconds(c)));   // 다가가는 동안 위 화면에 연상의 파편
             yield return Play(ap.ToList());
 
             lower.SetDim(true);
@@ -132,17 +134,17 @@ namespace ADHD.Flow
             var tails = tailIds.Select(k => (JObject)S["tails"][k]).ToList();
             thoughts.SetHint("이어지는 생각 하나를 바라보세요");
             int tp = -1;
-            yield return Choose(tails.Select(t => (string)t["text"]).ToList(), i => tp = i);
+            yield return Choose(tails.Select(t => (string)t["text"]).ToList(), i => tp = i, ThoughtView.ChooseMode.Tail);
             Say($"{scene} 꼬리 생각: {tails[tp]["text"]}");
             lower.Land((string)tails[tp]["text"]);
             done(tails[tp], ap, x0["return"]?.Type == JTokenType.String ? (string)x0["return"] : null);
         }
 
-        IEnumerator Choose(IList<string> options, System.Action<int> onChosen)
+        IEnumerator Choose(IList<string> options, System.Action<int> onChosen, ThoughtView.ChooseMode mode)
         {
             lower.SetDim(true);
             var auto = StartCoroutine(AutoPick(options));
-            yield return thoughts.Choose(options, onChosen);
+            yield return thoughts.Choose(options, onChosen, mode);
             StopCoroutine(auto);
             thoughts.SetHint("");
         }

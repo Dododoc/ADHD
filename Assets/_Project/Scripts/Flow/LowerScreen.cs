@@ -75,6 +75,13 @@ namespace ADHD.Flow
             SetLabel(cutId, "멈춤");
         }
 
+        /// 지금 속도에서 이 컷이 재생되는 시간(초)
+        public float CutSeconds(string cutId)
+        {
+            var info = ContiLibrary.Info(cutId);
+            return (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
+        }
+
         public IEnumerator PlayCut(string cutId)
         {
             var info = ContiLibrary.Info(cutId);

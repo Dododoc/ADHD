@@ -1,0 +1,205 @@
+// 위 화면 입자 하나의 무리: 먼지 / 글자(구역 0~2) / 연상의 파편(3) / 떨어짐(9).
+// 형태는 텍스처의 밝은 픽셀에서 목표점을 계속 다시 뽑아 만든다 → 굳지 않고 늘 미세하게 움직임.
+#pragma kernel Init
+#pragma kernel Step
+#pragma kernel Reassign
+
+struct P { float4 pos; float4 vel; float4 tgt; float4 attr; };
+// pos.xyz 위치, pos.w 알파 / vel.xyz 속도, vel.w 이 시각부터 목표를 따라감
+// tgt.xy 목표(구역 안의 0~1 좌표: 구역이 떠다녀도 따라감), tgt.z 깊이, tgt.w 다음 목표 뽑기 시각 (떨어짐: tgt.xyz 월드 위치, tgt.w 바닥 닿은 시각 · -1 = 아직)
+// attr.x 슬롯(-1 먼지, 0~2 글자, 3 파편, 9 떨어짐), attr.y 해시1, attr.z 해시2, attr.w 크기
+
+RWStructuredBuffer<P> _P;
+uint _Count;
+float _T, _Dt;
+float4 _World;        // x 너비, y 높이, z 깊이 폭, w 바닥 높이
+float4 _SlotRect[4];  // x, y, w, h (월드)
+float4 _SlotParam[4]; // x 맺힘 정도(0~1), y 흩어짐 끝 시각, z 목표 다시 뽑기 간격, w 빛남(응시)
+float4 _SlotMorph[4]; // x A→B 진행, y·z 번짐 시작점, w B 텍스처 있음
+float4 _Gaze;         // xy 시선, z 반경, w 미는 힘
+float4 _Attract;      // x 끌어당기는 슬롯, y 양(0~1)
+float4 _Flow;         // x 흐름 세기, y 흐름 주파수, z 상승, w 먼지 감쇠
+float4 _Dust;         // x 먼지 알파
+float _Shed;          // 파편에서 초당 떨어져 나가는 비율
+float4 _Disp;         // x 흩어짐 최소, y 흩어짐 최대 (월드): 형태를 이루는 입자가 제자리 주변을 떠다니는 폭
+
+Texture2D<float4> _T0, _T1, _T2, _T3, _T4;
+SamplerState sampler_linear_clamp;
+
+int _From, _To;
+float4 _H;            // x,y 해시1 범위 / z,w 해시2 범위
+float4 _Focus;        // xy 기준점, z 지연, w 거리당 지연
+float4 _Re2;          // x 지연 흔들림, y 터지는 힘
+
+uint wang(uint s) { s = (s ^ 61u) ^ (s >> 16); s *= 9u; s = s ^ (s >> 4); s *= 0x27d4eb2du; s = s ^ (s >> 15); return s; }
+float rnd(uint id, uint salt) { return (float)(wang(id * 1973u + salt * 9277u + 1u) & 0xffffffu) / 16777216.0; }
+float vh(int3 c) { uint h = wang((uint)c.x * 73856093u ^ (uint)c.y * 19349663u ^ (uint)c.z * 83492791u); return (float)(h & 0xffffffu) / 16777216.0; }
+float vnoise(float3 p)
+{
+    int3 i = (int3)floor(p); float3 f = frac(p); f = f * f * (3.0 - 2.0 * f);
+    float a = lerp(vh(i), vh(i + int3(1, 0, 0)), f.x), b = lerp(vh(i + int3(0, 1, 0)), vh(i + int3(1, 1, 0)), f.x);
+    float c = lerp(vh(i + int3(0, 0, 1)), vh(i + int3(1, 0, 1)), f.x), d = lerp(vh(i + int3(0, 1, 1)), vh(i + int3(1, 1, 1)), f.x);
+    return lerp(lerp(a, b, f.y), lerp(c, d, f.y), f.z);
+}
+float2 curl2(float2 p, float t)
+{
+    const float e = 0.12;
+    float n1 = vnoise(float3(p.x, p.y + e, t)), n2 = vnoise(float3(p.x, p.y - e, t));
+    float n3 = vnoise(float3(p.x + e, p.y, t)), n4 = vnoise(float3(p.x - e, p.y, t));
+    return float2(n1 - n2, -(n3 - n4)) / (2.0 * e);
+}
+
+float lumAt(int s, bool useB, float2 uv)
+{
+    float4 c;
+    if (s == 0) c = _T0.SampleLevel(sampler_linear_clamp, uv, 0);
+    else if (s == 1) c = _T1.SampleLevel(sampler_linear_clamp, uv, 0);
+    else if (s == 2) c = _T2.SampleLevel(sampler_linear_clamp, uv, 0);
+    else if (useB) c = _T4.SampleLevel(sampler_linear_clamp, uv, 0);
+    else c = _T3.SampleLevel(sampler_linear_clamp, uv, 0);
+    return max(c.r, max(c.g, c.b));
+}
+
+float3 pickTarget(uint id, int s, float3 pos, P p, out bool ok)
+{
+    float4 r = _SlotRect[s];
+    float4 m = _SlotMorph[s];
+    bool useB = false;
+    if (s == 3 && m.w > 0.5)
+    {   // A의 한 부분(번짐 시작점)에서부터 B로 바뀌어 감
+        float d = distance((pos.xy - r.xy) / r.zw, m.yz);
+        useB = (p.attr.z * 0.45 + d * 0.55) < m.x * 1.1;
+    }
+    uint salt = (uint)(_T * 97.0);
+    float best = -1.0; float2 buv = 0;
+    [unroll] for (int k = 0; k < 6; k++)
+    {
+        float2 uv = float2(rnd(id, salt + k * 2u), rnd(id, salt + k * 2u + 1u));
+        float l = lumAt(s, useB, uv);
+        if (l > best) { best = l; buv = uv; }
+    }
+    ok = best > 0.3;
+    if (!ok) buv = float2(rnd(id, salt + 30u), rnd(id, salt + 31u));   // 못 찾으면 구역 안 아무 데나 (형태 주변을 떠도는 가루)
+    float3 t = float3(buv, (p.attr.z - 0.5) * _World.z * 0.25);
+    if (rnd(id, 3u) > _SlotParam[s].x)
+    {   // 다 맺히지 않는 입자: 형태 주변에 성기게 떠 있음
+        t.xy += (float2(rnd(id, salt + 20u), rnd(id, salt + 21u)) - 0.5) * 0.45;
+    }
+    return t;
+}
+
+[numthreads(256, 1, 1)]
+void Init(uint3 tid : SV_DispatchThreadID)
+{
+    uint id = tid.x; if (id >= _Count) return;
+    P p;
+    p.pos = float4(rnd(id, 11u) * _World.x, rnd(id, 12u) * _World.y, (rnd(id, 13u) - 0.5) * _World.z, 0);
+    p.vel = float4(0, 0, 0, 0);
+    p.tgt = float4(0.5, 0.5, 0, 0);
+    p.attr = float4(-1, rnd(id, 1u), rnd(id, 2u), 0.55 + rnd(id, 4u) * 1.0);
+    _P[id] = p;
+}
+
+[numthreads(256, 1, 1)]
+void Step(uint3 tid : SV_DispatchThreadID)
+{
+    uint id = tid.x; if (id >= _Count) return;
+    P p = _P[id];
+    int slot = (int)round(p.attr.x);
+    float h1 = p.attr.y, h2 = p.attr.z;
+    float3 pos = p.pos.xyz, vel = p.vel.xyz;
+    float2 fl = curl2(pos.xy * _Flow.y + h2 * 0.0, _T * 0.06);
+    float3 acc = 0; float damp = _Flow.w; float alphaT = 0;
+
+    int fs = -1;
+    if (slot >= 0 && slot < 4 && _T >= p.vel.w) fs = slot;
+    int asl = (int)round(_Attract.x);
+    if (fs < 0 && slot == -1 && asl >= 0 && h1 > 0.62 && h1 < 0.62 + 0.3 * _Attract.y) fs = asl;   // 응시할수록 먼지가 끌려옴
+
+    if (fs >= 0)
+    {
+        bool scatter = _T < _SlotParam[fs].y;
+        if (_T >= p.tgt.w || scatter)
+        {
+            bool ok; float3 nt = pickTarget(id, fs, pos, p, ok);
+            p.tgt.xyz = nt;
+            p.tgt.w = _T + _SlotParam[fs].z * (ok ? 0.5 + rnd(id, (uint)(_T * 13.0) + 5u) : 0.12);   // 못 찾은 입자는 곧 다시
+        }
+        float4 sr = _SlotRect[fs];
+        float3 tw = float3(sr.xy + p.tgt.xy * sr.zw, p.tgt.z);
+        // 굳지 않음: 입자마다 제자리 주변을 떠다니는 폭이 다름 (대부분은 조금, 일부는 멀리 흩어졌다 돌아옴). 응시하면 촘촘해짐
+        float hv = frac(h1 * 17.3 + h2 * 5.1);
+        float amp = lerp(_Disp.x, _Disp.y, hv * hv * hv) * (1.0 - 0.7 * saturate(_SlotParam[fs].w));
+        tw.xy += curl2(pos.xy * 0.8 + hv * 20.0, _T * 0.22) * amp;
+        if (scatter) { acc.xy += fl * 2.5; acc.z += (h2 - 0.4) * 2.0; damp = 1.2; }
+        else { acc += (tw - pos) * 30.0; damp = 7.5; }
+        alphaT = 0.85 + 0.7 * _SlotParam[fs].w;
+        if (slot == 3 && fs == 3 && rnd(id, (uint)(_T * 60.0) + 11u) < _Shed * _Dt) { slot = -1; p.vel.w = _T; }   // 파편 가장자리가 계속 가루로 풀림
+    }
+    else if (slot == 9 && _T < p.vel.w)
+    {   // 떨어지기 직전: 제자리에서 잠깐 머뭇거림 (한꺼번에 떨어지지 않고 쏟아지듯)
+        acc = (p.tgt.xyz - pos) * 12.0; acc.xy += fl * 0.6; damp = 5.0; alphaT = 1.2;
+    }
+    else if (slot == 9)
+    {   // 폭포처럼 떨어져 바닥(위 · 아래 화면 경계)에 닿으면 꺾여 가로로 흐르고 사라짐
+        acc = float3(0, -11.0, 0); damp = 0.4; alphaT = 1.0;
+        if (pos.y <= _World.w)
+        {
+            pos.y = _World.w;
+            if (p.tgt.w < 0) { p.tgt.w = _T; vel.x += sign(h2 - 0.5) * (1.0 + 2.2 * h1); }
+            vel.y = abs(vel.y) * 0.08; acc.y = 0; damp = 1.4;
+        }
+        if (p.tgt.w >= 0)
+        {
+            alphaT = saturate(1.0 - (_T - p.tgt.w) / 0.9);
+            if (_T - p.tgt.w > 1.0)
+            {
+                slot = -1; pos = float3(rnd(id, (uint)(_T * 7.0) + 31u) * _World.x, rnd(id, (uint)(_T * 7.0) + 32u) * _World.y, pos.z);
+                vel = 0; p.pos.w = 0; alphaT = 0;
+            }
+        }
+    }
+    else
+    {   // 먼지: 공기 중 먼지처럼, 벽에 튕기지 않고 화면 밖으로 흘러 나가 반대편에서 들어옴
+        // 흐름을 그대로 따라감(이류). 힘으로 밀면 입자가 흐름선에 몰려 실처럼 뭉침
+        float2 want = fl * _Flow.x * (0.6 + 0.8 * h2); want.y += _Flow.z;
+        acc.xy = (want - vel.xy) * 2.5; acc.z = -vel.z * 1.5; damp = 0.0;
+        float depth = saturate(p.pos.z / _World.z + 0.5);
+        float vis = saturate((frac(h2 * 7.13 + h1 * 3.71) - (1.0 - _Dust.y)) / max(_Dust.y, 1e-3));   // 먼지의 일부만 보임 → 검은 바탕에 성긴 먼지
+        alphaT = _Dust.x * vis * (0.5 + 0.5 * (1.0 - abs(depth - 0.5) * 2.0));
+        if (pos.x < -0.3) pos.x += _World.x + 0.6; else if (pos.x > _World.x + 0.3) pos.x -= _World.x + 0.6;
+        if (pos.y < -0.3) pos.y += _World.y + 0.6; else if (pos.y > _World.y + 0.3) pos.y -= _World.y + 0.6;
+    }
+
+    if (_Gaze.w > 0)
+    {   // 시선 자리의 빛 무리: 지나가는 입자를 살짝 밀어냄 (탄성 있게 제자리로 돌아옴)
+        float2 d = pos.xy - _Gaze.xy; float L = length(d);
+        if (L < _Gaze.z && L > 1e-4) acc.xy += d / L * (1.0 - L / _Gaze.z) * _Gaze.w * (fs >= 0 ? 1.0 : 0.25);
+    }
+
+    vel += acc * _Dt;
+    vel *= exp(-damp * _Dt);
+    pos += vel * _Dt;
+    p.pos.w = lerp(p.pos.w, alphaT, 1.0 - exp(-5.0 * _Dt));
+    p.pos.xyz = pos; p.vel.xyz = vel; p.attr.x = slot;
+    _P[id] = p;
+}
+
+[numthreads(256, 1, 1)]
+void Reassign(uint3 tid : SV_DispatchThreadID)
+{
+    uint id = tid.x; if (id >= _Count) return;
+    P p = _P[id];
+    int slot = (int)round(p.attr.x);
+    if (_From != -2 && slot != _From) return;
+    if (slot == 9 && _From != 9) return;
+    float h1 = p.attr.y, h2 = p.attr.z;
+    if (h1 < _H.x || h1 >= _H.y || h2 < _H.z || h2 >= _H.w) return;
+    p.attr.x = _To;
+    float d = distance(p.pos.xy, _Focus.xy);
+    p.vel.w = _T + _Focus.z + d * _Focus.w + rnd(id, 77u) * _Re2.x;   // 기준점에서 바깥으로 번지듯 시간차
+    float2 dir = d > 1e-4 ? (p.pos.xy - _Focus.xy) / d : float2(0, 1);
+    p.vel.xyz += float3(dir * _Re2.y, (rnd(id, 78u) - 0.3) * _Re2.y);
+    if (_To == 9) { p.tgt.xyz = p.pos.xyz; p.tgt.w = -1.0; } else p.tgt.w = 0.0;
+    _P[id] = p;
+}

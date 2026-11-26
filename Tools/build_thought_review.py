@@ -257,4 +257,16 @@ if __name__ == "__main__":
     gs = groups()
     open(os.path.join(ROOT, "Docs", "thought_review.html"), "w", encoding="utf-8").write(build_html(gs))
     open(os.path.join(ROOT, "Docs", "THOUGHT_TEXT_REVIEW.md"), "w", encoding="utf-8").write(build_md(gs))
+    # Unity 위 화면 프로토타입이 쓰는 화면용 문구 (원문 → 제안). 팀 확정 전의 제안값
+    screen = {}
+    for *_, ini, tails in gs:
+        for it in [ini] + tails:
+            if not it["rv"][1].startswith("("):
+                screen.setdefault(it["text"], it["rv"][1])
+    for k, v in TAIL.items():   # 묶음에 따라 다른 제안이 있는 꼬리 생각은 기본 제안으로
+        for sc in ("mart", "camp"):
+            if k in FLOW[sc]["tails"]:
+                screen[FLOW[sc]["tails"][k]["text"]] = v[1]
+    json.dump({"note": "화면용 짧은 문구 제안 (Tools/build_thought_review.py가 만듦, 팀 확정 전). ' / ' = 줄바꿈", "screen": screen},
+              open(os.path.join(ROOT, "Assets", "_Project", "Data", "screen_text.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(counts(gs), os.path.getsize(os.path.join(ROOT, "Docs", "thought_review.html")) // 1024, "KB")

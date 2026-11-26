@@ -10,6 +10,9 @@ public class MouseGazeSource : GazeSource
 
     public override bool IsLookingUp => Inside(out _);
     public override int Zone => Inside(out var x01) ? Mathf.Clamp((int)(x01 * 3f), 0, 2) : -1;
+    public override Vector2 Point01 => Inside(out var x01) ? new Vector2(x01, y01) : new Vector2(0.5f, 0.5f);
+
+    float y01;
 
     bool Inside(out float x01)
     {
@@ -21,6 +24,7 @@ public class MouseGazeSource : GazeSource
         RectTransformUtility.ScreenPointToLocalPointInRectangle(upperArea, p, uiCamera, out var local);
         var r = upperArea.rect;
         x01 = Mathf.InverseLerp(r.xMin, r.xMax, local.x);
+        y01 = Mathf.InverseLerp(r.yMin, r.yMax, local.y);
         return true;
     }
 }

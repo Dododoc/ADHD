@@ -10,4 +10,7 @@ public abstract class GazeSource : MonoBehaviour
 
     /// 보는 구역. 0=왼쪽, 1=가운데, 2=오른쪽, -1=판단 불가(얼굴 없음 등)
     public abstract int Zone { get; }
+
+    /// 위 화면 안에서 보는 점 (0~1, 왼쪽 아래가 0,0). 정확한 점을 모르는 구현은 구역 가운데를 돌려줌
+    public virtual Vector2 Point01 => new Vector2(Zone < 0 ? 0.5f : (Zone + 0.5f) / 3f, 0.5f);
 }

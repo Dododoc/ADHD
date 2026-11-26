@@ -44,15 +44,19 @@ public static class FlowPrototypeSetup
         var gaze = sys.AddComponent<MouseGazeSource>();
         var selector = sys.AddComponent<GazeSelector>();
         var lower = frame.gameObject.AddComponent<LowerScreen>();
-        var thoughts = upper.gameObject.AddComponent<ThoughtScreen>();
+        var thoughts = upper.gameObject.AddComponent<ThoughtField>();   // 입자 미디어아트. 글자만 있는 간단한 버전은 ThoughtScreen
         var runner = sys.AddComponent<FlowRunner>();
 
         Set(gaze, "upperArea", upper);
         Set(selector, "source", gaze);
         Set(lower, "frame", frame);
         Set(thoughts, "area", upper);
-        Set(thoughts, "selector", selector);
-        Set(thoughts, "lower", lower);
+        Set(thoughts, "gaze", gaze);
+        Set(thoughts, "compute", AssetDatabase.LoadAssetAtPath<ComputeShader>("Assets/_Project/Art/Shaders/ThoughtParticles.compute"));
+        Set(thoughts, "particleShader", AssetDatabase.LoadAssetAtPath<Shader>("Assets/_Project/Art/Shaders/ThoughtParticle.shader"));
+        Set(thoughts, "inkShader", AssetDatabase.LoadAssetAtPath<Shader>("Assets/_Project/Art/Shaders/InkBackground.shader"));
+        Set(thoughts, "fragmentsJson", AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Data/fragments.json"));
+        Set(thoughts, "screenTextJson", AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Data/screen_text.json"));
         Set(runner, "flowJson", AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Data/flow.json"));
         Set(runner, "thoughts", thoughts);
         Set(runner, "lower", lower);
@@ -66,6 +70,7 @@ public static class FlowPrototypeSetup
         var so = new SerializedObject(target);
         var p = so.FindProperty(field);
         if (p == null) { Debug.LogError($"{target.GetType().Name}.{field} 없음"); return; }
+        if (value == null) Debug.LogError($"{target.GetType().Name}.{field}에 넣을 에셋을 찾지 못함");
         p.objectReferenceValue = value;
         so.ApplyModifiedPropertiesWithoutUndo();
     }
