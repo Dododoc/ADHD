@@ -1,0 +1,1177 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Video;
+
+[ExecuteAlways]
+[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
+public sealed partial class UpperProjectionParticles : MonoBehaviour
+{
+    [SerializeField, Tooltip("캠핑장 하단 결과 영상 C1~C6 순서")]
+    private VideoClip[] campResultClips;
+    [SerializeField, Tooltip("마트 하단 결과 영상. 생각별로 첫 번째로 지정된 영상을 사용합니다.")]
+    private MarketResultRoute[] marketResultClips;
+    [System.Serializable]
+    private sealed class MarketResultRoute
+    {
+        [SerializeField] internal VideoClip[] clips;
+    }
+    private CampChapter campChapter;
+    private ThoughtResultProjection marketResult;
+
+    [SerializeField] private Texture2D textMask;
+    [SerializeField] private Texture2D relatedThoughts;
+    [SerializeField] private Texture2D thoughtObjects;
+    [SerializeField] private Texture2D runeAtlas;
+    [SerializeField] private Camera projectionCamera;
+    [SerializeField] private Material particleMaterial;
+    [SerializeField] private bool useMouse = true;
+    [SerializeField, Min(0.1f)] private float inkSeconds = 7.2f;
+    [SerializeField, Min(0.1f)] private float dwellSeconds = .85f;
+    [SerializeField, Min(0.01f)] private float dwellRadius = 0.13f;
+    [SerializeField, Min(0.1f)] private float relatedSeconds = 2.8f;
+    [SerializeField, Min(0.1f)] private float formationSeconds = 6.0f;
+    [SerializeField, Min(0.1f)] private float displaySeconds = 3.4f;
+
+    private const int DotCount = 72000;
+    private const int OpeningDustPoints = 88000;
+    private const int MaxSurfacePoints = 132000;
+    private const float GlyphPixelSize = 8.4f / 1280f;
+    private const float PaperHalfExtent = 80f;
+    private const int BranchCount = 8;
+    // Music opens the phone, crowds and queues recall the shopping list,
+    // an outing recalls camping, and the child and character recall the toy aisle.
+    private static readonly int[] PeripheralBranches = { 5, 1, 7, 1, 2, 2 };
+    private static int BranchForWord(int word) => word < BranchCount ? word : PeripheralBranches[word-BranchCount];
+
+    private static readonly int MaskProperty = Shader.PropertyToID("_ThoughtMask");
+    private static readonly int MaskSizeProperty = Shader.PropertyToID("_MaskSize");
+    private static readonly int InkProperty = Shader.PropertyToID("_InkProgress");
+    private static readonly int ProgressProperty = Shader.PropertyToID("_MorphProgress");
+    private static readonly int GlyphOpacityProperty = Shader.PropertyToID("_GlyphOpacity");
+    private static readonly int RuneProperty = Shader.PropertyToID("_RuneAtlas");
+    private static readonly int ColorProperty = Shader.PropertyToID("_ThoughtColor");
+    private static readonly int RevealProperty = Shader.PropertyToID("_Reveal");
+    private static readonly Vector4 MainColor = Vector4.one;
+    private static readonly Vector4 RelatedColor = Vector4.one;
+    private static readonly Vector2[] Corners = { new(-1, -1), new(1, -1), new(1, 1), new(-1, 1) };
+    private static readonly RectInt[] Regions = { new(163,850,354,153), new(990,955,290,114), new(725,662,270,170), new(1520,760,260,123), new(183,441,245,122), new(1170,439,240,115), new(552,166,387,131), new(1471,138,378,154) };
+    private enum Stage { Main, InkSpreading, Bursting, Forming, HoldingObject, ReturningObject, ReturningWords, InkReceding, RestoringMain }
+    private Stage stage;
+    private MarketLettering lettering;
+    private CampDotType tailLettering;
+    private float marketInterruption;
+    private const float MarketWashAt = 6.72f;
+    private const int MarketStarCount = 1000;
+    private const int MarketDistantStarCount = 5200;
+    private const int MarketFormationStarCount = 1600;
+    private const float MarketBurstSeconds = 2.95f;
+    private Vector2 starTarget, starBurstCenter;
+    private float starCharge, starBurstStart = -1f;
+    private int starGazeGroup = -1;
+    private readonly Vector4[] wordBursts = new Vector4[BranchCount + 6];
+    private const float ReturnObjectSeconds = 4.4f;
+    private const float ReturnWordsSeconds = 3.1f;
+    private const float ReverseWashSeconds = 4.6f;
+    private Vector2 cursorPosition, cursorVelocity;
+    private bool cursorWasInside;
+    private float cursorVisibility;
+    private float WashSeconds => Mathf.Max(5.8f,relatedSeconds);
+    private Mesh mainMesh;
+    private Mesh openingDustMesh;
+    private Mesh branchMesh;
+    private MeshFilter meshFilter;
+    private MeshRenderer meshRenderer;
+    private MaterialPropertyBlock properties;
+    private Color32[] objectPixels;
+    private int mainPointCount;
+    private List<Vector3>[] mainGlyphs = new List<Vector3>[BranchCount];
+    private readonly List<Vector3>[] peripheralGlyphs = new List<Vector3>[6];
+    private readonly Bounds[] wordBounds = new Bounds[BranchCount];
+    private readonly Bounds[] backgroundBounds = new Bounds[6];
+    private readonly Vector4[] thoughtOffsets = new Vector4[BranchCount + 6];
+    private readonly Vector2[] thoughtTravel = new Vector2[BranchCount + 6];
+    private Vector2 externalViewport;
+    private bool externalValid;
+    private float dwellLastSeen;
+    private float inkStart = -1f;
+    private float stageStart;
+    private float dwellStart = -1f;
+    private const string OpeningHint = "글자 위에서 잠시 머물거나 눌러 보세요";
+    private float marketEventAge;
+    private int dwellWord = -1;
+    private int lastWord = -1;
+
+
+    public void SetExternalPointer(Vector2 lowerViewport, bool valid)
+    {
+        externalViewport = lowerViewport;
+        externalValid = valid;
+        if (campChapter != null) campChapter.SetExternalPointer(lowerViewport, valid);
+    }
+
+    public void Configure(Texture2D mask, Texture2D related, Texture2D objects,
+        Texture2D runes, Camera cameraForProjection, Material material)
+    {
+        ReleaseMeshes();
+        textMask = mask;
+        relatedThoughts = related;
+        thoughtObjects = objects;
+        runeAtlas = runes;
+        projectionCamera = cameraForProjection;
+        particleMaterial = material;
+        ResetSequence();
+        Build();
+    }
+
+    private void OnEnable()
+    {
+        if (Application.isPlaying && lettering == null)
+        {
+            lettering = new MarketLettering(GetComponent<MarketThoughtChat>());
+            tailLettering = new CampDotType(lettering, OpeningHint, true);
+        }
+        ResetSequence();
+        Build();
+    }
+
+    private void OnDisable()
+    {
+        if (campChapter != null)
+        {
+            campChapter.enabled = false;
+            Destroy(campChapter);
+            campChapter = null;
+            meshRenderer.enabled = true;
+        }
+
+        if (lettering?.OpeningFloor != null)
+            Destroy(lettering.OpeningFloor);
+        if (lettering?.OpeningRain != null)
+            Destroy(lettering.OpeningRain);
+        if (marketResult != null) Destroy(marketResult.gameObject);
+        marketResult = null;
+        tailLettering?.Dispose();
+        tailLettering = null;
+        lettering?.Dispose();
+        lettering = null;
+        ReleaseMeshes();
+
+    }
+
+    private void ResetSequence()
+    {
+        stage = Stage.Main;
+        inkStart = -1f;
+        openingHold = 0f;
+        openingResponse = 0f;
+        openingActivatedAt = -1f;
+        openingArmed = false;
+        openingWaiting = false;
+        dwellStart = -1f;
+        dwellWord = -1;
+        lastWord = -1;
+        starCharge = 0;
+        starBurstStart = -1f;
+        starGazeGroup = -1;
+        cursorWasInside = false;
+        cursorVisibility = 0f;
+        cursorVelocity = Vector2.zero;
+        marketInterruption = 0;
+        marketEventAge = -2.7f;
+        phoneCueStart = -1f;
+    }
+
+    private void ReleaseMeshes()
+    {
+        if (meshFilter != null)
+            meshFilter.sharedMesh = null;
+        ReleaseMesh(mainMesh);
+        ReleaseMesh(openingDustMesh);
+        ReleaseMesh(branchMesh);
+        mainMesh = null;
+        openingDustMesh = null;
+        branchMesh = null;
+    }
+
+    private static void ReleaseMesh(Mesh mesh)
+    {
+        if (mesh == null)
+            return;
+        if (Application.isPlaying)
+            Destroy(mesh);
+        else
+            DestroyImmediate(mesh);
+    }
+
+    private static bool IsReadable(Texture2D texture) => texture != null && texture.isReadable;
+
+    private void Build()
+    {
+        if (mainMesh != null || !IsReadable(textMask) || !IsReadable(relatedThoughts) ||
+            !IsReadable(thoughtObjects) || runeAtlas == null || particleMaterial == null)
+            return;
+
+        int width = textMask.width;
+        int height = textMask.height;
+        Color32[] mainPixels = textMask.GetPixels32();
+        objectPixels = thoughtObjects.GetPixels32();
+        var allGlyphs = new List<Vector3>();
+        for (int i = 0; i < BranchCount; i++)
+        {
+            var region = Regions[i];
+            List<Vector3> glyphs = ReadGlyphs(mainPixels, width, region,
+                new Vector2(width / 2f, height / 2f), GlyphPixelSize, i + 12, 3);
+            if (glyphs.Count == 0)
+                return;
+            if (lettering != null) glyphs = lettering.MainWord(i);
+            var bounds = new Bounds(glyphs[0], Vector3.zero);
+            foreach (Vector3 point in glyphs)
+                bounds.Encapsulate(point);
+            bounds.Expand(new Vector3(0.34f, 0.29f, 0.25f));
+            wordBounds[i] = bounds;
+            mainGlyphs[i] = glyphs;
+            foreach (Vector3 point in glyphs)
+                allGlyphs.Add(new Vector3(point.x, point.y, i + 1));
+        }
+        if (lettering != null)
+        {
+            int backgroundStart = allGlyphs.Count;
+            lettering.AddBackground(allGlyphs);
+            var hasPoint = new bool[backgroundBounds.Length];
+            for (int i = 0; i < peripheralGlyphs.Length; i++) peripheralGlyphs[i] = new List<Vector3>();
+            for (int i = backgroundStart; i < allGlyphs.Count; i++)
+            {
+                Vector3 point = allGlyphs[i];
+                int index = (int)point.z - (BranchCount + 1);
+                if ((uint)index >= backgroundBounds.Length) continue;
+                point.z = 0;
+                peripheralGlyphs[index].Add(point);
+                if (hasPoint[index]) backgroundBounds[index].Encapsulate(point);
+                else
+                {
+                    backgroundBounds[index] = new Bounds(point, Vector3.zero);
+                    hasPoint[index] = true;
+                }
+            }
+        }
+        else AddAmbientGlyphs(allGlyphs, mainPixels, width, height);
+        if (projectionCamera != null)
+        {
+            Vector2 viewportOrigin = ThoughtViewport(Vector3.zero);
+            float unitX = Mathf.Abs(ThoughtViewport(Vector3.right).x-viewportOrigin.x);
+            float unitY = Mathf.Abs(ThoughtViewport(Vector3.up).y-viewportOrigin.y);
+            for (int i = 0; i < thoughtTravel.Length; i++)
+            {
+                Bounds source = i < BranchCount ? wordBounds[i] : backgroundBounds[i-BranchCount];
+                Rect area = ThoughtViewportBounds(source);
+                float safeX = Mathf.Min(area.xMin,1-area.xMax)-.018f;
+                float safeY = Mathf.Min(area.yMin,1-area.yMax)-.018f;
+                thoughtTravel[i] = new Vector2(
+                    Mathf.Clamp(safeX/Mathf.Max(unitX,.001f),0,1.65f),
+                    Mathf.Clamp(safeY/Mathf.Max(unitY,.001f),0,i < BranchCount ? .73f : .32f));
+            }
+            // Reserve a clear strip between adjacent phrases before animating them.
+            // The drift stays continuous because these limits never follow the cursor.
+            for (int i = 0; i < thoughtTravel.Length; i++)
+            for (int j = i+1; j < thoughtTravel.Length; j++)
+            {
+                Bounds a = FieldBounds(i), b = FieldBounds(j);
+                if (a.size.x <= 0 || b.size.x <= 0) continue;
+                Vector3 gap = a.center-b.center;
+                float x = Mathf.Abs(gap.x)-a.extents.x-b.extents.x-.08f;
+                float y = Mathf.Abs(gap.y)-a.extents.y-b.extents.y-.08f;
+                Vector2 span = thoughtTravel[i]+thoughtTravel[j];
+                if (x >= span.x || y >= span.y) continue;
+                int axis = x/Mathf.Max(.001f,span.x) > y/Mathf.Max(.001f,span.y) ? 0 : 1;
+                float fraction = Mathf.Clamp01((axis == 0 ? x : y)/Mathf.Max(.001f,span[axis]));
+                thoughtTravel[i][axis] *= fraction;
+                thoughtTravel[j][axis] *= fraction;
+            }
+        }
+        mainPointCount = allGlyphs.Count;
+        mainMesh = CreateMesh(allGlyphs, null, 29, lettering: lettering);
+        if (lettering != null)
+            openingDustMesh = CreateMesh(allGlyphs, null, 61, lettering: lettering, openingDust: true);
+        meshFilter = GetComponent<MeshFilter>();
+        meshRenderer = GetComponent<MeshRenderer>();
+        meshFilter.sharedMesh = mainMesh;
+        meshRenderer.sharedMaterial = particleMaterial;
+        properties = new MaterialPropertyBlock();
+        if (lettering != null)
+            properties.SetTexture("_WordMasks",lettering.WordMasks);
+        properties.SetFloat("_OpeningHorizon",OpeningHorizon);
+        properties.SetTexture(MaskProperty, textMask);
+        properties.SetTexture(RuneProperty, runeAtlas);
+        if (lettering?.OpeningFloor != null)
+        {
+            properties.SetTexture("_OpeningFloor", lettering.OpeningFloor);
+            Vector2 layout = lettering.OpeningFloorLayout;
+            properties.SetVector("_OpeningFloorLayout", new Vector4(layout.x, layout.y, 0, 0));
+        }
+        if (lettering?.OpeningRain != null)
+        {
+            properties.SetTexture("_OpeningRain", lettering.OpeningRain);
+            Vector2 layout = lettering.OpeningRainLayout;
+            properties.SetVector("_OpeningRainLayout", new Vector4(layout.x, layout.y, MarketLettering.OpeningRainCellSize, 0f));
+        }
+        Texture2D intrusions = Resources.Load<Texture2D>("UpperProjectionIntrusions");
+        if (lettering != null) intrusions = lettering.Events;
+        if (intrusions != null) properties.SetTexture("_IntrusionAtlas", intrusions);
+        properties.SetVector(MaskSizeProperty, new Vector4(width * GlyphPixelSize, height * GlyphPixelSize, 0f, 0f));
+        properties.SetFloat(InkProperty, 0f);
+        properties.SetFloat("_TraceSources", 0f);
+        Apply(0f, 1f, MainColor, mainPointCount);
+    }
+
+    private float phoneCueStart = -1f;
+
+    // Link a lower-screen Timeline signal or other playback cue to this method.
+    public void TriggerPhoneVibration()
+    {
+        if (Application.isPlaying && stage == Stage.Main && properties != null &&
+            properties.GetFloat(InkProperty) >= 1f)
+            phoneCueStart = Time.unscaledTime;
+    }
+
+    private void ShowBranch(int word)
+    {
+        properties.SetFloat("_Branch", word);
+        properties.SetFloat("_Route", Random.Range(1, 950));
+        // The choice determines the picture. Every visible phrase supplies grains.
+        var glyphs = new List<Vector3>(mainPointCount);
+        for (int i = 0; i < thoughtOffsets.Length; i++)
+        {
+            var group = i < BranchCount ? mainGlyphs[i] : peripheralGlyphs[i-BranchCount];
+            if (group == null) continue;
+            foreach (Vector3 dot in group)
+                glyphs.Add(new Vector3(dot.x+thoughtOffsets[i].x, dot.y+thoughtOffsets[i].y, (i+1)/16f));
+        }
+        if (glyphs.Count == 0) glyphs.AddRange(mainGlyphs[word]);
+        int objectWidth = thoughtObjects.width / 4;
+        int objectHeight = thoughtObjects.height / 2;
+        var objectTile = Tile(word, 4, 2, objectWidth, objectHeight);
+        if (!ThoughtObjectSurfaces.TryBuild(word, out List<Vector4> targets, out bool imageDots))
+        {
+            if (word == 4 || word == 6)
+            {
+                Debug.LogWarning($"The image-dot asset for branch {word} is missing or invalid.", this);
+                Advance(Stage.RestoringMain, Time.unscaledTime);
+                return;
+            }
+            targets = ReadObject(objectTile, word);
+            GiveSurfaceDepth(targets, objectTile, word);
+        }
+        if (glyphs.Count == 0 || targets.Count == 0)
+        {
+            Advance(Stage.RestoringMain,Time.unscaledTime);
+            return;
+        }
+
+        branchPointCount = glyphs.Count;
+        properties.SetFloat("_ImageDotFormation", imageDots ? 1f : 0f);
+        branchMesh = CreateMesh(glyphs, targets, word + 41, imageDots: imageDots);
+        meshFilter.sharedMesh = branchMesh;
+        Advance(Stage.Forming, Time.unscaledTime);
+        SetCascade(MarketBurstSeconds, true);
+        properties.SetFloat("_RelatedBuild", 1f);
+        properties.SetFloat("_SourceBlend",1);
+        Apply(0f, 1f, RelatedColor, branchPointCount);
+    }
+
+    private Vector2 ThoughtViewport(Vector3 local)
+    {
+        Vector3 point = projectionCamera.WorldToViewportPoint(transform.TransformPoint(local));
+        return new Vector2(point.x, 1 - point.y);
+    }
+
+    private Rect ThoughtViewportBounds(Bounds bounds)
+    {
+        Vector3 a = bounds.min, b = bounds.max;
+        a.z = b.z = 0;
+        Vector2 first = ThoughtViewport(a), last = ThoughtViewport(b);
+        return Rect.MinMaxRect(Mathf.Min(first.x,last.x),Mathf.Min(first.y,last.y),
+            Mathf.Max(first.x,last.x),Mathf.Max(first.y,last.y));
+    }
+
+    private void BeginWordBurst(int word, Vector2 anchor, float now)
+    {
+        lastWord = word;
+        CompanionMartSelected?.Invoke(word, BranchForWord(word));
+        starBurstStart = now;
+        starBurstCenter = anchor;
+        starCharge = 0f;
+        dwellWord = -1;
+        dwellStart = -1;
+
+        var pending = new List<int>(thoughtOffsets.Length);
+        for (int i = 0; i < thoughtOffsets.Length; i++)
+        {
+            Bounds bounds = DriftingBounds(i);
+            wordBursts[i] = new Vector4(bounds.center.x, bounds.center.y, 0f, 0f);
+            if (i != word && bounds.size.x > 0f) pending.Add(i);
+        }
+        pending.Sort((a, b) =>
+        {
+            float Distance(int i) => ((Vector2)DriftingBounds(i).center - anchor).sqrMagnitude;
+            int order = Distance(a).CompareTo(Distance(b));
+            return order == 0 ? a.CompareTo(b) : order;
+        });
+        wordBursts[word] = new Vector4(anchor.x, anchor.y, 0f, 1f);
+        for (int rank = 0; rank < pending.Count; rank++)
+        {
+            int group = pending[rank];
+            Vector4 burst = wordBursts[group];
+            burst.z = .29f + rank * 1.45f / Mathf.Max(1, pending.Count - 1);
+            burst.w = .68f;
+            wordBursts[group] = burst;
+        }
+        properties.SetVectorArray("_WordBursts", wordBursts);
+        SetCascade(0f, true);
+        Advance(Stage.Bursting, now);
+    }
+
+    private void SetCascade(float time, bool active)
+        => properties.SetVector("_WordCascade", new Vector4(starBurstCenter.x, starBurstCenter.y, time, active ? 1f : 0f));
+
+    private void OnGUI()
+    {
+        if (Event.current.type != EventType.Repaint || !Application.isPlaying || campChapter != null ||
+            projectionCamera == null || properties == null ||
+            stage != Stage.Main || !openingWaiting || tailLettering == null) return;
+        Matrix4x4 previous = GUI.matrix;
+        Rect viewport = projectionCamera.pixelRect;
+        float originY = Screen.height - viewport.yMax;
+        var origin = new Vector3(viewport.x, originY, 0);
+        var scale = new Vector3(viewport.width / ThoughtFringe.CanvasSize.x,
+            viewport.height / ThoughtFringe.CanvasSize.y, 1);
+        GUI.matrix = Matrix4x4.TRS(origin, Quaternion.identity, scale);
+        PaintOpeningHint();
+        GUI.matrix = previous;
+    }
+
+    private Bounds DriftingBounds(int word)
+    {
+        Bounds bounds = FieldBounds(word);
+        bounds.center += (Vector3)thoughtOffsets[word];
+        return bounds;
+    }
+    private Bounds FieldBounds(int index) =>
+        index < BranchCount ? wordBounds[index] : backgroundBounds[index-BranchCount];
+
+    private void PaintOpeningHint()
+    {
+        CampDotType.Label hint = tailLettering.Get(OpeningHint,25,640);
+        Vector2 center = new(ThoughtFringe.CanvasSize.x*.5f, ThoughtFringe.CanvasSize.y*.92f);
+        Color previous = GUI.color;
+        Vector2 padding = new(34,16);
+        GUI.color = new Color(0,0,0,.82f);
+        GUI.DrawTexture(new Rect(center-(hint.Size+padding)*.5f,hint.Size+padding),Texture2D.whiteTexture);
+        GUI.color = new Color(.92f,.95f,1,.95f);
+        GUI.DrawTexture(new Rect(center-hint.Size*.5f,hint.Size),hint.Texture);
+        GUI.color = previous;
+    }
+    private void PlayMarketResult()
+    {
+        CompanionMartResult?.Invoke(BranchForWord(lastWord));
+        if (CompanionMode) return;
+        int branch = BranchForWord(lastWord);
+        if (marketResultClips == null || branch < 0 || branch >= marketResultClips.Length) return;
+        VideoClip[] routes = marketResultClips[branch]?.clips;
+        if (routes == null) return;
+        foreach (VideoClip clip in routes)
+        {
+            if (clip == null) continue;
+            marketResult = ThoughtResultProjection.Play(transform, projectionCamera.targetDisplay, clip);
+            break;
+        }
+    }
+
+    private int branchPointCount;
+
+    // A two-pass distance to the silhouette yields a rounded, closed volume.
+    private void GiveSurfaceDepth(List<Vector4> points, RectInt tile, int word)
+    {
+        int w = tile.width, h = tile.height;
+        var distance = new int[w * h];
+        for (int y = 1; y < h - 1; y++)
+        for (int x = 1; x < w - 1; x++)
+        {
+            if (objectPixels[(tile.y+y)*thoughtObjects.width+tile.x+x].r == 0) continue;
+            int i = y*w+x;
+            distance[i] = 1 + Mathf.Min(distance[i-1],distance[i-w]);
+        }
+        for (int y=h-2; y>0; y--)
+        for (int x=w-2; x>0; x--)
+        {
+            int i=y*w+x;
+            distance[i]=Mathf.Min(distance[i],1+Mathf.Min(distance[i+1],distance[i+w]));
+        }
+        float scale=(word==6 ? 5.8f : 6.3f)/h;
+        float thickness = word==1 || word==3 || word==5 ? .46f : 1.16f;
+        int count=points.Count;
+        points.Capacity = Mathf.Max(points.Capacity, 2*count);
+        for(int i=0;i<count;i++)
+        {
+            var front=points[i];
+            int x=Mathf.Clamp(Mathf.FloorToInt(front.x/scale+w*.5f),0,w-1);
+            int y=Mathf.Clamp(Mathf.FloorToInt(front.y/scale+h*.5f),0,h-1);
+            float shell=thickness*Mathf.Sqrt(Mathf.Clamp01(distance[y*w+x]*scale*1.7f));
+            float relief=front.z*.33f;
+            front.z=relief+shell;
+            points[i]=front;
+            var back=front;
+            back.z=relief-shell;
+            back.w*=.53f;
+            points.Add(back);
+        }
+    }
+
+    private static RectInt Tile(int index, int columns, int rows, int width, int height)
+    {
+        return new RectInt(index % columns * width, (rows - 1 - index / columns) * height, width, height);
+    }
+
+    private static List<Vector3> ReadGlyphs(Color32[] pixels, int textureWidth, RectInt region,
+        Vector2 origin, float scale, int seed, int spacing = 4)
+    {
+        var random = new System.Random(seed);
+        var points = new List<Vector3>();
+        for (int y = region.yMin + 2; y < region.yMax - 2; y += spacing)
+        {
+            for (int x = region.xMin + 2; x < region.xMax - 2; x += spacing)
+            {
+                int sampleX = x + ((y - region.yMin) / spacing % 2);
+                int sampleY = y;
+                if (pixels[sampleY * textureWidth + sampleX].r < 135)
+                    continue;
+                points.Add(new Vector3((sampleX + 0.5f - origin.x) * scale,
+                    (sampleY + 0.5f - origin.y) * scale, 0f));
+            }
+        }
+        return points;
+    }
+
+    private static void AddAmbientGlyphs(List<Vector3> points, Color32[] pixels, int width, int height)
+    {
+        int tileHeight = height / 9;
+        for (int row = 0; row < 4; row++)
+        {
+            float centerX = row % 2 == 0 ? -3.85f : 3.65f;
+            float centerY = row < 2 ? 3.85f : -3.81f;
+            float phraseWidth = row == 2 ? 6.6f : 6.3f;
+            int top = (9 - row) * tileHeight - 1;
+            // Each five-pixel cell in the atlas contains one baked dot.
+            for (int y = 0; y < tileHeight; y += 5)
+            {
+                for (int x = (y / 5 % 2) * 2; x < width; x += 5)
+                {
+                    int mass = 0;
+                    int sumX = 0;
+                    int sumY = 0;
+                    for (int dy = 0; dy < 5 && y + dy < tileHeight; dy++)
+                    {
+                        for (int dx = 0; dx < 5 && x + dx < width; dx++)
+                        {
+                            int blue = pixels[(top - y - dy) * width + x + dx].b;
+                            if (blue < 110)
+                                continue;
+                            mass += blue;
+                            sumX += blue * dx;
+                            sumY += blue * dy;
+                        }
+                    }
+                    if (mass == 0)
+                        continue;
+                    points.Add(new Vector3(
+                        centerX + ((x + (float)sumX / mass + .5f) / width - .5f) * phraseWidth,
+                        centerY + (.5f - (y + (float)sumY / mass + .5f) / tileHeight) * .48f,
+                        BranchCount + row + 1));
+                }
+            }
+        }
+    }
+
+    private List<Vector4> ReadObject(RectInt tile, int word)
+    {
+        var points = new List<Vector4>();
+        float scale = 6.3f / tile.height;
+        int textureWidth = thoughtObjects.width;
+        Vector2 center = tile.center;
+        for (int y = tile.yMin; y < tile.yMax; y++)
+        {
+            for (int x = tile.xMin; x < tile.xMax; x++)
+            {
+                Color32 pixel = objectPixels[y * textureWidth + x];
+                if (pixel.r == 0)
+                    continue;
+                int left = Mathf.Max(tile.xMin, x - 1);
+                int down = Mathf.Max(tile.yMin, y - 1);
+                float edge = Mathf.Max(Mathf.Abs(pixel.r - objectPixels[y * textureWidth + left].r),
+                    Mathf.Abs(pixel.r - objectPixels[down * textureWidth + x].r)) / 255f;
+                float luminance = Mathf.Clamp01(pixel.r / 255f + .48f * edge);
+                points.Add(new Vector4((x + 0.5f - center.x) * scale, (y + 0.5f - center.y) * scale,
+                    0.55f - 1.2f * pixel.g / 255f, luminance));
+            }
+        }
+        return points;
+    }
+
+    private static Mesh CreateMesh(List<Vector3> glyphs, List<Vector4> targets, int seed,
+        List<Vector3> grateGlyphs = null, List<Vector3> smokeGlyphs = null, MarketLettering lettering = null,
+        List<Vector3> story = null, bool openingDust = false, bool imageDots = false)
+    {
+        int shapeCount = targets == null ? glyphs.Count : Mathf.Clamp(targets.Count, DotCount, MaxSurfacePoints);
+        if (openingDust) shapeCount = OpeningDustPoints;
+        int dotCount = shapeCount + (story?.Count ?? 0);
+        int firstDot = 1 + (lettering?.WordAreas.Length ?? 0);
+        int starCount = targets != null ? MarketFormationStarCount :
+            lettering != null && !openingDust ? MarketStarCount + MarketDistantStarCount : 0;
+        int firstGlyph = firstDot + starCount;
+        int quadCount = firstGlyph + dotCount;
+        var vertices = new Vector3[quadCount * 4];
+        var corners = new Vector2[vertices.Length];
+        var appearance = new Vector4[vertices.Length];
+        var destinations = new Vector4[vertices.Length];
+        var indices = new int[quadCount * 6];
+
+        for (int corner = 0; corner < 4; corner++)
+        {
+            vertices[corner] = (Vector3)(Corners[corner] * PaperHalfExtent);
+            appearance[corner].x = -1f;
+        }
+        WriteQuad(indices, 0, 0);
+        for (int group = 0; group < firstDot-1; group++)
+        {
+            Rect area = lettering.WordAreas[group];
+            int vertex = (group+1)*4;
+            for (int i = 0; i < 4; i++)
+            {
+                vertices[vertex+i] = area.center + Vector2.Scale(Corners[i],area.size*.5f);
+                corners[vertex+i] = Corners[i];
+                appearance[vertex+i] = new Vector4(-2,group,0,0);
+            }
+            WriteQuad(indices,(group+1)*6,vertex);
+        }
+
+        var random = new System.Random(seed);
+        for (int dot = 0; dot < dotCount; dot++)
+        {
+            Vector3 anchor = glyphs[dot % glyphs.Count];
+            if (grateGlyphs != null)
+            {
+                // Two lanes keep their original glyph coordinates through the mesh swap.
+                int lane = dot % 5;
+                int ordinal = dot / 5;
+                if (lane == 0)
+                {
+                    anchor = grateGlyphs[ordinal % grateGlyphs.Count];
+                    anchor.z = -1f;
+                }
+                else if (lane == 1)
+                {
+                    anchor = smokeGlyphs[ordinal % smokeGlyphs.Count];
+                    anchor.z = -2f;
+                }
+                else
+                    anchor = glyphs[(ordinal * 3 + lane - 2) % glyphs.Count];
+            }
+            Vector4 target = Vector4.zero;
+            if (imageDots)
+            {
+                int sample = dot < targets.Count ? dot : random.Next(targets.Count);
+                target = targets[sample];
+                // Keep the incoming cloud dense. Extra grains fade as the source dots settle.
+                if (dot >= targets.Count) target.w = 0f;
+            }
+            else
+            {
+                if (targets != null)
+                {
+                    int sample = targets.Count >= shapeCount && dot < shapeCount
+                        ? (int)((long)dot*targets.Count/shapeCount) : random.Next(targets.Count);
+                    target = targets[sample];
+                }
+                float spread = targets != null && targets.Count >= shapeCount ? .0018f : .004f;
+                target.x += Signed(random) * spread;
+                target.y += Signed(random) * spread;
+                target.z += Signed(random) * spread * 2f;
+            }
+            if (targets == null && Unit(random) < 0.11f)
+            {
+                target.z += Unit(random) * 0.9f;
+                target.w *= 0.43f;
+            }
+            var detail = new Vector4(Mathf.Lerp(0.006f, 0.0125f, Unit(random)),
+                Mathf.Lerp(0.55f, 1f, Unit(random)), Unit(random) * 2f * Mathf.PI, Unit(random));
+            if (openingDust && lettering.Opening.Count > 0)
+            {
+                int destination = random.Next(lettering.Opening.Count);
+                Vector3 phrase = lettering.Opening[destination];
+                target = new Vector4(phrase.x, phrase.y, 0, 0);
+            }
+            if (dot >= shapeCount)
+            {
+                Vector3 captionDot = story[dot - shapeCount];
+                anchor.z = 0;
+                target = new Vector4(captionDot.x, captionDot.y, 0, 64);
+            }
+            int quad = dot + firstGlyph;
+            int vertex = quad * 4;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                vertices[vertex + corner] = anchor;
+                corners[vertex + corner] = Corners[corner];
+                appearance[vertex + corner] = detail;
+                destinations[vertex + corner] = target;
+            }
+            WriteQuad(indices, quad * 6, vertex);
+        }
+        for (int i = 0; i < starCount; i++)
+        {
+            var uv = new Vector3(Unit(random),Unit(random),targets != null ? 1 : 0);
+            float distant = i >= (targets != null ? MarketFormationStarCount / 4 : MarketStarCount) ? 1f : 0f;
+            var grain = new Vector4(-3,distant,Unit(random)*Mathf.PI*2,Unit(random));
+            int quad = firstDot + i;
+            for (int corner = 0; corner < 4; corner++)
+            {
+                int vertex = quad*4+corner;
+                vertices[vertex] = uv;
+                corners[vertex] = Corners[corner];
+                appearance[vertex] = grain;
+            }
+            WriteQuad(indices,quad*6,quad*4);
+        }
+
+        var mesh = new Mesh { name = "Thought flow particles", indexFormat = IndexFormat.UInt32, hideFlags = HideFlags.HideAndDontSave };
+        mesh.vertices = vertices;
+        mesh.uv = corners;
+        mesh.SetUVs(1, appearance);
+        mesh.SetUVs(2, destinations);
+        mesh.SetIndices(indices, MeshTopology.Triangles, 0, false);
+        mesh.bounds = new Bounds(Vector3.zero, new Vector3(PaperHalfExtent * 2f, PaperHalfExtent * 2f, 18f));
+        return mesh;
+    }
+
+    private static void WriteQuad(int[] indices, int index, int vertex)
+    {
+        indices[index] = vertex;
+        indices[index + 1] = vertex + 1;
+        indices[index + 2] = vertex + 2;
+        indices[index + 3] = vertex;
+        indices[index + 4] = vertex + 2;
+        indices[index + 5] = vertex + 3;
+    }
+
+    private const float OpeningRestPhase = .444f;
+    private const float OpeningHorizon = 2.35f;
+    private const float OpeningHoldSeconds = 1.15f;
+    private const float OpeningDrainSeconds = 8.6f;
+    private const float OpeningTransitionSeconds = OpeningDrainSeconds + 6.9f;
+    private const float OpeningPhrasePhase = .67f;
+    private Vector2 openingPointer, openingAnchor, openingBasin, openingFocus;
+    private float openingHold, openingResponse, openingActivatedAt = -1f;
+    private bool openingWaiting, openingArmed;
+
+    private float UpdateOpening(float now, float duration)
+    {
+        float elapsed = now-inkStart;
+        float phase = Mathf.Min(elapsed/duration,OpeningRestPhase);
+        bool ready = phase >= OpeningRestPhase && openingActivatedAt < 0;
+        bool hasPointer = ReadPointer(out Vector3 position);
+        float zoom = (OpeningHorizon-position.y)/7.66f;
+        bool onFloor = hasPointer && zoom >= .055f;
+        if (ready && !openingWaiting)
+        {
+            openingPointer = openingAnchor = position;
+            openingArmed = !onFloor;
+        }
+        openingWaiting = ready;
+        if (ready && onFloor)
+        {
+            Vector2 point = position;
+            if ((point-openingPointer).sqrMagnitude > .027f) openingArmed = true;
+            if ((point-openingAnchor).sqrMagnitude > .021f)
+            {
+                openingHold = 0;
+                openingAnchor = point;
+            }
+            if (openingArmed) openingHold += Time.unscaledDeltaTime;
+            bool clicked = useMouse && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            if (clicked || openingHold >= OpeningHoldSeconds)
+            {
+                openingWaiting = false;
+                openingActivatedAt = now;
+                CompanionOpeningActivated?.Invoke();
+                // Let the gaze steer the drain while keeping its mouth on the visible floor.
+                Vector2 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(point));
+                Vector2 center = new(Mathf.Lerp(.5f,Mathf.Clamp01(uv.x),.44f),
+                    Mathf.Lerp(.50f,Mathf.Clamp01(uv.y),.18f));
+                openingBasin = ViewportOnPaper(center,out Vector3 basin) ? (Vector2)basin : point;
+            }
+        }
+        else openingHold = 0;
+        if (ready && !onFloor) openingArmed = true;
+        float age = openingActivatedAt < 0 ? 0 : now-openingActivatedAt;
+        float drain = Mathf.Clamp01(age/OpeningDrainSeconds);
+        if (openingActivatedAt >= 0)
+            phase = age < OpeningDrainSeconds ? Mathf.Lerp(OpeningRestPhase,OpeningPhrasePhase,drain)
+                : Mathf.Lerp(OpeningPhrasePhase,1,(age-OpeningDrainSeconds)/(OpeningTransitionSeconds-OpeningDrainSeconds));
+        bool touch = onFloor && openingActivatedAt < 0;
+        float response = 1f-Mathf.Exp(-14f*Time.unscaledDeltaTime);
+        if (touch)
+            openingFocus = openingResponse < .01f ? (Vector2)position : Vector2.Lerp(openingFocus,position,response);
+        openingResponse = Mathf.Lerp(openingResponse,touch ? 1f : 0f,response);
+        properties.SetVector("_OpeningFocus",new Vector4(openingFocus.x,openingFocus.y,openingResponse,
+            Mathf.Clamp01(openingHold/OpeningHoldSeconds)));
+        ViewportOnPaper(Vector2.zero,out Vector3 lower);
+        ViewportOnPaper(Vector2.one,out Vector3 upper);
+        properties.SetVector("_OpeningFrame",new Vector4(lower.x,lower.y,upper.x,upper.y));
+        float scale = Mathf.Max(.1f,Mathf.Min((upper.y-lower.y)/9f,(upper.x-lower.x)/9f));
+        properties.SetVector("_OpeningBasin",new Vector4(openingBasin.x,openingBasin.y,drain,scale));
+        float drift = elapsed-age;
+        properties.SetVector("_OpeningFlow",new Vector4(elapsed,drift/duration,drift,age/OpeningDrainSeconds));
+        return phase;
+    }
+
+    private void Update()
+    {
+        if (!Application.isPlaying || mainMesh == null || projectionCamera == null || campChapter != null)
+            return;
+
+        float now = Time.unscaledTime;
+        if (inkStart < 0f)
+            inkStart = now;
+        float duration = Mathf.Approximately(inkSeconds, 2.6f) ? 7.2f : inkSeconds;
+        duration = Mathf.Max(duration, 24.5f);
+        if (openingDustMesh != null && openingActivatedAt >= 0 && now-openingActivatedAt >= OpeningTransitionSeconds)
+        {
+            meshFilter.sharedMesh = mainMesh;
+            ReleaseMesh(openingDustMesh);
+            openingDustMesh = null;
+        }
+        if (openingActivatedAt < 0 || now-openingActivatedAt < OpeningTransitionSeconds)
+        {
+            float ink = UpdateOpening(now,duration);
+            if (openingDustMesh != null && openingActivatedAt >= 0 && meshFilter.sharedMesh != openingDustMesh)
+                meshFilter.sharedMesh = openingDustMesh;
+            properties.SetFloat(InkProperty, ink);
+            Apply(0f, 1f, MainColor, mainPointCount);
+            return;
+        }
+        properties.SetFloat(InkProperty, 1f);
+
+        float thoughtAge = now-openingActivatedAt-OpeningTransitionSeconds;
+        UpdateMarketPointer();
+        bool thoughtField = stage == Stage.Main;
+        bool showWords = thoughtField || stage == Stage.InkSpreading || stage == Stage.InkReceding ||
+            stage == Stage.Bursting || stage == Stage.ReturningWords;
+        float readableAge = 16f;
+        properties.SetFloat("_ThoughtAge", showWords ?
+            (stage == Stage.InkReceding || stage == Stage.ReturningWords ? readableAge : thoughtAge) : -1f);
+        if (thoughtField)
+        {
+            float driftIn = Mathf.SmoothStep(0,1,Mathf.Clamp01(thoughtAge/3f));
+            for (int i = 0; i < thoughtOffsets.Length; i++)
+            {
+                if (i == dwellWord) continue;
+                Vector2 drift = ThoughtFringe.AirDrift(i, thoughtAge);
+                Vector2 movement = Vector2.Scale(drift,thoughtTravel[i]);
+                Vector4 target = new(movement.x,movement.y,0,0);
+                target *= driftIn;
+                thoughtOffsets[i] = Vector4.Lerp(thoughtOffsets[i],target,1-Mathf.Exp(-1.6f*Time.unscaledDeltaTime));
+            }
+            properties.SetVectorArray("_ThoughtOffsets",thoughtOffsets);
+        }
+        bool reading = dwellWord >= 0;
+        bool allowIntrusion = stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1;
+        if (allowIntrusion && !reading) marketEventAge += Time.unscaledDeltaTime;
+        properties.SetFloat("_IntrusionAge",allowIntrusion ? marketEventAge : -1);
+        marketInterruption = allowIntrusion ? MarketInterruption(marketEventAge) : 0;
+        meshRenderer.SetPropertyBlock(properties);
+        float age = now - stageStart;
+        switch (stage)
+        {
+            case Stage.Main:
+                if (properties.GetFloat("_WashPhase") < 1)
+                {
+                    if (thoughtAge >= MarketWashAt) BeginInkSpread(now);
+                    break;
+                }
+                if (marketInterruption > 0)
+                {
+                    dwellStart = -1;
+                    dwellWord = -1;
+                    break;
+                }
+                UpdateDwell(now);
+                break;
+            case Stage.InkSpreading:
+                properties.SetFloat("_WashPhase",Mathf.Clamp01(age/WashSeconds));
+                meshRenderer.SetPropertyBlock(properties);
+                if (age >= WashSeconds)
+                    Advance(Stage.Main,now);
+                break;
+            case Stage.Bursting:
+                SetCascade(Mathf.Min(age, MarketBurstSeconds), true);
+                if (age >= MarketBurstSeconds)
+                {
+                    properties.SetVector("_MarketBurst", new Vector4(starBurstCenter.x, starBurstCenter.y, 1f, -1f));
+                    ShowBranch(BranchForWord(lastWord));
+                }
+                break;
+            case Stage.Forming:
+                Apply(Mathf.Clamp01(age / (formationSeconds + 2.2f)), 1f, RelatedColor, branchPointCount);
+                if (age >= formationSeconds + 2.2f)
+                {
+                    PlayMarketResult();
+                    Advance(Stage.HoldingObject, now);
+                }
+                break;
+            case Stage.HoldingObject:
+                // Allocate a full local action before a single, small relocation.
+                float hold = Mathf.Max(15f, 4f * displaySeconds);
+                properties.SetFloat("_Shed", Mathf.Clamp01(age / hold));
+                Apply(1f, 1f, RelatedColor, branchPointCount);
+                if (age >= hold)
+                    Advance(Stage.ReturningObject, now);
+                break;
+            case Stage.ReturningObject:
+            {
+                float remaining = 1f - Mathf.SmoothStep(0f, 1f, age / ReturnObjectSeconds);
+                Apply(remaining, 1f, RelatedColor, branchPointCount);
+                if (age >= ReturnObjectSeconds)
+                {
+                    meshFilter.sharedMesh = mainMesh;
+                    ReleaseMesh(branchMesh);
+                    branchMesh = null;
+                    Advance(Stage.ReturningWords, now);
+                    Apply(0f, 1f, MainColor, mainPointCount);
+                }
+                break;
+            }
+            case Stage.ReturningWords:
+                SetCascade(MarketBurstSeconds * (1f - Mathf.Clamp01(age / ReturnWordsSeconds)), true);
+                if (age >= ReturnWordsSeconds)
+                {
+                    SetCascade(0f, false);
+                    properties.SetFloat("_WashReverse", 1f);
+                    properties.SetFloat("_WashPhase", 0f);
+                    Advance(Stage.InkReceding, now);
+                }
+                break;
+            case Stage.InkReceding:
+                properties.SetFloat("_WashPhase", Mathf.Clamp01(age / ReverseWashSeconds));
+                if (age >= ReverseWashSeconds + .80f)
+                    BeginCampChapter();
+                break;
+            case Stage.RestoringMain:
+                Apply(0f, Mathf.SmoothStep(0f, 1f, age / 0.65f), MainColor, mainPointCount);
+                if (age >= 0.65f)
+                    Advance(Stage.Main, now);
+                break;
+        }
+        if (stage == Stage.Main || stage == Stage.Bursting) UpdateMarketStars(now);
+        meshRenderer.SetPropertyBlock(properties);
+    }
+
+    private void Advance(Stage next, float now)
+    {
+        stage = next;
+        if (next == Stage.RestoringMain)
+        {
+            properties.SetFloat("_WashPhase", 1f);
+            SetCascade(0f, false);
+        }
+        if (next == Stage.Forming || next == Stage.Main) properties.SetFloat("_Shed", 0f);
+        meshRenderer.SetPropertyBlock(properties);
+        stageStart = now;
+    }
+
+    private void BeginCampChapter()
+    {
+        if (CompanionMode && !CompanionCampAllowed) return;
+        if (marketResult != null) Destroy(marketResult.gameObject);
+        marketResult = null;
+        campChapter = gameObject.AddComponent<CampChapter>();
+        campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
+            projectionCamera, lettering, useMouse);
+        campChapter.SetExternalPointer(externalViewport, externalValid);
+        CompanionCampStarted?.Invoke(campChapter);
+        meshRenderer.enabled = false;
+    }
+
+    private void BeginInkSpread(float now)
+    {
+        // The wash starts in the paper between phrases and at the margins.
+        Vector2[] layout = { new(.13f,.76f), new(.78f,.68f), new(.44f,.43f),
+            new(.10f,.26f), new(.89f,.29f), new(.62f,.14f), new(.89f,.90f),
+            new(.35f,.86f), new(.27f,.13f), new(.65f,.50f), new(.04f,.51f),
+            new(.47f,.05f), new(.98f,.49f), new(.52f,.93f) };
+        var sources = new Vector4[layout.Length];
+        float reach = 0f;
+        for (int i = 0; i < layout.Length; i++)
+        {
+            bool valid = ViewportOnPaper(layout[i], out Vector3 p);
+            float delay = .028f * i + (i % 3) * .015f;
+            sources[i] = new Vector4(p.x, p.y, valid ? delay : 2f, Mathf.Repeat(i * .618034f, 1f));
+        }
+        foreach (Vector2 corner in Corners)
+            if (ViewportOnPaper((corner + Vector2.one) * .5f, out Vector3 edge))
+                reach = Mathf.Max(reach, Vector2.Distance((Vector2)sources[0], edge));
+        properties.SetVectorArray("_WashSources", sources);
+        properties.SetFloat("_WashReach", reach);
+        dwellWord = -1;
+        dwellStart = -1;
+        Advance(Stage.InkSpreading, now);
+    }
+
+    private Vector2 MarketGazePoint(Rect word, Vector3 pointer)
+    {
+        Vector2 gaze = ThoughtViewport(pointer);
+        var uv = new Vector2(Mathf.Clamp(gaze.x,word.xMin,word.xMax),
+            1-Mathf.Clamp(gaze.y,word.yMin,word.yMax));
+        return ViewportOnPaper(uv,out Vector3 anchor) ? (Vector2)anchor : (Vector2)pointer;
+    }
+
+    private void UpdateMarketPointer()
+    {
+        float dt = Mathf.Max(Time.unscaledDeltaTime, .001f);
+        bool inside = ReadPointer(out Vector3 pointer);
+        Vector2 targetVelocity = inside && cursorWasInside
+            ? Vector2.ClampMagnitude(((Vector2)pointer - cursorPosition) / dt, 24f)
+            : Vector2.zero;
+        if (inside) cursorPosition = pointer;
+        cursorWasInside = inside;
+        cursorVisibility = Mathf.Lerp(cursorVisibility, inside ? 1f : 0f, 1f - Mathf.Exp(-16f * dt));
+        cursorVelocity = Vector2.Lerp(cursorVelocity, targetVelocity, 1f - Mathf.Exp(-13f * dt));
+        properties.SetVector("_MarketPointer", new Vector4(cursorPosition.x, cursorPosition.y, cursorVisibility, 0f));
+        properties.SetVector("_MarketCursorVelocity", cursorVelocity);
+    }
+
+    private void UpdateMarketStars(float now)
+    {
+        float phoneCue = phoneCueStart < 0f ? 0f : Mathf.Clamp01(1f - (now - phoneCueStart) / .55f);
+        properties.SetFloat("_MarketPhoneCue", phoneCue);
+        int focusGroup = dwellWord;
+        float progress = 0f;
+        if (dwellWord >= 0)
+        {
+            if (cursorWasInside) starTarget = MarketGazePoint(ThoughtViewportBounds(DriftingBounds(dwellWord)), cursorPosition);
+            progress = ReadingProgress(now);
+        }
+        if (focusGroup != starGazeGroup) starCharge = 0f;
+        starGazeGroup = focusGroup;
+        starCharge = Mathf.Lerp(starCharge, progress, 1f - Mathf.Exp(-11f * Time.unscaledDeltaTime));
+        properties.SetVector("_MarketGaze", new Vector4(starTarget.x, starTarget.y, starCharge, focusGroup));
+        float burst = stage == Stage.Bursting ? Mathf.Clamp01((now - starBurstStart) / MarketBurstSeconds) : 1f;
+        properties.SetVector("_MarketBurst", new Vector4(starBurstCenter.x, starBurstCenter.y, burst, lastWord));
+    }
+
+    // Keep the interaction in step with the interruption envelope in the market shader.
+    private static float MarketInterruption(float thoughtAge)
+    {
+        float elapsed = thoughtAge - 3.8f;
+        if (elapsed <= 0) return 0;
+        int pulse = Mathf.FloorToInt(elapsed / 12.3f);
+        float start = pulse % 6 == 0 ? .82f : .18f;
+        float age = elapsed - pulse * 12.3f - start;
+        if (age <= -.16f || age >= 1.48f) return 0;
+        return Mathf.SmoothStep(0, 1, (age + .16f) / .43f) *
+            (1 - Mathf.SmoothStep(0, 1, (age - .94f) / .54f));
+    }
+
+    private float DwellDuration => Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);
+    private float ReadingProgress(float now) => dwellStart < 0 ? 0 : Mathf.Clamp01((now-dwellStart)/DwellDuration);
+
+    private void UpdateDwell(float now)
+    {
+        int word = -1;
+        if (ReadPointer(out Vector3 position))
+        {
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i < thoughtOffsets.Length; i++)
+            {
+                if (FieldBounds(i).size.x <= 0) continue;
+                // Match MarketWordAge in the shader and wait for the stroke to become readable.
+                float arrival = i < BranchCount ? .18f+3.95f*Mathf.Repeat(i*.618034f,1) : .22f+.79f*(i-BranchCount);
+                if (properties.GetFloat("_ThoughtAge") < arrival+2.28f) continue;
+                float distance = DriftingBounds(i).SqrDistance(position);
+                float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
+                if (distance > margin * margin || distance >= nearest)
+                    continue;
+                word = i;
+                nearest = distance;
+            }
+        }
+
+        if (word < 0 || word == lastWord)
+        {
+            if (word < 0 && dwellStart >= 0f && now - dwellLastSeen < .18f)
+                return;
+            dwellStart = -1f;
+            dwellWord = -1;
+            if (word < 0 && stage == Stage.Main)
+                lastWord = -1;
+            return;
+        }
+
+        if (dwellStart < 0f || word != dwellWord)
+        {
+            dwellWord = word;
+            dwellStart = now;
+        }
+        dwellLastSeen = now;
+        if (ReadingProgress(now) >= 1f)
+            BeginWordBurst(word, MarketGazePoint(ThoughtViewportBounds(DriftingBounds(word)), position), now);
+    }
+
+    private bool ReadPointer(out Vector3 position)
+    {
+        position = default;
+        Vector2 viewport = externalViewport;
+        if (!externalValid && useMouse)
+        {
+            if (!Application.isFocused || Mouse.current == null)
+                return false;
+            Vector2 pixel = Mouse.current.position.ReadValue();
+            if (!projectionCamera.pixelRect.Contains(pixel))
+                return false;
+            viewport = (Vector2)projectionCamera.ScreenToViewportPoint(pixel);
+        }
+        else if (!externalValid || viewport.x < 0f || viewport.x > 1f || viewport.y < 0f || viewport.y > 1f)
+        {
+            return false;
+        }
+
+        return ViewportOnPaper(viewport,out position);
+    }
+
+    private bool ViewportOnPaper(Vector2 viewport, out Vector3 position)
+    {
+        position = default;
+        Ray ray = projectionCamera.ViewportPointToRay(viewport);
+        var plane = new Plane(transform.forward, transform.position);
+        if (!plane.Raycast(ray, out float distance))
+            return false;
+        position = transform.InverseTransformPoint(ray.GetPoint(distance));
+        return true;
+    }
+
+    private void Apply(float progress, float visibility, Vector4 color, int pointCount)
+    {
+        properties.SetFloat("_MainStroke", meshFilter.sharedMesh == mainMesh ? visibility : 0f);
+        properties.SetFloat(ProgressProperty, progress);
+        float grains = meshFilter.sharedMesh == branchMesh
+            ? branchMesh.vertexCount * .25f - 1f - MarketFormationStarCount
+            : DotCount;
+        properties.SetFloat(GlyphOpacityProperty, 6.3f * pointCount / Mathf.Max(1f,grains));
+        properties.SetFloat(RevealProperty, visibility);
+        properties.SetVector(ColorProperty, color);
+        meshRenderer.SetPropertyBlock(properties);
+    }
+
+    private static float Unit(System.Random random) => (float)random.NextDouble();
+    private static float Signed(System.Random random) => Unit(random) * 2f - 1f;
+}

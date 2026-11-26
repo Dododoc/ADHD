@@ -90,3 +90,11 @@
 | 위 화면 v2: 연상의 파편 | 선택한 생각이 완성된 그림이 되던 v1 대신, 파편 A가 형태의 60~70%까지만 맺히다 다음 연상 B로 번져 넘어가고 B가 꼬리 생각으로 갈라짐. 파편은 시선 근처 · 가장자리에 작게(아래 화면 행동 영상과 시선 다툼 방지), 한 번에 또렷한 파편은 하나. 소스는 생각마다 이미지 A · B + A→B 영상(17쌍) `THOUGHT_IMAGES.md` | ADHD의 생각은 뚜렷한 그림보다 붙잡기 전에 흘러가는 것에 가까움 (11/26 사용자 질문, 지우 메모 "생각의 파편") | 반영 (팀 공유 필요) |
 | 위 화면 Unity 1차 구현 | `ThoughtField`(컴퓨트 셰이더 입자 12만 개): 먹물 번짐 → 노이즈 타이포 3구역(떠다님, 흩어졌다 돌아옴) → 연상의 파편 → 꼬리 생각 → 폭포처럼 떨어짐. 읽기 잠금 4초 + 누적 응시 3초. 파편 소스는 `Art/ThoughtFragments/`에 넣으면 자동으로 씀(영상 → 이미지 A·B → 없으면 글자). 화면용 짧은 문구는 `screen_text.json`(제안값, 끌 수 있음) | PPT보다 Unity로 먼저 (11/26 사용자) | 1차 구현 (값 조정 · 소리 · 엔딩 남음) |
 | 키프레임 스타일 다시 시험 | 1차 이미지 4장이 외곽선 있는 벡터 만화풍으로 나와 보드의 방향(분위기 있는, 채도 낮은, 귀엽지 않은)과 어긋남. 원인은 스타일 이미지(`*_flat_s2_v01.png`). 게임 Virginia 방향(저폴리 3D, 물건마다 몇 개의 색 면, 외곽선 · 질감 없음, 어두운 화면에 광원 주변만 따뜻한 빛)으로 허브 두 장을 먼저 다시 뽑음. 프롬프트 `Art/Renders/keyframes/style_test_v2.md` | 11/26 사용자 ("Virginia 느낌으로 뽑아보고 싶어") | 시험 중 (결과 보고 작업표 일괄 변경) |
+
+## 2026-11-27: Media art integration
+Created FlowPrototype_MediaArt as an isolated integration scene. Imported Media art/Assets/UpperProjection with original GUIDs; FlowRunner and flow.json remain the source of exact choices and scene progression. A ThoughtView adapter controls original particle/ink/sculpture rendering and confines camp GUI to the upper camera viewport. Original scenes and source artwork remain unchanged. Branch: integration/media-art-upper.
+
+
+## 2026-11-27: Corrected original artwork integration
+The Media art project is authoritative for all upper-screen design, text, survey, associations, particle motion, sculptures and return animations. Removed v1 host-text substitution. Original artwork now emits semantic signals; only the host LowerScreen/flow.json clip, cart and ending rules respond to those signals. Restored original FlowRunner source and left it disabled only in the separate integration scene. Shader, material, image, typography and thought-data assets are byte-identical to the source. The only adapted boundaries are semantic signals, top-half UI viewport and waiting for the lower film before camp begins.
+

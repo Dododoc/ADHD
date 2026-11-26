@@ -1,0 +1,521 @@
+using System.Globalization;
+using System.Text;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Video;
+
+[DisallowMultipleComponent]
+internal sealed partial class CampChapter : MonoBehaviour
+{
+    private enum Phase { Arrival, Looking, Following, Interrupted, Gathering, Forming, Result }
+
+    private const float ArrivalSeconds = 6.4f;
+    private const float DecisionSeconds = 60f;
+    private const float InterruptAt = 14f;
+    private const float GatherSeconds = 1.65f;
+    private const float ShapeSeconds = 6.35f;
+    private const string OpeningThought = "고기 언제 뒤집지…\n왜 이렇게 안 익어";
+    private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
+
+    private readonly float[] thoughtTime = new float[CampThoughts.Main.Length];
+    private readonly Vector2[] driftOffsets = new Vector2[CampThoughts.Main.Length];
+    private readonly Vector2[] driftTravel = new Vector2[CampThoughts.Main.Length];
+    private readonly float[,] tailTime = new float[CampThoughts.Main.Length, CampThoughts.Tail.Length];
+    private Phase phase;
+    private float began, phaseStarted, selectionStarted, focusAge, formationStarted;
+    private int mainIndex = -1, selectedTail = -1, selectedRow = -1, focus = -1, interruption;
+    private bool interrupted, waitForMovement;
+    private Vector2 cursor = new(-1,-1), previousFocus, externalViewport;
+    private bool externalValid, useMouse;
+    private float tailsOpened, outgoingOpened;
+    private string personalThought;
+    private Material upperScene, tailMaterial;
+    private CampDotType dots;
+    private CampFormation formation;
+    private ThoughtFringe fringe, outgoingFringe;
+    private Shader formationShader;
+    private VideoClip[] resultClips;
+    private ThoughtResultProjection resultProjection;
+    private Camera projectionCamera;
+    private int upperDisplay;
+
+    internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
+        MarketLettering lettering, bool allowMouse)
+    {
+        resultClips = clips;
+        upperDisplay = upperCamera.targetDisplay;
+        projectionCamera = upperCamera;
+        useMouse = allowMouse;
+        wish = (wish ?? "").Trim().Replace('\n', ' ').Replace('\r', ' ');
+        if (wish.Length == 0) wish = "별 보기";
+        StringInfo graphemes = new(wish);
+        if (graphemes.LengthInTextElements > 22) wish = graphemes.SubstringByTextElements(0,22) + "…";
+        personalThought = "캠핑 오면 ‘" + wish + "’ 하고 싶었지";
+        interruption = Mathf.Max(0, previousThought) % CampThoughts.Interruptions.Length;
+        var alphabet = new StringBuilder(OpeningThought);
+        alphabet.Append(personalThought);
+        foreach (var thought in CampThoughts.Main) alphabet.Append(thought.Words);
+        foreach (string thought in CampThoughts.Tail) alphabet.Append(thought);
+        foreach (string thought in CampThoughts.Ambient) alphabet.Append(thought);
+        foreach (string thought in CampThoughts.Interruptions) alphabet.Append(thought);
+        dots = new CampDotType(lettering,alphabet.ToString());
+        for (int i = 0; i < driftTravel.Length; i++)
+        {
+            Vector2 center = CampThoughts.MainPositions[i];
+            Vector2 size = dots.Get(CampThoughts.Main[i].Words,46,432).Size;
+            float roomX = Mathf.Min(center.x,1-center.x)-size.x/(2*Reference.x)-.025f;
+            float roomY = Mathf.Min(center.y,1-center.y)-size.y/(2*Reference.y)-.025f;
+            driftTravel[i] = new Vector2(Mathf.Clamp(roomX,0,.106f),Mathf.Clamp(roomY,0,.079f));
+        }
+        ThoughtFringe.Warm(dots, CampThoughts.Tail);
+        dots.Get(CampThoughts.Interruptions[interruption],72,1000);
+        tailMaterial = ThoughtFringe.CreateMaterial();
+        formationShader = Resources.Load<Shader>("CampFormation");
+        Shader environment = Resources.Load<Shader>("CampDusk");
+        if (environment != null && environment.isSupported)
+            upperScene = new Material(environment) { hideFlags = HideFlags.DontSave };
+        began = phaseStarted = Time.unscaledTime;
+    }
+
+    internal void SetExternalPointer(Vector2 viewport, bool valid)
+    {
+        externalViewport = viewport;
+        externalValid = valid;
+    }
+
+    private void Update()
+    {
+        float now = Time.unscaledTime;
+        float age = now - phaseStarted;
+        Mouse mouse = Mouse.current;
+        cursor = MousePosition(mouse);
+        if (phase == Phase.Arrival || phase == Phase.Looking || phase == Phase.Following)
+            for (int i = 0; i < driftOffsets.Length; i++)
+            {
+                if (i == mainIndex || i == focus) continue;
+                Vector2 offset = Vector2.Scale(ThoughtFringe.AirDrift(i,now-began),driftTravel[i]);
+                driftOffsets[i] = Vector2.Lerp(driftOffsets[i],offset,1-Mathf.Exp(-1.6f*Time.unscaledDeltaTime));
+            }
+        switch (phase)
+        {
+            case Phase.Arrival:
+                if (age >= ArrivalSeconds)
+                {
+                    selectionStarted = now;
+                    ChangePhase(Phase.Looking, now);
+                }
+                break;
+            case Phase.Looking:
+            case Phase.Following:
+                UpdateChoice(now, mouse != null && mouse.leftButton.wasPressedThisFrame);
+                break;
+            case Phase.Interrupted:
+                if (age >= 2.2f)
+                {
+                    fringe = outgoingFringe = null;
+                    mainIndex = -1;
+                    RequireNewFocus();
+                    ChangePhase(Phase.Looking, now);
+                }
+                break;
+            case Phase.Gathering:
+                if (age >= GatherSeconds) ChangePhase(Phase.Forming, now);
+                break;
+            case Phase.Forming:
+                if (now - formationStarted >= ShapeSeconds)
+                {
+                    ChangePhase(Phase.Result, now);
+                    PlayResult();
+                }
+                break;
+        }
+        UpdateSceneMaterials(now);
+    }
+
+    private Vector2 MousePosition(Mouse mouse)
+    {
+        if (externalValid) return new Vector2(externalViewport.x, 1 - externalViewport.y);
+        if (!useMouse || !Application.isFocused || mouse == null) return new Vector2(-1,-1);
+        Vector2 position = mouse.position.ReadValue();
+#if !UNITY_EDITOR
+        Vector3 displayPosition = Display.RelativeMouseAt(position);
+        if (displayPosition != Vector3.zero)
+        {
+            if ((int)displayPosition.z != upperDisplay) return new Vector2(-1,-1);
+            position = displayPosition;
+        }
+#endif
+        if (!projectionCamera.pixelRect.Contains(position)) return new Vector2(-1,-1);
+        Vector3 viewport = projectionCamera.ScreenToViewportPoint(position);
+        return new Vector2(viewport.x, 1 - viewport.y);
+    }
+
+    private void UpdateChoice(float now, bool clicked)
+    {
+        float elapsed = now - selectionStarted;
+        bool reading = focus >= 0 || (fringe != null && fringe.FocusedRow >= 0);
+        if (elapsed >= DecisionSeconds && !reading)
+        {
+            ChooseMostWatched(now);
+            return;
+        }
+        if (!interrupted && elapsed >= InterruptAt && !reading && fringe == null)
+        {
+            interrupted = true;
+            fringe?.ResetFocus();
+            outgoingFringe = null;
+            RequireNewFocus();
+            ChangePhase(Phase.Interrupted, now);
+            return;
+        }
+
+        if (waitForMovement)
+        {
+            if (!clicked && Vector2.SqrMagnitude(cursor - previousFocus) < .0016f)
+                return;
+            waitForMovement = false;
+        }
+        float dt = Mathf.Min(.10f, Time.unscaledDeltaTime);
+        if (fringe != null)
+        {
+            int row = fringe.Track(cursor, now - tailsOpened, dt);
+            if (row >= 0)
+            {
+                int tail = CampThoughts.Main[mainIndex].Connections[row];
+                thoughtTime[mainIndex] += dt;
+                tailTime[mainIndex, tail] += dt;
+                focus = -1;
+                focusAge = 0;
+                if (fringe.Confirmed) Commit(mainIndex, tail, now);
+                return;
+            }
+        }
+
+        int target = ThoughtAt(cursor);
+        if (target == mainIndex) target = -1;
+        if (target != focus)
+        {
+            focus = target;
+            focusAge = 0;
+        }
+        if (target < 0) return;
+
+        focusAge += dt;
+        thoughtTime[target] += dt;
+        if (now - phaseStarted < .30f) return;
+        if (focusAge < ThoughtFringe.ReadSeconds) return;
+
+        OpenMain(target, now);
+    }
+
+    private void OpenMain(int target, float now)
+    {
+        mainIndex = target;
+        int[] connections = CampThoughts.Main[target].Connections;
+        var words = new string[connections.Length];
+        for (int i = 0; i < words.Length; i++) words[i] = CampThoughts.Tail[connections[i]];
+        var nearby = new Rect[CampThoughts.Main.Length + CampThoughts.Ambient.Length + 1];
+        nearby[0] = MainBounds(target);
+        int item = 1;
+        for (int i = 0; i < CampThoughts.Main.Length; i++)
+        {
+            if (i != target) nearby[item++] = MainBounds(i);
+        }
+        for (int i = 0; i < CampThoughts.Ambient.Length; i++)
+            nearby[item++] = ThoughtFringe.Centered(AmbientPosition(i,now), new Vector2(.26f,.070f));
+        nearby[item] = ThoughtFringe.Centered(new Vector2(.343f,.763f), new Vector2(.31f,.068f));
+        outgoingFringe = fringe;
+        outgoingOpened = tailsOpened;
+        tailsOpened = now;
+        Vector2 center = MainPosition(target);
+        var source = dots.Get(CampThoughts.Main[target].Words,46,432).Points;
+        var strokes = new System.Collections.Generic.List<Vector2>(source.Count);
+        foreach (Vector3 dot in source)
+            strokes.Add(center + new Vector2(dot.x/Reference.x,-dot.y/Reference.y));
+        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes);
+        RequireNewFocus();
+        ChangePhase(Phase.Following, now);
+        CompanionMainSelected?.Invoke(target);
+    }
+
+    private void RequireNewFocus()
+    {
+        previousFocus = cursor;
+        waitForMovement = true;
+    }
+
+    private Vector2 MainPosition(int i) => CampThoughts.MainPositions[i] + driftOffsets[i];
+
+    private Rect MainBounds(int i) =>
+        ThoughtFringe.Centered(MainPosition(i), new Vector2(.265f, .104f));
+
+    private int ThoughtAt(Vector2 pointer)
+    {
+        int nearest = -1;
+        float best = float.PositiveInfinity;
+        for (int i = 0; i < CampThoughts.Main.Length; i++)
+        {
+            if (i == mainIndex || ChoiceArrival(i) <= .55f || !MainBounds(i).Contains(pointer)) continue;
+            if (i == focus) return i;
+            float distance = (pointer-MainPosition(i)).sqrMagnitude;
+            if (distance >= best) continue;
+            best = distance;
+            nearest = i;
+        }
+        return nearest;
+    }
+
+    private void ChooseMostWatched(float now)
+    {
+        int cluster = mainIndex >= 0 ? mainIndex : 1;
+        for (int i = 0; i < thoughtTime.Length; i++)
+            if (thoughtTime[i] > thoughtTime[cluster]) cluster = i;
+        int[] choices = CampThoughts.Main[cluster].Connections;
+        int tail = choices[0];
+        for (int i = 1; i < choices.Length; i++)
+            if (tailTime[cluster, choices[i]] > tailTime[cluster, tail]) tail = choices[i];
+        Commit(cluster, tail, now);
+    }
+
+    private void Commit(int cluster, int tail, float now)
+    {
+        selectedRow = mainIndex == cluster && fringe != null
+            ? System.Array.IndexOf(CampThoughts.Main[cluster].Connections, tail) : -1;
+        if (selectedRow < 0) fringe = null;
+        mainIndex = cluster;
+        selectedTail = tail;
+        CompanionCommitted?.Invoke(cluster, tail);
+        CampThoughts.Thought main = CampThoughts.Main[cluster];
+        var label = selectedRow < 0 ? dots.Get(main.Words, 46, 432) : fringe.LabelAt(selectedRow);
+        Vector2 source = selectedRow < 0 ? MainPosition(cluster) : fringe.CenterAt(selectedRow);
+        formation = new CampFormation(formationShader, main.Motif, cluster,
+            source, label.Points);
+        formationStarted = now;
+        ChangePhase(Phase.Gathering, now);
+    }
+
+    private void ChangePhase(Phase next, float now)
+    {
+        phase = next;
+        phaseStarted = now;
+        focus = -1;
+        focusAge = 0;
+    }
+
+    private void PlayResult()
+    {
+        CompanionResult?.Invoke(mainIndex, selectedTail);
+        if (CompanionMode) return;
+        resultProjection = ThoughtResultProjection.Play(transform, upperDisplay, GroupResultClip());
+    }
+
+    private VideoClip GroupResultClip()
+    {
+        int group = CampThoughts.VideoGroupFor(selectedTail);
+        if (resultClips == null || group < 0) return null;
+        if (resultClips.Length <= CampThoughts.VideoGroups.Length)
+            return group < resultClips.Length ? resultClips[group] : null;
+
+        // Preserve scenes serialized with the earlier per-thought video slots.
+        if (selectedTail < resultClips.Length && resultClips[selectedTail] != null)
+            return resultClips[selectedTail];
+        foreach (int member in CampThoughts.VideoGroups[group])
+            if (member < resultClips.Length && resultClips[member] != null)
+                return resultClips[member];
+        return null;
+    }
+
+    private void UpdateSceneMaterials(float now)
+    {
+        float age = now - phaseStarted;
+        float power = phase == Phase.Result ? 1 :
+            phase == Phase.Forming ? Ease((now - formationStarted - 2f) / 3.9f) :
+            phase == Phase.Arrival ? .22f * (1 - Ease((age - 2) / 3.5f)) : 0;
+        float shock = phase == Phase.Interrupted ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(age / 2.2f)) : 0;
+        float wave = phase == Phase.Forming ? 1 - Mathf.Abs(.5f - Ease((now - formationStarted - 1f) / 5.4f)) * 2 : 0;
+        if (upperScene != null)
+            SetMaterial(upperScene,now - began,power,shock,wave);
+    }
+
+    private void SetMaterial(Material material, float time, float power, float shock, float wave)
+    {
+        material.SetVector("_CampScene",new Vector4(time,power,shock,wave));
+    }
+
+    private void OnGUI()
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        formation?.Render(Time.unscaledTime - formationStarted, cursor);
+        Matrix4x4 previousMatrix = GUI.matrix;
+        Color previousColor = GUI.color;
+        int previousDepth = GUI.depth;
+        GUI.depth = -15;
+        Rect viewport = projectionCamera.pixelRect;
+        GUI.matrix = Matrix4x4.TRS(new Vector3(viewport.x, Screen.height - viewport.yMax, 0),
+            Quaternion.identity, new Vector3(viewport.width / Reference.x, viewport.height / Reference.y, 1));
+        Paint();
+        GUI.matrix = previousMatrix;
+        GUI.color = previousColor;
+        GUI.depth = previousDepth;
+    }
+
+    private void Paint()
+    {
+        float now = Time.unscaledTime;
+        float age = now - phaseStarted;
+        Rect full = new(0,0,Reference.x,Reference.y);
+        Fill(full, Color.black);
+        if (upperScene != null)
+        {
+            Matrix4x4 layout = GUI.matrix;
+            GUI.matrix = Matrix4x4.identity;
+            Rect viewport = projectionCamera.pixelRect;
+            Graphics.DrawTexture(new Rect(viewport.x, Screen.height - viewport.yMax, viewport.width, viewport.height), Texture2D.whiteTexture, upperScene);
+            GUI.matrix = layout;
+        }
+        if (formation?.Surface != null)
+        {
+            GUI.color = new Color(1,1,1,phase == Phase.Gathering ? Ease(age/GatherSeconds) : 1);
+            GUI.DrawTexture(full,formation.Surface,ScaleMode.StretchToFill,true);
+            GUI.color = Color.white;
+        }
+        if (phase == Phase.Arrival)
+            Fill(full, new Color(0,0,0,1 - Ease(age / 2.3f)));
+
+        switch (phase)
+        {
+            case Phase.Arrival:
+                float gather = Ease((age - .7f) / 1.64f);
+                float release = Ease((age - 4.35f) / 2f);
+                Write(OpeningThought,new(.5f,.448f),67,780,gather*(1-release),
+                    (1-gather)*.82f + release*1.55f);
+                break;
+            case Phase.Looking:
+                DrawAmbient(now);
+                DrawChoices(age, false);
+                break;
+            case Phase.Following:
+                DrawAmbient(now);
+                DrawChoices(age, true);
+                outgoingFringe?.Paint(now - outgoingOpened, 1 - Ease(age / 1.48f));
+                fringe?.Paint(now - tailsOpened);
+                break;
+            case Phase.Interrupted:
+                float hush = 1 - Ease(age / .52f);
+                DrawChoices(age, true, hush);
+                fringe?.Paint(now - tailsOpened, hush);
+                float burst = Ease((age - .24f) / .47f) * (1 - Ease((age - 1.39f) / .81f));
+                Write(CampThoughts.Interruptions[interruption],new(.50f,.470f),72,1000,burst,
+                    burst * (.50f + .60f * (1-burst)));
+                break;
+            case Phase.Gathering:
+                float p = Ease(age / GatherSeconds);
+                DrawChoices(age, true, 1 - p);
+                fringe?.Paint(now - tailsOpened, 1 - p, selectedRow, 1 - p);
+                break;
+        }
+    }
+
+    private void DrawAmbient(float now)
+    {
+        float t = now - began;
+        for (int i = 0; i < CampThoughts.Ambient.Length; i++)
+        {
+            float sway = Mathf.Sin(t * .49f + i * 2.26f);
+            Vector2 place = AmbientPosition(i,now);
+            float flicker = Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.71f+i*2.1f)),11);
+            float backing = AmbientVisibility(place, .27f);
+            float arrival = Ease((now-selectionStarted-i*.42f)/1.20f);
+            Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival);
+        }
+        Vector2 personal = new(.343f,.763f);
+        float visibility = AmbientVisibility(personal, .33f);
+        Write(personalThought,personal,32,560,.92f * visibility,
+            .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility);
+    }
+
+    private float AmbientVisibility(Vector2 position, float width)
+    {
+        if (fringe == null) return 1;
+        return fringe.Covers(ThoughtFringe.Centered(position, new Vector2(width, .07f))) ? .035f : .51f;
+    }
+
+    private Vector2 AmbientPosition(int i, float now) => CampThoughts.AmbientPositions[i] +
+        Vector2.Scale(ThoughtFringe.AirDrift(i+7,now-began),new Vector2(.042f,.019f));
+
+    private float ChoiceArrival(int i) => Ease((Time.unscaledTime-selectionStarted-
+        .63f*((i*3)%7))/(1.27f+.19f*(i%4)));
+
+    private void DrawChoices(float age, bool following, float fade = 1)
+    {
+        for (int i = 0; i < CampThoughts.MainPositions.Length; i++)
+        {
+            float visible = ChoiceArrival(i);
+            float delay = .59f*Mathf.Repeat(i*.618f,1);
+            float exit = Ease((1-fade-delay)/(1-delay));
+            float progress = focus == i ? Mathf.Clamp01(focusAge / ThoughtFringe.ReadSeconds) : 0;
+            float shade = 1;
+            if (following && i != mainIndex)
+                shade = fringe != null && fringe.Covers(MainBounds(i)) ? .035f : .56f;
+            if (focus >= 0 && focus != i && MainBounds(focus).Overlaps(MainBounds(i)))
+                shade *= 1-.55f*Ease(focusAge/.7f);
+            float unravel = following && i == mainIndex && fringe != null
+                ? Ease((Time.unscaledTime-tailsOpened)/2.1f) : 0;
+            float drift = .82f*(1-visible) + .88f*unravel;
+            if (following && i == mainIndex && fringe != null)
+                shade *= 1 - .87f*unravel;
+            Write(CampThoughts.Main[i].Words,MainPosition(i),46,432,
+                (1-exit) * shade * visible * (.91f + .09f * progress), (drift + .80f*exit) * visible * (1-exit),progress);
+            if (progress > 0) ThoughtFringe.PaintReading(MainBounds(i),progress);
+        }
+    }
+
+    private void Write(string words, Vector2 at, int size, int maxWidth, float alpha, float motion, float reading = 0)
+    {
+        if (alpha <= .002f && motion <= .002f) return;
+        CampDotType.Label art = dots.Get(words,size,maxWidth);
+        Vector2 center = Vector2.Scale(at,Reference);
+        Vector2 start = center - art.Size * .5f;
+        GUI.color = new Color(1,1,1,alpha);
+        if ((motion > .04f || reading > 0) && tailMaterial != null)
+        {
+            GUI.color = Color.white;
+            ThoughtFringe.PaintInk(tailMaterial,new Rect(start,art.Size),art.Texture,
+                new Vector4(1-.46f*Mathf.Clamp01(motion),Time.unscaledTime-began,words.Length*.73f,reading),alpha);
+        }
+        else GUI.DrawTexture(new Rect(start,art.Size),art.Texture);
+        if (motion < .018f) return;
+
+        float time = Time.unscaledTime - began;
+        int increment = Mathf.Max(7,art.Points.Count / 85);
+        float spread = 4 + motion*69;
+        for (int index = 0; index < art.Points.Count; index += increment)
+        {
+            Vector3 point = art.Points[index];
+            float phaseOffset = index*2.39996f;
+            float brightness = .37f + .63f*Mathf.Pow(.5f+.5f*Mathf.Sin(phaseOffset+time*3.2f),3);
+            float x = center.x + point.x + spread*Mathf.Sin(time*.66f + phaseOffset);
+            float y = center.y - point.y + spread*.34f*Mathf.Cos(time*.81f + phaseOffset*1.2f);
+            float thickness = 1.1f + brightness*.85f;
+            Fill(new Rect(x,y,thickness,thickness),new Color(1,1,1,brightness*Mathf.Clamp01(motion)*.71f));
+        }
+    }
+
+    private static void Fill(Rect r, Color color)
+    {
+        GUI.color = color;
+        GUI.DrawTexture(r,Texture2D.whiteTexture);
+        GUI.color = Color.white;
+    }
+
+    private static float Ease(float t) => Mathf.SmoothStep(0,1,Mathf.Clamp01(t));
+
+    private void OnDisable()
+    {
+        if (resultProjection != null) Destroy(resultProjection.gameObject);
+        if (upperScene != null) Destroy(upperScene);
+        if (tailMaterial != null) Destroy(tailMaterial);
+        formation?.Dispose();
+        dots?.Dispose();
+    }
+}

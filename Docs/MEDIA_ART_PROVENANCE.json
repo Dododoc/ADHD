@@ -1,0 +1,458 @@
+{
+  "BeerSurface.png": {
+    "original": "43e4a5efd0f44340eb6cc3d9661dc5ad1aca8bb34c8ac9239cb404f1928cfdbc",
+    "imported": "43e4a5efd0f44340eb6cc3d9661dc5ad1aca8bb34c8ac9239cb404f1928cfdbc"
+  },
+  "BeerSurface.png.meta": {
+    "original": "e94e529282cae81017e742b83a597b39a1f7b95b032d5304d3f532f6a0a47b01",
+    "imported": "e94e529282cae81017e742b83a597b39a1f7b95b032d5304d3f532f6a0a47b01"
+  },
+  "CampChapter.cs": {
+    "original": "aed8335caf7ceb26b73e1776b629ec0f67bd434724772250b0efdff0fb1c2e83",
+    "imported": "11fceaa79237f263f02fe96aecaebf6e98f1ca88ca441731ec00fbf397bed3c8"
+  },
+  "CampChapter.cs.meta": {
+    "original": "f175d900d624a4229c7a37aaebf93be8f791ea5c562d4bdcf3dbb4191f9e9fb6",
+    "imported": "f175d900d624a4229c7a37aaebf93be8f791ea5c562d4bdcf3dbb4191f9e9fb6"
+  },
+  "CampDotType.cs": {
+    "original": "5f16c165485c774cab02883fb26159c5b516af725a0aab11c906180536cf349a",
+    "imported": "5f16c165485c774cab02883fb26159c5b516af725a0aab11c906180536cf349a"
+  },
+  "CampDotType.cs.meta": {
+    "original": "298cca65246199cadb30d068ea8c02dd5f72f665ffedd2feac88ee02f87f6723",
+    "imported": "298cca65246199cadb30d068ea8c02dd5f72f665ffedd2feac88ee02f87f6723"
+  },
+  "CampFormation.cs": {
+    "original": "0aabebd40d99d408633ebde4b6ec81a16cebe3718f1f147f4a05b482fc226de7",
+    "imported": "0aabebd40d99d408633ebde4b6ec81a16cebe3718f1f147f4a05b482fc226de7"
+  },
+  "CampFormation.cs.meta": {
+    "original": "22e0e160a913800a763ddf95bc596147654002a94708688fd6e3bd8abd91c061",
+    "imported": "22e0e160a913800a763ddf95bc596147654002a94708688fd6e3bd8abd91c061"
+  },
+  "CampPointForms.cs": {
+    "original": "82002a1a39de203b8554b7de340a1e5a383ed522d1d91d266748be32cc1b5eb9",
+    "imported": "82002a1a39de203b8554b7de340a1e5a383ed522d1d91d266748be32cc1b5eb9"
+  },
+  "CampPointForms.cs.meta": {
+    "original": "d16612511e17f1458944de6065e3f37431637e0ef0161735378f6e9efabb5532",
+    "imported": "d16612511e17f1458944de6065e3f37431637e0ef0161735378f6e9efabb5532"
+  },
+  "CampThoughts.cs": {
+    "original": "513e49288d0ee40025ef464bae35e9ce6b26b111af8d12d3239a535323214abc",
+    "imported": "513e49288d0ee40025ef464bae35e9ce6b26b111af8d12d3239a535323214abc"
+  },
+  "CampThoughts.cs.meta": {
+    "original": "c8f84966dd98a7dab4543eac0ede61f33f87e4adc93dff6732bcaf3ca37bd6aa",
+    "imported": "c8f84966dd98a7dab4543eac0ede61f33f87e4adc93dff6732bcaf3ca37bd6aa"
+  },
+  "CatSurface.png": {
+    "original": "1932bf5c2c5fafefb548dabcfde59fc4537c81f192b4ed2a66cb417687d73425",
+    "imported": "1932bf5c2c5fafefb548dabcfde59fc4537c81f192b4ed2a66cb417687d73425"
+  },
+  "CatSurface.png.meta": {
+    "original": "d4f0fdcdb5927358d4b7307ce2f638f0b898639eec4b70bc04d0c53e5b202514",
+    "imported": "d4f0fdcdb5927358d4b7307ce2f638f0b898639eec4b70bc04d0c53e5b202514"
+  },
+  "ImageDotAsset.cs": {
+    "original": "aab676684774abceb2c17cd339066926117712e8feba3412b73a1ae0f5a2572a",
+    "imported": "aab676684774abceb2c17cd339066926117712e8feba3412b73a1ae0f5a2572a"
+  },
+  "ImageDotAsset.cs.meta": {
+    "original": "1f85d14b5d0480ac54eea724e5a327e8906a7035d423bd0d00c323ad8ef6d659",
+    "imported": "1f85d14b5d0480ac54eea724e5a327e8906a7035d423bd0d00c323ad8ef6d659"
+  },
+  "ImageDotMotion.hlsl": {
+    "original": "f2389bf6d5237bfb04e78fa9e9b7b17e86f601d0abdfc7b7613256ffafe44626",
+    "imported": "f2389bf6d5237bfb04e78fa9e9b7b17e86f601d0abdfc7b7613256ffafe44626"
+  },
+  "ImageDotMotion.hlsl.meta": {
+    "original": "4f5bae34fadee90924ce760a857aff00c77aa9ef708eb31a67b31524c2a9ed36",
+    "imported": "4f5bae34fadee90924ce760a857aff00c77aa9ef708eb31a67b31524c2a9ed36"
+  },
+  "KoreanKeys.cs": {
+    "original": "6e3603eae2363127b690eab2dfea4a97916abfe946d3a7ef6b330f2b2b157779",
+    "imported": "6e3603eae2363127b690eab2dfea4a97916abfe946d3a7ef6b330f2b2b157779"
+  },
+  "KoreanKeys.cs.meta": {
+    "original": "75f730b3b7d48a42c09346d0a84633d49d2e009e72ad37145c02567fe602879b",
+    "imported": "75f730b3b7d48a42c09346d0a84633d49d2e009e72ad37145c02567fe602879b"
+  },
+  "MalatangSurface.png": {
+    "original": "253177fa60eaf7350f1b39d7650546d42b5199d90ceba80f067952dfa37762ff",
+    "imported": "253177fa60eaf7350f1b39d7650546d42b5199d90ceba80f067952dfa37762ff"
+  },
+  "MalatangSurface.png.meta": {
+    "original": "ba968fd593bc60a9a260f6320cee39c8022919500247ca7a8ed8d3f3de75862f",
+    "imported": "ba968fd593bc60a9a260f6320cee39c8022919500247ca7a8ed8d3f3de75862f"
+  },
+  "MarketInkWash.hlsl": {
+    "original": "26f972c86fe6ca9a85f0fe23831e2a5e3636820d9e2f3faff844671dcb0bb853",
+    "imported": "26f972c86fe6ca9a85f0fe23831e2a5e3636820d9e2f3faff844671dcb0bb853"
+  },
+  "MarketInkWash.hlsl.meta": {
+    "original": "9d566319037f7bc7f4e744058716ef71143c7790d5b59fcc4cabaa50e8e2a052",
+    "imported": "9d566319037f7bc7f4e744058716ef71143c7790d5b59fcc4cabaa50e8e2a052"
+  },
+  "MarketLettering.cs": {
+    "original": "930d1cfcc2449a6a9f769fc5b6c87a307ed845e344feea81c1077e9b457a0a5f",
+    "imported": "930d1cfcc2449a6a9f769fc5b6c87a307ed845e344feea81c1077e9b457a0a5f"
+  },
+  "MarketLettering.cs.meta": {
+    "original": "789f7caec98e9eff6e649cd5267caa0b47b8ca0ae982bd601d25b714acb97f08",
+    "imported": "789f7caec98e9eff6e649cd5267caa0b47b8ca0ae982bd601d25b714acb97f08"
+  },
+  "MarketSideThoughtHover.cs": {
+    "original": "095ffdf8d4b169990179d9b907fb7a508a69f8b2e63892ba7b0c9e090808f15c",
+    "imported": "095ffdf8d4b169990179d9b907fb7a508a69f8b2e63892ba7b0c9e090808f15c"
+  },
+  "MarketSideThoughtHover.cs.meta": {
+    "original": "f4465527865025f11620d0e84207e0f8d7206c010d4692a18a3f8ed58d567e0e",
+    "imported": "f4465527865025f11620d0e84207e0f8d7206c010d4692a18a3f8ed58d567e0e"
+  },
+  "MarketThoughtChat.cs": {
+    "original": "fc4231f386456a4a473ce81a0664457864259d154cc6e3c713a85e91be0a1526",
+    "imported": "bf22b6e9008a38fa5bab3acb1d64b0f67ef1c6f378a7b52b993eaa62543f6b33"
+  },
+  "MarketThoughtChat.cs.meta": {
+    "original": "e0917f9babf86015ba13ec4a12a516abe2452d2abaecf99a4ccab3d11bbcfe16",
+    "imported": "e0917f9babf86015ba13ec4a12a516abe2452d2abaecf99a4ccab3d11bbcfe16"
+  },
+  "RelatedThoughts.png": {
+    "original": "458c62f4a146affe1930c3e5a8148dcbc863e2ac1d78556e4ab4ae2de39d4cdd",
+    "imported": "458c62f4a146affe1930c3e5a8148dcbc863e2ac1d78556e4ab4ae2de39d4cdd"
+  },
+  "RelatedThoughts.png.meta": {
+    "original": "62bcc28b2a274c6f6da37bac6f324628b7c03d1f4abd46fe3456ff526febfb21",
+    "imported": "62bcc28b2a274c6f6da37bac6f324628b7c03d1f4abd46fe3456ff526febfb21"
+  },
+  "Resources.meta": {
+    "original": "bc7fbdc9f3944cfc0a2e0f85e7701199b09e8ebc51e404eb5c951f745173b00a",
+    "imported": "bc7fbdc9f3944cfc0a2e0f85e7701199b09e8ebc51e404eb5c951f745173b00a"
+  },
+  "RuneAtlas.png": {
+    "original": "72530e44c1a93d0f4a45d8274f43a11f30a257b3844760c4b1fdccb36bffe01b",
+    "imported": "72530e44c1a93d0f4a45d8274f43a11f30a257b3844760c4b1fdccb36bffe01b"
+  },
+  "RuneAtlas.png.meta": {
+    "original": "5f079e4fa862d4290ad8684fa0a7fac28fe16bbe797687ed5e438aa09bf29571",
+    "imported": "5f079e4fa862d4290ad8684fa0a7fac28fe16bbe797687ed5e438aa09bf29571"
+  },
+  "ThoughtEverydayDetails.hlsl": {
+    "original": "8a9052fa85bead3864ee981352ff798b6a8e0ba992abb2973021c123347439eb",
+    "imported": "8a9052fa85bead3864ee981352ff798b6a8e0ba992abb2973021c123347439eb"
+  },
+  "ThoughtEverydayDetails.hlsl.meta": {
+    "original": "4ecca18d31f82f9a68e90110e49e6931c32fb45fe8433facac2d42428eb66045",
+    "imported": "4ecca18d31f82f9a68e90110e49e6931c32fb45fe8433facac2d42428eb66045"
+  },
+  "ThoughtFlowMask.png": {
+    "original": "cd08b4185ebf38445441ad6d06d54f834bdb64d1bf7ae5a1af363642d2402eee",
+    "imported": "cd08b4185ebf38445441ad6d06d54f834bdb64d1bf7ae5a1af363642d2402eee"
+  },
+  "ThoughtFlowMask.png.meta": {
+    "original": "8f4a018155836d316fbad758f7f2db69d61c818b5b64c4897112c1efc9f5fb2c",
+    "imported": "8f4a018155836d316fbad758f7f2db69d61c818b5b64c4897112c1efc9f5fb2c"
+  },
+  "ThoughtFringe.cs": {
+    "original": "c37f0e6621311c99ba9e966611fb8584c0dfa6c1ffc4efc2a05e49d9a7f45184",
+    "imported": "c37f0e6621311c99ba9e966611fb8584c0dfa6c1ffc4efc2a05e49d9a7f45184"
+  },
+  "ThoughtFringe.cs.meta": {
+    "original": "135f2bbf42439272e2ec3dda7ce3c51a4eebd70ef313ac0bc4bde111717f1b57",
+    "imported": "135f2bbf42439272e2ec3dda7ce3c51a4eebd70ef313ac0bc4bde111717f1b57"
+  },
+  "ThoughtMask.png": {
+    "original": "90aecd1d21c0e747832c0b36a2b49e8db63ece67223d0f31fbedf2a046be1ac1",
+    "imported": "90aecd1d21c0e747832c0b36a2b49e8db63ece67223d0f31fbedf2a046be1ac1"
+  },
+  "ThoughtMask.png.meta": {
+    "original": "320ee3aebcf9852900fcb6e12d553b463f20bb5016d5d924e67d42b52e696cdd",
+    "imported": "320ee3aebcf9852900fcb6e12d553b463f20bb5016d5d924e67d42b52e696cdd"
+  },
+  "ThoughtObjectPerformance.hlsl": {
+    "original": "0472aca9d0c3499959c4bf246c8845655631f221d02c230eed960285caba0128",
+    "imported": "0472aca9d0c3499959c4bf246c8845655631f221d02c230eed960285caba0128"
+  },
+  "ThoughtObjectPerformance.hlsl.meta": {
+    "original": "ea048793e1f278c9ee62e27d4b09e2267d6e9a12511f8cea1aa4acdcaf2856c1",
+    "imported": "ea048793e1f278c9ee62e27d4b09e2267d6e9a12511f8cea1aa4acdcaf2856c1"
+  },
+  "ThoughtObjects.png": {
+    "original": "3e3803a252703b89dd38ed1929b48cc74313b9c1504480e503e13acb5c703085",
+    "imported": "3e3803a252703b89dd38ed1929b48cc74313b9c1504480e503e13acb5c703085"
+  },
+  "ThoughtObjects.png.meta": {
+    "original": "3ea930bb38048afc077112d4b90c54eeb1677318dd1a9699460db05e0c6c6d53",
+    "imported": "3ea930bb38048afc077112d4b90c54eeb1677318dd1a9699460db05e0c6c6d53"
+  },
+  "ThoughtObjectScenes.cs": {
+    "original": "0d4b87202681fdbf05f9709bbefa1cb91f05ccc94e64757a53ebc3f9d1e69f58",
+    "imported": "0d4b87202681fdbf05f9709bbefa1cb91f05ccc94e64757a53ebc3f9d1e69f58"
+  },
+  "ThoughtObjectScenes.cs.meta": {
+    "original": "ab94c1af7db9823bb7c80180f87b7a6c69e35fa52b13a6d135d95d6c6809de1e",
+    "imported": "ab94c1af7db9823bb7c80180f87b7a6c69e35fa52b13a6d135d95d6c6809de1e"
+  },
+  "ThoughtObjectSurfaces.cs": {
+    "original": "d5b0ba2623a58c0e54a2a0039d171e2ec086b4bec13ea1c54e91318bf9412de7",
+    "imported": "d5b0ba2623a58c0e54a2a0039d171e2ec086b4bec13ea1c54e91318bf9412de7"
+  },
+  "ThoughtObjectSurfaces.cs.meta": {
+    "original": "0a372f37c8915629a1b56ccdda9cc1f5952bc7a78205d3a568d4146171b44273",
+    "imported": "0a372f37c8915629a1b56ccdda9cc1f5952bc7a78205d3a568d4146171b44273"
+  },
+  "ThoughtOrganicSurfaces.cs": {
+    "original": "0ce943e155cecf53ff56da8b313239a7954bf1ae549d5ef671427e7558541d1e",
+    "imported": "0ce943e155cecf53ff56da8b313239a7954bf1ae549d5ef671427e7558541d1e"
+  },
+  "ThoughtOrganicSurfaces.cs.meta": {
+    "original": "5c5a5133fab89be4f6d480540d4d3d7d8e54a5125745baf4741593ebc85d70e5",
+    "imported": "5c5a5133fab89be4f6d480540d4d3d7d8e54a5125745baf4741593ebc85d70e5"
+  },
+  "ThoughtResultProjection.cs": {
+    "original": "793fc92353f4b59f963c240cb59270846e40124e5c9e7a5cc64bf0a849a7ea37",
+    "imported": "793fc92353f4b59f963c240cb59270846e40124e5c9e7a5cc64bf0a849a7ea37"
+  },
+  "ThoughtResultProjection.cs.meta": {
+    "original": "80ace4787130d2351dfe1d82c83b84dbe789d033526682828d865d409fa2103b",
+    "imported": "80ace4787130d2351dfe1d82c83b84dbe789d033526682828d865d409fa2103b"
+  },
+  "UpperProjectionDots 1.shader": {
+    "original": "d5d20c56bc5d2a811e6fa05380275e80e27551b8927670ae31508e9d836e1edc",
+    "imported": "d5d20c56bc5d2a811e6fa05380275e80e27551b8927670ae31508e9d836e1edc"
+  },
+  "UpperProjectionDots 1.shader.meta": {
+    "original": "fd6e5a1ce4dcc882d593aec36dfff4871fd1118dcb1d22a9264d1b2f4e061acd",
+    "imported": "fd6e5a1ce4dcc882d593aec36dfff4871fd1118dcb1d22a9264d1b2f4e061acd"
+  },
+  "UpperProjectionDots.mat": {
+    "original": "578edc80f217024a1d6ef3ebaf49377b569025c9a12996da700d5f5cafe63fb5",
+    "imported": "578edc80f217024a1d6ef3ebaf49377b569025c9a12996da700d5f5cafe63fb5"
+  },
+  "UpperProjectionDots.mat.meta": {
+    "original": "923e4330ea2cc0e79295ec7a212e33578b4dc78cdd901e18e82331d7955eb4d7",
+    "imported": "923e4330ea2cc0e79295ec7a212e33578b4dc78cdd901e18e82331d7955eb4d7"
+  },
+  "UpperProjectionDots.shader": {
+    "original": "5d4c0f38a8c90e9e640a93825518c39711dc4072546ea27d2daccc91f41d1df8",
+    "imported": "5d4c0f38a8c90e9e640a93825518c39711dc4072546ea27d2daccc91f41d1df8"
+  },
+  "UpperProjectionDots.shader.meta": {
+    "original": "930ae3595fc2f6b3e37806a7dbf8979569606c03e6718521986b0a516edb997c",
+    "imported": "930ae3595fc2f6b3e37806a7dbf8979569606c03e6718521986b0a516edb997c"
+  },
+  "UpperProjectionDotsBackgroundWalk.shader": {
+    "original": "e7f26501273fe87b7f09ca90b8bb70a9ae48c6f361c1b02265e5bfa8fecad775",
+    "imported": "e7f26501273fe87b7f09ca90b8bb70a9ae48c6f361c1b02265e5bfa8fecad775"
+  },
+  "UpperProjectionDotsBackgroundWalk.shader.meta": {
+    "original": "0b82023602eb4bdfdc56dcaadb90aa43cc72c1665bff24b5bcd1dd52fe243119",
+    "imported": "0b82023602eb4bdfdc56dcaadb90aa43cc72c1665bff24b5bcd1dd52fe243119"
+  },
+  "UpperProjectionDotsLayeredMarket.shader": {
+    "original": "aec1ba1f8d0629f6b7cd5bed40229124c1a89f194e7a2a3db1a9b3bc11caa2fc",
+    "imported": "aec1ba1f8d0629f6b7cd5bed40229124c1a89f194e7a2a3db1a9b3bc11caa2fc"
+  },
+  "UpperProjectionDotsLayeredMarket.shader.meta": {
+    "original": "eefdfb3e67a6c0e08146862ab9990dd44935c0df211ee3f1aae934169791dce5",
+    "imported": "eefdfb3e67a6c0e08146862ab9990dd44935c0df211ee3f1aae934169791dce5"
+  },
+  "UpperProjectionDotsMarketBackground.shader": {
+    "original": "07b1788070450f1fa671a868ba126da3674256d77e065e5ac473851404cc320a",
+    "imported": "07b1788070450f1fa671a868ba126da3674256d77e065e5ac473851404cc320a"
+  },
+  "UpperProjectionDotsMarketBackground.shader.meta": {
+    "original": "99f73d1cedc2956d83e028f410ba730188aca57daad28cc9828eb94a747aceb3",
+    "imported": "99f73d1cedc2956d83e028f410ba730188aca57daad28cc9828eb94a747aceb3"
+  },
+  "UpperProjectionDotsMarketChat.shader": {
+    "original": "03035879c80ccdc9ab70552b2b33663ce9d5322c42b7d2de5eacec87731f2155",
+    "imported": "03035879c80ccdc9ab70552b2b33663ce9d5322c42b7d2de5eacec87731f2155"
+  },
+  "UpperProjectionDotsMarketChat.shader.meta": {
+    "original": "2598d11b44a4d035e4ea452e603872d915a18c7294c5a220300e9cccb2a3c50b",
+    "imported": "2598d11b44a4d035e4ea452e603872d915a18c7294c5a220300e9cccb2a3c50b"
+  },
+  "UpperProjectionDotsMarketReactions.shader": {
+    "original": "2e0dc561fe0b9c452094fd5a4b89e46f11cfcd72be6fa87fe43dba009d0b2c06",
+    "imported": "2e0dc561fe0b9c452094fd5a4b89e46f11cfcd72be6fa87fe43dba009d0b2c06"
+  },
+  "UpperProjectionDotsMarketReactions.shader.meta": {
+    "original": "2dbdc4382acbcde7dc34f8c86a49472f338ec06199883e0fa6df101ec67005e2",
+    "imported": "2dbdc4382acbcde7dc34f8c86a49472f338ec06199883e0fa6df101ec67005e2"
+  },
+  "UpperProjectionParticles.cs": {
+    "original": "d230e2c664368ce7786e22d75b35f1d910da85f645b85674b1d2ab3ed027f30c",
+    "imported": "cb02ca14d3c6bd7b8a5cdd9dfa757e6a2940aad3463d9f46aa0ea8781bad5c9a"
+  },
+  "UpperProjectionParticles.cs.meta": {
+    "original": "a765759cc6ea9167f4cf27d9ce7f263e66fe5772f1f45b8136c483315785df0f",
+    "imported": "a765759cc6ea9167f4cf27d9ce7f263e66fe5772f1f45b8136c483315785df0f"
+  },
+  "Resources\\CampDusk.shader": {
+    "original": "a2503e2a20ac61638ea5f9e3c4eb1d7fa26b8c919040902bc2210e8cf362090e",
+    "imported": "a2503e2a20ac61638ea5f9e3c4eb1d7fa26b8c919040902bc2210e8cf362090e"
+  },
+  "Resources\\CampDusk.shader.meta": {
+    "original": "9750d2aba821957d429d3df2f4a87a1970f85ee9d199584840562659ec791043",
+    "imported": "9750d2aba821957d429d3df2f4a87a1970f85ee9d199584840562659ec791043"
+  },
+  "Resources\\CampFormation.shader": {
+    "original": "b7e4e0a1c79f798ade03932f299254c75f5d952578d7a77c3c52a03c1855e302",
+    "imported": "b7e4e0a1c79f798ade03932f299254c75f5d952578d7a77c3c52a03c1855e302"
+  },
+  "Resources\\CampFormation.shader.meta": {
+    "original": "571002ba6b4ae48b6e953f274f871b759c9a8151de46aa7cef807d44f15cf994",
+    "imported": "571002ba6b4ae48b6e953f274f871b759c9a8151de46aa7cef807d44f15cf994"
+  },
+  "Resources\\FormationDots.meta": {
+    "original": "848f4ce5e7d6ae65c6d8033f287b875ca0107bc72f92d02938342a63a5909a85",
+    "imported": "848f4ce5e7d6ae65c6d8033f287b875ca0107bc72f92d02938342a63a5909a85"
+  },
+  "Resources\\MarketPanelTheme.tss": {
+    "original": "682e2b1c6cc1d6e332c15f56c840f7d8282cb1e5bc627eb6664580352a752fda",
+    "imported": "682e2b1c6cc1d6e332c15f56c840f7d8282cb1e5bc627eb6664580352a752fda"
+  },
+  "Resources\\MarketPanelTheme.tss.meta": {
+    "original": "e6de6454aae406a102f0ff394c1e790cecd26b5be9a6532128642de502e1f768",
+    "imported": "e6de6454aae406a102f0ff394c1e790cecd26b5be9a6532128642de502e1f768"
+  },
+  "Resources\\RamenBowlDots.bytes": {
+    "original": "cba68b54eb3e84b1167229cb879a981bf16cdf2b7c45bf8f093510990d49b428",
+    "imported": "cba68b54eb3e84b1167229cb879a981bf16cdf2b7c45bf8f093510990d49b428"
+  },
+  "Resources\\RamenBowlDots.bytes.meta": {
+    "original": "e93f58867307109a365316dd1eeeaca27fe6fa777324d00844b57e84373b9ff8",
+    "imported": "e93f58867307109a365316dd1eeeaca27fe6fa777324d00844b57e84373b9ff8"
+  },
+  "Resources\\SeatedCatDots.bytes": {
+    "original": "f7b8d076850ea46143955817e3406490ef27aabf866fe3692a62d37df2d84c3d",
+    "imported": "f7b8d076850ea46143955817e3406490ef27aabf866fe3692a62d37df2d84c3d"
+  },
+  "Resources\\SeatedCatDots.bytes.meta": {
+    "original": "7a46ba782da0cc068132af71d58485a2310c7d0bd4c0cab6487d03822f1dc71e",
+    "imported": "7a46ba782da0cc068132af71d58485a2310c7d0bd4c0cab6487d03822f1dc71e"
+  },
+  "Resources\\ThoughtFringeDots.shader": {
+    "original": "306b12bcfdcb71c84e704d452cde1cb083b89449603d87ef14c9606e3e3d69c4",
+    "imported": "306b12bcfdcb71c84e704d452cde1cb083b89449603d87ef14c9606e3e3d69c4"
+  },
+  "Resources\\ThoughtFringeDots.shader.meta": {
+    "original": "b2d27bad1104a3f9849486c9e5acbf09ceba0568686e4d304f3fb9d7b8e69bd4",
+    "imported": "b2d27bad1104a3f9849486c9e5acbf09ceba0568686e4d304f3fb9d7b8e69bd4"
+  },
+  "Resources\\UpperProjectionIntrusions.png": {
+    "original": "1696881869da9bafacf296446f5508a19875fde74000302e36d2e36e24c2fa78",
+    "imported": "1696881869da9bafacf296446f5508a19875fde74000302e36d2e36e24c2fa78"
+  },
+  "Resources\\UpperProjectionIntrusions.png.meta": {
+    "original": "bace99c3388a22da0e94e4b8e2b6e39554f9d6b6d850cec458884f0e23f417f7",
+    "imported": "bace99c3388a22da0e94e4b8e2b6e39554f9d6b6d850cec458884f0e23f417f7"
+  },
+  "Resources\\FormationDots\\CampCalendar.bytes": {
+    "original": "c83fd8886d00a3a980f0d0718426484a7a336775f034a3fd7917f52a0b4ef485",
+    "imported": "c83fd8886d00a3a980f0d0718426484a7a336775f034a3fd7917f52a0b4ef485"
+  },
+  "Resources\\FormationDots\\CampCalendar.bytes.meta": {
+    "original": "bb4ffbee9d6267db0fe681a8b2ee060fe5631ef874552d3dc93c76a030ce9cfb",
+    "imported": "bb4ffbee9d6267db0fe681a8b2ee060fe5631ef874552d3dc93c76a030ce9cfb"
+  },
+  "Resources\\FormationDots\\CampFamily.bytes": {
+    "original": "ad6603e5a36aa146592bbe581e8395a4889ff238d1e49aabd1509a30232aa5f5",
+    "imported": "ad6603e5a36aa146592bbe581e8395a4889ff238d1e49aabd1509a30232aa5f5"
+  },
+  "Resources\\FormationDots\\CampFamily.bytes.meta": {
+    "original": "447f1ab29c9f9d4caa3b3ad8ff85aa32691516fce2aebe20c67b86399acf0e78",
+    "imported": "447f1ab29c9f9d4caa3b3ad8ff85aa32691516fce2aebe20c67b86399acf0e78"
+  },
+  "Resources\\FormationDots\\CampFire.bytes": {
+    "original": "38a9bd65a5f902c1916f9087549ecb219421307a2fc995960ad5768f873b2887",
+    "imported": "38a9bd65a5f902c1916f9087549ecb219421307a2fc995960ad5768f873b2887"
+  },
+  "Resources\\FormationDots\\CampFire.bytes.meta": {
+    "original": "7f701063db3b39c1dc756b4bae2cd2d8ca0dc2ff6669eeed6b8334abe20a8cb3",
+    "imported": "7f701063db3b39c1dc756b4bae2cd2d8ca0dc2ff6669eeed6b8334abe20a8cb3"
+  },
+  "Resources\\FormationDots\\CampMusic.bytes": {
+    "original": "a5587be283e6e75903d7854a574d0a568badaa0602993d158c0802b91de97f66",
+    "imported": "a5587be283e6e75903d7854a574d0a568badaa0602993d158c0802b91de97f66"
+  },
+  "Resources\\FormationDots\\CampMusic.bytes.meta": {
+    "original": "e3e278b8f8d7682669e2fe1dd48c89c3ce88b0a45dc4009dfc2552b8da696c98",
+    "imported": "e3e278b8f8d7682669e2fe1dd48c89c3ce88b0a45dc4009dfc2552b8da696c98"
+  },
+  "Resources\\FormationDots\\CampSmoke.bytes": {
+    "original": "7eb4be32f3d65232630f47ccda9756aa7391a820530dc614510a23f50bffad62",
+    "imported": "7eb4be32f3d65232630f47ccda9756aa7391a820530dc614510a23f50bffad62"
+  },
+  "Resources\\FormationDots\\CampSmoke.bytes.meta": {
+    "original": "b97c9d26485ba0afaffb9d9209fff6fcec6f89c78bb5aaa0251d76481bb20049",
+    "imported": "b97c9d26485ba0afaffb9d9209fff6fcec6f89c78bb5aaa0251d76481bb20049"
+  },
+  "Resources\\FormationDots\\CampSolitude.bytes": {
+    "original": "294cd872def5f6b39221ab8fdcf680c17b34b32a3aeaf7266948bc2956c0b98c",
+    "imported": "294cd872def5f6b39221ab8fdcf680c17b34b32a3aeaf7266948bc2956c0b98c"
+  },
+  "Resources\\FormationDots\\CampSolitude.bytes.meta": {
+    "original": "ee9b5eff5f8db3950e1d075e11b99d15e5032f75c64c3772910f1b796b870ba7",
+    "imported": "ee9b5eff5f8db3950e1d075e11b99d15e5032f75c64c3772910f1b796b870ba7"
+  },
+  "Resources\\FormationDots\\CampTable.bytes": {
+    "original": "c0dbeb1d107481231577fd29251965afadfe8d6eff2ddae8a6cc8f6f31916005",
+    "imported": "c0dbeb1d107481231577fd29251965afadfe8d6eff2ddae8a6cc8f6f31916005"
+  },
+  "Resources\\FormationDots\\CampTable.bytes.meta": {
+    "original": "b6ae02f5985a558f732f481e7f9d92fdf3398477dc07be1f9b98c0f39041a1eb",
+    "imported": "b6ae02f5985a558f732f481e7f9d92fdf3398477dc07be1f9b98c0f39041a1eb"
+  },
+  "Resources\\FormationDots\\MarketBrick.bytes": {
+    "original": "0ad29218aeb344918675bdc16de24da71509d561cf5eb26958ead0eed838e6b5",
+    "imported": "0ad29218aeb344918675bdc16de24da71509d561cf5eb26958ead0eed838e6b5"
+  },
+  "Resources\\FormationDots\\MarketBrick.bytes.meta": {
+    "original": "7226673dc916ed71302237306c9b2e0838ab7894d94bcd60a0ec316dfd5945f4",
+    "imported": "7226673dc916ed71302237306c9b2e0838ab7894d94bcd60a0ec316dfd5945f4"
+  },
+  "Resources\\FormationDots\\MarketGrill.bytes": {
+    "original": "20a3180e9a041f6b4eee573bd9322710ee490d59ff7e6413b2bd6c7f57d5aa84",
+    "imported": "20a3180e9a041f6b4eee573bd9322710ee490d59ff7e6413b2bd6c7f57d5aa84"
+  },
+  "Resources\\FormationDots\\MarketGrill.bytes.meta": {
+    "original": "c792e24d1a5e3c491d10d936374ad54baed454146aa899c1323d8c37c2b36d47",
+    "imported": "c792e24d1a5e3c491d10d936374ad54baed454146aa899c1323d8c37c2b36d47"
+  },
+  "Resources\\FormationDots\\MarketMemo.bytes": {
+    "original": "96bda9f3d0e4541f8efd708c4fe10c3471cafa902af1d0ff4996e7b74912e8d5",
+    "imported": "96bda9f3d0e4541f8efd708c4fe10c3471cafa902af1d0ff4996e7b74912e8d5"
+  },
+  "Resources\\FormationDots\\MarketMemo.bytes.meta": {
+    "original": "a2dc6f2017b151b2d0145eb9e573b0a3a371eef19f39864c31bf047bd1dd794f",
+    "imported": "a2dc6f2017b151b2d0145eb9e573b0a3a371eef19f39864c31bf047bd1dd794f"
+  },
+  "Resources\\FormationDots\\MarketPhone.bytes": {
+    "original": "18b21a33ee090ba1e808f830f2dd4a3b6439b55d99646d20be2348f3d3b32477",
+    "imported": "18b21a33ee090ba1e808f830f2dd4a3b6439b55d99646d20be2348f3d3b32477"
+  },
+  "Resources\\FormationDots\\MarketPhone.bytes.meta": {
+    "original": "d5895dd31a77e3df279a78ce78df76a8c3361abc0b0d7635c48a99c00172ca6f",
+    "imported": "d5895dd31a77e3df279a78ce78df76a8c3361abc0b0d7635c48a99c00172ca6f"
+  },
+  "Resources\\FormationDots\\MarketTag.bytes": {
+    "original": "c5fec5d24fcd5e32fc0351502b1520e8c798b08dc6a182400f04485489939901",
+    "imported": "c5fec5d24fcd5e32fc0351502b1520e8c798b08dc6a182400f04485489939901"
+  },
+  "Resources\\FormationDots\\MarketTag.bytes.meta": {
+    "original": "5edacb44f7283e904586232c450f9318831e0c7657f60caa48080cbea94f5a9b",
+    "imported": "5edacb44f7283e904586232c450f9318831e0c7657f60caa48080cbea94f5a9b"
+  },
+  "Resources\\FormationDots\\MarketTent.bytes": {
+    "original": "d781a6f4aa210996b9479419d1b2abe25c7cca1fd64161e0fc2bb3cd8507c2df",
+    "imported": "d781a6f4aa210996b9479419d1b2abe25c7cca1fd64161e0fc2bb3cd8507c2df"
+  },
+  "Resources\\FormationDots\\MarketTent.bytes.meta": {
+    "original": "55f80eba532a9a727781c8e126affa1a25dd16abc19c8775d468deef5bafbcf3",
+    "imported": "55f80eba532a9a727781c8e126affa1a25dd16abc19c8775d468deef5bafbcf3"
+  }
+}
