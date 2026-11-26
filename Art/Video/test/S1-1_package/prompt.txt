@@ -1,0 +1,3 @@
+First-person view. I push a shopping cart forward down a supermarket aisle, walk about six meters, then slow down and stop in the open area in front of the butcher counter. Natural human walking: subtle head bob, steady gaze ahead, smooth start and a gentle stop. The cart stays in front of me at the bottom of the frame. The shoppers and staff stay in place with only tiny idle motion; nobody turns toward the camera.
+
+Keep the flat 2D illustration style of the input frames exactly: flat solid colors, 2-3 tone cel shading, no gradients, no added texture, no film grain, no lighting change. Objects stay rigid and keep their shape; nothing morphs, appears or disappears. No readable text changes.
