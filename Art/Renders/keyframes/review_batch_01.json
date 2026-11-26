@@ -1,0 +1,107 @@
+{
+  "batch": "01",
+  "date": "2026-11-26",
+  "status": "pending_user_review",
+  "mode": "built-in image_gen",
+  "requested_image_count": 4,
+  "model_note": "manifest requests GPT Image 2.6/high/2K; built-in tool does not expose model or quality selectors. Actual pixel dimensions recorded per output.",
+  "project_understanding": {
+    "purpose": "성인 ADHD의 겉으로 드러나는 행동 뒤에서 이어지는 생각 흐름을 시선 선택으로 체험하는 졸업전시",
+    "experience": "착석형 전시. 아래는 마트→캠핑장 1인칭 영상, 위는 생각 투사면. 초기 생각→다가가는 행동→꼬리 생각→결과 행동. 캠핑 증상 계열과 마트 추가 물건 유무의 조합으로 엔딩 6개.",
+    "runtime": "Unity가 시선·분기·영상·생각 입자를 통합하고 Spout으로 송출. TouchDesigner는 곡면 매핑과 경계 블렌딩.",
+    "visual": "시안2: 짙은 남색·회색·미색 + 따뜻한 빛, 평면 2~3단 셰이딩. 도트는 Unity 후처리. 회색 구도→스타일 이미지→시작·끝 프레임 영상.",
+    "source_priority": "Docs/README.md, DESIGN_LOG.md의 최신 결정, SCENARIO_FINAL_REVIEW.md, flow.json, manifest.html/json을 우선. 예전 실사·장작·소시지·M3→C4→E6 기록은 현재 기준 아님."
+  },
+  "frames": [
+    {
+      "id": "M01",
+      "cut": "S1-1",
+      "which": "end",
+      "title": "카트를 밀고 허브까지 전진",
+      "output": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "reference_paths": [
+        "Art/Renders/keyframes/mart/S1-1_end.png",
+        "Art/Concept/style_test/mart_flat_s2_v01.png",
+        "Art/Renders/conti/S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes.\nOutput: a single finished 16:9 keyframe, target 2560x1440 (2K). Follow the composition of Image 1, never the composition of Image 2. Image 2 supplies visual style only. Clean flat solid color areas and 2-3 tone cel shading, no halftone dots, no grain, no photographic texture, no watermark. The red cart handle is an allowed small accent as shown in Image 3. Add only the hands explicitly requested; otherwise keep the inventory and people from Image 1 unchanged.",
+      "status": "pending_user_review",
+      "review_notes": [
+        "회색 소매·카트 손잡이와 마트 주요 배치가 대체로 유지.",
+        "정확한 물건 좌표·크기의 일치는 보장되지 않음: 원본과 비교.",
+        "주황이 광원 외 상품 포장에도 강하게 들어가 팔레트 허용 범위 점검 필요."
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 1724794
+    },
+    {
+      "id": "C01",
+      "cut": "C0-2",
+      "which": "end",
+      "title": "그릴 → (왼쪽 조리대의 친구들을 봤다가) → 정면 허브",
+      "output": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+      "reference_paths": [
+        "Art/Renders/keyframes/camp/C0-2_end.png",
+        "Art/Concept/style_test/camp_flat_s2_v01.png",
+        "Art/Renders/conti/C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke.\nOutput: a single finished 16:9 keyframe, target 2560x1440 (2K). Follow the camera, framing and object positions of Image 1 exactly; Image 2 supplies rendering style only, never layout. Clean flat solid colors, 2-3 tone cel shading, no halftone dots, no grain, no photographic texture, no watermark. People must stay in the exact positions and sizes in Image 1, with back or side views and no readable facial features. The large vertical wavy ribbon from the foreground grill is smoke, redraw as soft translucent smoke rather than a solid physical ribbon. Preserve the drinkware, tableware, three people, tents, chairs, fire bowl and firewood stack.",
+      "status": "pending_user_review",
+      "review_notes": [
+        "3명 인물과 주요 물건 배치, 밤색/따뜻한 광원은 대체로 유지.",
+        "연기가 얇은 확산 연기보다 띠 모양으로 남음. 허브 확정 전 수정 우선.",
+        "테이블과 그릴의 일부 형태·위치 차이는 원본과 나란히 확인 필요."
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 1739939
+    },
+    {
+      "id": "M02",
+      "cut": "S0-1",
+      "which": "start",
+      "title": "통로를 보다가 주머니에서 폰을 꺼내 메모를 봄",
+      "output": "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png",
+      "reference_paths": [
+        "Art/Renders/keyframes/mart/S0-1_start.png",
+        "Art/Concept/style_test/mart_flat_s2_v01.png",
+        "Art/Renders/conti/S0-1_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both.\nOutput: a single finished 16:9 keyframe, target 2560x1440 (2K). Follow the composition of Image 1, never the composition of Image 2. Image 2 supplies visual style only. Clean flat solid color areas and 2-3 tone cel shading, no halftone dots, no grain, no photographic texture, no watermark. The red cart handle is an allowed small accent as shown in Image 3. Add only the hands explicitly requested; otherwise keep the inventory and people from Image 1 unchanged.\nContinuity priority: Image 4 is the approved-for-this-test mart anchor. Reuse its same grey hoodie, hand rendering, red cart handle, near-black shelves, off-white packages and orange meat-counter light. The camera is further down the narrow aisle in Image 1; do not pull the butcher counter forward or widen the aisle to match Image 4.",
+      "status": "pending_user_review",
+      "review_notes": [
+        "마트 허브를 참조해 색·회색 소매·카트 렌더링을 맞춤.",
+        "주황색 상품 면적과 선반 상품의 개별 모양은 원본·허브와 비교 필요."
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 1905472
+    },
+    {
+      "id": "M03",
+      "cut": "S0-1",
+      "which": "end",
+      "title": "통로를 보다가 주머니에서 폰을 꺼내 메모를 봄",
+      "output": "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png",
+      "reference_paths": [
+        "Art/Renders/keyframes/mart/S0-1_end.png",
+        "Art/Concept/style_test/mart_flat_s2_v01.png",
+        "Art/Renders/conti/S0-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change.\nOutput: a single finished 16:9 keyframe, target 2560x1440 (2K). Follow the composition of Image 1, never the composition of Image 2. Image 2 supplies visual style only. Clean flat solid color areas and 2-3 tone cel shading, no halftone dots, no grain, no photographic texture, no watermark. The red cart handle is an allowed small accent as shown in Image 3. Add only the hands explicitly requested; otherwise keep the inventory and people from Image 1 unchanged.\nObject interpretation: the tall flat rectangle in the foreground of Image 1 is the smartphone seen close-up from the protagonist's eyes; retain its screen footprint, scale and perspective. Replace the grey placeholder with a slim black smartphone, held naturally by the RIGHT hand, grey hoodie sleeve; its screen must be a blank dark surface with no list, letters, notification or interface (Unity adds the UI later). Image 3's temporary light screen is a placeholder, overridden by this blank dark screen requirement. Do not move the phone to the lower right corner or shrink it. Image 4 is the provisional mart hub style anchor. Image 5 is this shot's starting frame; match its shelves, orange/off-white product color distribution, red cart and garment colors from the new downward camera angle. Cart handle remains behind the phone across the lower portion of frame.",
+      "status": "pending_user_review",
+      "review_notes": [
+        "폰 화면은 후합성용으로 비워짐. 회색 소매와 오른손 표현.",
+        "원본 폰의 화면 아래 잘림이 줄고 폰 전체가 들어옴: 구도·크기 재검토.",
+        "손가락은 다섯 개로 보이나 잡는 자세의 자연스러움은 사용자 점검 필요."
+      ],
+      "width": 1672,
+      "height": 941,
+      "bytes": 1922352
+    }
+  ]
+}
