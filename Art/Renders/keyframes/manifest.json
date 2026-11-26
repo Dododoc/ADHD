@@ -1,0 +1,2262 @@
+{
+ "frames": [
+  {
+   "scene": "mart",
+   "cut": "S1-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/S1-1_end.png",
+   "uses": [
+    "S1-1 end",
+    "S1-3 start",
+    "S1-3 end",
+    "MA-1 start",
+    "MA-2 start",
+    "MA-2r end",
+    "MA-3 start",
+    "MA-5 start",
+    "MA-5r end",
+    "MA-6 start",
+    "MA-6r end",
+    "M5-1 start",
+    "MA-8 start",
+    "M3-2 end",
+    "K0-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "카트를 밀고 허브까지 전진",
+   "no": "M01",
+   "save": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/S1-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes."
+  },
+  {
+   "scene": "mart",
+   "cut": "S0-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/S0-1_start.png",
+   "uses": [
+    "S0-1 start"
+   ],
+   "light": "mart",
+   "kind": "phone",
+   "title": "통로를 보다가 주머니에서 폰을 꺼내 메모를 봄",
+   "no": "M02",
+   "save": "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/S0-1_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/S0-1_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "S0-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/S0-1_end.png",
+   "uses": [
+    "S0-1 end",
+    "S0-2 start"
+   ],
+   "light": "mart",
+   "kind": "phone",
+   "title": "통로를 보다가 주머니에서 폰을 꺼내 메모를 봄",
+   "no": "M03",
+   "save": "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/S0-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/S0-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "S0-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/S0-2_end.png",
+   "uses": [
+    "S0-2 end",
+    "S1-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "폰에서 고개를 들어 오른쪽을 잠깐 봤다가 정면으로 (끝 화면은 S1-1 시작과 같음)",
+   "no": "M04",
+   "save": "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/S0-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/S0-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "MA-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/MA-1_end.png",
+   "uses": [
+    "MA-1 end",
+    "M1-1 start",
+    "M1-1m start",
+    "M1-1mr end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "쇼케이스 앞으로 걸어감",
+   "no": "M05",
+   "save": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/MA-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/MA-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "MA-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/MA-2_end.png",
+   "uses": [
+    "MA-2 end",
+    "MA-2r start",
+    "MA-5 end",
+    "MA-5r start",
+    "MA-6 end",
+    "MA-6r start",
+    "M3-1s start",
+    "M3-1s end",
+    "M3-2 start",
+    "M3-1c start",
+    "M3-1c end",
+    "M3-1 start",
+    "M3-1 end",
+    "M3-1g start",
+    "M3-1g end",
+    "M3-1n start",
+    "M3-1n end",
+    "M4-1 start",
+    "M4-1 end",
+    "M4-2 start",
+    "M4-1g start",
+    "M4-1g end",
+    "K0-1 end"
+   ],
+   "light": "mart",
+   "kind": "phone",
+   "title": "주머니에서 폰을 꺼내 메모를 봄",
+   "no": "M06",
+   "save": "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/MA-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/MA-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "MA-3",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/MA-3_end.png",
+   "uses": [
+    "MA-3 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "할인 안내판 앞으로",
+   "no": "M07",
+   "save": "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/MA-3_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/MA-3_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M2-1_start.png",
+   "uses": [
+    "M2-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "정육 코너를 보다가 왼쪽 라면 시식대로",
+   "no": "M08",
+   "save": "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-1_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-1_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M2-1_end.png",
+   "uses": [
+    "M2-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "정육 코너를 보다가 왼쪽 라면 시식대로",
+   "no": "M09",
+   "save": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M5-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M5-1_end.png",
+   "uses": [
+    "M5-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "허브에서 오른쪽 안쪽 장난감 섬으로 고개를 돌림",
+   "no": "M10",
+   "save": "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M5-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M5-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "MA-8",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/MA-8_end.png",
+   "uses": [
+    "MA-8 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "캠핑 시즌 매대 앞으로",
+   "no": "M11",
+   "save": "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/MA-8_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/MA-8_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M6-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M6-1_start.png",
+   "uses": [
+    "M6-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "할인 안내판 → 사은품 보냉백 (꼬리 생각 '보냉백 콜라보네?')",
+   "no": "M12",
+   "save": "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M6-1_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M6-1_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M6-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M6-1_end.png",
+   "uses": [
+    "M6-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "할인 안내판 → 사은품 보냉백 (꼬리 생각 '보냉백 콜라보네?')",
+   "no": "M13",
+   "save": "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M6-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M6-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M1-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M1-1_end.png",
+   "uses": [
+    "M1-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "쇼케이스 앞, 고기 두 구역",
+   "no": "M14",
+   "save": "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M1-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a pack of sliced pork belly at chest height. Both of my hands hold a pack of pork neck at chest height. The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M1-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M1-2_start.png",
+   "uses": [
+    "M1-2 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "삼겹살 쪽 → 목살 쪽으로 시선이 오감",
+   "no": "M15",
+   "save": "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M1-2_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M1-2_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M1-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M1-2_end.png",
+   "uses": [
+    "M1-2 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "삼겹살 쪽 → 목살 쪽으로 시선이 오감",
+   "no": "M16",
+   "save": "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M1-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M1-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M1-1m",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M1-1m_end.png",
+   "uses": [
+    "M1-1m end",
+    "M1-1mr start"
+   ],
+   "light": "mart",
+   "kind": "phone",
+   "title": "폰 메모를 다시 봄",
+   "no": "M17",
+   "save": "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M1-1m_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M1-1m_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M1-3",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M1-3_end.png",
+   "uses": [
+    "M1-3 end"
+   ],
+   "light": "mart",
+   "kind": "insert",
+   "title": "고기를 넉넉히 담음",
+   "no": "M18",
+   "save": "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M1-3_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M1-3_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-1b",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M2-1b_start.png",
+   "uses": [
+    "M2-1b start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷)",
+   "no": "M19",
+   "save": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-1b_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-1b_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-1b",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M2-1b_end.png",
+   "uses": [
+    "M2-1b end",
+    "M2-1c start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷)",
+   "no": "M20",
+   "save": "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-1b_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-1b_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a small paper sample cup of ramen. The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-1c",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M2-1c_end.png",
+   "uses": [
+    "M2-1c end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "컵이 내려가며 '맛있네'",
+   "no": "M21",
+   "save": "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-1c_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-1c_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a small paper sample cup of ramen. The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M2-2_start.png",
+   "uses": [
+    "M2-2 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "라면 묶음을 들어 보고 카트 안에",
+   "no": "M22",
+   "save": "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-2_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-2_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M2-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M2-2_end.png",
+   "uses": [
+    "M2-2 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "라면 묶음을 들어 보고 카트 안에",
+   "no": "M23",
+   "save": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M2-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M2-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M4-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M4-2_end.png",
+   "uses": [
+    "M4-2 end"
+   ],
+   "light": "mart",
+   "kind": "phone",
+   "title": "마시멜로 굽던 사진을 보다가 고개를 들면 매장 시계가 넘어가 있음 (폰은 손에 든 채)",
+   "no": "M24",
+   "save": "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M4-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M4-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). The shopping cart handle stays at the bottom of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M5-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M5-2_start.png",
+   "uses": [
+    "M5-2 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)",
+   "no": "M25",
+   "save": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M5-2_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M5-2_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M5-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M5-2_end.png",
+   "uses": [
+    "M5-2 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)",
+   "no": "M26",
+   "save": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M5-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M5-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a toy block box at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M5-3",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M5-3_start.png",
+   "uses": [
+    "M5-3 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "장난감 섬 위의 고양이 인형 → 들고 봄 ('고양이랑 똑같이 생겼네'가 성립하는 순간)",
+   "no": "M27",
+   "save": "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M5-3_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M5-3_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M5-3",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M5-3_end.png",
+   "uses": [
+    "M5-3 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "장난감 섬 위의 고양이 인형 → 들고 봄 ('고양이랑 똑같이 생겼네'가 성립하는 순간)",
+   "no": "M28",
+   "save": "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M5-3_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M5-3_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a small plush cat doll at chest height, its face toward me. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "M6-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/M6-2_start.png",
+   "uses": [
+    "M6-2 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "냉장고 속 캔 (천천히 다가감)",
+   "no": "M29",
+   "save": "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M6-2_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M6-2_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "M6-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/M6-2_end.png",
+   "uses": [
+    "M6-2 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "냉장고 속 캔 (천천히 다가감)",
+   "no": "M30",
+   "save": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/M6-2_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/M6-2_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a drink can at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "K1-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/K1-1_start.png",
+   "uses": [
+    "K1-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "계산대로 급하게",
+   "no": "M31",
+   "save": "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K1-1_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K1-1_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K1-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K1-1_end.png",
+   "uses": [
+    "K1-1 end",
+    "K2-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "계산대로 급하게",
+   "no": "M32",
+   "save": "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K1-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "K2a-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K2a-1_end.png",
+   "uses": [
+    "K2a-1 end"
+   ],
+   "light": "mart",
+   "kind": "insert",
+   "title": "쌈 · 고기. 친구가 고기를 채운 뒤(M3 · M5), 또는 M1 · M4의 카트",
+   "no": "M33",
+   "save": "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K2a-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K2a-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K2b-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K2b-1_end.png",
+   "uses": [
+    "K2b-1 end"
+   ],
+   "light": "mart",
+   "kind": "insert",
+   "title": "고기 · 음료 · 라면 (M2)",
+   "no": "M34",
+   "save": "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K2b-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K2b-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K2g-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K2g-1_end.png",
+   "uses": [
+    "K2g-1 end"
+   ],
+   "light": "mart",
+   "kind": "insert",
+   "title": "카트: 쌈 · 음료 (M3 도착 시)",
+   "no": "M35",
+   "save": "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K2g-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K2g-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K2-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K2-1_end.png",
+   "uses": [
+    "K2-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "계산대 앞에서 카트 안을 내려다봄",
+   "no": "M36",
+   "save": "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K2-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K2-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "mart",
+   "cut": "K2d-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K2d-1_end.png",
+   "uses": [
+    "K2d-1 end"
+   ],
+   "light": "mart",
+   "kind": "insert",
+   "title": "고기 · 음료 · 콜라보 맥주 (M6)",
+   "no": "M37",
+   "save": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K2d-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K2d-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K3-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/mart/K3-1_start.png",
+   "uses": [
+    "K3-1 start"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "카트 → 계산대 컨베이어",
+   "no": "M38",
+   "save": "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K3-1_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K3-1_start.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "mart",
+   "cut": "K3-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/mart/K3-1_end.png",
+   "uses": [
+    "K3-1 end"
+   ],
+   "light": "mart",
+   "kind": "video",
+   "title": "카트 → 계산대 컨베이어",
+   "no": "M39",
+   "save": "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/mart/K3-1_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/K3-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, near-black navy, greys and off-white, with warm orange only from light sources, the butcher counter glow and the meat. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands grip the red shopping cart handle at the bottom edge of the frame. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C0-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C0-2_end.png",
+   "uses": [
+    "C0-2 end",
+    "C1c-1 start",
+    "C4-1 start",
+    "CA-4 start",
+    "CA-4r end",
+    "CA-5 start",
+    "CA-5r end",
+    "CA-6 start",
+    "CA-6r end",
+    "CA-7 start",
+    "CA-7r end",
+    "C1b-1 start",
+    "C2-1 start",
+    "C2b-1 start",
+    "C5-1m start",
+    "C5-1i start",
+    "C5-1s start",
+    "C6a-1 start",
+    "C6b-1 start",
+    "C6c-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 → (왼쪽 조리대의 친구들을 봤다가) → 정면 허브",
+   "no": "C01",
+   "save": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C0-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke."
+  },
+  {
+   "scene": "camp",
+   "cut": "O-3",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/O-3_start.png",
+   "uses": [
+    "O-3 start",
+    "O-3 end"
+   ],
+   "light": "day",
+   "kind": "phone",
+   "title": "차 안. 아침 약 알림을 넘기고 메모를 적음",
+   "no": "C02",
+   "save": "Art/Renders/keyframes/camp/styled/C02_O-3_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/O-3_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/O-3_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, soft daylight greys and off-white with near-black navy shadows, warm orange only on sunlit highlights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes."
+  },
+  {
+   "scene": "camp",
+   "cut": "O-4",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/O-4_start.png",
+   "uses": [
+    "O-4 start"
+   ],
+   "light": "day",
+   "kind": "video",
+   "title": "주차장에 도착. 고양이가 보임",
+   "no": "C03",
+   "save": "Art/Renders/keyframes/camp/styled/C03_O-4_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/O-4_start.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/O-4_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, soft daylight greys and off-white with near-black navy shadows, warm orange only on sunlit highlights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes."
+  },
+  {
+   "scene": "camp",
+   "cut": "O-4",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/O-4_end.png",
+   "uses": [
+    "O-4 end"
+   ],
+   "light": "day",
+   "kind": "video",
+   "title": "주차장에 도착. 고양이가 보임",
+   "no": "C04",
+   "save": "Art/Renders/keyframes/camp/styled/C04_O-4_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/O-4_end.png",
+    "Art/Concept/style_test/mart_flat_s2_v01.png",
+    "Art/Renders/conti/O-4_end.png",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, soft daylight greys and off-white with near-black navy shadows, warm orange only on sunlit highlights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. Image 4 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "K3-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/K3-2_start.png",
+   "uses": [
+    "K3-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "무릎 위 장바구니 → 창밖 (하늘이 노을에서 밤으로)",
+   "no": "C05",
+   "save": "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/K3-2_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/K3-2_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "K3-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/K3-2_end.png",
+   "uses": [
+    "K3-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "무릎 위 장바구니 → 창밖 (하늘이 노을에서 밤으로)",
+   "no": "C06",
+   "save": "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/K3-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/K3-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "K4-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/K4-1_start.png",
+   "uses": [
+    "K4-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "입구 팻말을 지나 사이트로 걸어 들어감",
+   "no": "C07",
+   "save": "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/K4-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/K4-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "K4-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/K4-1_end.png",
+   "uses": [
+    "K4-1 end",
+    "K4-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "입구 팻말을 지나 사이트로 걸어 들어감",
+   "no": "C08",
+   "save": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/K4-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/K4-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "K4-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/K4-2_end.png",
+   "uses": [
+    "K4-2 end",
+    "C0-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "앉으며 건너편 친구 자리를 봄",
+   "no": "C09",
+   "save": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/K4-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/K4-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C0-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C0-1_end.png",
+   "uses": [
+    "C0-1 end",
+    "C0-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "건너편 자리 → 그릴",
+   "no": "C10",
+   "save": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C0-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C0-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds metal grill tongs over the grill. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C1c-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C1c-1_end.png",
+   "uses": [
+    "C1c-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 너머 → 옆 사이트 가족 (꼬리 생각: 우리 가족도 나중에)",
+   "no": "C11",
+   "save": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C1c-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C1c-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C1-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/C1-1_start.png",
+   "uses": [
+    "C1-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 너머 → 화로대 불꽃 (꼬리 생각: 따뜻하다)",
+   "no": "C12",
+   "save": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C1-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C1-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "C1-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C1-1_end.png",
+   "uses": [
+    "C1-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 너머 → 화로대 불꽃 (꼬리 생각: 따뜻하다)",
+   "no": "C13",
+   "save": "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C1-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C1-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C4-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C4-1_end.png",
+   "uses": [
+    "C4-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "허브 → 연기를 따라 밤하늘",
+   "no": "C14",
+   "save": "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C4-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C4-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "CA-4",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/CA-4_end.png",
+   "uses": [
+    "CA-4 end",
+    "CA-4r start",
+    "C5-1m end",
+    "C5-1i end",
+    "C5-1s end"
+   ],
+   "light": "camp",
+   "kind": "phone",
+   "title": "폰을 들어 요일을 봄",
+   "no": "C15",
+   "save": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/CA-4_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/CA-4_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain dark surface (its content is added later). Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "CA-5",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/CA-5_end.png",
+   "uses": [
+    "CA-5 end",
+    "CA-5r start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블 위 폰을 봄",
+   "no": "C16",
+   "save": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/CA-5_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/CA-5_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "CA-6",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/CA-6_end.png",
+   "uses": [
+    "CA-6 end",
+    "CA-6r start",
+    "C2-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블을 훑어봄",
+   "no": "C17",
+   "save": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/CA-6_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/CA-6_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "CA-7",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/CA-7_end.png",
+   "uses": [
+    "CA-7 end",
+    "CA-7r start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "고개를 숙여 그릴을 멍하니 봄",
+   "no": "C18",
+   "save": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/CA-7_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/CA-7_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C3-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/C3-1_start.png",
+   "uses": [
+    "C3-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "불꽃 근접, 아주 느리게 다가감",
+   "no": "C19",
+   "save": "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C3-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C3-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "C3-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C3-1_end.png",
+   "uses": [
+    "C3-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "불꽃 근접, 아주 느리게 다가감",
+   "no": "C20",
+   "save": "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C3-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C3-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C1b-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C1b-1_end.png",
+   "uses": [
+    "C1b-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 너머 → 장작 더미와 도끼 (꼬리 생각: 장작 저거 직접 하신건가)",
+   "no": "C21",
+   "save": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C1b-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C1b-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C1c-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/C1c-2_start.png",
+   "uses": [
+    "C1c-2 start",
+    "C1c-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "옆 사이트 가족의 자리를 오래 봄",
+   "no": "C22",
+   "save": "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C1c-2_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C1c-2_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "C2b-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C2b-1_end.png",
+   "uses": [
+    "C2b-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "허브 → 웃음소리가 나는 조리대 · 텐트 쪽 친구들 ('왜 이리 웃음 소리가'가 성립하는 순간)",
+   "no": "C23",
+   "save": "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C2b-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C2b-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C4-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/C4-2_start.png",
+   "uses": [
+    "C4-2 start",
+    "C4-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "별을 오래 올려다봄",
+   "no": "C24",
+   "save": "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C4-2_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C4-2_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "C6a-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C6a-1_end.png",
+   "uses": [
+    "C6a-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블 → 조리대의 친구들 눈치를 살핌 (꼬리 생각: 애들 화 많이 났을까)",
+   "no": "C25",
+   "save": "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C6a-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C6a-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C6b-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C6b-1_end.png",
+   "uses": [
+    "C6b-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블의 장 본 봉지 → 일어나 민수가 있는 조리대로 감",
+   "no": "C26",
+   "save": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C6b-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C6b-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "C6c-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/C6c-1_end.png",
+   "uses": [
+    "C6c-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블을 훑어봄 → 일어나 조리대의 스피커로 감",
+   "no": "C27",
+   "save": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/C6c-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/C6c-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "T-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/T-1_start.png",
+   "uses": [
+    "T-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "화로대 쪽 → 그릴",
+   "no": "C28",
+   "save": "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/T-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/T-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "T-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/T-1_end.png",
+   "uses": [
+    "T-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "화로대 쪽 → 그릴",
+   "no": "C29",
+   "save": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/T-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/T-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C28_T-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "T-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/T-2_end.png",
+   "uses": [
+    "T-2 end"
+   ],
+   "light": "camp",
+   "kind": "insert",
+   "title": "탄 고기 근접",
+   "no": "C30",
+   "save": "Art/Renders/keyframes/camp/styled/C30_T-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/T-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/T-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds metal grill tongs over the grill. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "T-3",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/T-3_start.png",
+   "uses": [
+    "T-3 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "탄 고기 → 조리대 쪽에서 오는 친구. '키친타월 좀 갖다줘'",
+   "no": "C31",
+   "save": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/T-3_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/T-3_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "T-3",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/T-3_end.png",
+   "uses": [
+    "T-3 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "탄 고기 → 조리대 쪽에서 오는 친구. '키친타월 좀 갖다줘'",
+   "no": "C32",
+   "save": "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/T-3_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/T-3_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E1-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E1-1_start.png",
+   "uses": [
+    "E1-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블에서 뒤로 빠짐",
+   "no": "C33",
+   "save": "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E1-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E1-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E1-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E1-1_end.png",
+   "uses": [
+    "E1-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블에서 뒤로 빠짐",
+   "no": "C34",
+   "save": "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E1-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E1-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E1-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E1-2_end.png",
+   "uses": [
+    "E1-2 end"
+   ],
+   "light": "camp",
+   "kind": "insert",
+   "title": "빈 접시 근접",
+   "no": "C35",
+   "save": "Art/Renders/keyframes/camp/styled/C35_E1-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E1-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E1-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E1-1d",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E1-1d_start.png",
+   "uses": [
+    "E1-1d start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "음료 캔 버전",
+   "no": "C36",
+   "save": "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E1-1d_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E1-1d_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E1-1d",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E1-1d_end.png",
+   "uses": [
+    "E1-1d end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "음료 캔 버전",
+   "no": "C37",
+   "save": "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E1-1d_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E1-1d_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E2-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E2-1_start.png",
+   "uses": [
+    "E2-1 start",
+    "E5-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 → 왼쪽 텐트",
+   "no": "C38",
+   "save": "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E2-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E2-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E2-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E2-1_end.png",
+   "uses": [
+    "E2-1 end",
+    "E2-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "그릴 → 왼쪽 텐트",
+   "no": "C39",
+   "save": "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E2-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E2-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E2-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E2-2_end.png",
+   "uses": [
+    "E2-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "텐트 → (폰 진동) → 텐트 입구",
+   "no": "C40",
+   "save": "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E2-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E2-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E2-1b",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E2-1b_start.png",
+   "uses": [
+    "E2-1b start",
+    "E5-1b start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C41",
+   "save": "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E2-1b_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E2-1b_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E2-1b",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E2-1b_end.png",
+   "uses": [
+    "E2-1b end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C42",
+   "save": "Art/Renders/keyframes/camp/styled/C42_E2-1b_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E2-1b_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E2-1b_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E3-1_start.png",
+   "uses": [
+    "E3-1 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "추가 물건을 들고 이야기를 시작함 → 건너편 친구 자리",
+   "no": "C43",
+   "save": "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a five-pack of instant ramen at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E3-1_end.png",
+   "uses": [
+    "E3-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "추가 물건을 들고 이야기를 시작함 → 건너편 친구 자리",
+   "no": "C44",
+   "save": "Art/Renders/keyframes/camp/styled/C44_E3-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a five-pack of instant ramen at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E3-2_start.png",
+   "uses": [
+    "E3-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "화제가 바뀔 때마다 시선이 다른 친구 쪽으로",
+   "no": "C45",
+   "save": "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-2_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-2_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E3-2_end.png",
+   "uses": [
+    "E3-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "화제가 바뀔 때마다 시선이 다른 친구 쪽으로",
+   "no": "C46",
+   "save": "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-1b",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E3-1b_start.png",
+   "uses": [
+    "E3-1b start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C47",
+   "save": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-1b_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-1b_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a drink can at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E3-1b",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E3-1b_end.png",
+   "uses": [
+    "E3-1b end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C48",
+   "save": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E3-1b_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E3-1b_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a drink can at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E4-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E4-1_end.png",
+   "uses": [
+    "E4-1 end"
+   ],
+   "light": "camp",
+   "kind": "insert",
+   "title": "컵 근접",
+   "no": "C49",
+   "save": "Art/Renders/keyframes/camp/styled/C49_E4-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E4-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E4-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E4-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E4-2_end.png",
+   "uses": [
+    "E4-2 end"
+   ],
+   "light": "camp",
+   "kind": "insert",
+   "title": "테이블 앞쪽",
+   "no": "C50",
+   "save": "Art/Renders/keyframes/camp/styled/C50_E4-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E4-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E4-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E5-1_end.png",
+   "uses": [
+    "E5-1 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "새 고기를 올린 그릴 → 테이블 위 추가 물건에 꽂힘",
+   "no": "C51",
+   "save": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-2",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E5-2_start.png",
+   "uses": [
+    "E5-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블의 라면 봉지를 집어 가슴 앞으로 들고 뜯기 시작함 (동작 도중에 컷)",
+   "no": "C52",
+   "save": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-2_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-2_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-2",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E5-2_end.png",
+   "uses": [
+    "E5-2 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "테이블의 라면 봉지를 집어 가슴 앞으로 들고 뜯기 시작함 (동작 도중에 컷)",
+   "no": "C53",
+   "save": "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-2_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. Both of my hands hold a five-pack of instant ramen at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-2c",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E5-2c_start.png",
+   "uses": [
+    "E5-2c start",
+    "E5-2c end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "코펠이 그릴 위에",
+   "no": "C54",
+   "save": "Art/Renders/keyframes/camp/styled/C54_E5-2c_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-2c_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-2c_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-1b",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E5-1b_end.png",
+   "uses": [
+    "E5-1b end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C55",
+   "save": "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-1b_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-1b_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-2b",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E5-2b_start.png",
+   "uses": [
+    "E5-2b start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C56",
+   "save": "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-2b_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-2b_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a drink can at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E5-2b",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E5-2b_end.png",
+   "uses": [
+    "E5-2b end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "맥주 버전",
+   "no": "C57",
+   "save": "Art/Renders/keyframes/camp/styled/C57_E5-2b_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E5-2b_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E5-2b_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. My right hand holds a drink can at chest height. Grey hoodie sleeves, bare hands, no rings or watch, natural hand size from a first-person view. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E6-1",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E6-1_start.png",
+   "uses": [
+    "E6-1 start",
+    "E6-2 end",
+    "E6-3 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "접시 → 왼쪽 아래 가방",
+   "no": "C58",
+   "save": "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E6-1_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E6-1_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E6-1",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E6-1_end.png",
+   "uses": [
+    "E6-1 end",
+    "E6-2 start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "접시 → 왼쪽 아래 가방",
+   "no": "C59",
+   "save": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E6-1_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E6-1_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E6-3",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E6-3_end.png",
+   "uses": [
+    "E6-3 end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "접시 → 바닥 얼룩",
+   "no": "C60",
+   "save": "Art/Renders/keyframes/camp/styled/C60_E6-3_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E6-3_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E6-3_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  },
+  {
+   "scene": "camp",
+   "cut": "E6-1d",
+   "which": "start",
+   "grey": "Art/Renders/keyframes/camp/E6-1d_start.png",
+   "uses": [
+    "E6-1d start"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "음료 캔 버전",
+   "no": "C61",
+   "save": "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E6-1d_start.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E6-1d_start.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both."
+  },
+  {
+   "scene": "camp",
+   "cut": "E6-1d",
+   "which": "end",
+   "grey": "Art/Renders/keyframes/camp/E6-1d_end.png",
+   "uses": [
+    "E6-1d end"
+   ],
+   "light": "camp",
+   "kind": "video",
+   "title": "음료 캔 버전",
+   "no": "C62",
+   "save": "Art/Renders/keyframes/camp/styled/C62_E6-1d_end.png",
+   "attach": [
+    "Art/Renders/keyframes/camp/E6-1d_end.png",
+    "Art/Concept/style_test/camp_flat_s2_v01.png",
+    "Art/Renders/conti/E6-1d_end.png",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+    "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png"
+   ],
+   "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Repaint it in the visual style of image 2: flat 2D motion-graphic illustration, cel shading with 2-3 tones, deep navy night, dark greys and off-white, with warm orange only from the fire, the lantern and the string lights. Do not add or remove any object. People stay small, seen from the back or side, with no facial details. No hands or body parts are visible. No readable text. 16:9. Image 3 is a rough color sketch of the same frame: follow its color placement (which objects are dark, light, orange or red, stains, labels and screens), but not its blocky shapes. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 4 is a finished frame of the same place: match its colors, shading and the look of every object that appears in both. Image 5 is the first frame of this same shot: match it exactly except for the camera change."
+  }
+ ],
+ "missing": []
+}

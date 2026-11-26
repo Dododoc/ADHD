@@ -85,11 +85,32 @@ def _state(state, show):
             o.hide_render = False; _SHOWN.append(o.name)
 
 
-def render_cuts(ids=None, pct=19, samples=8):
+def _clay():
+    """회색 렌더용 재질 (A 방식의 이미지 생성 입력). 빛은 장면 조명 그대로."""
+    m = bpy.data.materials.get("CLAY_grey") or bpy.data.materials.new("CLAY_grey")
+    m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
+    o = nt.nodes.new("ShaderNodeOutputMaterial"); d = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    d.inputs["Color"].default_value = (0.55, 0.55, 0.55, 1); nt.links.new(d.outputs[0], o.inputs["Surface"])
+    return m
+
+
+def render_cuts(ids=None, pct=19, samples=8, out=None, grey=False):
+    """out: 저장 폴더 (기본 Art/Renders/conti). grey=True면 회색 재질로 덮어 렌더하고 끝나면 반드시 되돌림 (파일에 남지 않게)."""
+    vl = bpy.context.view_layer
+    keep_ovr = vl.material_override
+    if grey:
+        vl.material_override = _clay()
+    try:
+        return _render_cuts(ids, pct, samples, out)
+    finally:
+        vl.material_override = keep_ovr if not grey else None
+
+
+def _render_cuts(ids, pct, samples, out):
     s = bpy.context.scene
     root = _root()
     data = json.load(open(os.path.join(root, "Art", "Blender", "layout", f"{s.name}_cuts.json"), encoding="utf-8"))
-    out = os.path.join(root, "Art", "Renders", "conti"); os.makedirs(out, exist_ok=True)
+    out = out or os.path.join(root, "Art", "Renders", "conti"); os.makedirs(out, exist_ok=True)
     cart = bpy.data.objects.get("PROP_cart")
     cart_home = (cart.location.copy(), cart.rotation_euler.copy()) if cart else None
     keep = (s.camera, s.render.resolution_percentage, s.eevee.taa_render_samples, s.render.filepath)
@@ -166,7 +187,7 @@ def render_cuts(ids=None, pct=19, samples=8):
     return done
 
 
-def render_cuts_async(ids=None, pct=19, samples=8, done_name="_RENDER_DONE"):
+def render_cuts_async(ids=None, pct=19, samples=8, done_name="_RENDER_DONE", out=None, grey=False):
     """MCP 호출이 막히지 않게 타이머로 한 컷씩 렌더한다. 끝나면 Art/Renders/conti/_RENDER_DONE 파일이 생긴다."""
     s = bpy.context.scene
     root = _root()
@@ -179,10 +200,11 @@ def render_cuts_async(ids=None, pct=19, samples=8, done_name="_RENDER_DONE"):
 
     def tick():
         if state["i"] >= len(todo):
+            bpy.context.view_layer.material_override = None   # 회색 덮개가 파일에 저장되지 않게
             bpy.ops.wm.save_mainfile()
             open(flag, "w").write(f"{s.name} {len(todo)}")
             return None
-        render_cuts(ids=[todo[state["i"]]], pct=pct, samples=samples)
+        render_cuts(ids=[todo[state["i"]]], pct=pct, samples=samples, out=out, grey=grey)
         state["i"] += 1
         return 0.05
     bpy.app.timers.register(tick, first_interval=0.2)

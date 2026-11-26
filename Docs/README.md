@@ -23,3 +23,4 @@
 
 ## 고치는 순서
 시나리오가 바뀌면: `build_flow.py`의 표 수정 → 실행(검사 통과 확인) → 컷 좌표 수정 → Blender 렌더 → `check_frame_chain.py` → 두 HTML 다시 만들기.
+| 키프레임 이미지 작업표 (A 방식 1단계, 101장) | `../Art/Renders/keyframes/manifest.html` | 11/26 |

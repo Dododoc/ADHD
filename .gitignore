@@ -47,3 +47,7 @@ desktop.ini
 
 # 카메라 검수 중간 파일 (시트만 커밋)
 Art/Renders/*/cams/
+
+# A 방식 회색 키프레임 (용량이 커서 저장소에 안 올림, Tools/blender_cut_frames.py grey=True로 다시 만듦)
+Art/Renders/keyframes/*.png
+Art/Renders/keyframes/*/*.png

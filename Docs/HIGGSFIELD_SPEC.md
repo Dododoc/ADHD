@@ -103,6 +103,18 @@ One shopper, seen from behind and drawn in the same flat illustration style, wal
 
 ---
 
+## 본 제작 1단계: 키프레임 이미지 (11/26 준비 완료)
+
+**작업표: `Art/Renders/keyframes/manifest.html`** (브라우저로 열기). 모든 컷의 시작 · 끝 프레임 185개 중 같은 화면을 묶어 **만들 이미지 101장**(마트 39 · 캠핑 62, 약 202크레딧).
+- 회색 렌더 1920×1080: `Art/Renders/keyframes/{mart,camp}/{컷}_{start|end}.png` (용량 때문에 저장소에 안 올림. 다시 만들기: `blender_cut_frames.render_cuts_async(..., pct=75, samples=32, out=..., grey=True)`. 계산대 · 차 안은 노출 -1.4~-1.6, 냉장고는 +1.4로 렌더함)
+- 같은 화면 판정은 좌표 파일 기준 (카메라 · 렌즈 · 카트 · 손에 든 것 · 숨김 · 상태가 같으면 한 장). 폰은 화면 내용을 Unity가 그리므로 한 장을 같이 씀.
+- 첨부 순서: 1 회색 렌더 / 2 스타일(마트 · 낮 = `mart_flat_s2_v01.png`, 캠핑 밤 = `camp_flat_s2_v01.png`) / 3 같은 프레임의 색 콘티(얼룩 · 고기 색 · 라벨처럼 색으로만 있는 정보) / 4 장면의 허브 이미지 / 5 같은 컷의 시작 이미지(끝 프레임만).
+- 손은 프롬프트로 넣음: 폰 · 물건을 든 프레임은 그 손, 카트만 있는 프레임은 카트 손잡이를 쥔 두 손 (회색 후드 소매, 맨손).
+- 저장: `Art/Renders/keyframes/{mart,camp}/styled/{번호}_{컷}_{start|end}.png`. 다시 만들기: `python Tools/build_keyframe_manifest.py`.
+- 영상 단계(성민수)는 이 이미지들이 나온 뒤 `manifest.json`의 `uses`로 컷마다 시작 · 끝 이미지를 찾아 씀.
+
+---
+
 ## 제작 범위 (11/26)
 
 컷마다 만드는 방식과 난이도를 좌표 파일(`kind` · `level` · `how`)에 붙였다 (`python Tools/tag_cuts.py`). 팀 페이지 `storyboard_view.html` 카드의 배지와 같다.
