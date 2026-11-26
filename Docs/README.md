@@ -13,6 +13,9 @@
 | 스타일, 모델링 목표치 | `STYLE_TEST.md` | |
 | 맵 배치 | `MAP_LAYOUT.md`, `Art/Blender/layout/*_layout.json` | |
 | 위 화면 작업 순서와 시작 장면 연출 | `THOUGHT_SCREEN.md` | |
+| 위 화면 미디어아트 설계 v1 (먹물 · 노이즈 타이포 · 그림 · 떨어짐) | `THOUGHT_SCREEN_DESIGN.md` | 11/26 |
+| 위 화면 그림 소스 목록과 생성 명세 | `THOUGHT_IMAGES.md` | 11/26 |
+| 생각 문구 검토 (지금 구도에서 성립하는가, 화면용 짧은 문구) | `THOUGHT_TEXT_REVIEW.md` | 11/26 |
 | 영상 생성 명세 | `HIGGSFIELD_SPEC.md` | 컷 확정 뒤 갱신 |
 
 ## 지난 버전 (참고만)
