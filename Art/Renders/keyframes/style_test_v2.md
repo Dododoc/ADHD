@@ -34,3 +34,19 @@ Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exa
 5. 카메라와 물건 위치가 회색 렌더와 같은가
 
 원하는 느낌이면 두 장을 스타일 기준으로 고정하고, 나머지 이미지에는 이 두 장을 레퍼런스로 붙인다.
+
+---
+
+## v3 (11/26 밤): 마트만 다시 — 밝은 매장
+
+v2 결과: 캠핑은 원하는 방향. 마트는 그림체는 맞지만 너무 어두워 마트 느낌이 안 남 (v2 프롬프트가 캠핑용 조명 문장 "화면 대부분은 짙은 그림자"를 마트에도 썼기 때문).
+조명은 장면마다 따로 쓴다: **마트 = 오후의 밝은 매장(천장만 어둡게), 캠핑 = 밤(불빛 주변만).**
+
+첨부: 1 = `Art/Renders/keyframes/mart/S1-1_end.png`, 2 = `Art/Renders/conti/S1-1_end.png`, 3 = `Art/Renders/keyframes/mart/styled/M01_S1-1_end_v2.png` (그림체는 맞고 조명만 어두운 앞 결과)
+저장: `Art/Renders/keyframes/mart/styled/M01_S1-1_end_v3.png`
+
+```
+Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on the packages. It is mid-afternoon inside a large supermarket that is open and busy: the whole store is brightly and evenly lit by cool white fluorescent ceiling lights. The floor is a pale warm grey, the shelves and counters are off-white and light grey, and every product on the shelves is clearly visible. Only the ceiling in the top quarter of the frame stays dark navy, crossed by long white light strips. The butcher counter at the back glows a little warmer than the rest, a soft amber accent, but it is not the only light. Shadows are soft, short and light blue-grey, never black. The overall image is high-key, as bright as a real supermarket in the daytime, while the colours stay muted and slightly desaturated: off-white, light grey, slate blue, with orange packaging accents, amber light at the counter and dull red meat. People are small simplified low-poly figures seen from the back or side, with no facial features. Both of my hands grip the red shopping cart handle at the bottom edge of the frame: simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. Image 3 is an earlier attempt in exactly the right rendering style but lit far too dark, like a closed store at night: keep its low-poly style, shapes and hands, and relight the scene as a bright open store as described. No readable text except the clock "15:02" and the "1+1" sign. Widescreen 16:9, like a film still.
+```
+
+받으면 볼 것: 한눈에 영업 중인 낮의 마트로 보이는가 / 위쪽 1/4(천장)은 어두운가 (떨어진 생각 문장이 내려앉는 자리) / v2의 그림체(외곽선 없음, 색 면)가 유지됐는가 / 캠핑 v2와 나란히 놓았을 때 같은 작품으로 보이는가.
