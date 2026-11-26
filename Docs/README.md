@@ -13,8 +13,8 @@
 | 스타일, 모델링 목표치 | `STYLE_TEST.md` | |
 | 맵 배치 | `MAP_LAYOUT.md`, `Art/Blender/layout/*_layout.json` | |
 | 위 화면 작업 순서와 시작 장면 연출 | `THOUGHT_SCREEN.md` | |
-| 위 화면 미디어아트 설계 v1 (먹물 · 노이즈 타이포 · 그림 · 떨어짐) | `THOUGHT_SCREEN_DESIGN.md` | 11/26 |
-| 위 화면 그림 소스 목록과 생성 명세 | `THOUGHT_IMAGES.md` | 11/26 |
+| 위 화면 미디어아트 설계 v2 (먹물 · 노이즈 타이포 · 연상의 파편 · 떨어짐) | `THOUGHT_SCREEN_DESIGN.md` | 11/26 |
+| 위 화면 파편 소스 목록과 생성 명세 (17쌍) | `THOUGHT_IMAGES.md` | 11/26 |
 | 생각 문구 검토 (생각이 뜨는 순간의 아래 화면과 함께, 고칠 것 18개) | `thought_review.html` (한눈에) · `THOUGHT_TEXT_REVIEW.md` (글) | 11/26 |
 | 영상 생성 명세 | `HIGGSFIELD_SPEC.md` | 컷 확정 뒤 갱신 |
 
