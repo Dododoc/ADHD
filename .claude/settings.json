@@ -29,7 +29,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit|mcp__unityMCP__.*",
+        "matcher": "Edit|Write|MultiEdit|Bash|PowerShell|mcp__unityMCP__.*",
         "hooks": [
           {
             "type": "command",

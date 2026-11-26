@@ -15,6 +15,14 @@ public class GazeSelector : MonoBehaviour
     float timer;
     bool firedForThisDwell;
 
+    /// 새 선택지가 뜰 때 부름: 같은 구역을 계속 보고 있어도 처음부터 다시 잰다
+    public void ResetDwell()
+    {
+        timer = 0f;
+        firedForThisDwell = false;
+        Progress = 0f;
+    }
+
     void Update()
     {
         int zone = source.IsLookingUp ? source.Zone : -1;
@@ -38,7 +46,7 @@ public class GazeSelector : MonoBehaviour
         }
     }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
     void OnGUI()
     {
         GUI.Label(new Rect(10, 10, 400, 20),

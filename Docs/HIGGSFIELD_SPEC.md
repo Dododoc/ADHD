@@ -89,34 +89,17 @@ One shopper, seen from behind and drawn in the same flat illustration style, wal
 
 ---
 
-## 시험 2회차 (11/25 결정): B 방식 한 컷 — S1-1
+## 시험 2회차 (11/26 확정): A 방식 한 컷 — S1-1
 
-**순서가 바뀜**: 색 입힌 렌더(B)를 한 컷만 먼저 뽑아 보고, 별로면 바로 A(회색 렌더 → 이미지에 비주얼 → 영상)로 간다. 위의 1회차(M1 접근)는 하지 않아도 된다.
-담당: 성민수 (Higgsfield 유료 계정). **바로 쓰는 묶음: `Art/Video/test/S1-1_package/`** (프레임 두 장, `prompt.txt`, 짧은 설명 `README.md`).
+**A로 확정 (11/26)**: B(색 입힌 렌더를 바로 영상) 비교 없이 A로 간다. 회색 렌더 → 이미지 모델로 비주얼 입히기(시작 · 끝 두 장) → 시작 · 끝 프레임 영상.
+담당: 성민수 (Higgsfield 유료 계정). **바로 쓰는 묶음: `Art/Video/test/S1-1_package/`** — 회색 렌더 두 장, 스타일 레퍼런스, `1_image_prompt.txt`, `2_video_prompt.txt`, 짧은 설명 `README.md`.
 
-| 항목 | 값 |
-| --- | --- |
-| 컷 | S1-1. 카트를 밀고 통로를 걸어 허브 지점에서 멈춤 (약 6m) |
-| 시작 프레임 | `Art/Video/test/S1-1_package/S1-1_start.png` (1920×1080, 11/26 다시 렌더: 사람 모델 · 주머니 폰 · 실제 형태 상품) |
-| 끝 프레임 | `Art/Video/test/S1-1_package/S1-1_end.png` (= 허브 화면) |
-| 길이 | 5초 (가능하면 7초) |
-| 모델 | MAGI-2 먼저(약 15크레딧, 6초 1080p), 별로면 Seedance 2.5 omni_reference(약 96크레딧). 고른 이름을 SHOT_LOG에 적기 |
-| 저장 | `Art/Video/test/S1-1_B_v01.mp4` |
+| 단계 | 모델 | 입력 | 결과 |
+| --- | --- | --- | --- |
+| 1 이미지 | GPT Image 2.6 (high, 2K, 16:9, 약 2크레딧) | 회색 렌더 + `style_ref.png`(시안2 평면, `Art/Concept/style_test/mart_flat_s2_v01.png`). 끝 이미지는 시작 결과도 레퍼런스로 | `S1-1_start_styled.png`, `S1-1_end_styled.png` |
+| 2 영상 | MAGI-2 (6초 1080p, 약 15크레딧), 별로면 Seedance 2.5 omni_reference (약 96크레딧) | 1단계 두 장 + `2_video_prompt.txt` | `Art/Video/test/S1-1_A_v01.mp4` |
 
-영상 프롬프트:
-```
-First-person view. I push a shopping cart forward down a supermarket aisle and walk about six meters, then slow down and stop at the open area in front of the butcher counter. Natural human walking: subtle head bob, steady gaze ahead, smooth start and a gentle stop. The cart stays in front of me at the bottom of the frame. The shoppers and staff stay in place with only tiny idle motion; nobody turns toward the camera.
-```
-+ 공통 규칙의 스타일 고정 문장.
-
-확인할 점 (○ / △ / ×):
-1. 마지막 프레임이 끝 프레임(허브 화면)과 같은가 — 여기서 화면이 멈추고 생각 고르기가 시작됨
-2. 양옆 선반의 상품, 시계 숫자(15:02), 1+1 표지, 카트 철망이 일그러지거나 깜빡이지 않는가
-3. 평면 색이 유지되는가 (그라데이션·질감·새 그림자가 생기지 않는가)
-4. 걷는 느낌이 사람 같은가
-5. 직원·손님이 멋대로 움직이거나 얼굴을 돌리지 않는가
-
-1~3 중 하나라도 ×면 B는 접고 A로 간다. 4만 아쉬우면 프롬프트를 고쳐 한 번 더.
+확인할 점과 다시 뽑는 기준은 묶음의 `README.md`. 본 제작도 같은 순서: Blender 회색 렌더(`view_layer.material_override` 회색 확산 재질, 1920×1080) → 이미지 → 영상. **허브 화면처럼 여러 컷이 공유하는 프레임은 이미지를 한 번 만들어 고정해서 계속 쓴다.**
 
 ---
 

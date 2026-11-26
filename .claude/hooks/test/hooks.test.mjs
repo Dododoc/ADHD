@@ -43,6 +43,19 @@ test("gate: .cs 수정 → 종료 차단, read_console → 종료 허용", () =>
   s = run("console-gate.mjs", {}, root, "stop");
   assert.equal(s.stdout, "");
 });
+test("gate: CLI console status도 종료 허용", () => {
+  const root = newRoot();
+  run("console-gate.mjs", { tool_name: "Write", tool_input: { file_path: "Assets/C.cs" } }, root, "post");
+  assert.equal(JSON.parse(run("console-gate.mjs", {}, root, "stop").stdout).decision, "block");
+  run("console-gate.mjs", { tool_name: "Bash", tool_input: { command: "unity command console status --project-path D:/x" } }, root, "post");
+  assert.equal(run("console-gate.mjs", {}, root, "stop").stdout, "");
+});
+test("gate: 관계없는 Bash 명령은 해제하지 않음", () => {
+  const root = newRoot();
+  run("console-gate.mjs", { tool_name: "Write", tool_input: { file_path: "Assets/D.cs" } }, root, "post");
+  run("console-gate.mjs", { tool_name: "Bash", tool_input: { command: "echo console status" } }, root, "post");
+  assert.equal(JSON.parse(run("console-gate.mjs", {}, root, "stop").stdout).decision, "block");
+});
 test("gate: manage_script read는 표시하지 않음", () => {
   const root = newRoot();
   run("console-gate.mjs", { tool_name: "mcp__unityMCP__manage_script", tool_input: { action: "read" } }, root, "post");
