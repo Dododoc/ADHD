@@ -2,10 +2,10 @@
 
 BlenderMCP에서 마트 파일을 연 뒤 exec(open(이 파일).read())
   rebuild_toy_shelf()   PROP_toy_box_* 21개의 메쉬를 종류별 상자로 바꾸고, 예전 그림 판(PROP_toyart_*)을 지운다
-  catdoll()             PROP_toy_cat 메쉬(손에 든 HELD_catdoll_model과 공유)에 인형 표시를 더한다. 다시 실행해도 원본에서 시작
+  catdoll()             PROP_toy_cat 메쉬(손에 든 HELD_catdoll_model과 공유)를 PROP_toy_cat_orig(Poly Haven 고양이, CC0)에서 다시 만들고 인형 표시를 더한다
   plush_corner()        섬 위 고양이 인형 뒤에 인형 바구니와 안내판, 인형 받침
 상자 좌표 규칙은 blender_packaging.py와 같음: 앞면 = +z, 위 = +y. 선반에 놓을 때 x축으로 90도 돌려 앞면이 통로(-y)를 봄.
-고양이 모델은 앞 = +x, 위 = +z.
+고양이 모델은 앞 = +x, 위 = +z. 원본을 가져오는 법은 make_cat_base() 참고.
 """
 import bpy, bmesh, math
 from mathutils import Vector, Matrix
@@ -114,48 +114,55 @@ def _surface_x(vs, y, z, tol=0.006):
     return max(v.x for v in near) if near else None
 
 
-def catdoll(body_lit="#55555E", fat=1.3):
-    """원본 고양이 형태를 통통하게(옆으로 fat배) 하고 인형 표시를 붙인다. 색은 주차장 고양이와 같은 짙은 회색 계열."""
-    src = bpy.data.meshes.get("PROP_toy_cat_orig")
+# 고양이 형태(Poly Haven "Concrete Cat Statue", CC0)를 앞 = +x, 위 = +z, 높이 0.22m로 맞춘 PROP_toy_cat_orig 기준 치수
+CAT_GEO = {"head_y": 0.008, "eye_z": 0.181, "eye_dy": 0.0125, "eye_r": 0.0068, "nose_z": 0.166, "collar_z": 0.144, "collar_xcut": 0.0}
+
+
+def catdoll(body_lit="#55555E", fat=1.12, g=CAT_GEO):
+    """원본 고양이 형태를 통통하게(옆으로 fat배) 하고 인형 표시(눈 · 코 · 리본 · 택)를 붙인다. 색은 주차장 고양이와 같은 짙은 회색."""
+    src = bpy.data.meshes["PROP_toy_cat_orig"]
     me = bpy.data.meshes["PROP_toy_cat"]
-    if src is None:
-        src = me.copy(); src.name = "PROP_toy_cat_orig"; src.use_fake_user = True
     bm = bmesh.new(); bm.from_mesh(src)
     for v in bm.verts:
-        v.co.y *= fat
+        v.co.y = g["head_y"] + (v.co.y - g["head_y"]) * fat
     bm.verts.ensure_lookup_table()
     vs = [v.co.copy() for v in bm.verts]
     body = toon("TOON_catdoll", body_lit)
     mats = [body, emit("PKG_ink", C["ink"]), emit("PKG_film", C["film"]), emit("PKG_pink", C["pink"]), emit("PKG_red", C["red"]), emit("PKG_label", C["label"])]
     for fc in bm.faces:
         fc.material_index = 0
-    # 눈: 크고 둥근 인형 눈 + 흰 반짝임
-    ez, ey = 0.19, 0.0115 * fat
+    hy = g["head_y"]
+    # 눈: 크고 둥근 인형 눈 + 흰 반짝임 (얼굴 표면 바로 앞)
+    ez, ey, er = g["eye_z"], g["eye_dy"] * fat, g["eye_r"]
     for sy in (-1, 1):
-        x = _surface_x(vs, sy * ey, ez) or 0.145
-        _disc(bm, (x + 0.002, sy * ey, ez), 0.0078, (1, 0, 0), 1)
-        _disc(bm, (x + 0.0035, sy * ey + 0.0028, ez + 0.0028), 0.0024, (1, 0, 0), 2, 12, 0.001)
-    nx = _surface_x(vs, 0.0, 0.174) or 0.15
-    _disc(bm, (nx + 0.002, 0, 0.174), 0.0045, (1, 0, 0), 3, 3)   # 세모 코
-    # 목 리본: 고리 + 앞 매듭
-    cx, cz, rx, ry, rr = 0.1135, 0.148, 0.031, 0.025 * fat, 0.0042   # 목 단면(z 0.15: x 0.086~0.141, y ±0.024)에 맞춤
+        x = _surface_x(vs, hy + sy * ey, ez) or 0.09
+        _disc(bm, (x + 0.0015, hy + sy * ey, ez), er, (1, 0, 0), 1)
+        _disc(bm, (x + 0.003, hy + sy * ey + er * 0.35, ez + er * 0.35), er * 0.3, (1, 0, 0), 2, 12, 0.001)
+    nx = _surface_x(vs, hy, g["nose_z"]) or 0.095
+    _disc(bm, (nx + 0.0015, hy, g["nose_z"]), 0.0042, (1, 0, 0), 3, 3)   # 세모 코
+    # 목 리본: 목 단면을 재서 고리 크기를 맞춤 + 앞 매듭
+    cz = g["collar_z"]
+    sl = [v for v in vs if abs(v.z - cz) < 0.004 and v.x > g["collar_xcut"]]
+    x0, x1 = min(v.x for v in sl), max(v.x for v in sl); y0, y1 = min(v.y for v in sl), max(v.y for v in sl)
+    cx, cy, rx, ry, rr = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 0.003, (y1 - y0) / 2 + 0.003, 0.004
     ring = []
     for i in range(28):
         a = 2 * math.pi * i / 28
-        c = Vector((cx + rx * math.cos(a), ry * math.sin(a), cz - 0.005 * math.cos(a)))
+        c = Vector((cx + rx * math.cos(a), cy + ry * math.sin(a), cz - 0.005 * math.cos(a)))
         n = Vector((math.cos(a), math.sin(a), 0))
         ring.append([bm.verts.new(c + n * rr * math.cos(b) + Vector((0, 0, rr * math.sin(b)))) for b in [2 * math.pi * k / 6 for k in range(6)]])
     for i in range(28):
         a, b = ring[i], ring[(i + 1) % 28]
         for k in range(6):
             fc = bm.faces.new((a[k], b[k], b[(k + 1) % 6], a[(k + 1) % 6])); fc.material_index = 4; fc.smooth = True
-    bx = cx + rx + 0.003
+    bx, bz = cx + rx + 0.003, cz - 0.005
     for sy in (-1, 1):
-        tri = [bm.verts.new(p) for p in ((bx, 0, cz - 0.005), (bx, sy * 0.018, cz + 0.004), (bx, sy * 0.018, cz - 0.015))]
+        tri = [bm.verts.new(p) for p in ((bx, cy, bz), (bx, cy + sy * 0.017, bz + 0.009), (bx, cy + sy * 0.017, bz - 0.01))]
         fc = bm.faces.new(tri if sy > 0 else tri[::-1]); fc.material_index = 4
-    _disc(bm, (bx + 0.002, 0, cz - 0.005), 0.0045, (1, 0, 0), 4, 12, 0.005)
-    # 하트 대신 둥근 택: 리본 옆에 매달린 흰 종이
-    t = [bm.verts.new(p) for p in ((0.13, 0.026 * fat, 0.14), (0.13, 0.044 * fat, 0.135), (0.132, 0.041 * fat, 0.112), (0.132, 0.023 * fat, 0.117))]
+    _disc(bm, (bx + 0.002, cy, bz), 0.0045, (1, 0, 0), 4, 12, 0.005)
+    # 흰 택: 리본 옆에 매달린 종이
+    tx, ty = cx + rx * 0.7, cy + ry * 0.75
+    t = [bm.verts.new(p) for p in ((tx, ty, bz - 0.004), (tx, ty + 0.018, bz - 0.009), (tx + 0.002, ty + 0.015, bz - 0.032), (tx + 0.002, ty - 0.003, bz - 0.027))]
     fc = bm.faces.new(t); fc.material_index = 5
     bm.normal_update()
     me.materials.clear()   # 재질을 먼저 정한다 (to_mesh 뒤에 clear하면 면의 재질 번호가 지워짐)
@@ -212,3 +219,22 @@ def plush_corner():
                 ball(f"PROP_plush_{k}_ear{sx}", (x + sx * 0.045, y, top + 0.29), (0.045, 0.03, 0.045), m)
             ball(f"PROP_plush_{k}_eye{sx}", (x + sx * 0.025, y - 0.064, top + 0.25), (0.016, 0.008, 0.016), emit("PKG_ink", C["ink"]))
     return "ok"
+
+
+def make_cat_base(obj_name="concrete_cat_statue", mesh_name="PROP_toy_cat_orig", height=0.22, remove=True):
+    """Poly Haven "Concrete Cat Statue"(CC0, import_asset polyhaven models 1k)를 기준 메쉬로: 앞(얼굴) = +x, 위 = +z,
+    바닥 가운데 = 원점, 높이 height. 원본 모델은 얼굴이 -y를 보므로 z축으로 90도 돌림. 주차장 고양이는 height=0.28(실제 크기)."""
+    o = bpy.data.objects[obj_name]
+    me = o.data.copy(); me.transform(o.matrix_world); me.transform(Matrix.Rotation(math.radians(90), 4, "Z"))
+    xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]; zs = [v.co.z for v in me.vertices]
+    me.transform(Matrix.Translation((-(min(xs) + max(xs)) / 2, -(min(ys) + max(ys)) / 2, -min(zs))))
+    me.transform(Matrix.Scale(height / (max(zs) - min(zs)), 4))
+    old = bpy.data.meshes.get(mesh_name)
+    if old:
+        bpy.data.meshes.remove(old)
+    me.name = mesh_name; me.use_fake_user = True; me.materials.clear()
+    for p in me.polygons:
+        p.use_smooth = True
+    if remove:
+        bpy.data.objects.remove(o, do_unlink=True)
+    return mesh_name
