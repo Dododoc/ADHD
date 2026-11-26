@@ -280,6 +280,7 @@ public class ThoughtField : ThoughtView
         string s = Disp(text ?? "").Replace(" / ", "\n");
         if (!s.Contains("\n") && s.Length > 10) s = WrapText(s, Mathf.CeilToInt(Mathf.Sqrt(s.Length * 2.4f)));
         var lines = s.Split('\n');
+        if (bakeText.font == null) bakeText.font = UiKit.KoreanFont;
         var box = ((RectTransform)bakeText.transform).rect;
         float size = Mathf.Min(box.height / (lines.Length * 1.2f), box.width / (Mathf.Max(1, lines.Max(l => l.Length)) * 0.98f));
         bakeText.fontSize = Mathf.Clamp(Mathf.FloorToInt(size / 6f) * 6, 18, 96);

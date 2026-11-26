@@ -17,6 +17,11 @@ namespace ADHD.Flow
 
         public static string RepoRoot => Directory.GetParent(Application.dataPath).FullName;
 
+        // Play 때 도메인 리로드를 끄고 있어 static 캐시가 남는다. 지난 Play의 텍스처는 파괴되어 있으므로 시작할 때 비운다
+        // (다시 렌더한 콘티와 고친 컷 정보도 이때 새로 읽힘).
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { texCache.Clear(); cuts = null; }
+
         public static Texture2D Frame(string cutId, bool end)
         {
             string key = cutId + (end ? "_end" : "_start");
