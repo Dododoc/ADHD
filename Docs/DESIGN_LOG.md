@@ -98,3 +98,7 @@ Created FlowPrototype_MediaArt as an isolated integration scene. Imported Media 
 ## 2026-11-27: Corrected original artwork integration
 The Media art project is authoritative for all upper-screen design, text, survey, associations, particle motion, sculptures and return animations. Removed v1 host-text substitution. Original artwork now emits semantic signals; only the host LowerScreen/flow.json clip, cart and ending rules respond to those signals. Restored original FlowRunner source and left it disabled only in the separate integration scene. Shader, material, image, typography and thought-data assets are byte-identical to the source. The only adapted boundaries are semantic signals, top-half UI viewport and waiting for the lower film before camp begins.
 
+
+## 2026-11-27: Single FlowPrototype scene
+At user request, saved the integrated original-artwork scene into the original FlowPrototype.unity, preserving its existing GUID. Removed FlowPrototype_MediaArt.unity and the unused MediaArtSource.unity via Unity AssetDatabase. Updated the editor menu and build scene list to FlowPrototype; runtime art and lower-screen interaction logic are unchanged.
+

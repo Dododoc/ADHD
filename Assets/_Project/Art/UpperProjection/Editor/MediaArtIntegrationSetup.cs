@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public static class MediaArtIntegrationSetup
 {
-    public const string ScenePath="Assets/_Project/Scenes/FlowPrototype_MediaArt.unity";
+    public const string ScenePath="Assets/_Project/Scenes/FlowPrototype.unity";
     const string Root="Assets/_Project/Art/UpperProjection";
     [MenuItem("ADHD/내 미디어아트 통합 씬 열기")]
     public static void Open()
@@ -18,47 +18,8 @@ public static class MediaArtIntegrationSetup
     }
     public static string Build()
     {
-        if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play first.");
-        if(!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())throw new InvalidOperationException("Scene save cancelled.");
-        var host=EditorSceneManager.OpenScene("Assets/_Project/Scenes/FlowPrototype.unity",OpenSceneMode.Single);
-        // Save as the separate integration scene before changing any objects.
-        EditorSceneManager.SaveScene(host,ScenePath);
-        var originalCam=UnityEngine.Object.FindAnyObjectByType<Camera>();
-        originalCam.tag="Untagged";originalCam.cullingMask=0;originalCam.depth=-10;
-        var audio=originalCam.GetComponent<AudioListener>();if(audio!=null)audio.enabled=false;
-        var imported=EditorSceneManager.OpenScene(Root+"/MediaArtSource.unity",OpenSceneMode.Additive);
-        var art=imported.GetRootGameObjects().Select(g=>g.GetComponent<UpperProjectionParticles>()).First(v=>v!=null);
-        var camera=imported.GetRootGameObjects().Select(g=>g.GetComponent<Camera>()).First(v=>v!=null);
-        SceneManager.MoveGameObjectToScene(camera.gameObject,host);
-        SceneManager.MoveGameObjectToScene(art.gameObject,host);
-        SceneManager.SetActiveScene(host);
-        var rig=new GameObject("Original Media Art Rig");
-        camera.transform.SetParent(rig.transform,true);art.transform.SetParent(rig.transform,true);
-        camera.rect=new Rect(0,.5f,1,.5f);camera.depth=1;camera.cullingMask=1<<31;
-        art.gameObject.layer=31;
-        // Preserve the original survey, hover component and all scene values.
-        var prefab=PrefabUtility.SaveAsPrefabAsset(rig,Root+"/OriginalMediaArtRig.prefab");
-        if(prefab==null)throw new InvalidOperationException("Could not save the original-art rig.");
-        EditorSceneManager.CloseScene(imported,true);
-        var previous=UnityEngine.Object.FindAnyObjectByType<ThoughtField>();
-        if(previous!=null)UnityEngine.Object.DestroyImmediate(previous);
-        var runner=UnityEngine.Object.FindAnyObjectByType<FlowRunner>();
-        runner.enabled=false;
-        var selector=UnityEngine.Object.FindAnyObjectByType<GazeSelector>();
-        if(selector!=null)selector.enabled=false;
-        var companion=runner.gameObject.AddComponent<OriginalMediaArtFlow>();
-        Set(companion,"lower",UnityEngine.Object.FindAnyObjectByType<LowerScreen>());
-        Set(companion,"flowJson",AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Data/flow.json"));
-        Set(companion,"rigPrefab",prefab);Set(companion,"rig",rig);
-        EditorSceneManager.MarkSceneDirty(host);EditorSceneManager.SaveScene(host);AssetDatabase.SaveAssets();
-        Selection.activeGameObject=art.gameObject;
+        Open();
         return Validate();
-    }
-    static void Set(UnityEngine.Object obj,string field,UnityEngine.Object value)
-    {
-        if(value==null)throw new InvalidOperationException("Missing "+field);
-        var serialized=new SerializedObject(obj);serialized.FindProperty(field).objectReferenceValue=value;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
     }
     public static string Validate()
     {

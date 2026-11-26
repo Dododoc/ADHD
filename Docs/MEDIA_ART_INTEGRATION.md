@@ -9,7 +9,7 @@
 ## 실행
 
 - 프로젝트: `C:\Users\smsmv\ADHD`
-- 씬: `Assets/_Project/Scenes/FlowPrototype_MediaArt.unity`
+- 씬: `Assets/_Project/Scenes/FlowPrototype.unity`
 - 메뉴: **ADHD > 내 미디어아트 통합 씬 열기**
 - Game 화면: **Media Art 1920x2160**
 - Play 후 원본 설문에 응답하고 원래 방식으로 마우스를 머물러 선택한다.
@@ -19,7 +19,7 @@
 
 ## 연결부
 
-`OriginalMediaArtFlow`가 원본 연출의 이벤트를 받아 아래 화면만 제어한다. 원본 `FlowRunner.cs`, `flow.json`, `FlowPrototype.unity`는 수정하지 않는다. 원래 FlowRunner 컴포넌트는 통합 씬에서만 꺼진다. 원본 설문·호버 컴포넌트는 유지한다.
+`OriginalMediaArtFlow`가 원본 연출의 이벤트를 받아 아래 화면만 제어한다. `FlowRunner.cs`와 `flow.json`은 수정하지 않는다. 원래 `FlowPrototype.unity`에 통합 내용을 저장해 실행 씬 하나로 사용한다. 원래 FlowRunner 컴포넌트는 통합 씬에서만 꺼진다. 원본 설문·호버 컴포넌트는 유지한다.
 
 마트 원본 가지 → 영상 플로우 꼬리 ID:
 
@@ -54,3 +54,7 @@
 ## 확인 결과
 
 원본 설문 네 문항, 원본 도입부, 원본의 `폰 진동… 누구지?` 선택, 원본의 `팀플 단톡 답장해야 하는데` 연상, 마트 M3, 원본의 `연기 엄청 나오네…` 선택, 원본의 `아, 별 많다. 저 별자리 이름이 뭐지` 선택, 캠핑 C4, 엔딩 E4까지 실행했다. 별도 시험용 문구나 재배치로 선택을 대체하지 않고 원본 응시 처리기에 포인터를 공급해 검증했다. 다시 시작할 때 원본 설문 복귀도 확인했다. 실행 오류와 경고는 0개였다. 원본 비교 대상 114개 파일 중 111개는 바이트 단위로 같고, 나머지 세 파일에는 위에 기록한 화면 경계·이벤트 연결만 적용했다.
+
+## 실행 씬 정리
+
+실행 씬은 Assets/_Project/Scenes/FlowPrototype.unity 하나다. FlowPrototype_MediaArt.unity와 사용하지 않는 MediaArtSource.unity는 Unity API로 삭제했다. 기존 FlowPrototype의 GUID를 유지했고, 빌드 씬 목록에도 FlowPrototype만 등록했다. 이전 분리 씬 버전은 Git 이력에서 확인할 수 있다.
