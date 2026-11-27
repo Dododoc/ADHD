@@ -20,6 +20,10 @@ public abstract class ThoughtView : MonoBehaviour
 
     /// 초기 생각을 고른 뒤 아래 화면이 다가가는 컷을 재생하는 동안 연상의 파편을 띄운다. 띄웠으면 true
     public virtual bool BeginFragments(string initialThought, float seconds) => false;
+    /// 지금 어느 초기 생각 아래에 있는지 알려 준다 (같은 꼬리 생각을 초기 생각에 따라 다른 문구로 보여 줄 때 씀). 없으면 null
+    public virtual void SetContext(string initialThought) { }
+    /// 화면에 실제로 띄우는 문구 (원문 → 화면용). 줄바꿈은 " / "
+    public virtual string Display(string original) => original;
     /// 장면 분위기: "mart"(빠르고 촘촘) / "camp"(느리게 위로, 불티 색)
     public virtual void SetMood(string scene) { }
     /// 처음으로 돌아갈 때 화면을 비움

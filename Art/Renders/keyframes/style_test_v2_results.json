@@ -1,0 +1,44 @@
+{
+  "source_document": "Art/Renders/keyframes/style_test_v2.md",
+  "generation_mode": "built-in image_gen",
+  "date": "2026-11-26",
+  "requested_count": 2,
+  "requested_spec": "GPT Image 2.6, high, 2K, 16:9 as stated in source document. Model and quality selectors are not exposed by built-in tool.",
+  "style_status": "provisional; manifest and existing style anchors unchanged pending user evaluation",
+  "review_notes": [
+    "외곽선·포장 인쇄 세부·마트 바닥 반사는 없어짐. 넓은 색 면과 광원 중심의 어두운 저폴리 방향으로 변경.",
+    "캠핑장 연기는 여전히 띠 형태가 남음. 최종 기준 확정 전 수정 후보.",
+    "구도는 대체로 따르지만 일부 물건 크기·세부 형태와 마트 손·카트 위치는 원본과 비교 필요.",
+    "실제 파일 크기를 기록했으며 2K 충족으로 표시하지 않음."
+  ],
+  "frames": [
+    {
+      "id": "M01",
+      "output": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v2.png",
+      "references": [
+        "Art/Renders/keyframes/mart/S1-1_end.png",
+        "Art/Renders/conti/S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on the packages. The lighting is moody and directional: most of the frame stays in deep navy shadow, and warm amber light pools only around the butcher counter and its three hanging lamps, spilling softly onto the floor, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, slate grey, off-white, warm amber, and a dull red for the meat. People are small simplified low-poly figures seen from the back or side, with no facial features. Both of my hands grip the red shopping cart handle at the bottom edge of the frame: simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. No readable text except the clock \"15:02\" and the \"1+1\" sign. Widescreen 16:9, like a film still.",
+      "submitted_prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on the packages. The lighting is moody and directional: most of the frame stays in deep navy shadow, and warm amber light pools only around the butcher counter and its three hanging lamps, spilling softly onto the floor, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, slate grey, off-white, warm amber, and a dull red for the meat. People are small simplified low-poly figures seen from the back or side, with no facial features. Both of my hands grip the red shopping cart handle at the bottom edge of the frame: simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. No readable text except the clock \"15:02\" and the \"1+1\" sign. Widescreen 16:9, like a film still.\nOutput specification requested by the source document: high quality, 2K 2560x1440, widescreen 16:9.",
+      "actual_width": 1672,
+      "actual_height": 941,
+      "bytes": 1619661,
+      "status": "pending_user_review"
+    },
+    {
+      "id": "C01",
+      "output": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v2.png",
+      "references": [
+        "Art/Renders/keyframes/camp/C0-2_end.png",
+        "Art/Renders/conti/C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no small details. It is night: most of the frame stays in deep navy darkness, and warm amber light comes only from the campfire, the hanging lantern, the string lights and the glowing tent, pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for the meat on the grill. The tall curving ribbon above the grill is campfire smoke: draw it as soft translucent smoke. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. No readable text. Widescreen 16:9, like a film still.",
+      "submitted_prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no small details. It is night: most of the frame stays in deep navy darkness, and warm amber light comes only from the campfire, the hanging lantern, the string lights and the glowing tent, pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for the meat on the grill. The tall curving ribbon above the grill is campfire smoke: draw it as soft translucent smoke. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. No readable text. Widescreen 16:9, like a film still.\nOutput specification requested by the source document: high quality, 2K 2560x1440, widescreen 16:9.",
+      "actual_width": 1672,
+      "actual_height": 941,
+      "bytes": 1652711,
+      "status": "pending_user_review"
+    }
+  ]
+}

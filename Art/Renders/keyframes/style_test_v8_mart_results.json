@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-27",
+  "source_document": "Art/Renders/keyframes/style_test_v4.md",
+  "source_section": "v8: 카트 구조 고치기 — B의 카트가 맞는 모양",
+  "mode": "built-in image_gen edit",
+  "status": "pending_user_review",
+  "output": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v8.png",
+  "references": [
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v6.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_B.png",
+    "Art/Renders/keyframes/mart/S1-1_end.png"
+  ],
+  "reference_roles": [
+    "edit target: preserve v6 scene, lighting, colors and low-poly style",
+    "cart topology and hand position only; do not copy grainy flat style",
+    "basket position and geometry"
+  ],
+  "prompt": "Recreate image 1 exactly: the same low-poly 3D rendering style, the same camera, lighting, colours and every object in the store. Change only one thing: the shopping cart and my hands at the bottom of the frame, because the cart in image 1 is built wrongly. In image 1 the red bar and the hands sit on the far end of the basket, so the basket stands up like a fence; that is wrong. Rebuild the cart with the structure shown in image 2 and in the grey render (image 3): the cart is seen from behind and slightly above, the way the person pushing it sees it. The far end of the wire basket is a thin grey wire rim, at the same place where the red bar is now in image 1, with a small red plastic cap on each of its two far corners. This far rim is not the handle and nobody touches it. From those two far corners the side walls of the basket run toward me and spread wider apart, leaving the frame at the bottom, so I look down into the open basket: its wire floor and the grey-green fold-down child seat are visible inside. The handle is a separate thick red horizontal bar at the near end of the cart, closest to me, lying across the very bottom of the frame in front of the basket. Both of my hands are closed fists wrapped over this near red bar from above, knuckles up, thumbs underneath, one near each end of the bar, with grey hoodie sleeves coming in from the bottom corners of the frame. Use image 2 only for the structure of the cart and the position of the hands; do not copy its flat grainy drawing style. Render the cart and hands in the same low-poly style as the rest of image 1: simple faceted shapes, flat skin tone, no outlines, not cartoonish. Make the basket wires a medium grey so that they read clearly against the pale floor. Do not change anything else in image 1. No readable text except the clock \"15:02\" and the \"1+1\" sign. Widescreen 16:9.\nOutput specification: high-quality widescreen 16:9; use the largest available native resolution.",
+  "review_notes": [
+    "빨간 손잡이가 관객 쪽 화면 아래로 이동하고, 먼 테두리는 회색 철망과 양끝 빨간 마개로 분리됨.",
+    "바구니가 관객 쪽으로 넓어지며 안쪽 철망과 회녹색 좌석이 보임.",
+    "매장의 전체 구도·조명·색은 대체로 유지되나 픽셀 단위 동일성은 보장되지 않음. 손의 감싸 쥐는 자세는 최종 점검 필요."
+  ],
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1694538
+}

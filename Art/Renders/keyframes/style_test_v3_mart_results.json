@@ -1,0 +1,21 @@
+{
+  "source_document": "Art/Renders/keyframes/style_test_v2.md",
+  "source_section": "v3 (11/26 밤): 마트만 다시 — 밝은 매장",
+  "generation_mode": "built-in image_gen",
+  "references": [
+    "Art/Renders/keyframes/mart/S1-1_end.png",
+    "Art/Renders/conti/S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v2.png"
+  ],
+  "output": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v3.png",
+  "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of muted colour, semi-flat shading, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on the packages. It is mid-afternoon inside a large supermarket that is open and busy: the whole store is brightly and evenly lit by cool white fluorescent ceiling lights. The floor is a pale warm grey, the shelves and counters are off-white and light grey, and every product on the shelves is clearly visible. Only the ceiling in the top quarter of the frame stays dark navy, crossed by long white light strips. The butcher counter at the back glows a little warmer than the rest, a soft amber accent, but it is not the only light. Shadows are soft, short and light blue-grey, never black. The overall image is high-key, as bright as a real supermarket in the daytime, while the colours stay muted and slightly desaturated: off-white, light grey, slate blue, with orange packaging accents, amber light at the counter and dull red meat. People are small simplified low-poly figures seen from the back or side, with no facial features. Both of my hands grip the red shopping cart handle at the bottom edge of the frame: simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. Image 3 is an earlier attempt in exactly the right rendering style but lit far too dark, like a closed store at night: keep its low-poly style, shapes and hands, and relight the scene as a bright open store as described. No readable text except the clock \"15:02\" and the \"1+1\" sign. Widescreen 16:9, like a film still.\nOutput specification requested by the source document: high quality, 2K 2560x1440, widescreen 16:9.",
+  "requested_spec": "high quality, 2K 2560x1440, 16:9; actual model and quality selectors unavailable in built-in tool",
+  "status": "pending_user_review",
+  "review_notes": [
+    "전체 매장 밝기를 높이고 천장은 남색으로 유지. 흰 선형 조명·밝은 선반·무광 바닥·저폴리 손을 확인.",
+    "회색 원본과의 정확한 물건 위치·크기는 최종 확정 전 비교 필요."
+  ],
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1614672
+}
