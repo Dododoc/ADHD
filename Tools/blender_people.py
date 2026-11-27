@@ -3,6 +3,8 @@
 BlenderMCP에서 exec(open(이 파일).read()) 뒤
   person(name, x, y, face_deg, sex="male", height=1.72, clothes=[...], hair="short02", pose="stand", colors={...})
 pose: "stand"(팔을 내림) / "work"(팔꿈치를 굽혀 앞으로) / "push"(두 팔을 앞으로 뻗음) / "pocket"(한 손은 내림, 한 손은 굽힘)
+      / "search"(허리와 고개를 숙이고 두 손을 아래 상자 속으로, 무언가 찾는 자세)
+age: 0~1 (MPFB 나이 값, 0.5 = 25세쯤). 아이는 0.1~0.2에 height 1.0~1.2
 만든 뒤 메쉬로 굳혀 리그를 지운다 (가벼움). 얼굴은 보이지 않게 배치하는 규칙은 그대로.
 """
 import bpy, math, os
@@ -25,11 +27,14 @@ POSES = {   # 뼈 이름 → (x, y, z) 도. MPFB 기본 리그의 쉼 자세는 
     "work": {"upperarm01.L": (0, 0, -40), "upperarm01.R": (0, 0, 40), "lowerarm01.L": (60, 0, 0), "lowerarm01.R": (60, 0, 0)},
     "push": {"upperarm01.L": (25, 0, -38), "upperarm01.R": (25, 0, 38), "lowerarm01.L": (35, 0, 0), "lowerarm01.R": (35, 0, 0)},
     "pocket": {"upperarm01.L": (0, 0, -32), "upperarm01.R": (0, 0, 40), "lowerarm01.R": (70, 0, 0)},
+    # 11/27 '민수 뭐 찾는 것 같은데'가 허브에서 읽히도록: 상체를 숙여 상자 안을 뒤적임
+    "search": {"spine03": (18, 0, 0), "spine02": (14, 0, 0), "spine01": (10, 0, 0), "neck01": (14, 0, 0), "head": (16, 0, 0),
+               "upperarm01.L": (38, 0, -30), "upperarm01.R": (30, 0, 34), "lowerarm01.L": (28, 0, 0), "lowerarm01.R": (42, 0, 0)},
 }
 
 
 def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casualsuit01", "shoes01"), hair="short02",
-           pose="stand", colors=None, collection="CHR", night=False):
+           pose="stand", colors=None, collection="CHR", night=False, age=None):
     colors = colors or {}
     for o in list(bpy.data.objects):
         if o.name == name or o.name.startswith(name + "_"):
@@ -37,7 +42,14 @@ def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casuals
     before = set(bpy.data.objects)
     bpy.ops.mpfb.create_human()
     basemesh = next(o for o in bpy.data.objects if o not in before and o.type == "MESH")
-    HumanService.set_character_value(basemesh, "gender", 1.0 if sex == "male" else 0.0) if hasattr(HumanService, "set_character_value") else None
+    # 체형(성별 · 나이): 이 MPFB 버전에는 set_character_value가 없어 매크로 값을 직접 넣고 다시 적용한다 (11/27)
+    if age is not None or sex == "female":
+        from bl_ext.blender_org.mpfb.entities.objectproperties import HumanObjectProperties
+        from bl_ext.blender_org.mpfb.services.targetservice import TargetService
+        HumanObjectProperties.set_value("gender", 1.0 if sex == "male" else 0.0, entity_reference=basemesh)
+        if age is not None:
+            HumanObjectProperties.set_value("age", age, entity_reference=basemesh)
+        TargetService.reapply_macro_details(basemesh)
     bpy.context.view_layer.objects.active = basemesh
     bpy.ops.mpfb.add_standard_rig()
     bpy.context.view_layer.objects.active = basemesh

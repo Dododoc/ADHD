@@ -72,6 +72,110 @@ def toy_pkg(name, kind, W, H, D=0.2):
     return _join(P, name)
 
 
+def _shell(P, name, W, H, D, ww, wh, wy, R, mat_out, mat_in):
+    """앞면에 ww x wh 창이 R 깊이로 파인 상자 (창 안 = 장난감이 들어가는 칸, 뒤판은 밝은 배경)."""
+    f = D / 2
+    bm = bmesh.new()
+    def q(a, b, c, d):
+        return bm.faces.new([bm.verts.new(p) for p in (a, b, c, d)])
+    x0, x1, y0, y1 = -W / 2, W / 2, -H / 2, H / 2
+    q((x0, y0, -f), (x0, y1, -f), (x1, y1, -f), (x1, y0, -f))                  # 뒤
+    q((x0, y0, -f), (x1, y0, -f), (x1, y0, f), (x0, y0, f))                    # 아래
+    q((x0, y1, -f), (x0, y1, f), (x1, y1, f), (x1, y1, -f))                    # 위
+    q((x0, y0, -f), (x0, y0, f), (x0, y1, f), (x0, y1, -f))                    # 왼
+    q((x1, y0, -f), (x1, y1, -f), (x1, y1, f), (x1, y0, f))                    # 오른
+    a0, a1, b0, b1 = -ww / 2, ww / 2, wy - wh / 2, wy + wh / 2
+    q((x0, y0, f), (x1, y0, f), (a1, b0, f), (a0, b0, f))                      # 앞 테두리 4쪽
+    q((x1, y0, f), (x1, y1, f), (a1, b1, f), (a1, b0, f))
+    q((x1, y1, f), (x0, y1, f), (a0, b1, f), (a1, b1, f))
+    q((x0, y1, f), (x0, y0, f), (a0, b0, f), (a0, b1, f))
+    me = bpy.data.meshes.new(name + "_out"); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name + "_out", me); bpy.context.scene.collection.objects.link(o); me.materials.append(mat_out); P.append(o)
+    bm = bmesh.new()
+    zb = f - R
+    q((a0, b0, zb), (a1, b0, zb), (a1, b1, zb), (a0, b1, zb))                 # 창 안 뒤판
+    q((a0, b0, zb), (a0, b0, f), (a1, b0, f), (a1, b0, zb))                   # 창 안 네 벽
+    q((a1, b0, zb), (a1, b0, f), (a1, b1, f), (a1, b1, zb))
+    q((a1, b1, zb), (a1, b1, f), (a0, b1, f), (a0, b1, zb))
+    q((a0, b1, zb), (a0, b1, f), (a0, b0, f), (a0, b0, zb))
+    me = bpy.data.meshes.new(name + "_in"); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name + "_in", me); bpy.context.scene.collection.objects.link(o); me.materials.append(mat_in); P.append(o)
+    return zb
+
+
+def toy_pkg3d(name, kind, W, H, D=0.2):
+    """11/28: 창 안 장난감이 납작한 그림이라 상자가 '아이콘 찍힌 판'으로 보였음 →
+    창을 6cm 파내고 그 안에 입체 장난감(블록 집과 나무 / 토끼 인형 / 장난감 차 / 로봇)을 세움. 창 테두리는 크림색,
+    위에 걸이, 왼쪽 위 로고는 블록 돌기 3개, 오른쪽 아래 연령 표시 (모두 글자 없음)."""
+    P = []
+    body, side = _body(kind)
+    f = D / 2; R = 0.06
+    ww, wh = W * 0.74, H * 0.58; wy = -H * 0.08
+    zb = _shell(P, "shell", W, H, D, ww, wh, wy, R, body, _m("cream"))
+    _part(P, "frame_t", (ww + 0.024, 0.012, 0.004), (0, wy + wh / 2 + 0.006, f + 0.002), _m("cream"), 0.003, 2)
+    _part(P, "frame_b", (ww + 0.024, 0.012, 0.004), (0, wy - wh / 2 - 0.006, f + 0.002), _m("cream"), 0.003, 2)
+    _part(P, "frame_l", (0.012, wh, 0.004), (-ww / 2 - 0.006, wy, f + 0.002), _m("cream"), 0.003, 2)
+    _part(P, "frame_r", (0.012, wh, 0.004), (ww / 2 + 0.006, wy, f + 0.002), _m("cream"), 0.003, 2)
+    s = min(ww, wh); zc = zb + R * 0.5; dep = R * 0.7          # 장난감 두께 기준
+    yb = wy - wh / 2                                           # 창 바닥
+    if kind == "block":
+        _part(P, "plate", (ww * 0.9, 0.012, dep), (0, yb + 0.006, zc), _m("toy_green"), 0.002, 1)
+        for k in range(6):
+            _part(P, f"pst{k}", (0.012, 0.006, 0.012), (-ww * 0.38 + k * ww * 0.15, yb + 0.015, zc + dep * 0.3), _m("toy_green"), cyl=True, rot=(math.radians(90), 0, 0))
+        hx = -ww * 0.14; hw = ww * 0.4
+        for r in range(3):                                     # 벽돌 세 줄
+            for c in range(3):
+                _part(P, f"br{r}{c}", (hw / 3 - 0.002, wh * 0.11, dep * 0.8), (hx - hw / 3 + c * hw / 3 + (0.01 if r % 2 else 0), yb + 0.018 + wh * 0.055 + r * wh * 0.11, zc), _m("warm"), 0.002, 1)
+        ry = yb + 0.018 + wh * 0.33
+        _part(P, "roof", (0, 0, 0), (0, 0, 0), _m("toy_red"), verts=[(hx - hw * 0.62, ry, zc + dep * 0.42), (hx + hw * 0.62, ry, zc + dep * 0.42), (hx, ry + wh * 0.3, zc + dep * 0.42)])
+        _part(P, "roof_b", (0, 0, 0), (0, 0, 0), _m("toy_red"), verts=[(hx - hw * 0.62, ry, zc - dep * 0.42), (hx + hw * 0.62, ry, zc - dep * 0.42), (hx, ry + wh * 0.3, zc - dep * 0.42)][::-1])
+        _part(P, "door", (hw * 0.18, wh * 0.18, 0.004), (hx, yb + 0.018 + wh * 0.09, zc + dep * 0.42), _m("toy_navy"), 0.001, 1)
+        tx = ww * 0.26
+        _part(P, "trunk", (s * 0.06, wh * 0.12, s * 0.06), (tx, yb + 0.012 + wh * 0.06, zc), _m("bear"), 0.001, 1)
+        for k, (w2, h2) in enumerate(((0.3, 0.12), (0.22, 0.12), (0.13, 0.12))):
+            _part(P, f"leaf{k}", (s * w2, wh * h2, dep * 0.7), (tx, yb + 0.012 + wh * (0.18 + k * 0.12), zc), _m("toy_green"), 0.002, 1)
+    elif kind == "plush":
+        _part(P, "pbody", (0.46 * s, 0.4 * s, dep), (0, yb + 0.22 * s, zc), _m("rabbit"), sphere=True)
+        _part(P, "phead", (0.4 * s, 0.36 * s, dep * 0.9), (0, yb + 0.55 * s, zc + 0.004), _m("rabbit"), sphere=True)
+        for sx in (-1, 1):
+            _part(P, f"ear{sx}", (0.11 * s, 0.38 * s, dep * 0.5), (sx * 0.09 * s, yb + 0.86 * s, zc), _m("rabbit"), sphere=True, rot=(0, 0, math.radians(-10 * sx)))
+            _part(P, f"earin{sx}", (0.05 * s, 0.26 * s, 0.004), (sx * 0.09 * s, yb + 0.86 * s, zc + dep * 0.26), _m("pink"), sphere=True, rot=(0, 0, math.radians(-10 * sx)))
+            _part(P, f"eye{sx}", (0.05 * s, 0.05 * s, 0.006), (sx * 0.075 * s, yb + 0.58 * s, zc + dep * 0.45), _m("ink"), sphere=True)
+            _part(P, f"paw{sx}", (0.12 * s, 0.1 * s, dep * 0.6), (sx * 0.16 * s, yb + 0.05 * s, zc + dep * 0.2), _m("rabbit"), sphere=True)
+        _part(P, "pnose", (0.05 * s, 0.035 * s, 0.006), (0, yb + 0.52 * s, zc + dep * 0.47), _m("pink"), sphere=True)
+        _part(P, "bow", (0.16 * s, 0.06 * s, 0.01), (0, yb + 0.38 * s, zc + dep * 0.45), _m("toy_red"), 0.004, 2)
+    elif kind == "car":
+        cw = ww * 0.82; cy0 = yb + 0.012
+        _part(P, "cbody", (cw, wh * 0.26, dep), (0, cy0 + wh * 0.2, zc), _m("car"), 0.012, 3)
+        _part(P, "cabin", (cw * 0.5, wh * 0.24, dep * 0.85), (-cw * 0.06, cy0 + wh * 0.42, zc), _m("car"), 0.012, 3)
+        _part(P, "cwin", (cw * 0.38, wh * 0.13, 0.004), (-cw * 0.06, cy0 + wh * 0.43, zc + dep * 0.43), _m("cream"), 0.004, 2)
+        _part(P, "light", (cw * 0.06, wh * 0.05, 0.004), (cw * 0.45, cy0 + wh * 0.24, zc + dep * 0.5), _m("warm"), 0.002, 1)
+        for sx in (-1, 1):
+            _part(P, f"wheel{sx}", (wh * 0.24, wh * 0.24, dep * 1.05), (sx * cw * 0.3, cy0 + wh * 0.1, zc), _m("ink"), cyl=True)
+            _part(P, f"hub{sx}", (wh * 0.1, wh * 0.1, 0.004), (sx * cw * 0.3, cy0 + wh * 0.1, zc + dep * 0.53), _m("grey"), cyl=True)
+    elif kind == "robot":
+        rw = ww * 0.42; y0 = yb + 0.01
+        for sx in (-1, 1):
+            _part(P, f"leg{sx}", (rw * 0.3, wh * 0.22, dep * 0.6), (sx * rw * 0.24, y0 + wh * 0.11, zc), _m("grey"), 0.004, 2)
+            _part(P, f"arm{sx}", (rw * 0.2, wh * 0.3, dep * 0.5), (sx * rw * 0.66, y0 + wh * 0.42, zc), _m("grey"), 0.004, 2)
+        _part(P, "rbody", (rw, wh * 0.3, dep * 0.8), (0, y0 + wh * 0.37, zc), _m("robot"), 0.006, 2)
+        _part(P, "panel", (rw * 0.5, wh * 0.1, 0.004), (0, y0 + wh * 0.37, zc + dep * 0.41), _m("toy_navy"), 0.002, 1)
+        _part(P, "rhead", (rw * 0.8, wh * 0.2, dep * 0.75), (0, y0 + wh * 0.64, zc), _m("robot"), 0.006, 2)
+        for sx in (-1, 1):
+            _part(P, f"reye{sx}", (rw * 0.14, rw * 0.14, 0.005), (sx * rw * 0.18, y0 + wh * 0.65, zc + dep * 0.39), _m("warm"), cyl=True)
+        _part(P, "ant", (0.006, wh * 0.08, 0.006), (0, y0 + wh * 0.78, zc), _m("grey"))
+        _part(P, "antb", (0.016, 0.016, 0.016), (0, y0 + wh * 0.83, zc), _m("red"), sphere=True)
+    # 로고(블록 돌기 3개) · 연령 표시 · 걸이 · 옆면 색
+    _part(P, "logo", (W * 0.3, H * 0.12, 0.004), (-W * 0.24, H * 0.38, f + 0.002), _m("red" if kind != "robot" else "toy_navy"), 0.01, 3)
+    for k in range(3):
+        _part(P, f"logostud{k}", (W * 0.05, W * 0.05, 0.006), (-W * 0.24 + (k - 1) * W * 0.07, H * 0.38, f + 0.005), _m("cream"), cyl=True)
+    _part(P, "age", (0.035, 0.035, 0.004), (W * 0.36, -H * 0.43, f + 0.002), _m("cream"), 0.014, 4)
+    _part(P, "age2", (0.014, 0.01, 0.004), (W * 0.36, -H * 0.43, f + 0.004), _m("red"), 0.001, 1)
+    for sx in (-1, 1):
+        _part(P, f"side{sx}", (0.004, H * 0.98, D * 0.98), (sx * (W / 2 + 0.0005), 0, 0), side)
+    return _join(P, name)
+
+
 KINDS = {**{i: "block" for i in (2, 3, 9, 11, 13, 15, 20)}, **{i: "car" for i in (6, 10, 14, 19)}}
 
 
@@ -88,7 +192,7 @@ def rebuild_toy_shelf(D=0.2):
         kind = KINDS.get(i) or ("robot" if W <= 0.25 and H >= 0.3 else "plush")
         key = f"PKG_toy_{kind}_{int(W * 100)}x{int(H * 100)}"
         if key not in done:
-            done[key] = toy_pkg(key, kind, W, H, D)
+            done[key] = toy_pkg3d(key, kind, W, H, D)
         old = o.data
         o.modifiers.clear(); o.data = done[key]
         if old.users == 0 and not old.name.startswith("PKG_"):
@@ -170,6 +274,77 @@ def catdoll(body_lit="#55555E", fat=1.12, g=CAT_GEO):
         me.materials.append(m)
     bm.to_mesh(me); bm.free()
     return len(me.vertices)
+
+
+def _brick(name, loc, studs=(4, 2), unit=0.08, h=0.096, mat=None):
+    """큰 전시용 블록 하나 (돌기 studs[0] x studs[1]), loc = 바닥 가운데."""
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+    W, D = studs[0] * unit, studs[1] * unit
+    for v in bm.verts:
+        v.co.x *= W - 0.003; v.co.y *= D - 0.003; v.co.z = (v.co.z + 0.5) * h
+    for i in range(studs[0]):
+        for j in range(studs[1]):
+            r = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=unit * 0.3, radius2=unit * 0.3, depth=unit * 0.22)
+            bmesh.ops.translate(bm, verts=r["verts"], vec=(-W / 2 + unit * (i + 0.5), -D / 2 + unit * (j + 0.5), h + unit * 0.11))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(mat)
+    o = bpy.data.objects.new(name, me); coll("PROP").objects.link(o); o.location = loc
+    b = o.modifiers.new("B", "BEVEL"); b.width = 0.004; b.segments = 1
+    return o
+
+
+def brick_display(cx=3.5, cy=13.0, top=1.44):
+    """11/28: 섬 위 하얀 성(벽 · 탑 · 지붕)이 'U자 덩어리'로만 보였음 → 큰 블록(2x4, 돌기 8개)을 색별로 엇갈려 쌓은 전시.
+    블록 장난감 코너라는 게 한눈에 읽힘."""
+    for o in [o for o in bpy.data.objects if o.name.startswith(("PROP_toy_castle", "PROP_toy_keep", "PROP_toy_tower", "PROP_toy_roof",
+                                                                  "PROP_toy_flag", "PROP_toy_brick"))]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    cols = {"r": toon("TOON_brick_red", "#C23A2E"), "y": toon("TOON_brick_yellow", "#F2B84A"),
+            "b": toon("TOON_brick_blue", "#3A4E7A"), "g": toon("TOON_brick_green", "#7E9B6E")}
+    u, h = 0.08, 0.096
+    rows = [[(-0.33, "r"), (0.0, "b"), (0.33, "y")], [(-0.165, "g"), (0.165, "r")], [(0.0, "y")]]
+    n = 0
+    for k, row in enumerate(rows):
+        for x, c in row:
+            o = _brick(f"PROP_toy_brick_{n}", (cx + x, cy, top + k * (h + u * 0.0)), (4, 2), u, h, cols[c]); n += 1
+            o.rotation_euler.z = math.radians((-4, 3, -2)[k])
+    o = _brick(f"PROP_toy_brick_{n}", (cx + 0.5, cy - 0.12, top), (2, 2), u, h, cols["g"]); o.rotation_euler.z = math.radians(25)
+    return n + 1
+
+
+def toy_wall(x0=1.6, x1=6.4, wall_y=15.0, top=2.5):
+    """11/28: 섬 뒤 북쪽 벽이 비어 생성 그림에 그라데이션 벽이 생겼음 → 장난감 진열 벽.
+    흰 타공판 + 선반 3단(장난감 상자) + 위 주황 띠와 색 삼각 깃발 + 벽을 비추는 조명."""
+    for o in [o for o in bpy.data.objects if o.name.startswith(("PROP_twall", "LGT_twall"))]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    peg = toon("TOON_twall_peg", "#EDEBE6"); band = toon("TOON_twall_band", "#F2A65A"); shelf = toon("TOON_twall_shelf", "#D9D6CE")
+    flags = [toon(f"TOON_twall_flag{i}", c) for i, c in enumerate(("#C23A2E", "#F2B84A", "#3A4E7A", "#7E9B6E"))]
+    W = x1 - x0; cx = (x0 + x1) / 2; y = wall_y - 0.03
+    box("PROP_twall_peg", (cx, y, 0.35 + (top - 0.35) / 2), (W, 0.03, top - 0.35), peg, "PROP")
+    box("PROP_twall_band", (cx, y - 0.02, top + 0.15), (W + 0.1, 0.04, 0.3), band, "PROP")
+    pk = [m for m in bpy.data.meshes if m.name.startswith("PKG_toy_") and not m.name.endswith("_old")]
+    n = 0
+    for k, z in enumerate((0.55, 1.15, 1.75)):
+        box(f"PROP_twall_shelf{k}", (cx, y - 0.17, z), (W - 0.1, 0.32, 0.025), shelf, "PROP")
+        x = x0 + 0.2
+        while x < x1 - 0.35:
+            me = pk[n % len(pk)]; n += 1
+            o = bpy.data.objects.new(f"PROP_twall_box{n:02d}", me); coll("PROP").objects.link(o)
+            o.rotation_euler = (math.radians(90), 0, 0); o.scale = (0.85, 0.85, 0.85)
+            bpy.context.view_layer.update()
+            dw, dh = o.dimensions.x, o.dimensions.y            # 로컬 축 기준 (돌린 뒤 세로 = 로컬 y)
+            if z + dh > top - 0.05 + (0 if k < 2 else 0.4):    # 맨 위 칸은 띠 아래까지
+                pass
+            o.location = (x + dw / 2, y - 0.16, z + 0.0125 + dh / 2)
+            x += o.dimensions.x + 0.06
+    for i in range(int(W / 0.22)):                       # 삼각 깃발 줄
+        fx = x0 + 0.11 + i * 0.22
+        me = bpy.data.meshes.new(f"PROP_twall_flag{i}")
+        me.from_pydata([(-0.08, 0, 0), (0.08, 0, 0), (0, 0, -0.16)], [], [(0, 1, 2)]); me.materials.append(flags[i % 4])
+        o = bpy.data.objects.new(f"PROP_twall_flag{i}", me); coll("PROP").objects.link(o); o.location = (fx, y - 0.06, top - 0.02 - 0.03 * math.sin(i * 0.9))
+    ld = bpy.data.lights.new("LGT_twall", "AREA"); ld.energy = 120; ld.size = W; ld.size_y = 0.6; ld.shape = "RECTANGLE"
+    lo = bpy.data.objects.new("LGT_twall", ld); coll("LGT").objects.link(lo); lo.location = (cx, y - 1.0, 3.2)
+    lo.rotation_euler = (Vector((0, 1.0, -1.6))).to_track_quat("-Z", "Y").to_euler()
+    return n
 
 
 def plush_corner():

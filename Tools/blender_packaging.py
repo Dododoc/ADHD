@@ -79,50 +79,69 @@ def meat_pack(name, kind):
     _part(P, "well", (0.176, 0.116, 0.004), (0, 0, 0.0005), _m("tray_in"), 0.006)
     random.seed(3 if kind == "a" else 7)
     if kind == "a":
-        for i in range(4):
-            y = -0.038 + i * 0.026; z = 0.004 + i * 0.0045; t = math.radians(random.uniform(-4, 4))
-            for j, (h, c) in enumerate(((0.009, "meat"), (0.005, "fat"), (0.008, "meat_d"), (0.006, "fat"))):
-                _part(P, f"s{i}{j}", (0.168, h, 0.006), (random.uniform(-0.004, 0.004), y - 0.012 + sum((0.009, 0.005, 0.008, 0.006)[:j]) + h / 2, z),
-                      _m(c), 0.0025, 2, (math.radians(-8), 0, t))
+        # 삼겹살: 기와처럼 겹친 긴 슬라이스 5장. 한 장 = 살코기 · 비계 · 살코기 · 비계 띠, 끝은 둥글게, 살짝 물결
+        for i in range(5):
+            y = -0.044 + i * 0.022; z = 0.005 + i * 0.004; t = math.radians(random.uniform(-3, 3))
+            off = 0.0
+            for j, (h, c) in enumerate(((0.008, "meat"), (0.004, "fat"), (0.009, "meat_d"), (0.005, "fat"))):
+                _part(P, f"s{i}{j}", (0.172, h, 0.007 + (0.001 if c == "fat" else 0)), (random.uniform(-0.003, 0.003), y - 0.013 + off + h / 2, z),
+                      _m(c), 0.003, 2, (math.radians(-10), 0, t))
+                off += h
     else:
+        # 목살: 두툼한 덩어리 3개, 가장자리에 비계 띠와 안쪽 마블링 조각
         for i, (x, w) in enumerate(((-0.055, 0.06), (0.005, 0.062), (0.064, 0.058))):
-            _part(P, f"c{i}", (w, 0.1, 0.022), (x, 0.0, 0.012), _m("meat"), 0.009, 3, sphere=False)
-            for k in range(3):
-                _part(P, f"f{i}{k}", (random.uniform(0.012, 0.022), random.uniform(0.006, 0.012), 0.003),
-                      (x + random.uniform(-0.018, 0.018), random.uniform(-0.03, 0.03), 0.0235), _m("fat"), 0.002, 2)
-    # 랩의 반짝임 (사선 두 줄)
-    for k, x in enumerate((-0.05, -0.03)):
-        _part(P, f"gl{k}", (0.006, 0.12, 0.001), (x, 0.0, 0.03), _m("film"), 0, rot=(0, 0, math.radians(32)))
-    # 라벨: 바코드, 가격 칸
-    _part(P, "lab", (0.085, 0.042, 0.0015), (0.045, -0.042, 0.031), _m("label"), 0.002)
-    for k in range(9):
-        _part(P, f"bc{k}", (0.0018 if k % 3 else 0.003, 0.016, 0.0008), (0.012 + k * 0.0045, -0.05, 0.0325), _m("ink"))
-    _part(P, "price", (0.028, 0.012, 0.0008), (0.068, -0.034, 0.0325), _m("warm"))
-    _part(P, "name", (0.04, 0.005, 0.0008), (0.028, -0.031, 0.0325), _m("ink"))
+            _part(P, f"c{i}", (w, 0.1, 0.024), (x, 0.0, 0.013), _m("meat"), 0.01, 3, sphere=False)
+            _part(P, f"e{i}", (w * 0.92, 0.012, 0.02), (x, 0.046, 0.012), _m("fat"), 0.005, 2)
+            for k in range(2):                       # 마블링: 흰 네모 대신 가늘게 굽은 줄 두 개
+                y0 = random.uniform(-0.03, 0.02); amp = random.uniform(0.004, 0.008); ph = random.uniform(0, 6)
+                pts = [(x - w * 0.38 + w * 0.76 * t, y0 + amp * math.sin(t * 5 + ph)) for t in [j / 10 for j in range(11)]]
+                _poly(P, f"mb{i}{k}", [(px, py - 0.0012) for px, py in pts] + [(px, py + 0.0012) for px, py in pts[::-1]], 0.0252, _m("fat"))
+    # 11/28: 랩 반짝임 사선 두 줄과 바코드 줄이 생성 그림에서 '포장 위 이상한 막대'로 그려져 뺌.
+    # 랩은 트레이 위를 덮는 얇은 투명 막(생성 도구가 비닐로 그림), 라벨은 무지 흰 칸 + 주황 가격 칸만.
+    _part(P, "lab", (0.07, 0.04, 0.0015), (0.055, -0.045, 0.031), _m("label"), 0.004, 2)
+    _part(P, "price", (0.03, 0.014, 0.0008), (0.068, -0.052, 0.0325), _m("warm"), 0.002, 2)
     return _join(P, name)
 
 
+def _poly(P, name, pts, z, mat):
+    """앞면(+z) 위의 평평한 그림 조각 (2D 점 목록, 반시계)."""
+    return _part(P, name, (0, 0, 0), (0, 0, 0), mat, verts=[(x, y, z) for x, y in pts])
+
+
 def ramen_pack(name):
-    """라면 5개 묶음: 비닐 안에 납작한 라면 봉지 모양, 앞면 그림(그릇·국물·면), 위 손잡이."""
+    """라면 5개 묶음: 비닐 안에 납작한 라면 봉지 모양, 위 손잡이.
+    11/28: 앞면의 동그란 그릇 + 로고 칸이 'M' 글자처럼 보였음 → 옆에서 본 큰 그릇에 빨간 국물,
+    젓가락으로 들어 올린 면, 김 세 줄, 오른쪽 위 고추 하나 (글자처럼 보이는 칸은 모두 뺌)."""
     P = []
     _part(P, "body", (0.26, 0.19, 0.075), (0, 0, 0), _m("warm"), 0.028, 4)
     _part(P, "band", (0.262, 0.04, 0.079), (0, 0.06, 0.0), _m("red"), 0.028, 4)
-    _part(P, "bowl", (0.1, 0.1, 0.004), (-0.03, -0.022, 0.039), _m("ink"), cyl=True)
-    _part(P, "soup", (0.084, 0.084, 0.004), (-0.03, -0.022, 0.0405), _m("soup"), cyl=True)
-    for k in range(5):
-        _part(P, f"n{k}", (0.06, 0.006, 0.002), (-0.03, -0.04 + k * 0.009, 0.0425), _m("noodle"), 0.002, 2, (0, 0, math.radians(8 * (k % 2 * 2 - 1))))
-    _part(P, "egg", (0.022, 0.022, 0.003), (-0.012, -0.006, 0.0435), _m("cream"), cyl=True)
-    _part(P, "green", (0.018, 0.008, 0.002), (-0.045, -0.006, 0.0435), _m("green"), 0.002, 2)
-    _part(P, "logo", (0.07, 0.03, 0.002), (0.072, 0.0, 0.039), _m("cream"), 0.006, 3)
-    _part(P, "logo2", (0.05, 0.008, 0.001), (0.072, 0.0, 0.0405), _m("ink"))
-    _part(P, "cnt", (0.03, 0.03, 0.002), (0.09, -0.06, 0.039), _m("cream"), cyl=True)
-    _part(P, "cnt2", (0.012, 0.012, 0.001), (0.09, -0.06, 0.0405), _m("red"), cyl=True)
+    zf = 0.0385; cx, cy = -0.01, -0.03
+    bowl = [(cx + 0.062 * math.cos(t), cy - 0.04 * math.sin(t)) for t in [math.pi * k / 16 for k in range(17)]]
+    _poly(P, "bowl", bowl, zf, _m("ink"))
+    _poly(P, "bowlfoot", [(cx - 0.02, cy - 0.046), (cx + 0.02, cy - 0.046), (cx + 0.016, cy - 0.038), (cx - 0.016, cy - 0.038)], zf, _m("ink"))
+    soup = [(cx + 0.06 * math.cos(t), cy + 0.011 * math.sin(t)) for t in [math.tau * k / 24 for k in range(24)]]
+    _poly(P, "soup", soup, zf + 0.0008, _m("soup"))
+    _poly(P, "egg", [(cx - 0.03 + 0.012 * math.cos(t), cy + 0.004 + 0.007 * math.sin(t)) for t in [math.tau * k / 16 for k in range(16)]], zf + 0.0016, _m("cream"))
+    _poly(P, "yolk", [(cx - 0.03 + 0.005 * math.cos(t), cy + 0.004 + 0.003 * math.sin(t)) for t in [math.tau * k / 12 for k in range(12)]], zf + 0.0022, _m("warm"))
+    for k, (x0, x1) in enumerate(((0.005, 0.03), (0.012, 0.036), (0.019, 0.041), (0.026, 0.047))):   # 들어 올린 면 가닥
+        pts = []
+        for i in range(9):
+            v = i / 8; x = cx + x0 + (x1 - x0) * v + 0.003 * math.sin(v * 9 + k); y = cy + 0.004 + 0.062 * v
+            pts.append((x, y))
+        left = [(x - 0.0022, y) for x, y in pts]; right = [(x + 0.0022, y) for x, y in pts[::-1]]
+        _poly(P, f"noodle{k}", left + right, zf + 0.0012, _m("noodle"))
+    for k, dx in enumerate((0.0, 0.009)):                                                             # 젓가락
+        a = (cx + 0.02 + dx, cy + 0.07); b = (cx + 0.085 + dx, cy + 0.04)
+        _poly(P, f"chop{k}", [(a[0], a[1] + 0.002), (a[0], a[1] - 0.002), (b[0], b[1] - 0.0015), (b[0], b[1] + 0.0015)], zf + 0.0018, _m("cream"))
+    for k, x in enumerate((-0.045, -0.025, -0.005)):                                                  # 김
+        pts = [(cx + x + 0.004 * math.sin(i * 1.3), cy + 0.022 + i * 0.006) for i in range(7)]
+        _poly(P, f"steam{k}", [(px - 0.0015, py) for px, py in pts] + [(px + 0.0015, py) for px, py in pts[::-1]], zf + 0.0008, _m("cream"))
+    _poly(P, "chili", [(0.07, 0.022), (0.085, 0.028), (0.094, 0.02), (0.1, 0.004), (0.098, -0.008), (0.09, 0.006), (0.078, 0.016)], zf, _m("red"))
+    _poly(P, "chili_top", [(0.066, 0.02), (0.072, 0.03), (0.08, 0.03), (0.076, 0.022)], zf + 0.0006, _m("green"))
     # 비닐 이음매와 손잡이
     _part(P, "seal", (0.25, 0.012, 0.03), (0, 0.098, 0.0), _m("film"), 0.004, 2)
     _part(P, "handle", (0.08, 0.03, 0.006), (0, 0.112, 0.0), _m("film"), 0.008, 3)
     _part(P, "hole", (0.05, 0.012, 0.007), (0, 0.112, 0.0), _m("grey"), 0.005, 3)
-    for k, x in enumerate((-0.09, 0.0)):
-        _part(P, f"gl{k}", (0.005, 0.15, 0.001), (x, 0.0, 0.039), _m("film"), 0, rot=(0, 0, math.radians(28)))
     return _join(P, name)
 
 
@@ -133,15 +152,24 @@ def toy_box(name):
     _part(P, "box", (W, H, D), (0, 0, 0), _m("box"), 0.004, 2)
     _part(P, "frame", (0.2, 0.13, 0.004), (0.035, -0.02, D / 2), _m("cream"), 0.004, 2)
     _part(P, "win", (0.18, 0.11, 0.004), (0.035, -0.02, D / 2 + 0.001), _m("window"), 0.003, 2)
-    # 창 안의 블록 텐트와 나무
-    _part(P, "tent", None and 0 or (0.0, 0.0, 0.0), (0, 0, 0), _m("warm"), verts=[(-0.02, -0.068, D / 2 + 0.003), (0.09, -0.068, D / 2 + 0.003), (0.035, 0.02, D / 2 + 0.003)])
-    for k in range(4):
-        _part(P, f"st{k}", (0.012, 0.012, 0.004), (-0.012 + k * 0.03, -0.074, D / 2 + 0.004), _m("cream"), 0.002, 2)
-    _part(P, "tree", (0.0, 0.0, 0.0), (0, 0, 0), _m("green"), verts=[(0.075, -0.06, D / 2 + 0.003), (0.115, -0.06, D / 2 + 0.003), (0.095, 0.0, D / 2 + 0.003)])
+    # 11/28: 창 안 그림이 납작한 세모라 장난감으로 안 읽혔음 → 블록으로 조립한 자동차가 입체로 튀어나옴
+    z0 = D / 2 + 0.003; ox, oy = 0.035, -0.045
+    _part(P, "car_plate", (0.13, 0.01, 0.008), (ox, oy, z0 + 0.004), _m("red"), 0.0015, 2)
+    _part(P, "car_body", (0.12, 0.026, 0.012), (ox, oy + 0.018, z0 + 0.006), _m("red"), 0.0015, 2)
+    _part(P, "car_cab", (0.055, 0.03, 0.012), (ox - 0.01, oy + 0.046, z0 + 0.006), _m("cream"), 0.0015, 2)
+    _part(P, "car_glass", (0.04, 0.018, 0.002), (ox - 0.01, oy + 0.048, z0 + 0.0125), _m("window"), 0.001, 1)
+    for k, x in enumerate((-0.04, 0.04)):
+        _part(P, f"wheel{k}", (0.03, 0.03, 0.01), (ox + x, oy - 0.002, z0 + 0.008), _m("ink"), cyl=True)
+        _part(P, f"hub{k}", (0.012, 0.012, 0.003), (ox + x, oy - 0.002, z0 + 0.014), _m("grey"), cyl=True)
+    for k in range(4):                                                   # 위 블록 돌기
+        _part(P, f"cstud{k}", (0.009, 0.009, 0.006), (ox - 0.032 + k * 0.016, oy + 0.064, z0 + 0.006), _m("cream"), cyl=True, rot=(math.radians(90), 0, 0))
+    for k in range(2):
+        _part(P, f"bstud{k}", (0.009, 0.009, 0.006), (ox + 0.035 + k * 0.016, oy + 0.034, z0 + 0.006), _m("red"), cyl=True, rot=(math.radians(90), 0, 0))
     _part(P, "logo", (0.08, 0.045, 0.003), (-0.098, 0.066, D / 2 + 0.001), _m("red"), 0.008, 3)
-    _part(P, "logo2", (0.055, 0.008, 0.001), (-0.098, 0.066, D / 2 + 0.003), _m("cream"))
+    for k in range(3):                                                   # 로고 = 흰 돌기 3개 (글자 없음)
+        _part(P, f"logostud{k}", (0.012, 0.012, 0.004), (-0.118 + k * 0.02, 0.066, D / 2 + 0.004), _m("cream"), cyl=True)
     _part(P, "age", (0.03, 0.03, 0.003), (-0.115, -0.075, D / 2 + 0.001), _m("cream"), cyl=False, bevel=0.012, seg=4)
-    _part(P, "age2", (0.012, 0.006, 0.001), (-0.115, -0.075, D / 2 + 0.003), _m("ink"))
+    _part(P, "age2", (0.014, 0.01, 0.004), (-0.115, -0.075, D / 2 + 0.003), _m("red"), 0.001, 1)
     for k in range(4):
         _part(P, f"stud{k}", (0.016, 0.016, 0.006), (-0.12 + k * 0.024, 0.02, D / 2 + 0.003), _m("cream"), cyl=True)
     _part(P, "side", (0.005, H, D), (W / 2 - 0.0025 + 0.0005, 0, 0), _m("box_side"), 0.002, 2)
@@ -163,18 +191,50 @@ def sample_cup(name):
     return _join(P, name)
 
 
+def _wrap(P, name, pts, R, mat, lift=0.0004):
+    """2D 그림(가로 = 둘레 길이 u, 세로 = 높이 v)을 반지름 R 원통(축 +y, 앞 +z) 표면에 감아 붙인다."""
+    bm = bmesh.new()
+    vs = [bm.verts.new((u, v, 0)) for u, v in pts]
+    bm.faces.new(vs)
+    bmesh.ops.triangulate(bm, faces=list(bm.faces))
+    bmesh.ops.subdivide_edges(bm, edges=list(bm.edges), cuts=3, use_grid_fill=True)
+    r = R + lift
+    for v in bm.verts:
+        u, h = v.co.x, v.co.y; t = u / r
+        v.co = (r * math.sin(t), h, r * math.cos(t))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); me.materials.append(mat)
+    P.append(o)
+    return o
+
+
+def _circle(cx, cy, rx, ry, n=20):
+    return [(cx + rx * math.cos(math.tau * k / n), cy + ry * math.sin(math.tau * k / n)) for k in range(n)]
+
+
 def can(name):
-    """콜라보 캔 (세운 축 = +y): 몸통, 위 뚜껑·따개, 띠, 캐릭터 실루엣 (둥근 머리와 귀)."""
+    """콜라보 캔 (세운 축 = +y, 앞 = +z). 355ml 크기 (지름 6.6cm, 높이 12.2cm).
+    11/28: 원통 + 네모 두 개라 캔으로 안 보였음 → 어깨가 좁아지는 목, 테두리, 오목한 뚜껑과 따개 고리, 아래 모서리 깎임,
+    몸통에 감긴 그림: 위 · 아래 남색 띠, 가운데 크림색 고양이 얼굴(귀 · 눈 · 코), 옆으로 작은 발자국."""
     P = []
-    _part(P, "body", (0.066, 0.066, 0.122), (0, 0, 0), _m("warm"), cyl=True, rot=(math.radians(90), 0, 0))
-    _part(P, "neck", (0.058, 0.064, 0.01), (0, 0.065, 0), _m("grey"), cyl=True, rot=(math.radians(90), 0, 0))
-    _part(P, "lid", (0.054, 0.054, 0.003), (0, 0.071, 0), _m("grey"), cyl=True, rot=(math.radians(90), 0, 0))
-    _part(P, "tab", (0.014, 0.003, 0.022), (0.0, 0.073, 0.006), _m("cream"), 0.003, 2)
-    _part(P, "band", (0.0672, 0.0672, 0.018), (0, -0.045, 0), _m("navy"), cyl=True, rot=(math.radians(90), 0, 0))
-    _part(P, "head", (0.03, 0.026, 0.004), (0, 0.006, 0.033), _m("ink"), 0.012, 4)
+    R = 0.033; X90 = (math.radians(90), 0, 0)
+    _part(P, "body", (0.066, 0.066, 0.104), (0, -0.004, 0), _m("warm"), cyl=True, rot=X90)
+    # cyl + X90 회전: size[0] 반지름이 위(+y), size[1]이 아래
+    _part(P, "shoulder", (0.056, 0.066, 0.012), (0, 0.054, 0), _m("grey"), cyl=True, rot=X90)
+    _part(P, "rim", (0.057, 0.057, 0.004), (0, 0.0615, 0), _m("grey"), 0.0015, 2, cyl=True, rot=X90)
+    _part(P, "lid", (0.05, 0.05, 0.002), (0, 0.0605, 0), _m("cream"), cyl=True, rot=X90)
+    _part(P, "tabring", (0.014, 0.0025, 0.024), (0.0, 0.0625, 0.006), _m("grey"), 0.005, 3)
+    _part(P, "tabhole", (0.007, 0.003, 0.009), (0.0, 0.0628, 0.011), _m("ink"), 0.003, 2)
+    _part(P, "base", (0.066, 0.058, 0.008), (0, -0.06, 0), _m("grey"), cyl=True, rot=X90)
+    _part(P, "band_t", (0.0668, 0.0668, 0.016), (0, 0.04, 0), _m("navy"), cyl=True, rot=X90)
+    _part(P, "band_b", (0.0668, 0.0668, 0.012), (0, -0.05, 0), _m("navy"), cyl=True, rot=X90)
+    hy = -0.004
+    _wrap(P, "face", _circle(0, hy, 0.019, 0.016, 28), R + 0.0005, _m("cream"))
     for sx in (-1, 1):
-        _part(P, f"ear{sx}", (0.0, 0.0, 0.0), (0, 0, 0), _m("ink"), verts=[(0.006 * sx, 0.016, 0.0345), (0.016 * sx, 0.016, 0.0345), (0.013 * sx, 0.028, 0.0345)])
-    _part(P, "body2", (0.034, 0.024, 0.004), (0, -0.018, 0.033), _m("ink"), 0.012, 4)
+        _wrap(P, f"ear{sx}", [(0.006 * sx, hy + 0.01), (0.019 * sx, hy + 0.006), (0.016 * sx, hy + 0.025)][::sx], R + 0.0005, _m("cream"))
+        _wrap(P, f"eye{sx}", _circle(0.007 * sx, hy + 0.002, 0.0028, 0.0038, 12), R + 0.001, _m("ink"))
+        _wrap(P, f"paw{sx}", _circle(0.03 * sx, -0.032, 0.005, 0.0045, 12), R + 0.0005, _m("cream"))
+    _wrap(P, "nose", [(-0.0025, hy - 0.004), (0.0025, hy - 0.004), (0.0, hy - 0.0075)][::-1], R + 0.001, _m("red"))
     return _join(P, name)
 
 
@@ -203,6 +263,18 @@ def attach_held():
         o.parent = r; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Identity(4)
         o.visible_shadow = False; o.hide_render = True
     return list(pairs)
+
+
+def refresh_packages():
+    """PKG 메쉬를 새 디자인으로 다시 만들고, 예전 메쉬(…_old)를 쓰던 장면 물건을 모두 새 메쉬로 바꾼다 (11/28)."""
+    new = build_packages()
+    n = 0
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.data.name.endswith("_old") and o.data.name[:-4] in new:
+            o.data = new[o.data.name[:-4]]; n += 1
+    for me in [m for m in bpy.data.meshes if m.name.endswith("_old") and m.users == 0]:
+        bpy.data.meshes.remove(me)
+    return n
 
 
 def use_pkg(name, pkg, loc, rot, collection, hidden=True, parent=None):

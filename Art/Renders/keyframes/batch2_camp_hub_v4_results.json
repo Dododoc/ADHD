@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "source_document": "Art/Renders/keyframes/batch1_fix.md",
+  "source_section": "2차 1단계: 캠핑 허브 v4",
+  "mode": "built-in image_gen edit",
+  "status": "generated_pending_hub_review",
+  "output": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png",
+  "references": [
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v3.png",
+    "Art/Renders/keyframes/camp/C0-2_end.png",
+    "Art/Renders/conti/C0-2_end.png"
+  ],
+  "prompt": "Edit Image 1. Keep everything exactly as it is (camera, composition, colours, lighting, people, tent, tarp, string lights, fire, smoke, table, chairs, log pile, rendering style) and change only these three things, using Image 2 (grey 3D render of the same frame) for their exact shapes and positions and Image 3 (rough colour sketch) only for their colours:\n1. The round charcoal grill at the bottom centre: the grate is a ring rim with thin parallel bars and clear gaps between them, and glowing orange-red charcoal pieces are visible below the bars inside the black bowl. On the grate lie four long strips of pork belly (samgyeopsal), each with alternating lengthwise stripes of pink meat and white fat, slightly wavy. The resting metal tongs stay where they are.\n2. The chopping stump to the right of the fire bowl: a hatchet with a broad dark steel blade and a bright edge is stuck into the top of the stump, its light wooden handle angled up, clearly readable as an axe.\n3. The olive-green backpack at the lower left edge: a boxy backpack with a top flap, a front pocket with two buckles and a side bottle pocket, not a round egg shape.\nDo not add or remove anything else. Widescreen 16:9.\nOutput specification: high quality, widescreen 16:9, largest available native resolution.",
+  "review_notes": [
+    "석쇠가 가는 평행 봉과 사이 공간으로 바뀌었고 아래 주황·빨간 숯이 보임.",
+    "삼겹살 네 줄에 분홍 고기·흰 지방 줄무늬와 약한 물결 형태가 반영됨.",
+    "그루터기의 도끼날과 기울어진 나무 손잡이가 읽힘.",
+    "왼쪽 아래 배낭이 덮개·앞주머니·버클 두 개·측면 물병 주머니가 있는 각진 형태로 바뀜.",
+    "인물·밤 조명·텐트·타프·테이블·연기의 큰 구성은 유지됨. 세 수정 영역 외 픽셀 단위 일치는 보장되지 않음."
+  ],
+  "workflow_note": "문서의 '받으면 알려 주세요. 허브를 v4로 바꾸고 작업표를 다시 만든 뒤 2단계로 간다'에 따라 허브 생성 결과를 먼저 전달. 기존 허브 별칭·manifest·19장에는 쓰기 작업 없음.",
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1746546,
+  "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+}

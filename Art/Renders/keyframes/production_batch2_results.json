@@ -1,0 +1,939 @@
+{
+  "batch": "2차 2단계",
+  "requested": 19,
+  "created": "2026-11-27T18:44:25.170Z",
+  "baseline": {
+    "Art/Renders/keyframes/manifest.json": "b716c800e4d80789344e5a7e5b9622876154ea18b11159dda0dae2f5bbe5f99c",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f"
+  },
+  "frames": [
+    {
+      "scene": "mart",
+      "cut": "MA-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/MA-1_end.png",
+      "uses": [
+        "MA-1 end",
+        "M1-1 start",
+        "M1-1m start",
+        "M1-1mr end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "쇼케이스 앞으로 걸어감",
+      "no": "M05",
+      "save": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/MA-1_end.png",
+        "Art/Renders/conti/MA-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b1.png",
+      "backupSha256": "fa97103ef7763482c77bb6eb4f21f935c63a528b126f7714711c81b6332346e3",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e64737c1-66d8-4aed-b01e-06a798208db2.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nThe meat trays contain recognizable thick pork belly strips with alternating pale fat and deep red meat, and marbled pork neck pieces. Packaging labels are plain white with a small orange block; no diagonal rods or barcode patterns.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:46:08.472Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/MA-1_end.png",
+          "sha256": "1ebda90b463eda00d8ecd3286a571996812916fd1c78a09ccc786d63d5f93c62"
+        },
+        {
+          "path": "Art/Renders/conti/MA-1_end.png",
+          "sha256": "b0059896c338059097ea5db097ffeaf1e7035ac57b2628a0dc06bdd51b9d4ed5"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M5-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/M5-1_end.png",
+      "uses": [
+        "M5-1 end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "허브에서 오른쪽 안쪽 장난감 섬 앞까지 걸어감 (나도 모르게 끌려가듯)",
+      "no": "M10",
+      "save": "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M5-1_end.png",
+        "Art/Renders/conti/M5-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I stand in front of a toy display island: three rows of colourful toy boxes, each with a recessed clear window showing a toy inside (a white rabbit plush, a grey robot, a red toy car, a brick house with a tree); on top, a display of giant stacked toy bricks (red, blue, yellow, green, with round studs), a bin of plush animals and a grey plush cat with a red bow tie. Behind the island the store wall is a white pegboard toy wall with shelves of toy boxes, an orange band along the top and a string of small coloured triangle flags. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M10_M5-1_end_b1.png",
+      "backupSha256": "1b74b775078d5b6bafaac121a003f5ba1df6c4f33ce18853b4ade7e1dd59c73b",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e7a3268a-cb01-45a0-8424-b8bc13d7080a.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I stand in front of a toy display island: three rows of colourful toy boxes, each with a recessed clear window showing a toy inside (a white rabbit plush, a grey robot, a red toy car, a brick house with a tree); on top, a display of giant stacked toy bricks (red, blue, yellow, green, with round studs), a bin of plush animals and a grey plush cat with a red bow tie. Behind the island the store wall is a white pegboard toy wall with shelves of toy boxes, an orange band along the top and a string of small coloured triangle flags. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:49:03.390Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M5-1_end.png",
+          "sha256": "be5c4b631f0e45d5bbe9b090d48e3697a4fba56b3291953f0d211824c08a1fa4"
+        },
+        {
+          "path": "Art/Renders/conti/M5-1_end.png",
+          "sha256": "95dbd5bb50c34dcdc58f16577289dde3a84fe7755133fb1f6b4027aa73394d37"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M1-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/M1-1_end.png",
+      "uses": [
+        "M1-1 end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "쇼케이스 앞, 고기 두 구역",
+      "no": "M14",
+      "save": "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M1-1_end.png",
+        "Art/Renders/conti/M1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. Both lie in white trays under clear film with a small plain white label; no stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My left hand holds a pack of sliced pork belly and my right hand holds a pack of pork neck, side by side at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b1.png",
+      "backupSha256": "267cf90636974d76b88e3f3d15ca0025f616ffcf9712824e8950013a9bb4cdb2",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a37eb5b9-2f98-412a-b5f2-304bea61e62d.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. Both lie in white trays under clear film with a small plain white label; no stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My left hand holds a pack of sliced pork belly and my right hand holds a pack of pork neck, side by side at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\n\nImage 1 takes absolute priority for this END frame's close downward camera view and foreground held objects; do not copy Image 4's wider framing. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:47:24.458Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M1-1_end.png",
+          "sha256": "f70922df69c79d80ae33e1fe8055aa1b142af5c55d46092b0703a6f710b65c90"
+        },
+        {
+          "path": "Art/Renders/conti/M1-1_end.png",
+          "sha256": "0819bc2773ec34e92294c7b34ef87a9948228ec6bdedae1bc953c6666cce74da"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+          "sha256": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M5-2",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/mart/M5-2_start.png",
+      "uses": [
+        "M5-2 start"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)",
+      "no": "M25",
+      "save": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M5-2_start.png",
+        "Art/Renders/conti/M5-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view of toy boxes on a shelf: colourful boxes, each with a recessed clear window showing a 3D toy inside: a white rabbit plush, a grey robot, a red toy car, and a house built from bricks with a small tree. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M25_M5-2_start_b1.png",
+      "backupSha256": "5a376bb8f02f8f9828686c874ccd6bcbf33f344f44df6b444506244cc3830c1f",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8c589dbb-e010-433a-b2c0-45f789d9993f.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view of toy boxes on a shelf: colourful boxes, each with a recessed clear window showing a 3D toy inside: a white rabbit plush, a grey robot, a red toy car, and a house built from bricks with a small tree. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:49:03.412Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M5-2_start.png",
+          "sha256": "44a73b9c85d9b250dba7825075d5be3adfce33fb598ed132d6a9f5b14a524f47"
+        },
+        {
+          "path": "Art/Renders/conti/M5-2_start.png",
+          "sha256": "8542e5954c0c84a7b1cad57d6668310c877b299d9dfa6ccc8026cd7199ecd1c9"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M5-2",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/M5-2_end.png",
+      "uses": [
+        "M5-2 end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)",
+      "no": "M26",
+      "save": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M5-2_end.png",
+        "Art/Renders/conti/M5-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view of toy boxes on a shelf: colourful boxes, each with a recessed clear window showing a 3D toy inside: a white rabbit plush, a grey robot, a red toy car, and a house built from bricks with a small tree. The box in my hands has a window showing a red toy car built from bricks, with round studs on top. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands hold a toy block box at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M26_M5-2_end_b1.png",
+      "backupSha256": "89d13803494e611f3f40d305b21c29193f15d346f3d2481ef6d9f9cefaf71d54",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-ad774420-9cf5-4a9f-aa58-838f70bffdf8.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view of toy boxes on a shelf: colourful boxes, each with a recessed clear window showing a 3D toy inside: a white rabbit plush, a grey robot, a red toy car, and a house built from bricks with a small tree. The box in my hands has a window showing a red toy car built from bricks, with round studs on top. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands hold a toy block box at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 takes absolute priority for camera position, object placement and frame cropping. The large box is held in front of the body and cropped by the bottom edge; its recessed window contains an actual red assembled brick car with studs and wheels, not flat printed art.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:50:50.179Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M5-2_end.png",
+          "sha256": "4dae6bcec5efee4ac8d45420154a7ec48098b273010bc5390b95bbf671b17902"
+        },
+        {
+          "path": "Art/Renders/conti/M5-2_end.png",
+          "sha256": "ef9d8edaeddbd99dc73e49611d97080f4aeed53989c43a899cd0d87aa0f7e3a6"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+          "sha256": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M6-2",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/mart/M6-2_start.png",
+      "uses": [
+        "M6-2 start"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "냉장고 속 캔 (천천히 다가감)",
+      "no": "M29",
+      "save": "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M6-2_start.png",
+        "Art/Renders/conti/M6-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a brightly lit drink fridge: a white LED-lit back wall and shelves with rows of dark cans behind thin shelf rails. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M29_M6-2_start_b1.png",
+      "backupSha256": "58aea39be35db594ff05ac8ee233d764873ace79a9070450725479c90ce2664b",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2e1b7e18-7d1b-48dc-a6fd-7d4308767496.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "9e873c6fc5d90116310082f18d8063e64c597e8e86fc01c86cedbb7b2b8f580b",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a brightly lit drink fridge: a white LED-lit back wall and shelves with rows of dark cans behind thin shelf rails. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nThe cans are recognizable 355 ml drink cans with narrowed shoulders, silver rim and lid, a navy band and a simple wraparound cat face graphic (ears, eyes, nose, paws). The refrigerator has cool white LED strips beneath its shelves. Keep the exact framing and rows from Image 1. The centre cans on the middle shelf have orange bodies, while the surrounding cans are dark navy, as in Image 2.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:46:08.495Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M6-2_start.png",
+          "sha256": "f8faf3238a46980bc55a29b2c5349ec50bcb2ee3f0c50759d15201051a855e71"
+        },
+        {
+          "path": "Art/Renders/conti/M6-2_start.png",
+          "sha256": "50e6f23ad91bbdef16484d0070576ad85ed87f95c4fbdd2c2c4c324e967dd6b1"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "M6-2",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/M6-2_end.png",
+      "uses": [
+        "M6-2 end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "냉장고 속 캔 (천천히 다가감)",
+      "no": "M30",
+      "save": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M6-2_end.png",
+        "Art/Renders/conti/M6-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a brightly lit drink fridge: a white LED-lit back wall and shelves with rows of dark cans behind thin shelf rails. The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a drink can at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M30_M6-2_end_b1.png",
+      "backupSha256": "e0dec04c4ffc4939133550cf167c30e3c986b076d11c9a466a8f4117e844fa7a",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-3fbb5445-fe72-43eb-a321-430e778ce287.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "89281d68b5ad790f68beee0c7bb0967133b0dc59946d4ef9215033e9513efa0a",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a brightly lit drink fridge: a white LED-lit back wall and shelves with rows of dark cans behind thin shelf rails. The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a drink can at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nUse the same 355 ml cat-design cans and cool white under-shelf LED lighting as the newly finished Image 4. Respect Image 1 for camera and hand placement.\nImage 1 takes absolute priority for this END frame's close downward camera view and foreground held objects; do not copy Image 4's wider framing. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:47:24.493Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M6-2_end.png",
+          "sha256": "d763e57a1b22e36f24d34ee6b96fb306aa8ddd23a6eafd10f7c5c9314648f428"
+        },
+        {
+          "path": "Art/Renders/conti/M6-2_end.png",
+          "sha256": "3fe0dca7081ae91e9569dc5c985a10e3496cc37c0b502bd073852436508cd5ac"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png",
+          "sha256": "9e873c6fc5d90116310082f18d8063e64c597e8e86fc01c86cedbb7b2b8f580b"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "K1-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/K1-1_end.png",
+      "uses": [
+        "K1-1 end",
+        "K2-1 start"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "계산대로 급하게",
+      "no": "M32",
+      "save": "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/K1-1_end.png",
+        "Art/Renders/conti/K1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. I have pushed my cart into a checkout lane: the counter with its black conveyor belt runs along my left, a small rack of gum and candy stands at its near end, a tall pole with a lit sign box rises beside it, the cashier stands behind the register further along, and the next lanes are visible on the right; tall bright entrance windows fill the back wall. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M32_K1-1_end_b1.png",
+      "backupSha256": "4b3faa56e947286be1c72dcdc2336580f1721ca958791627856c5730b7eb5388",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7606ad0c-e6f0-4373-a16d-4879ef37f27c.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. I have pushed my cart into a checkout lane: the counter with its black conveyor belt runs along my left, a small rack of gum and candy stands at its near end, a tall pole with a lit sign box rises beside it, the cashier stands behind the register further along, and the next lanes are visible on the right; tall bright entrance windows fill the back wall. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 takes absolute priority for camera position, object placement and frame cropping. This view is inside the customer checkout aisle. The long conveyor is on the LEFT of my cart, cashier at the far end. Do not reuse the distant front-facing row of checkouts from Image 4.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:50:50.202Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/K1-1_end.png",
+          "sha256": "2fc63dcdf4193ce1c76801176c3df532d152cfa77f7ffb499de02111bf6b2402"
+        },
+        {
+          "path": "Art/Renders/conti/K1-1_end.png",
+          "sha256": "69cf2649c084f3a8739c84991bc1bc4c5590dcbed991f2eaf15bdb2b1dbc7357"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png",
+          "sha256": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a"
+        }
+      ]
+    },
+    {
+      "scene": "mart",
+      "cut": "K2-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/mart/K2-1_end.png",
+      "uses": [
+        "K2-1 end"
+      ],
+      "light": "mart",
+      "kind": "video",
+      "title": "계산대 앞에서 카트 안을 내려다봄",
+      "no": "M36",
+      "save": "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/K2-1_end.png",
+        "Art/Renders/conti/K2-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking down at my wire shopping cart standing at the checkout: the red bar is its handle, and it holds only a few groceries. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/mart/styled/M36_K2-1_end_b1.png",
+      "backupSha256": "1e0a6674c90889a35b6e94b04228120d995893fe15b4d4dfe0c6e45b94651425",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-47c40b4a-b357-4887-8836-6b48195efb68.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking down at my wire shopping cart standing at the checkout: the red bar is its handle, and it holds only a few groceries. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 has a steep downward view: a full cart basket centred beside the candy rack on the left. Preserve that composition. The cashier and windows are out of frame. No hands.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:52:33.737Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/K2-1_end.png",
+          "sha256": "77a8fbbd45b21b217c408e50739fd94ccbbb55f2df8372419712d182ceffc965"
+        },
+        {
+          "path": "Art/Renders/conti/K2-1_end.png",
+          "sha256": "9020315aec08793168beb25fe455371e82297879e87d2f43fd8a2ef5cdfe05d5"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png",
+          "sha256": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "O-3",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/O-3_start.png",
+      "uses": [
+        "O-3 start",
+        "O-3 end"
+      ],
+      "light": "day",
+      "kind": "phone",
+      "title": "차 안. 아침 약 알림을 넘기고 메모를 적음",
+      "no": "C02",
+      "save": "Art/Renders/keyframes/camp/styled/C02_O-3_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/O-3_start.png",
+        "Art/Renders/conti/O-3_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I am in the passenger seat of a parked car in the morning, looking down at the phone in my hand; the dark shapes around it are the dashboard, the seat and my lap. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is a clear morning in daylight: soft natural light, pale greys and off-white, a warm cream on sunlit walls, and slate-blue shadows with clear shapes. The inside of the car, where it is visible, is dark navy and charcoal. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C02_O-3_start_b1.png",
+      "backupSha256": "3f2eb7baff4576fb6d97b306a96fea349a28cd275ee0d577230f3acca0666e7f",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0355d115-2a99-4c8a-834f-1e343cf6cd11.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I am in the passenger seat of a parked car in the morning, looking down at the phone in my hand; the dark shapes around it are the dashboard, the seat and my lap. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is a clear morning in daylight: soft natural light, pale greys and off-white, a warm cream on sunlit walls, and slate-blue shadows with clear shapes. The inside of the car, where it is visible, is dark navy and charcoal. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Widescreen 16:9, like a film still.\nThe phone is the very large vertical rectangle at the centre of Image 1, extending to the bottom edge. Render its screen evenly dark and blank. My RIGHT wrist enters from the LOWER RIGHT, with the thumb along the phone's right edge. Preserve the new seated lap and leg geometry around the phone from Image 1; do not widen the shot or show a steering wheel.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:52:33.758Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/O-3_start.png",
+          "sha256": "db65dfe68d503c9dead51622dc6c1cee5c5040883bef8d29bd0c9e6cb5a082fc"
+        },
+        {
+          "path": "Art/Renders/conti/O-3_start.png",
+          "sha256": "dc7ad389bc8bc39d1f2de8f0815cac6ee70c9f00cbefb7a0c953718c2048879a"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "K3-2",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/K3-2_start.png",
+      "uses": [
+        "K3-2 start"
+      ],
+      "light": "dusk",
+      "kind": "video",
+      "title": "무릎 위 장바구니 → 창밖 (하늘이 노을에서 밤으로)",
+      "no": "C05",
+      "save": "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/K3-2_start.png",
+        "Art/Renders/conti/K3-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I am in the passenger seat of a car at dusk, looking down at my lap: a cream canvas shopping tote with two loop handles sits on my thighs, a bunch of lettuce and a white tray of pink meat stick out of it; my thighs and knees in jeans show below it, the dark dashboard is across the top and the car door is on the right. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is dusk, seen from inside a car: the car interior is deep navy and charcoal, almost a silhouette, and the sky outside fades from dusty rose down to orange at the horizon, with trees as flat dark silhouettes. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C05_K3-2_start_b1.png",
+      "backupSha256": "d4036a31606c74dd18587865b5e68a31caf78db31734e1b65542d57e80b24f6d",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-4f16526b-e934-495c-bcb3-98985ef5f674.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I am in the passenger seat of a car at dusk, looking down at my lap: a cream canvas shopping tote with two loop handles sits on my thighs, a bunch of lettuce and a white tray of pink meat stick out of it; my thighs and knees in jeans show below it, the dark dashboard is across the top and the car door is on the right. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is dusk, seen from inside a car: the car interior is deep navy and charcoal, almost a silhouette, and the sky outside fades from dusty rose down to orange at the horizon, with trees as flat dark silhouettes. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Widescreen 16:9, like a film still.\nThe explicit clothed lap description takes priority: show the jeans-covered thighs and knees beneath the tote exactly where Image 1 places them. No hands or exposed skin. Preserve Image 1's camera and crop.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:54:53.990Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/K3-2_start.png",
+          "sha256": "55d0707776029fa4f0dd223d962a1ced8c295aa840206256cb50ff266e2f811d"
+        },
+        {
+          "path": "Art/Renders/conti/K3-2_start.png",
+          "sha256": "5df0c18318ad9bea241aeb0efcdadd5ea0e0a6bb218022a8d0472885847e18a6"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "K3-2",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/K3-2_end.png",
+      "uses": [
+        "K3-2 end"
+      ],
+      "light": "dusk",
+      "kind": "video",
+      "title": "무릎 위 장바구니 → 창밖 (하늘이 노을에서 밤으로)",
+      "no": "C06",
+      "save": "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/K3-2_end.png",
+        "Art/Renders/conti/K3-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking out of the car side window: a sunset sky behind black pine tree silhouettes; the dark vertical bar is the window pillar. No side mirror is visible. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is dusk, seen from inside a car: the car interior is deep navy and charcoal, almost a silhouette, and the sky outside fades from dusty rose down to orange at the horizon, with trees as flat dark silhouettes. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C06_K3-2_end_b1.png",
+      "backupSha256": "d03ed7aaa3e450363776b44b113b67578d800db7d4709af91619957e92b17cf8",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8b712ef7-0697-47f6-ab1f-90b3e85a0c45.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking out of the car side window: a sunset sky behind black pine tree silhouettes; the dark vertical bar is the window pillar. No side mirror is visible. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is dusk, seen from inside a car: the car interior is deep navy and charcoal, almost a silhouette, and the sky outside fades from dusty rose down to orange at the horizon, with trees as flat dark silhouettes. Muted, slightly desaturated colours. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame from another scene of the same film: match only its rendering style (low-poly shapes, broad colour blocks, the way hands are drawn), not its lighting, colours or objects. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 takes priority for this END frame: look outward through the side window at sunset and pine silhouettes. No shopping bag, lap, hands or phone in this view. No side mirror or bright white orb at the left.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:57:09.767Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/K3-2_end.png",
+          "sha256": "d5185d86b5e4b1247d56939b1a5847cca659f28cac1ed22c02ffbd9d1cd51c1a"
+        },
+        {
+          "path": "Art/Renders/conti/K3-2_end.png",
+          "sha256": "0ea0424e4449c2375f34738e82d763ae064f6249b3e7b49587198cbeb3397b84"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png",
+          "sha256": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "K4-1",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/K4-1_start.png",
+      "uses": [
+        "K4-1 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "입구 팻말을 지나 사이트로 걸어 들어감",
+      "no": "C07",
+      "save": "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/K4-1_start.png",
+        "Art/Renders/conti/K4-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Arriving at a campsite on foot at night: a rustic wooden entrance sign made of three horizontal planks under a small gabled roof on two round log posts, with simple raised cream pictograms of a tent, a pine tree, a campfire and an arrow (no letters), and a small lamp hanging at its right; behind it tents, string lights and a campfire. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "backup": "Art/Renders/keyframes/camp/styled/C07_K4-1_start_b1.png",
+      "backupSha256": "387c5a1cc166878cbd411409d63609edfbd965c8040d60cf9554c6dc2cf54c9b",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-90f4c19f-bf69-4d90-8646-9d1f547fad54.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Arriving at a campsite on foot at night: a rustic wooden entrance sign made of three horizontal planks under a small gabled roof on two round log posts, with simple raised cream pictograms of a tent, a pine tree, a campfire and an arrow (no letters), and a small lamp hanging at its right; behind it tents, string lights and a campfire. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nThe entrance sign remains large at the LEFT foreground exactly as Image 1, with its roof, three planks, round posts and cream relief pictograms. Preserve the distant campsite arrangement, foreground rear-facing chair backs, and night darkness.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:54:54.018Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/K4-1_start.png",
+          "sha256": "e44de6bfa331abfa279d29c6fa481f4c675eba7a88a385dd9d2978046fd9618d"
+        },
+        {
+          "path": "Art/Renders/conti/K4-1_start.png",
+          "sha256": "6a182f3a24e8e9b1e6f4fb4975233dd1954d7c70b5c6df1ccbd55e0a413e479c"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "K4-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/K4-1_end.png",
+      "uses": [
+        "K4-1 end",
+        "K4-2 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "입구 팻말을 지나 사이트로 걸어 들어감",
+      "no": "C08",
+      "save": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/K4-1_end.png",
+        "Art/Renders/conti/K4-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Arriving at a campsite on foot at night: a rustic wooden entrance sign made of three horizontal planks under a small gabled roof on two round log posts, with simple raised cream pictograms of a tent, a pine tree, a campfire and an arrow (no letters), and a small lamp hanging at its right; behind it tents, string lights and a campfire. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "backup": "Art/Renders/keyframes/camp/styled/C08_K4-1_end_b1.png",
+      "backupSha256": "c30e68bf869230afea579c568b59b0c0a03ecbabd8213092ea3397023cd493d5",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-23c9f781-da35-4666-91d3-9eae5377280b.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Arriving at a campsite on foot at night: a rustic wooden entrance sign made of three horizontal planks under a small gabled roof on two round log posts, with simple raised cream pictograms of a tent, a pine tree, a campfire and an arrow (no letters), and a small lamp hanging at its right; behind it tents, string lights and a campfire. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nFor this END frame the camera has walked INSIDE the campsite: Image 1 is authoritative and the entrance sign is now OUT OF FRAME. Do not draw a sign. TWO large rear-facing chair backs occupy the lower centre and lower right, the cooler is lower left, the table and grill are in the middle distance, the people and tent are at the left, fire bowl and logs on the right. Do not copy the closer grill composition of Image 3 or the entrance framing of Image 4. Match Image 3's updated parallel grill bars with visible coals, striped pork belly, axe and boxy backpack only where visible.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:57:09.813Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/K4-1_end.png",
+          "sha256": "b2883a51ad79e9e3a7e4d4ddbe632f2c4ada0ab43aee438a9c41da8219317957"
+        },
+        {
+          "path": "Art/Renders/conti/K4-1_end.png",
+          "sha256": "9445033c6c96e2ef40d3f94ae7075d5d4ac0e6bc5b9a7ade43e9a836c612b4c2"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+          "sha256": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "K4-2",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/K4-2_end.png",
+      "uses": [
+        "K4-2 end",
+        "C0-1 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "앉으며 건너편 친구 자리를 봄",
+      "no": "C09",
+      "save": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/K4-2_end.png",
+        "Art/Renders/conti/K4-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C09_K4-2_end_b1.png",
+      "backupSha256": "82780a0bb9fde007d186e2486f36d918807fcb3ef5529aef1e77a7dc419c2198",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7615d3de-1d48-4436-a559-1e3fe8fc90d0.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nCamera and cropping strictly follow Image 1: a closer seated view forward toward the table, people on left, fire and axe on right, with the grill cropped across the bottom right. The two large rear-facing foreground chair backs from Image 4 are no longer in frame. No entrance sign. The grill has thin parallel metal bars, clear gaps showing glowing charcoal, and four wavy pork belly strips with lengthwise meat and fat bands, matching the updated Image 3.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:59:47.689Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/K4-2_end.png",
+          "sha256": "419cd493de2f3be175c7073c527882ff40e106b629ca9d374a4d80bf5dff8aae"
+        },
+        {
+          "path": "Art/Renders/conti/K4-2_end.png",
+          "sha256": "08df13b1fcda1688a4ad20778c2e4936997a6bf445a0f2d824f03488833356e9"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+          "sha256": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C0-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C0-1_end.png",
+      "uses": [
+        "C0-1 end",
+        "C0-2 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "건너편 자리 → 그릴",
+      "no": "C10",
+      "save": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C0-1_end.png",
+        "Art/Renders/conti/C0-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The grill is a round charcoal grill with a ring rim and a grate of thin bars; glowing charcoal is visible between the bars, and long strips of pork belly with pink meat and white fat stripes lie across the grate. My right hand comes in from the right edge holding long metal tongs whose tips touch the meat. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds metal grill tongs over the grill. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C10_C0-1_end_b1.png",
+      "backupSha256": "cae97997a1ffcb09080cb6e79822b053a9806659a33dc04a9678c0f12ac092fa",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-9f88c7ce-baa9-4cfb-b338-f798acc1a0f3.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The grill is a round charcoal grill with a ring rim and a grate of thin bars; glowing charcoal is visible between the bars, and long strips of pork belly with pink meat and white fat stripes lie across the grate. My right hand comes in from the right edge holding long metal tongs whose tips touch the meat. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds metal grill tongs over the grill. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 takes absolute priority: steep downward view of a full round grill centred in the lower middle, table behind it at left, fire and logs behind it at right, people's heads cropped off at top. My RIGHT hand and grey sleeve enter from the RIGHT EDGE and visibly grip the dark rubber handle of one 41 cm V-shaped metal tongs, whose two tips touch one meat strip. There is only ONE pair of tongs, held in the hand, none resting separately on the rim. Clear gaps between the thin parallel grate bars reveal orange-red and black charcoal. Four wavy striped pork belly strips. Do not copy Image 4's forward-facing wide shot.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T19:02:08.539Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C0-1_end.png",
+          "sha256": "805904f8e4cf5b5e4ade6d3006e5bd6b3c784b4fd35f54e20d174200c7712b33"
+        },
+        {
+          "path": "Art/Renders/conti/C0-1_end.png",
+          "sha256": "61d93a78f1c25b1a4c0aa3d88b5fb281f196386341603002dd831c8d34aa181c"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+          "sha256": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C1-1",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/C1-1_start.png",
+      "uses": [
+        "C1-1 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "그릴 너머 → 화로대 불꽃 (꼬리 생각: 따뜻하다)",
+      "no": "C12",
+      "save": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C1-1_start.png",
+        "Art/Renders/conti/C1-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C12_C1-1_start_b1.png",
+      "backupSha256": "e5344be79da9083c51be519c2a7b72321213d75c7962a67d47ad353f2d06e431",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0cd01773-4ac4-4d9f-8683-52005109e81c.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nCamera and cropping strictly follow Image 1: the fire bowl and stump with axe are centre-right, stacked logs at right, dishes at lower left, and the foreground grill is partially cropped by the bottom edge. The axe has a broad dark steel blade with a bright cutting edge embedded in the stump, light wood handle angled up-right. Keep the updated parallel grill bars, glowing coals and striped pork belly of Image 3 where visible.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T18:59:47.711Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C1-1_start.png",
+          "sha256": "f0dd27f0191696fdf8dddb3e3fe6c692da7e0d4003ecbcbc13073164e43a034e"
+        },
+        {
+          "path": "Art/Renders/conti/C1-1_start.png",
+          "sha256": "48669ee7dadbb2808afbad408e56dae12ce832c1f217f8be8a8baa9c9a3caa3d"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C1-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C1-1_end.png",
+      "uses": [
+        "C1-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "그릴 너머 → 화로대 불꽃 (꼬리 생각: 따뜻하다)",
+      "no": "C13",
+      "save": "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C1-1_end.png",
+        "Art/Renders/conti/C1-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C13_C1-1_end_b1.png",
+      "backupSha256": "6abb0d42f04d403ba48bb6438f8318a5e2e89efe676637e878f73eb49311ca23",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8052df37-bb1f-4f5c-ac0f-cba9c7d01d15.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nFor this END frame, use Image 1's close framing: the fire bowl is large at lower centre, chair at left, axe embedded in stump centre-right, logs cropped by the right edge. The table, dishes and foreground food grill are entirely OUT OF FRAME. Do not copy Image 4's wider framing. Match the axe's broad dark blade, bright edge, and upward angled wooden handle to Image 4.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T19:02:08.562Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C1-1_end.png",
+          "sha256": "93cdce0ce4dcd3b52180cb38403318aa502b98815560174c640f6f80ad8dfcec"
+        },
+        {
+          "path": "Art/Renders/conti/C1-1_end.png",
+          "sha256": "a694dce2e72755e4abffedf626529648fa14af6f78e4cbe4284978245b637ad5"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+          "sha256": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "T-2",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/T-2_end.png",
+      "uses": [
+        "T-2 end"
+      ],
+      "light": "camp",
+      "kind": "insert",
+      "title": "탄 고기 근접",
+      "no": "C30",
+      "save": "Art/Renders/keyframes/camp/styled/C30_T-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-2_end.png",
+        "Art/Renders/conti/T-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view of the grill: long strips of pork belly burnt dark brown and black lie across the thin grate bars, glowing charcoal visible between the bars; my right hand holds tongs from the right. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds metal grill tongs over the grill. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": true,
+      "backup": "Art/Renders/keyframes/camp/styled/C30_T-2_end_b1.png",
+      "backupSha256": "c67a9849cdd2170d6f1d5d5194057c4cc0c12d9c086419879e765002fb5340ff",
+      "status": "generated",
+      "generatedSource": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-95e45b10-0c7d-4f26-9c40-55449cc4da18.png",
+      "width": 1672,
+      "height": 941,
+      "sha256": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view of the grill: long strips of pork belly burnt dark brown and black lie across the thin grate bars, glowing charcoal visible between the bars; my right hand holds tongs from the right. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds metal grill tongs over the grill. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nImage 1 is authoritative for the extreme close-up: the round grill occupies almost the entire frame, table dishes cropped along the top. Four wavy strips of pork belly are now heavily burnt DARK BROWN and BLACK with faint darker fat bands, not pink raw meat. Glowing charcoal is visible through clear gaps between thin parallel metal grate bars. My RIGHT hand enters from the RIGHT EDGE and visibly grips the dark rubber end of one long V-shaped metal tongs whose two tips touch the meat at upper right. No extra resting tongs. Keep the close crop instead of copying the hub's wide view.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "notes": [],
+      "generatedAt": "2026-11-27T19:03:55.214Z",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-2_end.png",
+          "sha256": "9579c8e681b95efdd63fcbf3848ecd97e5cbe55b242909b30420e2fd3a2d3066"
+        },
+        {
+          "path": "Art/Renders/conti/T-2_end.png",
+          "sha256": "51bae0cfa4aeeafe0a8ea1a911faef25e564fde3ab9fc2a786aa61f244f0ff0a"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "outputs": 19,
+    "backups": 19,
+    "unchanged": 8,
+    "references": 67,
+    "checkedAt": "2026-11-27T19:03:55.987Z"
+  },
+  "resolutionNote": "Native tool output is 1672×941 for all 19 images despite requesting 2560×1440. Files are unscaled.",
+  "visualReview": "Reviewed every generated frame against the current grey render on generation. These are review candidates; final art approval remains with the user."
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "source_document": "Art/Renders/keyframes/style_test_v4.md",
+  "source_section": "캠핑 허브 v3: 민수 자세와 옆 사이트 가족",
+  "mode": "built-in image_gen edit",
+  "status": "pending_user_review",
+  "output": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v3.png",
+  "references": [
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v2.png",
+    "Art/Renders/keyframes/camp/C0-2_end.png",
+    "Art/Renders/conti/C0-2_end.png"
+  ],
+  "reference_roles": [
+    "edit target: preserve camp v2 lighting, colors, low-poly style and unchanged objects",
+    "updated geometry: rummaging pose, open box and background family positions",
+    "updated color sketch: clothing colors"
+  ],
+  "prompt": "Recreate image 1 exactly: the same low-poly 3D rendering style, the same camera, the same night lighting, colours and every object at our campsite. Change only two things, following the grey render (image 2) for their exact position, size and pose. First, the man in the blue-grey shirt at the far left, standing at the small prep table in front of the glowing tent: he is no longer standing upright. He now leans forward over the table with his back and head bowed, looking down into an open olive-green box that sits on top of the prep table, and both of his hands are inside the box, rummaging through it as if he is searching for something. The box has two cardboard flaps standing up from its long edges. The lower shelf of the prep table now holds only a small cutting board. Second, the neighbouring campsites in the background are no longer empty: add other campers there as small figures seen from behind or from the side, exactly where image 2 shows them. Behind the firewood stack, next to the man in the blue shirt, stand a woman in a muted green top and a small girl in a muted red top. Further away on the right, at the next campsite with its small lantern, stand a mother, a father and a small boy. They are dim, quiet silhouettes lit only softly by their own lanterns and by the glow of their tents, with no facial features, and they must stay small and in the background so the campfire and our table remain the focus. Use image 3 only to know the colours of their clothes. Do not change anything else in image 1: not the grill, the meat, the table, the woman in the green top under the tarp, the chairs, the fire, the smoke or the string lights. No readable text. Widescreen 16:9.\nOutput specification: high-quality widescreen 16:9; use the largest available native resolution.",
+  "candidate": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v3_candidate01.png",
+  "refinement": {
+    "reason": "first output omitted the small boy of the distant family",
+    "references": [
+      "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v3_candidate01.png",
+      "Art/Renders/keyframes/camp/C0-2_end.png",
+      "Art/Renders/conti/C0-2_end.png"
+    ],
+    "prompt": "Edit image 1 with exactly one small addition. Preserve this image's existing camera, framing, low-poly faceted 3D style, lighting, colors, every existing person and every object, including the man rummaging in the open olive-green box at the far left, the table, grill, fire, smoke, chairs, and string lights. At the distant campsite in the far-right background there are a mother and a father standing beside the small glowing lantern in front of the glowing tent. Add their young SON as a third family member, a small boy seen from behind or side with no facial features, next to these two distant adults and their lantern. The boy is only about half the height of those two adults, wearing muted dark blue-grey clothing and dimly lit by that same small lantern. He stays clearly in that distant background, not at our fire or foreground table. Image 2 is the geometry reference and image 3 is the color sketch; use these only as placement context. Do not change the closer background family: the woman in green and the girl in red standing just left of the man in blue remain exactly as they are. Make the added boy clearly countable as the third person of the far-right family, without covering either adult. Nothing else changes. No text. High-quality widescreen 16:9, largest available native resolution."
+  },
+  "review_notes": [
+    "민수가 조리대 위 올리브색 열린 상자에 상체를 숙이고 손을 넣은 자세를 확인. 아래 선반에 작은 도마가 있음.",
+    "가까운 배경에 초록 윗옷 여자 어른과 빨간 윗옷 여자아이, 먼 오른쪽에 부모 두 명과 작은 남자아이가 추가됨.",
+    "전체 야간 조명과 주요 소품 배치는 대체로 유지. 좌표·형태의 정확한 일치는 사용자 최종 점검 필요.",
+    "공용 허브 파일로의 복사 및 HUB_LOCKED 변경은 검토 후 단계로 남겨 둠."
+  ],
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1697113
+}

@@ -25,9 +25,9 @@ for sc in ("mart", "camp"):
         c["_scene"] = sc
         CUTS[c["id"]] = c
 
-# 고정한 허브(스타일 기준). 값 = 시험에서 고른 원본 파일. 저장 이름(Mxx_/Cxx_)으로 복사해 두고 다시 만들지 않는다.
-HUB_LOCKED = {"mart": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v8.png",
-              "camp": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v2.png"}
+# 고정한 허브(스타일 기준). 값 = 시험에서 고른 원본 파일.
+HUB_LOCKED = {"mart": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png",   # v8에서 정육 코너 조명만 낮춤 (Tools/dim_butcher_lamps.py)
+              "camp": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png"}   # v3(민수 자세 · 옆 사이트 가족) + 11/28 물체 점검 (석쇠 · 숯 · 삼겹살, 도끼, 배낭)
 STYLE_TXT = ("Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, "
              "each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, "
              "no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels.")
@@ -35,7 +35,7 @@ LIGHTING = {
     "mart": ("It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be "
              "blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp "
              "slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with "
-             "bright white light strips, and wherever the butcher counter is visible it is washed in strong amber light from its hanging lamps. "
+             "bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. "
              "Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue "
              "and off-white."),
     "camp": ("It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources "
@@ -67,39 +67,46 @@ CART_SHAPE = ("The shopping cart is a wire basket seen from behind, the way the 
 HINT = {
     "O-3": "I am in the passenger seat of a parked car in the morning, looking down at the phone in my hand; the dark shapes around it are the dashboard, the seat and my lap.",
     "O-4": "Seen from the car seat, leaning toward the side window: a supermarket parking lot in daylight with a concrete wall, a white parking line on the asphalt, and one small dark-grey cat sitting on the ground.",
-    "K3-2 start": "I am in the passenger seat of a car at dusk, looking down at a white shopping bag on my lap; lettuce and a pack of meat stick out of the bag, and my legs in jeans are below it.",
-    "K3-2 end": "Looking out of the car side window: a sunset sky behind black pine tree silhouettes; the dark vertical bar is the window pillar.",
-    "K4-1": "Arriving at a campsite on foot at night: a wooden entrance sign with a simple tent symbol and plain bars instead of letters, and behind it tents, string lights and a campfire.",
+    "K3-2 start": "I am in the passenger seat of a car at dusk, looking down at my lap: a cream canvas shopping tote with two loop handles sits on my thighs, a bunch of lettuce and a white tray of pink meat stick out of it; my thighs and knees in jeans show below it, the dark dashboard is across the top and the car door is on the right.",
+    "K3-2 end": "Looking out of the car side window: a sunset sky behind black pine tree silhouettes; the dark vertical bar is the window pillar. No side mirror is visible.",
+    "K4-1": "Arriving at a campsite on foot at night: a rustic wooden entrance sign made of three horizontal planks under a small gabled roof on two round log posts, with simple raised cream pictograms of a tent, a pine tree, a campfire and an arrow (no letters), and a small lamp hanging at its right; behind it tents, string lights and a campfire.",
     "MA-3": "The sign on the pole is a sale sign with an orange starburst. The big block at the lower right is a pallet stack of white cartons with orange labels, seen from close up.",
     "M6-1 start": "The sign on the pole is a sale sign with an orange starburst. The big block at the lower right is a pallet stack of white cartons with orange labels, seen from close up.",
-    "M6-1 end": "In the distance a shopper stands in front of a tall drink fridge full of dark cans; beside the fridge a small stand displays one orange cooler bag. The pale blocks at the lower left are the white cartons of the pallet stack.",
-    "M6-2": "A close view into a drink fridge: shelves with rows of dark cans behind thin shelf rails.",
-    "M6-2 end": "The can in my hand is orange with a plain black cat silhouette on it.",
-    "M5-1 end": "I stand in front of a toy display island: three rows of colourful toy boxes with simple pictures (rabbit, robot, car, building blocks), and on top a white toy castle, a bin of plush animals and a grey plush cat with a red bow tie.",
-    "M5-2": "A close view of toy boxes on a shelf: colourful boxes with simple pictures of a rabbit, a robot, a car and building blocks.",
-    "M5-3": "On top of the toy display: a low bin with plush animals (a bear, a pink rabbit, a frog) and, in front of it, a grey plush cat with a red bow tie. The white shape on the left is a toy castle.",
+    "M6-1 end": "In the distance a shopper stands in front of a tall drink fridge full of dark cans; beside the fridge a small stand displays one orange cooler bag. The fridge has glass doors with dark frames and long handles, and is brightly lit inside, its deep shelves packed with drinks. On the left an escalator with glass side panels and black handrails rises to the upper floor. The pale blocks at the lower left are the white cartons of the pallet stack.",
+    "M6-2": "A close view into a tall, brightly lit glass-door drink fridge: dark door frames with long silver handles, deep shelves packed four rows deep with drinks (navy cans, silver cans, red cans, white bottles), a white price strip with small orange tags along each shelf edge. In the middle section at eye level is one single row of orange cans with a cream cat face; all other cans are plain with no faces or pictures.",
+    "M6-2 end": "The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab.", "E3-1b": "The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab.", "E5-2b": "The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab.",
+    "M5-1 end": "I stand in front of a toy display island: three rows of colourful toy boxes, each with a recessed clear window showing a toy inside (a white rabbit plush, a grey robot, a red toy car, a brick house with a tree); on top, a display of giant stacked toy bricks (red, blue, yellow, green, with round studs), a bin of plush animals and a grey plush cat with a red bow tie. Behind the island the store wall is a white pegboard toy wall with shelves of toy boxes, an orange band along the top and a string of small coloured triangle flags.",
+    "M5-2": "A close view of toy boxes on a shelf: colourful boxes, each with a recessed clear window showing a 3D toy inside: a white rabbit plush, a grey robot, a red toy car, and a house built from bricks with a small tree.",
+    "M5-2 end": "The box in my hands has a window showing a red toy car built from bricks, with round studs on top.",
+    "M5-3": "On top of the toy display: a low bin with plush animals (a bear, a pink rabbit, a frog) and, in front of it, a grey plush cat with a red bow tie. The stacked blocks on the left are giant toy bricks with round studs. Behind is the white pegboard toy wall with coloured triangle flags.",
     "M2-1 end": "A ramen sampling booth: a staff member in an orange top stands behind a black pot of ramen on a burner, with small paper cups and stacked orange ramen packs on the table; another shopper stands nearby.",
     "M2-1b": "At the ramen sampling booth, close up: a black pot of ramen on a burner, the staff member in an orange top behind it, small paper cups and stacked orange ramen packs.",
     "M2-1c": "At the ramen sampling booth, close up: a black pot of ramen on a burner, the staff member in an orange top behind it, small paper cups and stacked orange ramen packs.",
     "M2-2 start": "At the ramen sampling booth, close up: a black pot of ramen on a burner, the staff member in an orange top behind it, small paper cups and stacked orange ramen packs.",
     "M2-2 end": "Looking straight down into my wire shopping cart: an orange five-pack of instant ramen has just been put in next to a green pack of lettuce.",
-    "M1-2": "An extreme close view down into the butcher showcase: rows of sliced pork in white trays, each with a small white label and a barcode (no readable text).",
+    "M1-2": "An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film, each with a small plain white label with an orange price patch (no readable text, no stripes or bars on the film).",
+    "M1-1 end": "The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. Both lie in white trays under clear film with a small plain white label; no stripes or bars on the film.",
     "M1-3": "Looking down into my wire shopping cart from the handle side: the thick red bar across the frame is the cart handle, and inside are two packs of meat and a green pack of lettuce.",
-    "K1-1": "The aisle leads to the checkout area, where tall bright windows fill the back wall and a cashier stands at a checkout counter.",
+    "K1-1": "The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall.",
+    "K1-1 end": "I have pushed my cart into a checkout lane: the counter with its black conveyor belt runs along my left, a small rack of gum and candy stands at its near end, a tall pole with a lit sign box rises beside it, the cashier stands behind the register further along, and the next lanes are visible on the right; tall bright entrance windows fill the back wall.",
     "K2-1": "Looking down at my wire shopping cart standing at the checkout: the red bar is its handle, and it holds only a few groceries.",
     "K2a-1": "Looking straight down into my wire shopping cart: the thick red bar across the frame is the cart handle; the groceries lie on the wire floor of the basket.",
     "K2b-1": "Looking straight down into my wire shopping cart: the thick red bar across the frame is the cart handle; the groceries lie on the wire floor of the basket.",
     "K2g-1": "Looking straight down into my wire shopping cart: the thick red bar across the frame is the cart handle; the groceries lie on the wire floor of the basket.",
     "K2d-1": "Looking straight down into my wire shopping cart: the thick red bar across the frame is the cart handle; the groceries lie on the wire floor of the basket.",
     "K3-1 start": "At the checkout: my cart is beside the checkout counter, whose edge and conveyor run along the left side of the frame.",
-    "K3-1 end": "The checkout counter seen from the customer side: a black conveyor belt and card terminal in front, a cashier standing behind it, tall bright windows in the background.",
+    "K3-1 end": "The checkout counter seen from the customer side: a black conveyor belt with silver side rails, a register and card terminal, a cashier standing behind it, a small rack of gum and candy in the lower left, tall bright entrance windows in the background.",
     "C4-1 end": "Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky.",
     "C4-2": "Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky.",
-    "C1c-1 end": "Looking past our site at the neighbouring campsite: other campers' tents, chairs, a fire pit and log pile, and a person standing with their back to me.",
-    "C1c-2": "The neighbouring campsite seen from close by: tents with a warm glow, an empty camp chair, a log pile, and a person standing at the left edge with their back to me.",
-    "C6b-1": "I have walked over to my two friends, who stand with their backs to me at a small prep table in front of a glowing tent; on the table are a paper towel roll and a tray.",
-    "C6c-1": "I have walked over to my two friends, who stand with their backs to me at a small prep table in front of a glowing tent; on the table are a paper towel roll, a tray and a small dark bluetooth speaker.",
-    "T-1 end": "The meat on the grill is burnt black.", "T-2": "An extreme close view of the grill: the meat is burnt black, with only a little red left.",
+    "C1c-1 end": "Looking past our site toward the neighbouring campsites: other campers' glowing tents, chairs and lanterns. Our friend in the blue shirt stands with his back to me by the log pile; beyond him, at the neighbouring sites, a woman in a green top and a small girl, and further away a mother, a father and a small boy, all small and seen from behind.",
+    "C1c-2": "The neighbouring campsite seen from close by: a family of three standing around their table and lantern in front of two glowing tents - a mother in a mauve top, a father in a brown top and a small boy between them - all seen from behind or the side with no faces visible. Our friend in the blue shirt stands at the left edge with his back to me, and a small girl stands near their table on the left.",
+    "C6a-1 end": "From my seat I glance over at my two friends at the small prep table in front of the glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright.",
+    "C6b-1": "I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker.",
+    "C6c-1": "I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker.",
+    "T-1 end": "The meat on the grill is burnt black.", "T-2": "An extreme close view of the grill: long strips of pork belly burnt dark brown and black lie across the thin grate bars, glowing charcoal visible between the bars; my right hand holds tongs from the right.",
+    "C0-1 end": "The grill is a round charcoal grill with a ring rim and a grate of thin bars; glowing charcoal is visible between the bars, and long strips of pork belly with pink meat and white fat stripes lie across the grate. My right hand comes in from the right edge holding long metal tongs whose tips touch the meat.",
+    "C1-1": "Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up.",
+    "E3-1": "The ramen pack has a picture of a black bowl of red soup with noodles lifted by chopsticks, three wisps of steam and a small red chili; no letters.",
     "T-3 start": "The meat on the grill is burnt black.",
     "E1-2": "A close view of the camp table after the meal: bowls, plates with a few leftovers, cups, a paper towel roll and a white plastic bag.",
     "E4-1": "A close view of the camp table after the meal: bowls, plates with a few leftovers, a cup in front, and a paper towel roll.",

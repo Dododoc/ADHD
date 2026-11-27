@@ -1,0 +1,98 @@
+{
+  "source": "Art/Renders/keyframes/regen_M29_M30.md",
+  "mode": "built-in image_gen new generation",
+  "createdAt": "2026-11-27T19:31:46.915Z",
+  "frames": [
+    {
+      "id": "M29",
+      "save": "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M6-2_start.png",
+        "Art/Renders/conti/M6-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a tall, brightly lit glass-door drink fridge: dark door frames with long silver handles, deep shelves packed four rows deep with drinks (navy cans, silver cans, red cans, white bottles), a white price strip with small orange tags along each shelf edge. In the middle section at eye level is one single row of orange cans with a cream cat face; all other cans are plain with no faces or pictures. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "backup": "Art/Renders/keyframes/mart/styled/M29_M6-2_start_b3.png",
+      "status": "generated",
+      "inputSha256": "d4c53a2ac62a671c08cb84b8a004a84f670907003272fbd204dd330091957fa1",
+      "backupPreexisting": true,
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M6-2_start.png",
+          "sha256": "17f3d68950ccd06aa0dd752f52519f5dad91cd526f14b996b7eb36879520980c"
+        },
+        {
+          "path": "Art/Renders/conti/M6-2_start.png",
+          "sha256": "21ba313a3f7308d5fc308dab88751b27f9c128b1d7eb4d5f8bfa19eebc405aef"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-4a7c29e6-6a55-4589-ae33-2211dee7c88c.png",
+      "sha256": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-27T19:33:29.160Z"
+    },
+    {
+      "id": "M30",
+      "save": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/M6-2_end.png",
+        "Art/Renders/conti/M6-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a tall, brightly lit glass-door drink fridge: dark door frames with long silver handles, deep shelves packed four rows deep with drinks (navy cans, silver cans, red cans, white bottles), a white price strip with small orange tags along each shelf edge. In the middle section at eye level is one single row of orange cans with a cream cat face; all other cans are plain with no faces or pictures. The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a drink can at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "backup": "Art/Renders/keyframes/mart/styled/M30_M6-2_end_b3.png",
+      "status": "generated",
+      "inputSha256": "bacace1941ffe62f60754e7311a4e516536e1a23d47c6842eb2829dc6e869f89",
+      "backupPreexisting": true,
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: A close view into a tall, brightly lit glass-door drink fridge: dark door frames with long silver handles, deep shelves packed four rows deep with drinks (navy cans, silver cans, red cans, white bottles), a white price strip with small orange tags along each shelf edge. In the middle section at eye level is one single row of orange cans with a cream cat face; all other cans are plain with no faces or pictures. The can is a 355 ml drink can: orange body with a navy band at the top and at the bottom, a cream cat face (pointed ears, two dark eyes, a small pink nose) printed in the middle and two small paw prints, a silver top with a pull tab. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a drink can at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nOutput specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.\nCritical camera clarification for this END frame: Image 1, not Image 4, controls the camera, perspective, crop, and foreground can size. The camera has tilted DOWN and moved CLOSER. The orange cat-can shelf row from Image 4 is now ABOVE the top edge, entirely OUT OF FRAME. Background shelves show red cans at the TOP, navy cans at the MIDDLE, and white bottles at the BOTTOM, as in Images 1 and 2. The large can in my right hand is at centre-right and fills approximately three quarters of the image height, reaching almost the bottom edge, as in Image 1. Use Image 4 only for continuity of materials, colours and drink designs, never its front-facing wider framing. The tilted door-frame verticals, shelf positions and crop must follow Image 1.",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-82a5927e-33cb-41ba-91e5-cf63702b7888.png",
+          "selected": false,
+          "note": "Rejected: copied M29 front-facing camera instead of the new downward M30 view."
+        },
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6fa80c69-d33a-43e2-b0f4-38d9d126bf60.png",
+          "selected": true,
+          "note": "Downward angle, larger held can, red/navy/bottle shelf order match the new render."
+        }
+      ],
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M6-2_end.png",
+          "sha256": "c05ccfaabe588db3effe1135e913f0a15a0a0a6682457bc35cae3b31d3f04d8b"
+        },
+        {
+          "path": "Art/Renders/conti/M6-2_end.png",
+          "sha256": "aa7b770a8018c0a1343812e7d6360e0df69e1914286ba4e87e30958b50407980"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png",
+          "sha256": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6fa80c69-d33a-43e2-b0f4-38d9d126bf60.png",
+      "sha256": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-27T19:36:34.817Z"
+    }
+  ],
+  "validation": {
+    "outputs": 2,
+    "backups": 2,
+    "newM29UsedByM30": true
+  },
+  "completedAt": "2026-11-27T19:36:34.893Z",
+  "resolutionNote": "Both final files are native 1672×941. Prompt requested 2560×1440. No resizing applied."
+}

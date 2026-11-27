@@ -168,3 +168,22 @@ Recreate image 1 exactly: the same low-poly 3D rendering style, the same camera,
 ```
 
 받으면 볼 것: 빨간 손잡이가 화면 맨 아래(내 쪽)에 있고 두 주먹이 그 위를 쥐고 있는가 / 바구니의 먼 테두리는 가는 철망이고 아무도 잡지 않는가 / 바구니가 내 쪽으로 오며 넓어지고 안이 들여다보이는가 / 철망이 바닥에 묻히지 않는가 / 카트 말고 다른 곳(조명, 색, 선반, 사람)이 v6과 같은가.
+
+## 캠핑 허브 v3 (11/27): 민수 자세와 옆 사이트 가족
+
+이미지 생성 전 구도 점검에서 고친 두 가지를 허브에도 반영한다. 그림체 · 조명 · 색은 v2를 그대로 둔다.
+- **민수(왼쪽 조리대 앞 남자):** 서서 일하는 자세 → 상체와 고개를 숙이고 조리대 위의 열린 상자 속을 두 손으로 뒤적이는 자세. 꼬리 생각 "민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다"가 허브에서 성립하도록. 초록 상자는 아래 선반에서 조리대 위로 올라왔고 날개 두 장이 위로 젖혀져 있음. 도마는 아래 선반으로 내려감.
+- **옆 사이트 가족:** 사람이 없던 옆 사이트에 캠핑객을 세움. 가까운 사이트(장작 더미 뒤, 파란 옷 친구 옆)에 초록 윗옷의 여자 어른과 빨간 윗옷의 여자아이, 먼 사이트에 엄마 · 아빠 · 남자아이. 모두 뒷모습이나 옆모습. 먼 사이트 랜턴에 불빛을 넣음. "다른 가족들도 많이 왔네", "우리 가족도 나중에"가 성립하도록.
+
+첨부 (이 순서로 세 장):
+1 = `Art/Renders/keyframes/camp/styled/C01_C0-2_end_v2.png` (그대로 둘 그림: 조명 · 색 · 그림체)
+2 = `Art/Renders/keyframes/camp/C0-2_end.png` (새 회색 렌더: 민수 자세, 상자, 옆 사이트 사람의 위치와 크기)
+3 = `Art/Renders/conti/C0-2_end.png` (새 색 콘티: 옆 사이트 사람의 옷 색)
+
+저장: `Art/Renders/keyframes/camp/styled/C01_C0-2_end_v3.png` (받고 나서 확인되면 `C01_C0-2_end.png`로 복사하고 작업표의 `HUB_LOCKED`를 v3로)
+
+```
+Recreate image 1 exactly: the same low-poly 3D rendering style, the same camera, the same night lighting, colours and every object at our campsite. Change only two things, following the grey render (image 2) for their exact position, size and pose. First, the man in the blue-grey shirt at the far left, standing at the small prep table in front of the glowing tent: he is no longer standing upright. He now leans forward over the table with his back and head bowed, looking down into an open olive-green box that sits on top of the prep table, and both of his hands are inside the box, rummaging through it as if he is searching for something. The box has two cardboard flaps standing up from its long edges. The lower shelf of the prep table now holds only a small cutting board. Second, the neighbouring campsites in the background are no longer empty: add other campers there as small figures seen from behind or from the side, exactly where image 2 shows them. Behind the firewood stack, next to the man in the blue shirt, stand a woman in a muted green top and a small girl in a muted red top. Further away on the right, at the next campsite with its small lantern, stand a mother, a father and a small boy. They are dim, quiet silhouettes lit only softly by their own lanterns and by the glow of their tents, with no facial features, and they must stay small and in the background so the campfire and our table remain the focus. Use image 3 only to know the colours of their clothes. Do not change anything else in image 1: not the grill, the meat, the table, the woman in the green top under the tarp, the chairs, the fire, the smoke or the string lights. No readable text. Widescreen 16:9.
+```
+
+받으면 볼 것: 왼쪽 남자가 상자 속을 뒤적이는 것으로 읽히는가(글씨를 쓰거나 요리하는 것처럼 보이지 않는가) / 상자가 조리대 위에 있는가 / 옆 사이트 사람들이 작고 어둡게, 얼굴 없이 뒷모습으로 있는가 / 아이가 아이로 보이는가 / 그 밖의 것(그릴, 테이블, 불, 연기, 조명)이 v2와 같은가.

@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-28",
+  "source_document": "Art/Renders/keyframes/batch1_fix.md",
+  "mode": "built-in image_gen",
+  "id": "C03",
+  "output": "Art/Renders/keyframes/camp/styled/C03_O-4_start.png",
+  "backup": "Art/Renders/keyframes/camp/styled/C03_O-4_start_attempt01.png",
+  "references": [
+    "Art/Renders/keyframes/camp/O-4_start.png",
+    "Art/Renders/conti/O-4_start.png",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png"
+  ],
+  "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: from the car seat I look straight out of the side window at a supermarket parking lot in the morning: a pale concrete wall with vertical panel joints, a large pale concrete block on the right cropped by the right edge, grey asphalt, and a small dark-grey cat at the bottom edge of the frame, slightly right of centre. The cat is cut off by the bottom edge exactly as in Image 1: only its head and ears are visible. No car window frame, pillar or ledge is visible anywhere in this frame; the whole image is the view outside. Render it as a stylized low-poly 3D scene: simple faceted geometry, broad blocks of colour, semi-flat shading with soft gradients, no outlines, no line art, no surface textures. Image 2 is a rough colour sketch of the same frame: use it only to know which areas are dark or light; ignore its drawing style. Image 3 is the last frame of this same shot after the camera tilts down to the cat: match its rendering style, its cool soft morning light, the colours of the wall, block and asphalt, and the look of the cat exactly, but keep the composition of Image 1. No warm sunlight patches on the wall. No people, no hands, no readable text. Widescreen 16:9, like a film still.\nOutput specification: high quality, widescreen 16:9, largest available native resolution.",
+  "status": "generated_pending_user_review",
+  "review_notes": [
+    "차 창틀·창턱 없이 바깥 풍경만 보이도록 보완됨.",
+    "고양이가 화면 가로 약 57% 위치에서 아래 가장자리에 잘려 보임. 몸 전체가 보이지 않음.",
+    "벽·블록·바닥을 C04에 맞춘 차가운 회색 계열로 보완. 따뜻한 햇빛 면이 제거됨."
+  ],
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1538495,
+  "sha256": "fca6d0425eaadf1bae2a4e01fe061fb7f4eb517ef8edd81947bb58c56c381e82",
+  "previous_sha256": "877e8a45bbcbe6a3582c32903c25a498b2fc7739fa60816c8bac5d2ac5b9b413",
+  "other_outputs_verified_unchanged": 23
+}
