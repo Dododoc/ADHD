@@ -107,3 +107,7 @@ The Media art project is authoritative for all upper-screen design, text, survey
 ## 2026-11-27: Single FlowPrototype scene
 At user request, saved the integrated original-artwork scene into the original FlowPrototype.unity, preserving its existing GUID. Removed FlowPrototype_MediaArt.unity and the unused MediaArtSource.unity via Unity AssetDatabase. Updated the editor menu and build scene list to FlowPrototype; runtime art and lower-screen interaction logic are unchanged.
 
+
+## 2026-11-27: Upper projection workspace
+Created UpperProjection.unity for full-screen upper-art authoring without LowerScreen or OriginalMediaArtFlow. Converted the integrated scene artwork into a linked instance of the same OriginalMediaArtRig.prefab, preserving existing bindings and confirming no artwork property overrides. UpperProjectionViewport selects full-screen standalone or upper-half integrated output; the original survey adapts to that viewport. Editor preview resolution follows the scene. Original artwork content, shader design and particle motion are unchanged. The build scene remains FlowPrototype only.
+

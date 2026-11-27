@@ -57,4 +57,4 @@
 
 ## 실행 씬 정리
 
-실행 씬은 Assets/_Project/Scenes/FlowPrototype.unity 하나다. FlowPrototype_MediaArt.unity와 사용하지 않는 MediaArtSource.unity는 Unity API로 삭제했다. 기존 FlowPrototype의 GUID를 유지했고, 빌드 씬 목록에도 FlowPrototype만 등록했다. 이전 분리 씬 버전은 Git 이력에서 확인할 수 있다.
+상하 통합 실행 씬은 Assets/_Project/Scenes/FlowPrototype.unity다. 상단만 작업할 때는 Assets/_Project/Scenes/UpperProjection.unity를 사용한다. 두 씬은 OriginalMediaArtRig.prefab을 공유한다. 작업 방법은 UPPER_PROJECTION_WORKSPACE.md를 참고한다. FlowPrototype_MediaArt.unity와 사용하지 않는 MediaArtSource.unity는 Unity API로 삭제했다. 기존 FlowPrototype의 GUID를 유지했고, 빌드 씬 목록에도 FlowPrototype만 등록했다. 이전 분리 씬 버전은 Git 이력에서 확인할 수 있다.

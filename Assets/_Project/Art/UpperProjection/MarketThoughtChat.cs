@@ -40,12 +40,13 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
         settings = ScriptableObject.CreateInstance<PanelSettings>();
         settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("MarketPanelTheme");
         settings.scaleMode = PanelScaleMode.ScaleWithScreenSize;
-        settings.referenceResolution = new Vector2Int(1280, 1440);
+        settings.referenceResolution = new Vector2Int(1280, 720);
         settings.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
         settings.match = .5f;
         document = ui.AddComponent<UIDocument>();
         document.panelSettings = settings;
         BuildPanel();
+        UpdateProjectionLayout();
     }
 
     static Color Gray(float n) => new Color(n,n,n);
@@ -72,7 +73,7 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
     {
         var root = document.rootVisualElement;
         root.style.flexGrow = 0;
-        root.style.height = Length.Percent(50);
+        // The viewport determines full-screen authoring vs. upper-half integration.
         root.style.alignItems = Align.Center;
         root.style.justifyContent = Justify.Center;
         root.style.backgroundColor = Gray(.035f);
@@ -216,6 +217,7 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
     }
     void Update()
     {
+        UpdateProjectionLayout();
         if (done || keyboard == Keyboard.current) return;
         Unbind();
         keyboard = Keyboard.current;
@@ -223,6 +225,25 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
         keyboard.onIMECompositionChange += Composition;
         keyboard.SetIMEEnabled(true);
     }
+    Rect configuredViewport = new Rect(-1,-1,-1,-1);
+    void UpdateProjectionLayout()
+    {
+        if (settings == null || document == null) return;
+        Rect viewport = art != null && art.CompanionCamera != null
+            ? art.CompanionCamera.rect : new Rect(0,0,1,1);
+        if (viewport == configuredViewport) return;
+        configuredViewport = viewport;
+        settings.referenceResolution = new Vector2Int(
+            Mathf.RoundToInt(1280 / Mathf.Max(.01f,viewport.width)),
+            Mathf.RoundToInt(720 / Mathf.Max(.01f,viewport.height)));
+        var root = document.rootVisualElement;
+        root.style.position = Position.Absolute;
+        root.style.left = Length.Percent(viewport.x * 100);
+        root.style.top = Length.Percent((1 - viewport.yMax) * 100);
+        root.style.width = Length.Percent(viewport.width * 100);
+        root.style.height = Length.Percent(viewport.height * 100);
+    }
+
     void Composition(IMECompositionString value)
     {
         if(composing && value.Count == 0) compositionEnded = Time.frameCount;
