@@ -65,8 +65,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private const float MarketWashAt = 6.72f;
     private const int MarketStarCount = 1000;
     private const int MarketDistantStarCount = 5200;
-    private const int MarketFormationStarCount = 1600;
-    private const float MarketBurstSeconds = 2.95f;
+    private const int MarketFormationStarCount = MarketStarCount + MarketDistantStarCount;
+    private const float MarketBurstSeconds = 3.65f;
     private Vector2 starTarget, starBurstCenter;
     private float starCharge, starBurstStart = -1f;
     private int starGazeGroup = -1;
@@ -335,10 +335,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             phoneCueStart = Time.unscaledTime;
     }
 
-    private void ShowBranch(int word)
+    private int preparedBranch = -1;
+    private bool preparedImageDots;
+
+    private void PrepareBranch(int word)
     {
-        properties.SetFloat("_Branch", word);
-        properties.SetFloat("_Route", Random.Range(1, 950));
+        if (branchMesh != null && preparedBranch == word) return;
+        ReleaseMesh(branchMesh);
+        branchMesh = null;
         // The choice determines the picture. Every visible phrase supplies grains.
         var glyphs = new List<Vector3>(mainPointCount);
         for (int i = 0; i < thoughtOffsets.Length; i++)
@@ -346,7 +350,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             var group = i < BranchCount ? mainGlyphs[i] : peripheralGlyphs[i-BranchCount];
             if (group == null) continue;
             foreach (Vector3 dot in group)
-                glyphs.Add(new Vector3(dot.x+thoughtOffsets[i].x, dot.y+thoughtOffsets[i].y, (i+1)/16f));
+                glyphs.Add(new Vector3(dot.x, dot.y, (i+1)/16f));
         }
         if (glyphs.Count == 0) glyphs.AddRange(mainGlyphs[word]);
         int objectWidth = thoughtObjects.width / 4;
@@ -370,8 +374,18 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
 
         branchPointCount = glyphs.Count;
-        properties.SetFloat("_ImageDotFormation", imageDots ? 1f : 0f);
         branchMesh = CreateMesh(glyphs, targets, word + 41, imageDots: imageDots);
+        preparedBranch = word;
+        preparedImageDots = imageDots;
+    }
+
+    private void ShowBranch(int word)
+    {
+        PrepareBranch(word);
+        if (branchMesh == null) return;
+        properties.SetFloat("_Branch",word);
+        properties.SetFloat("_Route", Random.Range(1,950));
+        properties.SetFloat("_ImageDotFormation",preparedImageDots ? 1f : 0f);
         meshFilter.sharedMesh = branchMesh;
         Advance(Stage.Forming, Time.unscaledTime);
         SetCascade(MarketBurstSeconds, true);
@@ -423,7 +437,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         {
             int group = pending[rank];
             Vector4 burst = wordBursts[group];
-            burst.z = .29f + rank * 1.45f / Mathf.Max(1, pending.Count - 1);
+            burst.z = .30f + rank * 2.65f / Mathf.Max(1, pending.Count - 1);
             burst.w = .68f;
             wordBursts[group] = burst;
         }
@@ -728,10 +742,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
             WriteQuad(indices, quad * 6, vertex);
         }
+        random = new System.Random(293); // Identical ambient grains on both meshes.
         for (int i = 0; i < starCount; i++)
         {
             var uv = new Vector3(Unit(random),Unit(random),targets != null ? 1 : 0);
-            float distant = i >= (targets != null ? MarketFormationStarCount / 4 : MarketStarCount) ? 1f : 0f;
+            float distant = i >= MarketStarCount ? 1f : 0f;
             var grain = new Vector4(-3,distant,Unit(random)*Mathf.PI*2,Unit(random));
             int quad = firstDot + i;
             for (int corner = 0; corner < 4; corner++)
@@ -807,7 +822,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 // Let the gaze steer the drain while keeping its mouth on the visible floor.
                 Vector2 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(point));
                 Vector2 center = new(Mathf.Lerp(.5f,Mathf.Clamp01(uv.x),.44f),
-                    Mathf.Lerp(.50f,Mathf.Clamp01(uv.y),.18f));
+                    Mathf.Lerp(.065f,.13f,Mathf.Clamp01(uv.y)));
                 openingBasin = ViewportOnPaper(center,out Vector3 basin) ? (Vector2)basin : point;
             }
         }
@@ -922,6 +937,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 break;
             case Stage.Forming:
+                SetCascade(MarketBurstSeconds + age,true);
                 Apply(Mathf.Clamp01(age / (formationSeconds + 2.2f)), 1f, RelatedColor, branchPointCount);
                 if (age >= formationSeconds + 2.2f)
                 {
@@ -930,6 +946,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 break;
             case Stage.HoldingObject:
+                SetCascade(MarketBurstSeconds + formationSeconds + 2.2f,true);
                 // Allocate a full local action before a single, small relocation.
                 float hold = Mathf.Max(15f, 4f * displaySeconds);
                 properties.SetFloat("_Shed", Mathf.Clamp01(age / hold));
@@ -940,6 +957,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             case Stage.ReturningObject:
             {
                 float remaining = 1f - Mathf.SmoothStep(0f, 1f, age / ReturnObjectSeconds);
+                SetCascade(MarketBurstSeconds + remaining*(formationSeconds + 2.2f),true);
                 Apply(remaining, 1f, RelatedColor, branchPointCount);
                 if (age >= ReturnObjectSeconds)
                 {
@@ -1123,6 +1141,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             dwellStart = now;
         }
         dwellLastSeen = now;
+        if (now-dwellStart > 1f) PrepareBranch(BranchForWord(word));
         if (ReadingProgress(now) >= 1f)
             BeginWordBurst(word, MarketGazePoint(ThoughtViewportBounds(DriftingBounds(word)), position), now);
     }

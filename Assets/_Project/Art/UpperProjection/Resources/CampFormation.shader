@@ -104,6 +104,24 @@ Shader "Hidden/Capstone/CampFormation"
                 float order = saturate(.48-v.target.y*.20+.10*sin(v.target.x*2.4)-.14*v.detail.x);
                 float arrive = smoothstep(1.58+order*1.52+seed*.35,4.72+order*1.32+second*.32,elapsed);
                 float spiral = detach*(1-arrive);
+                // A sparse layer leaves the lettering with the body, then floats around its silhouette.
+                if (seed < .045)
+                {
+                    float depth = frac(second*71.3);
+                    float angle = second*6.283185;
+                    float2 aspect = float2(_Form.w/_Form.z,1);
+                    float2 offset = float2(cos(angle),sin(angle))*(.17+.42*depth);
+                    offset += (.009+.018*depth)*float2(sin(t*.53+angle),cos(t*.42+second*26));
+                    float2 target = .5+offset/aspect;
+                    float2 away = (target-_ImagePointer.xy)*aspect;
+                    float force = (1-smoothstep(.01,.19,length(away)))*_ImagePointer.z;
+                    target += force*.052*away/(.012+length(away))/aspect;
+                    float2 pos = FlyToTarget(v,target,elapsed,arrive,spiral);
+                    Varying halo = DotVarying(pos+v.corner*(.83+depth*1.12)*_Form.zw,v.corner);
+                    halo.pearl = float4(.94,.96,1,.24);
+                    halo.power = (.20+.22*depth+.20*force)*smoothstep(0,.68,elapsed);
+                    return halo;
+                }
                 if (_ImageDots > .5) return ImageVertex(v,elapsed,arrive,spiral);
 
                 float motion = v.detail.y;

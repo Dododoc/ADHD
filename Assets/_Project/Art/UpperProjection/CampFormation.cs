@@ -107,13 +107,10 @@ internal sealed class CampFormation
         frame = Time.frameCount;
         material.SetVector("_Form",new Vector4(age,motif,1f / Surface.width,1f / Surface.height));
         material.SetFloat("_ImageDots",imageDots ? 1f : 0f);
-        if (imageDots)
-        {
-            bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
-            if (inside) pointerPosition = new Vector2(cursor.x,1-cursor.y);
-            pointerVisibility = Mathf.Lerp(pointerVisibility,inside ? 1f : 0f,1f-Mathf.Exp(-16f*Time.unscaledDeltaTime));
-            material.SetVector("_ImagePointer", new Vector4(pointerPosition.x,pointerPosition.y,pointerVisibility,0));
-        }
+        bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
+        if (inside) pointerPosition = new Vector2(cursor.x,1-cursor.y);
+        pointerVisibility = Mathf.Lerp(pointerVisibility,inside ? 1f : 0f,1f-Mathf.Exp(-16f*Time.unscaledDeltaTime));
+        material.SetVector("_ImagePointer", new Vector4(pointerPosition.x,pointerPosition.y,pointerVisibility,0));
         RenderTexture previous = RenderTexture.active;
         try
         {

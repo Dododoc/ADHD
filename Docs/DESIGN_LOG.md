@@ -111,3 +111,6 @@ At user request, saved the integrated original-artwork scene into the original F
 ## 2026-11-27: Upper projection workspace
 Created UpperProjection.unity for full-screen upper-art authoring without LowerScreen or OriginalMediaArtFlow. Converted the integrated scene artwork into a linked instance of the same OriginalMediaArtRig.prefab, preserving existing bindings and confirming no artwork property overrides. UpperProjectionViewport selects full-screen standalone or upper-half integrated output; the original survey adapts to that viewport. Editor preview resolution follows the scene. Original artwork content, shader design and particle motion are unchanged. The build scene remains FlowPrototype only.
 
+
+## Upper projection particle motion
+Moved the opening drain to the lower edge and sampled grains beyond the viewport with a feathered radial boundary. Replaced the galaxy with a local gather and burst. Market glyphs continue drifting into formation, with the chosen mesh prepared during dwell. Market and camp formations now carry a cursor-reactive ambient dot layer.

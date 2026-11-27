@@ -1,6 +1,6 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
-  <Project Path="ADHD.Pixelfx.Editor.Tests.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="ADHD.Pixelfx.Editor.Tests.csproj" />
   <Project Path="ADHD.Pixelfx.Editor.csproj" />
 </Solution>
