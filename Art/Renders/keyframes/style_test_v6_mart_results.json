@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-27",
+  "source_document": "Art/Renders/keyframes/style_test_v4.md",
+  "source_section": "v6: 마트 다시 — v5의 색과 대비는 두고 바닥과 선반을 밝게",
+  "mode": "built-in image_gen",
+  "status": "pending_user_review",
+  "output": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v6.png",
+  "references": [
+    "Art/Renders/keyframes/mart/S1-1_end.png",
+    "Art/Renders/conti/S1-1_end.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v3.png",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v5.png"
+  ],
+  "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object, including the size and position of the shopping cart. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on the packages. Images 3 and 4 are two earlier attempts in exactly the right rendering style. Image 4 has the right colour: the saturated orange, the glowing amber butcher counter and the clear contrast between warm and cool light. But its room is too dark: the floor and shelves have turned navy blue, so it looks like a store after closing time. Image 3 has the right brightness for the floor, shelves and walls, but its colours are weak and flat. Combine them: take the brightness of the floor, shelves and walls from image 3, and the richness of colour and the warm counter glow from image 4. This is a real supermarket in the middle of the afternoon with every light switched on. The floor is light: a pale warm grey, almost off-white where the ceiling lights hit it. The floor must never be blue, navy or dark. The shelf units, the counters and the checkout desk are off-white and light grey. About two thirds of the picture is light in tone. The contrast comes from colour and from small crisp shadows, not from darkening the room: clear slate-blue shadows directly under each shelf, under the counters, beside the carton stack and under the cart; dark navy product blocks with saturated orange labels that stand out against the pale shelves; and the deep navy ceiling at the top of the frame with bright white light strips. The butcher counter is the warmest place in the frame: its three hanging lamps wash the wall behind it in strong amber and lay a soft warm pool of light on the pale floor in front of it, in clear contrast with the cool white light of the aisles. Colours are as rich as in image 4: saturated orange on the labels and the carton stack, a clear red cart handle, deep red meat. People are small simplified low-poly figures seen from the back or side, with no facial features. Both of my hands grip the red shopping cart handle at the bottom edge of the frame: simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and ignore its drawing style. No readable text except the clock \"15:02\" and the \"1+1\" sign. Widescreen 16:9, like a film still.\nOutput specification: high-quality widescreen 16:9; use the largest available native resolution.",
+  "review_notes": [
+    "바닥이 밝은 따뜻한 회색으로 바뀌고 선반이 미색·밝은 회색으로 읽힘.",
+    "정육 코너의 호박색 빛과 진한 주황 라벨·빨간 카트 손잡이가 유지됨.",
+    "카트의 크기·위치 및 원본과의 정확한 구도 일치는 사용자 점검 필요."
+  ],
+  "actual_width": 1672,
+  "actual_height": 941,
+  "bytes": 1685028
+}

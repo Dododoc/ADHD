@@ -116,11 +116,20 @@ public class ThoughtField : ThoughtView
     Texture fragTexA;
     int forced = -1;
     Coroutine fragRoutine;
-    JObject fragments, screenText;
+    JObject fragments, screenText, screenByInitial;
+    string contextInitial;
 
     /// 노이즈 글자는 읽기 느려서 화면에는 짧은 문구를 띄움 (THOUGHT_TEXT_REVIEW의 제안, 팀 확정 전)
-    string Disp(string original) =>
-        useScreenText && screenText != null && screenText[original] != null ? (string)screenText[original] : original;
+    /// 먼저 "이 초기 생각 아래에서는 이렇게"(by_initial)를 찾고, 없으면 기본 화면용 문구, 그것도 없으면 원문.
+    string Disp(string original)
+    {
+        if (!useScreenText || original == null) return original;
+        if (contextInitial != null && screenByInitial?[contextInitial] is JObject per && per[original] != null) return (string)per[original];
+        return screenText != null && screenText[original] != null ? (string)screenText[original] : original;
+    }
+
+    public override void SetContext(string initialThought) => contextInitial = initialThought;
+    public override string Display(string original) { Ensure(); return Disp(original); }
 
     void Start() => Ensure();
 
@@ -133,7 +142,9 @@ public class ThoughtField : ThoughtView
         var r = area.rect;
         W = r.height > 1f ? Mathf.Clamp(H * r.width / r.height, 9f, 40f) : 16f;
         fragments = fragmentsJson != null ? (JObject)JObject.Parse(fragmentsJson.text)["fragments"] : new JObject();
-        screenText = screenTextJson != null ? (JObject)JObject.Parse(screenTextJson.text)["screen"] : null;
+        var st = screenTextJson != null ? JObject.Parse(screenTextJson.text) : null;
+        screenText = st?["screen"] as JObject;
+        screenByInitial = st?["by_initial"] as JObject;
 
         var root = new GameObject("ThoughtStage").transform;
         root.position = Origin;

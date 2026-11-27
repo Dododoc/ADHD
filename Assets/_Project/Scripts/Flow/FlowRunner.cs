@@ -121,10 +121,12 @@ namespace ADHD.Flow
             var initial = ((JArray)S["initial"]).Cast<JObject>().ToList();
             thoughts.SetHint(scene == "mart" ? "마트 · 떠오른 생각 하나를 바라보세요" : "캠핑장 · 떠오른 생각 하나를 바라보세요");
             int pick = -1;
+            thoughts.SetContext(null);
             yield return Choose(initial.Select(x => (string)x["text"]).ToList(), i => pick = i, ThoughtView.ChooseMode.Paper);
             var x0 = initial[pick];
             Say($"{scene} 초기 생각: {x0["text"]}");
-            lower.Land((string)x0["text"]);
+            lower.Land(Shown((string)x0["text"]));
+            thoughts.SetContext((string)x0["text"]);   // 꼬리 생각 문구가 이 초기 생각에 따라 달라질 수 있음
             var ap = Arr(x0["approach"]).ToArray();
             thoughts.BeginFragments((string)x0["text"], ap.Sum(c => lower.CutSeconds(c)));   // 다가가는 동안 위 화면에 연상의 파편
             yield return Play(ap.ToList());
@@ -136,9 +138,12 @@ namespace ADHD.Flow
             int tp = -1;
             yield return Choose(tails.Select(t => (string)t["text"]).ToList(), i => tp = i, ThoughtView.ChooseMode.Tail);
             Say($"{scene} 꼬리 생각: {tails[tp]["text"]}");
-            lower.Land((string)tails[tp]["text"]);
+            lower.Land(Shown((string)tails[tp]["text"]));
             done(tails[tp], ap, x0["return"]?.Type == JTokenType.String ? (string)x0["return"] : null);
         }
+
+        /// 아래 화면에 내려앉는 문구는 위 화면에서 고른 문구와 같아야 함 (화면용 문구, 한 줄로)
+        string Shown(string original) => thoughts.Display(original).Replace(" / ", " ");
 
         IEnumerator Choose(IList<string> options, System.Action<int> onChosen, ThoughtView.ChooseMode mode)
         {
