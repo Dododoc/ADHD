@@ -33,6 +33,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "MarketInkWash.hlsl"
+            #include "ImageDotMotion.hlsl"
 
             TEXTURE2D(_ThoughtMask);
             SAMPLER(sampler_ThoughtMask);
@@ -55,12 +56,13 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float _GlyphOpacity;
                 float4 _ThoughtColor;
                 float _Reveal;
-                float _ThoughtAge;
+                float _ThoughtAge, _TransferThoughtAge;
                 float _MainStroke;
                 float _WashPhase;
                 float4 _WashSources[14];
                 float _WashReach, _WashReverse;
                 float4 _WordCascade;
+                float2 _CascadeHeading;
                 float4 _WordBursts[14];
                 float4 _MarketPointer, _MarketGaze, _MarketBurst;
                 float2 _MarketCursorVelocity;
@@ -163,11 +165,12 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float radius = length(offset);
                 float envelope = 1-smoothstep(.07,1,radius);
                 float wave = cos(5.3*radius-3.25*_OpeningFlow.x);
-                float depth = lerp(.12,.30,near)*(1+.36*_OpeningFocus.w);
-                return p-float2(.055*offset.x,.88*depth)*wave*envelope*_OpeningFocus.z*_OpeningBasin.w;
+                float depth = lerp(.22,.48,near)*(1+.65*_OpeningFocus.w);
+                float2 bank = float2(offset.x*.48,-depth*wave);
+                float2 wake = ProjectionWake(p,1);
+                return p-(bank*envelope*_OpeningFocus.z*_OpeningBasin.w+wake*1.35);
             }
 
-            static const float FloorTilt = .54;
             static const float DrainThroatHeight = -.55;
 
             float2 OpeningThroat()
@@ -182,30 +185,18 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float2 delta = source-OpeningThroat();
                 radius = length(delta)/scale;
                 float fall = time*time*(3-2*time);
+                float distance = max(scale,length(delta));
+                float lane = frac(sin(dot(floor(source*5),float2(73.17,39.71)))*43758.54);
+                front = saturate(.52-.60*delta.y/distance+(lane-.5)*.65);
+                float dive = 4*fall*(1-fall);
+                float depth = lerp(-5.4,4.2,front)*dive-5.0*fall;
                 float2 inward = delta*(1-fall);
-                float curl = .38*sin(time*3.14159)/(1+.09*radius);
-                front = saturate(.5-.5*delta.y/max(scale,length(delta)));
-                return OpeningThroat()+TurnOnFloor(inward,curl);
-
-            }
-
-            float OpeningPaper(float2 position)
-            {
-                float age = saturate((_OpeningFlow.w-.79)/.48);
-                float2 center = OpeningThroat();
-                float2 ellipse = float2(1,1.43);
-                float2 extent = max(abs(_OpeningFrame.xy-center),abs(_OpeningFrame.zw-center))*ellipse;
-                float2 radial = (position-center)*ellipse;
-                float distance = length(radial);
-                float angle = atan2(radial.y,radial.x);
-                float scale = _OpeningBasin.w;
-                float feather = scale*lerp(.35,1.45,age);
-                float radius = (length(extent)+2*feather)*smoothstep(0,1,age);
-                float curl = .55*scale*sin(2*angle+2.8*distance/scale-5.9*age)
-                    *smoothstep(0,1.8*scale,distance)*sin(3.14159*age);
-                float light = 1-smoothstep(radius-feather,radius+feather,distance+curl);
-                float halo = exp(-2.7*distance/max(.02,radius+feather))*(1-light);
-                return saturate(light+.33*halo)*smoothstep(0,.28,age);
+                inward.y -= (.42+.85*front)*scale*dive;
+                float curl = .72*dive/(1+.09*radius)*(2*front-.75);
+                float2 projected = OpeningThroat()+Lens(float3(TurnOnFloor(inward,curl),depth));
+                float contact = ProjectionContact(length(projected-_MarketPointer.xy),1.85)*_MarketPointer.z;
+                float2 steering = _MarketCursorVelocity*.042 + float2((front-.5)*.34,0);
+                return projected + dive*(steering*contact + ProjectionWake(projected,1)*1.38);
             }
 
             float2 FloorTypeUV(float2 p, out float2 continuous, out float light)
@@ -287,7 +278,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             {
                 float phase = _InkProgress;
                 float p = _OpeningBasin.z;
-                if (phase >= OpeningPhraseStart || p >= .34) return paper;
+                if (phase >= OpeningPhraseStart || p >= .49) return paper;
                 float arrival = smoothstep(0,.12,phase);
                 float pixel = max(.0001,max(fwidth(screen.x),fwidth(screen.y)));
                 float2 rain = OpeningCurtains(screen,_OpeningFlow.z,pixel);
@@ -299,9 +290,10 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float2 cell = floor(screen/_OpeningBasin.w*77);
                 float threshold = lerp(.05,.92,PaperHash(cell));
                 float release = OpeningBreakup(screen,p);
-                float surviving = 1-smoothstep(threshold-.07,threshold+.07,release);
+                float surviving = (1-smoothstep(threshold-.07,threshold+.07,release))*(1-smoothstep(.22,.49,p));
                 float floorInk = light*glyph*(.38+.16*rain.y);
-                paper.rgb = arrival*surviving*max(floorInk,rain.x);
+                float focus = ProjectionContact(length(screen-_OpeningFocus.xy),1.55)*_OpeningFocus.z;
+                paper.rgb = arrival*surviving*max(floorInk,rain.x)*(1+.76*focus);
                 return paper;
             }
 
@@ -332,29 +324,33 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 if (visibility < .005) return o;
 
                 float2 throat = OpeningThroat();
-                float angle = atan2(source.y-throat.y,source.x-throat.x);
                 float reach = length((source-throat)/_OpeningBasin.w);
-                float crossing = .81+.18*saturate(reach/7)+.09*speedVariation;
+                float crossing = .73+.21*saturate(reach/7)+.13*speedVariation;
                 if (p >= crossing)
                 {
-                    // The same stroke grain crosses the throat before it can form the next phrase.
+                    // Stagger each grain along an upward path into its typeset position.
                     float2 ink = input.destination.xy;
-                    float exit = saturate((p-crossing)/lerp(.22,.43,flick));
-                    float gather = smoothstep(.04,1,exit);
-                    float arc = sin(3.14159*exit);
-                    float direction = angle+5.6+2.7*exit;
-                    float2 wake = float2(cos(direction),.61*sin(direction))*(.40+1.12*speedVariation);
-                    float3 flight = float3(lerp(throat,ink,gather)+arc*wake,arc*(2*seed-1)*1.05);
-                    float depart = smoothstep(.873+.023*flick,.992,_InkProgress);
-                    float2 scatter = float2(cos(input.detail.z),sin(input.detail.z));
-                    flight.xy += depart*(scatter*(.64+3.5*seed)+wake);
-                    flight.z += depart*3.4*cos(input.detail.z+.67);
-                    float2 tip = Lens(flight);
-                    float size = lerp(.009,.019,gather)*lerp(.73,1.28,flick);
+                    float rise = saturate((p-crossing)/lerp(.35,.56,flick));
+                    float travel = smoothstep(0,1,rise);
+                    float bend = travel*(1-travel)*4;
+                    float2 lift = lerp(throat,ink,travel);
+                    lift.x += bend*((speedVariation-.5)*1.65+.18*sin(travel*5+seed*19));
+                    lift.y -= bend*(.38+.67*flick);
+                    float depth = -5.0*(1-travel)+bend*(speedVariation-.5)*2.9;
+                    float depart = smoothstep(.893+.032*flick,.998,_InkProgress);
+                    float drift = (seed-.5)*(2.7+.8*sin(ink.y*1.7))+.48*sin(input.detail.z+depart*1.8);
+                    lift += depart*float2(drift,.18+1.75*speedVariation);
+                    float2 tip = ink+Lens(float3(lift-ink,depth*travel));
+                    float2 separation = tip-_MarketPointer.xy;
+                    float contact = ProjectionContact(length(separation),1.64)*_MarketPointer.z;
+                    tip += bend*contact*(separation*.35+_MarketCursorVelocity*.031);
+                    tip += ProjectionWake(tip,1)*lerp(1.35,.43,travel);
+                    float size = lerp(.006,.017,travel)*lerp(.75,1.24,flick);
                     o.positionCS = TransformObjectToHClip(float3(tip+input.corner*size,0));
                     o.corner = input.corner;
-                    o.opacity = visibility * smoothstep(0,.34,exit)*(1-smoothstep(.17,.96,depart));
-                    o.tint = lerp(1,.006,smoothstep(.28,.71,OpeningPaper(tip)));
+                    float exit = 1-smoothstep(1.59,1.80,p);
+                    o.opacity = visibility*lerp(.075,.94,smoothstep(0,.45,rise))*(1-depart)*exit;
+                    o.tint = .96;
                     return o;
                 }
 
@@ -367,6 +363,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float start = .031+.12*PaperNoise(source/_OpeningBasin.w*1.90)+.08*speedVariation;
                 float time = pow(saturate((p-start)/(crossing-start)),1.46);
                 float radius = 0, front = 0;
+                source += ProjectionWake(source,1)*(1-time);
                 float2 tip = ProjectDrainGrain(source,time,radius,front);
                 float foreground = front*smoothstep(1.05,3.90,radius);
                 float streakMix = smoothstep(.24,.68,time);
@@ -378,19 +375,25 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float speed = length(path);
                 float2 tangent = speed > .0001 ? path/speed : float2(1,0);
                 float2 normal = float2(-tangent.y,tangent.x);
-                float width = lerp(.007,.025,flick*flick)*lerp(1,1.34,foreground)*_OpeningBasin.w;
-                float trail = width+min(lerp(.16,.43,foreground)*_OpeningBasin.w,speed*.58);
+                float width = lerp(.006,.021,flick*flick)*lerp(.68,1.75,front)*_OpeningBasin.w;
+                float tailFade = 1-smoothstep(.58,.90,time);
+                float trail = width+min(lerp(.12,.36,foreground)*_OpeningBasin.w,speed*.58)*tailFade;
                 float2 pos = tip-path*min(.45,trail/max(.0001,speed))
                            + tangent*(input.corner.x*trail)+normal*(input.corner.y*width);
                 o.positionCS = TransformObjectToHClip(float3(pos,0));
                 o.corner = input.corner;
                 o.isPaper = 3;
                 o.rune = streakMix;
-                float entering = 1-smoothstep(.85,1,time);
+                float entering = lerp(1,.075,smoothstep(.60,1,time));
                 float thinning = lerp(1,smoothstep(.60*foreground-.07,.60*foreground+.07,flick),foreground);
-                o.opacity = visibility*entering*thinning*lerp(.55,1.14,frac(seed*187));
-                o.tint = lerp(1,.006,smoothstep(.28,.71,OpeningPaper(tip)));
+                o.opacity = visibility*entering*thinning*lerp(.44,1.20,front)*lerp(.65,1.0,frac(seed*187));
+                o.tint = .96;
                 return o;
+            }
+
+            float MarketPaperArrival()
+            {
+                return smoothstep(0,2.8,_ThoughtAge);
             }
 
             float MarketWordAge(float group)
@@ -442,18 +445,28 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 away /= max(.10,length(away));
                 float2 scatter = glyph + away*lerp(.63,2.65,h)*cue.w;
                 scatter += float2(-away.y,away.x)*(k-.5)*cue.w;
-                float2 field = lerp(_OpeningFrame.xy,_OpeningFrame.zw,float2(k,h));
-                float2 dust = lerp(scatter,field,.18+.52*k);
-                float driftAge = max(0,age-.18);
-                dust += float2(sin(driftAge*1.22+6.28*h)-sin(6.28*h),
-                               cos(driftAge*.93+6.28*k)-cos(6.28*k))*.34;
+                // Grains follow a common bend with adjacent letters staying in the same lane.
+                float2 axis = _CascadeHeading;
+                float2 side = float2(-axis.y,axis.x);
+                float2 fromSelection = glyph-_WordCascade.xy;
+                float lane = sin(dot(fromSelection,side)*.68+group*.40);
+                float flight = smoothstep(.13+.16*h,.96+.52*k,age);
+                float2 air = _WordCascade.xy+axis*(1.55+3.2*k)+side*(dot(fromSelection,side)*.57+1.9*lane);
+                air += side*(.95*sin(1.8*flight+lane*2.2)*sin(flight*3.14159));
+                air += away*(.29+.82*h);
+                float driftAge = max(0,age-.52);
+                air += side*.35*sin(driftAge*1.3+lane*2.8) + axis*.23*sin(driftAge*.84+h*6.28);
+                float2 middle = (_OpeningFrame.xy+_OpeningFrame.zw)*.5;
+                float2 span = max(.01,(_OpeningFrame.zw-_OpeningFrame.xy)*.51);
+                air = middle+span*tanh((air-middle)/span);
+                float2 dust = lerp(scatter,air,flight*.87);
                 return lerp(glyph,dust,amount);
             }
 
-            Varyings ThoughtCurrent(Attributes input)
+            Varyings ThoughtCurrent(Attributes input, float thoughtAge)
             {
                 if (_InkProgress < 1.0) return OpeningCurrent(input);
-                Varyings output;
+                Varyings output = (Varyings)0;
                 float2 anchor = input.positionOS.xy;
                 float group = input.positionOS.z - 1;
                 float ambient = step(8,group);
@@ -463,8 +476,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
 
 
                 float phase = input.detail.z;
-                float age = max(0,_ThoughtAge);
-                float localAge = MarketWordAge(group);
+                float age = max(0,thoughtAge);
+                float localAge = MarketWordAge(group)+thoughtAge-_ThoughtAge;
 
                 // The peripheral thoughts keep returning on independent tides.
                 float period = 8.8 + .93*max(0,row);
@@ -526,8 +539,9 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float dispersal;
                 float2 dust = CascadeGlyph(glyph,group,dispersal);
                 float2 position = dust + (motion+anchor-glyph+grainJitter)*(1-dispersal);
-                float hover = (1-dispersal)*smoothstep(.75,2.15,localAge);
-                position += MarketCursorRipple(position,phase,seed,hover);
+                float hover = smoothstep(.75,2.15,localAge)*lerp(.83,1.85,dispersal);
+                position += MarketCursorRipple(position,phase,seed,hover)
+                    + ProjectionWake(position,1)*lerp(.75,1.65,dispersal);
                 float glint = smoothstep(.972,.999,seed);
                 radius = lerp(radius,.0049+.0075*seed+.010*glint,dispersal);
                 output.positionCS = TransformObjectToHClip(float3(position+input.corner*radius,0));
@@ -539,8 +553,9 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 output.rune = glint*dispersal;
                 float settled = smoothstep(.70,.95,gather)*MarketStrokeAmount(localAge);
                 float paperWash = max(step(.001,_WashPhase),_WashReverse);
-                output.tint = lerp(.012,1,max(settled,paperWash));
-                output.tint = lerp(output.tint,float3(.79,.86,1),dispersal*.66);
+                float openingGlow = 1-MarketPaperArrival();
+                output.tint = lerp(.012,1,max(max(settled,paperWash),openingGlow));
+                output.tint = lerp(output.tint,.86,dispersal*.66);
                 return output;
             }
 
@@ -581,6 +596,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     influence = 1-smoothstep(.65,3.55,length(basePoint-center));
                     float expansion = 1-exp(-7*age);
                     float2 flight = center+direction*(.035+.18*seed+expansion*(.55+2.75*seed));
+                    flight += _CascadeHeading*expansion*(.25+seed*1.2);
                     position = lerp(position,flight,influence*(1-smoothstep(.32,.96,age)));
                 }
                 if (formation)
@@ -599,6 +615,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     float proximity = 1-smoothstep(.12,1.25,length(position-_MarketPointer.xy));
                     light *= lerp(1,.38+.12*depthScale+.45*proximity*_MarketPointer.z,amount);
                 }
+                position += ProjectionWake(position,1)*lerp(.55,1.25,seed);
                 star.positionCS = TransformObjectToHClip(float3(position+input.corner*radius,0));
                 star.corner = input.corner;
                 star.opacity = light*_Reveal*night;
@@ -775,11 +792,10 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             }
 
             #include "ThoughtObjectPerformance.hlsl"
-            #include "ImageDotMotion.hlsl"
 
             Varyings StoryVertex(Attributes input)
             {
-                Varyings output;
+                Varyings output = (Varyings)0;
                 float2 center = StoryCenter(_Branch);
                 float seed = input.detail.w;
                 float age = saturate(_Shed);
@@ -813,8 +829,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float volume = smoothstep(.48,.94,progress);
                 float stable = modeled ? smoothstep(.75,.99,progress) : 0;
                 float yaw = volume*lerp(.34*sin(clock*.83)+.22*cos(clock*.39)+.21,
-                    .07+.05*sin(clock*.47),stable);
-                float tilt = volume*lerp(.10+.13*sin(clock*.59),.057+.036*sin(clock*.69),stable);
+                    .22+.28*sin(clock*.49)+clamp(_MarketPointer.x*.04,-.22,.22)*_MarketPointer.z,stable);
+                float tilt = volume*lerp(.10+.13*sin(clock*.59),.14+.11*sin(clock*.61),stable);
                 p.xz = Rotate(p.xz,yaw);
                 p.yz = Rotate(p.yz,tilt);
                 p.z += depth;
@@ -839,40 +855,49 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float4 particle = input.destination;
                 float2 extent = max(_OpeningFrame.zw-_OpeningFrame.xy,float2(.01,.01));
                 float height = min(extent.y*.75,extent.x*.94);
-                float2 rest = (_OpeningFrame.xy+_OpeningFrame.zw)*.5 + height*particle.xy;
+                float2 center = (_OpeningFrame.xy+_OpeningFrame.zw)*.5;
+                float2 gaze = clamp((_MarketPointer.xy-center)/extent*2,-1,1)*_MarketPointer.z;
+                float3 volume = ImageDotVolume(particle.xy,particle.z,particle.w,seed,clock,gaze);
+                float2 rest = center + height*volume.xy;
                 float interior = smoothstep(.35,.98,particle.z);
                 float gather = smoothstep(0,.80+.16*seed,_MorphProgress);
                 float settled = smoothstep(.78,.994,_MorphProgress);
                 float2 source = FormationSource(input.positionOS);
                 float2 position = lerp(source,rest,gather);
                 float arc = gather*(1-gather)*height*.34;
-                position += arc*float2(cos(phase+2.6*gather),sin(phase+2.6*gather));
+                float lane = sin(source.x*.67+source.y*.34);
+                float2 side = float2(-_CascadeHeading.y,_CascadeHeading.x);
+                position += arc*(side*lane+_CascadeHeading*(seed-.65))*.82;
 
-                // Idle movement is less than one pixel at 1080p. The outline holds its position.
+                // Interior grains drift more freely than the contours.
                 float2 idle = ImageDotIdle(clock,seed,phase);
-                position += idle*(height*.00039*interior*settled);
+                position += idle*(height*.0035*interior*settled);
 
                 float2 offset = rest-(_MarketPointer.xy-_MarketCursorVelocity*.016);
                 position += ImageDotGaze(offset,height,clock,phase,idle)*interior*settled*_MarketPointer.z;
 
+                float touch = ProjectionContact(length(offset),height*.17)*_MarketPointer.z;
+                position += MarketCursorRipple(position,phase,seed,lerp(1.38,.71,gather))
+                    + ProjectionWake(position,1)*lerp(1.5,.78,gather);
+                position += idle*(height*.018*touch*interior*settled);
                 float brightness = ImageDotBrightness(clock,seed,phase,particle.z);
-                float imageAlpha = lerp(.51,.95,particle.w)*brightness;
+                float imageAlpha = lerp(.43,.95,particle.w)*brightness*lerp(1,.42,step(.90,seed))*saturate(.86+volume.z*.72);
                 float radius = height*lerp(.00066,.00115,particle.w)*lerp(.87,1.13,seed);
                 radius = lerp(.006+.006*seed,radius,gather);
                 float sourceAlpha = (.19+.60*seed)*input.detail.y;
-                float tone = lerp(sourceAlpha,imageAlpha,gather);
+                float tone = lerp(sourceAlpha,imageAlpha,gather)*(1+.44*touch*settled);
                 float present = lerp(1,step(.001,particle.w),gather);
 
                 output.positionCS = TransformObjectToHClip(float3(position+input.corner*radius,0));
                 output.corner = input.corner;
                 output.opacity = tone*present*_Reveal*_SourceBlend;
-                output.tint = lerp(float3(.85,.91,1),float3(1,.985,.93),gather);
+                output.tint = 1;
                 return output;
             }
 
-            Varyings Vert(Attributes input)
+            Varyings SceneVertex(Attributes input)
             {
-                Varyings output;
+                Varyings output = (Varyings)0;
                 if (input.detail.x < -2.5) return MarketStar(input);
                 if (input.detail.x < -1.5)
                 {
@@ -880,7 +905,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     float2 pos = input.positionOS.xy;
                     float visible;
                     if (group == 14)
-                        visible = smoothstep(.771,.815,_InkProgress)*(1-smoothstep(.875,.929,_InkProgress));
+                        visible = 0;
                     else
                     {
                         pos += _ThoughtOffsets[group].xy;
@@ -908,7 +933,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     return output;
                 }
 
-                if (input.positionOS.z >= 1) return ThoughtCurrent(input);
+                if (input.positionOS.z >= 1) return ThoughtCurrent(input,_ThoughtAge);
                 if (input.destination.w >= 64) return StoryVertex(input);
                 if (_ImageDotFormation > .5) return ImageDotVertex(input);
 
@@ -1071,7 +1096,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float push = sin(t*3.141593);
                 float depth = push*(1.50*sin(theta+.8)+.42*cos(theta*2.0));
                 position = FormationView(position,clock,t,modeled,depth);
-                position.xy += MarketCursorRipple(position.xy,phase,seed,gather*.24);
+                position.xy += MarketCursorRipple(position.xy,phase,seed,lerp(1.45,.64,gather))
+                    + ProjectionWake(position.xy,1)*lerp(1.55,.87,gather);
                 output.opacity *= lerp(1,clamp(.79+.25*position.z,.30,1.23),max(push,volume));
                 output.positionCS = TransformObjectToHClip(float3(position.xy,0));
                 output.corner = input.corner;
@@ -1093,6 +1119,35 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     output.opacity *= 1+.62*leadingEdge+.45*pearl;
                 }
                 output.tint = lerp(_ThoughtColor.rgb,surfaceColor,smoothstep(.16,.77,t));
+                return output;
+            }
+
+            Varyings Vert(Attributes input)
+            {
+                float tag = input.positionOS.z;
+                bool formation = input.detail.x > 0 && tag > 0 && tag < 1;
+                if (!formation) return SceneVertex(input);
+
+                bool extra = input.detail.y < 0;
+                input.detail.y = abs(input.detail.y);
+                float blend = smoothstep(0,.24,_MorphProgress);
+                Varyings output = SceneVertex(input);
+                output.tint = dot(output.tint,float3(.299,.587,.114));
+                if (extra)
+                {
+                    output.opacity *= blend;
+                    return output;
+                }
+                if (blend < 1)
+                {
+                    input.positionOS.z = round(tag*16);
+                    Varyings source = ThoughtCurrent(input,_TransferThoughtAge);
+                    output.positionCS = lerp(source.positionCS,output.positionCS,blend);
+                    output.opacity = lerp(source.opacity,output.opacity,blend);
+                    output.tint = lerp(source.tint,output.tint,blend);
+                    output.isPaper = 4;
+                    output.rune = lerp(source.rune,output.rune,blend);
+                }
                 return output;
             }
 
@@ -1524,8 +1579,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     float3 pigment = saturate(RenderInk(input.corner).rgb);
                     if (_InkProgress < 1)
                     {
-                        float openingLight = _OpeningFlow.w > .79 ? OpeningPaper(input.corner) : 0;
-                        return half4(max(pigment,openingLight),1);
+                        return half4(pigment,1);
                     }
                     if (_WashPhase >= 1)
                         return _WashReverse > .5 ? half4(1,1,1,1) : half4(pigment,1);
@@ -1540,6 +1594,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                         paper = _WashReverse > .5 ? lerp(pigment.r,1,wet) : lerp(paper,pigment.r,wet);
                     }
                     if (_WashReverse > .5 && _WashPhase <= 0) return half4(pigment,1);
+                    if (_WashPhase <= 0 && _WashReverse < .5)
+                        paper *= MarketPaperArrival();
                     return half4(paper,paper,paper,1);
                 }
                 float d = length(input.corner);

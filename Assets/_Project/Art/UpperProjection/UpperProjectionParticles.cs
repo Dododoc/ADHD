@@ -176,6 +176,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         starBurstStart = -1f;
         starGazeGroup = -1;
         cursorWasInside = false;
+        pointerWake.Clear();
         cursorVisibility = 0f;
         cursorVelocity = Vector2.zero;
         marketInterruption = 0;
@@ -290,6 +291,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 thoughtTravel[j][axis] *= fraction;
             }
         }
+        marketGlyphs = allGlyphs;
         mainPointCount = allGlyphs.Count;
         mainMesh = CreateMesh(allGlyphs, null, 29, lettering: lettering);
         if (lettering != null)
@@ -337,6 +339,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private int preparedBranch = -1;
     private bool preparedImageDots;
+    private List<Vector3> marketGlyphs;
+    private float transferThoughtAge;
+    private readonly ProjectionPointerWake pointerWake = new();
 
     private void PrepareBranch(int word)
     {
@@ -345,14 +350,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         branchMesh = null;
         // The choice determines the picture. Every visible phrase supplies grains.
         var glyphs = new List<Vector3>(mainPointCount);
-        for (int i = 0; i < thoughtOffsets.Length; i++)
-        {
-            var group = i < BranchCount ? mainGlyphs[i] : peripheralGlyphs[i-BranchCount];
-            if (group == null) continue;
-            foreach (Vector3 dot in group)
-                glyphs.Add(new Vector3(dot.x, dot.y, (i+1)/16f));
-        }
-        if (glyphs.Count == 0) glyphs.AddRange(mainGlyphs[word]);
+        foreach (Vector3 dot in marketGlyphs)
+            glyphs.Add(new Vector3(dot.x, dot.y, dot.z / 16f));
         int objectWidth = thoughtObjects.width / 4;
         int objectHeight = thoughtObjects.height / 2;
         var objectTile = Tile(word, 4, 2, objectWidth, objectHeight);
@@ -374,7 +373,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
 
         branchPointCount = glyphs.Count;
-        branchMesh = CreateMesh(glyphs, targets, word + 41, imageDots: imageDots);
+        branchMesh = CreateMesh(glyphs, targets, word + 41, lettering: lettering, imageDots: imageDots);
         preparedBranch = word;
         preparedImageDots = imageDots;
     }
@@ -386,6 +385,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat("_Branch",word);
         properties.SetFloat("_Route", Random.Range(1,950));
         properties.SetFloat("_ImageDotFormation",preparedImageDots ? 1f : 0f);
+        transferThoughtAge = properties.GetFloat("_ThoughtAge");
+        properties.SetFloat("_TransferThoughtAge",transferThoughtAge);
         meshFilter.sharedMesh = branchMesh;
         Advance(Stage.Forming, Time.unscaledTime);
         SetCascade(MarketBurstSeconds, true);
@@ -415,6 +416,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         CompanionMartSelected?.Invoke(word, BranchForWord(word));
         starBurstStart = now;
         starBurstCenter = anchor;
+        Vector2 heading = new(-anchor.x * .16f,-1f);
+        heading += Vector2.ClampMagnitude(cursorVelocity * .14f,.58f);
+        properties.SetVector("_CascadeHeading",heading.normalized);
         starCharge = 0f;
         dwellWord = -1;
         dwellStart = -1;
@@ -670,6 +674,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
 
         var random = new System.Random(seed);
+        var grainRandom = new System.Random(29);
         for (int dot = 0; dot < dotCount; dot++)
         {
             Vector3 anchor = glyphs[dot % glyphs.Count];
@@ -717,8 +722,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 target.z += Unit(random) * 0.9f;
                 target.w *= 0.43f;
             }
-            var detail = new Vector4(Mathf.Lerp(0.006f, 0.0125f, Unit(random)),
-                Mathf.Lerp(0.55f, 1f, Unit(random)), Unit(random) * 2f * Mathf.PI, Unit(random));
+            var detail = new Vector4(Mathf.Lerp(0.006f, 0.0125f, Unit(grainRandom)),
+                Mathf.Lerp(0.55f, 1f, Unit(grainRandom)), Unit(grainRandom) * 2f * Mathf.PI, Unit(grainRandom));
+            if (targets != null && dot >= glyphs.Count)
+                detail.y = -detail.y;
             if (openingDust && lettering.Opening.Count > 0)
             {
                 int destination = random.Next(lettering.Opening.Count);
@@ -860,6 +867,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             inkStart = now;
         float duration = Mathf.Approximately(inkSeconds, 2.6f) ? 7.2f : inkSeconds;
         duration = Mathf.Max(duration, 24.5f);
+        UpdateMarketPointer();
         if (openingDustMesh != null && openingActivatedAt >= 0 && now-openingActivatedAt >= OpeningTransitionSeconds)
         {
             meshFilter.sharedMesh = mainMesh;
@@ -878,7 +886,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat(InkProperty, 1f);
 
         float thoughtAge = now-openingActivatedAt-OpeningTransitionSeconds;
-        UpdateMarketPointer();
         bool thoughtField = stage == Stage.Main;
         bool showWords = thoughtField || stage == Stage.InkSpreading || stage == Stage.InkReceding ||
             stage == Stage.Bursting || stage == Stage.ReturningWords;
@@ -938,6 +945,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 break;
             case Stage.Forming:
                 SetCascade(MarketBurstSeconds + age,true);
+                properties.SetFloat("_TransferThoughtAge",transferThoughtAge + age);
                 Apply(Mathf.Clamp01(age / (formationSeconds + 2.2f)), 1f, RelatedColor, branchPointCount);
                 if (age >= formationSeconds + 2.2f)
                 {
@@ -962,6 +970,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if (age >= ReturnObjectSeconds)
                 {
                     meshFilter.sharedMesh = mainMesh;
+                    properties.SetFloat("_ThoughtAge",transferThoughtAge);
                     ReleaseMesh(branchMesh);
                     branchMesh = null;
                     Advance(Stage.ReturningWords, now);
@@ -1066,6 +1075,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         cursorVelocity = Vector2.Lerp(cursorVelocity, targetVelocity, 1f - Mathf.Exp(-13f * dt));
         properties.SetVector("_MarketPointer", new Vector4(cursorPosition.x, cursorPosition.y, cursorVisibility, 0f));
         properties.SetVector("_MarketCursorVelocity", cursorVelocity);
+        properties.SetVectorArray("_PointerWake",pointerWake.Update(cursorPosition,inside,1.12f));
+        properties.SetVectorArray("_PointerWakeDirection",pointerWake.Directions);
     }
 
     private void UpdateMarketStars(float now)
@@ -1183,7 +1194,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat("_MainStroke", meshFilter.sharedMesh == mainMesh ? visibility : 0f);
         properties.SetFloat(ProgressProperty, progress);
         float grains = meshFilter.sharedMesh == branchMesh
-            ? branchMesh.vertexCount * .25f - 1f - MarketFormationStarCount
+            ? branchMesh.vertexCount * .25f - 1f - MarketFormationStarCount - (lettering?.WordAreas.Length ?? 0)
             : DotCount;
         properties.SetFloat(GlyphOpacityProperty, 6.3f * pointCount / Mathf.Max(1f,grains));
         properties.SetFloat(RevealProperty, visibility);

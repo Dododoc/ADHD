@@ -101,7 +101,11 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
         model.yz = Rotate(model.yz, -.26);
         model *= 1.38;
         model.x -= 1.53;
-        light *= 1 + .32 * drop * step(.5, member);
+        float touch = ProjectionContact(length(_MarketPointer.xy-float2(-1.53,.88)),1.7)*_MarketPointer.z;
+        float lift = touch*step(1.5,member);
+        model.y += lift*.46;
+        model.xy = float2(-1.53,.88)+Rotate(model.xy-float2(-1.53,.88),lift*.12);
+        light *= 1 + .32 * drop * step(.5, member) + lift*.24;
         float contact = exp(-abs(age-.23-delay)*36);
         light *= 1 + .33 * contact * exp(-abs(model.x + 1.52 - 13*(age-.23-delay))*2.1);
         if (group == 1 && member < 2)
@@ -138,6 +142,12 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
         {
             float fabric = saturate((model.y+1.61)*.55) * (.31 + .69 * abs(model.z-1.19)*.36);
             float wind = sin(clock * 3.1 - model.z * 2.7 + model.y * 1.4);
+            float2 wake = ProjectionWake(model.xy,1);
+            float touch = ProjectionContact(length(_MarketPointer.xy-model.xy),1.42)*_MarketPointer.z;
+            float flap = fabric*(touch+.95*length(wake));
+            model.z += flap*(.22+.18*sin(clock*5.2-model.y*3));
+            model.xy += wake*.86*fabric;
+            light *= 1+.39*flap;
             model.x += (group == 1 ? 1 : -1) * .135 * fabric * wind;
             model.y += .08 * fabric * sin(clock*2.29-model.z*3);
             light *= .91 + .15 * wind * fabric;

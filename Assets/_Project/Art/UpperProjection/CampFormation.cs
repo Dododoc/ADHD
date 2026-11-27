@@ -13,6 +13,7 @@ internal sealed class CampFormation
     private int frame = -1;
     private Vector2 pointerPosition;
     private float pointerVisibility;
+    private readonly ProjectionPointerWake pointerWake = new();
 
     internal RenderTexture Surface { get; }
 
@@ -111,6 +112,8 @@ internal sealed class CampFormation
         if (inside) pointerPosition = new Vector2(cursor.x,1-cursor.y);
         pointerVisibility = Mathf.Lerp(pointerVisibility,inside ? 1f : 0f,1f-Mathf.Exp(-16f*Time.unscaledDeltaTime));
         material.SetVector("_ImagePointer", new Vector4(pointerPosition.x,pointerPosition.y,pointerVisibility,0));
+        material.SetVectorArray("_PointerWake",pointerWake.Update(pointerPosition,inside,.18f));
+        material.SetVectorArray("_PointerWakeDirection",pointerWake.Directions);
         RenderTexture previous = RenderTexture.active;
         try
         {

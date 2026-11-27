@@ -6,12 +6,10 @@ internal static partial class ThoughtObjectSurfaces
     {
         0 => "FormationDots/MarketGrill",
         1 => "FormationDots/MarketMemo",
-        2 => "FormationDots/MarketBrick",
         3 => "FormationDots/MarketTag",
         4 => "RamenBowlDots",
         5 => "FormationDots/MarketPhone",
         6 => "SeatedCatDots",
-        7 => "FormationDots/MarketTent",
         _ => null
     };
 

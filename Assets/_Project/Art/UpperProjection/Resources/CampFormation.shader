@@ -55,7 +55,12 @@ Shader "Hidden/Capstone/CampFormation"
                 float fold = v.target.y*.93+v.target.x*.37+floor(second*3)*2.0944+elapsed*1.18;
                 float2 foldedSheet = float2(.26*cos(fold)+v.target.x*.043,.18*sin(fold)+.047*sin(2*fold));
                 sweep = lerp(foldedSheet,sweep,smoothstep(.72,.99,seed));
-                return lerp(origin,target,arrive) + sweep * (.43+.57*second) * spiral;
+                float2 position = lerp(origin,target,arrive) + sweep * (.43+.57*second) * spiral;
+                float2 aspect = float2(_Form.w/_Form.z,1);
+                float2 offset = (position-_ImagePointer.xy)*aspect;
+                float touch = ProjectionContact(length(offset),.21)*_ImagePointer.z;
+                float2 lift = float2(offset.x*.38,.063+offset.y*.16)*touch/aspect;
+                return position + (lift+ProjectionWake(position,aspect)*1.24)*saturate(spiral+arrive);
             }
 
             Varying DotVarying(float2 uv, float2 corner)
@@ -76,21 +81,23 @@ Shader "Hidden/Capstone/CampFormation"
                 float clock = _Form.x;
                 float height = .75;
                 float2 aspect = float2(_Form.w/_Form.z,1);
-                float2 rest = float2(.5,.5) + height*v.target.xy/aspect;
+                float2 viewOffset = (_ImagePointer.xy-.5)*2*_ImagePointer.z;
+                float3 volume = ImageDotVolume(v.target.xy,v.detail.y,v.detail.x,seed,clock,viewOffset);
+                float2 rest = .5+height*volume.xy/aspect;
                 float2 pixel = FlyToTarget(v,rest,elapsed,arrive,spiral);
                 float settle = smoothstep(.79,1,arrive);
                 float interior = smoothstep(.35,.98,v.detail.y);
                 float2 idle = ImageDotIdle(clock,seed,phase);
                 float2 offset = (rest-_ImagePointer.xy)*aspect;
                 float2 gaze = ImageDotGaze(offset,height,clock,phase,idle)*_ImagePointer.z;
-                pixel += (height*.00039*idle+gaze)*interior*settle/aspect;
+                pixel += (height*.0035*idle+gaze)*interior*settle/aspect;
 
                 float radius = height/_Form.w*lerp(.00066,.00115,v.detail.x)*lerp(.87,1.13,seed);
                 Varying o = DotVarying(pixel+v.corner*lerp(1.25,radius,arrive)*_Form.zw,v.corner);
                 float brightness = ImageDotBrightness(clock,seed,phase,v.detail.y);
-                float light = lerp(.51,.95,v.detail.x)*brightness*step(.001,v.detail.x);
+                float light = lerp(.43,.95,v.detail.x)*brightness*step(.001,v.detail.x)*lerp(1,.42,step(.90,seed))*saturate(.86+volume.z*.72);
                 o.power = lerp(.23+.21*second,light,arrive)*smoothstep(.04,.75,elapsed);
-                o.pearl = float4(lerp(float3(.85,.91,1),float3(1,.985,.93),arrive),0);
+                o.pearl = float4(1,1,1,0);
                 return o;
             }
 
@@ -158,7 +165,7 @@ Shader "Hidden/Capstone/CampFormation"
                     shape.y += billow * .13 * sin(drift * .67 + shape.x * 2.9);
                 }
 
-                float yaw = .17 + .25 * sin(localTime*.39 + .8);
+                float yaw = .17 + .40*sin(localTime*.48+.8) + (_ImagePointer.x-.5)*.34*_ImagePointer.z;
                 if (kind > 1.5 && kind < 2.5) yaw = .19*localTime;
                 shape.xz = Rotate(shape.xz,yaw);
                 shape.yz = Rotate(shape.yz,kind > 4.5 && kind < 5.5 ? -.40 : -.08);
@@ -201,7 +208,8 @@ Shader "Hidden/Capstone/CampFormation"
                 float core = 1-smoothstep(.74-aa,.74+aa,d);
                 float halo = (.79*exp2(-22*d*d)+.20*exp2(-4.8*d*d))*(1-smoothstep(.85,1,d));
                 float energy = lerp(core,halo,i.pearl.a)*i.power;
-                return float4(i.pearl.rgb*(energy*1.24),saturate(energy*2.2));
+                float light = dot(i.pearl.rgb,float3(.299,.587,.114))*energy*1.24;
+                return float4(light.xxx,saturate(energy*2.2));
             }
             ENDHLSL
         }

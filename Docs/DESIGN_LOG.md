@@ -114,3 +114,13 @@ Created UpperProjection.unity for full-screen upper-art authoring without LowerS
 
 ## Upper projection particle motion
 Moved the opening drain to the lower edge and sampled grains beyond the viewport with a feathered radial boundary. Replaced the galaxy with a local gather and burst. Market glyphs continue drifting into formation, with the chosen mesh prepared during dwell. Market and camp formations now carry a cursor-reactive ambient dot layer.
+
+## Upper projection depth and particle continuity
+Retain source glyph positions and particle seeds at the market formation handoff. Add a short pointer wake and use perspective on the opening drain and reconstructed image-dot depth. The shared rig applies these effects in the upper workspace and the integrated scene.
+The brick and tent use their existing procedural 3D surfaces. The cat and other image-dot subjects retain their silhouettes with reconstructed depth.
+
+## Opening particle return
+Removed the opening white iris. Grains converge into the lower edge, rise at staggered speeds and assemble in white against black. The market paper appears gradually after the opening.
+
+## Cursor gesture and transition response
+Opening and market grains follow directional cursor trails. Word dispersal follows folded lanes before recombination. The brick stack lifts under attention and cursor motion travels through tent fabric.
