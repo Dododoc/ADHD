@@ -1,0 +1,1045 @@
+{
+  "batch": 4,
+  "mode": "built-in image_gen",
+  "source": "Art/Renders/keyframes/batch4_camp.md",
+  "createdAt": "2026-11-28T05:09:31.162Z",
+  "order": [
+    "C11",
+    "C21",
+    "C22",
+    "C23",
+    "C14",
+    "C24",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C31",
+    "C32"
+  ],
+  "frames": [
+    {
+      "scene": "camp",
+      "cut": "C1c-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C1c-1_end.png",
+      "uses": [
+        "C1c-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "그릴 너머 → 옆 사이트 가족 (꼬리 생각: 우리 가족도 나중에)",
+      "no": "C11",
+      "save": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C1c-1_end.png",
+        "Art/Renders/conti/C1c-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking past our site toward the neighbouring campsites: other campers' glowing tents, chairs and lanterns. Our friend in the blue shirt stands with his back to me by the log pile; beyond him, at the neighbouring sites, a woman in a green top and a small girl, and further away a mother, a father and a small boy, all small and seen from behind. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C1c-1_end.png",
+          "sha256": "0846b5935283a54b77f6af56bf0e82d695df9ee1ec374daffbd4b65705531ce2"
+        },
+        {
+          "path": "Art/Renders/conti/C1c-1_end.png",
+          "sha256": "00471210e86a20e9b4c0b875a4c8dcea5de6888655a5441bab3414b2e6800e11"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-c841724c-6ea9-4f1e-ac82-a88c9189988a.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking past our site toward the neighbouring campsites: other campers' glowing tents, chairs and lanterns. Our friend in the blue shirt stands with his back to me by the log pile; beyond him, at the neighbouring sites, a woman in a green top and a small girl, and further away a mother, a father and a small boy, all small and seen from behind. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nPreserve Image 1's asymmetric framing: our cropped grill and table at bottom LEFT, smoke along LEFT edge, fire bowl and logs at left-centre, nearest empty chair near centre, the blue-shirt friend and neighbouring families in the middle distance. The RIGHT HALF remains mostly empty dark ground and forest. No extra campers or objects; all people seen from behind.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+      "generatedAt": "2026-11-28T05:14:30.412Z",
+      "notes": [
+        "생성 중 색 콘티가 외부 갱신됨. 최신 콘티와 의복 색/뒷모습을 대조함."
+      ],
+      "externalReferenceUpdates": [
+        {
+          "id": "C11",
+          "path": "Art/Renders/conti/C1c-1_end.png",
+          "initial": "00471210e86a20e9b4c0b875a4c8dcea5de6888655a5441bab3414b2e6800e11",
+          "current": "e6ac933b4181c5f3bc524ba28553a971aadd41b0d158325dc0eb46899d75f0dc"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C1b-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C1b-1_end.png",
+      "uses": [
+        "C1b-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "그릴 너머 → 장작 더미와 도끼 (꼬리 생각: 장작 저거 직접 하신건가)",
+      "no": "C21",
+      "save": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C1b-1_end.png",
+        "Art/Renders/conti/C1b-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C1b-1_end.png",
+          "sha256": "a0f977ccd877b2e5ecbeef3351e4d994eb40ad61883f12b981d9c75cb14c3617"
+        },
+        {
+          "path": "Art/Renders/conti/C1b-1_end.png",
+          "sha256": "a73f9d8a7cffb15b3d1b1405defbc1993aaeeac26b6fe1e5248f003ae975910d"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-026eb76e-ab72-4783-b68d-6cccb9899901.png",
+      "actualPrompt": "Edit Image 1 locally, preserving its exact camera and every object, light and position. Correct ONLY the background people's clothing colours to Image 2: the nearest tall back-facing man's shirt at x58% y36% is muted blue, the shorter person immediately to his left wears muted green, the woman further right near the lantern wears muted mauve, and far-right man muted brown. Their trousers remain dark. All heads remain turned away and featureless. Keep the original low-poly faceted night style, food grill, smoke, fire, chairs, logs, axe, tents and empty ground unchanged. No text. Image 2 is the updated colour sketch, use colour only. Widescreen 16:9, largest native output.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+      "generatedAt": "2026-11-28T05:18:04.059Z",
+      "notes": [
+        "검수 중 배경 인물 의복 색 보정. 원본 시도 보존.",
+        "생성 중 색 콘티가 외부 갱신됨. 최신 콘티와 의복 색/뒷모습을 대조함."
+      ],
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e6c088b7-5e0c-4e52-ac77-fbe0489f0aae.png",
+          "sha256": "cbdb44fbdc45d0344e68bb7ed68ed73d879380ec6bb4a250ddbec7f1165b2702",
+          "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nUse Image 1's exact wider campsite composition: cropped grill at lower left, table dishes and blue-cushioned chair on left, fire bowl in middle, axe embedded in stump and log pile behind/right, empty chair at right. Match the hub's thin parallel grate bars with charcoal visible below and striped pork-belly slices; the axe has broad dark blade, bright edge and wood handle angled up-right. Preserve the distant campers' back views and dark forest.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+          "generatedAt": "2026-11-28T05:18:04.059Z"
+        }
+      ],
+      "refinedAt": "2026-11-28T06:09:53.814Z",
+      "externalReferenceUpdates": [
+        {
+          "id": "C21",
+          "path": "Art/Renders/conti/C1b-1_end.png",
+          "initial": "a73f9d8a7cffb15b3d1b1405defbc1993aaeeac26b6fe1e5248f003ae975910d",
+          "current": "0cc2bf7a4ee2eba8d70a39af72f2b98738981cd8edd5d947e181ce8bdc3fe13f"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C1c-2",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/C1c-2_start.png",
+      "uses": [
+        "C1c-2 start",
+        "C1c-2 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "옆 사이트 가족의 자리를 오래 봄",
+      "no": "C22",
+      "save": "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C1c-2_start.png",
+        "Art/Renders/conti/C1c-2_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The neighbouring campsite seen from close by: a family of three standing around their table and lantern in front of two glowing tents - a mother in a mauve top, a father in a brown top and a small boy between them - all seen from behind or the side with no faces visible. Our friend in the blue shirt stands at the left edge with his back to me, and a small girl stands near their table on the left. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C1c-2_start.png",
+          "sha256": "be0a9b4d66baba9370a27c7d51acedf2d74280802c869be8c7268811e770e871"
+        },
+        {
+          "path": "Art/Renders/conti/C1c-2_start.png",
+          "sha256": "668fcda7cd6d183ba382b2835838bb3519dfed4f17386480215ab7e3dac767e9"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-d5ecd6b0-7330-48b2-8d21-e960a191ee9f.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The neighbouring campsite seen from close by: a family of three standing around their table and lantern in front of two glowing tents - a mother in a mauve top, a father in a brown top and a small boy between them - all seen from behind or the side with no faces visible. Our friend in the blue shirt stands at the left edge with his back to me, and a small girl stands near their table on the left. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nMatch Image 1's tight view: blue-shirt friend's BACK cropped by the LEFT edge, large empty chair and some logs across lower left, girl partly obscured beside the left table, mother in mauve at centre, small boy centre-right and father in brown at right, all facing away. Keep the two tents, lantern and table positions. Do not show frontal faces or add people. Right foreground is open dark ground.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6de860e634c025992148b026be42494aa4b84589ea36c17f37b8dc1b6d0b9de0",
+      "generatedAt": "2026-11-28T05:21:18.811Z",
+      "notes": [
+        "생성 중 색 콘티가 외부 갱신됨. 최신 콘티와 의복 색/뒷모습을 대조함."
+      ],
+      "externalReferenceUpdates": [
+        {
+          "id": "C22",
+          "path": "Art/Renders/conti/C1c-2_start.png",
+          "initial": "668fcda7cd6d183ba382b2835838bb3519dfed4f17386480215ab7e3dac767e9",
+          "current": "65979325401ae240db06d1d0d45fad960365a48cc181d930b7012688c1e107a1"
+        }
+      ]
+    },
+    {
+      "scene": "camp",
+      "cut": "C2b-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C2b-1_end.png",
+      "uses": [
+        "C2b-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "허브 → 웃음소리가 나는 조리대 · 텐트 쪽 친구들 ('왜 이리 웃음 소리가'가 성립하는 순간)",
+      "no": "C23",
+      "save": "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C2b-1_end.png",
+        "Art/Renders/conti/C2b-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C2b-1_end.png",
+          "sha256": "2471c31075592556b4952689fd26906f6ec1dfc617e34bfea5e0bc5e3cda6c13"
+        },
+        {
+          "path": "Art/Renders/conti/C2b-1_end.png",
+          "sha256": "a28b52bd947fbd5821ea1d0840e959f32e3f33777f494c2a001221a7647e83c7"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2fcb318f-e678-45a1-90d1-dbb58fe79306.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nPreserve Image 1's leftward view of our two friends at the prep table beneath the tarp: man in slate-blue long sleeves leaning over an open olive box on LEFT, woman in muted green at centre with back turned, orange glowing tent behind. Cooler cropped bottom left; dining table and grill cropped lower RIGHT. Their faces are hidden by head angle/back view. The white object on the dining table is a tied plastic shopping bag, not a rock. Keep the hub's dishes, lantern and string lights.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+      "generatedAt": "2026-11-28T05:26:04.551Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C4-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C4-1_end.png",
+      "uses": [
+        "C4-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "허브 → 연기를 따라 밤하늘",
+      "no": "C14",
+      "save": "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C4-1_end.png",
+        "Art/Renders/conti/C4-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C4-1_end.png",
+          "sha256": "32b41d2d7cfe7037901e3da380a6b4dfda58097d9eda0bce6059e06ac95db9ed"
+        },
+        {
+          "path": "Art/Renders/conti/C4-1_end.png",
+          "sha256": "01a93029c4d9e4bd4e5dffb848d78151e0715428e89f038d76723b62ae8d23c0"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-68220632-156e-4ec5-b697-763278fc83cd.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nImage 1 looks directly UP: almost the entire frame is deep navy night sky with many small restrained warm-white stars. The curving band rising from bottom centre toward upper centre-right is soft TRANSLUCENT grey smoke that fades into the sky, not a solid ribbon. Preserve its position and curve. No campsite objects, string lights, people, text, moon or giant celestial objects added.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f7e47d2b62ec3c4944376590afdbc4d1266c05ab17fde3b79231c6150aa37dd4",
+      "generatedAt": "2026-11-28T05:29:11.877Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C4-2",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/C4-2_start.png",
+      "uses": [
+        "C4-2 start",
+        "C4-2 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "별을 오래 올려다봄",
+      "no": "C24",
+      "save": "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C4-2_start.png",
+        "Art/Renders/conti/C4-2_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C4-2_start.png",
+          "sha256": "4de7dd0954c8c7439df00cb5c3533b002a1967283bdb965e56814eb8771dad35"
+        },
+        {
+          "path": "Art/Renders/conti/C4-2_start.png",
+          "sha256": "9e48033957f37442dfe48cedc25e48d8ec2c56e37ab836f9abec4464913bdc5e"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-4b64ac8f-0b06-4131-a007-d12269a0c8fb.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking straight up at the night sky full of small stars; the pale curving band is campfire smoke rising into the sky. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nMatch Image 1's very tight upward sky view and broad S-curve of smoke: it enters at bottom centre-left and curves up toward upper centre-right. Render it as faint translucent softly feathered grey smoke with stars visible through it, not an opaque flat strip. Sparse tiny cream-white stars on deep navy sky as Image 2. No moon, planets, people, tents or string lights in this crop.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "609eddc212a607d3b78222a52e55382109a031f153425b1a12fc41c6dd6c3151",
+      "generatedAt": "2026-11-28T05:33:37.430Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "CA-4",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/CA-4_end.png",
+      "uses": [
+        "CA-4 end",
+        "CA-4r start",
+        "C5-1m end",
+        "C5-1i end",
+        "C5-1s end"
+      ],
+      "light": "camp",
+      "kind": "phone",
+      "title": "폰을 들어 요일을 봄",
+      "no": "C15",
+      "save": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/CA-4_end.png",
+        "Art/Renders/conti/CA-4_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/CA-4_end.png",
+          "sha256": "89774b1e278f67cd55383a63849724c13cc64594f43e9f44d32f15f449ffd1e6"
+        },
+        {
+          "path": "Art/Renders/conti/CA-4_end.png",
+          "sha256": "433caf154dbd1cae3206f204f06e64eff245857e15b328826c382ae7d01ace6f"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-764087bf-7e6c-4e54-8539-594132dc8f7d.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nImage 1 looks down at a LARGE vertical smartphone at the centre, extending through the bottom edge. My RIGHT wrist enters from lower right holding it; grey hoodie sleeve, no extra hands. The screen is evenly DARK and completely BLANK, no lines, boxes, icons or weekday text from the sketch. Preserve the dining table at upper left, grill behind the phone at centre-right, fire and logs at upper right. Grill has striped belly slices, parallel bars and visible coals; tongs rest on its rim as the hub.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+      "generatedAt": "2026-11-28T05:36:54.480Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "CA-5",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/CA-5_end.png",
+      "uses": [
+        "CA-5 end",
+        "CA-5r start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "테이블 위 폰을 봄",
+      "no": "C16",
+      "save": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/CA-5_end.png",
+        "Art/Renders/conti/CA-5_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/CA-5_end.png",
+          "sha256": "fd6b093895d2f3f265aa04cf8cf8088754811df86abc30c7d2b49f74f5ed22fa"
+        },
+        {
+          "path": "Art/Renders/conti/CA-5_end.png",
+          "sha256": "66b971309d719ead3180dff5256d527ff1a68a766a60adebf93f174909337765"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-023dfeeb-228a-45fd-8348-5701152ea181.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nKeep Image 1's entire downward/wide campsite view: full grill and its legs in lower RIGHT, table in middle distance, olive boxy backpack at lower LEFT, friends cropped above left, fire bowl at upper right. The phone is only the SMALL flat dark rectangle lying on the left/front part of the table, screen blank. Do not add a hand-held phone or enlarge it into foreground. Match the hub's parallel grill bars, glowing coals, striped pork belly, resting long tongs and dishes.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+      "generatedAt": "2026-11-28T05:41:50.773Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "CA-6",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/CA-6_end.png",
+      "uses": [
+        "CA-6 end",
+        "CA-6r start",
+        "C2-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "테이블을 훑어봄",
+      "no": "C17",
+      "save": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/CA-6_end.png",
+        "Art/Renders/conti/CA-6_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/CA-6_end.png",
+          "sha256": "5ddc5d135ec5ae52f2d2ac7a57507c152be9850f2be8cb7638bd2fb64420e6f2"
+        },
+        {
+          "path": "Art/Renders/conti/CA-6_end.png",
+          "sha256": "54f92c9f873304259bcb6be8625779bab1d1f8159e404a7657c295898dbbbb7c"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8dcddc8e-1ba1-42f5-916e-4f6d5e7d8b9f.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nFollow Image 1's downward camera: grill and full bowl in lower centre-right, table dishes at middle-left, tied white shopping bag on table, boxy olive backpack at lower left, friends at prep table in upper left, fire and axe with logs upper right. Keep the grill's visible charcoal through parallel bars and striped belly slices, long tongs resting diagonally toward the right. Phone remains a small blank dark slab on the tabletop. No foreground hands.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+      "generatedAt": "2026-11-28T05:46:36.585Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "CA-7",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/CA-7_end.png",
+      "uses": [
+        "CA-7 end",
+        "CA-7r start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "고개를 숙여 그릴을 멍하니 봄",
+      "no": "C18",
+      "save": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/CA-7_end.png",
+        "Art/Renders/conti/CA-7_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/CA-7_end.png",
+          "sha256": "098f5bfe90f3c3f4e31aee355377e7169a172fa9057320a954ca8112f9436fdf"
+        },
+        {
+          "path": "Art/Renders/conti/CA-7_end.png",
+          "sha256": "d7f0841be67e2358c01443bff00b23df8e3486a2520c291ac64d7d62c0b4d46c"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e31a8c91-41d0-41e6-a00c-6dff4fdd077c.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nKeep Image 1's steep downward framing: entire round grill and legs at centre foreground, table behind left, fire bowl and axe/logs upper right, friends' heads cropped off above left. Four long slightly wavy pork-belly slices with alternating meat/fat stripes lie on thin parallel grate bars; orange-red/black coals visible between bars. One long metal tongs rests on the rim extending to the RIGHT, with no hand touching it. Small phone stays on table. No first-person body parts.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+      "generatedAt": "2026-11-28T05:51:00.098Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C3-1",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/C3-1_start.png",
+      "uses": [
+        "C3-1 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "불꽃 근접, 아주 느리게 다가감",
+      "no": "C19",
+      "save": "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C3-1_start.png",
+        "Art/Renders/conti/C3-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C3-1_start.png",
+          "sha256": "16da443b0d22b28b71ed30bd39a0b66a445c886f4c17e2f21874089613e22b19"
+        },
+        {
+          "path": "Art/Renders/conti/C3-1_start.png",
+          "sha256": "3d4f697b4cefc4ead16f40b54a346a6ba6fc74e85e48374accb0a73303df44c3"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-29cc2fce-68a5-4a06-9b79-a208f5d5bd3a.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nPreserve Image 1's extreme close composition: large faceted flame and charred logs at lower centre; bowl rim cropped at bottom; empty cream chair fills LEFT; broad steel axe embedded in stump at RIGHT with wood handle angled up-right; log pile cut by right edge. Dark tent behind left. Only this tight fire/axe view, no foreground food grill or table, no people added. Match the hub's faceted warm flame, steel axe and lighting.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a",
+      "generatedAt": "2026-11-28T05:54:33.918Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C3-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C3-1_end.png",
+      "uses": [
+        "C3-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "불꽃 근접, 아주 느리게 다가감",
+      "no": "C20",
+      "save": "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C3-1_end.png",
+        "Art/Renders/conti/C3-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C3-1_end.png",
+          "sha256": "2b76d66631c67418e8ddc61de7d0c3ee3cddccca61a2262886a35af328c7280c"
+        },
+        {
+          "path": "Art/Renders/conti/C3-1_end.png",
+          "sha256": "fc41fb169e705488581d1d1a54e5f6115c9fb3a0066e9a9fb5737f8f8dd75383"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png",
+          "sha256": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-f8899a43-f6df-47ee-8b1a-c0ed4c9c0b02.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nThis END frame moves a little CLOSER to the flame. Use Image 1's exact crop: larger flame central, chair at left clipped close, axe handle nearly meets right edge and bowl/logs more cropped at bottom. Match the flame shapes, chair, axe and stump colours/lighting from Image 4, but keep Image 1's tighter geometry. No table, food grill or people added.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "901dfc5bbfef71958206e4b0c7c1386b3fc22dc232fc21f41a5e7999486cc991",
+      "generatedAt": "2026-11-28T05:59:36.893Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C6a-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C6a-1_end.png",
+      "uses": [
+        "C6a-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "테이블 → 조리대의 친구들 눈치를 살핌 (꼬리 생각: 애들 화 많이 났을까)",
+      "no": "C25",
+      "save": "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C6a-1_end.png",
+        "Art/Renders/conti/C6a-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: From my seat I glance over at my two friends at the small prep table in front of the glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C6a-1_end.png",
+          "sha256": "70dcf18c05d57203eda4eec9b6dc0c01b68323c75ba9df6668d05bf98f500f0c"
+        },
+        {
+          "path": "Art/Renders/conti/C6a-1_end.png",
+          "sha256": "f266d6b1e99428fef76f3f8accac09ba791f9f511600c996495cfc4c183c2297"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-3499508e-9857-4410-a599-b2d6d575d302.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: From my seat I glance over at my two friends at the small prep table in front of the glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nThe ban on hands concerns the first-person camera operator only; the man is visibly rummaging with both hands inside the olive box, as described. Keep both friends' heads bowed or turned away with no face. Keep the foreground dining table and grill partly cropped at bottom right, and the broad translucent smoke ribbon at the far right.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+      "generatedAt": "2026-11-28T06:00:26.310Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "C6b-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C6b-1_end.png",
+      "uses": [
+        "C6b-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "테이블의 장 본 봉지 → 일어나 민수가 있는 조리대로 감",
+      "no": "C26",
+      "save": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C6b-1_end.png",
+        "Art/Renders/conti/C6b-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C6b-1_end.png",
+          "sha256": "cd3fa904e15da275e6bf522d63ac3f7c5abf2dc671c3077d29761113b73ad2b9"
+        },
+        {
+          "path": "Art/Renders/conti/C6b-1_end.png",
+          "sha256": "0de36ea17a2d3dee7dade86f469a8f593064941ed3ce81e95cc2e0e5d122287a"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-323baa4d-860e-459f-9ebe-7a1f3b8e8818.png",
+      "actualPrompt": "Edit Image 1 in one small region only: the two pairs of angular block-like objects on the floor mat at the tent doorway behind the table, near bottom right center, are SNEAKERS. Render them as four low-poly off-white camping sneakers with dark openings, simple toe boxes and soles, lined up in exactly the same positions and sizes. They are footwear, not wooden blocks or firewood. Preserve absolutely everything else: exact camera, framing, friends' poses, featureless turned-away heads, olive open box, paper towel roll, dark cylindrical speaker lying on its side with its strap loop, table legs, tent lighting and shadows. No new text or detail textures. Do not alter the woman's own dark shoes. Widescreen 16:9, same largest native output.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+      "generatedAt": "2026-11-28T06:01:20.589Z",
+      "notes": [
+        "갱신된 카드 설명: 텐트 입구 매트 위 블록을 운동화로 보정."
+      ],
+      "latestCardPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark cylindrical bluetooth speaker lying on its side with a strap loop. Sneakers are lined up on the mat at the tent door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-86e6f433-f6dc-434d-bdc7-f1c614e5dde4.png",
+          "sha256": "c01723feb01238b240ed9ea39a0f8bd9e7cc3ecb2b6018d739232146fa69ed23",
+          "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nThis camera is close behind the friends, unlike the wide hub. Match their exact size and crop in Image 1. Both of the man's hands are inside the open olive box; only the camera operator's hands are absent. Keep faces turned away, blank with no eyes or mouth.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+          "generatedAt": "2026-11-28T06:01:20.589Z"
+        }
+      ],
+      "refinedAt": "2026-11-28T06:11:02.009Z"
+    },
+    {
+      "scene": "camp",
+      "cut": "C6c-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/C6c-1_end.png",
+      "uses": [
+        "C6c-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "테이블을 훑어봄 → 일어나 조리대의 스피커로 감",
+      "no": "C27",
+      "save": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/C6c-1_end.png",
+        "Art/Renders/conti/C6c-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/C6c-1_end.png",
+          "sha256": "3adfe41c9098f814e140d31e1b0f1cc257a8c45d613826fb9a88ad38c15b199c"
+        },
+        {
+          "path": "Art/Renders/conti/C6c-1_end.png",
+          "sha256": "d5655b6fc889bcc1a3e2e9eda47dd31c016c660d75168a7c487bfb4cf48274cc"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7b464053-b631-41b2-9064-38a9143d46fc.png",
+      "actualPrompt": "Edit Image 1 only on the tent doorway floor mat, behind and to the right of table legs: replace the angular wooden-block-like footwear shapes by two pairs of low-poly off-white sneakers with dark openings, toe boxes and soles, exactly matching the existing positions and sizes. Match the sneakers of Image 2, which shows this same scene from farther away. Keep the camera and all other pixels as closely unchanged as possible: close downward crop, man's large left torso, woman's head outside top edge and her own dark shoes unchanged; open olive box, dark cylindrical speaker lying sideways with strap loop, paper towel roll, table and lighting unchanged. No face details, text, extra props or texture. Largest native widescreen 16:9.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+      "generatedAt": "2026-11-28T06:02:04.184Z",
+      "notes": [
+        "갱신된 카드 설명: 텐트 입구 매트 위 운동화를 C26과 맞춤."
+      ],
+      "latestCardPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark cylindrical bluetooth speaker lying on its side with a strap loop. Sneakers are lined up on the mat at the tent door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-441d051a-5b3e-4f0f-b9d9-be0e72415ccf.png",
+          "sha256": "5cfcecce4da18244d07ee81bd47b17648b7c7e2c801831c01d980b6be3edc3f0",
+          "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: I have walked over to my two friends at a small prep table in front of a glowing tent, seen from behind: the man on the left (blue-grey shirt) leans forward with his head bowed over an open olive-green box on top of the table, both hands inside it, rummaging as if searching for something; the woman on the right (green top) stands upright. On the table are also a paper towel roll and a small dark bluetooth speaker. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nUse Image 1's very close steep downward camera: the man's torso fills left, his head is partly clipped at top; woman's head is outside top edge; box and small dark portable speaker dominate the central tabletop. No first-person hands; the man's hands are within the box. Do not use the hub's wider framing.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+          "generatedAt": "2026-11-28T06:02:04.184Z"
+        }
+      ],
+      "refinedAt": "2026-11-28T06:12:15.521Z"
+    },
+    {
+      "scene": "camp",
+      "cut": "T-1",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/T-1_start.png",
+      "uses": [
+        "T-1 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "화로대 쪽 → 그릴",
+      "no": "C28",
+      "save": "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-1_start.png",
+        "Art/Renders/conti/T-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-1_start.png",
+          "sha256": "ac58d2b9b7487fddc8f31f5b21c33cd299672d41509d83c14989206a9ede71df"
+        },
+        {
+          "path": "Art/Renders/conti/T-1_start.png",
+          "sha256": "870c35004e54b68db287c24d102db9704defaeb7610b429097c2436a3b5e10d1"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-08f3eef8-2a97-4c9f-b5e4-0ade5383595b.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nUse Image 1's fire-area view: fire bowl at lower left, axe in stump just to its right, stacked logs in center, large empty chair at right, another chair at left. People in the background all show their backs: blue shirt man center-right, green shirt person farther left, mauve person far right, tiny child near the table. No additional people or first-person hands.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+      "generatedAt": "2026-11-28T06:02:48.299Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "T-1",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/T-1_end.png",
+      "uses": [
+        "T-1 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "화로대 쪽 → 그릴",
+      "no": "C29",
+      "save": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-1_end.png",
+        "Art/Renders/conti/T-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C28_T-1_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The meat on the grill is burnt black. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-1_end.png",
+          "sha256": "915d7ed23c29faab8b81f041c3535deadb38b860c59977b48802eee35d18e565"
+        },
+        {
+          "path": "Art/Renders/conti/T-1_end.png",
+          "sha256": "f9a67d98a08f59075ff7007ee627b80d1f36f442383a42149088a149ce5288db"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+          "sha256": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-625fd6c6-5f0d-43e8-87b0-1862e7b79089.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The meat on the grill is burnt black. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nThe camera has turned down to a close view of the FOOD GRILL, exactly Image 1. Do not copy the fire-area camera of Image 4. Two long pork belly strips on the grate are now charred nearly black, with subtle brown edges. Glowing orange-red charcoal is visible between metal grate bars. The long metal tongs rest on the right rim and extend out right with NO hand. Table behind left has green lettuce bowl, orange-red ssamjang bowl, white bowls/plates/cup and a dark blank phone. Smoke is soft translucent, not a solid sheet.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+      "generatedAt": "2026-11-28T06:03:42.444Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "T-3",
+      "which": "start",
+      "grey": "Art/Renders/keyframes/camp/T-3_start.png",
+      "uses": [
+        "T-3 start"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "탄 고기 → 조리대 쪽에서 오는 친구. '키친타월 좀 갖다줘'",
+      "no": "C31",
+      "save": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-3_start.png",
+        "Art/Renders/conti/T-3_start.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The meat on the grill is burnt black. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-3_start.png",
+          "sha256": "4721796c8e352badb09b8a7cba09c5125db09d1dc468c2f094ff7ef0ac6b8273"
+        },
+        {
+          "path": "Art/Renders/conti/T-3_start.png",
+          "sha256": "a5a24216fc126ee15bf8cea1661a3a95751054de89cc88eb2854ca7fe282e188"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a445ccd1-81f0-4299-be5e-1c8c4775ffd3.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The meat on the grill is burnt black. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Widescreen 16:9, like a film still.\nMatch Image 1's medium downward view with the entire food grill bowl and more of its legs visible, dining table behind left, separate campfire behind right. The two long pork strips are charcoal black. Resting metal tongs extend from right rim out of right edge, no hand. Keep broad soft translucent smoke rising; lettuce bowl green and ssamjang orange-red; blank dark phone on table. Background friends' bodies only as cropped in the reference.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+      "generatedAt": "2026-11-28T06:04:36.081Z",
+      "notes": []
+    },
+    {
+      "scene": "camp",
+      "cut": "T-3",
+      "which": "end",
+      "grey": "Art/Renders/keyframes/camp/T-3_end.png",
+      "uses": [
+        "T-3 end"
+      ],
+      "light": "camp",
+      "kind": "video",
+      "title": "탄 고기 → 조리대 쪽에서 오는 친구. '키친타월 좀 갖다줘'",
+      "no": "C32",
+      "save": "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-3_end.png",
+        "Art/Renders/conti/T-3_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "batch1": false,
+      "batch": 4,
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-3_end.png",
+          "sha256": "ce9a8c2d065a30b147c99dab78b4b1e5bb263c2aaf1abe1d2b39b8c88c581091"
+        },
+        {
+          "path": "Art/Renders/conti/T-3_end.png",
+          "sha256": "b776df51f5d266da8d6f4aa34f87b21b9249da755c0fa4ecc4f1293c33b30e0d"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-ad6b8523-095b-4062-9c00-a21437876aa8.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nCamera turns UP and LEFT to the two friends at prep table; use Image 1's composition, not Image 4's food-grill camera. Blue-grey shirt man left bent over the open olive box with both hands inside it, green top woman right facing away. White paper roll and dark small speaker on table. Keep heads featureless and turned away, translucent smoke only where cropped at edge. First-person hands absent, friends' hands may appear as in reference.\nImage 1 is authoritative for camera, perspective, object placement and cropping. Other finished images provide style and continuity only, never substitute their camera composition. Human characters have no visible facial features: no eyes, eyebrows or mouths. Keep their heads turned away or cropped as in Image 1. No readable text. Output specification: high quality, 2560x1440 pixels, widescreen 16:9. Use the largest available native output size; do not stretch the composition.",
+      "width": 1672,
+      "height": 941,
+      "sha256": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+      "generatedAt": "2026-11-28T06:06:16.131Z",
+      "notes": []
+    }
+  ],
+  "baseline": {
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C02_O-3_start.png": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+    "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+    "Art/Renders/keyframes/camp/styled/C30_T-2_end.png": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "7e6b6351a01acf7041bf565b509975fcb3f4994adbef2bc9819c0456cb301872",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/manifest.json": "44301a511e32a5d9d4ec31b4a34d06648e2fb58294436d4a54ed0c70386124e1",
+    "Art/Renders/keyframes/manifest.html": "6ba3d48c7983f48d140b795858e27d561b4c6ca26b6d262141b4ba24e77ad2ee",
+    "Art/Renders/keyframes/batch4_camp.md": "3e25194149d5105d6303ebc2a2389ddabbe31c391c8561140f548272f34b418a"
+  },
+  "externalDocumentChanges": [
+    {
+      "path": "Art/Renders/keyframes/manifest.json",
+      "initialSha256": "cf9e27e6ed0ff2744167660929331c23218c75b5d07307ca873c8259644cf07c",
+      "observedSha256": "44301a511e32a5d9d4ec31b4a34d06648e2fb58294436d4a54ed0c70386124e1",
+      "reason": "External update observed during generation; this task has not written either manifest."
+    },
+    {
+      "path": "Art/Renders/keyframes/manifest.html",
+      "initialSha256": "c58aaed30fbed1cd9ead88cb2d8b3c7fbe41e76ee7cfcbc1b1f3427fc1f8a260",
+      "observedSha256": "6ba3d48c7983f48d140b795858e27d561b4c6ca26b6d262141b4ba24e77ad2ee",
+      "reason": "External update observed during generation; this task has not written either manifest."
+    }
+  ],
+  "qa": {
+    "heads": "확대 시트 3장과 보정본 확인: 눈/입 없음, 뒷모습·옆모습.",
+    "objects": "C21 의복 색, C26/C27 운동화 보정 완료. 폰 공백, 집게 놓임, 탄 고기 구분 확인.",
+    "checkedAt": "2026-11-28T06:12:15.730Z"
+  },
+  "status": "complete",
+  "completedAt": "2026-11-28T14:32:34.404Z",
+  "verification": {
+    "outputs": 19,
+    "dependencies": 3,
+    "protectedAssets": 57,
+    "externalDocumentChanges": [
+      "Art/Renders/keyframes/manifest.json",
+      "Art/Renders/keyframes/manifest.html"
+    ]
+  }
+}

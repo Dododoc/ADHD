@@ -792,3 +792,206 @@ def tongs():
         sol = o.modifiers.new("thick", "SOLIDIFY"); sol.thickness = 0.004
         o.visible_shadow = False; o.hide_render = keep_hidden
     return L
+
+
+# ================================================================ 캠핑 4 · 5차 생성 전 점검 (11/28)
+
+def _lathe(name, profile, like, mats, seg=20, mat_of=None):
+    """profile [(r, z), ...] 을 로컬 z축 둘레로 돌린 메시. r=0은 중심점. mat_of(i) → i번째 띠의 재질 번호."""
+    bm = bmesh.new(); rings = []
+    for r, z in profile:
+        rings.append([bm.verts.new((0, 0, z))] if r < 1e-6 else
+                     [bm.verts.new((r * math.cos(math.tau * k / seg), r * math.sin(math.tau * k / seg), z)) for k in range(seg)])
+    for i, (a, b) in enumerate(zip(rings, rings[1:])):
+        for k in range(seg):
+            j = (k + 1) % seg
+            if len(a) == 1 and len(b) == 1:
+                continue
+            f = (bm.faces.new((a[0], b[k], b[j])) if len(a) == 1 else
+                 bm.faces.new((a[k], a[j], b[0])) if len(b) == 1 else bm.faces.new((a[k], a[j], b[j], b[k])))
+            f.material_index = mat_of(i) if mat_of else 0
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _mesh_obj(name, bm, like, mats)
+
+
+def _bowl_profile(R, h, wall=0.008, foot=0.62):
+    return [(0, 0), (R * foot, 0), (R, h), (R - wall, h), (R * foot - wall * 0.6, wall + 0.004), (0, wall + 0.004)]
+
+
+def post_table():
+    """식사 뒤 식탁 근접(E1-2 · E4-1 · E4-2): 그릇이 윗면이 막힌 통 + 납작한 조각이라 뚜껑 덮인 냄비처럼 보임 →
+    식사 뒤에는 속이 빈 그릇(POST_bowl_*)으로 바꾸고 바닥에 남은 상추 잎 · 쌈장 자국 · 마늘 조각을 둠. 식사 전 그릇은 STATE_pre로.
+    공 모양 휴지는 구겨진 종이 덩어리로."""
+    random.seed(7)
+    pre = bpy.data.collections["STATE_pre"]; like = bpy.data.objects["POST_plate_0"]
+    for p in ("POST_bowl_", "POST_leaf", "POST_kimchi", "POST_garlic"):
+        _kill(p)
+    metal = bpy.data.materials["TOON_cmetal"]; leafm = bpy.data.materials["TOON_cleaf"]; kim = bpy.data.materials["TOON_ckimchi"]
+    garm = bpy.data.objects["PROP_garlic"].data.materials[0]
+    inner = {}
+    for key in ("lettuce", "kimchi", "garlic"):
+        src = bpy.data.objects[f"PROP_bowl_{key}"]
+        for c in list(src.users_collection):          # 식사 전 그릇은 식사 전 묶음에만
+            if c is not pre:
+                c.objects.unlink(src)
+        if pre not in src.users_collection:
+            pre.objects.link(src)
+        R = src.dimensions.x / 2; h = src.dimensions.z; z0 = src.location.z - h / 2
+        o = _lathe(f"POST_bowl_{key}", _bowl_profile(R, h), like, [metal], seg=24)
+        o.location = (src.location.x, src.location.y, z0)
+        inner[key] = (src.location.x, src.location.y, z0 + 0.013, R * 0.62 - 0.01)
+    # 남은 상추 잎: 물결치는 잎 두 장 (한 장은 그릇 벽에 기대 걸침)
+    x, y, z, r = inner["lettuce"]
+    for k, (dx, dy, rz, tilt, L) in enumerate([(-0.02, 0.01, 0.6, 0.0, 0.12), (0.055, -0.03, 2.3, 0.55, 0.10)]):
+        bm = bmesh.new(); nx, ny = 7, 5; W = L * 0.7; grid = []
+        for i in range(nx):
+            row = []
+            for j in range(ny):
+                u = i / (nx - 1) - 0.5; v = j / (ny - 1) - 0.5
+                w = W * (1 - (2 * u) ** 2 * 0.75)                      # 끝이 좁아지는 잎
+                zz = 0.008 * math.sin(i * 1.9 + j) + 0.012 * abs(v) * 2 + random.uniform(-0.002, 0.002)   # 가장자리가 들린 주름
+                row.append(bm.verts.new((u * L, v * w, zz)))
+            grid.append(row)
+        for i in range(nx - 1):
+            for j in range(ny - 1):
+                bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+        o = _mesh_obj(f"POST_leaf_{k}", bm, like, [leafm])
+        s = o.modifiers.new("thick", "SOLIDIFY"); s.thickness = 0.004
+        o.location = (x + dx, y + dy, z + 0.004 + 0.02 * tilt); o.rotation_euler = (0, -tilt, rz)
+    # 쌈장 자국: 바닥에 남은 얇은 덩어리
+    x, y, z, r = inner["kimchi"]
+    bm = bmesh.new(); n = 14
+    vs = [bm.verts.new((r * 0.8 * (0.75 + 0.25 * random.random()) * math.cos(math.tau * k / n),
+                        r * 0.8 * (0.75 + 0.25 * random.random()) * math.sin(math.tau * k / n), 0)) for k in range(n)]
+    bm.faces.new(vs)
+    o = _mesh_obj("POST_kimchi_smear", bm, like, [kim]); o.location = (x, y, z)
+    s = o.modifiers.new("thick", "SOLIDIFY"); s.thickness = 0.006; s.offset = 1
+    # 마늘 조각 두 개
+    x, y, z, r = inner["garlic"]
+    for k, (dx, dy) in enumerate([(-0.012, 0.008), (0.015, -0.01)]):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(0.022, 0.016, 0.008), verts=bm.verts)
+        o = _mesh_obj(f"POST_garlic_{k}", bm, like, [garm]); o.location = (x + dx, y + dy, z + 0.004); o.rotation_euler = (0, 0, k * 1.1)
+    # 구겨진 휴지
+    for k in range(3):
+        o = bpy.data.objects[f"POST_tissue_{k}"]
+        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=0.04)
+        for v in bm.verts:
+            v.co *= random.uniform(0.62, 1.12)
+            v.co.z *= 0.8
+        zmin = min(v.co.z for v in bm.verts)
+        for v in bm.verts:
+            v.co.z -= zmin + 0.03                     # 바닥이 식탁 윗면(물체 원점 - 3cm)에 닿게
+        bm.to_mesh(o.data); bm.free()
+        for m in list(o.modifiers):
+            o.modifiers.remove(m)
+        for p in o.data.polygons:
+            p.use_smooth = False
+    return list(inner)
+
+
+def kopel():
+    """그릴 위 코펠(E5-2c): 물이 가장자리까지 찬 통 + 곧은 막대라 닫힌 북처럼 보임 →
+    속이 빈 냄비(말린 테두리) + 테두리 아래 물 + 양옆 접이식 철사 손잡이.
+    고기 위에 올라가 있던 것도 고침: 코펠은 그릴 왼쪽 뒤, 고기 세 줄은 오른쪽 · 앞으로 치움 (PROP_campvar_pot_pork*)."""
+    old = bpy.data.objects["PROP_campvar_pot"]
+    x, y = -0.045, 1.17; z0 = 0.62                    # 그릴 왼쪽 뒤 반쪽 (석쇠 위). 고기는 오른쪽 · 앞으로 치움
+    coll = old.users_collection[0]; hid = old.hide_render
+    metal = old.data.materials[0]; dark = bpy.data.materials["TOON_cdark"]; water = bpy.data.materials["TOON_water"]
+    anchor = next(o for o in coll.objects if not o.name.startswith("PROP_campvar_pot"))
+    _kill("PROP_campvar_pot")
+    R, h = 0.115, 0.115
+    prof = [(0, 0), (R - 0.012, 0), (R, 0.012), (R, h - 0.006), (R + 0.006, h), (R - 0.004, h + 0.002), (R - 0.006, h - 0.004),
+            (R - 0.006, 0.012), (0, 0.008)]
+    body = _lathe("PROP_campvar_pot", prof, anchor, [metal], seg=28); body.location = (x, y, z0)
+    w = _lathe("PROP_campvar_pot_water", [(0, 0), (R - 0.007, 0)], anchor, [water], seg=28); w.location = (x, y, z0 + h - 0.03)
+    for side in (-1, 1):                              # 철사 손잡이: 옆으로 펼친 ㄷ자
+        bm = bmesh.new()
+        pts = [(R - 0.002, -0.04), (R + 0.06, -0.04), (R + 0.06, 0.04), (R - 0.002, 0.04)]
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            m = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+            L = math.hypot(bx - ax, by - ay)
+            bmesh.ops.scale(bm, vec=(L + 0.007 if ay == by else 0.007, 0.007 if ay == by else L + 0.007, 0.007), verts=m)
+            bmesh.ops.translate(bm, vec=((ax + bx) / 2 * side, (ay + by) / 2, 0), verts=m)
+        o = _mesh_obj(f"PROP_campvar_pot_handle{side}", bm, anchor, [dark]); o.location = (x, y, z0 + h - 0.03)
+    # 코펠 옆으로 치운 고기 세 줄 (이 컷에서는 원래 고기 PROP_pork를 숨김: camp_cuts.json E5-2c hide)
+    src = bpy.data.objects["PROP_pork_0"]
+    for k, (px, py, rz) in enumerate([(0.150, 1.13, math.pi / 2), (0.212, 1.17, math.pi / 2), (0.02, 1.005, 0.12)]):
+        o = src.copy(); o.name = f"PROP_campvar_pot_pork{k}"; anchor.users_collection[0].objects.link(o)
+        o.location = (px, py, src.location.z); o.rotation_euler = (src.rotation_euler.x, src.rotation_euler.y, rz)
+    for o in [o for o in bpy.data.objects if o.name.startswith("PROP_campvar_pot")]:
+        o.hide_render = hid
+    return z0
+
+
+def speaker():
+    """조리대 위 스피커(C6c-1의 목적지): 누운 원통뿐이라 무엇인지 모름 →
+    양 끝이 들어간 진동판, 위쪽 버튼 세 개, 한쪽 끝 고리 끈이 있는 원통형 블루투스 스피커."""
+    old = bpy.data.objects["PROP_speaker2"]; loc = old.location.copy(); rz = old.rotation_euler.z
+    dark = old.data.materials[0]; metal = bpy.data.materials["TOON_cmetal"]
+    anchor = bpy.data.objects["PROP_ktowel"]
+    _kill("PROP_speaker2")
+    r, L = 0.047, 0.20; e = 0.008
+    prof = [(0, -L / 2 + e), (r - 0.012, -L / 2 + e), (r - 0.010, -L / 2), (r, -L / 2 + 0.004), (r, L / 2 - 0.004), (r - 0.010, L / 2),
+            (r - 0.012, L / 2 - e), (0, L / 2 - e)]
+    body = _lathe("PROP_speaker2", prof, anchor, [dark, metal], seg=20, mat_of=lambda i: 1 if i in (0, 6) else 0)
+    body.data.transform(Matrix.Rotation(math.pi / 2, 4, "Y"))           # 축을 로컬 X로 눕힘
+    body.location = loc; body.rotation_euler = (0, 0, rz)
+    for k in range(3):                                        # 버튼
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        bmesh.ops.scale(bm, vec=(0.018, 0.018, 0.006), verts=bm.verts)
+        o = _mesh_obj(f"PROP_speaker2_btn{k}", bm, anchor, [metal]); o.parent = body; o.location = ((k - 1) * 0.032, 0, r + 0.001)
+    bm = bmesh.new(); seg = 14; rr = 0.03                     # 고리 끈
+    for i in range(seg):
+        am = math.tau * (i + 0.5) / seg
+        m = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+        bmesh.ops.scale(bm, vec=(rr * math.tau / seg * 1.15, 0.004, 0.012), verts=m)
+        bmesh.ops.rotate(bm, cent=(0, 0, 0), matrix=Matrix.Rotation(am + math.pi / 2, 4, "Z"), verts=m)
+        bmesh.ops.translate(bm, vec=(rr * math.cos(am), rr * math.sin(am), 0), verts=m)
+    o = _mesh_obj("PROP_speaker2_strap", bm, anchor, [dark]); o.parent = body; o.location = (L / 2 + rr * 0.7, 0, -r + 0.008)
+    return tuple(loc)
+
+
+def tent_shoes():
+    """텐트 앞 신발: 납작한 판 네 개라 널빤지처럼 보임 → 밑창 + 발등 + 발목 테두리 + 끈이 있는 운동화."""
+    out = []
+    for o in [o for o in bpy.data.objects if o.name.startswith("SET_tent2_shoe_") and o.name[-1].isdigit()]:
+        Lh, Wh, z0 = 0.125, 0.048, -0.025              # 반 길이 · 반 너비 · 밑바닥 (원점 기준)
+        bm = bmesh.new(); n = 11; arc = 7; secs = []
+        for i in range(n):
+            t = i / (n - 1); yy = -Lh + 2 * Lh * t      # 뒤꿈치(-y) → 앞코(+y)
+            w = Wh * max(0.18, (1 - abs(2 * t - 1) ** 3.2))
+            hh = 0.075 if t < 0.35 else 0.075 - (t - 0.35) / 0.65 * 0.04      # 발목 쪽이 높고 앞코가 낮음
+            hh *= max(0.35, (1 - abs(2 * t - 1) ** 6))
+            secs.append([bm.verts.new((w * math.cos(math.pi * (1 - a / (arc - 1))), yy, z0 + 0.02 + hh * math.sin(math.pi * a / (arc - 1))))
+                         for a in range(arc)])
+        for a, b in zip(secs, secs[1:]):
+            for k in range(arc - 1):
+                bm.faces.new((a[k], a[k + 1], b[k + 1], b[k]))
+        bm.faces.new(secs[0]); bm.faces.new(list(reversed(secs[-1])))
+        sole = bmesh.ops.create_cube(bm, size=1.0)["verts"]                    # 밑창 (발등보다 조금 넓음)
+        bmesh.ops.scale(bm, vec=(Wh * 2 + 0.008, Lh * 2 + 0.006, 0.022), verts=sole)
+        bmesh.ops.translate(bm, vec=(0, 0, z0 + 0.011), verts=sole)
+        for k in range(3):                                                     # 끈
+            m = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+            bmesh.ops.scale(bm, vec=(0.05, 0.012, 0.008), verts=m)
+            bmesh.ops.translate(bm, vec=(0, 0.0 + k * 0.028, z0 + 0.02 + 0.064 - k * 0.011), verts=m)
+        col = bmesh.ops.create_cube(bm, size=1.0)["verts"]                     # 발목 테두리
+        bmesh.ops.scale(bm, vec=(0.066, 0.085, 0.012), verts=col)
+        bmesh.ops.translate(bm, vec=(0, -0.07, z0 + 0.02 + 0.073), verts=col)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(o.data); bm.free()
+        for p in o.data.polygons:
+            p.use_smooth = False
+        out.append(o.name)
+    return out
+
+
+def floor_stain():
+    """바닥 얼룩(E6-3): 두께 0인 면이라 회색 렌더에 전혀 안 보임 → 두께 6mm 덩어리로 (가장자리 그림자가 생김)."""
+    out = []
+    for o in [o for o in bpy.data.objects if o.name.startswith("PROP_floor_stain")]:
+        if not any(m.type == "SOLIDIFY" for m in o.modifiers):
+            s = o.modifiers.new("thick", "SOLIDIFY"); s.thickness = 0.009 if o.name.endswith("_hi") else 0.006; s.offset = 1
+        out.append(o.name)
+    return out

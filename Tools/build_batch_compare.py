@@ -35,6 +35,26 @@ VERDICTS = {"production_batch1_results.json": {
     "M22": ("note", "국물이 M19~M21보다 조금 붉고 고명이 완두콩처럼 작음. 다른 샷의 시작이라 그대로 둠"),
     "M24": ("note", "멀리 있는 손님 · 직원 모두 등 (확대 확인)"),
     "M39": ("note", "계산원 옆모습, 얼굴 세부 없음 (확대 확인)"),
+}, "production_batch4_results.json": {   # 11/28 캠핑 둘러보기 · 탄 고기 19장
+    "C22": ("note", "옆 사이트 가족 · 친구 모두 뒷모습 (확대 확인)"),
+    "C26": ("note", "남자 친구는 고개 숙인 뒷모습, 여자 친구는 뒤에서 본 볼 선만 보이고 눈 · 입 없음 (확대 확인). 텐트 앞 운동화 · 스피커 고리 끈이 그려짐"),
+    "C27": ("note", "스피커(검은 원통 + 고리 끈)가 상자 앞에 보임. 얼굴 없음 (확대 확인)"),
+    "C28": ("note", "친구 · 옆 사이트 사람 모두 뒷모습 (확대 확인)"),
+    "C29": ("note", "탄 고기 색이 C30 · C31과 같음"),
+}, "production_batch5_results.json": {   # 11/29 캠핑 엔딩 30장
+    "C45": ("ok", "첫 그림은 식탁의 라면 봉지가 빠져 같은 샷의 끝 C46과 달랐음 → 편집으로 봉지만 추가 (regen_batch5.md, 이전 = _b1). 봉지 아래 끝이 그릴 테두리에 살짝 겹쳐 보이지만 화면 맨 아래라 그대로 둠"),
+    "C39": ("note", "회색 렌더보다 아래가 조금 잘려 라면 봉지가 화면 밖. C40에서는 보임 (카메라가 내려가며 드러남). 친구 둘은 뒷모습 (확대 확인)"),
+    "C38": ("note", "라면 봉지는 접시 앞에 주황 판으로만 보임 (그릴 테두리에 반쯤 가림)"),
+    "C40": ("note", "라면 봉지 = 주황 + 가운데 옅은 타원, C46과 같음. 도구가 빠진 봉지를 보정해 저장"),
+    "C36": ("note", "폰 화면은 어두운 빈 화면 (도구가 보정)"),
+    "C43": ("note", "조리대 위 스피커가 흰 원통으로 그려짐 (C39 · C45는 검은 원통). 화면에서 아주 작고 샷이 달라 그대로 둠"),
+    "C44": ("note", "C43과 같은 샷, 스피커 자리에 흰 원통 + 검은 컵. 친구 둘 뒷모습 (확대 확인)"),
+    "C46": ("note", "옆 사이트 사람 다섯 모두 뒷모습 (확대 확인). 라면 봉지 글자 모양은 도구가 지움"),
+    "C48": ("note", "첫 시도는 시작 컷 구도가 복제돼 도구가 다시 뽑음. 캔 디자인은 C47과 같음"),
+    "C54": ("note", "코펠(물 + 접이 손잡이)이 그릴 왼쪽, 삼겹살 세 줄은 오른쪽 · 앞으로 밀림. 11/28 Blender 수정대로"),
+    "C56": ("note", "고양이 캔 아래 무늬가 발자국 대신 점 두 개 (M30 · M37과 같은 쪽). C57은 발자국"),
+    "C57": ("note", "여자 친구는 뒤에서 본 볼 선만, 멀리 아이는 뒷모습 (확대 확인)"),
+    "C60": ("note", "바닥 얼룩이 색 콘티와 같은 모양 · 색으로 그려짐, 오른쪽 아래는 구겨진 냅킨"),
 }}
 VERDICT = VERDICTS.get(os.path.basename(src), {})
 
@@ -43,6 +63,8 @@ frames = d["frames"]
 rel = lambda p: os.path.relpath(os.path.join(ROOT, p), os.path.dirname(out)).replace("\\", "/")
 esc = html.escape
 
+import re
+TITLE = (re.search(r"batch(\d+)", os.path.basename(src)) or [0, "1"])[1] + "차"
 LABEL = {"ok": "통과", "redo": "다시 뽑기", "note": "참고"}
 cards = []
 for f in frames:
@@ -77,7 +99,7 @@ for (scene, cut), w in by.items():
 n = {k: sum(1 for f in frames if VERDICT.get(f["no"], ("ok",))[0] == k) for k in LABEL}
 nav = "".join(f'<a href="#{f["no"]}" class="{VERDICT.get(f["no"], ("ok",))[0]}">{f["no"]}</a>' for f in frames)
 page = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{"2차" if "batch2" in src else "1차"} 배치 비교</title><style>
+<title>{TITLE} 배치 비교</title><style>
 *{{box-sizing:border-box}}body{{margin:0;font:15px/1.6 'Malgun Gothic',sans-serif;background:#F4F2EE;color:#1E2129}}
 header{{background:#0B0D14;color:#F4F2EE;padding:24px 20px}}h1{{font-size:24px;margin:0 0 8px}}h2{{font-size:19px;margin:0 0 4px}}
 main{{max-width:1520px;padding:20px;margin:auto}}article{{background:#fff;border-radius:10px;padding:18px;margin-bottom:20px;border-left:6px solid #7a9a6a}}
@@ -87,7 +109,7 @@ img{{width:100%;height:auto;display:block;border-radius:4px;background:#0B0D14}}
 .redo .tag{{background:#f6d5d1}}.note .tag{{background:#f7e4c8}}small{{color:#777;font-weight:normal}}.memo{{border-left:4px solid #b56b34;padding-left:12px}}
 nav{{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}}nav a{{color:#f5c18d;text-decoration:none}}nav a.redo{{color:#ff8a7a;font-weight:bold}}
 h3{{margin:30px 0 12px}}@media(max-width:800px){{.pair{{grid-template-columns:1fr}}}}</style>
-<header><h1>{"2차" if "batch2" in src else "1차"} 배치 비교: 회색 렌더 ↔ 생성</h1>
+<header><h1>{TITLE} 배치 비교: 회색 렌더 ↔ 생성</h1>
 <p>{esc(d.get('date', ''))} · {len(frames)}장 · 통과 {n['ok']} · 참고 {n['note']} · 다시 뽑기 {n['redo']}</p><nav>{nav} <a href="#chain">샷 이어짐 ↓</a></nav></header>
 <main>{''.join(cards)}<h3 id="chain">같은 샷의 시작 → 끝</h3>{''.join(chains)}</main></html>"""
 io.open(out, "w", encoding="utf-8", newline="\n").write(page)

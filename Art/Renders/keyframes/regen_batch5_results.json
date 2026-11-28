@@ -1,0 +1,42 @@
+{
+  "mode": "built-in image_gen edit",
+  "sourceDocument": "Art/Renders/keyframes/regen_batch5.md",
+  "frame": "C45",
+  "target": "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+  "backup": "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png",
+  "reference": "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+  "inputChecks": [
+    {
+      "Path": "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+      "Bytes": 1678078,
+      "Hash": "6E93BA96E0B53CA25B1E4874A6CA9AEFFA351332224500E8CC34CE92A2B75795"
+    },
+    {
+      "Path": "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png",
+      "Bytes": 1678078,
+      "Hash": "6E93BA96E0B53CA25B1E4874A6CA9AEFFA351332224500E8CC34CE92A2B75795"
+    },
+    {
+      "Path": "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+      "Bytes": 1640335,
+      "Hash": "5C7CE8B073928C93B8937E6789AF1AF1BA04906A91F53C3B056E35F25F137F81"
+    },
+    {
+      "Path": "Art/Renders/keyframes/regen_batch5.md",
+      "Bytes": 1193,
+      "Hash": "EB120410420EFACE80EB6D101A2721413C3E8D5E5F3403661964843FF5629593"
+    }
+  ],
+  "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-392fc78b-7895-4202-8650-9ec16e47404f.png",
+  "prompt": "Edit image 1 only. Add exactly one object: a flat instant-noodle packet lying on the wooden table,\nin front of the stack of white plates and to the right of the red sauce bowl, its far edge leaning on the plate stack.\nIt is the same packet as the one at the bottom left of image 2: plain orange wrapper with a pale cream oval in the middle, crimped ends, about as wide as the plate stack.\nNo lettering on it.\nKeep everything else identical: both people, tent, lantern, chairs, fire, smoke, cups, bowls, plates, the grill rim at the bottom, lighting, framing.\nNo text, no faces, no hands.\nPreserve the native image dimensions and 16:9 composition. The packet may be partly clipped by the bottom edge; do not zoom out, move the existing plate stack, or alter any other object to make room.",
+  "sha256": "1AEF72A5C20D45CD1996399F9A7F12F906E75753F005D4D246014E33FA590DDB",
+  "width": 1672,
+  "height": 941,
+  "editedAt": "2026-11-28T16:36:43.345Z",
+  "visualCheck": "식탁 접시 더미 앞·쌈장 오른쪽에 주황색 라면 봉지 1개 추가. 크림색 타원/주름진 양 끝, 글자 없음. 구도·인물·기존 소품 유지 확인.",
+  "verification": {
+    "savedHashMatches": true,
+    "backupUnchanged": true,
+    "C46Unchanged": true
+  }
+}
