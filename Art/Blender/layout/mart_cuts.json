@@ -1072,7 +1072,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "end": {
     "pos": [
@@ -1081,7 +1082,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "note": "쌈 · 고기. 친구가 고기를 채운 뒤(M3 · M5), 또는 M1 · M4의 카트",
    "show": [
@@ -1101,7 +1103,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "end": {
     "pos": [
@@ -1110,7 +1113,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "note": "고기 · 음료 · 라면 (M2)",
    "show": [
@@ -1132,7 +1136,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "end": {
     "pos": [
@@ -1141,7 +1146,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "note": "고기 · 음료 · 콜라보 맥주 (M6)",
    "show": [
@@ -1163,7 +1169,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "end": {
     "pos": [
@@ -1702,7 +1709,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "end": {
     "pos": [
@@ -1711,7 +1719,8 @@
      1.6
     ],
     "target": "cart",
-    "cart": "front"
+    "cart": "front",
+    "heading": 3.14159
    },
    "note": "M3가 계산대에 도착했을 때. 고기가 없어 친구가 '야 고기는??'",
    "show": [

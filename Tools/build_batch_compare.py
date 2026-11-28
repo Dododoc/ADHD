@@ -26,6 +26,15 @@ VERDICTS = {"production_batch1_results.json": {
     "M30": ("ok", "M29와 같이 새 냉장고로 다시 생성. 손에 든 고양이 캔, 배경 캔은 무늬 없음"),
     "M32": ("note", "계산원은 옆모습, 얼굴 세부 없음 (확대 확인)"),
     "C06": ("note", "사이드미러 없음. 위 흰 띠 = 차 지붕 안쪽, 왼쪽 아래 = 문 안쪽 테두리"),
+}, "production_batch3_results.json": {   # 11/28 마트 나머지 26장
+    "M06": ("ok", "첫 그림은 폰 오른쪽에 회색 막대 + 빨간 끝마개가 떠 있었음 → 편집으로 지움, 손잡이는 아래쪽 빨간 막대로 이어짐 (regen_batch3.md, 이전 = _b1)"),
+    "M37": ("ok", "첫 그림은 캔 가운데 남색 띠로 M30과 달랐음 → M30을 첨부해 편집, 위아래 남색 띠 + 큰 고양이 얼굴 + 점 두 개로 맞춤 (regen_batch3.md, 이전 = _b1)"),
+    "M08": ("note", "정육 직원은 등만 보임 (확대 확인)"),
+    "M09": ("note", "시식대 직원 옆 · 뒷모습, 눈 · 입 없음 (확대 확인)"),
+    "M11": ("note", "오른쪽 시식대 직원 뒷모습 (확대 확인)"),
+    "M22": ("note", "국물이 M19~M21보다 조금 붉고 고명이 완두콩처럼 작음. 다른 샷의 시작이라 그대로 둠"),
+    "M24": ("note", "멀리 있는 손님 · 직원 모두 등 (확대 확인)"),
+    "M39": ("note", "계산원 옆모습, 얼굴 세부 없음 (확대 확인)"),
 }}
 VERDICT = VERDICTS.get(os.path.basename(src), {})
 
@@ -38,11 +47,13 @@ LABEL = {"ok": "통과", "redo": "다시 뽑기", "note": "참고"}
 cards = []
 for f in frames:
     v, memo = VERDICT.get(f["no"], ("ok", ""))
-    notes = "".join(f"<li>{esc(n)}</li>" for n in f.get("review_notes", []))
-    atts = [a for a in (f.get("attempts") if isinstance(f.get("attempts"), list) else []) if os.path.exists(os.path.join(ROOT, a["file"]))]
+    notes = "".join(f"<li>{esc(n)}</li>" for n in (f.get("review_notes") or f.get("notes") or []))
+    atts = [a for a in (f.get("attempts") if isinstance(f.get("attempts"), list) else []) if a.get("file") and os.path.exists(os.path.join(ROOT, a["file"]))]
+    outside = [a for a in (f.get("attempts") if isinstance(f.get("attempts"), list) else []) if not a.get("file") and a.get("reason")]   # 저장소 밖에 남은 이전 시도는 이유만
     if f.get("backup") and not os.path.exists(os.path.join(ROOT, f["backup"])):   # 정리로 지운 이전 그림은 칸을 빼고 그림
         f = {**f, "backup": None}
     att = "".join(f'<li>이전 시도: <a href="{rel(a["file"])}">{esc(os.path.basename(a["file"]))}</a></li>' for a in atts)
+    att += "".join(f'<li>버린 시도: {esc(a["reason"])}</li>' for a in outside)
     cards.append(f"""<article id="{f['no']}" class="{v}">
 <h2>{f['no']} · {esc(f['cut'])} {f['which']} <span class="tag">{LABEL[v]}</span> <small>{'1차' if f.get('role') == 'primary' else '참조'}</small></h2>
 <p>{esc(f['title'])}</p>

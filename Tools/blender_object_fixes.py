@@ -170,6 +170,108 @@ def fridge_rebuild():
     return ncat
 
 
+def booth_fix():
+    """시식대 (M09 · M11 · M19~M22): 직원이 카메라를 정면으로 봐 얼굴이 그려질 위험 → 뒤쪽 냄비 선반 쪽으로 몸을 돌려 옆 · 뒷모습만 보이게.
+    테이블 끝의 흰 판(PROP_booth_board)이 무엇인지 모름 → 작은 이젤 안내판: 크림색 판 + 주황 띠 + 김 나는 라면 그릇 그림(입체, 글자 없음)."""
+    s = bpy.data.objects["CHR_staff_sample"]
+    s.rotation_euler.z = math.radians(165)            # face_deg -15 (+y에서 +x로 15도): 카메라(남동쪽)에서 등 · 왼쪽 옆이 보임
+    b = bpy.data.objects["PROP_booth_board"]
+    if b.get("easel"):
+        return "done"
+    c = b.matrix_world.translation.copy(); like = b
+    b.hide_render = True; b.hide_viewport = True; b["easel"] = 1
+    cream = _mat("TOON_easel_board", (0.95, 0.92, 0.85)); band = _mat("TOON_easel_band", (0.95, 0.6, 0.25))
+    ink = _mat("TOON_easel_ink", (0.1, 0.11, 0.14)); soup = _mat("TOON_easel_soup", (0.78, 0.33, 0.18)); wood = _mat("TOON_easel_wood", (0.55, 0.38, 0.22))
+    def slab(name, size, loc, mat, rot=(0, 0, 0)):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+        o = _mesh_obj(name, bm, like, [mat]); o.location = loc; o.rotation_euler = rot; return o
+    base_z = 0.94; tilt = math.radians(-12)            # 손님(-y) 쪽으로 살짝 뒤로 기운 판
+    p0 = Vector((c.x, c.y, base_z))
+    for k, dx in enumerate((-0.13, 0.13)):              # 이젤 다리
+        slab(f"PROP_booth_easel_leg{k}", (0.015, 0.015, 0.42), p0 + Vector((dx, 0.04, 0.2)), wood, (tilt, 0, 0))
+    slab("PROP_booth_easel_board", (0.3, 0.015, 0.36), p0 + Vector((0, 0.0, 0.24)), cream, (tilt, 0, 0))
+    slab("PROP_booth_easel_band", (0.3, 0.017, 0.06), p0 + Vector((0, -0.006, 0.38)), band, (tilt, 0, 0))
+    # 그림: 그릇(반원) + 국물 + 김 세 줄, 판 앞면(-y)에 1cm 튀어나옴
+    rot = Matrix.Rotation(tilt, 4, "X")
+    def decal(name, pts, mat, dz=0.0, d=0.01):
+        bm = bmesh.new()
+        f = [bm.verts.new(p0 + rot @ Vector((x, -0.0075 - d, 0.24 + z + dz))) for x, z in pts]
+        bk = [bm.verts.new(p0 + rot @ Vector((x, -0.0075, 0.24 + z + dz))) for x, z in pts]
+        bm.faces.new(f); bm.faces.new(bk[::-1])
+        for i in range(len(pts)):
+            j = (i + 1) % len(pts); bm.faces.new((f[i], f[j], bk[j], bk[i]))
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        return _mesh_obj(name, bm, like, [mat])
+    bowl = [(0.09 * math.cos(t), -0.03 - 0.07 * math.sin(t)) for t in [math.pi * k / 14 for k in range(15)]]
+    decal("PROP_booth_easel_bowl", bowl, ink)
+    decal("PROP_booth_easel_soup", [(0.085 * math.cos(t), -0.03 + 0.014 * math.sin(t)) for t in [math.tau * k / 20 for k in range(20)]], soup, d=0.013)
+    for k, x in enumerate((-0.04, 0.0, 0.04)):
+        pts = [(x + 0.008 * math.sin(i * 1.4), 0.0 + i * 0.016) for i in range(6)]
+        decal(f"PROP_booth_easel_steam{k}", [(px - 0.004, pz) for px, pz in pts] + [(px + 0.004, pz) for px, pz in pts[::-1]], ink, d=0.008)
+    return c[:]
+
+
+def camp_goods():
+    """캠핑 용품 매대 (M11): 랜턴(PROP_camp_lantern)이 검은 상자 + 주황 창이라 '휴대폰'처럼 보였음 →
+    캠핑 랜턴: 넓은 받침 + 유리 갓(밝은 원통) + 위 뚜껑 + 고리 손잡이. 마시멜로 봉지(PROP_camp_mallow)는 부푼 베개 봉지 + 앞 창에 흰 마시멜로."""
+    lan = [o for o in bpy.data.objects if o.name.startswith("PROP_camp_lantern") and o.type == "MESH"]
+    if lan and not lan[0].data.get("v2"):
+        dark = _mat("TOON_lantern_body", (0.12, 0.13, 0.15)); glass = _mat("EMIT_lantern_glass", (1.0, 0.85, 0.55), emit=((1.0, 0.8, 0.5), 2.0))
+        bm = bmesh.new()
+        def cyl(r1, r2, h, z, mi, seg=16):
+            res = bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r1, radius2=r2, depth=h)
+            bmesh.ops.translate(bm, verts=res["verts"], vec=(0, 0, z + h / 2))
+            for f in {f for v in res["verts"] for f in v.link_faces}: f.material_index = mi
+        cyl(0.05, 0.045, 0.04, 0.0, 0)          # 받침
+        cyl(0.035, 0.035, 0.1, 0.04, 1)         # 유리 갓
+        cyl(0.045, 0.02, 0.035, 0.14, 0)        # 뚜껑
+        res = bmesh.ops.create_circle(bm, cap_ends=False, segments=16, radius=0.04)   # 고리 손잡이 (반원 철사)
+        vs = [v for v in res["verts"] if v.co.y >= -1e-6]
+        bmesh.ops.delete(bm, geom=[v for v in res["verts"] if v.co.y < -1e-6], context="VERTS")
+        for v in vs:
+            v.co = Vector((v.co.x, 0.0, 0.175 + v.co.y))
+        bmesh.ops.extrude_edge_only(bm, edges=[e for e in bm.edges if all(v in vs for v in e.verts)])
+        me = bpy.data.meshes.new("PROP_camp_lantern_v2"); bm.to_mesh(me); bm.free()
+        me.materials.append(dark); me.materials.append(glass); me["v2"] = 1
+        for o in lan:
+            old = o.data; o.data = me
+            o.location.z += (old.vertices and min(v.co.z for v in old.vertices) or 0) * o.scale.z
+    mal = [o for o in bpy.data.objects if o.name.startswith("PROP_camp_mallow") and not o.name.startswith("PROP_camp_mallowlabel") and o.type == "MESH"]
+    if mal and not mal[0].data.get("v2"):
+        bagm = _mat("TOON_mallow_bag", (0.9, 0.55, 0.7)); white = _mat("TOON_mallow_white", (0.97, 0.96, 0.94))
+        old = mal[0].data
+        xs = [v.co.x for v in old.vertices]; ys = [v.co.y for v in old.vertices]; zs = [v.co.z for v in old.vertices]
+        W, D, H = max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs); cz = (max(zs) + min(zs)) / 2
+        bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=10, radius=0.5)
+        for v in bm.verts:
+            v.co.x *= W; v.co.y *= D; v.co.z = cz + v.co.z * H * 0.92
+            v.co.x *= 1.0 - 0.15 * abs(v.co.z - cz) / (H / 2 + 1e-6)
+        for f in bm.faces: f.material_index = 0
+        crimp = bmesh.ops.create_cube(bm, size=1.0)                    # 위 접힌 부분
+        for v in crimp["verts"]:
+            v.co = Vector((v.co.x * W * 0.3, v.co.y * D * 1.02, cz + H * 0.47 + v.co.z * H * 0.08))
+        win_axis = 0 if W < D else 1                                    # 앞면 = 얇은 쪽 방향
+        for k in range(5):                                              # 앞 창 속 마시멜로
+            r = bmesh.ops.create_cube(bm, size=1.0)
+            for v in r["verts"]:
+                v.co *= 0.028
+                off = Vector((0, 0, cz - 0.02 + (k // 3) * 0.035))
+                if win_axis == 0:
+                    off.x = -W * 0.5 - 0.004; off.y = (k % 3 - 1) * 0.035
+                else:
+                    off.y = -D * 0.5 - 0.004; off.x = (k % 3 - 1) * 0.035
+                v.co += off
+            for f in {f for v in r["verts"] for f in v.link_faces}: f.material_index = 1
+        me = bpy.data.meshes.new("PROP_camp_mallow_v2"); bm.to_mesh(me); bm.free()
+        me.materials.append(bagm); me.materials.append(white); me["v2"] = 1
+        for p in me.polygons: p.use_smooth = True
+        for o in mal:
+            o.data = me
+    return len(lan), len(mal)
+
+
 def escalator():
     """SET_escalator가 높이 4m 검은 상자 하나라 '알 수 없는 검은 판'으로 보였음 →
     같은 자리에 오르는 에스컬레이터: 아래 발판 → 기울어진 계단 띠 → 위 발판, 양옆 유리 난간 + 검은 손잡이, 옆 몸통은 밝은 회색 판."""

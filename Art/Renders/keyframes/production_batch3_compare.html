@@ -1,0 +1,184 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1차 배치 비교</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 'Malgun Gothic',sans-serif;background:#F4F2EE;color:#1E2129}
+header{background:#0B0D14;color:#F4F2EE;padding:24px 20px}h1{font-size:24px;margin:0 0 8px}h2{font-size:19px;margin:0 0 4px}
+main{max-width:1520px;padding:20px;margin:auto}article{background:#fff;border-radius:10px;padding:18px;margin-bottom:20px;border-left:6px solid #7a9a6a}
+article.redo{border-left-color:#c0392b}article.note{border-left-color:#d08a2e}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair.three{grid-template-columns:1fr 1fr 1fr}figure{margin:0}figcaption{font-weight:bold;margin-bottom:4px}
+img{width:100%;height:auto;display:block;border-radius:4px;background:#0B0D14}.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:#e6efe0}
+.redo .tag{background:#f6d5d1}.note .tag{background:#f7e4c8}small{color:#777;font-weight:normal}.memo{border-left:4px solid #b56b34;padding-left:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}nav a{color:#f5c18d;text-decoration:none}nav a.redo{color:#ff8a7a;font-weight:bold}
+h3{margin:30px 0 12px}@media(max-width:800px){.pair{grid-template-columns:1fr}}</style>
+<header><h1>1차 배치 비교: 회색 렌더 ↔ 생성</h1>
+<p> · 26장 · 통과 20 · 참고 6 · 다시 뽑기 0</p><nav><a href="#M04" class="ok">M04</a><a href="#M06" class="ok">M06</a><a href="#M24" class="note">M24</a><a href="#M07" class="ok">M07</a><a href="#M12" class="ok">M12</a><a href="#M13" class="ok">M13</a><a href="#M08" class="note">M08</a><a href="#M09" class="note">M09</a><a href="#M15" class="ok">M15</a><a href="#M16" class="ok">M16</a><a href="#M17" class="ok">M17</a><a href="#M18" class="ok">M18</a><a href="#M19" class="ok">M19</a><a href="#M20" class="ok">M20</a><a href="#M21" class="ok">M21</a><a href="#M22" class="note">M22</a><a href="#M23" class="ok">M23</a><a href="#M11" class="note">M11</a><a href="#M27" class="ok">M27</a><a href="#M28" class="ok">M28</a><a href="#M33" class="ok">M33</a><a href="#M34" class="ok">M34</a><a href="#M35" class="ok">M35</a><a href="#M37" class="ok">M37</a><a href="#M38" class="ok">M38</a><a href="#M39" class="note">M39</a> <a href="#chain">샷 이어짐 ↓</a></nav></header>
+<main><article id="M04" class="ok">
+<h2>M04 · S0-2 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>폰에서 고개를 들어 오른쪽을 잠깐 봤다가 정면으로 (끝 화면은 S1-1 시작과 같음)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/S0-2_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M04_S0-2_end.png"><img loading="lazy" src="mart/styled/M04_S0-2_end.png"></a></figure></div>
+<ul></ul></article><article id="M06" class="ok">
+<h2>M06 · MA-2 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>주머니에서 폰을 꺼내 메모를 봄</p>
+<div class="pair three"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/MA-2_end.png"></figure>
+<figure><figcaption>이전</figcaption><img loading="lazy" src="mart/styled/M06_MA-2_end_b1.png"></figure>
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M06_MA-2_end.png"><img loading="lazy" src="mart/styled/M06_MA-2_end.png"></a></figure></div>
+<p class="memo">첫 그림은 폰 오른쪽에 회색 막대 + 빨간 끝마개가 떠 있었음 → 편집으로 지움, 손잡이는 아래쪽 빨간 막대로 이어짐 (regen_batch3.md, 이전 = _b1)</p><ul></ul></article><article id="M24" class="note">
+<h2>M24 · M4-2 end <span class="tag">참고</span> <small>참조</small></h2>
+<p>마시멜로 굽던 사진을 보다가 고개를 들면 매장 시계가 넘어가 있음 (폰은 손에 든 채)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M4-2_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M24_M4-2_end.png"><img loading="lazy" src="mart/styled/M24_M4-2_end.png"></a></figure></div>
+<p class="memo">멀리 있는 손님 · 직원 모두 등 (확대 확인)</p><ul></ul></article><article id="M07" class="ok">
+<h2>M07 · MA-3 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>할인 안내판 앞으로</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/MA-3_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M07_MA-3_end.png"><img loading="lazy" src="mart/styled/M07_MA-3_end.png"></a></figure></div>
+<ul></ul></article><article id="M12" class="ok">
+<h2>M12 · M6-1 start <span class="tag">통과</span> <small>참조</small></h2>
+<p>할인 안내판 → 사은품 보냉백 (꼬리 생각 &#x27;보냉백 콜라보네?&#x27;)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M6-1_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M12_M6-1_start.png"><img loading="lazy" src="mart/styled/M12_M6-1_start.png"></a></figure></div>
+<ul></ul></article><article id="M13" class="ok">
+<h2>M13 · M6-1 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>할인 안내판 → 사은품 보냉백 (꼬리 생각 &#x27;보냉백 콜라보네?&#x27;)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M6-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M13_M6-1_end.png"><img loading="lazy" src="mart/styled/M13_M6-1_end.png"></a></figure></div>
+<ul></ul></article><article id="M08" class="note">
+<h2>M08 · M2-1 start <span class="tag">참고</span> <small>참조</small></h2>
+<p>정육 코너를 보다가 왼쪽 라면 시식대로</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-1_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M08_M2-1_start.png"><img loading="lazy" src="mart/styled/M08_M2-1_start.png"></a></figure></div>
+<p class="memo">정육 직원은 등만 보임 (확대 확인)</p><ul></ul></article><article id="M09" class="note">
+<h2>M09 · M2-1 end <span class="tag">참고</span> <small>참조</small></h2>
+<p>정육 코너를 보다가 왼쪽 라면 시식대로</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M09_M2-1_end.png"><img loading="lazy" src="mart/styled/M09_M2-1_end.png"></a></figure></div>
+<p class="memo">시식대 직원 옆 · 뒷모습, 눈 · 입 없음 (확대 확인)</p><ul></ul></article><article id="M15" class="ok">
+<h2>M15 · M1-2 start <span class="tag">통과</span> <small>참조</small></h2>
+<p>삼겹살 쪽 → 목살 쪽으로 시선이 오감</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M1-2_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M15_M1-2_start.png"><img loading="lazy" src="mart/styled/M15_M1-2_start.png"></a></figure></div>
+<ul></ul></article><article id="M16" class="ok">
+<h2>M16 · M1-2 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>삼겹살 쪽 → 목살 쪽으로 시선이 오감</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M1-2_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M16_M1-2_end.png"><img loading="lazy" src="mart/styled/M16_M1-2_end.png"></a></figure></div>
+<ul><li>최초 카드 첨부로 생성 후, 생성본·회색 렌더·콘티를 첨부해 선반 대각선 방향을 교정함.</li><li>버린 시도: 선반 대각선이 시작 그림을 따라가 회색 렌더와 반대 방향</li><li>버린 시도: 선반 대각선이 시작 그림을 따라가 회색 렌더와 반대 방향</li></ul></article><article id="M17" class="ok">
+<h2>M17 · M1-1m end <span class="tag">통과</span> <small>참조</small></h2>
+<p>폰 메모를 다시 봄</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M1-1m_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M17_M1-1m_end.png"><img loading="lazy" src="mart/styled/M17_M1-1m_end.png"></a></figure></div>
+<ul></ul></article><article id="M18" class="ok">
+<h2>M18 · M1-3 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>고기를 넉넉히 담음</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M1-3_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M18_M1-3_end.png"><img loading="lazy" src="mart/styled/M18_M1-3_end.png"></a></figure></div>
+<ul></ul></article><article id="M19" class="ok">
+<h2>M19 · M2-1b start <span class="tag">통과</span> <small>참조</small></h2>
+<p>시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-1b_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M19_M2-1b_start.png"><img loading="lazy" src="mart/styled/M19_M2-1b_start.png"></a></figure></div>
+<ul></ul></article><article id="M20" class="ok">
+<h2>M20 · M2-1b end <span class="tag">통과</span> <small>참조</small></h2>
+<p>시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-1b_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M20_M2-1b_end.png"><img loading="lazy" src="mart/styled/M20_M2-1b_end.png"></a></figure></div>
+<ul></ul></article><article id="M21" class="ok">
+<h2>M21 · M2-1c end <span class="tag">통과</span> <small>참조</small></h2>
+<p>컵이 내려가며 &#x27;맛있네&#x27;</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-1c_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M21_M2-1c_end.png"><img loading="lazy" src="mart/styled/M21_M2-1c_end.png"></a></figure></div>
+<ul></ul></article><article id="M22" class="note">
+<h2>M22 · M2-2 start <span class="tag">참고</span> <small>참조</small></h2>
+<p>라면 묶음을 들어 보고 카트 안에</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-2_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M22_M2-2_start.png"><img loading="lazy" src="mart/styled/M22_M2-2_start.png"></a></figure></div>
+<p class="memo">국물이 M19~M21보다 조금 붉고 고명이 완두콩처럼 작음. 다른 샷의 시작이라 그대로 둠</p><ul><li>냄비 속 고명과 안내판 그릇 색을 앞 컷과 맞춰 편집함.</li><li>버린 시도: 앞 컷과 다른 고명·안내판 그릇 색이 생김</li></ul></article><article id="M23" class="ok">
+<h2>M23 · M2-2 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>라면 묶음을 들어 보고 카트 안에</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M2-2_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M23_M2-2_end.png"><img loading="lazy" src="mart/styled/M23_M2-2_end.png"></a></figure></div>
+<ul></ul></article><article id="M11" class="note">
+<h2>M11 · MA-8 end <span class="tag">참고</span> <small>참조</small></h2>
+<p>캠핑 시즌 매대 앞으로</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/MA-8_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M11_MA-8_end.png"><img loading="lazy" src="mart/styled/M11_MA-8_end.png"></a></figure></div>
+<p class="memo">오른쪽 시식대 직원 뒷모습 (확대 확인)</p><ul></ul></article><article id="M27" class="ok">
+<h2>M27 · M5-3 start <span class="tag">통과</span> <small>참조</small></h2>
+<p>장난감 섬 위의 고양이 인형 → 들고 봄 (&#x27;고양이랑 똑같이 생겼네&#x27;가 성립하는 순간)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M5-3_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M27_M5-3_start.png"><img loading="lazy" src="mart/styled/M27_M5-3_start.png"></a></figure></div>
+<ul></ul></article><article id="M28" class="ok">
+<h2>M28 · M5-3 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>장난감 섬 위의 고양이 인형 → 들고 봄 (&#x27;고양이랑 똑같이 생겼네&#x27;가 성립하는 순간)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/M5-3_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M28_M5-3_end.png"><img loading="lazy" src="mart/styled/M28_M5-3_end.png"></a></figure></div>
+<ul></ul></article><article id="M33" class="ok">
+<h2>M33 · K2a-1 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>쌈 · 고기. 친구가 고기를 채운 뒤(M3 · M5), 또는 M1 · M4의 카트</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K2a-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M33_K2a-1_end.png"><img loading="lazy" src="mart/styled/M33_K2a-1_end.png"></a></figure></div>
+<ul></ul></article><article id="M34" class="ok">
+<h2>M34 · K2b-1 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>고기 · 음료 · 라면 (M2)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K2b-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M34_K2b-1_end.png"><img loading="lazy" src="mart/styled/M34_K2b-1_end.png"></a></figure></div>
+<ul></ul></article><article id="M35" class="ok">
+<h2>M35 · K2g-1 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>카트: 쌈 · 음료 (M3 도착 시)</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K2g-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M35_K2g-1_end.png"><img loading="lazy" src="mart/styled/M35_K2g-1_end.png"></a></figure></div>
+<ul></ul></article><article id="M37" class="ok">
+<h2>M37 · K2d-1 end <span class="tag">통과</span> <small>참조</small></h2>
+<p>고기 · 음료 · 콜라보 맥주 (M6)</p>
+<div class="pair three"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K2d-1_end.png"></figure>
+<figure><figcaption>이전</figcaption><img loading="lazy" src="mart/styled/M37_K2d-1_end_b1.png"></figure>
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M37_K2d-1_end.png"><img loading="lazy" src="mart/styled/M37_K2d-1_end.png"></a></figure></div>
+<p class="memo">첫 그림은 캔 가운데 남색 띠로 M30과 달랐음 → M30을 첨부해 편집, 위아래 남색 띠 + 큰 고양이 얼굴 + 점 두 개로 맞춤 (regen_batch3.md, 이전 = _b1)</p><ul></ul></article><article id="M38" class="ok">
+<h2>M38 · K3-1 start <span class="tag">통과</span> <small>참조</small></h2>
+<p>카트 → 계산대 컨베이어</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K3-1_start.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M38_K3-1_start.png"><img loading="lazy" src="mart/styled/M38_K3-1_start.png"></a></figure></div>
+<ul><li>중복 손잡이를 제거하고 양손을 실제 손잡이에 맞춰 편집함.</li><li>버린 시도: 빨간 손잡이 중복</li></ul></article><article id="M39" class="note">
+<h2>M39 · K3-1 end <span class="tag">참고</span> <small>참조</small></h2>
+<p>카트 → 계산대 컨베이어</p>
+<div class="pair"><figure><figcaption>회색 렌더</figcaption><img loading="lazy" src="mart/K3-1_end.png"></figure>
+
+<figure><figcaption>생성 (1672×941)</figcaption><a href="mart/styled/M39_K3-1_end.png"><img loading="lazy" src="mart/styled/M39_K3-1_end.png"></a></figure></div>
+<p class="memo">계산원 옆모습, 얼굴 세부 없음 (확대 확인)</p><ul></ul></article><h3 id="chain">같은 샷의 시작 → 끝</h3><article><h2>M6-1 · M12 → M13</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M12_M6-1_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M13_M6-1_end.png"></figure></div></article><article><h2>M2-1 · M08 → M09</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M08_M2-1_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M09_M2-1_end.png"></figure></div></article><article><h2>M1-2 · M15 → M16</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M15_M1-2_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M16_M1-2_end.png"></figure></div></article><article><h2>M2-1b · M19 → M20</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M19_M2-1b_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M20_M2-1b_end.png"></figure></div></article><article><h2>M2-2 · M22 → M23</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M22_M2-2_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M23_M2-2_end.png"></figure></div></article><article><h2>M5-3 · M27 → M28</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M27_M5-3_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M28_M5-3_end.png"></figure></div></article><article><h2>K3-1 · M38 → M39</h2>
+<div class="pair"><figure><figcaption>시작</figcaption><img loading="lazy" src="mart/styled/M38_K3-1_start.png"></figure>
+<figure><figcaption>끝</figcaption><img loading="lazy" src="mart/styled/M39_K3-1_end.png"></figure></div></article></main></html>

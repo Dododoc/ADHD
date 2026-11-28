@@ -80,13 +80,14 @@ def meat_pack(name, kind):
     random.seed(3 if kind == "a" else 7)
     if kind == "a":
         # 삼겹살: 기와처럼 겹친 긴 슬라이스 5장. 한 장 = 살코기 · 비계 · 살코기 · 비계 띠, 끝은 둥글게, 살짝 물결
+        # 11/28: 띠마다 둥근 막대로 만들면 진열장 확대(M15)에서 '연필 묶음'처럼 보였음 → 슬라이스 = 납작한 판 하나 + 위에 비계 줄무늬 두 줄
         for i in range(5):
-            y = -0.044 + i * 0.022; z = 0.005 + i * 0.004; t = math.radians(random.uniform(-3, 3))
-            off = 0.0
-            for j, (h, c) in enumerate(((0.008, "meat"), (0.004, "fat"), (0.009, "meat_d"), (0.005, "fat"))):
-                _part(P, f"s{i}{j}", (0.172, h, 0.007 + (0.001 if c == "fat" else 0)), (random.uniform(-0.003, 0.003), y - 0.013 + off + h / 2, z),
-                      _m(c), 0.003, 2, (math.radians(-10), 0, t))
-                off += h
+            y = -0.044 + i * 0.022; z = 0.005 + i * 0.004; t = random.uniform(-3, 3); x0 = random.uniform(-0.003, 0.003)
+            _part(P, f"s{i}", (0.172, 0.027, 0.006), (x0, y, z), _m("meat"), 0.0015, 1, (math.radians(-10), 0, math.radians(t)))
+            ca, sa = math.cos(math.radians(-10)), math.sin(math.radians(-10))
+            for j, yo in enumerate((-0.004, 0.008)):
+                zz = z + 0.0032 + yo * sa
+                _poly(P, f"f{i}{j}", [(x0 - 0.084, y + yo * ca - 0.002), (x0 + 0.084, y + yo * ca - 0.002), (x0 + 0.084, y + yo * ca + 0.002), (x0 - 0.084, y + yo * ca + 0.002)], zz, _m("fat"))
     else:
         # 목살: 두툼한 덩어리 3개, 가장자리에 비계 띠와 안쪽 마블링 조각
         for i, (x, w) in enumerate(((-0.055, 0.06), (0.005, 0.062), (0.064, 0.058))):

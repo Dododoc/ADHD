@@ -1,0 +1,119 @@
+{
+  "source": "Art/Renders/keyframes/regen_batch3.md",
+  "mode": "built-in image_gen precise-object-edit",
+  "createdAt": "2026-11-28T04:27:57.825Z",
+  "baseline": {
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png": "7e6b6351a01acf7041bf565b509975fcb3f4994adbef2bc9819c0456cb301872",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "7e6b6351a01acf7041bf565b509975fcb3f4994adbef2bc9819c0456cb301872",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3"
+  },
+  "frames": [
+    {
+      "id": "M06",
+      "title": "MA-2 end — 카트 손잡이",
+      "save": "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png"
+      ],
+      "prompt": "Edit image 1 only. The shopping cart handle is one continuous red plastic bar running the full width of the cart.\nRight now only the left part (under the left hand) is red; to the right of the phone it turns into a thin grey metal bar with a red end cap.\nMake the visible right part of the handle the same thick red bar as the left part, exactly like the handle in image 2, ending where the cart frame ends.\nKeep everything else identical: phone, both hands, sleeves, cart basket, shelves, floor, lighting, framing.\nNo text, no faces.",
+      "backup": "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png",
+      "status": "edited",
+      "inputSha256": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+      "backupPreexisting": true,
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+          "sha256": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png",
+          "sha256": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0effedc1-bbd9-4c14-b22f-2d2330b56bd0.png",
+      "sha256": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+      "width": 1672,
+      "height": 941,
+      "completedAt": "2026-11-28T04:35:05.460Z"
+    },
+    {
+      "id": "M37",
+      "title": "K2d-1 end — 고양이 캔",
+      "save": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png"
+      ],
+      "prompt": "Edit image 1 only. The three cat-food cans at the bottom of the cart must use exactly the same design as the can held in image 2:\norange body, a navy band at the top and a navy band at the bottom, one large cream cat face (ears, two black eyes, small pink nose) in the middle of the orange body, two small cream dots below it, silver lid with pull tab.\nRemove the navy middle label. Keep the cans' size, number, position and the cart wires in front of them.\nKeep everything else identical: hands, red handle, sleeves, green box, meat pack, bottles, floor, lighting, framing.\nNo text, no faces.",
+      "backup": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png",
+      "status": "edited",
+      "inputSha256": "7e6b6351a01acf7041bf565b509975fcb3f4994adbef2bc9819c0456cb301872",
+      "backupPreexisting": true,
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+          "sha256": "7e6b6351a01acf7041bf565b509975fcb3f4994adbef2bc9819c0456cb301872"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+          "sha256": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-733dbe32-0e6b-45e8-a58b-f76e738e7e57.png",
+      "sha256": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+      "width": 1672,
+      "height": 941,
+      "completedAt": "2026-11-28T04:35:05.504Z"
+    }
+  ],
+  "completedAt": "2026-11-28T04:35:05.813Z",
+  "validation": {
+    "outputs": 2,
+    "backups": 2,
+    "unchangedOtherImages": 40
+  },
+  "visualReview": {
+    "M06": "휴대폰·손·소매·매장 구도를 유지하고, 오른쪽 회색 손잡이를 왼쪽과 이어지는 두꺼운 빨간 막대로 변경함.",
+    "M37": "캔의 중간 남색 라벨을 제거하고 위·아래 남색 띠, 주황 몸통의 큰 크림색 고양이 얼굴과 점 두 개, 은색 따개 뚜껑을 확인함. 캔 위치와 앞쪽 카트 철망 유지."
+  }
+}
