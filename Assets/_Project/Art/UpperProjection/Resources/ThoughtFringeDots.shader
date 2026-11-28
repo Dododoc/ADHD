@@ -25,7 +25,7 @@ Shader "Hidden/Capstone/ThoughtFringeDots"
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
             float4 _Assemble;
-            float _StrokeOpacity;
+            float _StrokeOpacity, _TransmittedAttention;
             float _Paper, _WashPhase;
 
             float Grain(float2 cell)
@@ -48,6 +48,11 @@ Shader "Hidden/Capstone/ThoughtFringeDots"
                 float fold = sin(uv.x*10 + uv.y*3 + _Assemble.z + _Assemble.y*2);
                 float2 curl = float2(fold, sin(uv.x*6 - uv.y*8 + fold));
                 float2 warp = (curl*_MainTex_TexelSize.xy*9 + shift*(3+10*seed))*scatter;
+                // Received attention travels across the strokes as a shallow surface wave.
+                // Readable cores stay in place, broken outer grains respond on the passing crest.
+                float crest = .5+.5*cos(uv.x*9.1+uv.y*3.2-_Assemble.y*2.8+_Assemble.z);
+                warp += _MainTex_TexelSize.xy*float2(-1.4,3.9)*crest*crest*
+                    _TransmittedAttention*smoothstep(.35,.87,seed);
                 float ink = tex2D(_MainTex, saturate(uv + warp)).a;
                 float sparkle = .91 + .09 * sin(_Assemble.y * 2.1 + seed * 26);
                 float scan = exp(-abs(uv.x-_Assemble.w)*23)*smoothstep(0,.08,_Assemble.w);

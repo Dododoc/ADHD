@@ -17,15 +17,19 @@ internal sealed class ThoughtFringe
     private readonly IReadOnlyList<Vector2> parentInk;
     private readonly float[] starts, durations;
     private readonly Material dotMaterial;
+    private readonly UpperProjectionFlowField field;
+    private readonly Vector2[] drift;
     private int focus = -1;
     private float held;
 
     internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, Vector2 anchor,
-        IReadOnlyList<Rect> nearby, Material dotMaterial, IReadOnlyList<Vector2> parentInk, bool keepNearbyClear = false)
+        IReadOnlyList<Rect> nearby, Material dotMaterial, IReadOnlyList<Vector2> parentInk, UpperProjectionFlowField field = null, bool keepNearbyClear = false)
     {
         this.anchor = anchor;
         this.parentInk = parentInk;
         this.dotMaterial = dotMaterial;
+        this.field = field;
+        drift = new Vector2[words.Count];
         labels = new CampDotType.Label[words.Count];
         bounds = new Rect[words.Count];
         starts = new float[words.Count];
@@ -136,8 +140,8 @@ internal sealed class ThoughtFringe
 
     internal bool Covers(Rect area)
     {
-        foreach (Rect box in bounds)
-            if (Overlap(Padded(box, .022f, .031f), area) > .00025f) return true;
+        for (int i = 0; i < bounds.Length; i++)
+            if (Overlap(Padded(BoundsAt(i), .022f, .031f), area) > .00025f) return true;
         return false;
     }
 
@@ -152,7 +156,14 @@ internal sealed class ThoughtFringe
         int next = -1;
         for (int i = 0; i < bounds.Length; i++)
         {
-            if (age < starts[i] + durations[i]*.68f || !Padded(bounds[i], .012f, .012f).Contains(pointer)) continue;
+            if (i != focus && field != null)
+            {
+                Vector2 rest = bounds[i].center;
+                Vector4 flow = field.Sample(new Vector2(rest.x,1-rest.y));
+                Vector2 offset = Vector2.ClampMagnitude(new Vector2(flow.x,-flow.y)*.13f,.010f);
+                drift[i] = Vector2.Lerp(drift[i],offset,1-Mathf.Exp(-dt*1.3f));
+            }
+            if (age < starts[i] + durations[i]*.68f || !Padded(BoundsAt(i), .012f, .012f).Contains(pointer)) continue;
             next = i;
             break;
         }
@@ -168,9 +179,10 @@ internal sealed class ThoughtFringe
 
     internal CampDotType.Label LabelAt(int row) => labels[row];
     internal int Count => labels.Length;
+    internal float Arrival(int row,float age) => Mathf.Clamp01((age-starts[row])/durations[row]);
     internal float LabelScale { get; private set; } = 1;
-    internal Rect BoundsAt(int row) => bounds[row];
-    internal Vector2 CenterAt(int row) => bounds[row].center;
+    internal Rect BoundsAt(int row) => Centered(CenterAt(row),bounds[row].size);
+    internal Vector2 CenterAt(int row) => bounds[row].center+drift[row];
 
     // Long and short currents overlap. Neither axis reflects off a boundary.
     internal static Vector2 AirDrift(int index, float time)
@@ -198,7 +210,7 @@ internal sealed class ThoughtFringe
             if (i == selected) assembly = arrive;
             if (arrive <= 0 || (assembly < .004f && leave > .99f)) continue;
             float progress = readingBar && i == focus && selected < 0 ? FocusProgress : 0;
-            Rect box = bounds[i];
+            Rect box = BoundsAt(i);
             Vector2 center = box.center;
             GUI.color = Color.white;
             Vector2 pixel = Vector2.Scale(center, CanvasSize);
@@ -229,7 +241,7 @@ internal sealed class ThoughtFringe
         GUI.color = previous;
     }
 
-    internal static void PaintInk(Material material, Rect image, Texture texture, Vector4 assemble, float opacity)
+    internal static void PaintInk(Material material, Rect image, Texture texture, Vector4 assemble, float opacity, float transmitted = 0)
     {
         if (material == null)
         {
@@ -241,6 +253,7 @@ internal sealed class ThoughtFringe
         Vector2 origin = layout.MultiplyPoint3x4(image.min), end = layout.MultiplyPoint3x4(image.max);
         GUI.matrix = Matrix4x4.identity;
         material.SetFloat("_StrokeOpacity",opacity);
+        material.SetFloat("_TransmittedAttention",transmitted);
         material.SetVector("_Assemble",assemble);
         Graphics.DrawTexture(new Rect(origin,end-origin),texture,material);
         GUI.matrix = layout;
@@ -253,6 +266,9 @@ internal sealed class ThoughtFringe
         Vector2 labelCenter = Vector2.Scale(center,CanvasSize);
         Vector2 tangent = Vector2.Scale(center-anchor,CanvasSize).normalized;
         Vector2 normal = new(-tangent.y,tangent.x);
+        Vector2 mid = (center+anchor)*.5f;
+        Vector4 current = field == null ? Vector4.zero : field.Sample(new Vector2(mid.x,1-mid.y));
+        Vector2 carried = Vector2.Scale(new Vector2(current.x,-current.y),CanvasSize)*.60f;
         for (int grain = 0; grain < 84; grain++)
         {
             float seed = Mathf.Repeat(grain*.618034f+index*.37f,1);
@@ -262,6 +278,7 @@ internal sealed class ThoughtFringe
             float t = Mathf.SmoothStep(0,1,Mathf.Clamp01((arrive-.20f*seed)/.80f));
             float curve = Mathf.Sin(Mathf.PI*t);
             Vector2 p = Vector2.Lerp(from,to,t) + normal*(22+55*seed)*curve*Mathf.Sin(seed*6.28f+t*2);
+            p += carried*curve*(.4f+.7f*seed) + normal*current.z*19*curve;
             p += leave*(tangent*(20+45*seed) + normal*(2*seed-1)*46);
             float brightness = Mathf.Max(curve,Mathf.Sin(Mathf.PI*leave));
             GUI.color = new Color(1,1,1,brightness*(.36f+.48f*seed));

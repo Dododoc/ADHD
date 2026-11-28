@@ -69,4 +69,26 @@ float3 ImageDotVolume(float2 xy, float mask, float light, float seed, float cloc
     return grain;
 }
 
+// Linear RGBA8 field, bilinearly sampled in the vertex stage. Both renderers
+// see the same currents as the selectable thought anchors on the CPU.
+#if defined(SAMPLE_TEXTURE2D_LOD)
+TEXTURE2D(_ThoughtFlowField);
+SAMPLER(sampler_ThoughtFlowField);
+#else
+sampler2D _ThoughtFlowField;
+#endif
+float _ThoughtFlowReady;
+
+float4 ThoughtFlow(float2 viewportUV)
+{
+    if (_ThoughtFlowReady < .5) return 0;
+#if defined(SAMPLE_TEXTURE2D_LOD)
+    float4 packed = SAMPLE_TEXTURE2D_LOD(_ThoughtFlowField, sampler_ThoughtFlowField, saturate(viewportUV), 0);
+#else
+    float4 packed = tex2Dlod(_ThoughtFlowField, float4(saturate(viewportUV), 0, 0));
+#endif
+    float3 signedValue = (packed.rgb * 255.0 - 128.0) / 127.0;
+    return float4(signedValue.xy * .14, signedValue.z, packed.a);
+}
+
 #endif

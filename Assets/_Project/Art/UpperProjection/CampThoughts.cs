@@ -75,8 +75,8 @@ internal static class CampThoughts
     };
 
     internal static readonly Vector2[] MainPositions = {
-        new(.220f,.273f), new(.505f,.232f), new(.778f,.312f), new(.211f,.551f),
-        new(.495f,.404f), new(.666f,.565f), new(.785f,.731f)
+        new(.194f,.312f), new(.475f,.178f), new(.786f,.293f), new(.185f,.593f),
+        new(.464f,.437f), new(.697f,.56f), new(.83f,.752f)
     };
 
     internal static readonly Vector2[] AmbientPositions = {

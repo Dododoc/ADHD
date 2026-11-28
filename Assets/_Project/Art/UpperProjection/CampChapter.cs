@@ -32,6 +32,10 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Material upperScene, tailMaterial;
     private CampDotType dots;
     private CampFormation formation;
+    private ThoughtWeave campWeave;
+    private static readonly int[] MainEm = {43,51,45,37,50,42,38};
+    private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
+    private UpperProjectionFlowField gazeFlow;
     private ThoughtFringe fringe, outgoingFringe;
     private Shader formationShader;
     private VideoClip[] resultClips;
@@ -40,8 +44,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int upperDisplay;
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
-        MarketLettering lettering, bool allowMouse)
+        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow)
     {
+        gazeFlow = sharedFlow;
         resultClips = clips;
         upperDisplay = upperCamera.targetDisplay;
         projectionCamera = upperCamera;
@@ -62,11 +67,28 @@ internal sealed partial class CampChapter : MonoBehaviour
         for (int i = 0; i < driftTravel.Length; i++)
         {
             Vector2 center = CampThoughts.MainPositions[i];
-            Vector2 size = dots.Get(CampThoughts.Main[i].Words,46,432).Size;
+            Vector2 size = dots.Get(CampThoughts.Main[i].Words,MainEm[i],432).Size;
+            mainHitSizes[i] = new Vector2(size.x/Reference.x+.024f,size.y/Reference.y+.023f);
             float roomX = Mathf.Min(center.x,1-center.x)-size.x/(2*Reference.x)-.025f;
             float roomY = Mathf.Min(center.y,1-center.y)-size.y/(2*Reference.y)-.025f;
             driftTravel[i] = new Vector2(Mathf.Clamp(roomX,0,.106f),Mathf.Clamp(roomY,0,.079f));
         }
+        // Reserve at least one separating axis between neighbouring selectable labels.
+        for (int i=0;i<driftTravel.Length;i++)
+        for (int j=0;j<i;j++)
+        {
+            Vector2 delta=CampThoughts.MainPositions[i]-CampThoughts.MainPositions[j];
+            Vector2 clearance=new Vector2(Mathf.Abs(delta.x),Mathf.Abs(delta.y))
+                -(mainHitSizes[i]+mainHitSizes[j])*.5f;
+            Vector2 span=driftTravel[i]+driftTravel[j];
+            if (clearance.x>=span.x || clearance.y>=span.y) continue;
+            int axis=clearance.x/Mathf.Max(.001f,span.x)>clearance.y/Mathf.Max(.001f,span.y) ? 0 : 1;
+            float scale=Mathf.Clamp01(clearance[axis]/Mathf.Max(.001f,span[axis]));
+            driftTravel[i][axis]*=scale;
+            driftTravel[j][axis]*=scale;
+        }
+        BuildCampAssociations();
+        campWeave = new ThoughtWeave(campAssociations,lettering,true);
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
         dots.Get(CampThoughts.Interruptions[interruption],72,1000);
         tailMaterial = ThoughtFringe.CreateMaterial();
@@ -89,13 +111,11 @@ internal sealed partial class CampChapter : MonoBehaviour
         float age = now - phaseStarted;
         Mouse mouse = Mouse.current;
         cursor = MousePosition(mouse);
+        bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
+        gazeFlow.Update(new Vector2(cursor.x,1-cursor.y),inside,Time.unscaledDeltaTime);
+        if (upperScene != null) gazeFlow.Bind(upperScene);
         if (phase == Phase.Arrival || phase == Phase.Looking || phase == Phase.Following)
-            for (int i = 0; i < driftOffsets.Length; i++)
-            {
-                if (i == mainIndex || i == focus) continue;
-                Vector2 offset = Vector2.Scale(ThoughtFringe.AirDrift(i,now-began),driftTravel[i]);
-                driftOffsets[i] = Vector2.Lerp(driftOffsets[i],offset,1-Mathf.Exp(-1.6f*Time.unscaledDeltaTime));
-            }
+            MoveCampThoughts(now);
         switch (phase)
         {
             case Phase.Arrival:
@@ -128,6 +148,18 @@ internal sealed partial class CampChapter : MonoBehaviour
                     PlayResult();
                 }
                 break;
+        }
+        if (upperScene != null)
+        {
+            float release = phase == Phase.Gathering ? Ease((now-phaseStarted)/GatherSeconds) :
+                phase == Phase.Forming || phase == Phase.Result ? 1 : 0;
+            float ink = phase == Phase.Arrival ? 0 : (1-release)*Ease((now-selectionStarted)/2f);
+            upperScene.SetFloat("_WeaveInk",ink);
+            if (ink > .001f)
+            {
+                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,fringe,now-tailsOpened);
+                upperScene.SetTexture("_WeaveMap",campWeave.Surface);
+            }
         }
         UpdateSceneMaterials(now);
     }
@@ -228,13 +260,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         outgoingOpened = tailsOpened;
         tailsOpened = now;
         Vector2 center = MainPosition(target);
-        var source = dots.Get(CampThoughts.Main[target].Words,46,432).Points;
+        var source = dots.Get(CampThoughts.Main[target].Words,MainEm[target],432).Points;
         var strokes = new System.Collections.Generic.List<Vector2>(source.Count);
         foreach (Vector3 dot in source)
             strokes.Add(center + new Vector2(dot.x/Reference.x,-dot.y/Reference.y));
-        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes);
+        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes, gazeFlow);
         RequireNewFocus();
         ChangePhase(Phase.Following, now);
+        gazeFlow?.Pulse(CampUV(center),-.56f);
         CompanionMainSelected?.Invoke(target);
     }
 
@@ -247,7 +280,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Vector2 MainPosition(int i) => CampThoughts.MainPositions[i] + driftOffsets[i];
 
     private Rect MainBounds(int i) =>
-        ThoughtFringe.Centered(MainPosition(i), new Vector2(.265f, .104f));
+        ThoughtFringe.Centered(MainPosition(i), mainHitSizes[i]);
 
     private int ThoughtAt(Vector2 pointer)
     {
@@ -286,10 +319,11 @@ internal sealed partial class CampChapter : MonoBehaviour
         selectedTail = tail;
         CompanionCommitted?.Invoke(cluster, tail);
         CampThoughts.Thought main = CampThoughts.Main[cluster];
-        var label = selectedRow < 0 ? dots.Get(main.Words, 46, 432) : fringe.LabelAt(selectedRow);
+        var label = selectedRow < 0 ? dots.Get(main.Words, MainEm[cluster], 432) : fringe.LabelAt(selectedRow);
         Vector2 source = selectedRow < 0 ? MainPosition(cluster) : fringe.CenterAt(selectedRow);
         formation = new CampFormation(formationShader, main.Motif, cluster,
-            source, label.Points);
+            source, label.Points, gazeFlow);
+        gazeFlow?.Pulse(CampUV(source),.76f);
         formationStarted = now;
         ChangePhase(Phase.Gathering, now);
     }
@@ -339,6 +373,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void SetMaterial(Material material, float time, float power, float shock, float wave)
     {
+        BindCampStreams(material);
         material.SetVector("_CampScene",new Vector4(time,power,shock,wave));
     }
 
@@ -375,12 +410,10 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         if (formation?.Surface != null)
         {
-            GUI.color = new Color(1,1,1,phase == Phase.Gathering ? Ease(age/GatherSeconds) : 1);
+            GUI.color = new Color(1,1,1,phase == Phase.Gathering ? Ease((now-phaseStarted)/GatherSeconds) : 1);
             GUI.DrawTexture(full,formation.Surface,ScaleMode.StretchToFill,true);
             GUI.color = Color.white;
         }
-        if (phase == Phase.Arrival)
-            Fill(full, new Color(0,0,0,1 - Ease(age / 2.3f)));
 
         switch (phase)
         {
@@ -461,27 +494,30 @@ internal sealed partial class CampChapter : MonoBehaviour
                 shade *= 1-.55f*Ease(focusAge/.7f);
             float unravel = following && i == mainIndex && fringe != null
                 ? Ease((Time.unscaledTime-tailsOpened)/2.1f) : 0;
+            float echo = campAssociations.Signal(i), memory = campAssociations.Memory(i);
+            if (focus >= 0) shade *= 1-.36f*campAssociations.Memory(focus)*(1-Mathf.Clamp01(echo+memory));
+            float transmitted = (.76f*echo+.24f*memory)*(1-progress);
             float drift = .82f*(1-visible) + .88f*unravel;
             if (following && i == mainIndex && fringe != null)
                 shade *= 1 - .87f*unravel;
-            Write(CampThoughts.Main[i].Words,MainPosition(i),46,432,
-                (1-exit) * shade * visible * (.91f + .09f * progress), (drift + .80f*exit) * visible * (1-exit),progress);
+            Write(CampThoughts.Main[i].Words,MainPosition(i),MainEm[i],432,
+                (1-exit) * shade * visible * (.91f + .09f * progress), (drift + .80f*exit) * visible * (1-exit),progress,transmitted);
             if (progress > 0) ThoughtFringe.PaintReading(MainBounds(i),progress);
         }
     }
 
-    private void Write(string words, Vector2 at, int size, int maxWidth, float alpha, float motion, float reading = 0)
+    private void Write(string words, Vector2 at, int size, int maxWidth, float alpha, float motion, float reading = 0, float transmitted = 0)
     {
         if (alpha <= .002f && motion <= .002f) return;
         CampDotType.Label art = dots.Get(words,size,maxWidth);
         Vector2 center = Vector2.Scale(at,Reference);
         Vector2 start = center - art.Size * .5f;
         GUI.color = new Color(1,1,1,alpha);
-        if ((motion > .04f || reading > 0) && tailMaterial != null)
+        if ((motion > .04f || reading > 0 || transmitted > .025f) && tailMaterial != null)
         {
             GUI.color = Color.white;
             ThoughtFringe.PaintInk(tailMaterial,new Rect(start,art.Size),art.Texture,
-                new Vector4(1-.46f*Mathf.Clamp01(motion),Time.unscaledTime-began,words.Length*.73f,reading),alpha);
+                new Vector4(1-.46f*Mathf.Clamp01(motion),Time.unscaledTime-began,words.Length*.73f,reading),alpha,transmitted);
         }
         else GUI.DrawTexture(new Rect(start,art.Size),art.Texture);
         if (motion < .018f) return;
@@ -515,6 +551,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (resultProjection != null) Destroy(resultProjection.gameObject);
         if (upperScene != null) Destroy(upperScene);
         if (tailMaterial != null) Destroy(tailMaterial);
+        campWeave?.Dispose();
         formation?.Dispose();
         dots?.Dispose();
     }

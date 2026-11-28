@@ -23,6 +23,129 @@ float2 StorySource(float branch)
     return float2(-.85,-.15);
 }
 
+// Form-space coordinates refer to the printed dots. Field samples use projection viewport UV.
+float4 MarketFormField(float2 paper)
+{
+    float2 uv = (paper-_OpeningFrame.xy)/max(.001,_OpeningFrame.zw-_OpeningFrame.xy);
+    return ThoughtFlow(uv);
+}
+
+float EllipsoidCap(float2 p,float2 center,float2 axes)
+{
+    float2 q = (p-center)/axes;
+    return sqrt(saturate(1-dot(q,q)));
+}
+
+float3 PhotoSurface(float branch,float4 dotData,float seed,float phase,float clock,float2 gaze,float4 current)
+{
+    float2 uv = dotData.xy;
+    float back = step(.83,seed);
+    float3 p = float3(uv,0);
+    float viewAngle = .19*sin(clock*.39)+.24*gaze.x;
+    if (branch == 6)
+    {
+        // A seated cat has overlapping volumes: chest in front of the haunch, head above the bib.
+        float rump = EllipsoidCap(uv,float2(.005,-.19),float2(.208,.30));
+        float bib = EllipsoidCap(uv,float2(.053,.028),float2(.155,.245));
+        float face = EllipsoidCap(uv,float2(.057,.300),float2(.132,.144));
+        float z = max(rump*.15,max(.019*bib+.144*bib,.189*face));
+        float chest = bib*bib;
+        float breath = sin(clock*1.43+.44*sin(clock*.48));
+        p.z = z*(1-1.67*back) + .010*dotData.z;
+        p.x += (uv.x-.045)*chest*.065*breath;
+        p.z += .019*breath*chest;
+        float head = smoothstep(.14,.27,uv.y);
+        float attention = clamp(gaze.x*.25+current.x*.95,-.30,.30);
+        float twitch = pow(max(0,sin(clock*.81+sin(clock*.34))),14);
+        float ear = smoothstep(.362,.48,uv.y);
+        p.xz = float2(.052,0)+Rotate(p.xz-float2(.052,0),head*(attention+.09*sin(clock*.69)));
+        p.x += ear*twitch*(uv.x>.048 ? -.020 : .009);
+        p.y += ear*twitch*(uv.x>.048 ? -.012 : -.003);
+        float fur = smoothstep(.78,.97,frac(seed*31.7+phase*.21));
+        float crest = .5+.5*sin(uv.y*18-uv.x*7-clock*2.1);
+        float lift = fur*(.006+.009*crest+.020*current.w+.19*length(current.xy));
+        p.xy += lift*float2(sign(uv.x-.035)*(.51+crest*.23),.33+.21*sin(phase));
+        p.z += lift*(.55+.6*sin(phase));
+        viewAngle += .10;
+    }
+    else if (branch == 4 || branch == 0)
+    {
+        float bowl = EllipsoidCap(uv,float2(0,-.012),float2(.54,.40));
+        p.z = .16*bowl*(1-1.65*back)-.16*uv.y;
+        float vapor = smoothstep(.08,.47,uv.y)*smoothstep(.70,.93,seed);
+        p.xy += vapor*float2(.012*sin(clock*1.6+uv.y*11),.027*sin(clock+phase));
+        p.x += vapor*current.x*.64;
+    }
+    else
+    {
+        // Slender objects move together; a paper corner can lift around a bound edge.
+        float hinge = smoothstep(-.28,.58,uv.x);
+        p.z = .045*(1-back*2)+.028*dotData.z+(branch == 5 ? .01 : .14)*hinge*hinge
+              *sin(clock*1.07-uv.y*3+current.w);
+        if (branch == 3) p.xy = float2(0,.43)+Rotate(p.xy-float2(0,.43),
+            .065*sin(clock*.86)+.19*current.x);
+    }
+    p.xz = Rotate(p.xz,viewAngle);
+    p.yz = Rotate(p.yz,.087*sin(clock*.31)+.11*gaze.y);
+    p.xy /= max(.80,1-.60*p.z);
+    return p;
+}
+
+float3 StructuralPath(float branch,float3 source,float3 destination,float3 unposed,
+                     float group,float phase,float seed,float t,float departing)
+{
+    if (t >= 1) return destination;
+    if (t <= 0) return source;
+    float4 current = MarketFormField(lerp(source.xy,destination.xy,t));
+    float free = sin(t*3.141593);
+    float3 p;
+    if (branch == 2 && group < 12)
+    {
+        float brick = floor(frac(phase*73.751)*3);
+        // Small groups find a common suspended block, align along a stud, then seat vertically.
+        float order = lerp(brick,2-brick,departing);
+        float acquire = smoothstep(.04+.055*order,.51+.063*order,t);
+        float seat = smoothstep(.52+.078*order,.75+.083*order,t);
+        float signX = brick == 1 ? -1 : 1;
+        float3 offset = float3(signX*(1.3+.58*brick),1.2+.38*brick,(brick-1)*1.49);
+        float3 held = destination+offset;
+        p = lerp(source,held,acquire);
+        p += free*(1-acquire)*float3(-.47*signX,.27,1.25);
+        float slide = smoothstep(0,.67,seat);
+        p.xz -= offset.xz*slide;
+        p.y -= offset.y*smoothstep(.39,1,seat);
+        p.y += .10*sin(seat*3.141593)*sin(seat*6.283185);
+        p += free*departing*float3(signX*.92,.64,-signX*.83);
+        p.xy += current.xy*free*(3.1-2.5*acquire);
+    }
+    else if (branch == 7 && group < 12)
+    {
+        // The ridgeline pitches first, canvas pays out from it, and the guy lines pull taut last.
+        float crossPanel = saturate(abs(unposed.x-.65)*.46);
+        float along = saturate((1.2-unposed.z)/2.70);
+        float order = group == 4 ? .78 : (.18+.48*crossPanel+.24*along);
+        float pitch = smoothstep(.08+.16*along,.52+.12*along,t);
+        float taut = smoothstep(.38+.22*order,.69+.26*order,t);
+        float3 gathered = float3(.65+.12*(unposed.x-.65),1.62-.17*along,unposed.z);
+        p = lerp(lerp(source,gathered,pitch),destination,taut);
+        float fold = sin(taut*3.141593);
+        p += fold*float3(.33*sin(along*8+crossPanel*4),
+              -.74*crossPanel-.19*cos(along*7), .61*sin(crossPanel*5-along*9));
+        p.xy += current.xy*(2.1*free+fold);
+        p.y -= departing*free*(.33+.98*crossPanel);
+        p.z += departing*free*.84*sin(along*4);
+    }
+    else
+    {
+        float drift = smoothstep(.12+.08*seed,.68+.21*seed,t);
+        p = lerp(source,destination,drift);
+        p += free*float3(.74*sin(unposed.y*1.1+phase*.11),
+            group == 13 ? -.82 : .36,1.22*sin(unposed.x*.73+group));
+        p.xy += current.xy*free*2.5;
+    }
+    return p;
+}
+
 float4 PerformSurface(float branch, float3 model, float light, float group,
     float seed, float phase, float clock, float age)
 {
@@ -44,10 +167,15 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
         }
         if (branch == 7)
         {
-            float height = max(0,model.y + 1.49);
-            model.x += .13 * height * sin(clock*5.2-model.y*5+model.z*4);
-            model.z += .17 * height * cos(clock*2.7+model.y*6);
-            light *= .72 + .28 * sin(clock*6.8+model.z*7-model.y*5);
+            float height = saturate((model.y+1.48)*.65);
+            float4 air = MarketFormField(model.xy);
+            float plume = clock*2.6-height*6.7+.72*sin(clock*1.13+model.z*4);
+            float ember = step(.86,seed);
+            float life = frac(clock*(.24+.13*seed)+phase*.159155);
+            model.x += height*(.21*sin(plume)+1.7*air.x)+ember*life*(.31*sin(phase)+2.1*air.x);
+            model.z += height*.25*cos(plume*.74+model.z*5)+ember*.46*life*cos(phase);
+            model.y += ember*life*(1.13+.78*seed);
+            light *= (.74+.25*sin(plume+model.z*4))*lerp(1,sin(life*3.141593),ember);
             reveal = smoothstep(.12,.30,age);
         }
         return float4(model, light * reveal);
@@ -101,10 +229,12 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
         model.yz = Rotate(model.yz, -.26);
         model *= 1.38;
         model.x -= 1.53;
-        float touch = ProjectionContact(length(_MarketPointer.xy-float2(-1.53,.88)),1.7)*_MarketPointer.z;
-        float lift = touch*step(1.5,member);
-        model.y += lift*.46;
-        model.xy = float2(-1.53,.88)+Rotate(model.xy-float2(-1.53,.88),lift*.12);
+        float2 joint = float2(-1.53,-1.14+.86*member);
+        float4 field = MarketFormField(joint);
+        float touch = ProjectionContact(length(_MarketPointer.xy-joint),1.55)*_MarketPointer.z;
+        float lift = (touch*.58+field.w*.52)*smoothstep(.2,1.6,member);
+        model.xz = float2(joint.x,0)+Rotate(model.xz-float2(joint.x,0),lift*(member-1)*.32);
+        model.xy += float2(field.x*(.55+.31*member),lift*.58+field.z*.12*member);
         light *= 1 + .32 * drop * step(.5, member) + lift*.24;
         float contact = exp(-abs(age-.23-delay)*36);
         light *= 1 + .33 * contact * exp(-abs(model.x + 1.52 - 13*(age-.23-delay))*2.1);
@@ -140,17 +270,17 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
     {
         if (group == 1 || group == 2)
         {
-            float fabric = saturate((model.y+1.61)*.55) * (.31 + .69 * abs(model.z-1.19)*.36);
-            float wind = sin(clock * 3.1 - model.z * 2.7 + model.y * 1.4);
-            float2 wake = ProjectionWake(model.xy,1);
-            float touch = ProjectionContact(length(_MarketPointer.xy-model.xy),1.42)*_MarketPointer.z;
-            float flap = fabric*(touch+.95*length(wake));
-            model.z += flap*(.22+.18*sin(clock*5.2-model.y*3));
-            model.xy += wake*.86*fabric;
-            light *= 1+.39*flap;
-            model.x += (group == 1 ? 1 : -1) * .135 * fabric * wind;
-            model.y += .08 * fabric * sin(clock*2.29-model.z*3);
-            light *= .91 + .15 * wind * fabric;
+            float u = saturate(abs(model.x-.65)/(2.28-.46*saturate((1.19-model.z)/2.68)));
+            float v = saturate((1.19-model.z)/2.68);
+            float panel = sin(3.141593*u)*(.45+.55*sin(3.141593*v));
+            // Seams transmit a wave along the sheet. Ridge, pegs and hem remain load-bearing.
+            float4 field = MarketFormField(model.xy);
+            float side = group == 1 ? 1 : -1;
+            float forcing = clock*2.10-v*6.8-u*3.2+.73*sin(clock*.76-v*4);
+            float flutter = sin(forcing)+.32*sin(forcing*1.72+u*4);
+            float displacement = panel*(.14*flutter+1.81*field.x+.42*field.z+.19*field.w*sin(forcing+u*7));
+            model += float3(side*.68,.38,.58)*displacement;
+            light *= .92+.16*panel*cos(forcing)+.19*abs(displacement);
         }
         if (group == 3)
         {
