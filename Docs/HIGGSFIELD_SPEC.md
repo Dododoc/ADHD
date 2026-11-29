@@ -152,6 +152,16 @@ One shopper, seen from behind and drawn in the same flat illustration style, wal
 
 ---
 
+## 본 제작 2단계: 영상 (11/29 준비 완료)
+
+키 프레임 101장이 모두 나왔다. 영상 명세는 **`Docs/VIDEO_SPEC.html`** (브라우저로 열면 그림이 보인다. 같은 내용의 글 판은 `Docs/VIDEO_SPEC.md`. 영상 69개, 컷마다 시작 · 끝 그림, 길이, 프롬프트, 볼 것, 저장 위치).
+- 모델은 MAGI-2 (1080p, 초당 2.5크레딧, 한 번씩 약 820크레딧). 안 되는 컷만 Seedance 2.5.
+- 그림은 1672×941 그대로 넣고 영상에서 1080p로 받는다 (그림을 따로 키우지 않음).
+- 먼저 5개(S1-1 · MA-2 · C4-1 · C6b-1 · M2-1b)를 뽑아 모델과 프롬프트를 확정한 뒤 나머지를 묶음별로.
+- 고칠 때: `Tools/build_video_spec.py`의 `JOBS`를 고치고 다시 실행. 기록은 `Docs/SHOT_LOG.md`.
+
+---
+
 ## 컷 명세 양식 (시험 뒤 본 제작에서 사용)
 
 ```
