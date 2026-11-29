@@ -150,7 +150,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         var campInitial=data["camp"]["initial"][campMain];
         var campTail=data["camp"]["tails"][CampTail[this.campTail]];
         var result=data["camp"]["results"][(string)campTail["result"]];
-        Say("캠핑 결과: "+campTail["result"]+" / 원본 꼬리 생각: "+CampThoughts.Tail[this.campTail].Replace('\n',' '));
+        Say("캠핑 결과: "+campTail["result"]+" / 원본 꼬리 생각: "+CampThoughts.TailWords(campMain,this.campTail).Replace('\n',' '));
         Phase="camp/result";
         yield return Play(WithReturn(Items(campTail["clips"]).Except(campApproach).ToList(),(string)campInitial["return"])
             .Concat(Sequence("burnt")).ToList());

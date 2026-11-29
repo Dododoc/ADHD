@@ -183,9 +183,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         phoneCueStart = -1f;
     }
 
+    private OpeningLandscape openingLandscape;
     private ThoughtWeave marketWeave;
     private void ReleaseMeshes()
     {
+        openingLandscape?.Dispose();
+        openingLandscape = null;
         marketWeave?.Dispose();
         marketWeave = null;
         if (meshFilter != null)
@@ -308,14 +311,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties = new MaterialPropertyBlock();
         if (lettering != null)
             properties.SetTexture("_WordMasks",lettering.WordMasks);
-        properties.SetFloat("_OpeningHorizon",OpeningHorizon);
         properties.SetTexture(MaskProperty, textMask);
         properties.SetTexture(RuneProperty, runeAtlas);
         if (lettering?.OpeningFloor != null)
         {
-            properties.SetTexture("_OpeningFloor", lettering.OpeningFloor);
+            properties.SetFloat("_OpeningHorizon",OpeningHorizon);
+            properties.SetTexture("_OpeningFloor",lettering.OpeningFloor);
             Vector2 layout = lettering.OpeningFloorLayout;
-            properties.SetVector("_OpeningFloorLayout", new Vector4(layout.x, layout.y, 0, 0));
+            properties.SetVector("_OpeningFloorLayout",new Vector4(layout.x,layout.y,0,0));
+            openingLandscape = new OpeningLandscape();
         }
         Texture2D intrusions = Resources.Load<Texture2D>("UpperProjectionIntrusions");
         if (lettering != null) intrusions = lettering.Events;
@@ -654,6 +658,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         var corners = new Vector2[vertices.Length];
         var appearance = new Vector4[vertices.Length];
         var destinations = new Vector4[vertices.Length];
+        var sections = imageDots ? new ImageDotAsset.CrossSections(targets) : null;
+        var contour = imageDots ? new Vector2[vertices.Length] : null;
         var indices = new int[quadCount * 6];
 
         for (int corner = 0; corner < 4; corner++)
@@ -741,6 +747,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 anchor.z = 0;
                 target = new Vector4(captionDot.x, captionDot.y, 0, 64);
             }
+            Vector2 landing = imageDots ? new Vector2(sections.ToEdge(target),0) : Vector2.zero;
             int quad = dot + firstGlyph;
             int vertex = quad * 4;
             for (int corner = 0; corner < 4; corner++)
@@ -749,6 +756,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 corners[vertex + corner] = Corners[corner];
                 appearance[vertex + corner] = detail;
                 destinations[vertex + corner] = target;
+                if (imageDots) contour[vertex+corner]=landing;
             }
             WriteQuad(indices, quad * 6, vertex);
         }
@@ -774,6 +782,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         mesh.uv = corners;
         mesh.SetUVs(1, appearance);
         mesh.SetUVs(2, destinations);
+        if (imageDots) mesh.SetUVs(3,contour);
         mesh.SetIndices(indices, MeshTopology.Triangles, 0, false);
         mesh.bounds = new Bounds(Vector3.zero, new Vector3(PaperHalfExtent * 2f, PaperHalfExtent * 2f, 18f));
         if (Application.isPlaying) mesh.UploadMeshData(true);
@@ -878,10 +887,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             meshFilter.sharedMesh = mainMesh;
             ReleaseMesh(openingDustMesh);
             openingDustMesh = null;
+            openingLandscape?.Dispose();
+            openingLandscape = null;
         }
         if (openingActivatedAt < 0 || now-openingActivatedAt < OpeningTransitionSeconds)
         {
             float ink = UpdateOpening(now,duration);
+            openingLandscape?.Render(projectionCamera,properties,cursorPosition,cursorWasInside,openingActivatedAt >= 0);
             if (openingDustMesh != null && openingActivatedAt >= 0 && meshFilter.sharedMesh != openingDustMesh)
                 meshFilter.sharedMesh = openingDustMesh;
             properties.SetFloat(InkProperty, ink);

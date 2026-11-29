@@ -18,6 +18,7 @@ Shader "Hidden/Capstone/CampFormation"
             #pragma target 3.5
             #include "UnityCG.cginc"
             #include "../ImageDotMotion.hlsl"
+            #include "../SculptureSpace.hlsl"
 
             float4 _Form;
             float _ImageDots;
@@ -28,6 +29,7 @@ Shader "Hidden/Capstone/CampFormation"
                 float2 corner : TEXCOORD0;
                 float3 target : TEXCOORD1;
                 float4 detail : TEXCOORD2;
+                float2 echo : TEXCOORD3;
             };
 
             struct Varying
@@ -48,38 +50,16 @@ Shader "Hidden/Capstone/CampFormation"
                 if (arrive >= 1) return target;
                 float seed = v.detail.z, second = v.detail.w;
                 float2 origin = v.origin.xy;
-                float lane = floor(second*3)-1;
-                float2 delta = target-origin;
-                float aspect = _Form.w/_Form.z;
-                float2 tangent = normalize(delta*float2(aspect,1)+float2(.001,.0007));
-                float2 normal = float2(-tangent.y/aspect,tangent.x);
-                float kind = _Form.y;
-                float2 bend;
-                if (kind < .5 || kind > 6.5)
-                {
-                    // The sentence falls to the hearth; the same grains then climb separate thermals.
-                    float root = kind < .5 ? .28 : .21;
-                    bend = float2(.50+.053*lane,root)-lerp(origin,target,.39);
-                    bend.x += .043*sin(elapsed*1.75+v.target.y*9+lane);
-                }
-                else if (kind > .5 && kind < 1.5)
-                {
-                    float side = smoothstep(-.16,.14,v.target.x)-.5;
-                    bend = normal*(side*.36+lane*.039)+float2(side*.13,-.087);
-                }
-                else if (kind > 4.5 && kind < 5.5)
-                {
-                    bend = float2(-.16*sign(delta.x),-.20-v.target.y*.12);
-                }
-                else
-                {
-                    bend = normal*(.085*lane+.075*sin(v.target.x*5+lane));
-                    bend.y += .05*sin(elapsed*1.4+v.target.y*6);
-                }
-                float transit = lerp(.19*smoothstep(0,2.2,elapsed),1,arrive);
-                float2 position = lerp(origin,target,transit) + spiral*bend;
-                float4 flow = ThoughtFlow(position);
-                return position + flow.xy*(.65+.25*seed)*spiral;
+                float2 scale = float2(_Form.z/_Form.w,1);
+                float2 gaze = (_ImagePointer.xy-.5)*2*_ImagePointer.z;
+                float2 sheet = .5+scale*BirthSheet(seed,second,_Form.y,elapsed,gaze,0);
+                float advance = max(.33*smoothstep(0,1.9,elapsed),arrive);
+                // A portion of the space is already dust. The rest leaves the actual selected glyph.
+                origin = lerp(origin,sheet,.98*smoothstep(.67,.89,frac(second*17.31)));
+                float2 pos = CarryGrain(origin,target,sheet,scale,advance,seed,second,0);
+                float4 flow = ThoughtFlow(pos);
+                return pos + flow.xy*(.48+.30*seed)*spiral;
+
             }
 
             Varying DotVarying(float2 uv, float2 corner)
@@ -120,6 +100,10 @@ Shader "Hidden/Capstone/CampFormation"
                     p.x += spark*life*((group-.5)*.31+.096*sin(life*6.2+group*9)+field.x*1.25);
                     p.y += spark*life*(.25+.18*group);
                     p.z += spark*life*(group-.5)*.38;
+                    float chamber = .5+.5*sin(clock*1.43-height*5+group*2);
+                    p.z += flame*(group-.5)*(.19+.16*chamber);
+                    p.x += flame*height*(field.x*1.19+field.z*.083)+spark*life*.08*cos(billow*.82);
+                    p.y += spark*life*.15*chamber;
                     light = lerp(light,max(.34,light)*sin(life*3.141593),spark);
                     yaw *= .46;
                 }
@@ -149,11 +133,21 @@ Shader "Hidden/Capstone/CampFormation"
                 {
                     float corner = smoothstep(-.29,.54,uv.x);
                     p.z = .061*shell + corner*.090*sin(uv.y*4-clock*.91);
+                    if (kind==3)
+                    {
+                        // The binding stays planted as a page flexes across the calendar.
+                        float flap = corner*corner*(.5+.5*sin(clock*.83-uv.y*4));
+                        p.x -= .048*flap;
+                        p.z += flap*(.15+.36*field.w);
+                        p.y += .016*flap*cos(clock-uv.y*7);
+                    }
                     if (kind > 3.5 && kind < 4.5)
                     {
                         float beat = pow(.5+.5*sin(clock*3.7-uv.x*7),5);
                         p.y += .029*beat*v.detail.y;
-                        p.z += .056*beat;
+                        float ring = length(uv*float2(1.12,.94));
+                        float cone = .5+.5*cos(ring*26-clock*5+field.z*2.7);
+                        p.z += (.05+.065*cone)*beat + field.z*.12;
                     }
                 }
                 p.xz = Rotate(p.xz,yaw);
@@ -175,8 +169,26 @@ Shader "Hidden/Capstone/CampFormation"
                 float2 viewOffset = (_ImagePointer.xy-.5)*2*_ImagePointer.z;
                 float4 field = ThoughtFlow(.5+height*v.target.xy/aspect);
                 float4 surface = CampImageSurface(v,clock,field,viewOffset);
-                float2 rest = .5+height*surface.xy/aspect;
-                float2 pixel = FlyToTarget(v,rest,elapsed,arrive,spiral);
+                float view = .92+.11*smoothstep(1.6,5.5,clock)-.045*smoothstep(6.35,10,clock);
+                float2 rest = .5+height*(surface.xy*view+surface.z*float2(.039*sin(clock*.33),.013))/aspect;
+                float facing = smoothstep(.38,.70,arrive)*(1-smoothstep(.70,1,arrive));
+                float2 rim = rest + float2(height*v.target.z/aspect.x,0)*facing*(.44+.38*seed);
+                float2 pixel = FlyToTarget(v,rim,elapsed,arrive,spiral);
+                if (_Form.y==1)
+                {
+                    // The selected family sentence passes through one shared,
+                    // beating volume; the outer shells open onto the family portrait.
+                    float3 shell = HeartShell(second,seed,frac(seed*37.41),clock);
+                    float inner = frac(seed*37.41);
+                    shell.xy *= 1+.056*field.z;
+                    float2 axis = shell.xy/max(.84,1-shell.z*.31);
+                    axis += shell.z*(viewOffset*.058+float2(.062*sin(clock*.41),.012));
+                    float2 heart = .5+height*(axis+field.xy*.29)/aspect;
+                    float birth = smoothstep(.26+.49*inner,2.20+.54*inner,elapsed);
+                    float open = smoothstep(3.05+.62*inner,5.39+.35*second,elapsed);
+                    pixel = lerp(FlyToTarget(v,heart,elapsed,birth,1-birth),rest,open);
+                    pixel.x += sin(open*3.14159)*(inner-.5)*.14/aspect.x;
+                }
                 float settle = smoothstep(.79,1,arrive);
                 float interior = smoothstep(.35,.98,v.detail.y);
                 float2 idle = ImageDotIdle(clock,seed,phase);
@@ -190,13 +202,25 @@ Shader "Hidden/Capstone/CampFormation"
                 coast *= (_Form.y < .5 || _Form.y > 6.5) ? .39 : 1;
                 pixel += ((height*.003*idle+gaze)*interior+field.xy*(.047+.18*field.w))*settle/aspect;
                 pixel += arc*(coast+field.xy*.7)/aspect;
-
+                // A rolling erosion front sends parcels into two real sentence masks.
+                // A held result keeps a living core while its words take shape around it.
+                float skin = saturate(.48+.52*v.target.y-.28*v.target.x);
+                float release = smoothstep(8.6+2.8*skin,13.4+3.8*skin,clock);
+                float carry = release*smoothstep(.42,.58,second);
+                float bend = sin(carry*3.141593);
+                float buoyant = (_Form.y==0 || _Form.y==7) ? 1 : 0;
+                pixel = lerp(pixel,v.echo,carry)+bend*(field.xy*.72+
+                    float2((seed-.5)*.18,.06+.20*buoyant+.055*sin(phase+clock*.42)));
                 float radius = height/_Form.w*lerp(.00066,.00115,v.detail.x)*lerp(.87,1.13,seed);
+                if(_Form.y<.5 || _Form.y>6.5) radius *= 1.19+.15*saturate(surface.z*3);
                 Varying o = DotVarying(pixel+v.corner*lerp(1.25,radius,arrive)*_Form.zw,v.corner);
                 float brightness = ImageDotBrightness(clock,seed,phase,v.detail.y);
                 float light = lerp(.35,.96,surface.w)*brightness*smoothstep(0,.11,surface.w)*lerp(1,.51,step(.84,seed))*saturate(.83+surface.z*1.14);
                 light *= 1-.42*arc;
-                o.power = lerp(.23+.21*second,light,arrive)*smoothstep(.04,.75,elapsed);
+                float ink = lerp(light,.13+.20*seed,carry);
+                float airborne = .23+.21*second;
+                if (_Form.y==1) airborne *= .65+.35*HeartBeat(clock,seed);
+                o.power = lerp(airborne,ink,arrive)*smoothstep(.04,.75,elapsed);
                 o.pearl = float4(1,1,1,0);
                 return o;
             }
@@ -215,27 +239,38 @@ Shader "Hidden/Capstone/CampFormation"
                     else if (_Form.y < 1.5) order = saturate(.45+.51*v.target.x-.24*v.target.y);
                     else if (_Form.y > 4.5 && _Form.y < 5.5) order = saturate(.48+.52*v.target.y-.23*v.target.x);
                 }
+                if (_ImageDots > .5)
+                    order = saturate(order*.49 + .48*v.detail.y);
                 float arrive = smoothstep(1.58+order*1.52+seed*.35,4.72+order*1.32+second*.32,elapsed);
                 float spiral = detach*(1-arrive);
                 // A sparse layer leaves the lettering with the body, then floats around its silhouette.
                 if (seed < .045)
                 {
                     float depth = frac(second*71.3);
-                    float angle = second*6.283185;
                     float2 aspect = float2(_Form.w/_Form.z,1);
-                    float2 offset = float2(cos(angle),sin(angle))*(.17+.42*depth);
-                    offset += (.009+.018*depth)*float2(sin(t*.53+angle),cos(t*.42+second*26));
-                    float2 target = .5+offset/aspect;
+                    float kind = _Form.y==1 ? 8 : (_Form.y==0 ? 9 : (_Form.y==7 ? 15 : _Form.y+8));
+                    float3 air = SculptureAir(kind,second,frac(seed*591.3),depth,t);
+                    float2 look = (_ImagePointer.xy-.5)*2*_ImagePointer.z;
+                    float2 target = .5+ProjectAir(air,t,look)/aspect;
                     float4 current = ThoughtFlow(target);
-                    target += current.xy*(.34+.67*depth);
-                    target += float2(.037,-.017)*(depth-.5)*(_ImagePointer.x-.5)*_ImagePointer.z;
-                    float2 away = (target-_ImagePointer.xy)*aspect;
-                    float force = (1-smoothstep(.01,.19,length(away)))*_ImagePointer.z;
-                    target += force*.052*away/(.012+length(away))/aspect;
+                    float surround = .5+.5*air.z;
+                    target += current.xy*(.55+surround)+float2(.04,.059)*current.z;
+                    float spread = length((target-.5)*aspect);
+                    float crest = spread-(t-4.55)*.28;
+                    float shock = exp2(-110*crest*crest);
+                    target += (target-.5)*(shock*.16+.06*current.z);
+                    if(kind==8) target = .5+(target-.5)*(1+.34*smoothstep(4.1,6.3,t));
                     float2 pos = FlyToTarget(v,target,elapsed,arrive,spiral);
-                    Varying halo = DotVarying(pos+v.corner*(.83+depth*1.12)*_Form.zw,v.corner);
-                    halo.pearl = float4(.94,.96,1,.24);
-                    halo.power = (.20+.22*depth+.20*force)*smoothstep(0,.68,elapsed);
+                    Varying halo = DotVarying(pos+v.corner*(.70+depth*1.05)*_Form.zw,v.corner);
+                    halo.pearl = float4(1,1,1,0);
+                    float exposure = .22+.32*depth+.23*shock+.18*abs(current.z);
+                    if(kind==8) exposure *= .75+.54*HeartBeat(t,depth);
+                    if(kind==9)
+                    {
+                        float life=frac(second+t*(.075+.013*floor(depth*5)));
+                        exposure *= smoothstep(0,.12,life)*(1-smoothstep(.67,1,life));
+                    }
+                    halo.power = exposure*smoothstep(0,.68,elapsed);
                     return halo;
                 }
                 if (_ImageDots > .5) return ImageVertex(v,elapsed,arrive,spiral);

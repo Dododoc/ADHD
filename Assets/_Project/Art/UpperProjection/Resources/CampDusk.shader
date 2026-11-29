@@ -22,7 +22,9 @@ Shader "Hidden/Capstone/CampDusk"
             #include "../UpperProjectionHorizon.hlsl"
 
             float4 _CampScene;
-            sampler2D _WeaveMap;
+            sampler2D _WeaveMap, _SculptureMap;
+            float _SculptureInk;
+            float4 _SculptureState;
             float _WeaveInk;
             float4 _CampStreamA[3], _CampStreamB[3];
 
@@ -86,11 +88,46 @@ Shader "Hidden/Capstone/CampDusk"
                 return source.z*leadingEdge*smoothstep(0,.19,arch)*thread*(near*.50+far*.31);
             }
 
+            float Sediment(float2 uv,float4 flow,float time,float layer)
+            {
+                // Thin slices of one folded surface. Empty space opens between the near
+                // and far banks instead of uniformly filling the sculpture's silhouette.
+                float age=_SculptureState.x, kind=_SculptureState.y;
+                float parallax=lerp(.21,.83,layer);
+                float2 at=uv-flow.xy*parallax;
+                float drift=time*(.09+.047*layer);
+                float x=at.x*1.78-.89;
+                float lift=sin(3.85*x+drift+.83*layer)*.083+
+                           sin(7.12*x-drift*.53+layer*2.9)*.035;
+                float thermal=(kind==0 || kind==7) ? 1 : 0;
+                float travel=length(float2(x,at.y-.48))-(age-4.5)*.30;
+                float arrival=exp2(-65*travel*travel);
+                float fold=at.y-(.20+.50*layer)-lift+.19*x*(layer-.36);
+                fold-=(flow.z*.039+.043*arrival)*cos(4*x+drift);
+                fold-=thermal*.074*exp2(-12*x*x)*sin(time*.67-3*x);
+                float width=.023+.050*pow(.5+.5*sin(4.8*x-drift+2.4*layer),2);
+                float height=fold/width;
+                float mask=exp2(-height*height*1.55);
+                float rib=.5+.5*cos(height*21.8+3.3*x+drift);
+                float2 cells=float2(x-time*(.006+.004*layer),fold)*lerp(496,721,layer);
+                float grains=Dot(cells,.20+.053*layer);
+                float aperture=smoothstep(.07,.65,abs(x)+.16*layer);
+                return mask*grains*(.085+.34*pow(rib,5))*(.16+.84*aperture)*(1+.54*arrival);
+            }
+
             float4 Fragment(v2f_img input) : SV_Target
             {
                 float2 uv = input.uv;
                 float time = _CampScene.x, depth = _CampScene.y, shock = _CampScene.z, scatter = _CampScene.w;
                 float4 flow = ThoughtFlow(uv);
+                float exhibition=0;
+                if (_SculptureInk>0)
+                {
+                    float strata=Sediment(uv,flow,time,0)+Sediment(uv,flow,time,1);
+                    float deep=Stars((uv-flow.xy*.11)*float2(187,109),time*.24,.958,.112);
+                    exhibition=tex2D(_SculptureMap,uv).r+strata+.28*deep;
+                    if (_SculptureInk>=.999) return float4(exhibition.xxx,1);
+                }
                 float2 plane = uv-flow.xy*.33;
                 float2 p = (plane-float2(.369,.47))*float2(1.77778,1);
                 float floorY = p.y + .15 + .012*sin(uv.x*9.2+time*.42);
@@ -128,6 +165,9 @@ Shader "Hidden/Capstone/CampDusk"
                 float handoff = time < 3.2 ? PassageDots(uv,_Time.y)*(1-smoothstep(0,3.2,time)) : 0;
                 float white = saturate(handoff + dust + depth*groundInk + field + ripple*.27 + disruption);
                 if (_WeaveInk > .001) white=max(white,_WeaveInk*tex2D(_WeaveMap,uv).r);
+                // This texture already contains integrated particle radiance.
+                // Mixing its alpha a second time loses the dim interior and the far bank.
+                white=lerp(white,exhibition,_SculptureInk);
                 return float4(white,white,white,1);
             }
             ENDHLSL

@@ -3,6 +3,38 @@ using UnityEngine;
 
 internal static class ImageDotAsset
 {
+    // Use the actual outermost grains at each height as a transient landing surface.
+    // The destination remains the original sample as the interior fills in.
+    internal sealed class CrossSections
+    {
+        const int Rows=112;
+        readonly Vector2[] limits=new Vector2[Rows];
+        readonly float bottom, rowsPerUnit;
+
+        internal CrossSections(List<Vector4> points)
+        {
+            bottom=float.PositiveInfinity;
+            float top=float.NegativeInfinity;
+            foreach (var p in points) { bottom=Mathf.Min(bottom,p.y); top=Mathf.Max(top,p.y); }
+            rowsPerUnit=(Rows-1)/Mathf.Max(.0001f,top-bottom);
+            for (int i=0;i<Rows;i++) limits[i]=new Vector2(float.PositiveInfinity,float.NegativeInfinity);
+            foreach (var p in points)
+            {
+                int i=Row(p.y);
+                limits[i].x=Mathf.Min(limits[i].x,p.x);
+                limits[i].y=Mathf.Max(limits[i].y,p.x);
+            }
+        }
+
+        int Row(float y) => Mathf.Clamp(Mathf.RoundToInt((y-bottom)*rowsPerUnit),0,Rows-1);
+
+        internal float ToEdge(Vector4 p)
+        {
+            var span=limits[Row(p.y)];
+            return (p.x-span.x<span.y-p.x ? span.x : span.y)-p.x;
+        }
+    }
+
     internal static bool TryLoad(string resource, out List<Vector4> points)
     {
         const int header = 4, stride = 6;

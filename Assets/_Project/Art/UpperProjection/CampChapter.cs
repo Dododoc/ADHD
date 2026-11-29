@@ -58,7 +58,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         personalThought = "캠핑 오면 ‘" + wish + "’ 하고 싶었지";
         interruption = Mathf.Max(0, previousThought) % CampThoughts.Interruptions.Length;
         var alphabet = new StringBuilder(OpeningThought);
-        alphabet.Append(personalThought);
+        alphabet.Append(personalThought).Append(CampThoughts.Graduation);
         foreach (var thought in CampThoughts.Main) alphabet.Append(thought.Words);
         foreach (string thought in CampThoughts.Tail) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Ambient) alphabet.Append(thought);
@@ -245,7 +245,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         mainIndex = target;
         int[] connections = CampThoughts.Main[target].Connections;
         var words = new string[connections.Length];
-        for (int i = 0; i < words.Length; i++) words[i] = CampThoughts.Tail[connections[i]];
+        for (int i = 0; i < words.Length; i++) words[i] = CampThoughts.TailWords(target, connections[i]);
         var nearby = new Rect[CampThoughts.Main.Length + CampThoughts.Ambient.Length + 1];
         nearby[0] = MainBounds(target);
         int item = 1;
@@ -321,8 +321,12 @@ internal sealed partial class CampChapter : MonoBehaviour
         CampThoughts.Thought main = CampThoughts.Main[cluster];
         var label = selectedRow < 0 ? dots.Get(main.Words, MainEm[cluster], 432) : fringe.LabelAt(selectedRow);
         Vector2 source = selectedRow < 0 ? MainPosition(cluster) : fringe.CenterAt(selectedRow);
+        int neighbour = campAssociations.Neighbour(cluster);
+        if (neighbour < 0) neighbour = cluster;
+        var echo = dots.Get(CampThoughts.Main[neighbour].Words, MainEm[neighbour], 432);
         formation = new CampFormation(formationShader, main.Motif, cluster,
-            source, label.Points, gazeFlow);
+            source, label.Points, selectedRow < 0 ? 1f : fringe.LabelScale,
+            MainPosition(neighbour), echo.Points, gazeFlow);
         gazeFlow?.Pulse(CampUV(source),.76f);
         formationStarted = now;
         ChangePhase(Phase.Gathering, now);
@@ -375,6 +379,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         BindCampStreams(material);
         material.SetVector("_CampScene",new Vector4(time,power,shock,wave));
+        if (mainIndex>=0)
+            material.SetVector("_SculptureState",new Vector4(Time.unscaledTime-formationStarted,
+                (int)CampThoughts.Main[mainIndex].Motif,0,0));
     }
 
     private void OnGUI()
@@ -400,17 +407,20 @@ internal sealed partial class CampChapter : MonoBehaviour
         float age = now - phaseStarted;
         Rect full = new(0,0,Reference.x,Reference.y);
         Fill(full, Color.black);
+        float coverage = phase == Phase.Gathering ? Ease(age/GatherSeconds) : 1;
         if (upperScene != null)
         {
+            upperScene.SetFloat("_SculptureInk",formation?.Surface != null ? coverage : 0);
+            if (formation?.Surface != null) upperScene.SetTexture("_SculptureMap",formation.Surface);
             Matrix4x4 layout = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
             Rect viewport = projectionCamera.pixelRect;
             Graphics.DrawTexture(new Rect(viewport.x, Screen.height - viewport.yMax, viewport.width, viewport.height), Texture2D.whiteTexture, upperScene);
             GUI.matrix = layout;
         }
-        if (formation?.Surface != null)
+        else if (formation?.Surface != null)
         {
-            GUI.color = new Color(1,1,1,phase == Phase.Gathering ? Ease((now-phaseStarted)/GatherSeconds) : 1);
+            GUI.color = new Color(1,1,1,coverage);
             GUI.DrawTexture(full,formation.Surface,ScaleMode.StretchToFill,true);
             GUI.color = Color.white;
         }

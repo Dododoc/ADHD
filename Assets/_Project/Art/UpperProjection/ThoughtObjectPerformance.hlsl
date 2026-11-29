@@ -49,6 +49,8 @@ float3 PhotoSurface(float branch,float4 dotData,float seed,float phase,float clo
         float bib = EllipsoidCap(uv,float2(.053,.028),float2(.155,.245));
         float face = EllipsoidCap(uv,float2(.057,.300),float2(.132,.144));
         float z = max(rump*.15,max(.019*bib+.144*bib,.189*face));
+        // Keep both eyes and the muzzle on the forward facial plane.
+        back *= 1-.91*face;
         float chest = bib*bib;
         float breath = sin(clock*1.43+.44*sin(clock*.48));
         p.z = z*(1-1.67*back) + .010*dotData.z;
@@ -85,9 +87,74 @@ float3 PhotoSurface(float branch,float4 dotData,float seed,float phase,float clo
         if (branch == 3) p.xy = float2(0,.43)+Rotate(p.xy-float2(0,.43),
             .065*sin(clock*.86)+.19*current.x);
     }
+    // Keep the facial and bowl markings on the outer skin. Other grains
+    // occupy the cavity between the back surface and that skin.
+    float inside = smoothstep(.33,.90,dotData.z);
+    float section = frac(seed*73.41+phase*.37);
+    float marrow = smoothstep(.62,.90,section)*inside;
+    float eyeDistance = length((uv-gaze*.52)*float2(1,.87));
+    float wave = current.z+.48*current.w*sin(eyeDistance*22-clock*2.7);
+    if(branch==6)
+    {
+        float features = EllipsoidCap(uv,float2(.055,.29),float2(.14,.125));
+        marrow *= (1-.94*features);
+        float2 spine = float2(.046+.023*sin(uv.y*6),uv.y*.91);
+        p.xy = lerp(p.xy,spine,marrow*(.15+.28*section));
+        float refill = .5+.5*sin(clock*.88-uv.y*8+phase);
+        p.z = lerp(p.z,(section-.72)*.54+.056*refill+.072*wave,marrow);
+        float side = sign(uv.x-.047);
+        float cheek = exp2(-115*(uv.y-.253)*(uv.y-.253))*smoothstep(.055,.16,abs(uv.x-.047));
+        float coat = smoothstep(.76,.96,frac(seed*47.8));
+        float ripple = sin(13*uv.y+5*uv.x-clock*1.7)+2.4*wave;
+        float release = coat*pow(.5+.5*sin(clock*1.08+phase-uv.y*6),3);
+        p.x += side*(release*(.016+.067*cheek)+.017*wave*(1-marrow));
+        p.y += release*(.012+.018*cheek)*ripple;
+        p.z += coat*(.021*ripple+.033*current.w);
+        // A small set of cheek grains describes whisker roots, shafts and tips in space.
+        float whisker = smoothstep(.14,.25,uv.y)*(1-smoothstep(.26,.34,uv.y))
+                      *smoothstep(.065,.13,abs(uv.x-.055))*step(.81,section);
+        float whiskerRow = floor(seed*4);
+        float whiskerU = frac(phase*.15915+seed*4.11);
+        float3 shaft = float3(.055+side*(.061+.17*whiskerU),
+            .238+.007*whiskerRow+whiskerU*(whiskerRow-.9)*.024,
+            .128+.028*sin(whiskerU*3.1));
+        shaft.y += whiskerU*whiskerU*(.010*sin(clock*2.1+whiskerRow)+.64*current.y);
+        shaft.z += whiskerU*(.015*ripple+.066*wave);
+        p = lerp(p,shaft,whisker);
+        viewAngle += .17*sin(clock*.28)+.12*gaze.x;
+    }
+    else if(branch==4 || branch==0)
+    {
+        float rim = 1-smoothstep(-.23,.04,uv.y);
+        float layers = floor(section*5)*.25;
+        p.z = lerp(p.z,(layers-.53)*.31+.085*wave,marrow);
+        float heat = smoothstep(-.14,.20,uv.y)*smoothstep(.75,.95,section);
+        float cycle = frac(clock*(.12+.037*section)+seed);
+        float excursion = sin(cycle*3.141593);
+        excursion *= excursion;
+        float curl = clock*.81+phase+cycle*6.28;
+        p.y += heat*excursion*(.16+.21*section);
+        p.x += heat*excursion*(.09*sin(curl)+1.54*current.x);
+        p.z += heat*excursion*.11*cos(curl);
+        // Ripples travel across the ingredients. The ceramic rim and the cool underside stay rigid.
+        float steamBed=smoothstep(-.10,.18,uv.y)*EllipsoidCap(uv,float2(0,-.012),float2(.54,.40));
+        float skinWave=sin(27*length((uv-float2(.025,.11))*float2(.86,1.24))-clock*2.4);
+        p.z += steamBed*(.011+.048*current.w)*skinWave;
+        p.y += (1-rim)*.017*wave;
+        viewAngle += .13*sin(clock*.23);
+    }
     p.xz = Rotate(p.xz,viewAngle);
-    p.yz = Rotate(p.yz,.087*sin(clock*.31)+.11*gaze.y);
+    float pitch=.087*sin(clock*.31)+.11*gaze.y;
+    if(branch==4 || branch==0) pitch-=.13+.06*sin(clock*.20);
+    p.yz = Rotate(p.yz,pitch);
     p.xy /= max(.80,1-.60*p.z);
+    if(branch==4 || branch==0)
+    {
+        // The bright rim and ingredients share a coherent projected skin.
+        // A smaller population carries the cavities and the escaping steam.
+        float skin = (1-marrow)*(1-smoothstep(.73,.94,section));
+        p.xy = lerp(p.xy,uv+float2(.10*sin(viewAngle)*p.z,.028*p.z),skin*.63);
+    }
     return p;
 }
 
@@ -115,7 +182,10 @@ float3 StructuralPath(float branch,float3 source,float3 destination,float3 unpos
         p.xz -= offset.xz*slide;
         p.y -= offset.y*smoothstep(.39,1,seat);
         p.y += .10*sin(seat*3.141593)*sin(seat*6.283185);
-        p += free*departing*float3(signX*.92,.64,-signX*.83);
+        // Blocks part along their own sockets, maintaining their spacing
+        // until late in the reverse journey when the letters take over.
+        float unlock = free*departing;
+        p += unlock*float3(signX*(.86+brick*.43),.48+brick*.32,-signX*(.72+.33*brick));
         p.xy += current.xy*free*(3.1-2.5*acquire);
     }
     else if (branch == 7 && group < 12)
@@ -142,6 +212,16 @@ float3 StructuralPath(float branch,float3 source,float3 destination,float3 unpos
         p += free*float3(.74*sin(unposed.y*1.1+phase*.11),
             group == 13 ? -.82 : .36,1.22*sin(unposed.x*.73+group));
         p.xy += current.xy*free*2.5;
+    }
+    // Structural pieces traverse the depth sheets before locking. Preserve the shared
+    // landing position of each stud and the rigging points at the ends of the canvas.
+    if (branch==2 || branch==7)
+    {
+        float u=frac(phase*.159155);
+        float2 sheet=BirthSheet(seed,u,branch,_Time.y,0,departing);
+        float lifted=smoothstep(0,.25,t)*(1-smoothstep(.25,.58,t));
+        float3 bank=float3(sheet*6,(frac(seed*29.73+u*.47)-.5)*5);
+        p=lerp(p,bank,lifted*.80);
     }
     return p;
 }
@@ -232,7 +312,9 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
         float2 joint = float2(-1.53,-1.14+.86*member);
         float4 field = MarketFormField(joint);
         float touch = ProjectionContact(length(_MarketPointer.xy-joint),1.55)*_MarketPointer.z;
-        float lift = (touch*.58+field.w*.52)*smoothstep(.2,1.6,member);
+        float seating = smoothstep(.24,.79,.5+.5*sin(clock*.73-member*2.5));
+        float lift = (touch*.58+field.w*.52+.24*seating)*smoothstep(.2,1.6,member);
+        model.z += lift*(.39+.18*member);
         model.xz = float2(joint.x,0)+Rotate(model.xz-float2(joint.x,0),lift*(member-1)*.32);
         model.xy += float2(field.x*(.55+.31*member),lift*.58+field.z*.12*member);
         light *= 1 + .32 * drop * step(.5, member) + lift*.24;
@@ -278,7 +360,10 @@ float4 PerformSurface(float branch, float3 model, float light, float group,
             float side = group == 1 ? 1 : -1;
             float forcing = clock*2.10-v*6.8-u*3.2+.73*sin(clock*.76-v*4);
             float flutter = sin(forcing)+.32*sin(forcing*1.72+u*4);
-            float displacement = panel*(.14*flutter+1.81*field.x+.42*field.z+.19*field.w*sin(forcing+u*7));
+            float grip = ProjectionContact(length(model.xy-_MarketPointer.xy),1.7)*_MarketPointer.z;
+        float tentWave = .34*field.z+.12*field.w*sin(8*u+5*v-clock*2.2)-.28*grip;
+        model.z += panel*tentWave;
+        float displacement = panel*(.14*flutter+1.81*field.x+.42*field.z+.19*field.w*sin(forcing+u*7));
             model += float3(side*.68,.38,.58)*displacement;
             light *= .92+.16*panel*cos(forcing)+.19*abs(displacement);
         }
