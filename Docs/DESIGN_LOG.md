@@ -128,3 +128,10 @@ Removed the opening white iris. Grains converge into the lower edge, rise at sta
 
 ## Cursor gesture and transition response
 Opening and market grains follow directional cursor trails. Word dispersal follows folded lanes before recombination. The brick stack lifts under attention and cursor motion travels through tent fabric.
+
+## 상단 프로젝션의 시선과 입자 연출
+시선이 남긴 흐름과 압력은 도입부에서 캠핑장까지 이어진다. 문장의 관계와 형체의 물성이 같은 도트의 이동 경로를 결정하며, 하단 영상의 분기와 재생 시점은 기존 흐름을 따른다.
+
+상단 도입에서는 바닥 글자를 응시해 진입한다. 마트 문장의 획은 응시한 자리에서 시차를 두고 늘어나 세 무리로 갈라지며, 관련 문장 사이로 주변 도트가 이동한다.
+
+마트와 캠핑장 선택 공간은 문장의 관계를 따라 실가닥과 작은 연상 단어를 그린다. 응시 이동은 잠시 흔적을 남기고, 선택 시 연결의 도트가 선택 문장 쪽으로 모인다.

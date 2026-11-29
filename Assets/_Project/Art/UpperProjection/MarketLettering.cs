@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// All visible Korean strokes, including the rain and the event atlas, come from this face.
+// All visible Korean strokes, including the floor and the event atlas, come from this face.
 internal sealed class MarketLettering : IDisposable
 {
     const int Em = 64;
@@ -17,9 +17,6 @@ internal sealed class MarketLettering : IDisposable
     public Texture2D Events { get; private set; }
     public Texture2D OpeningFloor { get; private set; }
     public Vector2 OpeningFloorLayout { get; private set; }
-    public Texture2D OpeningRain { get; private set; }
-    public Vector2 OpeningRainLayout { get; private set; }
-    public const int OpeningRainCellSize = 64;
     public readonly List<Vector3> Opening = new List<Vector3>();
     public readonly string[] Main, Ambient;
     public readonly string[][] Tails;
@@ -53,33 +50,18 @@ internal sealed class MarketLettering : IDisposable
             "공개되는 문장은 참여자의 동의를 얻어 사용한다", "이름과 개인을 알아볼 수 있는 단서를 걷어 낸다",
             "말해 준 사람의 맥락을 살려 문장을 다룬다", "여러 목소리가 서로 다른 채로 같은 공간에 놓인다" }
     };
-    private static readonly string[] OpeningRainLanguage =
-    {
-        "같은 순간에 서로 다른 생각이 시작된다",
-        "표시된 시간 뒤에 각자의 속도가 있다",
-        "한 번의 선택에는 여러 감각이 겹친다",
-        "카트 바퀴 소리에 걸음을 멈춘다",
-        "소리 하나가 어제의 기억을 불러온다",
-        "같은 자리에 서서 다른 곳을 바라본다",
-        "시간표에 드러나지 않는 생각의 흐름",
-        "누군가의 말이 글자가 되고 입자가 된다",
-        "흩어진 글자가 모여 하나의 일상을 그린다",
-        "잠시 그 사람의 생각이 지나간 자리에 선다",
-        "보이는 행동 뒤에 지나간 생각은 무엇이었을까",
-        "같은 통로에도 저마다 따라가는 길이 있다"
-    };
     static readonly string[] Interruptions = {
         "와르르!  뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
         "아, 집에 보일러 안 끄고 나왔다!", "옷에 실밥이…",
         "어제 다이소에서 뭐 사려고 했는데 뭐지…", "뭐지?"
     };
     static readonly Vector2[] MainCenters = {
-        new Vector2(-4.66f,1.94f),new Vector2(.45f,2.48f),new Vector2(-1.0f,.76f),
-        new Vector2(4.05f,1.62f),new Vector2(-4.95f,-.60f),new Vector2(2.40f,-.43f),
-        new Vector2(-2.08f,-2.12f),new Vector2(4.64f,-2.16f),new Vector2(-4.37f,-3.00f)
+        new(-4.78f,2.35f),new(-1.13f,2.05f),new(1.04f,.96f),new(4.53f,2.80f),
+        new(-4.57f,-.08f),new(3.97f,-.50f),new(-1.67f,-1.93f),new(4.04f,-2.55f),new(-4.78f,-3.09f)
     };
-    static readonly Vector2[] SideCenters = {new Vector2(-3.85f,3.78f),new Vector2(3.65f,3.78f),
-        new Vector2(-3.85f,-3.80f),new Vector2(3.65f,-3.80f),new Vector2(3.19f,-3.14f)};
+    static readonly float[] MainEm = {.52f,.33f,.48f,.34f,.37f,.46f,.53f,.41f};
+    static readonly Vector2[] SideCenters = {new(-4.1f,3.81f),new(1.18f,3.77f),
+        new(-2.83f,-3.85f),new(2.57f,-3.83f),new(-.32f,-3.13f)};
     public static Font NewFont() => Font.CreateDynamicFontFromOSFont(
         new[] { "Malgun Gothic", "맑은 고딕", "Noto Sans CJK KR", "Apple SD Gothic Neo" }, Em);
     public MarketLettering(MarketThoughtChat chat)
@@ -105,9 +87,8 @@ internal sealed class MarketLettering : IDisposable
         foreach (var lane in OpeningLanguage) alphabet += string.Concat(lane);
         foreach(var lines in Tails) alphabet += string.Concat(lines);
         font = NewFont();
-        Cache(alphabet + string.Concat(OpeningRainLanguage));
+        Cache(alphabet);
         OpeningFloor = BuildOpeningFloor();
-        OpeningRain = BuildOpeningRain();
         for(int i=0;i<OpeningLines.Length;i++)
             Typeset(Opening,OpeningLines[i],new Vector2(0,(1-i)*1.12f),.86f,10.7f);
         Opening.Sort((a,b) => (a.x+.23f*a.y).CompareTo(b.x+.23f*b.y));
@@ -146,48 +127,6 @@ internal sealed class MarketLettering : IDisposable
         }
         OpeningFloorLayout = new Vector2(columns, rows);
         return BakeOpeningDots(positions, width * columns, height * rows, 1.75f, "Opening thought phrases");
-    }
-
-    private Texture2D BuildOpeningRain()
-    {
-        const int size = OpeningRainCellSize;
-        const int gap = 9;
-        int columns = OpeningRainLanguage.Length;
-        int rows = 0;
-        foreach (string phrase in OpeningRainLanguage)
-            rows = Mathf.Max(rows, phrase.Length + gap);
-
-        var positions = new List<Vector3>();
-        var glyphs = new Dictionary<char, List<Vector3>>();
-        for (int column = 0; column < columns; column++)
-        {
-            string phrase = OpeningRainLanguage[column];
-            for (int row = 0; row < phrase.Length; row++)
-            {
-                char letter = phrase[row];
-                if (char.IsWhiteSpace(letter))
-                    continue;
-                if (!glyphs.TryGetValue(letter, out List<Vector3> glyph))
-                {
-                    glyph = new List<Vector3>();
-                    Typeset(glyph, letter.ToString(), Vector2.zero, size, size);
-                    if (glyph.Count != 0)
-                    {
-                        Rect outline = GlyphBounds(glyph);
-                        float scale = (size - 12f) / Mathf.Max(1, outline.width, outline.height);
-                        for (int i = 0; i < glyph.Count; i++)
-                            glyph[i] = (Vector2)(glyph[i] - (Vector3)outline.center) * scale;
-                    }
-                    glyphs.Add(letter, glyph);
-                }
-                var center = new Vector2((column + .5f) * size, (rows - 1.5f - row) * size);
-                foreach (Vector3 point in glyph)
-                    positions.Add(point + (Vector3)center);
-            }
-        }
-
-        OpeningRainLayout = new Vector2(columns, rows);
-        return BakeOpeningDots(positions, columns * size, rows * size, 1.85f, "Opening thought rain");
     }
 
     private static Texture2D BakeOpeningDots(List<Vector3> positions, int width, int height, float radius, string label)
@@ -309,7 +248,7 @@ internal sealed class MarketLettering : IDisposable
     public List<Vector3> MainWord(int index)
     {
         var points=new List<Vector3>();
-        Typeset(points,Main[index],MainCenters[index],.40f,3.95f);
+        Typeset(points,Main[index],MainCenters[index],MainEm[index],3.92f);
         return points;
     }
     public void AddBackground(List<Vector3> output)
@@ -335,7 +274,7 @@ internal sealed class MarketLettering : IDisposable
                     for (int row = 0; row < OpeningLines.Length; row++)
                         Typeset(points,OpeningLines[row],new Vector2(0,(1-row)*1.12f),.86f,10.7f,0,stamp);
                 }
-                else if (i < 8) Typeset(points, Main[i], MainCenters[i], .40f, 3.95f, 0, stamp);
+                else if (i < 8) Typeset(points, Main[i], MainCenters[i], MainEm[i], 3.92f, 0, stamp);
                 else if (i == 13) Typeset(points, Main[8], MainCenters[8], .29f, 3.8f, 0, stamp);
                 else Typeset(points, Ambient[i-8], SideCenters[i-8], .285f, 5.7f, 0, stamp);
             }

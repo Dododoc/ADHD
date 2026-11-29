@@ -18,8 +18,13 @@ Shader "Hidden/Capstone/CampDusk"
             #pragma fragment Fragment
             #pragma target 3.5
             #include "UnityCG.cginc"
+            #include "../ImageDotMotion.hlsl"
+            #include "../UpperProjectionHorizon.hlsl"
 
             float4 _CampScene;
+            sampler2D _WeaveMap;
+            float _WeaveInk;
+            float4 _CampStreamA[3], _CampStreamB[3];
 
             float Hash(float2 p)
             {
@@ -53,11 +58,41 @@ Shader "Hidden/Capstone/CampDusk"
                 return Dot(coordinate,size*(.68+.55*seed))*step(threshold,seed)*light;
             }
 
+            float ThoughtStream(float2 uv, float4 source, float4 target, float4 flow, float time)
+            {
+                if (source.z < .007) return 0;
+                float2 metric = float2(1.77778,1);
+                float2 chord = (target.xy-source.xy)*metric;
+                float span = length(chord);
+                float2 tangent = chord/max(.001,span);
+                float2 relative = (uv-source.xy-flow.xy*.13)*metric;
+                float along = dot(relative,tangent)/max(.001,span);
+                if (along <= 0 || along >= 1) return 0;
+                float side = dot(relative,float2(-tangent.y,tangent.x));
+                float arch = sin(along*3.14159);
+                float bend = arch*(.028*sin(source.w*2.4+target.w)+.019*sin(2.2*along+time*.32));
+                side -= bend;
+                float width = .006+arch*(.008+.007*source.z);
+                if (abs(side) > width*4) return 0;
+                // Three irregular strands peel off the same path; parcels drift along it.
+                float2 grainSpace = float2(along*span-time*(.018+.014*source.z),side);
+                float near = Dot(grainSpace*float2(387,580),.24);
+                float far = Dot((grainSpace+float2(time*.009,0))*float2(572,792),.23);
+                float woven = side/width + sin(along*13+time*.60+source.w)*.54;
+                float thread = exp(-woven*woven*1.6) +
+                    .43*exp(-abs(woven+1.35+.42*cos(along*17-time*.85))*2.2);
+                float leadingEdge = smoothstep(along-.16,along+.19,source.z*1.65);
+                // Leave air around the two readable texts.
+                return source.z*leadingEdge*smoothstep(0,.19,arch)*thread*(near*.50+far*.31);
+            }
+
             float4 Fragment(v2f_img input) : SV_Target
             {
                 float2 uv = input.uv;
                 float time = _CampScene.x, depth = _CampScene.y, shock = _CampScene.z, scatter = _CampScene.w;
-                float2 p = (uv-float2(.369,.47))*float2(1.77778,1);
+                float4 flow = ThoughtFlow(uv);
+                float2 plane = uv-flow.xy*.33;
+                float2 p = (plane-float2(.369,.47))*float2(1.77778,1);
                 float floorY = p.y + .15 + .012*sin(uv.x*9.2+time*.42);
                 float density = exp(-abs(floorY)*8.2)*(1-smoothstep(.03,.40,floorY));
                 float groundInk = Wisps(float2(uv.x,floorY),time)*density;
@@ -78,7 +113,21 @@ Shader "Hidden/Capstone/CampDusk"
                 float ripple = (1-smoothstep(.018,.058,ring))*Dot(uv*450,.23)*scatter;
                 float disturbed = abs(length((uv-.50)*float2(1.77778,1)) - .67*shock);
                 float disruption = Dot(uv*478,.24)*exp(-disturbed*45)*shock*.44;
-                float white = saturate(depth*groundInk + field + ripple*.27 + disruption);
+                float arrival = smoothstep(.15,3.4,time);
+                // An oblique back current and a broken near bank have different parallax.
+                float back = Stars((uv-flow.xy*.11+float2(-time*.0020,time*.0007))*float2(174,98),
+                    time*.36,.924,.14);
+                float bank = plane.y-.32-.093*sin(plane.x*5.2+time*.16)-.11*plane.x;
+                float bankMask = exp(-abs(bank)*14);
+                float2 layer = float2(plane.x-time*.0049,bank+flow.z*.008);
+                float near = Wisps(layer,time*.52)*bankMask;
+                float echo = 0;
+                [unroll] for (int i=0;i<3;i++)
+                    echo = max(echo,ThoughtStream(uv,_CampStreamA[i],_CampStreamB[i],flow,time));
+                float dust = arrival*(back*.25 + near*(.21+.22*flow.w)+echo);
+                float handoff = time < 3.2 ? PassageDots(uv,_Time.y)*(1-smoothstep(0,3.2,time)) : 0;
+                float white = saturate(handoff + dust + depth*groundInk + field + ripple*.27 + disruption);
+                if (_WeaveInk > .001) white=max(white,_WeaveInk*tex2D(_WeaveMap,uv).r);
                 return float4(white,white,white,1);
             }
             ENDHLSL

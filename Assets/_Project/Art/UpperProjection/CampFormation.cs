@@ -7,6 +7,7 @@ internal sealed class CampFormation
     private const int ParticleLimit = 65000;
     private static readonly Vector2[] Corners = { new(-1,-1), new(1,-1), new(1,1), new(-1,1) };
     private readonly Material material;
+    private readonly UpperProjectionFlowField gazeFlow;
     private readonly Mesh mesh;
     private readonly int motif;
     private readonly bool imageDots;
@@ -18,8 +19,9 @@ internal sealed class CampFormation
     internal RenderTexture Surface { get; }
 
     internal CampFormation(Shader shader, CampThoughts.Image image, int choice,
-        Vector2 origin, List<Vector3> lettering)
+        Vector2 origin, List<Vector3> lettering, UpperProjectionFlowField sharedFlow)
     {
+        gazeFlow = sharedFlow;
         motif = (int)image;
         if (shader == null || !shader.isSupported) return;
         string resource = image switch
@@ -106,6 +108,7 @@ internal sealed class CampFormation
     {
         if (material == null || frame == Time.frameCount) return;
         frame = Time.frameCount;
+        gazeFlow.Bind(material);
         material.SetVector("_Form",new Vector4(age,motif,1f / Surface.width,1f / Surface.height));
         material.SetFloat("_ImageDots",imageDots ? 1f : 0f);
         bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
