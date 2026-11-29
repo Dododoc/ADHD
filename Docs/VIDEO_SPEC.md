@@ -41,8 +41,9 @@
 4. 로우폴리 모양과 색이 유지되는가 (사실적인 질감 · 새 그림자가 생기면 다시)
 5. 손이 나오는 컷: 손가락 수, 회색 후드 소매
 6. 움직임이 하나뿐이고 시작과 끝이 부드러운가
+7. 배경 사람이 마네킹처럼 멈춰 있지 않은가. 반대로 걸어 나가거나, 얼굴을 이쪽으로 돌리거나, 사람 수가 바뀌지 않는가
 
-1~3이 안 되면 다시 뽑는다. 4~6만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.
+1~3이 안 되면 다시 뽑는다. 4~7만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.
 
 ## 영상으로 만들지 않는 컷
 
@@ -146,7 +147,7 @@
 ```
 First-person view, standing still behind the shopping cart in the aisle. My right hand lets go of the cart handle, dips out of the bottom of the frame to my pocket and comes back up holding a smartphone upright at chest height. At the same time my gaze tilts down from the aisle to the phone. My left hand never leaves the red handle. The phone screen stays plain dark the whole time.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### S0-2
@@ -165,7 +166,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 I lower the phone out of the bottom of the frame and put it away while lifting my head. My gaze rises from the phone, glances briefly at the right-hand shelves, then settles straight down the aisle. My right hand returns to the red handle so both hands grip it at the end.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### S1-1
@@ -182,9 +183,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 마지막 프레임이 허브 그림과 같은가 (여기서 화면이 멈추고 생각을 고름). 시계 15:02 · 1+1 표지가 일그러지지 않는가
 
 ```
-I push the shopping cart forward down the aisle, walk about six meters, then slow down and stop in the open area in front of the butcher counter. The cart stays in front of me at the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I push the shopping cart forward down the aisle, walk about six meters, then slow down and stop in the open area in front of the butcher counter. The cart stays in front of me at the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -206,9 +207,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 끝 그림에는 손이 없음. 손이 자연스럽게 화면 밖으로 내려가는가
 
 ```
-I push the cart straight ahead across the open floor and stop gently in front of the butcher showcase, so the meat trays fill the lower half of the view. As I stop, my hands slide off the handle and drop out of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I push the cart straight ahead across the open floor and stop gently in front of the butcher showcase, so the meat trays fill the lower half of the view. As I stop, my hands slide off the handle and drop out of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again. Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### MA-2
@@ -225,9 +226,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 마트에서 폰을 드는 공용 영상 (K0-1 · MA-2 · MA-5 · MA-6). 화면 내용은 Unity가 그림
 
 ```
-Standing still. My right hand leaves the cart handle, goes down to my pocket below the frame and comes back up holding a smartphone upright at chest height. My gaze tilts down to the phone, so the store slides up out of view and the cart basket is seen from above. My left hand stays on the red handle. The phone screen stays plain dark.
+Standing still. My right hand leaves the cart handle, goes down to my pocket below the frame and comes back up holding a smartphone upright at chest height. My gaze tilts down to the phone, so the store slides up out of view and the cart basket is seen from above. My left hand stays on the red handle. The phone screen stays plain dark. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### MA-2r
@@ -244,9 +245,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 폰을 내리는 공용 영상 (MA-2r · MA-5r · MA-6r). 편집에서 2초로 줄여 씀. M3-2도 이 영상을 쓰고 시계 숫자(15:40)는 편집으로 바꿈
 
 ```
-I lower the phone out of the bottom of the frame and put it in my pocket while lifting my head. My gaze rises from the cart basket to the wide view of the store. My right hand returns to the red handle so both hands grip it at the end.
+I lower the phone out of the bottom of the frame and put it in my pocket while lifting my head. My gaze rises from the cart basket to the wide view of the store. My right hand returns to the red handle so both hands grip it at the end. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### MA-3
@@ -263,9 +264,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 1+1 글자와 시계 숫자가 깨지지 않는가
 
 ```
-I push the cart forward and to the right toward the sale display and stop beside it. As I stop, my gaze rises to the big sale sign on its pole and the cart sinks out of the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I push the cart forward and to the right toward the sale display and stop beside it. As I stop, my gaze rises to the big sale sign on its pole and the cart sinks out of the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again. The escalator steps glide upward continuously. The shopper near the toy shelves looks along the shelf with a small head movement.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### MA-8
@@ -282,9 +283,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 랜턴 불빛이 깜빡이거나 개수가 바뀌지 않는가
 
 ```
-I turn to the left and push the cart a few steps to the camping-season shelf with lanterns and marshmallow jars, stopping in front of it. Only a corner of the cart remains at the bottom right. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I turn to the left and push the cart a few steps to the camping-season shelf with lanterns and marshmallow jars, stopping in front of it. Only a corner of the cart remains at the bottom right. Natural human walking: subtle head bob, smooth start and a gentle stop. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -306,9 +307,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 손가락 수, 팩이 두 개인지, 쇼케이스의 다른 팩이 그대로인지
 
 ```
-Standing in front of the butcher showcase. Both my hands reach forward into the showcase, pick up one tray of meat each, and bring them back toward me. My gaze follows the trays down, ending with the striped pork belly tray in my left hand and the marbled pork tray in my right hand held side by side above the cart basket.
+Standing in front of the butcher showcase. Both my hands reach forward into the showcase, pick up one tray of meat each, and bring them back toward me. My gaze follows the trays down, ending with the striped pork belly tray in my left hand and the marbled pork tray in my right hand held side by side above the cart basket. Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M1-2
@@ -327,7 +328,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 Close on the meat trays in the showcase. My gaze slides slowly to the right, from the striped pork belly trays to the marbled pork neck trays. Nothing else moves.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M1-1m
@@ -344,9 +345,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 폰 뒤로 카트 손잡이가 보이는가
 
 ```
-Standing in front of the showcase. My right hand comes up from my pocket below the frame holding a smartphone upright at chest height, and my gaze tilts down a little toward it. The phone screen stays plain dark.
+Standing in front of the showcase. My right hand comes up from my pocket below the frame holding a smartphone upright at chest height, and my gaze tilts down a little toward it. The phone screen stays plain dark. Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M1-1mr
@@ -363,9 +364,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 편집에서 2초로 줄여 씀
 
 ```
-I lower the phone out of the bottom of the frame and my gaze rises back to the butcher showcase and the counter behind it.
+I lower the phone out of the bottom of the frame and my gaze rises back to the butcher showcase and the counter behind it. Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -387,9 +388,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 시식대 직원 · 손님이 얼굴을 돌리지 않는가
 
 ```
-I turn away from the butcher showcase to the left and walk a few steps to the noodle tasting stand, stopping in front of it. The cart leaves the bottom of the frame as I turn. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I turn away from the butcher showcase to the left and walk a few steps to the noodle tasting stand, stopping in front of it. The cart leaves the bottom of the frame as I turn. Natural human walking: subtle head bob, smooth start and a gentle stop. Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something. At the tasting stand the staff member stirs the pot slowly, thin steam rises from it, and the shopper beside the stand shifts her weight.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M2-1b
@@ -406,9 +407,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 동작 도중에 컷이므로 컵이 올라오는 중간에서 끝나도 됨. 냄비 · 안내판이 그대로인가
 
 ```
-Standing at the tasting stand, the camera barely moves. My right hand picks up the small paper tasting cup of noodles from the counter and lifts it toward my mouth, until the cup with its wooden pick fills the lower part of the view.
+Standing at the tasting stand, the camera barely moves. My right hand picks up the small paper tasting cup of noodles from the counter and lifts it toward my mouth, until the cup with its wooden pick fills the lower part of the view. Thin steam rises from the pot and the broth simmers gently; behind the pot the staff member's hands move a little as she arranges the cups, and the shopper in the back shifts slightly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M2-1c
@@ -425,9 +426,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 컵 하나만 움직이는가
 
 ```
-I lower the tasting cup from in front of my face, down and out of the bottom of the frame, so the pot and the sign on the stand are fully visible again. The camera barely moves.
+I lower the tasting cup from in front of my face, down and out of the bottom of the frame, so the pot and the sign on the stand are fully visible again. The camera barely moves. Thin steam rises from the pot and the broth simmers gently; behind the pot the staff member's hands move a little as she arranges the cups, and the shopper in the back shifts slightly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M2-2
@@ -444,9 +445,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 쌓인 라면 묶음 개수, 카트 철망이 일그러지지 않는가
 
 ```
-My hands take one orange noodle multipack from the stack on the counter and lift it up briefly. Then my gaze follows the pack down as I lay it into the shopping cart beside the green box, ending looking straight down into the cart basket.
+My hands take one orange noodle multipack from the stack on the counter and lift it up briefly. Then my gaze follows the pack down as I lay it into the shopping cart beside the green box, ending looking straight down into the cart basket. Thin steam rises from the pot and the broth simmers gently; behind the pot the staff member's hands move a little as she arranges the cups, and the shopper in the back shifts slightly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -468,9 +469,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 시계 숫자는 편집으로 바꿈. 영상에서는 15:02 그대로여도 됨
 
 ```
-I lift my head from the phone to look across the store. The phone stays in my right hand and sinks to the bottom edge of the frame; my left hand stays on the cart handle. The phone screen stays plain dark.
+I lift my head from the phone to look across the store. The phone stays in my right hand and sinks to the bottom edge of the frame; my left hand stays on the cart handle. The phone screen stays plain dark. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -492,9 +493,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 장난감 상자 그림이 깜빡이지 않는가
 
 ```
-I turn to the right and push the cart slowly, as if drawn in, across the floor to the toy display with coloured boxes and bunting, stopping right in front of it. The cart stays at the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop.
+I turn to the right and push the cart slowly, as if drawn in, across the floor to the toy display with coloured boxes and bunting, stopping right in front of it. The cart stays at the bottom of the frame. Natural human walking: subtle head bob, smooth start and a gentle stop. In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, and the shopper on the right reaches toward the shelf and lowers his arm again.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M5-2
@@ -513,7 +514,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 I crouch down slowly toward the lower shelf of toy boxes. Both my hands take the orange box with the red block car from the shelf and hold it up in front of me until it fills most of the view.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M5-3
@@ -532,7 +533,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 Both my hands reach to the dark grey cat plush with the red bow tie on top of the display, lift it off its stand and bring it up close in front of me. My gaze follows the plush as it comes near.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -554,9 +555,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 냉장고 앞 손님이 뒷모습 그대로인가
 
 ```
-My gaze drops from the sale sign and turns to the right, coming to rest on the orange cooler bag displayed on a white pedestal with the drinks fridge behind it. Nothing else moves.
+My gaze drops from the sale sign and turns to the right, coming to rest on the orange cooler bag displayed on a white pedestal with the drinks fridge behind it. Nothing else moves. The escalator steps glide upward continuously. The shopper standing at the drinks fridge shifts her weight and tilts her head while choosing.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### M6-2
@@ -575,7 +576,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 I step slowly closer to the drinks fridge. My right hand pulls the glass door open and takes one orange can with a cat face from the middle shelf, bringing it up close in front of me.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -597,9 +598,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 계산원이 옆모습 그대로이고 얼굴이 생기지 않는가
 
 ```
-I push the cart quickly down the aisle toward the bright windows and stop at the checkout counter, in front of the cashier's conveyor. Hurried walking with a slight head bob and a quick stop.
+I push the cart quickly down the aisle toward the bright windows and stop at the checkout counter, in front of the cashier's conveyor. Hurried walking with a slight head bob and a quick stop. The cashier scans items with small arm movements, the conveyor belt creeps forward, and any shopper at another lane shifts their weight.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### K2-1
@@ -616,9 +617,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 카트 안 물건이 끝 그림과 같은가
 
 ```
-Standing at the checkout. My gaze drops from the cashier down into my shopping cart, ending looking straight down at the cart basket. My hands leave the handle and drop out of the frame.
+Standing at the checkout. My gaze drops from the cashier down into my shopping cart, ending looking straight down at the cart basket. My hands leave the handle and drop out of the frame. The cashier scans items with small arm movements, the conveyor belt creeps forward, and any shopper at another lane shifts their weight.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### K3-1
@@ -635,9 +636,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 계산원 얼굴
 
 ```
-My gaze rises from the cart to the checkout conveyor and the cashier. My hands let go of the handle and drop out of the frame.
+My gaze rises from the cart to the checkout conveyor and the cashier. My hands let go of the handle and drop out of the frame. The cashier scans items with small arm movements, the conveyor belt creeps forward, and any shopper at another lane shifts their weight.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -661,7 +662,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 Sitting in the passenger seat of a parked car. I lean toward the side window and look down through it at the parking lot, where a dark grey cat sits on the asphalt. The cat only flicks its tail.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### K3-2
@@ -680,7 +681,7 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 ```
 Sitting in the passenger seat of a moving car with a shopping bag on my lap. My gaze rises from the bag to the side window. Outside, dark pine tree silhouettes slide past slowly against a sunset sky.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -702,9 +703,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 팻말 그림(텐트 · 나무 · 불 · 화살표)이 글자로 바뀌지 않는가
 
 ```
-I walk past the wooden campsite sign and on into our campsite, toward the table, the grill and the two empty chairs, and slow to a stop behind the chairs. Natural human walking: subtle head bob, smooth start and a gentle stop. The fire flickers gently and the smoke drifts slowly upward.
+I walk past the wooden campsite sign and on into our campsite, toward the table, the grill and the two empty chairs, and slow to a stop behind the chairs. Natural human walking: subtle head bob, smooth start and a gentle stop. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### K4-2
@@ -721,9 +722,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 앉는 느낌(카메라가 낮아짐)이 자연스러운가
 
 ```
-I take the last steps to my chair and sit down, so the camera moves forward and lowers to seated height, looking across the grill and the table toward the fire. The fire flickers gently and the smoke drifts slowly upward.
+I take the last steps to my chair and sit down, so the camera moves forward and lowers to seated height, looking across the grill and the table toward the fire. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C0-1
@@ -740,9 +741,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 보통. 집게가 두 개로 늘어나지 않는가, 소매는 회색
 
 ```
-Seated. My gaze lowers to the grill in front of me. My right hand comes in from the right side of the frame and takes hold of the handle of the tongs that are resting on the grill. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze lowers to the grill in front of me. My right hand comes in from the right side of the frame and takes hold of the handle of the tongs that are resting on the grill. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C0-2
@@ -759,9 +760,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 마지막 프레임이 캠핑 허브 그림과 같은가 (여기서 생각을 고름)
 
 ```
-I let go of the tongs, leaving them resting on the grill, and my hand leaves the frame to the right. My gaze rises, glances left at the two friends at the prep table, then settles on the wide view of the campsite. The fire flickers gently and the smoke drifts slowly upward.
+I let go of the tongs, leaving them resting on the grill, and my hand leaves the frame to the right. My gaze rises, glances left at the two friends at the prep table, then settles on the wide view of the campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -783,9 +784,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 캠핑에서 폰을 드는 공용 영상 (CA-4 · C5-1m · C5-1i · C5-1s)
 
 ```
-Seated. My right hand reaches to the table, picks up the smartphone lying there and raises it upright in front of me at chest height. My gaze tilts down to the phone. The phone screen stays plain dark. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My right hand reaches to the table, picks up the smartphone lying there and raises it upright in front of me at chest height. My gaze tilts down to the phone. The phone screen stays plain dark. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-4r
@@ -802,9 +803,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 편집에서 2초로 줄여 씀
 
 ```
-I lower the phone and put it back on the table, and my hand leaves the frame. My gaze rises to the wide view of the campsite. The fire flickers gently and the smoke drifts slowly upward.
+I lower the phone and put it back on the table, and my hand leaves the frame. My gaze rises to the wide view of the campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-5
@@ -820,9 +821,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/CA-5_v01.mp4`
 
 ```
-Seated. My gaze turns down and to the left, toward the table where my phone lies, taking in the backpack and the cooler on the ground beside it. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze turns down and to the left, toward the table where my phone lies, taking in the backpack and the cooler on the ground beside it. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-5r
@@ -839,9 +840,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 편집에서 2초로 줄여 씀
 
 ```
-My gaze returns from the table up and to the right, back to the wide view of the campsite. The fire flickers gently and the smoke drifts slowly upward.
+My gaze returns from the table up and to the right, back to the wide view of the campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-6
@@ -858,9 +859,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: C2-1과 같이 쓰는 영상
 
 ```
-Seated. My gaze lowers and drifts left across the camp table, over the bowls, plates and the white plastic bag, with the grill at the bottom of the view. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze lowers and drifts left across the camp table, over the bowls, plates and the white plastic bag, with the grill at the bottom of the view. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-6r
@@ -877,9 +878,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 편집에서 2초로 줄여 씀
 
 ```
-My gaze rises from the table back to the wide view of the campsite. The fire flickers gently and the smoke drifts slowly upward.
+My gaze rises from the table back to the wide view of the campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-7
@@ -895,9 +896,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/CA-7_v01.mp4`
 
 ```
-Seated. I let my head sink and stare blankly down at the grill and the meat on it. The fire flickers gently and the smoke drifts slowly upward.
+Seated. I let my head sink and stare blankly down at the grill and the meat on it. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### CA-7r
@@ -914,9 +915,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 편집에서 2초로 줄여 씀
 
 ```
-I lift my head from the grill back to the wide view of the campsite. The fire flickers gently and the smoke drifts slowly upward.
+I lift my head from the grill back to the wide view of the campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -937,9 +938,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/C1-1_v01.mp4`
 
 ```
-Seated. I lean slowly forward, past the grill, toward the fire pit, until the flames, the white chair and the axe in the stump fill the view. The fire flickers gently and the smoke drifts slowly upward.
+Seated. I lean slowly forward, past the grill, toward the fire pit, until the flames, the white chair and the axe in the stump fill the view. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C1b-1
@@ -955,9 +956,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/C1b-1_v01.mp4`
 
 ```
-Seated. My gaze turns slowly to the right, to the stack of firewood and the axe stuck in the stump beside the fire. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze turns slowly to the right, to the stack of firewood and the axe stuck in the stump beside the fire. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C1c-1
@@ -974,9 +975,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 가족이 뒷모습 그대로인가
 
 ```
-Seated. My gaze turns to the right and lifts a little, past the fire and the firewood, to the neighbouring campsite where a family stands in the distance. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze turns to the right and lifts a little, past the fire and the firewood, to the neighbouring campsite where a family stands in the distance. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. The neighbouring family is alive: the man in blue shifts his weight, the children fidget, the adults by the far tent talk with small gestures. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C1c-2
@@ -993,9 +994,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 시작 그림만 넣음 (끝 그림 없음). 거의 정지
 
 ```
-A long, still look at the neighbouring family's campsite. The camera does not move. Only the lantern light wavers very slightly and the people shift their weight a little. The fire flickers gently and the smoke drifts slowly upward.
+A long, still look at the neighbouring family's campsite. The camera does not move. Only the lantern light wavers very slightly. The man in blue in front moves his arms, the child at the table fidgets, the two adults by the tent talk with small gestures and the small child between them takes a step; nobody leaves their place. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1017,9 +1018,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 친구 둘이 뒷모습 그대로인가
 
 ```
-Seated. My gaze turns to the left, toward the laughter, to the two friends at the prep table in front of the glowing tent. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze turns to the left, toward the laughter, to the two friends at the prep table in front of the glowing tent. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1041,9 +1042,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 불꽃 모양이 로우폴리 그대로인가 (사실적인 불로 바뀌면 다시)
 
 ```
-Very slow push-in on the flames of the fire pit. Nothing else moves; only the flames flicker. The fire flickers gently and the smoke drifts slowly upward.
+Very slow push-in on the flames of the fire pit. Nothing else moves; only the flames flicker. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1064,9 +1065,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/C4-1_v01.mp4`
 
 ```
-Seated. My gaze follows the ribbon of smoke slowly upward, past the string lights, until only the dark night sky with small stars and the thin smoke trail fill the view. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze follows the ribbon of smoke slowly upward, past the string lights, until only the dark night sky with small stars and the thin smoke trail fill the view. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C4-2
@@ -1083,9 +1084,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 시작 그림만 넣음 (끝 그림 없음). 거의 정지
 
 ```
-A long, still look up at the night sky. The camera does not move. A few stars twinkle faintly and the thin smoke trail drifts very slowly. The fire flickers gently and the smoke drifts slowly upward.
+A long, still look up at the night sky. The camera does not move. A few stars twinkle faintly and the thin smoke trail drifts very slowly. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1106,9 +1107,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/C6a-1_v01.mp4`
 
 ```
-Seated. My gaze turns to the left and settles on the two friends working at the prep table under the tarp, watching them from where I sit. The fire flickers gently and the smoke drifts slowly upward.
+Seated. My gaze turns to the left and settles on the two friends working at the prep table under the tarp, watching them from where I sit. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C6b-1
@@ -1125,9 +1126,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 일어나서 걷는 컷. 친구가 뒷모습 그대로인가, 텐트 앞 운동화
 
 ```
-I stand up from my chair and walk to the left, to the prep table under the tarp, stopping next to the friend who is bending over the green box. Natural human walking: subtle head bob, smooth start and a gentle stop. The fire flickers gently and the smoke drifts slowly upward.
+I stand up from my chair and walk to the left, to the prep table under the tarp, stopping next to the friend who is bending over the green box. Natural human walking: subtle head bob, smooth start and a gentle stop. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### C6c-1
@@ -1144,9 +1145,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 스피커(검은 원통 + 고리 끈)가 유지되는가
 
 ```
-I stand up from my chair and walk to the left, right up to the prep table, stopping with the small dark cylindrical speaker on the table in the middle of my view. Natural human walking: subtle head bob, smooth start and a gentle stop. The fire flickers gently and the smoke drifts slowly upward.
+I stand up from my chair and walk to the left, right up to the prep table, stopping with the small dark cylindrical speaker on the table in the middle of my view. Natural human walking: subtle head bob, smooth start and a gentle stop. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1168,9 +1169,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 고기는 끝 그림에서만 검게 탐. 움직이는 동안 그릴이 화면 밖이므로 갑자기 변하는 것처럼 보이지 않는가
 
 ```
-My gaze swings back from the fire pit and the neighbours, down to the grill right in front of me, where the meat has burnt black. The fire flickers gently and the smoke drifts slowly upward.
+My gaze swings back from the fire pit and the neighbours, down to the grill right in front of me, where the meat has burnt black. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. Thin smoke rises from the meat on the grill. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### T-3
@@ -1184,12 +1185,12 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 
 - 길이: 5초 · 난이도: 어려움 · 예상 12.5크레딧
 - 저장: `Art/Video/camp/T-3_v01.mp4`
-- 특히 볼 것: 친구는 조리대에 그대로 있음 (다가오는 연출은 목소리로)
+- 특히 볼 것: 11/29: 친구가 실제로 다가옴 (끝 그림을 새로 만듦). 다가오는 친구의 얼굴 · 턱이 한 번도 화면에 들어오지 않는가, 조리대에 친구가 둘로 늘지 않는가
 
 ```
-My gaze rises from the burnt meat on the grill, up and to the left, to the two friends at the prep table under the tarp. The fire flickers gently and the smoke drifts slowly upward.
+My gaze rises from the burnt meat on the grill, up and to the left, toward the prep table under the tarp. While my gaze rises, one friend, the woman in the olive-green top, walks over from the prep table and stops right in front of my table at the right edge of the frame, facing me. She is only ever visible from the neck down: her head stays above the top edge of the frame the whole time. The other friend keeps rummaging in the green box at the prep table with his back to me. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1210,9 +1211,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/E1-1_v01.mp4`
 
 ```
-I lean back slowly in my chair, so the camera pulls back a little from the table with the leftover dishes and the edge of the grill comes into view on the right. The fire flickers gently and the smoke drifts slowly upward.
+I lean back slowly in my chair, so the camera pulls back a little from the table with the leftover dishes and the edge of the grill comes into view on the right. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E1-1d
@@ -1229,9 +1230,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 음료 캔 버전 (M3일 때만)
 
 ```
-I lean back slowly in my chair, so the camera pulls back a little from the table with the leftover dishes and the silver drink can, and the edge of the grill comes into view on the right. The fire flickers gently and the smoke drifts slowly upward.
+I lean back slowly in my chair, so the camera pulls back a little from the table with the leftover dishes and the silver drink can, and the edge of the grill comes into view on the right. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1252,9 +1253,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/E2-1_v01.mp4`
 
 ```
-My gaze rises from the grill and turns to the left, up to the two friends at the prep table in front of the glowing tent under the tarp. The fire flickers gently and the smoke drifts slowly upward.
+My gaze rises from the grill and turns to the left, up to the two friends at the prep table in front of the glowing tent under the tarp. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E2-1b
@@ -1271,9 +1272,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 맥주 버전 (M6일 때). 식탁의 주황 캔 두 개가 유지되는가
 
 ```
-My gaze rises from the grill and turns to the left, up to the two friends at the prep table in front of the glowing tent under the tarp. The fire flickers gently and the smoke drifts slowly upward.
+My gaze rises from the grill and turns to the left, up to the two friends at the prep table in front of the glowing tent under the tarp. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E2-2
@@ -1290,9 +1291,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 아주 작은 움직임. 끝 그림 오른쪽 아래에 라면 봉지가 드러남
 
 ```
-A small shift of my gaze, a little down and to the right, toward the entrance of the tent behind the friends. The fire flickers gently and the smoke drifts slowly upward.
+A small shift of my gaze, a little down and to the right, toward the entrance of the tent behind the friends. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1314,9 +1315,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 보통. 봉지 그림(그릇 · 면)이 유지되는가
 
 ```
-Holding the orange noodle packet in both hands in front of me. My gaze lifts from the packet and turns left to the two friends at the prep table, while the packet stays in my hands and slides to the lower right of the frame. The fire flickers gently and the smoke drifts slowly upward.
+Holding the orange noodle packet in both hands in front of me. My gaze lifts from the packet and turns left to the two friends at the prep table, while the packet stays in my hands and slides to the lower right of the frame. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E3-1b
@@ -1333,9 +1334,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 보통. 맥주 버전. 캔 디자인이 유지되는가
 
 ```
-Holding the orange cat-face can in my right hand in front of me. My gaze lifts and turns left to the two friends at the prep table, while the can stays in my hand at the right of the frame. The fire flickers gently and the smoke drifts slowly upward.
+Holding the orange cat-face can in my right hand in front of me. My gaze lifts and turns left to the two friends at the prep table, while the can stays in my hand at the right of the frame. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E3-2
@@ -1352,9 +1353,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 식탁의 라면 봉지가 시작과 끝 모두에 있음
 
 ```
-My gaze turns slowly to the right, from the friends at the prep table, across the chairs and the fire, to the firewood and the neighbouring campsite. The fire flickers gently and the smoke drifts slowly upward.
+My gaze turns slowly to the right, from the friends at the prep table, across the chairs and the fire, to the firewood and the neighbouring campsite. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1375,9 +1376,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/E5-1_v01.mp4`
 
 ```
-My gaze lifts a little from the grill with the fresh meat to the table behind it, coming to rest on the orange noodle packet lying in front of the plates. The fire flickers gently and the smoke drifts slowly upward.
+My gaze lifts a little from the grill with the fresh meat to the table behind it, coming to rest on the orange noodle packet lying in front of the plates. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E5-1b
@@ -1394,9 +1395,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 맥주 버전
 
 ```
-My gaze lifts a little from the grill with the fresh meat to the table behind it, coming to rest on the two orange cans standing beside the plates. The fire flickers gently and the smoke drifts slowly upward.
+My gaze lifts a little from the grill with the fresh meat to the table behind it, coming to rest on the two orange cans standing beside the plates. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E5-2
@@ -1413,9 +1414,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 동작 도중에 컷이므로 뜯기 시작하는 데서 끝남. 손가락 수
 
 ```
-My gaze tilts down as both my hands bring the orange noodle packet up in front of my chest. My fingers grip the top edge of the packet and begin to tear it open. The fire flickers gently and the smoke drifts slowly upward.
+My gaze tilts down as both my hands bring the orange noodle packet up in front of my chest. My fingers grip the top edge of the packet and begin to tear it open. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E5-2c
@@ -1432,9 +1433,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 시작 그림만 넣음 (끝 그림 없음). 코펠 · 고기가 움직이지 않는가
 
 ```
-A still look down at the grill: a silver camping pot filled with water sits on the grate beside the strips of meat. The camera does not move. Thin steam begins to rise from the water and the coals glow. The fire flickers gently and the smoke drifts slowly upward.
+A still look down at the grill: a silver camping pot filled with water sits on the grate beside the strips of meat. The camera does not move. Thin steam begins to rise from the water and the coals glow. The water surface trembles and the meat sizzles with a thin wisp of smoke. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E5-2b
@@ -1451,9 +1452,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 어려움. 맥주 버전. 캔 디자인, 손가락 수
 
 ```
-Holding the orange cat-face can in my right hand above the grill. I raise the can up and forward in a toast toward the friends, and my gaze rises with it to the campsite and the fire. The fire flickers gently and the smoke drifts slowly upward.
+Holding the orange cat-face can in my right hand above the grill. I raise the can up and forward in a toast toward the friends, and my gaze rises with it to the campsite and the fire. Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me. Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 
@@ -1474,9 +1475,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/E6-1_v01.mp4`
 
 ```
-My gaze turns down and to the left, from the table with the leftover dishes to the cooler box and the olive backpack on the ground. The fire flickers gently and the smoke drifts slowly upward.
+My gaze turns down and to the left, from the table with the leftover dishes to the cooler box and the olive backpack on the ground. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E6-1d
@@ -1493,9 +1494,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 음료 캔 버전 (M3일 때만)
 
 ```
-My gaze turns down and to the left, from the table with the leftover dishes and the silver drink can to the cooler box and the olive backpack on the ground. The fire flickers gently and the smoke drifts slowly upward.
+My gaze turns down and to the left, from the table with the leftover dishes and the silver drink can to the cooler box and the olive backpack on the ground. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E6-2
@@ -1511,9 +1512,9 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 저장: `Art/Video/camp/E6-2_v01.mp4`
 
 ```
-My gaze returns from the cooler box and the backpack on the ground, up and to the right, back to the table with the leftover dishes. The fire flickers gently and the smoke drifts slowly upward.
+My gaze returns from the cooler box and the backpack on the ground, up and to the right, back to the table with the leftover dishes. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 
 ### E6-3
@@ -1530,8 +1531,8 @@ Keep the stylized low-poly 3D look of the input frames exactly: the same faceted
 - 특히 볼 것: 얼룩 모양이 끝 그림과 같은가
 
 ```
-My gaze drops from the table straight down to the ground near my feet, where a reddish sauce stain and a crumpled napkin lie. The fire flickers gently and the smoke drifts slowly upward.
+My gaze drops from the table straight down to the ground near my feet, where a reddish sauce stain and a crumpled napkin lie. The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly.
 
-Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
+Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.
 ```
 

@@ -109,6 +109,11 @@ HINT = {
     "C1-1": "Beside the fire bowl, a hatchet with a broad dark steel blade is stuck into the top of a chopping stump, its wooden handle angled up.",
     "E3-1": "The ramen pack has a picture of a black bowl of red soup with noodles lifted by chopsticks, three wisps of steam and a small red chili; no letters.",
     "T-3 start": "The meat on the grill is burnt black.",
+    "T-3 end": ("One friend has walked over from the prep table and now stands right in front of my table at the right edge of the frame, facing me: "
+                "a woman in an olive-green short-sleeved top and dark trousers, seen only from the base of the neck down to the hips. Her head is above the top edge "
+                "of the frame and is not drawn at all: no chin, no face, no hair. Her arms hang relaxed at her sides. Behind her on the left the other friend, "
+                "in a blue-grey shirt and dark trousers, bends over the green box on the prep table with his back to me, next to a white paper towel roll, "
+                "in front of the glowing tent under the tarp with its string of warm lights. There is exactly one person at the prep table. The standing woman is another person, not my own body; she is the only figure in this frame that faces me, which is correct because her head is out of frame."),
     "E1-2": "A close view of the camp table after the meal: a big grey bowl with a few leftover lettuce leaves, a small bowl of red ssamjang, plates with a few leftover meat bits and chopsticks, cups, a paper towel roll; the small white balls are crumpled paper napkins.",
     "E4-1": "A close view of the camp table after the meal: bowls, plates with a few leftover meat bits and chopsticks, a cup in front, and a paper towel roll; the small white balls are crumpled paper napkins.",
     "E1-1": "The camp table after the meal: a big grey bowl with leftover lettuce leaves, a small bowl of red ssamjang, plates with leftover meat bits and chopsticks, cups, a paper towel roll and the white plastic bag; the small white balls are crumpled paper napkins.",
@@ -121,6 +126,24 @@ HINT = {
     "E6-1d end": "On the ground beside the camp table: a white cooler box with a dark handle and an olive-green backpack.",
     "E6-3": "The ground at my feet: a spilled reddish-brown sauce stain on the dirt and a crumpled white tissue next to it.",
 }
+
+# 11/29: 고기 상표가 그림마다 달랐음 (왼쪽 위에 떠 있는 카드 / 주황 칸 없음 / 상표 없음). Blender 모델을 고치고 문장도 하나로 통일.
+MEAT_LABEL = ("Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, "
+              "at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. "
+              "The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. "
+              "No other stickers, stripes or bars on the film.")
+HINT["M1-2"] = "An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. " + MEAT_LABEL
+HINT["M1-1 end"] = ("The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. "
+                    "The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. "
+                    "Both lie in white trays under clear film; the trays in the showcase behind are the same two kinds. " + MEAT_LABEL)
+for _k, _v in (("MA-1 end", "The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half."),
+               ("M2-1 start", "The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half."),
+               ("M1-1m end", "The showcase behind the phone holds rows of meat trays: striped samgyeopsal slices with pink meat and white fat on the left half, "
+                             "pork neck chunks on the right half; they are not plain red blocks.")):
+    HINT[_k] = (HINT.get(_k, "") + " " + _v + " " + MEAT_LABEL).strip()
+for _k in ("M1-3", "K2-1", "K2a-1", "K2b-1", "K2d-1"):
+    HINT[_k] += " Each meat pack in the cart has one small off-white label with a small orange rectangle, flat on the film on top of the meat at one corner."
+
 # 1차 묶음: 종류가 다른 프레임만 먼저 뽑아 그림체가 유지되는지 본다
 FIRST_BATCH = [("S0-1", "end"), ("M1-1", "end"), ("M5-1", "end"), ("M5-2", "end"), ("M6-2", "end"), ("K2-1", "end"),
                ("O-3", "start"), ("O-4", "end"), ("K3-2", "end"), ("C0-1", "end"), ("C1-1", "end"), ("T-2", "end")]

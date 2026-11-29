@@ -1,0 +1,326 @@
+{
+  "mode": "built-in image_gen",
+  "source": "Art/Renders/keyframes/regen_details.html",
+  "sourceSha256": "98795e98b5790c87f6db8bc67570cadbc9472510c996bb98bf65496917ad2e3d",
+  "userDecision": "M01·M24 주황색 상의 통일 승인",
+  "startedAt": "2026-11-29T10:20:25.569Z",
+  "order": [
+    "C32",
+    "C47",
+    "C48",
+    "M01",
+    "M24"
+  ],
+  "frames": [
+    {
+      "no": "C32",
+      "title": "1. C32 · T-3 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: One friend has walked over from the prep table and now stands right in front of my table at the right edge of the frame, facing me: a woman in an olive-green short-sleeved top and dark trousers, seen only from the base of the neck down to the hips. Her head is above the top edge of the frame and is not drawn at all: no chin, no face, no hair. Her arms hang relaxed at her sides. Behind her on the left the other friend, in a blue-grey shirt and dark trousers, bends over the green box on the prep table with his back to me, next to a white paper towel roll, in front of the glowing tent under the tarp with its string of warm lights. There is exactly one person at the prep table. The standing woman is another person, not my own body; she is the only figure in this frame that faces me, which is correct because her head is out of frame. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/camp/T-3_end.png",
+        "Art/Renders/conti/T-3_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+      "beforeSha256": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/camp/styled/C32_T-3_end_details_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/T-3_end.png",
+          "sha256": "44c5d7e6d5c16bba014e53413ba5e19527a3b775f4127831b5faf5429bd19fb1"
+        },
+        {
+          "path": "Art/Renders/conti/T-3_end.png",
+          "sha256": "5ac657626cb347f5697df18945b02b3b3c00ebe615adb466949559d7fe04c81a"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2b5db7a2-5d39-4f81-9d9d-f5b5a9adc11b.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: One friend has walked over from the prep table and now stands right in front of my table at the right edge of the frame, facing me: a woman in an olive-green short-sleeved top and dark trousers, seen only from the base of the neck down to the hips. Her head is above the top edge of the frame and is not drawn at all: no chin, no face, no hair. Her arms hang relaxed at her sides. Behind her on the left the other friend, in a blue-grey shirt and dark trousers, bends over the green box on the prep table with his back to me, next to a white paper towel roll, in front of the glowing tent under the tarp with its string of warm lights. There is exactly one person at the prep table. The standing woman is another person, not my own body; she is the only figure in this frame that faces me, which is correct because her head is out of frame. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nNEW composition is Image 1: woman's FRONT torso fills rightmost third, her neck BASE is cut by the TOP edge; her entire HEAD, chin, hair and face are outside the image. Olive-green short sleeve top and dark trousers, arms relaxed down sides, cropped at lower edge. She stands across the table from the camera, not the first-person body. Exactly ONE blue-grey-shirt man remains at prep table left-center, bent over open olive box, small dark sideways speaker and white paper towel roll. No second woman at prep table. Operator hands/body absent; friend's cropped arm is allowed as in Image 1. Do not copy Image 4's grill camera. Warm tent and string lights, deep navy background, low-poly faceted style. Highest native quality, 16:9 widescreen.",
+      "sha256": "b5b4ea93e26e6f95641a2a79e955484c8c087e7d19807d8fd7eacaac890226b0",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:24:28.697Z",
+      "notes": [
+        "여성은 우측 전경 정면 몸통만, 머리는 프레임 밖. 조리대에는 남성 한 명."
+      ]
+    },
+    {
+      "no": "C47",
+      "title": "2. C47 · E3-1b start — 캔 아래 무늬를 점 두 개로 (편집만)",
+      "prompt": "Edit image 1 only. On the orange drink can in my hand, replace the two small paw prints near the bottom of the can with two plain cream round dots, one at the lower left and one at the lower right of the orange area, exactly like the can in image 2.\nKeep the cream cat face with two dark dot eyes and a small pink nose, the navy band at the top and at the bottom, and the silver top.\nNothing else changes: my hand and grey sleeve, the grill with the meat, the tongs, the table, lighting and framing stay identical.\nNo text.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+        "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+      "beforeSha256": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_details_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+          "sha256": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+          "sha256": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7a54ee11-d33e-4659-8d73-f5729c72e9ab.png",
+      "actualPrompt": "Edit image 1 only. On the orange drink can in my hand, replace the two small paw prints near the bottom of the can with two plain cream round dots, one at the lower left and one at the lower right of the orange area, exactly like the can in image 2.\nKeep the cream cat face with two dark dot eyes and a small pink nose, the navy band at the top and at the bottom, and the silver top.\nNothing else changes: my hand and grey sleeve, the grill with the meat, the tongs, the table, lighting and framing stay identical.\nNo text.\nOnly erase the toe-pad details of the two paw symbols and replace each whole paw by one smooth plain cream dot, slightly oval in perspective as Image 2. Preserve each mark's center and size, leave all can artwork and the entire rest of Image 1 unchanged. Do not copy Image 2 camera/background. Same native resolution and 16:9 crop.",
+      "sha256": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:27:42.442Z",
+      "notes": [
+        "캔 아래 발바닥 무늬 2개를 단순 크림색 점 2개로 편집."
+      ]
+    },
+    {
+      "no": "C48",
+      "title": "3. C48 · E3-1b end — 캔 아래 무늬를 점 두 개로 (편집만)",
+      "prompt": "Edit image 1 only. On the orange drink can in my hand, replace the two small paw prints near the bottom of the can with two plain cream round dots, one at the lower left and one at the lower right of the orange area, exactly like the can in image 2.\nKeep the cream cat face with two dark dot eyes and a small pink nose, the navy band at the top and at the bottom, and the silver top.\nNothing else changes: my hand and grey sleeve, both friends at the prep table, the tent, the tarp and lights, the fire, the chairs, the table, lighting and framing stay identical.\nNo text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+        "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+      "beforeSha256": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_details_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+          "sha256": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png",
+          "sha256": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-60cf71ef-924c-47b4-b311-a6a20d3b2106.png",
+      "actualPrompt": "Edit image 1 only. On the orange drink can in my hand, replace the two small paw prints near the bottom of the can with two plain cream round dots, one at the lower left and one at the lower right of the orange area, exactly like the can in image 2.\nKeep the cream cat face with two dark dot eyes and a small pink nose, the navy band at the top and at the bottom, and the silver top.\nNothing else changes: my hand and grey sleeve, both friends at the prep table, the tent, the tarp and lights, the fire, the chairs, the table, lighting and framing stay identical.\nNo text, no faces.\nPrecise local correction only: replace each of the two whole paw symbols by one smooth plain cream round dot, slightly oval in perspective like Image 2, with no toe marks at all. Keep mark centers/scale. Do not change the cat face, can shape, fingers, sleeve or any other scene pixel. Image 2 is symbol reference only; never use its camera/background. Same native size and crop.",
+      "sha256": "13e9a293044c3d66f5cbfe0dc027b3fdb52f8284f4910d0b136331db6840c597",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:30:45.894Z",
+      "notes": [
+        "캔 아래 무늬를 M30과 같은 단순 크림색 점 2개로 통일."
+      ]
+    },
+    {
+      "no": "M01",
+      "title": "4. M01 · 허브 — 시식대 직원의 윗옷을 주황으로 (정해 주면 진행) (편집만)",
+      "prompt": "Edit image 1 only. The woman standing behind the tasting stand on the left, under the dark canopy, wears an orange short-sleeved top instead of an olive-green one, the same orange top as the staff member in image 2. Her brown ponytail, her pose, her size and her position stay the same.\nNothing else changes: the shelves, the butcher counter and the butcher, the shopper on the right, the pallet of boxes, the clock \"15:02\", the \"1+1\" sign, the cart and both hands, lighting and framing stay identical.\nNo new text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "beforeSha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+          "sha256": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0f695e97-7bb3-4601-81bd-d77ef239e374.png",
+      "actualPrompt": "Edit image 1 only. The woman standing behind the tasting stand on the left, under the dark canopy, wears an orange short-sleeved top instead of an olive-green one, the same orange top as the staff member in image 2. Her brown ponytail, her pose, her size and her position stay the same.\nNothing else changes: the shelves, the butcher counter and the butcher, the shopper on the right, the pallet of boxes, the clock \"15:02\", the \"1+1\" sign, the cart and both hands, lighting and framing stay identical.\nNo new text, no faces.\nOnly recolour the tasting employee's small visible olive-green shirt at approximately x14%, y41% in Image 1, behind the LEFT tasting counter, to the warm orange of Image 2. Do not change the employee's silhouette or any surrounding pixel, do not recolour the blue-shirt shopper at right. Keep the exact existing meat display design, all shelves and props, '15:02' clock digits and '1+1' sign unchanged. Preserve original native size, same camera and crop.",
+      "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:34:15.344Z",
+      "notes": [
+        "사용자 승인에 따라 시식대 직원 상의만 주황색으로 편집. 15:02·1+1 유지."
+      ]
+    },
+    {
+      "no": "M24",
+      "title": "5. M24 · M4-2 end — 시식대 직원의 윗옷을 주황으로 (정해 주면 진행) (편집만)",
+      "prompt": "Edit image 1 only. The woman standing behind the tasting stand on the left, under the dark canopy, wears an orange short-sleeved top instead of an olive-green one, the same orange top as the staff member in image 2. Her brown ponytail, her pose, her size and her position stay the same.\nNothing else changes: the shelves, the butcher counter and the butcher, the shopper on the right, the pallet of boxes, the clock \"15:02\", the \"1+1\" sign, the phone in my hand, the cart, lighting and framing stay identical.\nNo new text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+      "beforeSha256": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M24_M4-2_end_details_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+          "sha256": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+          "sha256": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-f9f98aeb-568b-4ed1-a4fa-0fbe80a55ae2.png",
+      "actualPrompt": "Edit image 1 only. The woman standing behind the tasting stand on the left, under the dark canopy, wears an orange short-sleeved top instead of an olive-green one, the same orange top as the staff member in image 2. Her brown ponytail, her pose, her size and her position stay the same.\nNothing else changes: the shelves, the butcher counter and the butcher, the shopper on the right, the pallet of boxes, the clock \"15:02\", the \"1+1\" sign, the phone in my hand, the cart, lighting and framing stay identical.\nNo new text, no faces.\nRecolour ONLY the small olive-green shirt of the tasting employee at x14%, y41% on the left, behind tasting counter under dark hood, to Image 2's warm orange. Preserve the employee's exact pose, brown ponytail and featureless profile. Absolutely no change to the blank dark phone in foreground, both hands/cart, shelves, meat counter, shoppers, '15:02' clock or '1+1' sign. Image 2 gives orange shirt colour only, not scene or camera. Same native dimensions, precise original crop.",
+      "sha256": "97e40af0b8eb17be1992ab3170b9670429b96aadb3d798d6a9e76cf57d18f934",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:38:11.542Z",
+      "notes": [
+        "시식대 직원 상의만 주황색으로 편집. 폰 공백·시계·1+1 유지."
+      ]
+    }
+  ],
+  "protected": {
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_label_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_label_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_label_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png": "4f73dd52a5b5a71758d9ed514080f6bc5e54bb40ee81dca0881c2139a33df80f",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_label_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png": "9575db024cfef4143f3bddc2bf06aa6a608d5b79c45a023d22719998c371338d",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_label_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png": "5be3c15e21dd36195026e6d346727419c9b19e5340e9985501e9f34b3abd3242",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_label_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png": "c79e6452407909d9e9190af5e795b0a57764bf7edbc8b4731606550d78e698b4",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_label_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C02_O-3_start.png": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+    "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+    "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png": "f7e47d2b62ec3c4944376590afdbc4d1266c05ab17fde3b79231c6150aa37dd4",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+    "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a",
+    "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png": "901dfc5bbfef71958206e4b0c7c1386b3fc22dc232fc21f41a5e7999486cc991",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+    "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png": "6de860e634c025992148b026be42494aa4b84589ea36c17f37b8dc1b6d0b9de0",
+    "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+    "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png": "609eddc212a607d3b78222a52e55382109a031f153425b1a12fc41c6dd6c3151",
+    "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+    "Art/Renders/keyframes/camp/styled/C28_T-1_start.png": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end.png": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+    "Art/Renders/keyframes/camp/styled/C30_T-2_end.png": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start.png": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png": "9a3f11a9220399c1d02f0a032b7c52dfe85516d76f98592aa66b29c5b7f9dcd6",
+    "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf",
+    "Art/Renders/keyframes/camp/styled/C35_E1-2_end.png": "a56025bc1c201df5fa46432ecef0894bd8fa94ce2aabc5d6f3d321c511491f4e",
+    "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png": "f8a9204390b2d70c727eb2985dfc3eb498ea7eecff80a363eb83663c14d6dc4b",
+    "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+    "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png": "f1720f675c7f5000dd363c42c77bc055380049d044742de0e8a9e6c40d9dead5",
+    "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+    "Art/Renders/keyframes/camp/styled/C42_E2-1b_end.png": "644003f4f03566022f0f5b1e2d8ad9dca6a775da2fa2b79d44666223747dd53e",
+    "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png": "ddd3a88ec30ddbad917dc768631b4aac5e40f04b7a6b8ba202225b965fe7303e",
+    "Art/Renders/keyframes/camp/styled/C44_E3-1_end.png": "7f503abf6a50bfad53bd8aaa2cadbf67a99b2df2ef49cbee53d497ebfa528e75",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png": "6e93ba96e0b53ca25b1e4874a6ca9aeffa351332224500e8cc34ce92a2b75795",
+    "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C49_E4-1_end.png": "77cd42aa2b4d178edf8e93f4fab7ce0d4ddc238f2ea142ba72195ee9dfabde4d",
+    "Art/Renders/keyframes/camp/styled/C50_E4-2_end.png": "cb16bfe5e3745ac4f7d23e5f730d01ef3f3710b7d803b9b1a285b95d2c3bedc2",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+    "Art/Renders/keyframes/camp/styled/C54_E5-2c_start.png": "71072f584abaab95751797418e693c19ba7c8d9f115dbb9cb52df9a7ece40fc2",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+    "Art/Renders/keyframes/camp/styled/C57_E5-2b_end.png": "38dbf2feeb7a3c2a7128f67984f2a92920f382f99f5474fe6e2fdcb832288c37",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png": "e3146273e009b953fa1caf1018eaaa43b73027836e66eb95a19963a85504d358",
+    "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031",
+    "Art/Renders/keyframes/camp/styled/C60_E6-3_end.png": "79ecfbe453f6c2d722af5831e8b16f482626b21368f2ac7b98acdc0d42ac84a5",
+    "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png": "5a14bb1acb9e89c9d3d2f8374290b77877a3b53f8255b505140273d706e791e5",
+    "Art/Renders/keyframes/camp/styled/C62_E6-1d_end.png": "9013acf50378194b03905579b5bf679ef5f040a4e905bb04afb70cccf59f2465"
+  },
+  "status": "complete",
+  "verification": {
+    "outputs": 5,
+    "backups": 5,
+    "protected": 119,
+    "references": 12
+  },
+  "qa": "출력 원본 크기로 시각 확인: C32 머리 프레임 밖/조리대 인물 1명, 캔 점 2개, M01·M24 주황 상의/15:02/1+1/폰 공백 유지.",
+  "completedAt": "2026-11-29T10:38:13.329Z"
+}

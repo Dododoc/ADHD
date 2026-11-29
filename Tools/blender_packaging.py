@@ -99,8 +99,12 @@ def meat_pack(name, kind):
                 _poly(P, f"mb{i}{k}", [(px, py - 0.0012) for px, py in pts] + [(px, py + 0.0012) for px, py in pts[::-1]], 0.0252, _m("fat"))
     # 11/28: 랩 반짝임 사선 두 줄과 바코드 줄이 생성 그림에서 '포장 위 이상한 막대'로 그려져 뺌.
     # 랩은 트레이 위를 덮는 얇은 투명 막(생성 도구가 비닐로 그림), 라벨은 무지 흰 칸 + 주황 가격 칸만.
-    _part(P, "lab", (0.07, 0.04, 0.0015), (0.055, -0.045, 0.031), _m("label"), 0.004, 2)
-    _part(P, "price", (0.03, 0.014, 0.0008), (0.068, -0.052, 0.0325), _m("warm"), 0.002, 2)
+    # 11/29: 상표가 z=0.031 고정이라 고기가 없는 구석 위 3cm에 떠 있었고, 생성 그림이 '떠 있는 카드'로 그림.
+    # → 상표는 항상 고기 바로 위에 붙는다 (손에 들었을 때 오른쪽 아래). 삼겹살은 기울어진 슬라이스를 따라 10도, 목살은 덩어리 윗면에 평평하게.
+    ly, lz, tilt = (-0.043, 0.0155, 10) if kind == "a" else (-0.028, 0.0262, 0)
+    tr = math.radians(tilt)
+    _part(P, "lab", (0.07, 0.04, 0.0015), (0.052, ly, lz), _m("label"), 0.004, 2, (tr, 0, 0))
+    _part(P, "price", (0.03, 0.014, 0.0008), (0.065, ly - 0.007, lz - 0.007 * math.tan(tr) + 0.0013), _m("warm"), 0.002, 2, (tr, 0, 0))
     return _join(P, name)
 
 
@@ -264,6 +268,20 @@ def attach_held():
         o.parent = r; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_basis = Matrix.Identity(4)
         o.visible_shadow = False; o.hide_render = True
     return list(pairs)
+
+
+def refresh_meat():
+    """고기 포장 두 개만 다시 만들고 장면의 모든 사용처를 새 메쉬로 바꾼다 (11/29 상표 위치)."""
+    n = 0
+    for name, kind in (("PKG_meat_a", "a"), ("PKG_meat_b", "b")):
+        me = meat_pack(name, kind)
+        for o in bpy.data.objects:
+            if o.type == "MESH" and o.data.name == name + "_old":
+                o.data = me; n += 1
+        old = bpy.data.meshes.get(name + "_old")
+        if old and old.users == 0:
+            bpy.data.meshes.remove(old)
+    return n
 
 
 def refresh_packages():

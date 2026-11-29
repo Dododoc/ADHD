@@ -20,10 +20,47 @@ ALT_PER_SEC = 16       # Seedance 2.5 omni_reference 1080p (5초 80)
 
 STYLE = ("Keep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. "
          "Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. "
-         "People in the scene stay where they are with only tiny idle motion and never turn their faces to the camera. "
+         "Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces "
+         "to the camera, and settle into exactly the pose shown in the last frame. "
          "No text appears or changes. One continuous first-person shot, no cuts, no zoom effects.")
-CAMP = " The fire flickers gently and the smoke drifts slowly upward."
+CAMP = " The fire flickers gently, the smoke drifts slowly upward, and the coals in the grill glow and pulse softly."
 WALK = " Natural human walking: subtle head bob, smooth start and a gentle stop."
+
+# 11/29: 시작 · 끝 그림에서 사람 자세가 똑같아서 그대로 두면 마네킹처럼 멈춘다. 영상마다 '제자리에서 하는 일'을 적는다.
+# 사람이 자리를 옮겨야 하는 컷은 프롬프트로 안 되고 끝 그림을 새로 만든다 (T-3: 친구가 식탁 앞까지 옴. camp_cuts.json의 VAR_friendnear).
+HUB = (" In the background the staff member at the tasting stand on the left stirs her pot, the butcher behind the showcase works with his back to me, "
+       "and the shopper on the right reaches toward the shelf and lowers his arm again.")
+BUTCHER = " Behind the counter the butcher keeps working with his back to me: his shoulders and arms move a little as he wraps something."
+TASTE_WIDE = " At the tasting stand the staff member stirs the pot slowly, thin steam rises from it, and the shopper beside the stand shifts her weight."
+TASTE_CLOSE = (" Thin steam rises from the pot and the broth simmers gently; behind the pot the staff member's hands move a little as she arranges the cups, "
+               "and the shopper in the back shifts slightly.")
+ESCALATOR = " The escalator steps glide upward continuously."
+CHECKOUT = " The cashier scans items with small arm movements, the conveyor belt creeps forward, and any shopper at another lane shifts their weight."
+FRIENDS = (" Whenever the two friends at the prep table are in view, the one bending over the green box keeps rummaging in it with small arm movements "
+           "and the one beside him shifts her weight and moves an arm; both stay at the table with their backs to me.")
+NEIGHBOURS = " Whenever the neighbouring campsite is in view, its small figures move a little: the adults shift their weight and gesture, a child takes a step or two."
+LIFE = {
+    "S1-1": HUB, "MA-2": HUB, "MA-2r": HUB, "MA-8": HUB, "M4-2": HUB, "M5-1": HUB,
+    "MA-1": HUB + BUTCHER,
+    "MA-3": HUB + ESCALATOR + " The shopper near the toy shelves looks along the shelf with a small head movement.",
+    "M1-1": BUTCHER, "M1-1m": BUTCHER, "M1-1mr": BUTCHER,
+    "M2-1": BUTCHER + TASTE_WIDE, "M2-1b": TASTE_CLOSE, "M2-1c": TASTE_CLOSE, "M2-2": TASTE_CLOSE,
+    "M6-1": ESCALATOR + " The shopper standing at the drinks fridge shifts her weight and tilts her head while choosing.",
+    "K1-1": CHECKOUT, "K2-1": CHECKOUT, "K3-1": CHECKOUT,
+    "C1c-1": FRIENDS + " The neighbouring family is alive: the man in blue shifts his weight, the children fidget, the adults by the far tent talk with small gestures.",
+    "C1c-2": " The man in blue in front moves his arms, the child at the table fidgets, the two adults by the tent talk with small gestures and the small child between them takes a step; nobody leaves their place.",
+    "T-1": NEIGHBOURS + " Thin smoke rises from the meat on the grill.",
+    "C4-1": FRIENDS + NEIGHBOURS,
+    "T-3": "",   # 사람 움직임을 본문에 직접 적음 (한 명이 걸어옴)
+    "E5-2c": " The water surface trembles and the meat sizzles with a thin wisp of smoke.",
+}
+NO_PEOPLE = {"O-4", "K3-2", "C3-1", "C4-2", "E1-1", "E1-1d", "E5-1", "E5-2", "E6-1", "E6-1d", "E6-2", "E6-3"}
+
+
+def life(key, scene):
+    if key in LIFE:
+        return LIFE[key]
+    return FRIENDS + NEIGHBOURS if scene == "camp" and key not in NO_PEOPLE else ""
 
 # 영상 ID(대표 컷): (길이 초, 묶음, 움직임 프롬프트, 특히 볼 것)
 JOBS = {
@@ -119,7 +156,7 @@ JOBS = {
               ""),
     "C1c-1": (5, "캠핑 분기 C1 주변", "Seated. My gaze turns to the right and lifts a little, past the fire and the firewood, to the neighbouring campsite where a family stands in the distance.",
               "가족이 뒷모습 그대로인가"),
-    "C1c-2": (5, "캠핑 분기 C1 주변", "A long, still look at the neighbouring family's campsite. The camera does not move. Only the lantern light wavers very slightly and the people shift their weight a little.",
+    "C1c-2": (5, "캠핑 분기 C1 주변", "A long, still look at the neighbouring family's campsite. The camera does not move. Only the lantern light wavers very slightly.",
               "시작 그림만 넣음 (끝 그림 없음). 거의 정지"),
     "C2b-1": (5, "캠핑 분기 C2 친구", "Seated. My gaze turns to the left, toward the laughter, to the two friends at the prep table in front of the glowing tent.",
               "친구 둘이 뒷모습 그대로인가"),
@@ -138,8 +175,11 @@ JOBS = {
     # ── 캠핑: 탄 고기
     "T-1": (5, "캠핑 탄 고기", "My gaze swings back from the fire pit and the neighbours, down to the grill right in front of me, where the meat has burnt black.",
             "고기는 끝 그림에서만 검게 탐. 움직이는 동안 그릴이 화면 밖이므로 갑자기 변하는 것처럼 보이지 않는가"),
-    "T-3": (5, "캠핑 탄 고기", "My gaze rises from the burnt meat on the grill, up and to the left, to the two friends at the prep table under the tarp.",
-            "친구는 조리대에 그대로 있음 (다가오는 연출은 목소리로)"),
+    "T-3": (5, "캠핑 탄 고기", "My gaze rises from the burnt meat on the grill, up and to the left, toward the prep table under the tarp. "
+                                "While my gaze rises, one friend, the woman in the olive-green top, walks over from the prep table and stops right in front of my table "
+                                "at the right edge of the frame, facing me. She is only ever visible from the neck down: her head stays above the top edge of the frame the whole time. "
+                                "The other friend keeps rummaging in the green box at the prep table with his back to me.",
+            "11/29: 친구가 실제로 다가옴 (끝 그림을 새로 만듦). 다가오는 친구의 얼굴 · 턱이 한 번도 화면에 들어오지 않는가, 조리대에 친구가 둘로 늘지 않는가"),
     # ── 캠핑: 엔딩
     "E1-1": (5, "캠핑 엔딩 E1", "I lean back slowly in my chair, so the camera pulls back a little from the table with the leftover dishes and the edge of the grill comes into view on the right.",
              ""),
@@ -219,7 +259,7 @@ for key, (sec, group, motion, check) in JOBS.items():
     hold = a == b
     jobs.append({"id": key, "cuts": ids, "group": group, "scene": sc, "sec": sec, "level": info[key]["level"],
                  "start": save[a], "end": None if hold else save[b], "start_no": a, "end_no": None if hold else b,
-                 "title": info[key]["title"], "prompt": motion + (CAMP if sc == "camp" and group != "차" else "") + "\n\n" + STYLE,
+                 "title": info[key]["title"], "prompt": motion + life(key, sc) + (CAMP if sc == "camp" and group != "차" else "") + "\n\n" + STYLE,
                  "check": check, "save": f"Art/Video/{sc}/{key}_v01.mp4", "credits": sec * CREDIT_PER_SEC})
 
 os.makedirs(J("Art", "Video"), exist_ok=True)
@@ -261,8 +301,9 @@ A("2. 물건이 일그러지거나 개수가 바뀌거나 새로 생기지 않�
 A("3. 사람 얼굴이 생기지 않았는가, 글자가 생기거나 바뀌지 않았는가")
 A("4. 로우폴리 모양과 색이 유지되는가 (사실적인 질감 · 새 그림자가 생기면 다시)")
 A("5. 손이 나오는 컷: 손가락 수, 회색 후드 소매")
-A("6. 움직임이 하나뿐이고 시작과 끝이 부드러운가\n")
-A("1~3이 안 되면 다시 뽑는다. 4~6만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.\n")
+A("6. 움직임이 하나뿐이고 시작과 끝이 부드러운가")
+A("7. 배경 사람이 마네킹처럼 멈춰 있지 않은가. 반대로 걸어 나가거나, 얼굴을 이쪽으로 돌리거나, 사람 수가 바뀌지 않는가\n")
+A("1~3이 안 되면 다시 뽑는다. 4~7만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.\n")
 A("## 영상으로 만들지 않는 컷\n")
 for ids, why in skipped:
     A(f"- {' · '.join(ids)}: {why}")
@@ -362,7 +403,8 @@ B("<h2>받은 뒤 확인 (영상마다)</h2><ol>" + "".join(f"<li>{E(s)}</li>" f
     "사람 얼굴이 생기지 않았는가, 글자가 생기거나 바뀌지 않았는가",
     "로우폴리 모양과 색이 유지되는가 (사실적인 질감 · 새 그림자가 생기면 다시)",
     "손이 나오는 컷: 손가락 수, 회색 후드 소매",
-    "움직임이 하나뿐이고 시작과 끝이 부드러운가"]) + "</ol><p>1~3이 안 되면 다시 뽑는다. 4~6만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.</p>")
+    "움직임이 하나뿐이고 시작과 끝이 부드러운가",
+    "배경 사람이 마네킹처럼 멈춰 있지 않은가. 반대로 걸어 나가거나, 얼굴을 이쪽으로 돌리거나, 사람 수가 바뀌지 않는가"]) + "</ol><p>1~3이 안 되면 다시 뽑는다. 4~7만 아쉬우면 프롬프트의 움직임 문장만 고쳐 한 번 더.</p>")
 B("<h2>영상으로 만들지 않는 컷</h2><ul>" + "".join(f"<li>{E(' · '.join(ids))}: {E(why)}</li>" for ids, why in skipped))
 B("<li>근접 그림 컷(K2a-1 · K2b-1 · K2d-1 · K2g-1 · M1-3 · T-2 · E1-2 · E4-1 · E4-2): 정지 그림 + Unity의 미세한 흔들림</li></ul>")
 B('<h2 id="list">전체 목록</h2><div class="wrap"><table><tr><th>#</th><th>영상</th><th>묶음</th><th>같이 쓰는 컷</th><th>시작 → 끝</th><th>길이</th><th>난이도</th><th>크레딧</th></tr>')

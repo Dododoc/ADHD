@@ -1,0 +1,460 @@
+{
+  "mode": "built-in image_gen",
+  "source": "Art/Renders/keyframes/regen_meat_label.html",
+  "sourceSha256": "c57155a4a9c71ca43580587e93b503c96c158a5b3e71d934d72c6f0dbcd9b98c",
+  "startedAt": "2026-11-29T09:43:05.688Z",
+  "order": [
+    "M05",
+    "M15",
+    "M16",
+    "M14",
+    "M17",
+    "M08",
+    "M37"
+  ],
+  "frames": [
+    {
+      "no": "M05",
+      "title": "1. M05 · MA-1 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/MA-1_end.png",
+        "Art/Renders/conti/MA-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+      "beforeSha256": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M05_MA-1_end_label_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/MA-1_end.png",
+          "sha256": "20bb13810d737f3850e3733a5656a742e45b1c62c01a8d4df3eb89007e817d5a"
+        },
+        {
+          "path": "Art/Renders/conti/MA-1_end.png",
+          "sha256": "68f4da11fade030b5c1bbff4a9c6d3ce4bb3b04b58600e61d5dd5d98d17be3be"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-32dd9802-f73c-4f9a-9066-db3fd9ad5992.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nThis is a close front view of the butcher case, not the distant hub camera. Counter spans entire width, cart basket cropped lower center-right, clerk's back left of center, toy shelf clipped far right. Meat LEFT is striped pork belly; RIGHT is marbled pork neck chunks. The front vertical price-card holders on the shelf fascia stay plain off-white with no orange block. The required small orange block is ONLY inside each flat white film sticker on meat. Labels lie in the same perspective plane as meat/tray, all at viewer-near right tray corner. No hands, no phone. Keep the wall subdued warm orange rather than bright yellow.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+      "sha256": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T09:45:58.758Z",
+      "notes": []
+    },
+    {
+      "no": "M15",
+      "title": "2. M15 · M1-2 start",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/M1-2_start.png",
+        "Art/Renders/conti/M1-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png",
+      "beforeSha256": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M15_M1-2_start_label_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M1-2_start.png",
+          "sha256": "2a63f43f2912bf346064964692750be2af64728f6053dc2c1e012e01a2493844"
+        },
+        {
+          "path": "Art/Renders/conti/M1-2_start.png",
+          "sha256": "43b6772cc9cce44e045151ba8669685d07a651d40eecd5f3080a0f6ace14ccba"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-883c5734-89f5-45fa-bda1-99d7787210c0.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nExtreme close-up is ONLY rows of white trays with FIVE long overlapping pink-and-white striped pork belly slices per pack, viewed down diagonally. No people, cart, hands or supermarket background added from hub. Label corners and shelf diagonals follow Image 1 exact positions. The offwhite label is a thin adhesive decal on tight clear film, NOT loose paper, NOT a propped or bent card: its whole area conforms to the top plane with zero air gap and zero cast shadow. Orange block is contained in lower-right part of each white label. Keep no extra orange stripe on film or shelf.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+      "sha256": "4f73dd52a5b5a71758d9ed514080f6bc5e54bb40ee81dca0881c2139a33df80f",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T09:48:53.884Z",
+      "notes": []
+    },
+    {
+      "no": "M16",
+      "title": "3. M16 · M1-2 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/M1-2_end.png",
+        "Art/Renders/conti/M1-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png",
+      "beforeSha256": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M16_M1-2_end_label_b1.png",
+      "status": "generated",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-520063ac-1f67-4485-a313-2ee782169195.png",
+          "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nTHIS END FRAME LOOKS AT PORK NECK, not pork belly: each white tray contains THREE thick pink neck chunks with white fatty rim and a few thin wavy marbling lines. CAMERA GEOMETRY MUST BE IMAGE 1: shelf boundaries rise from LOWER LEFT toward UPPER RIGHT (/ diagonal), opposite Image 4. Do not copy Image 4's downward-right diagonal or belly stripes. Image 4 supplies only the flat sticker design and rendering material. Each single white label is pasted flush on clear film over the viewer-near RIGHT chunk, with one contained orange block at its lower-right. No floating labels, no shadows under labels. Only trays and shelves in this extreme close crop, no hands, no people.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+          "rejectedBecause": "선반 대각선 방향이 시작 컷을 따라 나옴."
+        }
+      ],
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M1-2_end.png",
+          "sha256": "11bcb985bbeb0a233414071bb7fafedcf3bdada805a94f3a1fa5689bad5e74d6"
+        },
+        {
+          "path": "Art/Renders/conti/M1-2_end.png",
+          "sha256": "2eb0dd5235ed252d67f9128ea1d5fe63ca7c1312b8d5b77aac36f1f5afd1fb93"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png",
+          "sha256": "4f73dd52a5b5a71758d9ed514080f6bc5e54bb40ee81dca0881c2139a33df80f"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7ac8ba2c-0333-4b25-ad30-9811961dcca9.png",
+      "actualPrompt": "Re-render IMAGE 1, the grey render, with coloured materials. Freeze every geometry position, camera and edge of IMAGE 1. This is a DIFFERENT CAMERA from Image 4. The shelf's big divider rises from the LEFT BOTTOM toward the RIGHT TOP: its upper edge runs from approximately (0%,67%) to (100%,28%); lower edge from (0%,92%) to (100%,54%). Top-left pork tray sits around (19%,32%); top middle tray around (56%,13%); foreground tray centered around (44%,78%) and right foreground tray around (84%,49%). Preserve that exact perspective. Do NOT copy any camera or shelf line from Image 4.\nImage 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: An extreme close view down into the butcher showcase: rows of sliced pork in white trays under clear film. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 shows material, meat colour and sticker design ONLY; its shelf geometry and camera must be ignored. Widescreen 16:9, like a film still.\nEvery tray here contains three thick pink pork-neck pieces, thin wavy white marbling and pale fat edge. Flat white label glued flush at viewer-near RIGHT corner of meat film, one small orange rectangle inside lower-right of white label. No detached cards, text, hands or people. The composition and slash-shaped upward-right shelf divider MUST match Image 1. Widescreen 16:9, largest native quality.",
+      "sha256": "9575db024cfef4143f3bddc2bf06aa6a608d5b79c45a023d22719998c371338d",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T09:54:22.066Z",
+      "notes": [
+        "종료 컷 회색 렌더의 우상향 선반 구도로 재생성."
+      ]
+    },
+    {
+      "no": "M14",
+      "title": "4. M14 · M1-1 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. Both lie in white trays under clear film; the trays in the showcase behind are the same two kinds. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My left hand holds a pack of sliced pork belly and my right hand holds a pack of pork neck, side by side at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/M1-1_end.png",
+        "Art/Renders/conti/M1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+      "beforeSha256": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M14_M1-1_end_label_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M1-1_end.png",
+          "sha256": "41250bd26de12be234329a415e86f603e1e4e345049397e0d2aa5adf6f5b680f"
+        },
+        {
+          "path": "Art/Renders/conti/M1-1_end.png",
+          "sha256": "5ab789d16f0aed429e1f29426291fdafa6efdf24cb62bd39541650973963edfe"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+          "sha256": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-c39fe9d8-4dc5-4f1d-b058-df331b5d60ae.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The pack in my left hand is samgyeopsal: five long overlapping slices with alternating stripes of pink meat and white fat. The pack in my right hand is pork neck: three thick pink chunks with a white fat edge and thin wavy marbling. Both lie in white trays under clear film; the trays in the showcase behind are the same two kinds. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My left hand holds a pack of sliced pork belly and my right hand holds a pack of pork neck, side by side at chest height. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nUse Image 1's close camera: TWO large meat packs fill lower-left and lower-right, shopping cart behind them, butcher case occupies upper third. My LEFT hand and grey hoodie sleeve support the LEFT tray from below, my RIGHT hand/sleeve support RIGHT tray from below, naturally clipped near lower corners; hands do not grip cart. Left pack contains exactly FIVE overlapping long pink/white belly slices. Right contains THREE thick pork neck chunks with thin wavy white marbling. Each pack has ONE small white sticker attached flat to film at its lower/viewer-near right corner, orange block inside sticker lower-right. No loose tags over tray rim, no paper thickness or shadows under stickers. Match new label design and subdued case lighting from Image 4, not its camera.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+      "sha256": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T09:57:10.251Z",
+      "notes": []
+    },
+    {
+      "no": "M17",
+      "title": "5. M17 · M1-1m end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The showcase behind the phone holds rows of meat trays: striped samgyeopsal slices with pink meat and white fat on the left half, pork neck chunks on the right half; they are not plain red blocks. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/M1-1m_end.png",
+        "Art/Renders/conti/M1-1m_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png",
+      "beforeSha256": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_label_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M1-1m_end.png",
+          "sha256": "a1ef6f2da8c42dd562617bc79cc5001d751b0d1db1a8a11a1f29fc5af1517bcd"
+        },
+        {
+          "path": "Art/Renders/conti/M1-1m_end.png",
+          "sha256": "9e09e04f683e320e9f05f35ea005e305638a1766f17c6555191ba4dbee149040"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+          "sha256": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6bc3155f-387a-4435-9400-7a735d6339ad.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The showcase behind the phone holds rows of meat trays: striped samgyeopsal slices with pink meat and white fat on the left half, pork neck chunks on the right half; they are not plain red blocks. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. My right hand holds a smartphone at chest height, seen from my own eyes, thumb resting on the lower edge; the phone screen is a plain, evenly dark surface with nothing on it (ignore whatever is drawn on the screen in image 2; the content is added later). Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 camera: tall phone fills center foreground from y28% down past bottom edge, cart and thick red NEAR handle behind it, meat display in upper third. Right hand with grey hoodie sleeve supports phone at lower-right, thumb rests near lower edge; LEFT hand absent and no hand grips cart. Screen must be completely blank and uniformly DARK, no UI, icons, writing, bars or highlights. Behind it keep pork belly STRIPES left and marbled neck CHUNKS right, not red blocks. All visible pack labels are flat white film stickers at viewer-near right with one orange block inside lower-right, matching Image 4. No raised labels.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+      "sha256": "5be3c15e21dd36195026e6d346727419c9b19e5340e9985501e9f34b3abd3242",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:00:29.781Z",
+      "notes": []
+    },
+    {
+      "no": "M08",
+      "title": "6. M08 · M2-1 start",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/M2-1_start.png",
+        "Art/Renders/conti/M2-1_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png",
+      "beforeSha256": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M08_M2-1_start_label_b1.png",
+      "status": "generated",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-396f4935-8d6f-41d1-b791-ce6a698f9bb5.png",
+          "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nThis is Image 1's wider view with FULL butcher counter and all three hanging lamps. Counter spans x6% to96%, front base ends near y87%; only TOP rim of shopping cart is visible at bottom. Do not copy the distant hub store aisle. Keep cart far rim THIN GREY WIRE with small RED CORNER CAPS, not a thick red handle. Separate thick red NEAR handle and both closed hands in grey sleeves may only be clipped as slivers at VERY BOTTOM edge; no arms extending up into the basket. Meat trays have belly stripes LEFT and marbled neck chunks RIGHT. Every tray has ONE flat white film sticker at near right, containing small orange lower-right block. Shelf fascia price cards blank offwhite, no orange. Soft muted orange wall, pale warm grey floor, clerk seen from back.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching."
+        }
+      ],
+      "refinementPrompt": "Local correction only in the very bottom 3 percent of Image 1. The original brief requires both hands on the NEAR cart handle: add the top slivers of two closed low-poly hands with peach skin and grey hoodie cuffs, knuckles up, gripping a separate thick red near handle at the very bottom image edge. Most of each hand, cuff and red near bar is clipped below the image. The near bar is below and closer than the existing basket far rim. Do NOT recolour, thicken, move or touch the existing far rim and its two red corner caps. Preserve everything above the bottom strip pixel-for-pixel: full butcher counter, meat labels, clerk, wall, lighting, shelves, cart far wire. No extra objects or text, no change of camera or zoom, same native 16:9.",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/M2-1_start.png",
+          "sha256": "f91197b4a966e52f6e56569801209b002e27d5dcd47a100ef29abf4660ddb904"
+        },
+        {
+          "path": "Art/Renders/conti/M2-1_start.png",
+          "sha256": "85d222ef8fb31b563817b1aa83935210dc30863c43101b447c2f2e11b7c5436f"
+        },
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+          "historicalCopy": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6df7d444-62e9-4cfa-a8fd-8a615ed7e2a4.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The butcher showcase holds rows of meat trays: striped samgyeopsal slices on the left half, pork neck chunks on the right half. Every meat tray has exactly one label: a small plain off-white rectangle stuck flat on the clear film directly on top of the meat, at the corner of the tray nearest to me on the right, with one small solid orange rectangle inside its lower right. The label lies flat on the meat like a sticker: it never hovers, never stands up, casts no drop shadow and never hangs over the edge of the tray. No other stickers, stripes or bars on the film. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nThis is Image 1's wider view with FULL butcher counter and all three hanging lamps. Counter spans x6% to96%, front base ends near y87%; only TOP rim of shopping cart is visible at bottom. Do not copy the distant hub store aisle. Keep cart far rim THIN GREY WIRE with small RED CORNER CAPS, not a thick red handle. Separate thick red NEAR handle and both closed hands in grey sleeves may only be clipped as slivers at VERY BOTTOM edge; no arms extending up into the basket. Meat trays have belly stripes LEFT and marbled neck chunks RIGHT. Every tray has ONE flat white film sticker at near right, containing small orange lower-right block. Shelf fascia price cards blank offwhite, no orange. Soft muted orange wall, pale warm grey floor, clerk seen from back.\nImage 1 alone defines camera geometry and cropping. Other completed renders define style and object continuity only. Label specification takes precedence over all inconsistent labels in the references: ONE small off-white sticker per tray, physically flush with film over the meat at its viewer-near RIGHT corner, with ONE small solid orange block INSIDE the sticker's lower-right. Stickers are flat and perspective-aligned with tray surface; no floating cards or extra orange/red bars. Use highest quality largest native widescreen 16:9 output, target 2560×1440. Preserve framing without stretching.",
+      "sha256": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:07:31.618Z",
+      "notes": [
+        "하단에 요청된 양손·가까운 빨간 손잡이를 국소 보정."
+      ]
+    },
+    {
+      "no": "M37",
+      "title": "7. M37 · K2d-1 end — 상표에 주황 칸 (편집만)",
+      "prompt": "Edit image 1 only. On the meat tray lying in the shopping cart, the small white label at the tray's lower right gets one small solid orange rectangle inside its lower right corner.\nNothing else changes: the cart, the green lettuce pack, the two dark bottles, the three orange cans, both hands, the red handle, the floor, lighting and framing stay identical.\nNo text.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+      "beforeSha256": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backup": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_label_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "path": "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png",
+          "sha256": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6fae3d07-9581-406c-a69e-83d7a1e6e068.png",
+      "actualPrompt": "Edit image 1 only. On the meat tray lying in the shopping cart, the small white label at the tray's lower right gets one small solid orange rectangle inside its lower right corner.\nNothing else changes: the cart, the green lettuce pack, the two dark bottles, the three orange cans, both hands, the red handle, the floor, lighting and framing stay identical.\nNo text.\nPrecise local sticker edit only: the visible small white label is on the meat pack just ABOVE the red handle near x47%, y62%. Put the tiny solid orange block INSIDE the white label's visible lower-right corner, immediately above the handle. Do not modify the handle or move the meat pack to expose more label. Preserve all other pixels, exact existing can count and arrangement (including any partly occluded can), cat artwork, both hands, hoodie sleeves, lettuce pack, bottle labels, cart wires, floor, light and camera. Same native dimensions and widescreen framing.",
+      "sha256": "c79e6452407909d9e9190af5e795b0a57764bf7edbc8b4731606550d78e698b4",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-29T10:12:45.586Z",
+      "notes": [
+        "기존 이미지의 흰 라벨 안에 작은 주황색 사각형만 추가."
+      ]
+    }
+  ],
+  "protected": {
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C02_O-3_start.png": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+    "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+    "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png": "f7e47d2b62ec3c4944376590afdbc4d1266c05ab17fde3b79231c6150aa37dd4",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+    "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a",
+    "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png": "901dfc5bbfef71958206e4b0c7c1386b3fc22dc232fc21f41a5e7999486cc991",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+    "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png": "6de860e634c025992148b026be42494aa4b84589ea36c17f37b8dc1b6d0b9de0",
+    "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+    "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png": "609eddc212a607d3b78222a52e55382109a031f153425b1a12fc41c6dd6c3151",
+    "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+    "Art/Renders/keyframes/camp/styled/C28_T-1_start.png": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end.png": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+    "Art/Renders/keyframes/camp/styled/C30_T-2_end.png": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start.png": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png": "9a3f11a9220399c1d02f0a032b7c52dfe85516d76f98592aa66b29c5b7f9dcd6",
+    "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf",
+    "Art/Renders/keyframes/camp/styled/C35_E1-2_end.png": "a56025bc1c201df5fa46432ecef0894bd8fa94ce2aabc5d6f3d321c511491f4e",
+    "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png": "f8a9204390b2d70c727eb2985dfc3eb498ea7eecff80a363eb83663c14d6dc4b",
+    "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+    "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png": "f1720f675c7f5000dd363c42c77bc055380049d044742de0e8a9e6c40d9dead5",
+    "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+    "Art/Renders/keyframes/camp/styled/C42_E2-1b_end.png": "644003f4f03566022f0f5b1e2d8ad9dca6a775da2fa2b79d44666223747dd53e",
+    "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png": "ddd3a88ec30ddbad917dc768631b4aac5e40f04b7a6b8ba202225b965fe7303e",
+    "Art/Renders/keyframes/camp/styled/C44_E3-1_end.png": "7f503abf6a50bfad53bd8aaa2cadbf67a99b2df2ef49cbee53d497ebfa528e75",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png": "6e93ba96e0b53ca25b1e4874a6ca9aeffa351332224500e8cc34ce92a2b75795",
+    "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C49_E4-1_end.png": "77cd42aa2b4d178edf8e93f4fab7ce0d4ddc238f2ea142ba72195ee9dfabde4d",
+    "Art/Renders/keyframes/camp/styled/C50_E4-2_end.png": "cb16bfe5e3745ac4f7d23e5f730d01ef3f3710b7d803b9b1a285b95d2c3bedc2",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+    "Art/Renders/keyframes/camp/styled/C54_E5-2c_start.png": "71072f584abaab95751797418e693c19ba7c8d9f115dbb9cb52df9a7ece40fc2",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+    "Art/Renders/keyframes/camp/styled/C57_E5-2b_end.png": "38dbf2feeb7a3c2a7128f67984f2a92920f382f99f5474fe6e2fdcb832288c37",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png": "e3146273e009b953fa1caf1018eaaa43b73027836e66eb95a19963a85504d358",
+    "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031",
+    "Art/Renders/keyframes/camp/styled/C60_E6-3_end.png": "79ecfbe453f6c2d722af5831e8b16f482626b21368f2ac7b98acdc0d42ac84a5",
+    "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png": "5a14bb1acb9e89c9d3d2f8374290b77877a3b53f8255b505140273d706e791e5",
+    "Art/Renders/keyframes/camp/styled/C62_E6-1d_end.png": "9013acf50378194b03905579b5bf679ef5f040a4e905bb04afb70cccf59f2465"
+  },
+  "status": "complete",
+  "completedAt": "2026-11-29T10:18:23.183Z",
+  "verification": {
+    "outputs": 7,
+    "backups": 7,
+    "protected": 110,
+    "dependencies": 3
+  },
+  "qa": "각 이미지에서 라벨당 주황 칸 1개, 고기 종류, 화면 구도·손·폰 공백 확인. M16 선반 방향 재생성, M08 하단 손잡이 국소 보정. M37 원래 소품과 캔 무늬 유지.",
+  "subsequentAuthorizedChanges": [
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    },
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    },
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    },
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    },
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    },
+    {
+      "path": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "backup": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png",
+      "reason": "이후 사용자 승인 세부 편집으로 허브 상의 색 변경"
+    }
+  ]
+}
