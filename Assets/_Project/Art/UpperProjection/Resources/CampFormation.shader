@@ -40,6 +40,11 @@ Shader "Hidden/Capstone/CampFormation"
                 float4 pearl : TEXCOORD2;
             };
 
+            float AirKind()
+            {
+                return _Form.y==1 ? 8 : (_Form.y==0 ? 9 : (_Form.y==7 ? 15 : _Form.y+8));
+            }
+
             float2 Rotate(float2 p,float a)
             {
                 return mul(float2x2(cos(a),-sin(a),sin(a),cos(a)),p);
@@ -213,14 +218,16 @@ Shader "Hidden/Capstone/CampFormation"
                     float2((seed-.5)*.18,.06+.20*buoyant+.055*sin(phase+clock*.42)));
                 float radius = height/_Form.w*lerp(.00066,.00115,v.detail.x)*lerp(.87,1.13,seed);
                 if(_Form.y<.5 || _Form.y>6.5) radius *= 1.19+.15*saturate(surface.z*3);
-                Varying o = DotVarying(pixel+v.corner*lerp(1.25,radius,arrive)*_Form.zw,v.corner);
+                float3 response = RespondToAttention(pixel,seed,second,aspect.x,AirKind(),clock,
+                    smoothstep(.16,.87,arrive)*(1-carry));
+                Varying o = DotVarying(response.xy+v.corner*lerp(1.25,radius,arrive)*_Form.zw,v.corner);
                 float brightness = ImageDotBrightness(clock,seed,phase,v.detail.y);
                 float light = lerp(.35,.96,surface.w)*brightness*smoothstep(0,.11,surface.w)*lerp(1,.51,step(.84,seed))*saturate(.83+surface.z*1.14);
                 light *= 1-.42*arc;
                 float ink = lerp(light,.13+.20*seed,carry);
                 float airborne = .23+.21*second;
                 if (_Form.y==1) airborne *= .65+.35*HeartBeat(clock,seed);
-                o.power = lerp(airborne,ink,arrive)*smoothstep(.04,.75,elapsed);
+                o.power = response.z*lerp(airborne,ink,arrive)*smoothstep(.04,.75,elapsed);
                 o.pearl = float4(1,1,1,0);
                 return o;
             }
@@ -248,7 +255,7 @@ Shader "Hidden/Capstone/CampFormation"
                 {
                     float depth = frac(second*71.3);
                     float2 aspect = float2(_Form.w/_Form.z,1);
-                    float kind = _Form.y==1 ? 8 : (_Form.y==0 ? 9 : (_Form.y==7 ? 15 : _Form.y+8));
+                    float kind = AirKind();
                     float3 air = SculptureAir(kind,second,frac(seed*591.3),depth,t);
                     float2 look = (_ImagePointer.xy-.5)*2*_ImagePointer.z;
                     float2 target = .5+ProjectAir(air,t,look)/aspect;
@@ -261,7 +268,8 @@ Shader "Hidden/Capstone/CampFormation"
                     target += (target-.5)*(shock*.16+.06*current.z);
                     if(kind==8) target = .5+(target-.5)*(1+.34*smoothstep(4.1,6.3,t));
                     float2 pos = FlyToTarget(v,target,elapsed,arrive,spiral);
-                    Varying halo = DotVarying(pos+v.corner*(.70+depth*1.05)*_Form.zw,v.corner);
+                    float3 response = RespondToAttention(pos,seed*21.9,depth,aspect.x,kind,t,.78*arrive);
+                    Varying halo = DotVarying(response.xy+v.corner*(.70+depth*1.05)*_Form.zw,v.corner);
                     halo.pearl = float4(1,1,1,0);
                     float exposure = .22+.32*depth+.23*shock+.18*abs(current.z);
                     if(kind==8) exposure *= .75+.54*HeartBeat(t,depth);
@@ -270,7 +278,7 @@ Shader "Hidden/Capstone/CampFormation"
                         float life=frac(second+t*(.075+.013*floor(depth*5)));
                         exposure *= smoothstep(0,.12,life)*(1-smoothstep(.67,1,life));
                     }
-                    halo.power = exposure*smoothstep(0,.68,elapsed);
+                    halo.power = exposure*response.z*smoothstep(0,.68,elapsed);
                     return halo;
                 }
                 if (_ImageDots > .5) return ImageVertex(v,elapsed,arrive,spiral);
@@ -323,7 +331,9 @@ Shader "Hidden/Capstone/CampFormation"
                 float glint = smoothstep(.966,.999,seed)*smoothstep(.22,.80,v.detail.x)*arrive;
                 float radius = lerp(formingRadius,settledRadius,arrive) + glint*2.65;
                 radius *= 1 + .43 * spiral;
-                float2 uv = pixel + v.corner * radius * _Form.zw;
+                float3 response = RespondToAttention(pixel,seed,second,_Form.w/_Form.z,AirKind(),t,
+                    smoothstep(.18,.89,arrive));
+                float2 uv = response.xy + v.corner * radius * _Form.zw;
 
                 Varying o = DotVarying(uv,v.corner);
                 float warm = smoothstep(.17,.85,v.detail.x);
@@ -341,7 +351,7 @@ Shader "Hidden/Capstone/CampFormation"
                     flicker *= lerp(1,.48+.45*sin(localTime*1.47-shape.y*3.27+second*1.3),motion*.84);
                 float back = lerp(.31,1,smoothstep(-1.62,.32,shape.z));
                 float body = (.052+1.33*pow(v.detail.x,1.11))*flicker*back;
-                o.power = lerp(.30+.26*second,body,arrive) * smoothstep(.04,.75,elapsed);
+                o.power = response.z*lerp(.30+.26*second,body,arrive) * smoothstep(.04,.75,elapsed);
                 return o;
             }
 

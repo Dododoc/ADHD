@@ -14,7 +14,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     private const float InterruptAt = 14f;
     private const float GatherSeconds = 1.65f;
     private const float ShapeSeconds = 6.35f;
-    private const string OpeningThought = "고기 언제 뒤집지…\n왜 이렇게 안 익어";
+    internal const int OpeningTypeSize = 67, OpeningTypeWidth = 780;
+    internal static readonly Vector2 OpeningCenter = new(.5f,.448f);
+    internal const string OpeningThought = "고기 언제 뒤집지…\n왜 이렇게 안 익어";
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
 
     private readonly float[] thoughtTime = new float[CampThoughts.Main.Length];
@@ -32,6 +34,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Material upperScene, tailMaterial;
     private CampDotType dots;
     private CampFormation formation;
+    private CampThoughtPuzzle entryPuzzle;
     private ThoughtWeave campWeave;
     private static readonly int[] MainEm = {43,51,45,37,50,42,38};
     private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
@@ -44,8 +47,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int upperDisplay;
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
-        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow)
+        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, CampThoughtPuzzle entry)
     {
+        entryPuzzle = entry;
         gazeFlow = sharedFlow;
         resultClips = clips;
         upperDisplay = upperCamera.targetDisplay;
@@ -112,15 +116,19 @@ internal sealed partial class CampChapter : MonoBehaviour
         Mouse mouse = Mouse.current;
         cursor = MousePosition(mouse);
         bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
-        gazeFlow.Update(new Vector2(cursor.x,1-cursor.y),inside,Time.unscaledDeltaTime);
+        bool sculpture = (phase == Phase.Forming || phase == Phase.Result) && now - formationStarted > 2;
+        gazeFlow.Update(CampUV(cursor),inside,Time.unscaledDeltaTime,sculpture);
         if (upperScene != null) gazeFlow.Bind(upperScene);
         if (phase == Phase.Arrival || phase == Phase.Looking || phase == Phase.Following)
             MoveCampThoughts(now);
         switch (phase)
         {
             case Phase.Arrival:
+                if(age<CampThoughtPuzzle.ArrivalSeconds) entryPuzzle?.FollowArrival(age,cursor,inside);
                 if (age >= ArrivalSeconds)
                 {
+                    entryPuzzle?.Dispose();
+                    entryPuzzle = null;
                     selectionStarted = now;
                     ChangePhase(Phase.Looking, now);
                 }
@@ -428,10 +436,21 @@ internal sealed partial class CampChapter : MonoBehaviour
         switch (phase)
         {
             case Phase.Arrival:
-                float gather = Ease((age - .7f) / 1.64f);
                 float release = Ease((age - 4.35f) / 2f);
-                Write(OpeningThought,new(.5f,.448f),67,780,gather*(1-release),
-                    (1-gather)*.82f + release*1.55f);
+                if (entryPuzzle != null)
+                {
+                    Fill(full,new Color(0,0,0,1-Ease(age/1.72f)));
+                    if (age < CampThoughtPuzzle.ArrivalSeconds)
+                        entryPuzzle.PaintArrival(age);
+                    Write(OpeningThought,OpeningCenter,OpeningTypeSize,OpeningTypeWidth,
+                        CampThoughtPuzzle.ArrivalPrint(age)*(1-release),release*1.55f);
+                }
+                else
+                {
+                    float gather = Ease((age - .7f) / 1.64f);
+                    Write(OpeningThought,OpeningCenter,OpeningTypeSize,OpeningTypeWidth,gather*(1-release),
+                        (1-gather)*.82f + release*1.55f);
+                }
                 break;
             case Phase.Looking:
                 DrawAmbient(now);
@@ -522,6 +541,10 @@ internal sealed partial class CampChapter : MonoBehaviour
         CampDotType.Label art = dots.Get(words,size,maxWidth);
         Vector2 center = Vector2.Scale(at,Reference);
         Vector2 start = center - art.Size * .5f;
+        float settle = 1-.46f*Mathf.Clamp01(motion);
+        float buoyancy = phase==Phase.Arrival ? Ease((Time.unscaledTime-phaseStarted-1.15f)/.85f) :
+            phase==Phase.Gathering ? 1-Ease((Time.unscaledTime-phaseStarted)/GatherSeconds) : 1;
+        if (art.PaintFloating(new Rect(start,art.Size),settle,alpha,reading,transmitted,buoyancy)) return;
         GUI.color = new Color(1,1,1,alpha);
         if ((motion > .04f || reading > 0 || transmitted > .025f) && tailMaterial != null)
         {
@@ -558,6 +581,8 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void OnDisable()
     {
+        entryPuzzle?.Dispose();
+        entryPuzzle = null;
         if (resultProjection != null) Destroy(resultProjection.gameObject);
         if (upperScene != null) Destroy(upperScene);
         if (tailMaterial != null) Destroy(tailMaterial);

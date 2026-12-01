@@ -3,6 +3,62 @@
 #ifndef UPPER_SCULPTURE_SPACE
 #define UPPER_SCULPTURE_SPACE
 static const float SculptureTau = 6.2831853;
+// Shared lower-left viewport coordinates for the market camera and camp render texture.
+float4 _AttentionFocus, _AttentionOffshoot, _AttentionSweep;
+
+float3 RespondToAttention(float2 uv, float seed, float stratum, float aspect,
+                         float kind, float clock, float weight)
+{
+    if (weight < .001 || (_AttentionFocus.w + _AttentionOffshoot.z + _AttentionOffshoot.w) < .002)
+        return float3(uv,1);
+    float2 metric = float2(aspect,1);
+    float2 d = (uv-_AttentionFocus.xy)*metric;
+    float distance = length(d);
+    float2 normal = d/max(.007,distance);
+    float2 tangent = float2(-normal.y,normal.x);
+    float dwell = _AttentionFocus.z*_AttentionFocus.w;
+    float near = 1-smoothstep(.01,.25,distance);
+    float band = saturate(stratum);
+    float3 result = float3(uv,1);
+    if (near > 0)
+    {
+        float rim = distance-(.035+.13*dwell);
+        float ridge = exp2(-rim*rim*1050);
+        float angle = atan2(normal.y,normal.x+.00001);
+        float fold = .5+.5*cos(5*angle+band*1.8+clock*.41);
+        float rigid = kind==2 ? 1 : 0;
+        // Fine grains first draw in; five folds turn outwards from the denser core.
+        float gather = -distance*.44*(1-smoothstep(.17,.68,dwell));
+        float opening = (.020+.069*fold*fold)*ridge*smoothstep(.19,.84,dwell);
+        float2 shift = dwell*(normal*(gather+opening)+tangent*(.019+.027*band)*ridge);
+        shift += _AttentionSweep.xy*metric*(.093+.074*band)*_AttentionFocus.w;
+        if (kind==4 || kind==0 || kind==9 || kind==15) shift.y += .055*dwell*ridge;
+        shift = lerp(shift,float2(shift.x*.45,shift.y*.56),rigid);
+        result.xy += shift*near*weight/metric;
+        result.z += weight*near*dwell*(.83*ridge+.32*fold);
+    }
+    // A few real grains leave first. Following that call draws a larger slice
+    // of the original volume across the gap, retaining its silhouette in miniature.
+    float cohort = frac(seed*53.17+band*7.31);
+    if (cohort < .22 && (_AttentionOffshoot.z+_AttentionOffshoot.w) > .001)
+    {
+        float scouts = 1-smoothstep(.025,.039,cohort);
+        float promise = _AttentionOffshoot.z*scouts;
+        float answer = _AttentionOffshoot.w;
+        float travel = smoothstep(cohort*.84,.81+cohort*.85,max(promise,answer))*weight;
+        float2 copy = (uv-.5)*lerp(.13,.44,answer);
+        float a = seed*SculptureTau*7+clock*.86;
+        float2 knot = float2(cos(a),sin(a))*(.012+.027*band)/metric;
+        float2 end = _AttentionOffshoot.xy+lerp(knot,copy,smoothstep(.04,.86,answer));
+        float2 chord = (end-uv)*metric;
+        float2 side = float2(-chord.y,chord.x)/max(.04,length(chord));
+        float arc = 4*travel*(1-travel);
+        result.xy = lerp(result.xy,end,travel)+side*arc*(.052+.065*sin(seed*6.28+band))/metric;
+        result.z += travel*(.71+.35*scouts);
+    }
+    return result;
+}
+
 
 float HeartBeat(float t, float distanceFromCore)
 {

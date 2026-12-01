@@ -17,6 +17,12 @@ internal sealed class ThoughtAssociations
     private readonly int[] waveSource = { -1, -1 };
     private readonly float[] waveStart = new float[2];
     private int nextWave;
+    private int lastRead = -1;
+    private float lastReadAt;
+    internal int ThreadFrom { get; private set; } = -1;
+    internal int ThreadTo { get; private set; } = -1;
+    internal float ThreadStarted { get; private set; }
+
     private bool routesReady;
 
     internal ThoughtAssociations(int count)
@@ -73,6 +79,15 @@ internal sealed class ThoughtAssociations
                 travelSeconds[a,b]=Mathf.Min(travelSeconds[a,b],travelSeconds[a,via]+travelSeconds[via,b]);
             routesReady=true;
         }
+        float now = Time.unscaledTime;
+        if (lastRead >= 0 && lastRead != source && now - lastReadAt < 5.5f)
+        {
+            ThreadFrom = lastRead;
+            ThreadTo = source;
+            ThreadStarted = now;
+        }
+        lastRead = source;
+        lastReadAt = now;
         waveSource[nextWave]=source;
         waveStart[nextWave]=Time.unscaledTime;
         nextWave=1-nextWave;
@@ -116,6 +131,7 @@ internal sealed class ThoughtAssociations
         if (focus >= 0)
         {
             focusTime += dt;
+            if (lastRead == focus) lastReadAt = Time.unscaledTime;
             if (!sentPulse && focusTime >= .28f)
             {
                 field?.Pulse(Position(focus), .34f*emission);

@@ -8,18 +8,47 @@ internal sealed class CampDotType
         public Texture2D Texture;
         public Vector2 Size;
         public List<Vector3> Points;
+        internal Mesh Grains;
+        internal Material Ink;
+        internal float Phase;
+
+        internal bool PaintFloating(Rect image,float assembly,float opacity,float focus,float signal,float motion=1)
+        {
+            if (Grains==null || Ink==null) return false;
+            Vector2 scale=image.size/Size;
+            var transform=GUI.matrix*Matrix4x4.TRS(image.center,Quaternion.identity,new Vector3(scale.x,-scale.y,1));
+            Ink.SetVector("_Ink",new Vector4(assembly,opacity,focus,signal));
+            Ink.SetVector("_Rhythm",new Vector4(Time.unscaledTime,Phase,motion,0));
+            GL.PushMatrix();
+            try
+            {
+                GL.LoadPixelMatrix(0,Screen.width,Screen.height,0);
+                if (!Ink.SetPass(0)) return false;
+                Graphics.DrawMeshNow(Grains,transform);
+            }
+            finally { GL.PopMatrix(); }
+            return true;
+        }
     }
 
     private readonly MarketLettering lettering;
     private readonly Dictionary<(string, int, int), Label> labels = new();
     private const float SampleScale = 2f;
     private readonly bool paper;
+    private readonly Material floatingInk;
+    private static readonly Vector2[] Corners={ new(-1,-1),new(1,-1),new(1,1),new(-1,1) };
 
     internal CampDotType(MarketLettering lettering, string alphabet, bool paper = false)
     {
         this.lettering = lettering;
         this.paper = paper;
         lettering.Cache(alphabet);
+        if (!paper)
+        {
+            var shader=Resources.Load<Shader>("CampBuoyantType");
+            if (shader!=null && shader.isSupported)
+                floatingInk=new Material(shader){hideFlags=HideFlags.DontSave};
+        }
     }
 
     internal Label Get(string words, int em, int maxWidth)
@@ -28,7 +57,8 @@ internal sealed class CampDotType
         if (labels.TryGetValue(key,out Label art)) return art;
 
         var points = new List<Vector3>();
-        lettering.Typeset(points,words,Vector2.zero,em,maxWidth - 8);
+        var frames = floatingInk!=null ? new List<Vector4>() : null;
+        lettering.Typeset(points,words,Vector2.zero,em,maxWidth-8,tagWords:frames!=null,frames:frames);
         Vector2 extent = Vector2.one * 4;
         foreach (Vector3 p in points)
         {
@@ -76,13 +106,61 @@ internal sealed class CampDotType
         texture.SetPixels32(pixels);
         texture.Apply(paper,true);
         art = new Label { Texture = texture, Size = new Vector2(width,height) / SampleScale, Points = points };
+        if (frames!=null && points.Count>0)
+        {
+            int hash=17;
+            foreach(char c in words) hash=unchecked(hash*31+c);
+            art.Phase=(hash & 65535)*(.000096f);
+            art.Ink=floatingInk;
+            art.Grains=BuildGrains(points,frames,hash);
+        }
         labels.Add(key,art);
         return art;
     }
 
+    private static Mesh BuildGrains(List<Vector3> points,List<Vector4> frames,int seed)
+    {
+        var random=new System.Random(seed);
+        int count=points.Count*4;
+        var vertices=new Vector3[count];
+        var corners=new Vector2[count];
+        var glyphFrames=new Vector4[count];
+        var noise=new Vector2[count];
+        var triangles=new int[points.Count*6];
+        for(int i=0;i<points.Count;i++)
+        {
+            var at=points[i];
+            var grain=new Vector2((float)random.NextDouble(),(float)random.NextDouble());
+            int first=i*4, index=i*6;
+            for(int j=0;j<4;j++)
+            {
+                vertices[first+j]=at;
+                corners[first+j]=Corners[j];
+                glyphFrames[first+j]=frames[i];
+                noise[first+j]=grain;
+            }
+            triangles[index]=first; triangles[index+1]=first+1; triangles[index+2]=first+2;
+            triangles[index+3]=first; triangles[index+4]=first+2; triangles[index+5]=first+3;
+            // Sculpture and connecting-thread callers use flat positions in the original layout.
+            points[i]=new Vector3(at.x,at.y,0);
+        }
+        var mesh=new Mesh {name="Camp thought grains",hideFlags=HideFlags.DontSave};
+        if(count>65535) mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+        mesh.vertices=vertices; mesh.uv=corners;
+        mesh.SetUVs(1,glyphFrames); mesh.SetUVs(2,noise);
+        mesh.SetIndices(triangles,MeshTopology.Triangles,0);
+        mesh.UploadMeshData(true);
+        return mesh;
+    }
+
     internal void Dispose()
     {
-        foreach (Label art in labels.Values) Object.Destroy(art.Texture);
+        foreach (Label art in labels.Values)
+        {
+            Object.Destroy(art.Texture);
+            if (art.Grains!=null) Object.Destroy(art.Grains);
+        }
+        if (floatingInk!=null) Object.Destroy(floatingInk);
         labels.Clear();
     }
 }

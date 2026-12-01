@@ -218,8 +218,9 @@ internal sealed class ThoughtFringe
             Rect image = new(pixel-size*.5f,size);
             if (paper) image = Centered(pixel,labels[i].Size*new Vector2(1.3f,2.1f));
 
-            PaintInk(dotMaterial, image, labels[i].Texture, new Vector4(assembly,age,i*17.3f,progress),
-                i == selected ? selectedOpacity : 1);
+            float opacity=i==selected ? selectedOpacity : 1;
+            if (!labels[i].PaintFloating(image,assembly,opacity,progress,0,i==selected ? selectedOpacity : 1))
+                PaintInk(dotMaterial,image,labels[i].Texture,new Vector4(assembly,age,i*17.3f,progress),opacity);
             PaintGrains(arrive, center, i, i == selected ? 0 : leave,paper);
             if (progress > 0 && fade > .99f)
                 PaintReading(box,progress,paper);

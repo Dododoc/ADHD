@@ -30,7 +30,18 @@ internal sealed class UpperProjectionFlowField : System.IDisposable
     private float dwellTime;
     private bool wasInside;
 
-    internal void Update(Vector2 pointerUV, bool inside, float dt)
+    private static readonly int FocusId = Shader.PropertyToID("_AttentionFocus");
+    private static readonly int OffshootId = Shader.PropertyToID("_AttentionOffshoot");
+    private static readonly int SweepId = Shader.PropertyToID("_AttentionSweep");
+    private Vector2 focusPosition, offshoot, sweep;
+    private float bloom, presence, invitation, following, unattended;
+    private bool invited, followed, wasSculpture;
+
+    // xy is bottom-origin viewport space. Charge persists briefly when the eye leaves.
+    internal Vector4 Focus => new(focusPosition.x, focusPosition.y, bloom, presence);
+    private Vector4 Offshoot => new(offshoot.x, offshoot.y, invitation, following);
+
+    internal void Update(Vector2 pointerUV, bool inside, float dt, bool sculpture = false)
     {
         dt = Mathf.Clamp(dt, 0f, .1f);
         if (dt <= 0f) return;
@@ -59,6 +70,7 @@ internal sealed class UpperProjectionFlowField : System.IDisposable
             else dwellTime += dt;
             lastPointer = pointerUV;
         }
+        UpdateAttention(pointerUV, inside, sculpture, dt);
         wasInside = inside;
         accumulator = Mathf.Min(accumulator + dt, StepTime * 3f);
         int steps = Mathf.FloorToInt(accumulator / StepTime);
@@ -72,6 +84,56 @@ internal sealed class UpperProjectionFlowField : System.IDisposable
         }
         accumulator -= StepTime * steps;
         Upload();
+    }
+
+    private void UpdateAttention(Vector2 eye, bool inside, bool sculpture, float dt)
+    {
+        presence = Mathf.MoveTowards(presence, inside ? 1 : 0, dt * (inside ? 6 : 1.8f));
+        float charge = inside ? Mathf.SmoothStep(0, 1, (dwellTime - .15f) / 1.15f) : 0;
+        if (inside)
+        {
+            if (!wasInside || bloom < .025f) focusPosition = eye;
+            else focusPosition = Vector2.Lerp(focusPosition, eye, 1 - Mathf.Exp(-dt * 6));
+        }
+        bloom = Mathf.Lerp(bloom, charge, 1 - Mathf.Exp(-dt * (charge > bloom ? 5 : 3)));
+        Vector2 gesture = inside ? Vector2.ClampMagnitude(pointerVelocity, 1) : Vector2.zero;
+        sweep = Vector2.Lerp(sweep, gesture, 1 - Mathf.Exp(-dt * (inside ? 8 : 2)));
+
+        if (!sculpture || !wasSculpture)
+        {
+            invited = followed = false;
+            invitation = following = unattended = 0;
+        }
+        wasSculpture = sculpture;
+        if (!sculpture) return;
+
+        // The main volume occupies the middle of the artwork. A small flock calls
+        // from the opposite bank, then waits for the viewer to actually follow it.
+        bool atBody = inside && ((eye.x - .5f) * (eye.x - .5f) / .068f +
+                                 (eye.y - .5f) * (eye.y - .5f) / .145f < 1);
+        if (!invited && invitation < .015f && following < .015f && atBody && charge > .68f)
+        {
+            offshoot = new Vector2(eye.x <= .53f ? .78f : .22f,
+                Mathf.Clamp(.65f - (eye.y - .5f) * .46f, .36f, .74f));
+            invited = true;
+        }
+        Vector2 gap = eye - offshoot;
+        gap.x *= Aspect;
+        bool atBud = invited && inside && gap.sqrMagnitude < .024f;
+        if (atBud && invitation > .3f && !followed)
+        {
+            followed = true;
+            Pulse(offshoot, .72f);
+        }
+        if (followed && atBody && !atBud && charge > .28f)
+        {
+            invited = followed = false;
+            Pulse(eye, -.48f);
+        }
+        unattended = inside && (atBody || atBud) ? 0 : unattended + dt;
+        if (unattended > 2.8f) invited = followed = false;
+        invitation = Mathf.MoveTowards(invitation, invited ? 1 : 0, dt * (invited ? .85f : .72f));
+        following = Mathf.MoveTowards(following, followed ? 1 : 0, dt * (followed ? .74f : .56f));
     }
 
     // A thought settling or splitting launches an outward pressure wave.
@@ -97,12 +159,18 @@ internal sealed class UpperProjectionFlowField : System.IDisposable
 
     internal void Bind(MaterialPropertyBlock block)
     {
+        block.SetVector(FocusId, Focus);
+        block.SetVector(OffshootId, Offshoot);
+        block.SetVector(SweepId, sweep);
         block.SetFloat(ReadyId, texture ? 1f : 0f);
         if (texture) block.SetTexture(TextureId, texture);
     }
 
     internal void Bind(Material material)
     {
+        material.SetVector(FocusId, Focus);
+        material.SetVector(OffshootId, Offshoot);
+        material.SetVector(SweepId, sweep);
         material.SetFloat(ReadyId, texture ? 1f : 0f);
         if (texture) material.SetTexture(TextureId, texture);
     }
@@ -237,6 +305,8 @@ internal sealed class UpperProjectionFlowField : System.IDisposable
         System.Array.Clear(cells, 0, Count);
         System.Array.Clear(previousPressure, 0, Count);
         age = accumulator = dwellTime = 0f;
-        wasInside = false;
+        bloom = presence = invitation = following = unattended = 0;
+        sweep = Vector2.zero;
+        invited = followed = wasSculpture = wasInside = false;
     }
 }

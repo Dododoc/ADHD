@@ -121,9 +121,11 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         yield return Play(WithReturn(Items(tail["clips"]).Except(approach).ToList(),(string)initial["return"])
             .Concat(Sequence("to_checkout")).Concat(Items(market["cart"])).Concat(Sequence("to_camp")).ToList());
 
+        Phase="mart/puzzle";
+        art.CompanionCampAllowed=true;
+        while(camp==null) yield return null;
         Phase="camp/choose";lower.ClearLand();
         lower.Hold((string)data["camp"]["hub"]);lower.SetDim(true);
-        art.CompanionCampAllowed=true;
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;

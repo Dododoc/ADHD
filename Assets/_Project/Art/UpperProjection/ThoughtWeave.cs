@@ -127,6 +127,7 @@ internal sealed class ThoughtWeave : System.IDisposable
             float r=Mathf.SmoothStep(0,1,Mathf.Clamp01((release-.13f*(i%4))/.61f));
             hubs[i]=Vector2.Lerp(hubs[i],sink+new Vector2(Mathf.Sin(i*2.4f)*80,-60-(i%4)*22),r);
         }
+        DrawReadThread(time,release);
         foreach(var e in edges) DrawEdge(e.x,e.y,time,release,1);
         foreach(var e in bridges)
         {
@@ -194,6 +195,51 @@ internal sealed class ThoughtWeave : System.IDisposable
         try{RenderTexture.active=Surface;GL.Clear(false,true,Color.black);
             if(material.SetPass(0)) Graphics.DrawMeshNow(mesh,Matrix4x4.identity);}
         finally{RenderTexture.active=prior;}
+    }
+
+    // A reader can sew two unrelated sentences together. Keep the winding of
+    // their recent stroke as the thread grows, then let its strands drift apart.
+    float recordedThread = -1;
+    Vector2 threadBend;
+    void DrawReadThread(float time,float release)
+    {
+        int a=graph.ThreadFrom, b=graph.ThreadTo;
+        float age=time-graph.ThreadStarted;
+        if (a<0 || b<0 || age>4.2f) return;
+        Vector2 start=hubs[a], chord=hubs[b]-start;
+        Vector2 normal=new Vector2(-chord.y,chord.x).normalized;
+        if (recordedThread != graph.ThreadStarted)
+        {
+            recordedThread=graph.ThreadStarted;
+            float furthest=0;
+            for (int i=0;i<trace.Length;i++)
+            {
+                if (!joined[i] || time-stamped[i]>1.5f) continue;
+                float u=Vector2.Dot(trace[i]-start,chord)/Mathf.Max(1,chord.sqrMagnitude);
+                if (u<.10f || u>.90f) continue;
+                float deviation=Vector2.Dot(trace[i]-start,normal);
+                if (Mathf.Abs(deviation)>Mathf.Abs(furthest)) furthest=deviation;
+            }
+            threadBend=normal*(Mathf.Clamp(furthest,-145,145)+27*Mathf.Sin(a*2.4f+b));
+        }
+        float front=Mathf.SmoothStep(0,1,age/.76f);
+        float ink=(1-Mathf.SmoothStep(0,1,(age-1.35f)/2.85f))*(1-release);
+        for (int strand=0;strand<3;strand++)
+        {
+            Vector2 prev=start;
+            for (int k=1;k<=32;k++)
+            {
+                float u=front*k/32f, arch=4*u*(1-u);
+                float phase=u*8.7f+age*1.6f+strand*1.8f;
+                Vector2 point=start+chord*u+arch*(threadBend
+                    +normal*(strand-1)*(5+age*4)*Mathf.Sin(phase)
+                    +Vector2.Lerp(currents[a],currents[b],u)*.34f);
+                if (strand==1 || k%5!=0) Segment(prev,point,.98f,ink*(strand==1?.61f:.31f));
+                if (k==32 || Mathf.Repeat(u-age*.37f+strand*.23f,1)<.045f)
+                    Dot(point,k==32?2.15f:1.45f,ink*.92f);
+                prev=point;
+            }
+        }
     }
 
     void DrawEdge(int a,int b,float time,float release,float envelope)
