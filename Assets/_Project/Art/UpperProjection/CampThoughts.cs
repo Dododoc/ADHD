@@ -25,11 +25,11 @@ internal static class CampThoughts
         new("아, 오늘 웹툰 못 봤는데\n오늘 무슨 요일이더라?", Image.Phone, 3, 8, 9, 13),
         new("노래 좀 들을까?", Image.Music, 7, 8, 12, 16),
         new("테이블 세팅해 놓으니까\n캠핑 기분 나네", Image.Table, 2, 6, 14, 17),
-        new("인생 힘들다", Image.Solitude, 4, 9, 12, 15)
+        new("후… 하루하루\n쉽지 않네", Image.Solitude, 3, 4, 9, 12, 15)
     };
 
     internal static readonly string[] Tail = {
-        "따뜻하다. 얼굴 탈 것 같기도 하고?",
+        "저 불에 고기 구우면\n바로 익겠는데",
         "장작 저거 직접 하신 건가…?\n내가 도끼질하는 상상",
         "우리 가족도 나중에\n가족끼리 또 놀러 갈 수 있을까?",
         "벌써 날짜가…\n이제 졸업도 얼마 안 남았구나",
@@ -48,6 +48,12 @@ internal static class CampThoughts
         "스피커가 어디 있지?",
         "민수 뭐 찾는 것 같은데 저건가?\n내가 갖다 줘야겠다"
     };
+
+    internal const string Graduation = "졸업도 이제\n얼마 안 남았네";
+
+    internal static string TailWords(int main, int tail) =>
+        tail == 3 && (Main[main].Motif == Image.Smoke || Main[main].Motif == Image.Solitude)
+            ? Graduation : Tail[tail];
 
     // C1–C6 contain only the video routes. The main thought supplies the sculpture.
     internal static readonly int[][] VideoGroups = {

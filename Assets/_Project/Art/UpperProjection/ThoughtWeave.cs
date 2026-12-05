@@ -8,6 +8,9 @@ internal sealed class ThoughtWeave : System.IDisposable
     static readonly Vector2 Canvas = new(1600,900);
     static readonly string[] Market = {"숯불","목록","블록","봉투","한 입","진동","사진","텐트","음악","통로","바깥","계산대","아이","기억"};
     static readonly string[] Camp = {"가족","불씨","연기","내일","음악","식탁","밤"};
+    static readonly string[] MarketWords = {"삼겹살","장바구니","장난감","보냉백","냄새","단톡","주차장","마시멜로","노래","사람","바람","계산","웃음소리","캠핑"};
+    static readonly string[] CampWords = {"웃음소리","장작","별자리","웹툰","스피커","캠핑","졸업"};
+    readonly Vector2 tileSize;
     readonly List<Vector3> vertices = new(18000);
     readonly List<Color32> colors = new(18000);
     readonly List<Vector2> uvs = new(18000);
@@ -52,13 +55,17 @@ internal sealed class ThoughtWeave : System.IDisposable
                         }
             }
         const int tile=128, h=48;
-        int width=tile*4, height=h*4;
+        var satelliteWords=camp ? CampWords : MarketWords;
+        int rows=(words.Length*2+3)/4;
+        int width=tile*4, height=h*rows;
+        tileSize=new Vector2(.25f,1f/rows);
         var pixels=new byte[width*height];
-        font.Cache(string.Concat(words));
-        for (int i=0;i<words.Length;i++)
+        font.Cache(string.Concat(words)+string.Concat(satelliteWords));
+        for (int i=0;i<words.Length*2;i++)
         {
             int offset=(i%4)*tile+(i/4)*h*width;
-            font.Typeset(null,words[i],Vector2.zero,32,116,0,(c,x,y,size)=>
+            var word=i<words.Length ? words[i] : satelliteWords[i-words.Length];
+            font.Typeset(null,word,Vector2.zero,32,116,0,(c,x,y,size)=>
                 font.StampGlyph(pixels,offset,width,tile,h,new Rect(-64,-24,128,48),c,x,y,size));
         }
         pixels[pixels.Length-1]=255;
@@ -68,6 +75,7 @@ internal sealed class ThoughtWeave : System.IDisposable
         material=new Material(Resources.Load<Shader>("ThoughtWeave")){hideFlags=HideFlags.DontSave};
         material.mainTexture=atlas;
         mesh=new Mesh{name="생각을 잇는 실",hideFlags=HideFlags.DontSave};
+        mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
         mesh.MarkDynamic();
         Surface=new RenderTexture(1600,900,0,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear)
             {filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.DontSave};
@@ -119,6 +127,7 @@ internal sealed class ThoughtWeave : System.IDisposable
             float r=Mathf.SmoothStep(0,1,Mathf.Clamp01((release-.13f*(i%4))/.61f));
             hubs[i]=Vector2.Lerp(hubs[i],sink+new Vector2(Mathf.Sin(i*2.4f)*80,-60-(i%4)*22),r);
         }
+        DrawReadThread(time,release);
         foreach(var e in edges) DrawEdge(e.x,e.y,time,release,1);
         foreach(var e in bridges)
         {
@@ -155,6 +164,25 @@ internal sealed class ThoughtWeave : System.IDisposable
             if(n==0 || !joined[i] || age>2.6f) continue;
             float weight=Mathf.Pow(1-age/2.6f,2);
             Vector2 curl=new(Mathf.Sin(i*.7f+age),Mathf.Cos(i*.44f+age));
+            // An afterimage splits towards a nearby thought and loosens as the eye moves on.
+            if ((i%3)==0)
+            {
+                int nearest=0;
+                for (int h=1;h<hubs.Length;h++)
+                    if ((hubs[h]-trace[i]).sqrMagnitude<(hubs[nearest]-trace[i]).sqrMagnitude) nearest=h;
+                Vector2 to=hubs[nearest]-trace[i];
+                float proximity=Mathf.Clamp01(1-to.magnitude/260f);
+                Vector2 direction=new Vector2(-to.y,to.x).normalized;
+                Vector2 foot=trace[i]+curl*age*6;
+                for(int k=1;k<=12 && proximity>.03f;k++)
+                {
+                    float u=k/12f, arch=4*u*(1-u);
+                    Vector2 tip=trace[i]+to*u+direction*arch*(17*Mathf.Sin(i+time*.56f+u*4)+age*6);
+                    Segment(foot,tip,.85f,proximity*weight*(.36f-.21f*u));
+                    if(k==8) Dot(tip,1.25f,weight*proximity*.58f);
+                    foot=tip;
+                }
+            }
             Segment(trace[j]+curl*(age*6),trace[i]+curl*(age*6.4f),.85f,.48f*weight);
             Dot(trace[i]+curl*(age*10),1.35f,.62f*weight);
         }
@@ -169,6 +197,51 @@ internal sealed class ThoughtWeave : System.IDisposable
         finally{RenderTexture.active=prior;}
     }
 
+    // A reader can sew two unrelated sentences together. Keep the winding of
+    // their recent stroke as the thread grows, then let its strands drift apart.
+    float recordedThread = -1;
+    Vector2 threadBend;
+    void DrawReadThread(float time,float release)
+    {
+        int a=graph.ThreadFrom, b=graph.ThreadTo;
+        float age=time-graph.ThreadStarted;
+        if (a<0 || b<0 || age>4.2f) return;
+        Vector2 start=hubs[a], chord=hubs[b]-start;
+        Vector2 normal=new Vector2(-chord.y,chord.x).normalized;
+        if (recordedThread != graph.ThreadStarted)
+        {
+            recordedThread=graph.ThreadStarted;
+            float furthest=0;
+            for (int i=0;i<trace.Length;i++)
+            {
+                if (!joined[i] || time-stamped[i]>1.5f) continue;
+                float u=Vector2.Dot(trace[i]-start,chord)/Mathf.Max(1,chord.sqrMagnitude);
+                if (u<.10f || u>.90f) continue;
+                float deviation=Vector2.Dot(trace[i]-start,normal);
+                if (Mathf.Abs(deviation)>Mathf.Abs(furthest)) furthest=deviation;
+            }
+            threadBend=normal*(Mathf.Clamp(furthest,-145,145)+27*Mathf.Sin(a*2.4f+b));
+        }
+        float front=Mathf.SmoothStep(0,1,age/.76f);
+        float ink=(1-Mathf.SmoothStep(0,1,(age-1.35f)/2.85f))*(1-release);
+        for (int strand=0;strand<3;strand++)
+        {
+            Vector2 prev=start;
+            for (int k=1;k<=32;k++)
+            {
+                float u=front*k/32f, arch=4*u*(1-u);
+                float phase=u*8.7f+age*1.6f+strand*1.8f;
+                Vector2 point=start+chord*u+arch*(threadBend
+                    +normal*(strand-1)*(5+age*4)*Mathf.Sin(phase)
+                    +Vector2.Lerp(currents[a],currents[b],u)*.34f);
+                if (strand==1 || k%5!=0) Segment(prev,point,.98f,ink*(strand==1?.61f:.31f));
+                if (k==32 || Mathf.Repeat(u-age*.37f+strand*.23f,1)<.045f)
+                    Dot(point,k==32?2.15f:1.45f,ink*.92f);
+                prev=point;
+            }
+        }
+    }
+
     void DrawEdge(int a,int b,float time,float release,float envelope)
     {
         Vector2 start=hubs[a], end=hubs[b], chord=end-start;
@@ -177,6 +250,7 @@ internal sealed class ThoughtWeave : System.IDisposable
         float excited=Mathf.Max(activity[a],activity[b]);
         float cycle=.5f+.5f*Mathf.Sin(time*(.12f+.023f*(id%6))+id);
         float energy=(.05f+.23f*cycle+.43f*excited)*envelope;
+        float front=graph.WaveFront(a,b,0,time), echo=graph.WaveFront(a,b,1,time);
         int strands=id%4==0?5:2;
         for(int strand=0;strand<strands;strand++)
         {
@@ -187,11 +261,28 @@ internal sealed class ThoughtWeave : System.IDisposable
                 float wave=Mathf.Sin(u*(3.3f+id%4)+id+time*.31f);
                 float weave=Mathf.Sin(u*11+strand*.7f+id+time*.47f);
                 float spread=(strand-(strands-1)*.5f)*(5+14*cycle);
-                float bow=arch*(wave*(22+id%73)+spread*weave);
+                float separation=Mathf.Min(Mathf.Abs(front-u),Mathf.Abs(echo-u));
+                float leading=Mathf.Clamp01(1-separation*7.4f);
+                leading*=leading;
+                float bow=arch*(wave*(22+id%73)+spread*weave+leading*(12+strand*3));
                 Vector2 pt=start+chord*u+normal*bow+Vector2.Lerp(currents[a],currents[b],u)*arch*.69f;
                 float parcel=Mathf.Repeat(u-time*(.09f+.012f*(id%5))+strand*.11f+id*.13f,1);
                 float pulse=Mathf.Clamp01(1-Mathf.Abs(parcel-.5f)*15);
                 float ink=energy*(strand==0?1:.46f)*(.65f+.35f*wave*wave);
+                ink+=leading*envelope*(.64f-.08f*strand);
+                // The mid-distance words sit on separate folds of a live connection.
+                // A passing pulse pulls the upper fragment across the lower one.
+                if(strand==0 && k==14+id%10 && id%3==1)
+                {
+                    Vector2 foot=pt+normal*(8+11*cycle+leading*12);
+                    Vector2 span=new Vector2(64,24)*(.65f+.31f*cycle);
+                    Word(foot,span,hubs.Length+(id%2==0?a:b),
+                        (.20f+.33f*excited+.32f*leading)*envelope*(1-release));
+                    Vector2 shard=foot+normal*(14+9*cycle);
+                    Segment(pt,shard,.79f,ink*.68f);
+                    Segment(shard,shard+chord.normalized*12,.83f,ink*.78f);
+                }
+                if(leading>.48f) Dot(pt+normal*leading*strand,1.28f,ink);
                 if(release<.01f || Mathf.Repeat(k*.382f+id*.29f,1)>release*.95f)
                     Segment(prev,pt,.76f+excited*.43f,ink);
                 if(parcel<.065f || (strand==0 && k%8==0))
@@ -253,6 +344,25 @@ internal sealed class ThoughtWeave : System.IDisposable
                 Dot(prev,1.05f,amplitude*.62f);
             }
         }
+        // Parallax separates a few fragments of the association from the legible sentence.
+        if (i%3==0)
+        {
+            for(int layer=0;layer<3;layer++)
+            {
+                float d=.48f+.24f*layer;
+                Vector2 basePoint=center+axis*(reach*(1.16f+.47f*layer))
+                    +side*(23*Mathf.Sin(i+layer*2.1f+time*.24f))+currents[i]*(.42f*d);
+                Vector2 along=axis*(9+layer*8), across=side*(3+2*layer);
+                float ink=(.18f+.38f*signal)*d*(1-release);
+                Segment(basePoint,basePoint+along,.95f,ink);
+                Segment(basePoint+along,basePoint+along+across,.85f,ink*.81f);
+                Dot(basePoint-across,1.05f,ink);
+                int peer=graph.Neighbour(i);
+                Vector2 sz=new Vector2(47,17)*d;
+                Vector2 at=basePoint+across+new Vector2(2,1);
+                Word(at,sz,layer==1 ? hubs.Length+peer : peer,ink);
+            }
+        }
         Vector2 satellite=center+axis*(reach+14);
         if(i%4==1)
         {
@@ -264,9 +374,13 @@ internal sealed class ThoughtWeave : System.IDisposable
         }
         Vector2 label=satellite+new Vector2(7,9);
         Vector2 span=new Vector2(62,23)*depth;
-        Vector2 uv=new Vector2(i%4,i/4)*.25f;
-        Quad(label,label+new Vector2(span.x,0),label+span,label+new Vector2(0,span.y),
-            uv,uv+Vector2.one*.25f,(.36f+.35f*signal)*(1-release));
+        Word(label,span,i,(.36f+.35f*signal)*(1-release));
+    }
+
+    void Word(Vector2 at,Vector2 size,int tile,float ink)
+    {
+        Vector2 uv=Vector2.Scale(new Vector2(tile%4,tile/4),tileSize);
+        Quad(at,at+new Vector2(size.x,0),at+size,at+new Vector2(0,size.y),uv,uv+tileSize,ink);
     }
 
     void Dot(Vector2 p,float r,float light)

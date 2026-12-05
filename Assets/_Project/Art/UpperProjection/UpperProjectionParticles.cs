@@ -57,10 +57,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private static readonly Vector4 RelatedColor = Vector4.one;
     private static readonly Vector2[] Corners = { new(-1, -1), new(1, -1), new(1, 1), new(-1, 1) };
     private static readonly RectInt[] Regions = { new(163,850,354,153), new(990,955,290,114), new(725,662,270,170), new(1520,760,260,123), new(183,441,245,122), new(1170,439,240,115), new(552,166,387,131), new(1471,138,378,154) };
-    private enum Stage { Main, InkSpreading, Bursting, Forming, HoldingObject, ReturningObject, ReturningWords, InkReceding, RestoringMain }
+    private enum Stage { Main, InkSpreading, Bursting, Forming, HoldingObject, CampPuzzle, RestoringMain }
     private Stage stage;
     private MarketLettering lettering;
-    private CampDotType tailLettering;
     private float marketInterruption;
     private const float MarketWashAt = 6.72f;
     private const int MarketStarCount = 1000;
@@ -71,9 +70,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float starCharge, starBurstStart = -1f;
     private int starGazeGroup = -1;
     private readonly Vector4[] wordBursts = new Vector4[BranchCount + 6];
-    private const float ReturnObjectSeconds = 4.4f;
-    private const float ReturnWordsSeconds = 3.1f;
-    private const float ReverseWashSeconds = 4.6f;
+    private CampThoughtPuzzle campPuzzle;
     private Vector2 cursorPosition, cursorVelocity;
     private bool cursorWasInside;
     private float cursorVisibility;
@@ -98,7 +95,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float inkStart = -1f;
     private float stageStart;
     private float dwellStart = -1f;
-    private const string OpeningHint = "글자 위에서 잠시 머물거나 눌러 보세요";
     private float marketEventAge;
     private int dwellWord = -1;
     private int lastWord = -1;
@@ -130,7 +126,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (Application.isPlaying && lettering == null)
         {
             lettering = new MarketLettering(GetComponent<MarketThoughtChat>());
-            tailLettering = new CampDotType(lettering, OpeningHint, true);
         }
         ResetSequence();
         Build();
@@ -138,6 +133,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void OnDisable()
     {
+        campPuzzle?.Dispose();
+        campPuzzle = null;
         if (campChapter != null)
         {
             campChapter.enabled = false;
@@ -146,12 +143,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             meshRenderer.enabled = true;
         }
 
-        if (lettering?.OpeningFloor != null)
-            Destroy(lettering.OpeningFloor);
         if (marketResult != null) Destroy(marketResult.gameObject);
         marketResult = null;
-        tailLettering?.Dispose();
-        tailLettering = null;
         lettering?.Dispose();
         lettering = null;
         gazeFlow.Dispose();
@@ -164,9 +157,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         stage = Stage.Main;
         inkStart = -1f;
         openingHold = 0f;
-        openingResponse = 0f;
+        openingRoute = -1;
         openingActivatedAt = -1f;
         openingArmed = false;
+        openingPointer = new Vector2(-1,-1);
         openingWaiting = false;
         dwellStart = -1f;
         dwellWord = -1;
@@ -183,9 +177,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         phoneCueStart = -1f;
     }
 
+    private OpeningLandscape openingLandscape;
     private ThoughtWeave marketWeave;
     private void ReleaseMeshes()
     {
+        openingLandscape?.Dispose();
+        openingLandscape = null;
         marketWeave?.Dispose();
         marketWeave = null;
         if (meshFilter != null)
@@ -300,7 +297,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         mainPointCount = allGlyphs.Count;
         mainMesh = CreateMesh(allGlyphs, null, 29, lettering: lettering);
         if (lettering != null)
-            openingDustMesh = CreateMesh(allGlyphs, null, 61, lettering: lettering, openingDust: true);
+        {
+            openingLandscape = new OpeningLandscape();
+            openingDustMesh = CreateMesh(allGlyphs, null, 61, lettering: lettering, openingSources: openingLandscape.SurfaceGrains);
+        }
         meshFilter = GetComponent<MeshFilter>();
         meshRenderer = GetComponent<MeshRenderer>();
         meshFilter.sharedMesh = mainMesh;
@@ -308,15 +308,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties = new MaterialPropertyBlock();
         if (lettering != null)
             properties.SetTexture("_WordMasks",lettering.WordMasks);
-        properties.SetFloat("_OpeningHorizon",OpeningHorizon);
         properties.SetTexture(MaskProperty, textMask);
         properties.SetTexture(RuneProperty, runeAtlas);
-        if (lettering?.OpeningFloor != null)
-        {
-            properties.SetTexture("_OpeningFloor", lettering.OpeningFloor);
-            Vector2 layout = lettering.OpeningFloorLayout;
-            properties.SetVector("_OpeningFloorLayout", new Vector4(layout.x, layout.y, 0, 0));
-        }
         Texture2D intrusions = Resources.Load<Texture2D>("UpperProjectionIntrusions");
         if (lettering != null) intrusions = lettering.Events;
         if (intrusions != null) properties.SetTexture("_IntrusionAtlas", intrusions);
@@ -455,22 +448,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void SetCascade(float time, bool active)
         => properties.SetVector("_WordCascade", new Vector4(starBurstCenter.x, starBurstCenter.y, time, active ? 1f : 0f));
 
-    private void OnGUI()
-    {
-        if (Event.current.type != EventType.Repaint || !Application.isPlaying || campChapter != null ||
-            projectionCamera == null || properties == null ||
-            stage != Stage.Main || !openingWaiting || tailLettering == null) return;
-        Matrix4x4 previous = GUI.matrix;
-        Rect viewport = projectionCamera.pixelRect;
-        float originY = Screen.height - viewport.yMax;
-        var origin = new Vector3(viewport.x, originY, 0);
-        var scale = new Vector3(viewport.width / ThoughtFringe.CanvasSize.x,
-            viewport.height / ThoughtFringe.CanvasSize.y, 1);
-        GUI.matrix = Matrix4x4.TRS(origin, Quaternion.identity, scale);
-        PaintOpeningHint();
-        GUI.matrix = previous;
-    }
-
     private Bounds DriftingBounds(int word)
     {
         Bounds bounds = FieldBounds(word);
@@ -480,18 +457,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private Bounds FieldBounds(int index) =>
         index < BranchCount ? wordBounds[index] : backgroundBounds[index-BranchCount];
 
-    private void PaintOpeningHint()
-    {
-        CampDotType.Label hint = tailLettering.Get(OpeningHint,25,640);
-        Vector2 center = new(ThoughtFringe.CanvasSize.x*.5f, ThoughtFringe.CanvasSize.y*.92f);
-        Color previous = GUI.color;
-        Vector2 padding = new(34,16);
-        GUI.color = new Color(0,0,0,.82f);
-        GUI.DrawTexture(new Rect(center-(hint.Size+padding)*.5f,hint.Size+padding),Texture2D.whiteTexture);
-        GUI.color = new Color(.92f,.95f,1,.95f);
-        GUI.DrawTexture(new Rect(center-hint.Size*.5f,hint.Size),hint.Texture);
-        GUI.color = previous;
-    }
     private void PlayMarketResult()
     {
         CompanionMartResult?.Invoke(BranchForWord(lastWord));
@@ -638,11 +603,53 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         return points;
     }
 
+    // Semantic bridges use the same stroke endpoints for the full network and its outgoing transfer.
+    // Select points near the facing edges, so the inter-phrase threads emerge from the type.
+    static Dictionary<Vector2,(Vector4 landing,Vector4 ports)> BuildPhraseBridges(
+        List<Vector3> points, MarketLettering lettering, bool branch)
+    {
+        int[] peers={4,3,6,1,0,6,7,0,5,1,7,3,6,2};
+        var groups=new List<Vector2>[peers.Length];
+        for(int i=0;i<groups.Length;i++) groups[i]=new List<Vector2>();
+        foreach(var p in points)
+        {
+            int group=Mathf.RoundToInt(branch ? p.z*16 : p.z)-1;
+            if((uint)group<groups.Length) groups[group].Add(p);
+        }
+        var bridges=new Dictionary<Vector2,(Vector4,Vector4)>();
+        Vector2 Nearest(List<Vector2> bank,Vector2 to)
+        {
+            Vector2 nearest=bank[0];
+            foreach(var p in bank) if((p-to).sqrMagnitude<(nearest-to).sqrMagnitude) nearest=p;
+            return nearest;
+        }
+        for(int i=0;i<groups.Length;i++)
+        {
+            var from=groups[i]; var to=groups[peers[i]];
+            if(from.Count==0 || to.Count==0) continue;
+            var exit=Nearest(from,to[to.Count/2]);
+            var entry=Nearest(to,exit);
+            var ports=new Vector4(exit.x,exit.y,entry.x,entry.y);
+            // Only grains belonging to the word at the mouth of this thread emigrate.
+            var sourceWord=lettering.Routes[exit].landing.z;
+            var targetWord=lettering.Routes[entry].landing.z;
+            var tips=to.FindAll(q=>(q-entry).sqrMagnitude<.08f && lettering.Routes[q].landing.z==targetWord);
+            for(int j=0;j<from.Count;j+=3)
+            {
+                if(lettering.Routes[from[j]].landing.z!=sourceWord) continue;
+                Vector2 end=tips[(j*29)%tips.Count];
+                bridges[from[j]]=(new Vector4(end.x,end.y,sourceWord,targetWord+16*(1+peers[i])),ports);
+            }
+        }
+        return bridges;
+    }
+
     private static Mesh CreateMesh(List<Vector3> glyphs, List<Vector4> targets, int seed,
         List<Vector3> grateGlyphs = null, List<Vector3> smokeGlyphs = null, MarketLettering lettering = null,
-        List<Vector3> story = null, bool openingDust = false, bool imageDots = false)
+        List<Vector3> story = null, List<Vector2> openingSources = null, bool imageDots = false)
     {
         int shapeCount = targets == null ? glyphs.Count : Mathf.Clamp(targets.Count, DotCount, MaxSurfacePoints);
+        bool openingDust = openingSources != null;
         if (openingDust) shapeCount = OpeningDustPoints;
         int dotCount = shapeCount + (story?.Count ?? 0);
         int firstDot = 1 + (lettering?.WordAreas.Length ?? 0);
@@ -654,6 +661,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         var corners = new Vector2[vertices.Length];
         var appearance = new Vector4[vertices.Length];
         var destinations = new Vector4[vertices.Length];
+        var sections = imageDots ? new ImageDotAsset.CrossSections(targets) : null;
+        var contour = imageDots ? new Vector2[vertices.Length] : null;
+        var carrierFlow = targets==null && lettering!=null ? new Vector4[vertices.Length] : null;
+        bool linkWords = lettering != null && !openingDust;
+        var bridges = linkWords ? BuildPhraseBridges(glyphs,lettering,targets != null) : null;
+        var wordLandings = linkWords ? new Vector4[vertices.Length] : null;
+        var wordPorts = linkWords ? new Vector4[vertices.Length] : null;
+        var glyphFrames = linkWords ? new Vector4[vertices.Length] : null;
         var indices = new int[quadCount * 6];
 
         for (int corner = 0; corner < 4; corner++)
@@ -728,12 +743,19 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 Mathf.Lerp(0.55f, 1f, Unit(grainRandom)), Unit(grainRandom) * 2f * Mathf.PI, Unit(grainRandom));
             if (targets != null && dot >= glyphs.Count)
                 detail.y = -detail.y;
-            if (openingDust && lettering.Opening.Count > 0)
+            // Preserve neighbours from the sorted silk banks through the first sentence
+            // and the shared carrier. Nearby grains then peel away in visible ribbons.
+            float silkCoordinate = 0;
+            Vector2 strokeTravel = Vector2.zero;
+            if (targets == null && lettering != null && lettering.Opening.Count > 0)
             {
-                int destination = random.Next(lettering.Opening.Count);
-                Vector3 phrase = lettering.Opening[destination];
+                int sheet = Mathf.FloorToInt(detail.z * (3f/(2*Mathf.PI)));
+                silkCoordinate = Mathf.Repeat(detail.w*.83f + anchor.x*.031f + sheet*.19f,1);
+                int destination = Mathf.Min(lettering.Opening.Count-1,(int)(silkCoordinate*lettering.Opening.Count));
+                var (phrase, travel) = lettering.Opening[destination];
+                strokeTravel = travel;
                 // Only this first generation has the same identity on the incoming word mesh.
-                target = new Vector4(phrase.x, phrase.y, 0, dot < glyphs.Count ? 1f : 0f);
+                target = new Vector4(phrase.x, phrase.y, phrase.z, dot < glyphs.Count ? 1f : 0f);
             }
             if (dot >= shapeCount)
             {
@@ -741,6 +763,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 anchor.z = 0;
                 target = new Vector4(captionDot.x, captionDot.y, 0, 64);
             }
+            Vector2 landing = imageDots ? new Vector2(sections.ToEdge(target),0) : Vector2.zero;
+            if (openingDust && dot%3==0 && openingSources.Count>0)
+                landing=openingSources[Mathf.Min(openingSources.Count-1,(int)(silkCoordinate*openingSources.Count))];
+            (Vector4 landing, Vector4 ports) route = default;
+            if (linkWords && !bridges.TryGetValue((Vector2)anchor,out route))
+                lettering.Routes.TryGetValue((Vector2)anchor,out route);
+            Vector4 glyphFrame=Vector4.zero;
+            if (linkWords) lettering.GlyphFrames.TryGetValue((Vector2)anchor,out glyphFrame);
             int quad = dot + firstGlyph;
             int vertex = quad * 4;
             for (int corner = 0; corner < 4; corner++)
@@ -749,6 +779,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 corners[vertex + corner] = Corners[corner];
                 appearance[vertex + corner] = detail;
                 destinations[vertex + corner] = target;
+                if (contour != null) contour[vertex+corner]=landing;
+                if (carrierFlow != null) carrierFlow[vertex+corner]=new Vector4(landing.x,landing.y,strokeTravel.x,strokeTravel.y);
+                if (linkWords)
+                {
+                    wordLandings[vertex+corner] = route.landing;
+                    wordPorts[vertex+corner] = route.ports;
+                    glyphFrames[vertex+corner] = glyphFrame;
+                }
             }
             WriteQuad(indices, quad * 6, vertex);
         }
@@ -774,6 +812,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         mesh.uv = corners;
         mesh.SetUVs(1, appearance);
         mesh.SetUVs(2, destinations);
+        if (contour != null) mesh.SetUVs(3,contour);
+        else if (carrierFlow != null) mesh.SetUVs(3,carrierFlow);
+        if (linkWords)
+        {
+            mesh.SetUVs(4,wordLandings);
+            mesh.SetUVs(5,wordPorts);
+            mesh.SetUVs(6,glyphFrames);
+        }
         mesh.SetIndices(indices, MeshTopology.Triangles, 0, false);
         mesh.bounds = new Bounds(Vector3.zero, new Vector3(PaperHalfExtent * 2f, PaperHalfExtent * 2f, 18f));
         if (Application.isPlaying) mesh.UploadMeshData(true);
@@ -791,13 +837,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     }
 
     private const float OpeningRestPhase = .444f;
-    private const float OpeningHorizon = 2.35f;
     private const float OpeningHoldSeconds = 1.15f;
     private const float OpeningDrainSeconds = 8.6f;
     private const float OpeningTransitionSeconds = OpeningDrainSeconds + 6.9f;
     private const float OpeningPhrasePhase = .67f;
-    private Vector2 openingPointer, openingAnchor, openingBasin, openingFocus;
-    private float openingHold, openingResponse, openingActivatedAt = -1f;
+    private Vector2 openingPointer, openingAnchor;
+    private int openingRoute = -1;
+    private float openingHold, openingActivatedAt = -1f;
     private bool openingWaiting, openingArmed;
 
     private float UpdateOpening(float now, float duration)
@@ -805,23 +851,28 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float elapsed = now-inkStart;
         float phase = Mathf.Min(elapsed/duration,OpeningRestPhase);
         bool ready = phase >= OpeningRestPhase && openingActivatedAt < 0;
-        bool hasPointer = ReadPointer(out Vector3 position);
-        float zoom = (OpeningHorizon-position.y)/7.66f;
-        bool onFloor = hasPointer && zoom >= .055f;
+        Vector2 eye = cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
+            transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
+        int route = cursorWasInside && openingLandscape != null ? openingLandscape.RouteAt(
+            eye,projectionCamera.pixelRect.width/Mathf.Max(1,projectionCamera.pixelRect.height),openingRoute) : -1;
+        if (!ready && openingActivatedAt < 0 && cursorWasInside)
+        {
+            if (openingPointer.x < 0) openingPointer = eye;
+            else if ((eye-openingPointer).sqrMagnitude > .00015f) openingArmed = true;
+        }
         if (ready && !openingWaiting)
         {
-            openingPointer = openingAnchor = position;
-            openingArmed = !onFloor;
+            openingPointer = openingAnchor = eye;
+            openingArmed |= route < 0;
         }
         openingWaiting = ready;
-        if (ready && onFloor)
+        if (ready && route >= 0)
         {
-            Vector2 point = position;
-            if ((point-openingPointer).sqrMagnitude > .027f) openingArmed = true;
-            if ((point-openingAnchor).sqrMagnitude > .021f)
+            if ((eye-openingPointer).sqrMagnitude > .00015f || route != openingRoute) openingArmed = true;
+            if ((eye-openingAnchor).sqrMagnitude > .00017f || route != openingRoute)
             {
                 openingHold = 0;
-                openingAnchor = point;
+                openingAnchor = eye;
             }
             if (openingArmed) openingHold += Time.unscaledDeltaTime;
             bool clicked = useMouse && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
@@ -830,35 +881,24 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 openingWaiting = false;
                 openingActivatedAt = now;
                 CompanionOpeningActivated?.Invoke();
-                gazeFlow.Pulse(projectionCamera.WorldToViewportPoint(transform.TransformPoint(point)),-.80f);
-                // Let the gaze steer the drain while keeping its mouth on the visible floor.
-                Vector2 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(point));
-                Vector2 center = new(Mathf.Lerp(.5f,Mathf.Clamp01(uv.x),.44f),
-                    Mathf.Lerp(.065f,.13f,Mathf.Clamp01(uv.y)));
-                openingBasin = ViewportOnPaper(center,out Vector3 basin) ? (Vector2)basin : point;
+                gazeFlow.Pulse(eye,-.80f);
             }
         }
         else openingHold = 0;
-        if (ready && !onFloor) openingArmed = true;
+        if (ready && route < 0) openingArmed = true;
+        if (openingActivatedAt < 0 || ready) openingRoute = route;
         float age = openingActivatedAt < 0 ? 0 : now-openingActivatedAt;
         float drain = Mathf.Clamp01(age/OpeningDrainSeconds);
         if (openingActivatedAt >= 0)
             phase = age < OpeningDrainSeconds ? Mathf.Lerp(OpeningRestPhase,OpeningPhrasePhase,drain)
                 : Mathf.Lerp(OpeningPhrasePhase,1,(age-OpeningDrainSeconds)/(OpeningTransitionSeconds-OpeningDrainSeconds));
-        bool touch = onFloor && openingActivatedAt < 0;
-        float response = 1f-Mathf.Exp(-14f*Time.unscaledDeltaTime);
-        if (touch)
-            openingFocus = openingResponse < .01f ? (Vector2)position : Vector2.Lerp(openingFocus,position,response);
-        openingResponse = Mathf.Lerp(openingResponse,touch ? 1f : 0f,response);
-        properties.SetVector("_OpeningFocus",new Vector4(openingFocus.x,openingFocus.y,openingResponse,
-            Mathf.Clamp01(openingHold/OpeningHoldSeconds)));
+        openingLandscape?.Render(projectionCamera,properties,elapsed,openingActivatedAt<0 ? -1 : age,
+            eye,cursorWasInside,openingRoute,ready,Mathf.Clamp01(openingHold/OpeningHoldSeconds));
         ViewportOnPaper(Vector2.zero,out Vector3 lower);
         ViewportOnPaper(Vector2.one,out Vector3 upper);
         properties.SetVector("_OpeningFrame",new Vector4(lower.x,lower.y,upper.x,upper.y));
-        float scale = Mathf.Max(.1f,Mathf.Min((upper.y-lower.y)/9f,(upper.x-lower.x)/9f));
-        properties.SetVector("_OpeningBasin",new Vector4(openingBasin.x,openingBasin.y,drain,scale));
-        float drift = elapsed-age;
-        properties.SetVector("_OpeningFlow",new Vector4(elapsed,drift/duration,drift,age/OpeningDrainSeconds));
+        float passage = Mathf.InverseLerp(9.0f,OpeningTransitionSeconds,age);
+        properties.SetVector("_OpeningFlow",new Vector4(elapsed,age,projectionCamera.pixelRect.width/Mathf.Max(1,projectionCamera.pixelRect.height),passage));
         return phase;
     }
 
@@ -873,11 +913,20 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float duration = Mathf.Approximately(inkSeconds, 2.6f) ? 7.2f : inkSeconds;
         duration = Mathf.Max(duration, 24.5f);
         UpdateMarketPointer();
+        if (stage == Stage.CampPuzzle)
+        {
+            Vector2 pointer = cursorWasInside ? ThoughtViewport(cursorPosition) : Vector2.zero;
+            campPuzzle.Update(now,pointer,cursorWasInside);
+            if (campPuzzle.IsReady(now)) BeginCampChapter();
+            return;
+        }
         if (openingDustMesh != null && openingActivatedAt >= 0 && now-openingActivatedAt >= OpeningTransitionSeconds)
         {
             meshFilter.sharedMesh = mainMesh;
             ReleaseMesh(openingDustMesh);
             openingDustMesh = null;
+            openingLandscape?.Dispose();
+            openingLandscape = null;
         }
         if (openingActivatedAt < 0 || now-openingActivatedAt < OpeningTransitionSeconds)
         {
@@ -891,12 +940,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat(InkProperty, 1f);
 
         float thoughtAge = now-openingActivatedAt-OpeningTransitionSeconds;
-        bool thoughtField = stage == Stage.Main;
-        bool showWords = thoughtField || stage == Stage.InkSpreading || stage == Stage.InkReceding ||
-            stage == Stage.Bursting || stage == Stage.ReturningWords;
-        float readableAge = 16f;
-        properties.SetFloat("_ThoughtAge", showWords ?
-            (stage == Stage.InkReceding || stage == Stage.ReturningWords ? readableAge : thoughtAge) : -1f);
+        bool thoughtField = stage == Stage.Main || stage == Stage.InkSpreading;
+        bool showWords = thoughtField || stage == Stage.Bursting;
+        properties.SetFloat("_ThoughtAge", showWords ? thoughtAge : -1f);
         if (thoughtField) MoveMarketThoughts(thoughtAge);
         bool reading = dwellWord >= 0;
         bool allowIntrusion = stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1;
@@ -922,7 +968,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 UpdateDwell(now);
                 break;
             case Stage.InkSpreading:
-                properties.SetFloat("_WashPhase",Mathf.Clamp01(age/WashSeconds));
+                float wetPhase=Mathf.Clamp01(age/WashSeconds);
+                SampleWash(wetPhase);
+                properties.SetFloat("_WashPhase",wetPhase);
                 meshRenderer.SetPropertyBlock(properties);
                 if (age >= WashSeconds)
                     Advance(Stage.Main,now);
@@ -951,39 +999,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 float hold = Mathf.Max(15f, 4f * displaySeconds);
                 properties.SetFloat("_Shed", Mathf.Clamp01(age / hold));
                 Apply(1f, 1f, RelatedColor, branchPointCount);
-                if (age >= hold)
-                    Advance(Stage.ReturningObject, now);
-                break;
-            case Stage.ReturningObject:
-            {
-                float remaining = 1f - Mathf.SmoothStep(0f, 1f, age / ReturnObjectSeconds);
-                SetCascade(MarketBurstSeconds + remaining*(formationSeconds + 2.2f),true);
-                Apply(remaining, 1f, RelatedColor, branchPointCount);
-                if (age >= ReturnObjectSeconds)
-                {
-                    meshFilter.sharedMesh = mainMesh;
-                    properties.SetFloat("_ThoughtAge",transferThoughtAge);
-                    ReleaseMesh(branchMesh);
-                    branchMesh = null;
-                    Advance(Stage.ReturningWords, now);
-                    Apply(0f, 1f, MainColor, mainPointCount);
-                }
-                break;
-            }
-            case Stage.ReturningWords:
-                SetCascade(MarketBurstSeconds * (1f - Mathf.Clamp01(age / ReturnWordsSeconds)), true);
-                if (age >= ReturnWordsSeconds)
-                {
-                    SetCascade(0f, false);
-                    properties.SetFloat("_WashReverse", 1f);
-                    properties.SetFloat("_WashPhase", 0f);
-                    Advance(Stage.InkReceding, now);
-                }
-                break;
-            case Stage.InkReceding:
-                properties.SetFloat("_WashPhase", Mathf.Clamp01(age / ReverseWashSeconds));
-                if (age >= ReverseWashSeconds + .80f)
-                    BeginCampChapter();
+                if (age >= hold && (!CompanionMode || CompanionCampAllowed))
+                    BeginCampPuzzle(now);
                 break;
             case Stage.RestoringMain:
                 Apply(0f, Mathf.SmoothStep(0f, 1f, age / 0.65f), MainColor, mainPointCount);
@@ -997,12 +1014,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             float morph = properties.GetFloat(ProgressProperty);
             float release = stage switch {
                 Stage.Bursting => Mathf.Clamp01((now-starBurstStart)/MarketBurstSeconds)*.73f,
-                Stage.Forming or Stage.ReturningObject => .73f+.27f*Mathf.Clamp01(morph/.35f),
-                Stage.ReturningWords => .73f*(1-Mathf.Clamp01((now-stageStart)/ReturnWordsSeconds)),
-                Stage.HoldingObject => 1, _ => 0
+                Stage.Forming => .73f+.27f*Mathf.Clamp01(morph/.35f),
+                Stage.HoldingObject or Stage.CampPuzzle => 1, _ => 0
             };
             float ink = Mathf.SmoothStep(0,1,thoughtAge/3f)*(1-Mathf.SmoothStep(0,1,release));
-            if (stage == Stage.InkReceding) ink *= 1-properties.GetFloat("_WashPhase");
             properties.SetFloat("_WeaveInk",ink);
             if (ink>.001f)
             {
@@ -1018,8 +1033,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void Advance(Stage next, float now)
     {
         stage = next;
-        properties.SetFloat("_CascadeReturn",
-            next == Stage.ReturningObject || next == Stage.ReturningWords ? 1f : 0f);
         if (next == Stage.RestoringMain)
         {
             properties.SetFloat("_WashPhase", 1f);
@@ -1030,41 +1043,79 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         stageStart = now;
     }
 
+    private void BeginCampPuzzle(float now)
+    {
+        int branch = BranchForWord(lastWord);
+        campPuzzle = new CampThoughtPuzzle(lettering,CompanionMainText(lastWord),CompanionStory(branch),now,branch,projectionCamera);
+        Advance(Stage.CampPuzzle,now);
+    }
+
+    private void OnGUI()
+    {
+        if (campPuzzle == null || Event.current.type != EventType.Repaint) return;
+        Matrix4x4 previousMatrix = GUI.matrix;
+        Color previousColor = GUI.color;
+        int previousDepth = GUI.depth;
+        try
+        {
+            GUI.depth = -15;
+            CampThoughtPuzzle.PlaceCanvas(projectionCamera);
+            campPuzzle.PaintBoard(Time.unscaledTime);
+        }
+        finally
+        {
+            GUI.depth = previousDepth;
+            GUI.color = previousColor;
+            GUI.matrix = previousMatrix;
+        }
+    }
+
     private void BeginCampChapter()
     {
-        if (CompanionMode && !CompanionCampAllowed) return;
         if (marketResult != null) Destroy(marketResult.gameObject);
         marketResult = null;
+        CampThoughtPuzzle entry = campPuzzle;
+        campPuzzle = null;
         campChapter = gameObject.AddComponent<CampChapter>();
         campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
-            projectionCamera, lettering, useMouse, gazeFlow);
+            projectionCamera, lettering, useMouse, gazeFlow, entry);
+        meshFilter.sharedMesh = mainMesh;
+        ReleaseMesh(branchMesh);
+        branchMesh = null;
         campChapter.SetExternalPointer(externalViewport, externalValid);
         CompanionCampStarted?.Invoke(campChapter);
         meshRenderer.enabled = false;
     }
 
+    const int WashCapacity = 14;
+    readonly Vector4[] washDrops = new Vector4[WashCapacity];
+    int washCount;
+    float lastDropPhase;
+    Vector2 lastDrop;
+
+    // Positions and birth phases are retained for the whole wash. Returning to
+    // an earlier position adds wet pigment without moving the previous stain.
+    private void SampleWash(float phase)
+    {
+        if(washCount>=WashCapacity) return;
+        Vector2 point=cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
+            transform.TransformPoint(cursorPosition)) : new Vector2(.48f,.51f);
+        if(washCount>0 && (!cursorWasInside || phase-lastDropPhase<.048f ||
+            ((point-lastDrop).sqrMagnitude<.0029f && phase-lastDropPhase<.21f))) return;
+        float variation=Mathf.Repeat(washCount*.618034f+.31f,1);
+        washDrops[washCount++]=new Vector4(Mathf.Clamp01(point.x),Mathf.Clamp01(point.y),phase,variation);
+        properties.SetVectorArray("_WashDrops",washDrops);
+        properties.SetFloat("_WashCount",washCount);
+        lastDrop=point;
+        lastDropPhase=phase;
+    }
+
     private void BeginInkSpread(float now)
     {
-        // The wash starts in the paper between phrases and at the margins.
-        Vector2[] layout = { new(.13f,.76f), new(.78f,.68f), new(.44f,.43f),
-            new(.10f,.26f), new(.89f,.29f), new(.62f,.14f), new(.89f,.90f),
-            new(.35f,.86f), new(.27f,.13f), new(.65f,.50f), new(.04f,.51f),
-            new(.47f,.05f), new(.98f,.49f), new(.52f,.93f) };
-        var sources = new Vector4[layout.Length];
-        float reach = 0f;
-        for (int i = 0; i < layout.Length; i++)
-        {
-            bool valid = ViewportOnPaper(layout[i], out Vector3 p);
-            float delay = .028f * i + (i % 3) * .015f;
-            sources[i] = new Vector4(p.x, p.y, valid ? delay : 2f, Mathf.Repeat(i * .618034f, 1f));
-        }
-        foreach (Vector2 corner in Corners)
-            if (ViewportOnPaper((corner + Vector2.one) * .5f, out Vector3 edge))
-                reach = Mathf.Max(reach, Vector2.Distance((Vector2)sources[0], edge));
-        properties.SetVectorArray("_WashSources", sources);
-        properties.SetFloat("_WashReach", reach);
         dwellWord = -1;
         dwellStart = -1;
+        washCount=0;
+        SampleWash(0);
         Advance(Stage.InkSpreading, now);
     }
 
@@ -1081,7 +1132,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float dt = Mathf.Max(Time.unscaledDeltaTime, .001f);
         bool inside = ReadPointer(out Vector3 pointer);
         Vector2 uv = inside ? (Vector2)projectionCamera.WorldToViewportPoint(transform.TransformPoint(pointer)) : Vector2.zero;
-        gazeFlow.Update(uv,inside,dt);
+        bool sculpture = stage == Stage.HoldingObject ||
+            (stage == Stage.Forming && properties.GetFloat(ProgressProperty) > .45f);
+        gazeFlow.Update(uv,inside,dt,sculpture);
         gazeFlow.Bind(properties);
         Vector2 targetVelocity = inside && cursorWasInside
             ? Vector2.ClampMagnitude(((Vector2)pointer - cursorPosition) / dt, 24f)

@@ -121,9 +121,11 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         yield return Play(WithReturn(Items(tail["clips"]).Except(approach).ToList(),(string)initial["return"])
             .Concat(Sequence("to_checkout")).Concat(Items(market["cart"])).Concat(Sequence("to_camp")).ToList());
 
+        Phase="mart/puzzle";
+        art.CompanionCampAllowed=true;
+        while(camp==null) yield return null;
         Phase="camp/choose";lower.ClearLand();
         lower.Hold((string)data["camp"]["hub"]);lower.SetDim(true);
-        art.CompanionCampAllowed=true;
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;
@@ -150,7 +152,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         var campInitial=data["camp"]["initial"][campMain];
         var campTail=data["camp"]["tails"][CampTail[this.campTail]];
         var result=data["camp"]["results"][(string)campTail["result"]];
-        Say("캠핑 결과: "+campTail["result"]+" / 원본 꼬리 생각: "+CampThoughts.Tail[this.campTail].Replace('\n',' '));
+        Say("캠핑 결과: "+campTail["result"]+" / 원본 꼬리 생각: "+CampThoughts.TailWords(campMain,this.campTail).Replace('\n',' '));
         Phase="camp/result";
         yield return Play(WithReturn(Items(campTail["clips"]).Except(campApproach).ToList(),(string)campInitial["return"])
             .Concat(Sequence("burnt")).ToList());

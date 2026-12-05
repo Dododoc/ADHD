@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// All visible Korean strokes, including the floor and the event atlas, come from this face.
+// All visible Korean strokes, including the opening voices and the event atlas, come from this face.
 internal sealed class MarketLettering : IDisposable
 {
     const int Em = 64;
-    const FontStyle Weight = FontStyle.Bold;
+    const FontStyle Weight = FontStyle.Normal;
     readonly Dictionary<char, List<Vector2>> strokes = new Dictionary<char, List<Vector2>>();
+    readonly Dictionary<char,List<Vector2>> fieldStrokes = new();
     readonly Dictionary<char, float> advances = new Dictionary<char, float>();
     readonly Dictionary<char, (int width, int height, int left, int bottom, byte[] ink)> glyphMasks = new();
     public Texture2D WordMasks { get; private set; }
@@ -15,40 +16,11 @@ internal sealed class MarketLettering : IDisposable
     public readonly Rect[] WordAreas = new Rect[15];
     readonly Font font;
     public Texture2D Events { get; private set; }
-    public Texture2D OpeningFloor { get; private set; }
-    public Vector2 OpeningFloorLayout { get; private set; }
-    public readonly List<Vector3> Opening = new List<Vector3>();
+    public readonly List<(Vector3 home, Vector2 travel)> Opening = new();
     public readonly string[] Main, Ambient;
     public readonly string[][] Tails;
     static readonly string[] OpeningLines = {
         "맞다 급하게 나오느라", "오늘 약을 못 먹었네.", "어쩔 수 없지…"
-    };
-    private static readonly string[][] OpeningLanguage =
-    {
-        new[] { "우리는 타인의 선택을 본다", "그 선택에 이르기까지의 과정도 알고 있는가",
-            "한 사람이 진열대 앞에 멈춰 선다", "우리는 그 짧은 멈춤을 어떻게 읽는가",
-            "발걸음을 돌리기 전 무슨 생각이 지나갔을까", "보이는 행동 뒤에서 작품의 질문이 시작된다" },
-        new[] { "같은 시간에 두 사람이 마트에 들어온다", "한 사람은 목록에 적힌 순서대로 걷는다",
-            "다른 사람은 익숙한 냄새에 걸음을 멈춘다", "누군가는 그 냄새에서 어제의 저녁을 떠올린다",
-            "같은 통로에서 서로 다른 장면을 만난다", "서로 다른 경험과 선택이 작품의 일부가 된다" },
-        new[] { "집중과 효율을 시간표로 재는 일상", "우리는 누군가를 몇 분이나 기다렸는지 기억한다",
-            "그 사람이 시간을 어떻게 가늠했는지도 궁금하다", "끝낸 일의 수는 쉽게 셀 수 있다",
-            "중간에 세운 계획은 밖에서 잘 보이지 않는다", "속도에 가려진 과정을 잠시 들여다본다" },
-        new[] { "ADHD와 함께 사는 경험은 사람마다 다르다", "누군가는 하려던 일을 순서대로 놓기 어렵다",
-            "누군가는 해야 할 일을 다시 떠올리는 데 시간을 쓴다", "과제와 환경에 따라 필요한 도움도 달라진다",
-            "관심을 끄는 일에는 오래 머무는 사람도 있다", "한 가지 장면으로 한 사람의 주의를 설명할 수 있을까" },
-        new[] { "카트 바퀴 소리가 통로를 가른다", "누군가는 말을 듣느라 그 소리를 지나친다",
-            "누군가는 방금 하던 말을 잊고 고개를 돌린다", "빛과 소리와 기억이 한순간에 겹친다",
-            "무엇이 먼저 들어오는지는 사람마다 다르다", "선택은 그날의 환경과도 관계가 있다" },
-        new[] { "냉장 진열대 앞에서 목록을 다시 펼친다", "기억을 붙들기 위해 적어 두는 사람이 있다",
-            "길을 익혀 두고 같은 순서로 걷는 사람도 있다", "한 가지 선택 뒤에는 각자의 방법이 숨어 있다",
-            "누군가에게 쉬운 일이 다른 사람에게는 오래 걸린다", "서로 다른 방식으로 같은 일상에 참여한다" },
-        new[] { "이 작품은 ADHD를 출발점으로 삼는다", "서로 다른 주의와 기억이 어떻게 선택으로 이어질까",
-            "같은 상황을 나란히 놓고 생각이 움직이는 길을 따라간다", "겉으로 보이는 행동만으로 알 수 있는 것은 얼마나 될까",
-            "상대가 무엇을 느끼고 떠올렸는지 물어볼 수 있다", "그 과정을 함께 보는 데서 이해와 공감이 시작된다" },
-        new[] { "경험을 나눌지는 참여자가 정한다", "응답을 작품에 쓰기 전에 사용 범위를 설명한다",
-            "공개되는 문장은 참여자의 동의를 얻어 사용한다", "이름과 개인을 알아볼 수 있는 단서를 걷어 낸다",
-            "말해 준 사람의 맥락을 살려 문장을 다룬다", "여러 목소리가 서로 다른 채로 같은 공간에 놓인다" }
     };
     static readonly string[] Interruptions = {
         "와르르!  뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
@@ -62,39 +34,89 @@ internal sealed class MarketLettering : IDisposable
     static readonly float[] MainEm = {.52f,.33f,.48f,.34f,.37f,.46f,.53f,.41f};
     static readonly Vector2[] SideCenters = {new(-4.1f,3.81f),new(1.18f,3.77f),
         new(-2.83f,-3.85f),new(2.57f,-3.83f),new(-.32f,-3.13f)};
-    public static Font NewFont() => Font.CreateDynamicFontFromOSFont(
-        new[] { "Malgun Gothic", "맑은 고딕", "Noto Sans CJK KR", "Apple SD Gothic Neo" }, Em);
+    // Each caller owns its runtime font and may release it independently.
+    public static Font NewFont()
+    {
+        var face = Resources.Load<Font>("DancingPeoples");
+        return face != null ? UnityEngine.Object.Instantiate(face) :
+            Font.CreateDynamicFontFromOSFont(new[] { "Gulim", "Malgun Gothic", "Apple SD Gothic Neo" }, Em);
+    }
+    // Keyed by the original stroke sample, also used when building a branch transfer mesh.
+    internal readonly Dictionary<Vector2,(Vector4 landing, Vector4 ports)> Routes = new();
     public MarketLettering(MarketThoughtChat chat)
     {
         string A(int i) => chat != null ? chat.Answer(i) : new[]{"치약","파워레인저","푸앙이","별 보기"}[i];
         Main = new[]{ "일단 고기\n담으러 가볼까", "아까 사려던 게\n뭐였더라", "오 레고 코너다",
-            "저기 "+A(0)+"\n세일하네?", "와 라면 시식코너다\n하나만 먹고 갈까",
+            "저기 "+A(0)+"\n세일하네?", "저기는 라면\n시식행사 중인가?",
             "폰 진동…\n누구지?", "아까 주차장에서\n본 고양이 사진…", "지난번 캠핑\n진짜 재밌었는데", "어? "+A(2)+"다!" };
         Ambient = new[]{"심심한데 음악 들으면서 할까", "사람 너무 많다, 어지러워",
             "이렇게 놀러 나오는 게 얼마만이지", "계산대 줄 길겠다", "저기 지나가는 애기 귀엽다"};
         Tails = new string[][]{
             new[]{"와 이거 때깔 좋다","삼겹살 몇 근, 목살 몇 근?","잠깐만… 고기랑, 쌈이랑, 음료랑…","저번에 고기 좀 부족했으니까 넉넉히 담자"},
             new[]{"잠깐만… 사야 할 게 뭐였지?","고기랑, 쌈이랑, 음료랑…","코팡이 더 싸네, 장바구니에 담아 놔야겠다"},
-            new[]{"어릴 땐 엄청 비싸 보였는데","요즘 애들은 뭐 갖고 노나",A(1)+" 아직도 나오네?"},
-            new[]{"아 이거 담을까 말까","보냉백 콜라보네?","아 귀엽다… 맥주 살 겸 이걸로 하나 살까"},
+            new[]{"어릴 때도 비쌌지만 여전히 비싸네","요즘 애들은 뭐 갖고 노나",A(1)+" 아직도 나오네?"},
+            new[]{"아 이거 담을까 말까","맥주 사면 ○○ 보냉백 주는 거야?","아 귀엽다… 맥주 살 겸 이걸로 하나 살까"},
             new[]{"아 라면 냄새 장난 아니다","이쪽으로 온 김에 라면 시식이나 하고 가자","맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?"},
             new[]{"언제 카톡이 이렇게 쌓였지","아 맞다 이번 주 과제…","팀플 단톡 답장해야 하는데","갑자기 웬 공지? 중간 성적은 언제 올라오지?"},
             new[]{"그때 사진 찍어 놓은 거 있었는데 어디 있지","오? 이 사진 진짜 오랜만이다ㅋㅋㅋ","이 인형 아까 봤던 고양이랑 똑같이 생겼네"},
-            new[]{"그때 마시멜로 구워 먹었지","아 그때 사진 어디 있지?","캠핑 가면 "+A(3)+" 하고 싶었지"}
+            new[]{"마시멜로 구워먹었던 게 좋았지","아 그때 사진 어디 있지?","캠핑 가면 "+A(3)+" 하고 싶었지"}
         };
         var alphabet = string.Concat(Main)+string.Concat(Ambient)+string.Concat(OpeningLines)
                       + string.Concat(Interruptions);
-        foreach (var lane in OpeningLanguage) alphabet += string.Concat(lane);
         foreach(var lines in Tails) alphabet += string.Concat(lines);
         font = NewFont();
-        Cache(alphabet);
-        OpeningFloor = BuildOpeningFloor();
-        for(int i=0;i<OpeningLines.Length;i++)
-            Typeset(Opening,OpeningLines[i],new Vector2(0,(1-i)*1.12f),.86f,10.7f);
-        Opening.Sort((a,b) => (a.x+.23f*a.y).CompareTo(b.x+.23f*b.y));
+        Cache(alphabet,field:true);
+        BuildOpeningGrains();
         BuildWordMasks();
         BuildEventAtlas();
     }
+    private void BuildOpeningGrains()
+    {
+        var random=new System.Random(1731);
+        for(int line=0;line<OpeningLines.Length;line++)
+        {
+            int word=line*8;
+            Typeset(null,OpeningLines[line],new Vector2(0,(1-line)*1.12f),.86f,10.7f,stamp:(c,left,baseline,size)=>
+            {
+                if(char.IsWhiteSpace(c)) { word++; return; }
+                if(!glyphMasks.TryGetValue(c,out var glyph)) return;
+                float unit=size/Em;
+                bool Inside(Vector2 p)
+                {
+                    int x=Mathf.FloorToInt(p.x),y=Mathf.FloorToInt(p.y);
+                    return (uint)x<glyph.width && (uint)y<glyph.height && glyph.ink[y*glyph.width+x]>=96;
+                }
+                // Measure a short path that can be travelled in both directions inside this stroke.
+                float Reach(Vector2 p,Vector2 dir)
+                {
+                    int steps=0;
+                    while(steps<8 && Inside(p+(steps+1)*dir) && Inside(p+(steps+.5f)*dir)) steps++;
+                    return steps;
+                }
+                for(int i=0;i<glyph.width*glyph.height/3;i++)
+                {
+                    var p=new Vector2((float)random.NextDouble()*glyph.width,(float)random.NextDouble()*glyph.height);
+                    if(!Inside(p)) continue;
+                    float angle=(float)random.NextDouble()*Mathf.PI;
+                    var direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
+                    Vector2 best=Vector2.zero;
+                    float longest=-1;
+                    for(int k=0;k<3;k++)
+                    {
+                        float reach=Mathf.Min(Reach(p,direction),Reach(p,-direction));
+                        if(reach>longest) { longest=reach; best=direction; }
+                        direction=new Vector2(.5f*direction.x-.8660254f*direction.y,
+                                              .8660254f*direction.x+.5f*direction.y);
+                    }
+                    var home=new Vector3(left+(glyph.left+p.x)*unit,
+                        baseline+(glyph.bottom+p.y)*unit-.35f*size,word);
+                    Opening.Add((home,best*((.20f+longest*.91f)*unit)));
+                }
+            });
+        }
+        Opening.Sort((a,b)=>(a.home.x+.23f*a.home.y).CompareTo(b.home.x+.23f*b.home.y));
+    }
+
     public List<Vector3> Story(int word)
     {
         int[] rows = { 3, 0, 0, 1, 2, 2, 0, 0 };
@@ -109,64 +131,13 @@ internal sealed class MarketLettering : IDisposable
         return dots;
     }
 
-    private Texture2D BuildOpeningFloor()
-    {
-        const int width = 1024, height = 384, columns = 4;
-        int rows = Mathf.CeilToInt((float)OpeningLanguage.Length / columns);
-        var positions = new List<Vector3>();
-        for (int lane = 0; lane < OpeningLanguage.Length; lane++)
-        {
-            string[] lines = OpeningLanguage[lane];
-            float x = (lane % columns + .5f) * width;
-            float y = lane / columns * height;
-            for (int row = 0; row < lines.Length; row++)
-            {
-                float baseline = y + (lines.Length - row - .5f) * height / lines.Length;
-                Typeset(positions, lines[row], new Vector2(x, baseline), 44f, width - 88f);
-            }
-        }
-        OpeningFloorLayout = new Vector2(columns, rows);
-        return BakeOpeningDots(positions, width * columns, height * rows, 1.75f, "Opening thought phrases");
-    }
-
-    private static Texture2D BakeOpeningDots(List<Vector3> positions, int width, int height, float radius, string label)
-    {
-        var pixels = new Color32[width * height];
-        foreach (Vector3 position in positions)
-        {
-            int x0 = Mathf.Max(0, Mathf.FloorToInt(position.x) - 1);
-            int y0 = Mathf.Max(0, Mathf.FloorToInt(position.y) - 1);
-            int x1 = Mathf.Min(width - 1, Mathf.CeilToInt(position.x) + 1);
-            int y1 = Mathf.Min(height - 1, Mathf.CeilToInt(position.y) + 1);
-            for (int y = y0; y <= y1; y++)
-            for (int x = x0; x <= x1; x++)
-            {
-                float distance = Vector2.Distance(position, new Vector2(x + .5f, y + .5f));
-                byte ink = (byte)Mathf.RoundToInt(255f * Mathf.Clamp01((radius - distance) / 1.2f));
-                int index = y * width + x;
-                if (ink > pixels[index].r)
-                    pixels[index] = new Color32(ink, ink, ink, 255);
-            }
-        }
-
-        var surface = new Texture2D(width, height, TextureFormat.RGBA32, true, true)
-        {
-            name = label,
-            filterMode = FilterMode.Trilinear,
-            wrapMode = TextureWrapMode.Repeat,
-            anisoLevel = 4,
-        };
-        surface.SetPixels32(pixels);
-        surface.Apply(true, true);
-        return surface;
-    }
-
-    internal void Cache(string text)
+    internal void Cache(string text,Font face=null,bool field=false)
     {
         var unique = new HashSet<char>(text);
         unique.Remove('\n');
-        font.RequestCharactersInTexture(string.Concat(unique),Em,Weight);
-        var atlas = font.material.mainTexture;
+        face=face!=null ? face : font;
+        face.RequestCharactersInTexture(string.Concat(unique),Em,Weight);
+        var atlas = face.material.mainTexture;
         var temp = RenderTexture.GetTemporary(atlas.width,atlas.height,0,RenderTextureFormat.ARGB32);
         var old = RenderTexture.active;
         var readable = new Texture2D(atlas.width,atlas.height,TextureFormat.RGBA32,false,true);
@@ -176,7 +147,7 @@ internal sealed class MarketLettering : IDisposable
             var pixels=readable.GetPixels32();
             foreach(char c in unique)
             {
-                if(!font.GetCharacterInfo(c,out CharacterInfo g,Em,Weight)) continue;
+                if(!face.GetCharacterInfo(c,out CharacterInfo g,Em,Weight)) continue;
                 advances[c]=(float)g.advance/Em;
                 if (!glyphMasks.ContainsKey(c))
                 {
@@ -198,39 +169,98 @@ internal sealed class MarketLettering : IDisposable
                 }
                 var dots = new List<Vector2>();
                 strokes[c]=dots;
-                for(int y=1;y<g.glyphHeight;y+=3)
-                    for(int x=1+(y/3)%2;x<g.glyphWidth;x+=3)
-                    {
-                        Vector2 left=Vector2.Lerp(g.uvBottomLeft,g.uvTopLeft,(y+.5f)/g.glyphHeight);
-                        Vector2 right=Vector2.Lerp(g.uvBottomRight,g.uvTopRight,(y+.5f)/g.glyphHeight);
-                        var uv=Vector2.Lerp(left,right,(x+.5f)/g.glyphWidth);
-                        int sx=Mathf.Clamp((int)(uv.x*atlas.width),0,atlas.width-1);
-                        int sy=Mathf.Clamp((int)(uv.y*atlas.height),0,atlas.height-1);
-                        if(pixels[sy*atlas.width+sx].a>=100)
-                            dots.Add(new Vector2((g.minX+x+.5f)/Em,(g.minY+y+.5f)/Em-.35f));
-                    }
+                var mask=glyphMasks[c].ink;
+                void Sample(List<Vector2> samples,int stride)
+                {
+                    for(int y=1;y<g.glyphHeight;y+=stride)
+                    for(int x=1+(y/stride)%2;x<g.glyphWidth;x+=stride)
+                        if(mask[y*g.glyphWidth+x]>=100)
+                            samples.Add(new Vector2((g.minX+x+.5f)/Em,(g.minY+y+.5f)/Em-.35f));
+                }
+                Sample(dots,3);
+                if(field)
+                {
+                    var fine=new List<Vector2>();
+                    Sample(fine,2);
+                    fieldStrokes[c]=fine;
+                }
             }
         } finally { RenderTexture.active=old;RenderTexture.ReleaseTemporary(temp); UnityEngine.Object.Destroy(readable); }
     }
     float Advance(char c) => advances.TryGetValue(c,out float advance) ? advance : .5f;
     internal void Typeset(List<Vector3> output,string text,Vector2 center,float em,float maxWidth,int group=0,
-        Action<char,float,float,float> stamp = null)
+        Action<char,float,float,float> stamp = null,bool tagWords=false,bool linkWords=false,List<Vector4> frames=null)
     {
+        int glyphIndex=0;
         var rows=text.Split('\n');
+        var words = linkWords ? new List<List<Vector2>>() : null;
         float max=0;
         foreach(string row in rows){float w=0;foreach(char c in row) w+=Advance(c);max=Mathf.Max(max,w);}
         em=Mathf.Min(em,maxWidth/Mathf.Max(.01f,max));
         for(int i=0;i<rows.Length;i++)
         {
+            if (tagWords && i>0) group++;
             float width=0;foreach(char c in rows[i])width+=Advance(c);
             float x=center.x-.5f*width*em;
             float y=center.y+(.5f*(rows.Length-1)-i)*em*1.22f;
+            List<Vector2> current = null;
             foreach(char c in rows[i])
             {
+                if (char.IsWhiteSpace(c))
+                {
+                    if (tagWords) group++;
+                    current = null;
+                }
                 stamp?.Invoke(c,x,y,em);
-                if(output != null && strokes.TryGetValue(c,out var dots))
-                    foreach(var d in dots) output.Add(new Vector3(x+d.x*em,y+d.y*em,group));
+                if(output != null && (linkWords ? fieldStrokes : strokes).TryGetValue(c,out var dots))
+                {
+                    if (linkWords && current == null && dots.Count > 0)
+                    {
+                        current = new List<Vector2>();
+                        words.Add(current);
+                    }
+                    // A shared local frame lets grains separate while the syllable stays in its word.
+                    var frame=new Vector4(x+Advance(c)*em*.5f,y,em,glyphIndex++);
+                    foreach (var d in dots)
+                    {
+                        var point = new Vector2(x+d.x*em,y+d.y*em);
+                        output.Add(new Vector3(point.x,point.y,group));
+                        frames?.Add(frame);
+                        current?.Add(point);
+                        if (linkWords) GlyphFrames[point]=frame;
+                    }
+                }
                 x+=Advance(c)*em;
+            }
+        }
+        if (linkWords) LinkWords(words);
+    }
+
+    internal readonly Dictionary<Vector2,Vector4> GlyphFrames = new();
+
+    void LinkWords(List<List<Vector2>> words)
+    {
+        // A word hands grains to the next word in reading order, including line breaks.
+        // Use a real point on either facing edge to bundle the routes into a fine thread.
+        Vector2 FacingPoint(List<Vector2> samples, Vector2 toward)
+        {
+            Vector2 best = samples[0];
+            foreach (var p in samples)
+                if ((p-toward).sqrMagnitude < (best-toward).sqrMagnitude) best=p;
+            return best;
+        }
+        for (int i=0; i<words.Count; i++)
+        {
+            int next = i+1 < words.Count ? i+1 : Mathf.Max(0,i-1);
+            var source = words[i];
+            var target = words[next];
+            Vector2 exit = FacingPoint(source,target[target.Count/2]);
+            Vector2 entry = FacingPoint(target,exit);
+            var ports = new Vector4(exit.x,exit.y,entry.x,entry.y);
+            for (int j=0; j<source.Count; j++)
+            {
+                Vector2 end = target[(j*97+17)%target.Count];
+                Routes[source[j]] = (new Vector4(end.x,end.y,i,next),ports);
             }
         }
     }
@@ -248,13 +278,13 @@ internal sealed class MarketLettering : IDisposable
     public List<Vector3> MainWord(int index)
     {
         var points=new List<Vector3>();
-        Typeset(points,Main[index],MainCenters[index],MainEm[index],3.92f);
+        Typeset(points,Main[index],MainCenters[index],MainEm[index],3.92f,linkWords:true);
         return points;
     }
     public void AddBackground(List<Vector3> output)
     {
-        for(int i=0;i<Ambient.Length;i++) Typeset(output,Ambient[i],SideCenters[i],.285f,5.7f,9+i);
-        Typeset(output,Main[8],MainCenters[8],.29f,3.8f,14);
+        for(int i=0;i<Ambient.Length;i++) Typeset(output,Ambient[i],SideCenters[i],.285f,5.7f,9+i,linkWords:true);
+        Typeset(output,Main[8],MainCenters[8],.29f,3.8f,14,linkWords:true);
     }
 
     private void BuildWordMasks()

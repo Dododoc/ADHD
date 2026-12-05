@@ -20,9 +20,15 @@ public sealed partial class UpperProjectionParticles
     internal void CompanionDemoTick()
     {
         if (campChapter != null) { campChapter.CompanionDemoTick(); return; }
+        if (campPuzzle != null)
+        {
+            Vector2 pointer = campPuzzle.DemoPoint;
+            SetExternalPointer(new Vector2(pointer.x,1-pointer.y),true);
+            return;
+        }
         if (openingActivatedAt < 0)
         {
-            SetExternalPointer(new Vector2(.5f, openingWaiting ? .2f : .9f), true);
+            SetExternalPointer(openingWaiting ? OpeningLandscape.FocusPoint(2) : new Vector2(.5f,.94f), true);
             return;
         }
         if (stage == Stage.Main && properties != null && properties.GetFloat("_WashPhase") >= 1)
