@@ -252,7 +252,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     liveMarketCaption=art.MarketStoryMemory(martWord,martBranch);
                     lower.Land(liveMarketCaption.Text);
                     yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"])).ToList(),
-                        (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketResultNode["cart"]))
+                        (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketTailNode["cart"] ?? MarketResultNode["cart"]))   // 꼬리에 cart가 있으면 그것 (m_plenty 고기 두 팩)
                         .Concat(Sequence("to_camp")).ToList());
                     break;
                 case StoryPart.MarketPuzzle:

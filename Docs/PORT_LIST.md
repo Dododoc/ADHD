@@ -17,7 +17,7 @@
 | 대사 자막 | `LowerScreen.cs` `SetLines` · `Subtitle` | 확인 (`ENDING_DIARY_LINES_DESIGN.md`) | 데이터는 `flow.json`의 `lines` |
 | 엔딩 뒤 일기장 · 질문 | `LowerScreen.cs` `Diary`, `OriginalMediaArtFlow.cs` | 확인 (같은 문서) | 지금은 종이 한 장 자리 표시 |
 | 일기 문장 변형 | `LowerScreen.DiaryLines` | 확인 (같은 문서) | |
-| 방향키 넘기기 · 돌아가기 | `Art/UpperProjection/OriginalMediaArtFlow.cs` | 안 옮김 (검토용) | 전시 씬에도 검토용으로 있으면 편함 |
+| 방향키 · 스페이스 단계 이동 (팀원, 12/8 합침) | `Art/UpperProjection/OriginalMediaArtFlow.cs` `StepBack` · `StepForward` | 확인 | 12/7 컷 다시 보기 방향키는 뺐음. 전시 씬은 `Scenes/FlowFinal.unity`(팀원)일 수 있음 |
 | F키 조절 (F1 ~ F12), 컷 이름표 | `LowerScreen.cs` `UpdateLook` | 안 옮김 (검토용) | 정한 값만 옮김 |
 | 시험 영상 반복 | `LowerScreen.cs` `testVideoLoop` | 안 옮김 | |
 
