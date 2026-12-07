@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:03.289Z",
+  "sounds": [
+    {
+      "soundId": 218334,
+      "name": "Fridge refrigerator door, open and close.wav",
+      "username": "SpliceSound",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/SpliceSound/sounds/218334/",
+      "fileName": "C-11_c1_218334_fridge_refrigerator_door_open_and_close_.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:51.318Z"
+    },
+    {
+      "soundId": 577646,
+      "name": "Opening and Closing of a Fridge",
+      "username": "launemax",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/launemax/sounds/577646/",
+      "fileName": "C-11_c2_577646_opening_and_closing_of_a_fridge.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:57.182Z"
+    },
+    {
+      "soundId": 592103,
+      "name": "Fridge - Open and Close.WAV",
+      "username": "DistM",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/DistM/sounds/592103/",
+      "fileName": "C-11_c3_592103_fridge_open_and_close_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:03.285Z"
+    }
+  ]
+}

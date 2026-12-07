@@ -1,0 +1,22 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [04:39:29.444, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [04:39:29.447, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [04:39:29.454, client_lib.py:163]
+BlenderMCP addon registered
+Created history step aaa4eed8-156a-4ac2-9a6a-4ed169b97ca6
+ℹ️  blendkit: Created new search history step [04:39:29.482, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:39:29.482, download.py:465]
+00:04.219  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Blender\previz\mart_previz.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:39:30.336, download.py:465]
+Info: No new files have been packed
+Info: Saved copy as "mart_previz_render.blend"
+BUNDLE_DONE D:\Projects\ADHD\ADHD\Art\Handoff\mart_render D:\Projects\ADHD\ADHD\Art\Handoff\mart_render.zip 19.6MB 78 cuts 9600 frames
+ℹ️  blendkit: Unregistering Blendkit add-on [04:39:33.471, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:39:33.472, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

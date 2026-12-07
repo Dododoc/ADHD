@@ -114,7 +114,7 @@ def _poly(P, name, pts, z, mat):
 
 
 def ramen_pack(name):
-    """라면 5개 묶음: 비닐 안에 납작한 라면 봉지 모양, 위 손잡이.
+    """라면 5개 묶음: 가로로 긴 베개 모양 비닐 봉지, 양 끝 이음매 (손잡이 없음, 12/1).
     11/28: 앞면의 동그란 그릇 + 로고 칸이 'M' 글자처럼 보였음 → 옆에서 본 큰 그릇에 빨간 국물,
     젓가락으로 들어 올린 면, 김 세 줄, 오른쪽 위 고추 하나 (글자처럼 보이는 칸은 모두 뺌)."""
     P = []
@@ -143,10 +143,9 @@ def ramen_pack(name):
         _poly(P, f"steam{k}", [(px - 0.0015, py) for px, py in pts] + [(px + 0.0015, py) for px, py in pts[::-1]], zf + 0.0008, _m("cream"))
     _poly(P, "chili", [(0.07, 0.022), (0.085, 0.028), (0.094, 0.02), (0.1, 0.004), (0.098, -0.008), (0.09, 0.006), (0.078, 0.016)], zf, _m("red"))
     _poly(P, "chili_top", [(0.066, 0.02), (0.072, 0.03), (0.08, 0.03), (0.076, 0.022)], zf + 0.0006, _m("green"))
-    # 비닐 이음매와 손잡이
-    _part(P, "seal", (0.25, 0.012, 0.03), (0, 0.098, 0.0), _m("film"), 0.004, 2)
-    _part(P, "handle", (0.08, 0.03, 0.006), (0, 0.112, 0.0), _m("film"), 0.008, 3)
-    _part(P, "hole", (0.05, 0.012, 0.007), (0, 0.112, 0.0), _m("grey"), 0.005, 3)
+    # 12/1: 위쪽 손잡이를 뺌 (생성 그림에서 가방 · 아이스박스처럼 보였음). 실제 멀티팩처럼 양 끝을 눌러 붙인 납작한 이음매만 둔다.
+    for sx in (-1, 1):
+        _part(P, f"seal{sx}", (0.016, 0.17, 0.004), (0.137 * sx, 0, 0.0), _m("warm"), 0.001, 1)
     return _join(P, name)
 
 
@@ -281,6 +280,18 @@ def refresh_meat():
         old = bpy.data.meshes.get(name + "_old")
         if old and old.users == 0:
             bpy.data.meshes.remove(old)
+    return n
+
+
+def refresh_ramen():
+    """라면 묶음만 다시 만들고 장면의 모든 사용처를 새 메쉬로 바꾼다 (12/1 손잡이 삭제)."""
+    me = ramen_pack("PKG_ramen"); n = 0
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.data.name == "PKG_ramen_old":
+            o.data = me; n += 1
+    old = bpy.data.meshes.get("PKG_ramen_old")
+    if old and old.users == 0:
+        bpy.data.meshes.remove(old)
     return n
 
 

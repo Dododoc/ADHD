@@ -1,0 +1,101 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [04:36:08.231, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [04:36:08.236, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [04:36:08.249, client_lib.py:163]
+BlenderMCP addon registered
+Created history step 02d74cc2-02c4-4948-9584-eb978cd407ae
+ℹ️  blendkit: Created new search history step [04:36:08.288, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:36:08.289, download.py:465]
+00:05.453  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Blender\mart\mart_layout_v02.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:36:08.992, download.py:465]
+<string>:32: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+PALETTE_APPLIED mart 89 view Standard
+SCENE_CUT S0-1 3.5 0
+SCENE_CUT S0-2 3.5 84
+SCENE_CUT S1-1 8.5 168
+SCENE_CUT S1-3 3.0 372
+SCENE_CUT MA-1 8.0 444
+SCENE_CUT M1-1 8.5 636
+SCENE_CUT M1-2 5.0 840
+SCENE_CUT K0a-1 3.5 960
+SCENE_CUT K0-1 2.5 1044
+SCENE_CUT K1-1 10.0 1104
+SCENE_CUT M1-1m 3.5 1344
+SCENE_CUT M1-1mr 3.5 1428
+SCENE_CUT M1-3 13.0 1512
+SCENE_CUT K0b-1 6.0 1824
+SCENE_CUT M2-1m 8.5 1968
+SCENE_CUT M2-1b 3.5 2172
+SCENE_CUT M2-1c 4.5 2256
+SCENE_CUT M2-2m 12.0 2364
+SCENE_CUT K0d-1 6.0 2652
+SCENE_CUT MA-2 4.0 2796
+SCENE_CUT MA-2r 3.5 2892
+SCENE_CUT M3-1c 3.0 2976
+SCENE_CUT M3-2 3.5 3048
+SCENE_CUT K0f-1 6.0 3132
+SCENE_CUT M3-1 3.0 3276
+SCENE_CUT M3-1n 3.0 3348
+SCENE_CUT MA-3 5.5 3420
+SCENE_CUT M2-1s 9.0 3552
+SCENE_CUT M2-2s 14.0 3768
+SCENE_CUT K0e-1 6.0 4104
+SCENE_CUT M3-1sp 2.5 4248
+SCENE_CUT M3-2p 3.5 4308
+SCENE_CUT K0g-1 6.0 4392
+SCENE_CUT M2-1 8.5 4536
+SCENE_CUT M2-2 16.5 4740
+SCENE_CUT K0c-1 6.0 5136
+SCENE_CUT MA-5 4.0 5280
+SCENE_CUT MA-5r 3.5 5376
+SCENE_CUT M3-1g 3.0 5460
+SCENE_CUT M4-1 3.0 5532
+SCENE_CUT M4-2 3.0 5604
+SCENE_CUT K0h-1 6.0 5676
+SCENE_CUT MA-6 4.0 5820
+SCENE_CUT MA-6r 3.5 5916
+SCENE_CUT M4-1g 3.0 6000
+SCENE_CUT M5-1 13.5 6072
+SCENE_CUT M5-3 7.0 6396
+SCENE_CUT K0l-1 3.5 6564
+SCENE_CUT M5-2 7.5 6648
+SCENE_CUT K0k-1 4.0 6828
+SCENE_CUT M4-1gt 2.5 6924
+SCENE_CUT M4-1t 2.5 6984
+SCENE_CUT M4-2t 3.5 7044
+SCENE_CUT K0j-1 6.0 7128
+SCENE_CUT MA-8 4.0 7272
+SCENE_CUT M4-1p 2.5 7368
+SCENE_CUT M4-2p 3.5 7428
+SCENE_CUT K0i-1 5.0 7512
+SCENE_CUT M4-1gp 2.5 7632
+SCENE_CUT MA-8w 7.5 7692
+SCENE_CUT M6-1 6.5 7872
+SCENE_CUT M6-2 10.5 8028
+SCENE_CUT K0m-1 6.5 8280
+SCENE_CUT M6-1w 11.0 8436
+SCENE_CUT K3-1 4.0 8700
+SCENE_CUT K2-1 3.0 8796
+SCENE_CUT K2h-1 2.5 8868
+SCENE_CUT K2f-1 2.5 8928
+SCENE_CUT K2i-1 2.5 8988
+SCENE_CUT K2j-1 2.5 9048
+SCENE_CUT K2a-1 2.5 9108
+SCENE_CUT K2b-1 2.5 9168
+SCENE_CUT K2d-1 2.5 9228
+SCENE_CUT M3-1s 3.0 9288
+SCENE_CUT K2g-1 2.5 9360
+SCENE_CUT K2k-1 2.5 9420
+SCENE_CUT K2m-1 2.5 9480
+SCENE_CUT K2n-1 2.5 9540
+Info: Saved as "mart_previz.blend"
+SCENE_DONE mart 78 cuts 9600 frames
+ℹ️  blendkit: Unregistering Blendkit add-on [04:36:46.244, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [04:36:46.246, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

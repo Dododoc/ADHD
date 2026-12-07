@@ -24,6 +24,8 @@ public abstract class ThoughtView : MonoBehaviour
     public virtual void SetContext(string initialThought) { }
     /// 화면에 실제로 띄우는 문구 (원문 → 화면용). 줄바꿈은 " / "
     public virtual string Display(string original) => original;
+    /// 흐르는 생각: 결과 영상 도중 잠깐 맺혔다 흩어지는 문구 (고르지 않음). 줄바꿈은 " / "
+    public virtual void Flow(string text, float seconds) { }
     /// 장면 분위기: "mart"(빠르고 촘촘) / "camp"(느리게 위로, 불티 색)
     public virtual void SetMood(string scene) { }
     /// 처음으로 돌아갈 때 화면을 비움

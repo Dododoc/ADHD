@@ -1,0 +1,23 @@
+First-person view of a person standing still behind a shopping cart in a supermarket aisle, continuing from the start image in one single continuous shot of 11 seconds. The start image fixes the look: its soft low-poly 3D style, colours, lighting, the two hands in grey sleeves, the wire cart with the red handle and the bag of lettuce stay exactly as drawn for the whole shot. The lighting and the colour of the floor, walls, shelves and skin never change from the start image: no colour shift, no brightness change, no jump, no cut.
+
+The reference video is a rough grey 3D previsualisation of this same shot. Take from it only: the camera movement and its timing, the path and timing of the person walking away, and the moment, size and place of the phone in front of the view. Never copy its flat colours, its tiled floor, its stiff sliding figure, its phone floating without a hand, or its rough shapes.
+
+The cart does not move at all during the whole shot. The viewer does not walk. The cart is a simple open wire basket on wheels: when the gaze tilts down, the part of the cart just below and behind the red handle shows only the same grey wire mesh and the dark floor seen through it. The cart has no child seat, no seat flap, no fold-down plate and no red or coloured part anywhere except the red handle bar; nothing new appears inside or under the cart.
+
+Seconds 0 to 3: the viewer stands still; the view only moves as much as calm breathing. Ahead in the aisle the friend, seen from behind, in a navy padded jacket with a shopping basket in one hand, walks away with natural relaxed steps, arms and legs moving like a real person, then turns left around the end of the left shelf and disappears behind it. The friend never turns to face the camera and does not come back.
+
+Seconds 2.3 to 4: the right hand lets go of the red handle, goes down out of the bottom of the frame to a pocket, and comes back up holding a dark smartphone, lifting it up in front of the chest toward the face. The left hand keeps holding the red handle the whole time. The phone enters the frame from the bottom before the head moves.
+
+Seconds 3.3 to 5: only then the head tilts down a little, slowly and softly, by a small amount, like a person whose eyes already look at the phone. The view never points down at the cart: the far end of the aisle with the butcher counter and the clock stays visible along the top of the frame the whole time.
+
+Seconds 5 to 6.2: the viewer reads the phone. It is held upright in the right hand in the lower middle of the frame, above the cart handle, the screen facing the viewer. The screen is switched off: one flat plain black rectangle with no reflections, no icons, no text, no glow. The phone keeps exactly the same size, shape and colour while it is visible. The hand holds it from the sides and the bottom: the fingers and thumb stay on the edges and never cover the screen, so the two top corners and the left and right edges of the black screen are always clearly visible. The phone may move very slightly with the hand, as a real held phone does.
+
+Seconds 6.2 to 7.6: the right hand lowers the phone out of the bottom of the frame into the pocket, and the head lifts back up to the aisle.
+
+Seconds 7.1 to 9.7: the head turns to the right to glance at the shelf on the right side for a moment, then turns back to look straight down the aisle. The right hand comes back and takes the red handle again.
+
+Seconds 9.7 to 11: stillness. Both hands hold the red handle exactly as in the start image, and the view looks straight down the aisle exactly as in the start image, only without the friend.
+
+People: besides the friend there is only the butcher in white behind the meat showcase at the far end, who stays at his place and slowly tidies the trays. No other people appear.
+
+Rules: every product on the shelves keeps its shape, colour, count and place from the start image, also when the view tilts or turns. The clock reads 15:02 while it is visible. No doors, no new objects, no other shoppers. Only the two hands and grey sleeves of the viewer are visible, never a face or body. The floor stays plain and smooth as in the start image, without tile lines. No text other than 15:02 and 1+1. No camera cuts.

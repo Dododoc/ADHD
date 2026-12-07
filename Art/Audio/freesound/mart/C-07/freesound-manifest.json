@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:42:29.773Z",
+  "sounds": [
+    {
+      "soundId": 488578,
+      "name": "Slurping Noodles",
+      "username": "sirTmoney",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/sirTmoney/sounds/488578/",
+      "fileName": "C-07_c1_488578_slurping_noodles.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:28.078Z"
+    },
+    {
+      "soundId": 568040,
+      "name": "coffee slurp 8",
+      "username": "benkenart",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/benkenart/sounds/568040/",
+      "fileName": "C-07_c2_568040_coffee_slurp_8.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:28.930Z"
+    },
+    {
+      "soundId": 568041,
+      "name": "coffee slurp 7",
+      "username": "benkenart",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/benkenart/sounds/568041/",
+      "fileName": "C-07_c3_568041_coffee_slurp_7.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:29.769Z"
+    }
+  ]
+}

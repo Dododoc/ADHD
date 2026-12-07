@@ -24,6 +24,11 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
     int martWord=-1, martBranch=-1, campMain=-1, campTail=-1, campVersion;
     float nextDemoSubmit;
     bool autoPilot;
+    // 방향키로 컷 넘기기 · 돌아가기 (12/7): 본 컷을 차례로 적어 두고, ← 는 앞 컷부터 다시 틀어 지금 자리까지 이어서 돌아온다
+    readonly List<string> played=new();
+    int pending;            // 아직 처리 안 한 방향키: + 넘기기, - 돌아가기
+    bool busy,dimmed;       // busy = 컷을 트는 중
+    string held;            // 지금 멈춰 있는 화면의 컷 (다시 보기가 끝나면 이 화면으로)
     public bool AutoPilot
     {
         get=>autoPilot;
@@ -42,6 +47,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
     void Start()
     {
         data=JObject.Parse(flowJson.text);
+        lower.SetLines(data["lines"] as JObject);
         Bind();
         StartCoroutine(Run());
     }
@@ -83,10 +89,13 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         {
             if(keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
             if(keyboard.rKey.wasPressedThisFrame){Restart();return;}
-            if(keyboard.rightArrowKey.wasPressedThisFrame)lower.SkipRequested=true;
+            if(keyboard.rightArrowKey.wasPressedThisFrame)Step(1);
+            if(keyboard.leftArrowKey.wasPressedThisFrame)Step(-1);
             if(keyboard.leftBracketKey.wasPressedThisFrame)Speed=speed/2;
             if(keyboard.rightBracketKey.wasPressedThisFrame)Speed=speed*2;
         }
+        if(busy&&pending>0)lower.SkipRequested=true;       // 컷이 준비되는 동안 누른 것도 놓치지 않게 매 프레임 건넴
+        else if(busy&&pending<0)lower.StopRequested=true;
         if(!AutoPilot||art==null)return;
         var survey=art.GetComponent<MarketThoughtChat>();
         if(survey!=null&&!survey.CompanionSurveyDone)
@@ -98,20 +107,20 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
 
     IEnumerator Run()
     {
-        Phase="survey/intro"; lower.Clear();lower.SetDim(true);
-        while(!opening)yield return null;
+        Phase="survey/intro"; lower.Clear();Dim(true);
+        yield return Wait(()=>opening);
         Phase="opening";
         yield return Play(Sequence("opening"));
         Phase="mart/choose";
-        lower.Hold((string)data["mart"]["hub"]);lower.SetDim(true);
-        while(martWord<0)yield return null;
+        HoldAt((string)data["mart"]["hub"]);Dim(true);
+        yield return Wait(()=>martWord>=0);
         int initialIndex=martWord==13?8:MartInitial[martBranch];
         var initial=data["mart"]["initial"][initialIndex];
         var approach=Items(initial["approach"]);
         lower.Land(art.CompanionMainText(martWord));
         Phase="mart/approach";yield return Play(approach);
-        lower.SetDim(true);
-        while(!martReady)yield return null;
+        Dim(true);
+        yield return Wait(()=>martReady);
         string tailId=martWord==13?"m_kids":MartTail[martBranch];
         var tail=data["mart"]["tails"][tailId];
         var market=data["mart"]["results"][(string)tail["result"]];
@@ -123,9 +132,9 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
 
         Phase="mart/puzzle";
         art.CompanionCampAllowed=true;
-        while(camp==null) yield return null;
+        yield return Wait(()=>camp!=null);
         Phase="camp/choose";lower.ClearLand();
-        lower.Hold((string)data["camp"]["hub"]);lower.SetDim(true);
+        HoldAt((string)data["camp"]["hub"]);Dim(true);
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;
@@ -146,6 +155,11 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
                 preview=StartCoroutine(Preview(clips,()=>previewDone=true));
                 seenVersion=campVersion;
             }
+            else if(previewDone)
+            {
+                if(pending<0&&played.Count>0){previewDone=false;preview=StartCoroutine(ReviewThen(()=>previewDone=true));}
+                else pending=0;
+            }
             yield return null;
         }
         while(!previewDone)yield return null;
@@ -163,6 +177,15 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         else if((string)market["type"]=="빠뜨림"&&(bool)market["drink"]&&ending["drink"]!=null)endingClips=Items(ending["drink"]);
         Say("엔딩: "+endingId+" "+ending["name"]);
         Phase="ending";lower.ClearLand();yield return Play(endingClips);
+        // 엔딩 뒤 일기장 (12/5 결정): 겪은 경로대로 문장이 적히고 질문 한 줄. 문구는 flow.json의 diary
+        pending=0;
+        if(data["diary"] is JObject diary)
+        {
+            Phase="diary";
+            var lines=LowerScreen.DiaryLines(diary,(string)tail["result"],(string)market["extra"],endingId);
+            Say("일기: "+string.Join(" ",lines));
+            yield return lower.Diary(lines,1.8f/Mathf.Max(1f,speed),(string)diary["question"]);
+        }
         while(HoldEnding)yield return null;
         yield return new WaitForSeconds(endHoldSeconds);
         Restart();
@@ -170,13 +193,53 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
 
     IEnumerator Preview(List<string> clips,Action done)
     {
-        Phase="camp/approach";yield return Play(clips);lower.SetDim(true);done();
+        Phase="camp/approach";yield return Play(clips);Dim(true);done();
     }
     IEnumerator Play(List<string> clips)
     {
-        lower.SetDim(false);
-        foreach(string clip in clips)yield return lower.PlayCut(clip);
+        Dim(false);held=null;
+        foreach(string clip in clips){played.Add(clip);yield return Replay(played.Count-1);}
     }
+    /// 방향키 한 번. +1 = 지금 컷 넘기기, -1 = 앞 컷으로 (멈춘 화면에서는 방금 본 컷). 여러 번 누르면 그만큼
+    public void Step(int direction)
+    {
+        pending=direction>0?Mathf.Max(pending,0)+1:Mathf.Min(pending,0)-1;
+    }
+    // 적어 둔 컷을 from번째부터 끝까지 튼다. 트는 중에 → 는 그 컷을 넘기고, ← 는 한 컷씩 더 앞으로 간다
+    IEnumerator Replay(int from)
+    {
+        int cursor=from;
+        while(cursor<played.Count)
+        {
+            lower.Note=cursor<played.Count-1?$"  [다시 보기 {cursor+1}/{played.Count} · → 넘기기 · ← 더 앞으로]":"";
+            busy=true;
+            yield return lower.PlayCut(played[cursor]);
+            busy=false;
+            if(pending<0){cursor=Mathf.Max(0,cursor+pending);pending=0;}
+            else{if(pending>0)pending--;cursor++;}
+        }
+        lower.Note="";
+    }
+    // 멈춘 화면(생각 고르기 등)에서 ← : 방금 본 컷부터 다시 보고 멈춘 화면으로 돌아온다
+    IEnumerator Review()
+    {
+        int from=Mathf.Max(0,played.Count+pending);pending=0;
+        lower.SetDim(false);
+        yield return Replay(from);
+    }
+    IEnumerator ReviewThen(Action done){yield return Review();Resume();done();}
+    void Resume(){if(held!=null)lower.Hold(held);lower.SetDim(dimmed);}
+    IEnumerator Wait(Func<bool> ready)
+    {
+        while(!ready())
+        {
+            if(pending<0&&played.Count>0){yield return Review();if(!ready())Resume();}
+            pending=0;
+            yield return null;
+        }
+    }
+    void Dim(bool on){dimmed=on;lower.SetDim(on);}
+    void HoldAt(string cut){held=cut;lower.Hold(cut);}
     List<string> Sequence(string name)=>Items(data["sequences"][name]);
     static List<string> Items(JToken token)=>token==null||token.Type==JTokenType.Null?new():token.Select(t=>(string)t).ToList();
     List<string> WithReturn(List<string> clips,string returnClip)
@@ -191,6 +254,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         rig=Instantiate(rigPrefab);rig.name="Original Media Art Rig";
         opening=martReady=campReady=false;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
+        played.Clear();pending=0;busy=false;held=null;lower.Note="";
         Log.Clear();Bind();StartCoroutine(Run());
     }
     void Say(string text){Log.Add(text);Debug.Log("[OriginalMediaArtFlow] "+text);}

@@ -1,0 +1,1443 @@
+{
+  "mode": "built-in image_gen",
+  "source": "Art/Renders/keyframes/regen_1201.html",
+  "sourceSha256": "e8c82b580e0d1f25ce7078f5472f54887b7ddb0d74be03d1396d58102acfec83",
+  "stage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/",
+  "startedAt": "2026-11-30T17:26:46.756Z",
+  "status": "complete",
+  "order": [
+    "C60",
+    "M06",
+    "M01",
+    "M24",
+    "M14",
+    "M10",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C01",
+    "C15",
+    "C18",
+    "C16",
+    "C17",
+    "C32",
+    "C40",
+    "C48",
+    "C23",
+    "C25",
+    "C28",
+    "C29",
+    "C45",
+    "C46",
+    "C52",
+    "C34",
+    "C37",
+    "M05",
+    "M08",
+    "M09"
+  ],
+  "frames": [
+    {
+      "no": "C60",
+      "title": "1. C60 · E6-3 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking down at the ground right in front of our low wooden camp table: a spilled reddish-brown sauce stain with a few small drops around it lies on the dirt between me and the table. At the top of the frame are the front edge of the table with the leftover dishes and its dark metal legs; at the far left edge is part of the olive-green backpack. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/camp/E6-3_end.png",
+        "Art/Renders/conti/E6-3_end.png",
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C60_E6-3_end.png",
+      "beforeSha256": "79ecfbe453f6c2d722af5831e8b16f482626b21368f2ac7b98acdc0d42ac84a5",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C60_E6-3_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C60_E6-3_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C60_E6-3_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "generate",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/E6-3_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/E6-3_end.png",
+          "sha256": "89eacc1515c62370c021683c41a76112e938d054318b86b13d7e6f63a216a1bc"
+        },
+        {
+          "logicalPath": "Art/Renders/conti/E6-3_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/conti/E6-3_end.png",
+          "sha256": "77f0489e632a0780871afb294118beddeda60b2b28206edc7d58fcf589fa3c9c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C01_C0-2_end.png",
+          "sha256": "1e0bd82249da40ab81fe1575179e5bff326f787dc801dd8ca2793256dcb5c560"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C58_E6-1_start.png",
+          "sha256": "e3146273e009b953fa1caf1018eaaa43b73027836e66eb95a19963a85504d358"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-fca9dd73-26b3-4335-a3f6-a43c5c653934.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: Looking down at the ground right in front of our low wooden camp table: a spilled reddish-brown sauce stain with a few small drops around it lies on the dirt between me and the table. At the top of the frame are the front edge of the table with the leftover dishes and its dark metal legs; at the far left edge is part of the olive-green backpack. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is night at a campsite: most of the frame stays in deep navy darkness, and warm amber light comes only from the light sources that are visible (campfire, hanging lantern, string lights, glowing tents), pooling softly on the ground around them, with a faint haze in the air. Muted, slightly desaturated palette: deep navy, dark slate, off-white, warm amber, and a dull red for meat. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. No readable text. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. If a tall curving ribbon rises above the grill, it is campfire smoke: draw it as soft translucent smoke. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both, but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nUse Image 1's DOWNWARD camera exactly: dirt dominates most of frame, table's front edge and leftover dishes cropped across the TOP, two dark table legs above the central reddish-brown sauce spill, backpack cropped at extreme LEFT. Do not copy Image 3 or 4's wide campsite/level camera. Spill is a flat irregular reddish-brown stain on ground with a handful of separate droplets, not a crack or embossed mark. No hands, no people added, no grill brought into view.",
+      "sha256": "50db37fc63f58aeca95243bd75c31a244593dba9f0fade3bd41e4e7b1736e1dc",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:29:21.225Z",
+      "notes": []
+    },
+    {
+      "no": "M06",
+      "title": "2. M06 · MA-2 end — 카트를 온전하게 (왼쪽 벽 · 손잡이) (편집만)",
+      "prompt": "Edit image 1 only. The shopping cart is drawn only half: its left side is missing and the red handle floats in the air. Draw the whole cart: a complete wire basket with a left side wall, a right side wall and a front wall, and the red handle bar joined at both ends to the two grey corner posts of the basket (red caps on top of the posts), like the cart in image 2.\nThe cart stays in the same place and at the same size, seen from above behind the handle; my left hand keeps gripping the red handle and my right hand keeps holding the dark phone in front of it. Through the wires the floor is visible.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+      "beforeSha256": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M06_MA-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M06_MA-2_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M06_MA-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M06_MA-2_end.png",
+          "sha256": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M01_S1-1_end.png",
+          "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0d9a1118-5023-40ed-a12a-7f295e94344c.png",
+      "actualPrompt": "Edit image 1 only. The shopping cart is drawn only half: its left side is missing and the red handle floats in the air. Draw the whole cart: a complete wire basket with a left side wall, a right side wall and a front wall, and the red handle bar joined at both ends to the two grey corner posts of the basket (red caps on top of the posts), like the cart in image 2.\nThe cart stays in the same place and at the same size, seen from above behind the handle; my left hand keeps gripping the red handle and my right hand keeps holding the dark phone in front of it. Through the wires the floor is visible.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep the phone and BOTH hands exactly as image 1, including blank screen and framing. Add the missing LEFT basket wall from the near left handle post around x420,y880 toward the far left basket corner behind the phone around x650,y270. The red near handle terminates in joined grey uprights at both ends rather than floating. The phone correctly occludes the middle of the basket.",
+      "sha256": "0235c5637472ecd0c064169bae93628dbe78dd5cb0f850b6002116097da862eb",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:31:42.911Z",
+      "notes": []
+    },
+    {
+      "no": "M01",
+      "title": "3. M01 · S1-1 end — 허브: 왼쪽 선반을 캠핑 용품으로 (MA-8 끝 그림과 같게) (편집만)",
+      "prompt": "Edit image 1 only. The shelves at the left edge of the frame (the nearest shelf unit on the left, three levels, now filled with dark navy boxes with orange labels) must show the same goods as the shelf in image 2, because it is the same shelf seen from further away. Replace only the goods on those left shelves with: a row of small black camping lanterns with warm glowing windows, a row of pink marshmallow bags with a round window showing white marshmallows, dark grey bottles, and plain white boxes. Keep the white shelf boards and the perspective.\nSecond change: the small butcher behind the meat counter in the distance now faces forward toward the showcase and me instead of showing his back: white coat, short dark hair, head tilted slightly down at his work. He is small, so his face is only two tiny dark dots for eyes and nothing more. He stays in the same place and at the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+      "beforeSha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M01_S1-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M01_S1-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M01_S1-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M01_S1-1_end.png",
+          "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M11_MA-8_end.png",
+          "sha256": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-76d58ebf-e6f4-421d-8580-769f34dfc68a.png",
+      "actualPrompt": "Edit image 1 only. The shelves at the left edge of the frame (the nearest shelf unit on the left, three levels, now filled with dark navy boxes with orange labels) must show the same goods as the shelf in image 2, because it is the same shelf seen from further away. Replace only the goods on those left shelves with: a row of small black camping lanterns with warm glowing windows, a row of pink marshmallow bags with a round window showing white marshmallows, dark grey bottles, and plain white boxes. Keep the white shelf boards and the perspective.\nSecond change: the small butcher behind the meat counter in the distance now faces forward toward the showcase and me instead of showing his back: white coat, short dark hair, head tilted slightly down at his work. He is small, so his face is only two tiny dark dots for eyes and nothing more. He stays in the same place and at the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe requested tiny two eye dots on the butcher are an explicit exception to the generic no-faces line: add only two tiny dots to his small forward-facing head. Do not change the orange tasting employee or blue shopper. Preserve existing clock 15:02 and 1+1 sign verbatim. Keep cart, hands, shelves boards and entire camera untouched; only left shelf contents and tiny butcher orientation change.",
+      "sha256": "17dcad091d787d11435fd5ec67ea12b66ce4a8fb6cf212fee13e936e46ae1cbc",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:34:32.803Z",
+      "notes": []
+    },
+    {
+      "no": "M24",
+      "title": "4. M24 · M4-2 end — 카트를 온전하게 + 왼쪽 선반 (M01을 고친 뒤에) (편집만)",
+      "prompt": "Edit image 1 only. Three changes. Image 2 is the same place without the phone.\n1. The shopping cart is drawn only half: its left side is missing and the red handle floats in the air. Draw the whole cart: a complete wire basket with a left side wall, a right side wall and a front wall, and the red handle bar joined at both ends to the two grey corner posts of the basket (red caps on top of the posts), like the cart in image 2. The cart is at the bottom of the frame as in image 2, partly hidden behind the dark phone; my left hand grips the red handle.\n2. The goods on the shelves at the left edge of the frame become the same as on the left shelves of image 2.\n3. The small butcher behind the meat counter faces forward exactly as in image 2 (white coat, short dark hair, face of two tiny dark dots).\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+      "beforeSha256": "97e40af0b8eb17be1992ab3170b9670429b96aadb3d798d6a9e76cf57d18f934",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M24_M4-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M24_M4-2_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M24_M4-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M24_M4-2_end.png",
+          "sha256": "97e40af0b8eb17be1992ab3170b9670429b96aadb3d798d6a9e76cf57d18f934"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M01_S1-1_end.png",
+          "sha256": "17dcad091d787d11435fd5ec67ea12b66ce4a8fb6cf212fee13e936e46ae1cbc"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a5c08dcf-7c4d-4748-b6d5-3adaa84e5148.png",
+      "actualPrompt": "Edit image 1 only. Three changes. Image 2 is the same place without the phone.\n1. The shopping cart is drawn only half: its left side is missing and the red handle floats in the air. Draw the whole cart: a complete wire basket with a left side wall, a right side wall and a front wall, and the red handle bar joined at both ends to the two grey corner posts of the basket (red caps on top of the posts), like the cart in image 2. The cart is at the bottom of the frame as in image 2, partly hidden behind the dark phone; my left hand grips the red handle.\n2. The goods on the shelves at the left edge of the frame become the same as on the left shelves of image 2.\n3. The small butcher behind the meat counter faces forward exactly as in image 2 (white coat, short dark hair, face of two tiny dark dots).\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nUse image 1 as edit target; KEEP the dark phone, existing hands and original camera unchanged. Complete the cart visible around and behind the phone: left basket wall and near red handle physically joined to grey upright corners at both ends. Copy left shelf merchandise and tiny forward butcher from image 2. Preserve 15:02 and 1+1 text already present. Requested two tiny butcher eye dots are permitted; do not add other faces.",
+      "sha256": "03d6ad3a25d1b3fac2afe6db038510b302ba9762cd0cfabe9726dcda11285478",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:37:19.643Z",
+      "notes": []
+    },
+    {
+      "no": "M14",
+      "title": "5. M14 · M1-1 end — 카트 손잡이 추가 (편집만)",
+      "prompt": "Edit image 1 only. The shopping cart in the middle has no handle. Add the cart's red handle bar: a straight red bar across the near top edge of the basket, joined at both ends to the two grey corner posts with red caps, like the handle in image 2. The handle runs horizontally between my two forearms, in front of the basket and below the two meat trays; nobody holds it.\nThe two meat trays in my hands, the basket and the green item inside it stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+      "beforeSha256": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M14_M1-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M14_M1-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M14_M1-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M14_M1-1_end.png",
+          "sha256": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M01_S1-1_end.png",
+          "sha256": "17dcad091d787d11435fd5ec67ea12b66ce4a8fb6cf212fee13e936e46ae1cbc"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e47fb0f2-b515-4809-b490-aeed8464d942.png",
+      "actualPrompt": "Edit image 1 only. The shopping cart in the middle has no handle. Add the cart's red handle bar: a straight red bar across the near top edge of the basket, joined at both ends to the two grey corner posts with red caps, like the handle in image 2. The handle runs horizontally between my two forearms, in front of the basket and below the two meat trays; nobody holds it.\nThe two meat trays in my hands, the basket and the green item inside it stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly add the separate thick RED NEAR HANDLE across the near end of the cart, BELOW and BEHIND the two held meat trays. Its visible middle segment may peek through the gap between trays around y710, with natural occlusion by trays/forearms. Do NOT recolor the thin FAR rim at y270 into a handle. Keep the white/orange meat labels and both trays/hands exactly.",
+      "sha256": "b0c8eb09aa4cc710e9fad2deab41abb5bd8384e186c89cfd5cbcc1a006bb51aa",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:39:54.284Z",
+      "notes": []
+    },
+    {
+      "no": "M10",
+      "title": "6. M10 · M5-1 end — 카트와 손을 크게 (편집만)",
+      "prompt": "Edit image 1 only. The shopping cart and my two hands at the bottom of the frame are drawn too small. Redraw only the cart and my hands larger, at the same size as in image 2: the red handle bar spans about one third of the frame width, both hands in grey sleeves grip it near its ends and my forearms run off the bottom edge, and the wire basket in front of it is correspondingly bigger. The cart stays centred at the bottom. It covers a little more of the lowest toy shelf.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png",
+      "beforeSha256": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M10_M5-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M10_M5-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M10_M5-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M10_M5-1_end.png",
+          "sha256": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M01_S1-1_end.png",
+          "sha256": "17dcad091d787d11435fd5ec67ea12b66ce4a8fb6cf212fee13e936e46ae1cbc"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-1ec8b606-ee38-4303-9147-60f303dbff0e.png",
+      "actualPrompt": "Edit image 1 only. The shopping cart and my two hands at the bottom of the frame are drawn too small. Redraw only the cart and my hands larger, at the same size as in image 2: the red handle bar spans about one third of the frame width, both hands in grey sleeves grip it near its ends and my forearms run off the bottom edge, and the wire basket in front of it is correspondingly bigger. The cart stays centred at the bottom. It covers a little more of the lowest toy shelf.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly redraw the first-person cart/hands larger, matching the natural proportions and hand size of image 2. Keep every toy, shelf, pennant and sign in image 1 untouched. Keep cart bottom-centered, forearms cropped by bottom edge, enlarged basket occluding a little more of the bottom shelf. Do not change store camera.",
+      "sha256": "9fadf84db186dd0b6b9df51e3c83c0194136929b4bce6c149beb0f5265f15f94",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:42:10.952Z",
+      "notes": []
+    },
+    {
+      "no": "C07",
+      "title": "7. C07 · K4-1 start — 아이스박스 색 (편집만)",
+      "prompt": "Edit image 1 only. The small olive-green box on the ground near the chairs is the cooler box. It is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid. Recolour only that box; it stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+      "beforeSha256": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C07_K4-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C07_K4-1_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C07_K4-1_start_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C07_K4-1_start.png",
+          "sha256": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-e0309c4d-df13-4244-822c-3e0bd695b2b3.png",
+      "actualPrompt": "Edit image 1 only. The small olive-green box on the ground near the chairs is the cooler box. It is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid. Recolour only that box; it stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "2e6c4de3c14cf08ce87c937ad7eacfe7f0b33b959465525e9cf872331d3af0d7",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:44:25.58Z",
+      "notes": []
+    },
+    {
+      "no": "C08",
+      "title": "8. C08 · K4-1 end — 그릴을 비움 + 아이스박스 색 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. I have only just arrived, so nothing is cooking yet. Remove the strips of meat from the round charcoal grill: the grate of thin bars is bare, with coals glowing under it. The tongs stay lying on the grill.\n2. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+      "beforeSha256": "4948a2d474bd646afc8711257fabaade24f2f1cfb694bff4abd138148364ce95",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C08_K4-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C08_K4-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C08_K4-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C08_K4-1_end.png",
+          "sha256": "4948a2d474bd646afc8711257fabaade24f2f1cfb694bff4abd138148364ce95"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a04d6d9e-2ad1-41f2-971c-c982a22c0dce.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. I have only just arrived, so nothing is cooking yet. Remove the strips of meat from the round charcoal grill: the grate of thin bars is bare, with coals glowing under it. The tongs stay lying on the grill.\n2. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nRemove all FOUR meat strips only from the small cooking grill in lower center, preserving its resting black-gripped tongs and thin grate bars. The OTHER bowl at middle-right is a campfire and its flames/logs stay unchanged. Recolour cooler body from olive to cream to match its already cream lid; keep dark handle.",
+      "sha256": "dc2d0194303fd7111b55286aca4f296b659942cddfc000191adffc7fbe6dacf0",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:46:58.73Z",
+      "notes": []
+    },
+    {
+      "no": "C09",
+      "title": "9. C09 · K4-2 end — 그릴을 비움 + 왼손에 고기 팩 + 스피커 (편집만)",
+      "prompt": "Edit image 1 only. Three changes.\n1. Nothing is cooking yet. Remove the strips of meat from the round charcoal grill at the bottom: the grate of thin bars is bare, with coals glowing under it. The tongs stay lying on the grill and thin smoke still rises.\n2. Add my left hand at the bottom left corner of the frame: a simple low-poly hand in a grey sleeve coming up from the bottom edge, holding a white foam tray with four raw strips of pork belly (pink meat with white fat stripes). The tray is partly cut off by the bottom edge and does not cover the grill.\n3. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+      "beforeSha256": "924df37b65cc13399232d136d9853ce125200a861e2411c9c5cfe4be0bd6f33d",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C09_K4-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C09_K4-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C09_K4-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C09_K4-2_end.png",
+          "sha256": "924df37b65cc13399232d136d9853ce125200a861e2411c9c5cfe4be0bd6f33d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-fb4e85e1-ecf0-40eb-a3ae-df8025cb8cfe.png",
+      "actualPrompt": "Edit image 1 only. Three changes.\n1. Nothing is cooking yet. Remove the strips of meat from the round charcoal grill at the bottom: the grate of thin bars is bare, with coals glowing under it. The tongs stay lying on the grill and thin smoke still rises.\n2. Add my left hand at the bottom left corner of the frame: a simple low-poly hand in a grey sleeve coming up from the bottom edge, holding a white foam tray with four raw strips of pork belly (pink meat with white fat stripes). The tray is partly cut off by the bottom edge and does not cover the grill.\n3. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep camera unchanged. Only foreground LEFT hand/tray is added in bottom-left, naturally cropped, clear of grill. All four grill meat strips disappear, but resting tongs and thin smoke stay. The small speaker goes on the PREP TABLE at left-middle beside green box and white roll, not on the low dining table. Use image 2 only as speaker design reference, not its camera or people's pose.",
+      "sha256": "665d631b576e650a5380c2eae92a7aa61b0ca844a960f398b2d8624a88060b23",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:49:52.447Z",
+      "notes": []
+    },
+    {
+      "no": "C10",
+      "title": "10. C10 · C0-1 end — 가방 모양 · 방향 (편집만)",
+      "prompt": "Edit image 1 only. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+      "beforeSha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C10_C0-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C10_C0-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C10_C0-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7421c755-3d84-4360-8b30-88c806e85357.png",
+      "actualPrompt": "Edit image 1 only. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly edit the partly frame-cropped backpack at extreme left; do not uncrop it or shift it right to show it all. Match image 2's large front pocket/two buckle straps/flap lid design at original scale. Preserve foreground hand gripping tongs and all four cooking meat strips exactly.",
+      "sha256": "5ae715a9e0d3a35c33cc6df3bdb4c3123e63a7fdc0653dc46701367f7e3768af",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:52:38.675Z",
+      "notes": []
+    },
+    {
+      "no": "C01",
+      "title": "11. C01 · C0-2 end — 허브: 가방 방향 + 스피커 (편집만)",
+      "prompt": "Edit image 1 only. Two small changes.\n1. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+      "beforeSha256": "1e0bd82249da40ab81fe1575179e5bff326f787dc801dd8ca2793256dcb5c560",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C01_C0-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C01_C0-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C01_C0-2_end.png",
+          "sha256": "1e0bd82249da40ab81fe1575179e5bff326f787dc801dd8ca2793256dcb5c560"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-3c268aff-aa4b-4417-ac69-fd0593dd102f.png",
+      "actualPrompt": "Edit image 1 only. Two small changes.\n1. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep the backpack at its original tiny partly cropped lower-left location and size; match reference 2's large front pocket/flap/buckle design, no bottle inserted in side pocket. Add speaker only on far LEFT PREP table between green box and upright paper roll, not on foreground dining table. Do not change existing tongs, meat, smoke or anyone's pose.",
+      "sha256": "2b0b5487026eef6d6012f7700647de24aef15b52feceaf9afdd9e0e441f6acea",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T17:55:41.518Z",
+      "notes": []
+    },
+    {
+      "no": "C15",
+      "title": "12. C15 · CA-4 end — 폰을 왼손으로 + 가방 방향 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. The phone must be held by my LEFT hand. Redraw the hand: a left hand in a grey sleeve comes in from the bottom LEFT of the frame and holds the dark phone upright, with the thumb on the right side of the phone and the fingers behind its left edge. Remove the hand and sleeve at the bottom right. The phone stays in the same place, the same size, with a plain dark screen.\n2. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+      "beforeSha256": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C15_CA-4_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C15_CA-4_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C15_CA-4_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C15_CA-4_end.png",
+          "sha256": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-b4c14cb0-f1b4-4d2c-a18f-c9b5acc4b3ab.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. The phone must be held by my LEFT hand. Redraw the hand: a left hand in a grey sleeve comes in from the bottom LEFT of the frame and holds the dark phone upright, with the thumb on the right side of the phone and the fingers behind its left edge. Remove the hand and sleeve at the bottom right. The phone stays in the same place, the same size, with a plain dark screen.\n2. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe grey-sleeved holding forearm MUST enter from BOTTOM LEFT, with a single LEFT hand supporting the phone, thumb visible on screen's right side and fingers wrapping behind left edge as requested. Completely remove old wrist/forearm from lower-right and restore campsite ground there. Do not mirror the entire scene or phone, do not move phone or change blank screen. Backpack change stays confined to left-ground original footprint.\nREFINEMENT 1: Edit image 1 only. Keep the grey-sleeved forearm entering from BOTTOM LEFT and keep exactly one hand holding the same upright phone. Adjust only its grip to match the requested pose: the palm cups the phone from below/behind, the THUMB extends diagonally across the lower portion of the dark screen to rest near its RIGHT EDGE, while the other four fingers curl behind the LEFT EDGE and can peek along that left edge. Currently the large digit is wrongly on the left edge and fingers peek on the right; swap ONLY that grip arrangement while keeping the sleeve/wrist rooted at bottom LEFT. There must be NO arm or hand entering from lower right, no second hand. Phone's position, size, blank dark screen, the backpack and every other scene object stay precisely identical.\nREFINEMENT 2: Edit image 1 only. Keep the new hand grip exactly (wrist from bottom LEFT, thumb across dark screen pointing to RIGHT edge, four fingers behind LEFT edge). Two precise corrections to restore the original style/framing: (1) The phone must continue DOWN off the BOTTOM EDGE just like image 2, so its bottom bezel is NOT visible; extend its current dark screen/body straight down to and beyond the frame bottom without shifting top or sides, hiding only whatever fingers would naturally be behind it. (2) Render only the hand in the SAME SIMPLE LOW-POLY style as image 2: broad flat skin-tone facets, angular finger/thumb silhouette, no skin texture, no wrinkles or realistic joint creases. Keep its thumb position and correct grip. All background objects, backpack, table, lights, smoke remain identical to image 1. Do not copy image 2's wrong original right-side arm.",
+      "sha256": "9e5bfd1ff4ed134d26bb7db6f1e260c54239201a81d3996c2b0f36be186058d7",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T19:04:37.631Z",
+      "notes": [
+        "Refined grip so left-entry forearm has thumb at right edge; restored bottom-cropped phone and flat low-poly hand."
+      ],
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-ad3dc89f-7c66-4756-84d2-d7fd522aa62e.png",
+          "prompt": "Edit image 1 only. Two changes.\n1. The phone must be held by my LEFT hand. Redraw the hand: a left hand in a grey sleeve comes in from the bottom LEFT of the frame and holds the dark phone upright, with the thumb on the right side of the phone and the fingers behind its left edge. Remove the hand and sleeve at the bottom right. The phone stays in the same place, the same size, with a plain dark screen.\n2. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe grey-sleeved holding forearm MUST enter from BOTTOM LEFT, with a single LEFT hand supporting the phone, thumb visible on screen's right side and fingers wrapping behind left edge as requested. Completely remove old wrist/forearm from lower-right and restore campsite ground there. Do not mirror the entire scene or phone, do not move phone or change blank screen. Backpack change stays confined to left-ground original footprint.",
+          "referenceFiles": [
+            {
+              "logicalPath": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+              "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C15_CA-4_end.png",
+              "sha256": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997"
+            },
+            {
+              "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+              "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+              "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+            }
+          ]
+        },
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8c96efeb-1b4d-4b26-bb99-db6b5466b244.png",
+          "prompt": "Edit image 1 only. Keep the grey-sleeved forearm entering from BOTTOM LEFT and keep exactly one hand holding the same upright phone. Adjust only its grip to match the requested pose: the palm cups the phone from below/behind, the THUMB extends diagonally across the lower portion of the dark screen to rest near its RIGHT EDGE, while the other four fingers curl behind the LEFT EDGE and can peek along that left edge. Currently the large digit is wrongly on the left edge and fingers peek on the right; swap ONLY that grip arrangement while keeping the sleeve/wrist rooted at bottom LEFT. There must be NO arm or hand entering from lower right, no second hand. Phone's position, size, blank dark screen, the backpack and every other scene object stay precisely identical.",
+          "referenceFiles": [
+            {
+              "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-ad3dc89f-7c66-4756-84d2-d7fd522aa62e.png",
+              "sha256": "2db03ad0ab61e3351d419447c5d41d1d437de8b7d25262481e571b0326d4682a"
+            }
+          ]
+        }
+      ],
+      "refinement": {
+        "prompt": "Edit image 1 only. Keep the new hand grip exactly (wrist from bottom LEFT, thumb across dark screen pointing to RIGHT edge, four fingers behind LEFT edge). Two precise corrections to restore the original style/framing: (1) The phone must continue DOWN off the BOTTOM EDGE just like image 2, so its bottom bezel is NOT visible; extend its current dark screen/body straight down to and beyond the frame bottom without shifting top or sides, hiding only whatever fingers would naturally be behind it. (2) Render only the hand in the SAME SIMPLE LOW-POLY style as image 2: broad flat skin-tone facets, angular finger/thumb silhouette, no skin texture, no wrinkles or realistic joint creases. Keep its thumb position and correct grip. All background objects, backpack, table, lights, smoke remain identical to image 1. Do not copy image 2's wrong original right-side arm.",
+        "referenceFiles": [
+          {
+            "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8c96efeb-1b4d-4b26-bb99-db6b5466b244.png",
+            "sha256": "8a1813bceaceacda5ce700b72d41d99e87a3300e41a5641f91e82436e36746e4"
+          },
+          {
+            "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C15_CA-4_end.png",
+            "sha256": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997"
+          }
+        ]
+      }
+    },
+    {
+      "no": "C18",
+      "title": "13. C18 · CA-7 end — 가방 모양 · 방향 (편집만)",
+      "prompt": "Edit image 1 only. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+      "beforeSha256": "7b6bb99c8e95b035ab592a523807f1d3668cec6a3608fd15179255a55289c2cf",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C18_CA-7_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C18_CA-7_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C18_CA-7_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C18_CA-7_end.png",
+          "sha256": "7b6bb99c8e95b035ab592a523807f1d3668cec6a3608fd15179255a55289c2cf"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2e0dac28-d003-4b83-b336-18ba909728f9.png",
+      "actualPrompt": "Edit image 1 only. The olive-green backpack on the ground at the left is the same backpack as in image 2 and stands the same way: upright, with its front (one large lower pocket with two short buckle straps, flap lid on top) facing me, and two small side pockets. Redraw only the backpack so it has this shape and faces this way; it stays in the same place and has the same size, cut off by the frame edge where it is now.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "4e4a6af5aefbe008b404fc5dd4ee71a63089fb6a0475d8c4dff9d9a02bcbec98",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:01:05.714Z",
+      "notes": []
+    },
+    {
+      "no": "C16",
+      "title": "14. C16 · CA-5 end — 조리대에 스피커 (편집만)",
+      "prompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+      "beforeSha256": "f29ef1fe269b1cfa665ded45c98dcca1966495f2227628b0bec9892860769cae",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C16_CA-5_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C16_CA-5_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C16_CA-5_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C16_CA-5_end.png",
+          "sha256": "f29ef1fe269b1cfa665ded45c98dcca1966495f2227628b0bec9892860769cae"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7161a952-4f8f-498f-8b2e-8e7ddd280660.png",
+      "actualPrompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe speaker is small on the raised PREP table at upper-left around x640,y180, between olive box and white upright roll. It replaces the small ambiguous block in that spot, with a dark grey sideways cylinder and tiny loop. Do not put it on foreground dining table, do not alter anyone or any other object.",
+      "sha256": "ac7d48dde48f7b555ee4c7be17484f941e76ba96a3185321885759efa60c72aa",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:04:10.381Z",
+      "notes": []
+    },
+    {
+      "no": "C17",
+      "title": "15. C17 · CA-6 end — 조리대에 스피커 (편집만)",
+      "prompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+      "beforeSha256": "833837ca76b793460dd2d79e1b33eda7c8390fd0aa94fbdda1f81a6ab194c566",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C17_CA-6_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C17_CA-6_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C17_CA-6_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C17_CA-6_end.png",
+          "sha256": "833837ca76b793460dd2d79e1b33eda7c8390fd0aa94fbdda1f81a6ab194c566"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-1cb76e2e-e602-4512-afef-3adaa499cd8e.png",
+      "actualPrompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nSpeaker belongs on raised PREP table at upper-left, immediately beside olive box and before upright white roll, around x410,y240. Dark grey short cylinder lying sideways, tiny loop, no print. Keep all foreground objects, backpack, people and current camera unchanged.",
+      "sha256": "ca746baba220210a7a47985a0d2e97059887072dc72fb031e27e2475d6375dab",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:06:47.08Z",
+      "notes": []
+    },
+    {
+      "no": "C32",
+      "title": "16. C32 · T-3 end — 조리대에 스피커 (편집만)",
+      "prompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+      "beforeSha256": "b5b4ea93e26e6f95641a2a79e955484c8c087e7d19807d8fd7eacaac890226b0",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C32_T-3_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C32_T-3_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C32_T-3_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C32_T-3_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C32_T-3_end.png",
+          "sha256": "b5b4ea93e26e6f95641a2a79e955484c8c087e7d19807d8fd7eacaac890226b0"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-c6639b79-15ce-4765-855e-65508ca416a7.png",
+      "actualPrompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThere is already an ambiguous dark cylinder in that exact spot at x925,y600: clarify ONLY that object as the short dark-grey speaker with small top buttons and carrying loop from reference 2; do not add a duplicate. Keep close foreground woman's cropped neck/torso, her arm, man at box, camera and all lighting exactly.",
+      "sha256": "9d89ad7bb5bd13d057f35d3b0df05478997c1a2e72580518e3d7bbf2c9fc3f84",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:09:54.927Z",
+      "notes": []
+    },
+    {
+      "no": "C40",
+      "title": "17. C40 · E2-2 end — 조리대에 스피커 (편집만)",
+      "prompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png",
+      "beforeSha256": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C40_E2-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C40_E2-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C40_E2-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C40_E2-2_end.png",
+          "sha256": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-ca044d3b-d05f-4229-845f-660e09e5ee4d.png",
+      "actualPrompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe dark cylinder already in that spot should become exactly the reference 2 speaker with small top buttons and short carrying loop; keep only ONE speaker at x710,y480. No duplication, no change to green box, people, foreground food or any lighting.",
+      "sha256": "7a1ec9c988811066797446044515301e9289b8682f98456ea86ec7145d28ef42",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:12:50.763Z",
+      "notes": []
+    },
+    {
+      "no": "C48",
+      "title": "18. C48 · E3-1b end — 조리대에 스피커 (편집만)",
+      "prompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+      "beforeSha256": "13e9a293044c3d66f5cbfe0dc027b3fdb52f8284f4910d0b136331db6840c597",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C48_E3-1b_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C48_E3-1b_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C48_E3-1b_end.png",
+          "sha256": "13e9a293044c3d66f5cbfe0dc027b3fdb52f8284f4910d0b136331db6840c597"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-52cc30a3-aded-4693-8230-37e7c3863962.png",
+      "actualPrompt": "Edit image 1 only. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 2. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nReplace the small block on raised LEFT PREP table between box and roll around x280,y485 with one matching cylinder speaker and loop. Preserve foreground cat-labelled can with its TWO cream oval dots and holding hand precisely. Do not alter people, camera or any other prop.",
+      "sha256": "24efa3e1e4da60abf79653f49ca3febb6fa3d6146a0c2289548d70d4391b968f",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:15:51.805Z",
+      "notes": []
+    },
+    {
+      "no": "C23",
+      "title": "19. C23 · C2b-1 end — 아이스박스 색 + 스피커 (편집만)",
+      "prompt": "Edit image 1 only. Two small changes.\n1. The olive-green box with a lid on the ground at the bottom of the frame is the cooler box. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png",
+      "beforeSha256": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C23_C2b-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C23_C2b-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C23_C2b-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C23_C2b-1_end.png",
+          "sha256": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-91da4f9e-db43-4cac-b625-217287318f3b.png",
+      "actualPrompt": "Edit image 1 only. Two small changes.\n1. The olive-green box with a lid on the ground at the bottom of the frame is the cooler box. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly the cropped cooler at BOTTOM near x510 becomes cream-white with dark top handle. Do not recolor the olive backpack or prep box. Speaker sits on raised prep table around x770,y522, replacing the ambiguous small cylinder beside the green box and before the white upright roll. Preserve all scene framing.",
+      "sha256": "090ae69a5cf77c6dbffb56ceef7b895580e5b5877d63f43b0e775684280d8010",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:19:11.35Z",
+      "notes": []
+    },
+    {
+      "no": "C25",
+      "title": "20. C25 · C6a-1 end — 아이스박스 색 + 스피커 (편집만)",
+      "prompt": "Edit image 1 only. Two small changes.\n1. The olive-green box with a lid on the ground at the bottom of the frame is the cooler box. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png",
+      "beforeSha256": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C25_C6a-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C25_C6a-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C25_C6a-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C25_C6a-1_end.png",
+          "sha256": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C59_E6-1_end.png",
+          "sha256": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-cf55fc10-b410-42ad-b473-1e31278aced5.png",
+      "actualPrompt": "Edit image 1 only. Two small changes.\n1. The olive-green box with a lid on the ground at the bottom of the frame is the cooler box. The cooler box on the ground is the same box as in image 2: cream-white all over (body and lid) with a dark handle on the lid and a small latch on the front. Recolour only the cooler box; it stays in the same place.\n2. On the prep table where the man in the blue-grey shirt bends over the green box, add a small dark-grey cylindrical bluetooth speaker lying on its side with a short carrying strap, on the table top right beside the green box, between the box and the white paper towel roll, like the speaker in image 3. It is small.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe olive lidded box cropped at BOTTOM CENTER around x675,y850 is explicitly the cooler to recolour cream, with dark lid handle and small front latches. Preserve its footprint and cropping. Add a tiny sideways dark speaker and loop on raised prep table between open green box and upright paper towel roll around x935,y510. Leave everything else unchanged.",
+      "sha256": "f1372b6e9247fce43b2dcba4f0b72618f2fbc65a54468b0fd22b9286c7b9a63d",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:22:26.57Z",
+      "notes": []
+    },
+    {
+      "no": "C28",
+      "title": "21. C28 · T-1 start — 테이블 끝의 컵 (휴지처럼 보임) (편집만)",
+      "prompt": "Edit image 1 only. The thick white cylinder at the bottom left of the frame looks like a roll of paper. It is a paper cup standing on the corner of the camp table. Redraw only that object as a plain white paper cup with a thin rim, open at the top, the same size and shape as the cup in image 2 (about as tall as it is wide at the top, slightly narrower at the bottom). Same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+      "beforeSha256": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C28_T-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C28_T-1_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C28_T-1_start_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C28_T-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C28_T-1_start.png",
+          "sha256": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-d9d3e13f-153d-4b29-b10f-4ce21883046d.png",
+      "actualPrompt": "Edit image 1 only. The thick white cylinder at the bottom left of the frame looks like a roll of paper. It is a paper cup standing on the corner of the camp table. Redraw only that object as a plain white paper cup with a thin rim, open at the top, the same size and shape as the cup in image 2 (about as tall as it is wide at the top, slightly narrower at the bottom). Same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nReplace ONLY the thick roll-like white cylinder at LOWER LEFT x180,y870 with an open tapered paper cup of same footprint and height, thin rim, no lid, no central roll hole. Keep translucent smoke in front, and do not change campfire or distant people.",
+      "sha256": "5342e567215e01bd4ca0c0db09722fe8f8e208d4fb2018c975583951846da161",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:25:38.445Z",
+      "notes": []
+    },
+    {
+      "no": "C29",
+      "title": "22. C29 · T-1 end — 테이블 끝의 컵 (휴지처럼 보임) (편집만)",
+      "prompt": "Edit image 1 only. The thick white cylinder with a lid on the table at the top right, right of the stack of plates, looks like a roll of paper. It is a paper cup. Redraw only that object as a plain white paper cup with a thin rim, open at the top, the same size and shape as the cup in image 2 (about as tall as it is wide at the top, slightly narrower at the bottom). Same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+      "beforeSha256": "7a3b236ba9d40f47269914d99663dc46d8d65bb7a8349e3d1c76d0cb866ef247",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C29_T-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C29_T-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C29_T-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C29_T-1_end.png",
+          "sha256": "7a3b236ba9d40f47269914d99663dc46d8d65bb7a8349e3d1c76d0cb866ef247"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-dfc41a71-31d8-41c4-957f-f6ca60a1c133.png",
+      "actualPrompt": "Edit image 1 only. The thick white cylinder with a lid on the table at the top right, right of the stack of plates, looks like a roll of paper. It is a paper cup. Redraw only that object as a plain white paper cup with a thin rim, open at the top, the same size and shape as the cup in image 2 (about as tall as it is wide at the top, slightly narrower at the bottom). Same place.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly the white cylinder on table to the RIGHT of plates at upper-right x1000,y175 changes to an open thin-rim tapered paper cup. Keep BLACK BURNT meat, tongs, glowing coals and smoke identical. Reference 2 is cup shape only; preserve image 1 composition.",
+      "sha256": "4f15c645b10b2ec24d218e6b71ab3b091618dad0d2e730266c1b831a0cfec457",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:28:17.873Z",
+      "notes": []
+    },
+    {
+      "no": "C45",
+      "title": "23. C45 · E3-2 start — 라면 봉지가 테이블 위에 있게 + 컵 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. The orange packet at the bottom of the frame looks as if it lies on the grill. It lies on the wooden table: redraw only that object as the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters), lying flat on the table slats in front of the stack of plates, with table top visible all around it and clearly behind and above the rim of the grill. Nothing touches the grill.\n2. The white paper roll standing on the table right of the plates is a paper cup: redraw it as a plain white paper cup like the cup in image 3.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+        "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+      "beforeSha256": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C45_E3-2_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C45_E3-2_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C45_E3-2_start_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a21801ce-d88d-4efc-a226-6530678583fb.png",
+          "prompt": "Edit image 1 only. Two changes.\n1. The orange packet at the bottom of the frame looks as if it lies on the grill. It lies on the wooden table: redraw only that object as the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters), lying flat on the table slats in front of the stack of plates, with table top visible all around it and clearly behind and above the rim of the grill. Nothing touches the grill.\n2. The white paper roll standing on the table right of the plates is a paper cup: redraw it as a plain white paper cup like the cup in image 3.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe orange packet currently at x1085,y890 must move UP and be slightly smaller if needed to sit wholly on existing wood slats IN FRONT OF plates, with a visible strip of wood between packet and grill rim at bottom. Bowl/noodle pictogram and red edge band as image 2. Do not enlarge or move table, plates, grill, people, smoke. White cylinder at x1268,y822 becomes an open thin-rim paper cup. No other changes."
+        }
+      ],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C45_E3-2_start.png",
+          "sha256": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "sha256": "0ef2591065569059eadef962f4b737cdb7f5b0684a276d18e008b141cea7e1a9"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-b698e06e-072d-4a21-ab67-0e208ab41ce3.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. The orange packet at the bottom of the frame looks as if it lies on the grill. It lies on the wooden table: redraw only that object as the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters), lying flat on the table slats in front of the stack of plates, with table top visible all around it and clearly behind and above the rim of the grill. Nothing touches the grill.\n2. The white paper roll standing on the table right of the plates is a paper cup: redraw it as a plain white paper cup like the cup in image 3.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe orange packet currently at x1085,y890 must move UP and be slightly smaller if needed to sit wholly on existing wood slats IN FRONT OF plates, with a visible strip of wood between packet and grill rim at bottom. Bowl/noodle pictogram and red edge band as image 2. Do not enlarge or move table, plates, grill, people, smoke. White cylinder at x1268,y822 becomes an open thin-rim paper cup. No other changes.\nREFINEMENT: Edit image 1 only. The small orange noodle packet at the bottom still touches the grill rim. Shrink ONLY that packet vertically and slightly horizontally, and slide it UP so its entire silhouette occupies approximately x=1045..1140, y=879..904 in this 1672x941 frame. It must be a thin flat packet in perspective on the WOOD TABLE, with a CLEAR STRIP OF WOOD at least 10 pixels between its bottom edge and the curved grill rim. Keep the dark bowl noodle pictogram and red edge band, no letters. Do not move or resize plates, table, grill or any other object. Leave the corrected open paper cup unchanged.",
+      "sha256": "4f2adc2e68f817f6811ab29bd1abb3f92a82b1f4cee70ca7162f912e0ad90d00",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:33:10.118Z",
+      "notes": [
+        "Refined first result only to create clear wood strip between noodle packet and grill."
+      ],
+      "refinement": {
+        "prompt": "Edit image 1 only. The small orange noodle packet at the bottom still touches the grill rim. Shrink ONLY that packet vertically and slightly horizontally, and slide it UP so its entire silhouette occupies approximately x=1045..1140, y=879..904 in this 1672x941 frame. It must be a thin flat packet in perspective on the WOOD TABLE, with a CLEAR STRIP OF WOOD at least 10 pixels between its bottom edge and the curved grill rim. Keep the dark bowl noodle pictogram and red edge band, no letters. Do not move or resize plates, table, grill or any other object. Leave the corrected open paper cup unchanged.",
+        "referenceFiles": [
+          {
+            "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a21801ce-d88d-4efc-a226-6530678583fb.png",
+            "sha256": "8640bdf778aa92b24041fdb5e594bf16a46dbcae50e085e27985c98942cb075f"
+          }
+        ]
+      }
+    },
+    {
+      "no": "C46",
+      "title": "24. C46 · E3-2 end — 라면 봉지를 분명하게 + 컵 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. The orange shape cut off at the bottom left corner is unclear. Redraw it as the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters), lying flat on the corner of the wooden table in front of the plates and cut off by the left and bottom edges of the frame. It lies on the table, not on the grill.\n2. The white paper roll standing on the table right of the plates is a paper cup: redraw it as a plain white paper cup like the cup in image 3.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+      "beforeSha256": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C46_E3-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C46_E3-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C46_E3-2_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C46_E3-2_end.png",
+          "sha256": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "sha256": "0ef2591065569059eadef962f4b737cdb7f5b0684a276d18e008b141cea7e1a9"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "sha256": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-9fa4f5ba-5748-42ce-a6d8-f9531c20a5d5.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. The orange shape cut off at the bottom left corner is unclear. Redraw it as the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters), lying flat on the corner of the wooden table in front of the plates and cut off by the left and bottom edges of the frame. It lies on the table, not on the grill.\n2. The white paper roll standing on the table right of the plates is a paper cup: redraw it as a plain white paper cup like the cup in image 3.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep original camera with left-and-bottom cropping. Clarify only the cropped orange packet at LOWER LEFT as flat orange noodle bag with red edge band and dark bowl/steam pictogram on wood table, behind grill rim. Preserve the nearby foreground white cup/occlusion. The roll-like cylinder RIGHT of plates at x375,y800 becomes open thin-rim tapered cup. Do not alter campfire, chairs, distant people or smoke.",
+      "sha256": "7a12942ccb31dc511dfc5df783215877bd7a0096a86bc93e6d523ce8357df9e1",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:36:41.312Z",
+      "notes": []
+    },
+    {
+      "no": "C52",
+      "title": "25. C52 · E5-2 start — 라면 봉지 추가 (앞 컷의 끝과 같게) (편집만)",
+      "prompt": "Edit image 1 only. This frame must match image 2, which is the same view one moment earlier. Add the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters) lying flat on the table in front of the stack of plates, in exactly the same place and at the same size as in image 2. It lies on the table behind the grill, not on the grill.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+        "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+      "beforeSha256": "0c16530d860fb08b197cb5f15a0da500fcbe3df0aef1d02548336c9b97d0b2bd",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C52_E5-2_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C52_E5-2_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C52_E5-2_start_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C52_E5-2_start.png",
+          "sha256": "0c16530d860fb08b197cb5f15a0da500fcbe3df0aef1d02548336c9b97d0b2bd"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "sha256": "0ef2591065569059eadef962f4b737cdb7f5b0684a276d18e008b141cea7e1a9"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-aa33eb57-9569-4153-92f5-38de95f6b7b8.png",
+      "actualPrompt": "Edit image 1 only. This frame must match image 2, which is the same view one moment earlier. Add the orange instant-noodle packet of image 2 (orange bag with a red band and a simple picture of a dark bowl with noodles, no letters) lying flat on the table in front of the stack of plates, in exactly the same place and at the same size as in image 2. It lies on the table behind the grill, not on the grill.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nAdd only ONE small flat orange noodle packet on existing wooden slats directly IN FRONT OF plate stack and behind grill's back rim, matching image 2's packet (x780..925,y480..530 approximately). Clearly supported by table with visible wood around it. Preserve grill/tongs/meat, people, plates, all other props and camera exactly.",
+      "sha256": "ee015bd9efeb0160a0f50e00f07fe11da11964fa2398aa23139e699af4d7ee2c",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:40:15.52Z",
+      "notes": []
+    },
+    {
+      "no": "C34",
+      "title": "26. C34 · E1-1 end — 그릴 석쇠 (가운데 선 · 구멍) (편집만)",
+      "prompt": "Edit image 1 only. The round grill at the right edge of the frame is empty and pushed aside. Its grate is drawn wrongly. Redraw only the grate: one flat round grate of evenly spaced thin parallel metal bars inside the ring rim, with no cross bar, no gap and no hole in the middle, and dark burnt-out coals faintly visible under it. The rim and the legs stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png",
+      "beforeSha256": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C34_E1-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C34_E1-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C34_E1-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C34_E1-1_end.png",
+          "sha256": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-30953555-e488-4d47-af39-bc765651dd8a.png",
+      "actualPrompt": "Edit image 1 only. The round grill at the right edge of the frame is empty and pushed aside. Its grate is drawn wrongly. Redraw only the grate: one flat round grate of evenly spaced thin parallel metal bars inside the ring rim, with no cross bar, no gap and no hole in the middle, and dark burnt-out coals faintly visible under it. The rim and the legs stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nEdit ONLY the partly cropped EMPTY GRILL GRATE at RIGHT edge. Remove the weird central crosspiece/opening and replace with one consistent plane of parallel thin straight metal rods across entire ring, natural dark burnt-out coals beneath. Preserve ring/legs, table, cups, leftovers, distant campfire flames and camera precisely.",
+      "sha256": "f30249792d0af57272e510141abc228b0713835c749fe3d8432b1fc7099bb037",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:43:48.108Z",
+      "notes": []
+    },
+    {
+      "no": "C37",
+      "title": "27. C37 · E1-1d end — 그릴 석쇠 (가운데 선 · 구멍) (편집만)",
+      "prompt": "Edit image 1 only. The round grill at the right edge of the frame is empty and pushed aside. Its grate is drawn wrongly. Redraw only the grate: one flat round grate of evenly spaced thin parallel metal bars inside the ring rim, with no cross bar, no gap and no hole in the middle, and dark burnt-out coals faintly visible under it. The rim and the legs stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png",
+      "beforeSha256": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C37_E1-1d_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/C37_E1-1d_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C37_E1-1d_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/C37_E1-1d_end.png",
+          "sha256": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2d9317b6-befc-4501-83cb-5526cf9e6bb8.png",
+      "actualPrompt": "Edit image 1 only. The round grill at the right edge of the frame is empty and pushed aside. Its grate is drawn wrongly. Redraw only the grate: one flat round grate of evenly spaced thin parallel metal bars inside the ring rim, with no cross bar, no gap and no hole in the middle, and dark burnt-out coals faintly visible under it. The rim and the legs stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly change the grate inside partly cropped EMPTY GRILL at RIGHT frame edge. Evenly spaced thin parallel rods continuous across ring, no cross bar or central gap, dark spent coals under. Do not change ring, legs, table, the drink can, paper towel roll, dishes, phone or campfire.",
+      "sha256": "9e3806c6a9f054ea61944723069544ab9e318c3671d71aba0240ae6f7a31550f",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:47:16.629Z",
+      "notes": []
+    },
+    {
+      "no": "M05",
+      "title": "28. M05 · MA-1 end — 정육점 직원이 앞을 봄 (간단한 얼굴). 이 그림을 가장 먼저 (편집만)",
+      "prompt": "Edit image 1 only. The butcher behind the counter stands with his back to the customers, which looks odd for someone serving at a counter. Turn him around so that he faces the showcase and me: his body faces forward, his head is tilted slightly down toward his work on the counter (he is not staring at the camera). Give him a very simple friendly low-poly face in the same flat style as the rest of the image: two small dark dots for eyes and a short simple line for a calm mouth, at most a tiny flat plane for the nose; no eyelashes, no teeth, no detailed eyes, no shading on the face, no realistic features. He keeps his short dark hair, his white coat and his place behind the counter, and he is still visible only from the chest up.\nNothing else changes: every other object, every other person, the lighting, the colours and the framing stay identical. No text.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+      "beforeSha256": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M05_MA-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M05_MA-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M05_MA-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M05_MA-1_end.png",
+          "sha256": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a6f0172f-b475-4af5-bf0f-37a0357a388c.png",
+      "actualPrompt": "Edit image 1 only. The butcher behind the counter stands with his back to the customers, which looks odd for someone serving at a counter. Turn him around so that he faces the showcase and me: his body faces forward, his head is tilted slightly down toward his work on the counter (he is not staring at the camera). Give him a very simple friendly low-poly face in the same flat style as the rest of the image: two small dark dots for eyes and a short simple line for a calm mouth, at most a tiny flat plane for the nose; no eyelashes, no teeth, no detailed eyes, no shading on the face, no realistic features. He keeps his short dark hair, his white coat and his place behind the counter, and he is still visible only from the chest up.\nNothing else changes: every other object, every other person, the lighting, the colours and the framing stay identical. No text.\nEdit only the butcher around x450,y285. Keep original size and position, visible chest-up behind counter. White coat collar/lapels visible at front, head gently bowed to work, short dark hair, flat faceted face with just two SMALL DARK DOT eyes and one short calm mouth line. No eyebrows, no detailed nose or realistic eyes. All meat trays, labels, cart, lights, counter and background remain identical.",
+      "sha256": "c245b108ab630c297fc945c3f81d0feb0d580017e1adf78425a3b745e9420a31",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:51:01.216Z",
+      "notes": []
+    },
+    {
+      "no": "M08",
+      "title": "29. M08 · M2-1 start — 정육점 직원이 앞을 봄 (M05를 고친 뒤에) (편집만)",
+      "prompt": "Edit image 1 only. The butcher behind the counter must be the same man as in image 2 and stand the same way: facing the showcase and me, head tilted slightly down toward his work, with the same very simple face (two small dark dots for eyes, a short line for the mouth, no realistic features), short dark hair and white coat. Redraw only the butcher; he stays in the same place and at the same size.\nNothing else changes: every other object, every other person, the lighting, the colours and the framing stay identical. No text.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png",
+        "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png",
+      "beforeSha256": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M08_M2-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M08_M2-1_start.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M08_M2-1_start_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M08_M2-1_start.png",
+          "sha256": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M05_MA-1_end.png",
+          "sha256": "c245b108ab630c297fc945c3f81d0feb0d580017e1adf78425a3b745e9420a31"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-dde014d7-0bd7-4219-8705-bea8e2550cb7.png",
+      "actualPrompt": "Edit image 1 only. The butcher behind the counter must be the same man as in image 2 and stand the same way: facing the showcase and me, head tilted slightly down toward his work, with the same very simple face (two small dark dots for eyes, a short line for the mouth, no realistic features), short dark hair and white coat. Redraw only the butcher; he stays in the same place and at the same size.\nNothing else changes: every other object, every other person, the lighting, the colours and the framing stay identical. No text.\nUse newly edited image 2 ONLY as butcher identity/face reference. In image 1 change only the small butcher at x500,y325 to face front, gently bowed toward work, same simple two dot eyes/short mouth/short dark hair/white coat. Keep ALL other pixels' scene geometry, cart and hands, tray labels, lights and camera of image 1 unchanged.",
+      "sha256": "a1094bacd0f4ed331647c6a12f2e7c04f64667d7ef9c4bd2a3ea066774f3f033",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:54:33.181Z",
+      "notes": []
+    },
+    {
+      "no": "M09",
+      "title": "30. M09 · M2-1 end — (시험) 시식대 직원에게 간단한 얼굴 (편집만)",
+      "prompt": "Edit image 1 only. The staff member in the orange top behind the pot is serving customers, so she should not look turned away. Turn only her head and upper body a little toward me, into a three-quarter view (not straight at the camera), and give her a very simple friendly low-poly face in the same flat style as the rest of the image: two small dark dots for eyes, a short simple line for a calm mouth, and at most a tiny flat plane for the nose. No eyelashes, no teeth, no detailed eyes, no shading on the face, no realistic features. Her dark ponytail, her orange top and her place behind the pot stay the same, and her hands stay where they are.\nThe shopper on the right keeps standing with her back to me, exactly as now.\nNothing else changes: every other object, the lighting, the colours and the framing stay identical. No text.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+      "beforeSha256": "f61806bfc2a753b64b73e92d3ba9a54f1c7932c9a3964bbe25e9a91e2f3f243a",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M09_M2-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/outputs/M09_M2-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M09_M2-1_end_1201_b1.png",
+      "status": "generated",
+      "toolMode": "edit",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1201/run_1796059597964/backups/M09_M2-1_end.png",
+          "sha256": "f61806bfc2a753b64b73e92d3ba9a54f1c7932c9a3964bbe25e9a91e2f3f243a"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-3e0ae136-daf1-4b2f-9bf5-71395da437fd.png",
+      "actualPrompt": "Edit image 1 only. The staff member in the orange top behind the pot is serving customers, so she should not look turned away. Turn only her head and upper body a little toward me, into a three-quarter view (not straight at the camera), and give her a very simple friendly low-poly face in the same flat style as the rest of the image: two small dark dots for eyes, a short simple line for a calm mouth, and at most a tiny flat plane for the nose. No eyelashes, no teeth, no detailed eyes, no shading on the face, no realistic features. Her dark ponytail, her orange top and her place behind the pot stay the same, and her hands stay where they are.\nThe shopper on the right keeps standing with her back to me, exactly as now.\nNothing else changes: every other object, the lighting, the colours and the framing stay identical. No text.\nEdit only orange-shirt staff woman's head and slight upper body orientation, around x745,y445, to a gentle three-quarter view toward viewer; keep her exact original scale/position behind pot. Face consists solely of two SMALL dark dot eyes and one short calm mouth line on flat low-poly skin, no brows/lashes/detailed features. Ponytail retained, her hands stay hidden where they were. Keep right shopper BACK turned, all three new orange noodle multipacks, pot, cups, signage, ceiling and camera identical.",
+      "sha256": "74fa096f4a7bb152bdca4fcdd05a83d5d2fba58908b9f469f29acacc840e6101",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T18:57:39.925Z",
+      "notes": []
+    }
+  ],
+  "protected": {
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_b2.png": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b2.png": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_label_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b2.png": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_b2.png": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_label_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end_1130_b1.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end_b1.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end_b2.png": "f61806bfc2a753b64b73e92d3ba9a54f1c7932c9a3964bbe25e9a91e2f3f243a",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end_b1.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b2.png": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_label_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png": "4f73dd52a5b5a71758d9ed514080f6bc5e54bb40ee81dca0881c2139a33df80f",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_label_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png": "9575db024cfef4143f3bddc2bf06aa6a608d5b79c45a023d22719998c371338d",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_label_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png": "5be3c15e21dd36195026e6d346727419c9b19e5340e9985501e9f34b3abd3242",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_label_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start_1130_b1.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start_b1.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png": "330497fecf7b3e0f835521208b56198b834ea51c2a8570b1cbab496da570e089",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end_1130_b1.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end_b1.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png": "cbbc5cf21b8c0e24c424ea3717308d1390dab355b9939994ea8d29db0c1c8735",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end_1130_b1.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end_b1.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png": "7130aed185234ae176362a93cb163bafb0f416620074c55b9c3ae7a5eb700981",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start_1130_b1.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start_b1.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_b2.png": "97e40af0b8eb17be1992ab3170b9670429b96aadb3d798d6a9e76cf57d18f934",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_details_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png": "5d6460e6417d15fc4eb92ec6d820bbc5d9ded9700df5c0a250a32cd54a1b4ec7",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start_1130_b1.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start_b1.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png": "8c3f4f58641489ec75668c716b8ff2b0b0b9c53f67fb166f091d86c824cfd8ed",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end_1130_b1.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end_b1.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png": "c14b05924302a51d5a6cd6d20b46d8ec2ce592df85699b00756ca3dc8a176cd1",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start_1130_b1.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start_b1.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png": "1d6b9a990263a4c2e0939bb4642ead273cca9df6ff0d14328bc14df03ebe0e3f",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end_1130_b1.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end_b1.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png": "1f053eaee4a14c3a6e2a5962c21bab2cd70b47b6db5408f4147a27bc976a3557",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end_1130_b1.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end_b1.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png": "c79e6452407909d9e9190af5e795b0a57764bf7edbc8b4731606550d78e698b4",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_label_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png": "40fd6aec548243e186811edb91e1462b35ed13e55d79897870e988a734f6ac94",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end_1130_b1.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end_b1.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_1130_b1.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_b1.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_b2.png": "1e0bd82249da40ab81fe1575179e5bff326f787dc801dd8ca2793256dcb5c560",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C02_O-3_start.png": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+    "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start_b1.png": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end_1130_b1.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end_b1.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end_b2.png": "4948a2d474bd646afc8711257fabaade24f2f1cfb694bff4abd138148364ce95",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end_1130_b1.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end_b1.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end_b2.png": "924df37b65cc13399232d136d9853ce125200a861e2411c9c5cfe4be0bd6f33d",
+    "Art/Renders/keyframes/camp/styled/C10_C0-1_end_b1.png": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png": "da5ee7a530c36791d000a759b55042b52bd9442c2279b2b665ed6c74f42ba938",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end_1130_b1.png": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end_b1.png": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png": "fd9a8b58780a9907b501829920243afe6d1e8570a6a0f65654cac13bc443d100",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start_1130_b1.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start_b1.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+    "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png": "f7e47d2b62ec3c4944376590afdbc4d1266c05ab17fde3b79231c6150aa37dd4",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end_1130_b1.png": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end_b1.png": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end_b2.png": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end_1130_b1.png": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end_b1.png": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end_b2.png": "f29ef1fe269b1cfa665ded45c98dcca1966495f2227628b0bec9892860769cae",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end_1130_b1.png": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end_b1.png": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end_b2.png": "833837ca76b793460dd2d79e1b33eda7c8390fd0aa94fbdda1f81a6ab194c566",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end_1130_b1.png": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end_b1.png": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end_b2.png": "7b6bb99c8e95b035ab592a523807f1d3668cec6a3608fd15179255a55289c2cf",
+    "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a",
+    "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png": "901dfc5bbfef71958206e4b0c7c1386b3fc22dc232fc21f41a5e7999486cc991",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png": "b923b5847f96357de72fb5aa2952026a3abc10c0e55d511c08563c9cad0930e0",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end_1130_b1.png": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end_b1.png": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+    "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png": "6de860e634c025992148b026be42494aa4b84589ea36c17f37b8dc1b6d0b9de0",
+    "Art/Renders/keyframes/camp/styled/C23_C2b-1_end_b1.png": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+    "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png": "609eddc212a607d3b78222a52e55382109a031f153425b1a12fc41c6dd6c3151",
+    "Art/Renders/keyframes/camp/styled/C25_C6a-1_end_b1.png": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end_1130_b1.png": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end_b1.png": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png": "1bd97867abbdf7b8aae7790a248b8c09491ac8a0b007a8b5d6e65d5ff85c1263",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end_1130_b1.png": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end_b1.png": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+    "Art/Renders/keyframes/camp/styled/C28_T-1_start_b1.png": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end_1130_b1.png": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end_b1.png": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end_b2.png": "7a3b236ba9d40f47269914d99663dc46d8d65bb7a8349e3d1c76d0cb866ef247",
+    "Art/Renders/keyframes/camp/styled/C30_T-2_end.png": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start.png": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start_1130_b1.png": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start_b1.png": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_b2.png": "b5b4ea93e26e6f95641a2a79e955484c8c087e7d19807d8fd7eacaac890226b0",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_details_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png": "9a3f11a9220399c1d02f0a032b7c52dfe85516d76f98592aa66b29c5b7f9dcd6",
+    "Art/Renders/keyframes/camp/styled/C34_E1-1_end_b1.png": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf",
+    "Art/Renders/keyframes/camp/styled/C35_E1-2_end.png": "a56025bc1c201df5fa46432ecef0894bd8fa94ce2aabc5d6f3d321c511491f4e",
+    "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png": "f8a9204390b2d70c727eb2985dfc3eb498ea7eecff80a363eb83663c14d6dc4b",
+    "Art/Renders/keyframes/camp/styled/C37_E1-1d_end_b1.png": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png": "a1a03e35cb79cc18b3f040b007ff01cada739c33a09c57aa4b297a0bb8c3606d",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start_1130_b1.png": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start_b1.png": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+    "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png": "f1720f675c7f5000dd363c42c77bc055380049d044742de0e8a9e6c40d9dead5",
+    "Art/Renders/keyframes/camp/styled/C40_E2-2_end_b1.png": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png": "860c882d2a4f6578be525e41a6f229e8a720d478adb70d9f38b787253146e196",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start_1130_b1.png": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start_b1.png": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+    "Art/Renders/keyframes/camp/styled/C42_E2-1b_end.png": "644003f4f03566022f0f5b1e2d8ad9dca6a775da2fa2b79d44666223747dd53e",
+    "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png": "ddd3a88ec30ddbad917dc768631b4aac5e40f04b7a6b8ba202225b965fe7303e",
+    "Art/Renders/keyframes/camp/styled/C44_E3-1_end.png": "7f503abf6a50bfad53bd8aaa2cadbf67a99b2df2ef49cbee53d497ebfa528e75",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png": "6e93ba96e0b53ca25b1e4874a6ca9aeffa351332224500e8cc34ce92a2b75795",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b2.png": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb",
+    "Art/Renders/keyframes/camp/styled/C46_E3-2_end_b1.png": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png": "ac4c07e87a9facb60194c2406031e8e564eadbdae472dc3e89ae4e4f7d7c9668",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_1130_b1.png": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b2.png": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_details_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_b2.png": "13e9a293044c3d66f5cbfe0dc027b3fdb52f8284f4910d0b136331db6840c597",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_details_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C49_E4-1_end.png": "77cd42aa2b4d178edf8e93f4fab7ce0d4ddc238f2ea142ba72195ee9dfabde4d",
+    "Art/Renders/keyframes/camp/styled/C50_E4-2_end.png": "cb16bfe5e3745ac4f7d23e5f730d01ef3f3710b7d803b9b1a285b95d2c3bedc2",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png": "0ef2591065569059eadef962f4b737cdb7f5b0684a276d18e008b141cea7e1a9",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end_1130_b1.png": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end_b1.png": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start_1130_b1.png": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start_b1.png": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start_b2.png": "0c16530d860fb08b197cb5f15a0da500fcbe3df0aef1d02548336c9b97d0b2bd",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png": "9ecd283b0b44c1d1dadc344ea82c457a0e1fff76da0ca8ef337350126c7fd73a",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end_1130_b1.png": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end_b1.png": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+    "Art/Renders/keyframes/camp/styled/C54_E5-2c_start.png": "71072f584abaab95751797418e693c19ba7c8d9f115dbb9cb52df9a7ece40fc2",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png": "b029e795902f16bc569fd7fe33cf9c5f676170e8f3f531e410ee2c7e794e7d54",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end_1130_b1.png": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end_b1.png": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png": "8cc90d4f77458e656cdc432e5bfe519b7424fa2447a65c14f2905f1f21db3dc1",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start_1130_b1.png": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start_b1.png": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+    "Art/Renders/keyframes/camp/styled/C57_E5-2b_end.png": "38dbf2feeb7a3c2a7128f67984f2a92920f382f99f5474fe6e2fdcb832288c37",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png": "e3146273e009b953fa1caf1018eaaa43b73027836e66eb95a19963a85504d358",
+    "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031",
+    "Art/Renders/keyframes/camp/styled/C60_E6-3_end_b1.png": "79ecfbe453f6c2d722af5831e8b16f482626b21368f2ac7b98acdc0d42ac84a5",
+    "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png": "5a14bb1acb9e89c9d3d2f8374290b77877a3b53f8255b505140273d706e791e5",
+    "Art/Renders/keyframes/camp/styled/C62_E6-1d_end.png": "9013acf50378194b03905579b5bf679ef5f040a4e905bb04afb70cccf59f2465"
+  },
+  "verifiedAt": "2026-11-30T19:04:43.426Z",
+  "validation": {
+    "generated": 30,
+    "newGeneration": 1,
+    "edits": 29,
+    "backups": 30,
+    "protectedUnchanged": 195,
+    "dimensions": [
+      "1672x941"
+    ],
+    "orderVerified": true,
+    "sourceHtmlUnchanged": true,
+    "installedImagesVerified": 30,
+    "installedBackupsVerified": 30
+  },
+  "installedAt": "2026-11-30T19:08:16.7075475Z"
+}

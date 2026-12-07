@@ -51,6 +51,11 @@ if __name__ == "__main__":
         for i in flow[sc]["initial"]: used.update(i["approach"])
         for t in flow[sc]["tails"].values(): used.update(t["clips"])
     for r in flow["mart"]["results"].values(): used.update(r["cart"])
+    for t in flow["mart"]["tails"].values(): used.update(t.get("cart", []))
+    for sc in ("mart", "camp"):
+        for ini in flow[sc]["initial"]:
+            for v in ini.get("routes", {}).values(): used.update(v)
+        for t in flow[sc]["tails"].values(): used.update(t.get("burnt", []))
     for e in flow["endings"].values():
         for k in ("clips", "맥주", "drink"): used.update(e.get(k, []))
     count = {}

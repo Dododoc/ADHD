@@ -1,0 +1,1342 @@
+[
+ {
+  "id": "A-03",
+  "title": "매장 음악 (가볍고 특징 없는 곡, 먹먹하게 깔 것)",
+  "cuts": "A-02 위에 얕게",
+  "note": "음악이라 저작권 없는 곡만(모두 CC0). 고른 뒤 고음을 깎아 천장 스피커처럼",
+  "candidates": [
+   {
+    "id": 473996,
+    "name": "Space Arp F Chords.wav",
+    "user": "BuytheField",
+    "sec": 150.8,
+    "license": "CC0",
+    "rating": 4.88,
+    "downloads": 2968,
+    "query": "light background music loop",
+    "file": "A-03/A-03_c1_473996_space_arp_f_chords_wav.mp3",
+    "url": "https://freesound.org/people/BuytheField/sounds/473996/"
+   },
+   {
+    "id": 691837,
+    "name": "Easy Going Music Loop",
+    "user": "Seth_Makes_Sounds",
+    "sec": 188.2,
+    "license": "CC0",
+    "rating": 4.89,
+    "downloads": 2200,
+    "query": "easy listening loop",
+    "file": "A-03/A-03_c2_691837_easy_going_music_loop.mp3",
+    "url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/"
+   },
+   {
+    "id": 561190,
+    "name": "Tropicorp Advertisement",
+    "user": "code_box",
+    "sec": 37.6,
+    "license": "CC0",
+    "rating": 4.82,
+    "downloads": 3561,
+    "query": "light background music loop",
+    "file": "A-03/A-03_c3_561190_tropicorp_advertisement.mp3",
+    "url": "https://freesound.org/people/code_box/sounds/561190/"
+   }
+  ]
+ },
+ {
+  "id": "A-04",
+  "title": "멀리 계산대 (바코드 삑이 드문드문)",
+  "cuts": "마트 전체, 계산대에서 커짐",
+  "note": "",
+  "candidates": [
+   {
+    "id": 535882,
+    "name": "Busy Supermarket Grocery Store Checkout",
+    "user": "PostProdDog",
+    "sec": 301.8,
+    "license": "CC0",
+    "rating": 4.83,
+    "downloads": 304,
+    "query": "supermarket checkout ambience",
+    "file": "A-04/A-04_c1_535882_busy_supermarket_grocery_store_checkout.mp3",
+    "url": "https://freesound.org/people/PostProdDog/sounds/535882/"
+   },
+   {
+    "id": 654476,
+    "name": "self check out chorus.wav",
+    "user": "overmedium",
+    "sec": 133.5,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 147,
+    "query": "checkout beep ambience",
+    "file": "A-04/A-04_c2_654476_self_check_out_chorus_wav.mp3",
+    "url": "https://freesound.org/people/overmedium/sounds/654476/"
+   },
+   {
+    "id": 332639,
+    "name": "Buying items at the supermarket checkout with ambient sounds.mp3",
+    "user": "evsecrets",
+    "sec": 88.8,
+    "license": "CC0",
+    "rating": 4.5,
+    "downloads": 349,
+    "query": "supermarket checkout ambience",
+    "file": "A-04/A-04_c3_332639_buying_items_at_the_supermarket_checkout.mp3",
+    "url": "https://freesound.org/people/evsecrets/sounds/332639/"
+   }
+  ]
+ },
+ {
+  "id": "B-01",
+  "title": "마트 발걸음 (매끈한 바닥, 운동화, 보통 걸음)",
+  "cuts": "S1-1, MA-1, MA-3, MA-8, M5-1, MA-8w, M6-1w",
+  "note": "",
+  "candidates": [
+   {
+    "id": 459964,
+    "name": "Footsteps on concrete",
+    "user": "florianreichelt",
+    "sec": 19.8,
+    "license": "CC0",
+    "rating": 4.22,
+    "downloads": 43907,
+    "query": "footsteps shoes indoor walking",
+    "file": "B-01/B-01_c1_459964_footsteps_on_concrete.mp3",
+    "url": "https://freesound.org/people/florianreichelt/sounds/459964/"
+   },
+   {
+    "id": 170502,
+    "name": "Footsteps, Tile, Male Sneakers, Scuffs.wav",
+    "user": "SpliceSound",
+    "sec": 41.9,
+    "license": "CC0",
+    "rating": 4.48,
+    "downloads": 2294,
+    "query": "footsteps sneakers tile",
+    "file": "B-01/B-01_c2_170502_footsteps_tile_male_sneakers_scuffs_wav.mp3",
+    "url": "https://freesound.org/people/SpliceSound/sounds/170502/"
+   },
+   {
+    "id": 707249,
+    "name": "Footsteps on tiles",
+    "user": "Sadiquecat",
+    "sec": 19.6,
+    "license": "CC0",
+    "rating": 4.71,
+    "downloads": 1490,
+    "query": "footsteps shoes indoor walking",
+    "file": "B-01/B-01_c3_707249_footsteps_on_tiles.mp3",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/707249/"
+   }
+  ]
+ },
+ {
+  "id": "B-02",
+  "title": "마트 발걸음 (급한 걸음 · 뛰기)",
+  "cuts": "K1-1",
+  "note": "후보 2(tile, fast walk)가 가장 가까움. 1 · 3은 젖은 발 · 계단",
+  "candidates": [
+   {
+    "id": 803193,
+    "name": "Wet Slaps/Footsteps",
+    "user": "letaidye",
+    "sec": 9.6,
+    "license": "CC0",
+    "rating": 4.57,
+    "downloads": 767,
+    "query": "hurried footsteps",
+    "file": "B-02/B-02_c1_803193_wet_slaps_footsteps.mp3",
+    "url": "https://freesound.org/people/letaidye/sounds/803193/"
+   },
+   {
+    "id": 804980,
+    "name": "footsteps, tile, fast walk",
+    "user": "Alpaca_Audio",
+    "sec": 15.0,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 45,
+    "query": "footsteps fast walking tile",
+    "file": "B-02/B-02_c2_804980_footsteps_tile_fast_walk.mp3",
+    "url": "https://freesound.org/people/Alpaca_Audio/sounds/804980/"
+   },
+   {
+    "id": 792773,
+    "name": "Running Down Stairs",
+    "user": "LaylaO24",
+    "sec": 6.8,
+    "license": "CC0",
+    "rating": 4.67,
+    "downloads": 222,
+    "query": "hurried footsteps",
+    "file": "B-02/B-02_c3_792773_running_down_stairs.mp3",
+    "url": "https://freesound.org/people/LaylaO24/sounds/792773/"
+   }
+  ]
+ },
+ {
+  "id": "B-03",
+  "title": "카트 구르는 소리 (빈 카트, 바퀴 덜컹임) + 멈춤",
+  "cuts": "마트의 걷는 컷 전부",
+  "note": "",
+  "candidates": [
+   {
+    "id": 434885,
+    "name": "Shopping Cart 01.wav",
+    "user": "Sonicorchestra",
+    "sec": 26.3,
+    "license": "CC0",
+    "rating": 4.9,
+    "downloads": 3448,
+    "query": "shopping cart rolling",
+    "file": "B-03/B-03_c1_434885_shopping_cart_01_wav.mp3",
+    "url": "https://freesound.org/people/Sonicorchestra/sounds/434885/"
+   },
+   {
+    "id": 397994,
+    "name": "Noisy Rolling Metal Cart on Rubber Wheels",
+    "user": "reconsider59",
+    "sec": 20.8,
+    "license": "CC0",
+    "rating": 4.62,
+    "downloads": 1044,
+    "query": "shopping cart rolling",
+    "file": "B-03/B-03_c2_397994_noisy_rolling_metal_cart_on_rubber_wheel.mp3",
+    "url": "https://freesound.org/people/reconsider59/sounds/397994/"
+   },
+   {
+    "id": 764617,
+    "name": "Trolley Wheels",
+    "user": "elricadavis",
+    "sec": 13.4,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 412,
+    "query": "shopping trolley",
+    "file": "B-03/B-03_c3_764617_trolley_wheels.mp3",
+    "url": "https://freesound.org/people/elricadavis/sounds/764617/"
+   }
+  ]
+ },
+ {
+  "id": "B-04",
+  "title": "주머니에서 폰 꺼내기 / 넣기 (옷 스침)",
+  "cuts": "S0-1, MA-2, MA-5, MA-6, M3-1, M4-1 / MA-2r, MA-5r, MA-6r",
+  "note": "",
+  "candidates": [
+   {
+    "id": 416286,
+    "name": "Rummaging through Pockets.wav",
+    "user": "Fugeni",
+    "sec": 2.6,
+    "license": "CC0",
+    "rating": 4.95,
+    "downloads": 1930,
+    "query": "pocket rummage",
+    "file": "B-04/B-04_c1_416286_rummaging_through_pockets_wav.mp3",
+    "url": "https://freesound.org/people/Fugeni/sounds/416286/"
+   },
+   {
+    "id": 416287,
+    "name": "Rummaging through Pockets 2.wav",
+    "user": "Fugeni",
+    "sec": 2.3,
+    "license": "CC0",
+    "rating": 4.94,
+    "downloads": 1284,
+    "query": "pocket rummage",
+    "file": "B-04/B-04_c2_416287_rummaging_through_pockets_2_wav.mp3",
+    "url": "https://freesound.org/people/Fugeni/sounds/416287/"
+   },
+   {
+    "id": 565969,
+    "name": "Rummaging in a pocket",
+    "user": "melle_teich",
+    "sec": 5.5,
+    "license": "CC0",
+    "rating": 4.62,
+    "downloads": 1934,
+    "query": "pocket rummage",
+    "file": "B-04/B-04_c3_565969_rummaging_in_a_pocket.mp3",
+    "url": "https://freesound.org/people/melle_teich/sounds/565969/"
+   }
+  ]
+ },
+ {
+  "id": "B-05",
+  "title": "옷 스침 (몸 돌릴 때, 패딩)",
+  "cuts": "시선이 크게 움직이는 컷",
+  "note": "",
+  "candidates": [
+   {
+    "id": 555307,
+    "name": "Foley_Cloth_Movement_Jacket_96khz.wav",
+    "user": "Nox_Sound",
+    "sec": 18.6,
+    "license": "CC0",
+    "rating": 4.84,
+    "downloads": 5918,
+    "query": "cloth movement foley",
+    "file": "B-05/B-05_c1_555307_foley_cloth_movement_jacket_96khz_wav.mp3",
+    "url": "https://freesound.org/people/Nox_Sound/sounds/555307/"
+   },
+   {
+    "id": 235243,
+    "name": "Jacket Rustle_Aggressive 2.wav",
+    "user": "jaredpass24",
+    "sec": 6.8,
+    "license": "CC0",
+    "rating": 4.88,
+    "downloads": 4581,
+    "query": "jacket rustle movement",
+    "file": "B-05/B-05_c2_235243_jacket_rustle_aggressive_2_wav.mp3",
+    "url": "https://freesound.org/people/jaredpass24/sounds/235243/"
+   },
+   {
+    "id": 334218,
+    "name": "Clothes Rustling 2",
+    "user": "WasabiWielder",
+    "sec": 2.4,
+    "license": "CC0",
+    "rating": 4.09,
+    "downloads": 14076,
+    "query": "clothes rustle",
+    "file": "B-05/B-05_c3_334218_clothes_rustling_2.mp3",
+    "url": "https://freesound.org/people/WasabiWielder/sounds/334218/"
+   }
+  ]
+ },
+ {
+  "id": "B-06",
+  "title": "쪼그려 앉기 / 일어서기",
+  "cuts": "M5-2",
+  "note": "",
+  "candidates": [
+   {
+    "id": 154785,
+    "name": "Sitting Down On Couch.wav",
+    "user": "jpkweli",
+    "sec": 3.0,
+    "license": "CC0",
+    "rating": 4.17,
+    "downloads": 7122,
+    "query": "sit down clothes rustle",
+    "file": "B-06/B-06_c1_154785_sitting_down_on_couch_wav.mp3",
+    "url": "https://freesound.org/people/jpkweli/sounds/154785/"
+   },
+   {
+    "id": 393021,
+    "name": "Personaje se arrodilla.wav",
+    "user": "josecruz98",
+    "sec": 1.2,
+    "license": "CC0",
+    "rating": 2.83,
+    "downloads": 581,
+    "query": "crouch down foley",
+    "file": "B-06/B-06_c2_393021_personaje_se_arrodilla_wav.mp3",
+    "url": "https://freesound.org/people/josecruz98/sounds/393021/"
+   },
+   {
+    "id": 493448,
+    "name": "Clothes Shaking Movement 6_7",
+    "user": "Joao_Janz",
+    "sec": 0.6,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 40,
+    "query": "body movement foley",
+    "file": "B-06/B-06_c3_493448_clothes_shaking_movement_6_7.mp3",
+    "url": "https://freesound.org/people/Joao_Janz/sounds/493448/"
+   }
+  ]
+ },
+ {
+  "id": "C-03",
+  "title": "정육 쇼케이스 냉장기 웅 소리 (가까이)",
+  "cuts": "M1-1, M1-2, MA-1 끝",
+  "note": "후보 3(Refrigerator)만 웅 소리. 1 · 2는 문 여닫는 소리라 C-11 쪽 참고용",
+  "candidates": [
+   {
+    "id": 265024,
+    "name": "refrigerator door opening and closing.wav",
+    "user": "sethlind",
+    "sec": 15.1,
+    "license": "CC0",
+    "rating": 4.57,
+    "downloads": 2603,
+    "query": "refrigerator hum close",
+    "file": "C-03/C-03_c1_265024_refrigerator_door_opening_and_closing_wa.mp3",
+    "url": "https://freesound.org/people/sethlind/sounds/265024/"
+   },
+   {
+    "id": 431209,
+    "name": "sounds kitchen refrigerator fridge open close rummaging jars plastic hum of motor kicks on at end - homemade.wav",
+    "user": "buzzatsea",
+    "sec": 50.1,
+    "license": "CC0",
+    "rating": 4.88,
+    "downloads": 399,
+    "query": "refrigerator hum close",
+    "file": "C-03/C-03_c2_431209_sounds_kitchen_refrigerator_fridge_open_.mp3",
+    "url": "https://freesound.org/people/buzzatsea/sounds/431209/"
+   },
+   {
+    "id": 339980,
+    "name": "Refrigerator ",
+    "user": "Filmscore",
+    "sec": 30,
+    "license": "CC0",
+    "rating": 4.8,
+    "downloads": 893,
+    "query": "cooler compressor hum",
+    "file": "C-03/C-03_c3_339980_refrigerator.mp3",
+    "url": "https://freesound.org/people/Filmscore/sounds/339980/"
+   }
+  ]
+ },
+ {
+  "id": "C-04",
+  "title": "고기 팩 집기 (랩 비닐, 스티로폼 접시)",
+  "cuts": "M1-2, M1-3",
+  "note": "",
+  "candidates": [
+   {
+    "id": 431213,
+    "name": "sounds wrapping something with plastic wrap - homemade.wav",
+    "user": "buzzatsea",
+    "sec": 5.4,
+    "license": "CC0",
+    "rating": 4.5,
+    "downloads": 321,
+    "query": "plastic wrap crinkle",
+    "file": "C-04/C-04_c1_431213_sounds_wrapping_something_with_plastic_w.mp3",
+    "url": "https://freesound.org/people/buzzatsea/sounds/431213/"
+   },
+   {
+    "id": 456765,
+    "name": "Candy Bar Plastic Wrapper.wav",
+    "user": "WavJunction.com",
+    "sec": 11.1,
+    "license": "CC0",
+    "rating": 4.71,
+    "downloads": 869,
+    "query": "plastic wrap crinkle",
+    "file": "C-04/C-04_c2_456765_candy_bar_plastic_wrapper_wav.mp3",
+    "url": "https://freesound.org/people/WavJunction.com/sounds/456765/"
+   },
+   {
+    "id": 431211,
+    "name": "sound ripping plastic wrap - homemade.wav",
+    "user": "buzzatsea",
+    "sec": 5.7,
+    "license": "CC0",
+    "rating": 4.5,
+    "downloads": 203,
+    "query": "plastic wrap crinkle",
+    "file": "C-04/C-04_c3_431211_sound_ripping_plastic_wrap_homemade_wav.mp3",
+    "url": "https://freesound.org/people/buzzatsea/sounds/431211/"
+   }
+  ]
+ },
+ {
+  "id": "C-05",
+  "title": "물건을 카트에 넣기 (철망에 툭)",
+  "cuts": "M1-3, M2-2, M6-2, K2f-1",
+  "note": "",
+  "candidates": [
+   {
+    "id": 419467,
+    "name": "09 - shopping basket.wav",
+    "user": "14G_Panska_Vagnerova_Adela",
+    "sec": 7.5,
+    "license": "CC0",
+    "rating": 4.5,
+    "downloads": 343,
+    "query": "shopping basket",
+    "file": "C-05/C-05_c1_419467_09_shopping_basket_wav.mp3",
+    "url": "https://freesound.org/people/14G_Panska_Vagnerova_Adela/sounds/419467/"
+   },
+   {
+    "id": 218329,
+    "name": "Shopping cart - wheels, slow speed.wav",
+    "user": "SpliceSound",
+    "sec": 25.0,
+    "license": "CC0",
+    "rating": 3.38,
+    "downloads": 1459,
+    "query": "shopping cart",
+    "file": "C-05/C-05_c2_218329_shopping_cart_wheels_slow_speed_wav.mp3",
+    "url": "https://freesound.org/people/SpliceSound/sounds/218329/"
+   },
+   {
+    "id": 209746,
+    "name": "20131119_Shopping Cart Being Removed_H2nXY.wav",
+    "user": "Soundscape_Leuphana",
+    "sec": 3.5,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 302,
+    "query": "shopping cart",
+    "file": "C-05/C-05_c3_209746_20131119_shopping_cart_being_removed_h2n.mp3",
+    "url": "https://freesound.org/people/Soundscape_Leuphana/sounds/209746/"
+   }
+  ]
+ },
+ {
+  "id": "C-06",
+  "title": "시식대 라면 끓는 소리",
+  "cuts": "M2-1, M2-1b",
+  "note": "",
+  "candidates": [
+   {
+    "id": 121149,
+    "name": "CONTACT MIC BOILING WATER 01.WAV",
+    "user": "JackMenhorn",
+    "sec": 98.3,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 924,
+    "query": "noodles boiling",
+    "file": "C-06/C-06_c1_121149_contact_mic_boiling_water_01_wav.mp3",
+    "url": "https://freesound.org/people/JackMenhorn/sounds/121149/"
+   },
+   {
+    "id": 380828,
+    "name": "Pot of Water Boiling",
+    "user": "axiologus",
+    "sec": 75.8,
+    "license": "CC0",
+    "rating": 4.62,
+    "downloads": 1714,
+    "query": "noodles boiling",
+    "file": "C-06/C-06_c2_380828_pot_of_water_boiling.mp3",
+    "url": "https://freesound.org/people/axiologus/sounds/380828/"
+   },
+   {
+    "id": 637938,
+    "name": "water boiling in pot rattle.flac",
+    "user": "kyles",
+    "sec": 74.6,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 116,
+    "query": "boiling water pot",
+    "file": "C-06/C-06_c3_637938_water_boiling_in_pot_rattle_flac.mp3",
+    "url": "https://freesound.org/people/kyles/sounds/637938/"
+   }
+  ]
+ },
+ {
+  "id": "C-07",
+  "title": "시식 컵으로 한입 (후루룩)",
+  "cuts": "M2-1b → M2-1c",
+  "note": "",
+  "candidates": [
+   {
+    "id": 488578,
+    "name": "Slurping Noodles",
+    "user": "sirTmoney",
+    "sec": 8.9,
+    "license": "CC0",
+    "rating": 4.47,
+    "downloads": 1720,
+    "query": "slurp noodles",
+    "file": "C-07/C-07_c1_488578_slurping_noodles.mp3",
+    "url": "https://freesound.org/people/sirTmoney/sounds/488578/"
+   },
+   {
+    "id": 568040,
+    "name": "coffee slurp 8",
+    "user": "benkenart",
+    "sec": 1.3,
+    "license": "CC0",
+    "rating": 4.44,
+    "downloads": 768,
+    "query": "slurping",
+    "file": "C-07/C-07_c2_568040_coffee_slurp_8.mp3",
+    "url": "https://freesound.org/people/benkenart/sounds/568040/"
+   },
+   {
+    "id": 568041,
+    "name": "coffee slurp 7",
+    "user": "benkenart",
+    "sec": 1.5,
+    "license": "CC0",
+    "rating": 4.79,
+    "downloads": 746,
+    "query": "slurping",
+    "file": "C-07/C-07_c3_568041_coffee_slurp_7.mp3",
+    "url": "https://freesound.org/people/benkenart/sounds/568041/"
+   }
+  ]
+ },
+ {
+  "id": "C-08",
+  "title": "라면 묶음 비닐",
+  "cuts": "M2-2",
+  "note": "",
+  "candidates": [
+   {
+    "id": 389548,
+    "name": "Plastic_bag_bread_crinkle_1.wav",
+    "user": "J0hnLang",
+    "sec": 15,
+    "license": "CC0",
+    "rating": 4.8,
+    "downloads": 578,
+    "query": "plastic bag crinkle",
+    "file": "C-08/C-08_c1_389548_plastic_bag_bread_crinkle_1_wav.mp3",
+    "url": "https://freesound.org/people/J0hnLang/sounds/389548/"
+   },
+   {
+    "id": 582298,
+    "name": "instant noodle foil crackle 01.wav",
+    "user": "TitanKaempfer",
+    "sec": 6.4,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 118,
+    "query": "instant noodle package",
+    "file": "C-08/C-08_c2_582298_instant_noodle_foil_crackle_01_wav.mp3",
+    "url": "https://freesound.org/people/TitanKaempfer/sounds/582298/"
+   },
+   {
+    "id": 389667,
+    "name": "Plastic bag crinkle; medium distant.wav",
+    "user": "TylerAM",
+    "sec": 12.7,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 243,
+    "query": "plastic bag crinkle",
+    "file": "C-08/C-08_c3_389667_plastic_bag_crinkle_medium_distant_wav.mp3",
+    "url": "https://freesound.org/people/TylerAM/sounds/389667/"
+   }
+  ]
+ },
+ {
+  "id": "C-09",
+  "title": "블록 장난감 상자 (든 것이 달그락)",
+  "cuts": "M5-2",
+  "note": "후보 1은 상자가 떨어지는 소리. 직접 녹음(블록 상자 흔들기) 추천",
+  "candidates": [
+   {
+    "id": 136887,
+    "name": "box of stuff falls.wav",
+    "user": "animationIsaac",
+    "sec": 1.4,
+    "license": "CC0",
+    "rating": 4.59,
+    "downloads": 7945,
+    "query": "lego box",
+    "file": "C-09/C-09_c1_136887_box_of_stuff_falls_wav.mp3",
+    "url": "https://freesound.org/people/animationIsaac/sounds/136887/"
+   },
+   {
+    "id": 518949,
+    "name": "LEGO_POUR_01.mp3",
+    "user": "KevRyanCG",
+    "sec": 4.8,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 176,
+    "query": "lego box",
+    "file": "C-09/C-09_c2_518949_lego_pour_01_mp3.mp3",
+    "url": "https://freesound.org/people/KevRyanCG/sounds/518949/"
+   },
+   {
+    "id": 545269,
+    "name": "plastic shake.aiff",
+    "user": "jack13_89",
+    "sec": 2.5,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 76,
+    "query": "plastic toys shake",
+    "file": "C-09/C-09_c3_545269_plastic_shake_aiff.mp3",
+    "url": "https://freesound.org/people/jack13_89/sounds/545269/"
+   }
+  ]
+ },
+ {
+  "id": "C-10",
+  "title": "인형을 집어 듦 (폭신한 천)",
+  "cuts": "M5-3",
+  "note": "후보 1은 발소리라 맞지 않음. 직접 녹음 추천",
+  "candidates": [
+   {
+    "id": 702399,
+    "name": "Generic Footsteps",
+    "user": "IENBA",
+    "sec": 3.7,
+    "license": "CC0",
+    "rating": 4.71,
+    "downloads": 2140,
+    "query": "teddy bear",
+    "file": "C-10/C-10_c1_702399_generic_footsteps.mp3",
+    "url": "https://freesound.org/people/IENBA/sounds/702399/"
+   },
+   {
+    "id": 789041,
+    "name": "Various_Fabric_Cloth_Foley",
+    "user": "Mediasaur",
+    "sec": 11.1,
+    "license": "CC0",
+    "rating": 4.82,
+    "downloads": 1043,
+    "query": "cloth grab",
+    "file": "C-10/C-10_c2_789041_various_fabric_cloth_foley.mp3",
+    "url": "https://freesound.org/people/Mediasaur/sounds/789041/"
+   },
+   {
+    "id": 389533,
+    "name": "Grab_close_1.wav",
+    "user": "J0hnLang",
+    "sec": 4,
+    "license": "CC0",
+    "rating": 4.35,
+    "downloads": 3580,
+    "query": "cloth grab",
+    "file": "C-10/C-10_c3_389533_grab_close_1_wav.mp3",
+    "url": "https://freesound.org/people/J0hnLang/sounds/389533/"
+   }
+  ]
+ },
+ {
+  "id": "C-11",
+  "title": "냉장고 유리문 열기 / 닫기, 찬 공기",
+  "cuts": "M6-1, M6-2",
+  "note": "",
+  "candidates": [
+   {
+    "id": 218334,
+    "name": "Fridge refrigerator door, open and close.wav",
+    "user": "SpliceSound",
+    "sec": 12.2,
+    "license": "CC0",
+    "rating": 4.64,
+    "downloads": 1377,
+    "query": "refrigerator door open close",
+    "file": "C-11/C-11_c1_218334_fridge_refrigerator_door_open_and_close_.mp3",
+    "url": "https://freesound.org/people/SpliceSound/sounds/218334/"
+   },
+   {
+    "id": 577646,
+    "name": "Opening and Closing of a Fridge",
+    "user": "launemax",
+    "sec": 25.4,
+    "license": "CC0",
+    "rating": 4.89,
+    "downloads": 333,
+    "query": "glass door fridge open close",
+    "file": "C-11/C-11_c2_577646_opening_and_closing_of_a_fridge.mp3",
+    "url": "https://freesound.org/people/launemax/sounds/577646/"
+   },
+   {
+    "id": 592103,
+    "name": "Fridge - Open and Close.WAV",
+    "user": "DistM",
+    "sec": 18.6,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 174,
+    "query": "glass door fridge open close",
+    "file": "C-11/C-11_c3_592103_fridge_open_and_close_wav.mp3",
+    "url": "https://freesound.org/people/DistM/sounds/592103/"
+   }
+  ]
+ },
+ {
+  "id": "C-12",
+  "title": "캔끼리 부딪힘",
+  "cuts": "M6-2",
+  "note": "",
+  "candidates": [
+   {
+    "id": 624489,
+    "name": "Tin can - small - handle - pick up - put down - metallic.wav",
+    "user": "ValentinPetiteau",
+    "sec": 10.5,
+    "license": "CC0",
+    "rating": 4.88,
+    "downloads": 363,
+    "query": "cans clink",
+    "file": "C-12/C-12_c1_624489_tin_can_small_handle_pick_up_put_down_me.mp3",
+    "url": "https://freesound.org/people/ValentinPetiteau/sounds/624489/"
+   },
+   {
+    "id": 842180,
+    "name": "Glass Clink Free",
+    "user": "AardsReal",
+    "sec": 1.3,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 133,
+    "query": "cans clink",
+    "file": "C-12/C-12_c2_842180_glass_clink_free.mp3",
+    "url": "https://freesound.org/people/AardsReal/sounds/842180/"
+   },
+   {
+    "id": 131323,
+    "name": "Crushing aluminum can 2.wav",
+    "user": "nahmandub",
+    "sec": 1.7,
+    "license": "CC0",
+    "rating": 4.38,
+    "downloads": 1646,
+    "query": "aluminum cans",
+    "file": "C-12/C-12_c3_131323_crushing_aluminum_can_2_wav.mp3",
+    "url": "https://freesound.org/people/nahmandub/sounds/131323/"
+   }
+  ]
+ },
+ {
+  "id": "C-13",
+  "title": "보냉백 (두꺼운 비닐 · 은박 바스락)",
+  "cuts": "M6-1",
+  "note": "정확히 맞는 것이 없음(가방 · 과자 봉지). 직접 녹음 추천",
+  "candidates": [
+   {
+    "id": 584864,
+    "name": "Book Put into Old Backpack.wav",
+    "user": "Kawgrim",
+    "sec": 14.3,
+    "license": "CC0",
+    "rating": 4.75,
+    "downloads": 1446,
+    "query": "thick plastic bag rustle",
+    "file": "C-13/C-13_c1_584864_book_put_into_old_backpack_wav.mp3",
+    "url": "https://freesound.org/people/Kawgrim/sounds/584864/"
+   },
+   {
+    "id": 411221,
+    "name": "Rustling of chips bag.wav",
+    "user": "AndersHolm",
+    "sec": 1.5,
+    "license": "CC0",
+    "rating": 4.29,
+    "downloads": 562,
+    "query": "foil bag crinkle",
+    "file": "C-13/C-13_c2_411221_rustling_of_chips_bag_wav.mp3",
+    "url": "https://freesound.org/people/AndersHolm/sounds/411221/"
+   },
+   {
+    "id": 550405,
+    "name": "Snack chip bag crinkle sounds.wav",
+    "user": "DrDufus",
+    "sec": 15.0,
+    "license": "CC0",
+    "rating": 0,
+    "downloads": 183,
+    "query": "foil bag crinkle",
+    "file": "C-13/C-13_c3_550405_snack_chip_bag_crinkle_sounds_wav.mp3",
+    "url": "https://freesound.org/people/DrDufus/sounds/550405/"
+   }
+  ]
+ },
+ {
+  "id": "C-14",
+  "title": "시간이 훌쩍 지남 (짧은 훅 · 빨라지는 초침)",
+  "cuts": "M3-2, M3-2p, M4-2, M4-2p, M4-2t",
+  "note": "",
+  "candidates": [
+   {
+    "id": 275802,
+    "name": "Ticking Stopwatch (dry)",
+    "user": "DavidJGurney",
+    "sec": 5.8,
+    "license": "CC0",
+    "rating": 4.57,
+    "downloads": 8601,
+    "query": "clock ticking fast",
+    "file": "C-14/C-14_c1_275802_ticking_stopwatch_dry.mp3",
+    "url": "https://freesound.org/people/DavidJGurney/sounds/275802/"
+   },
+   {
+    "id": 620818,
+    "name": "UPLIFTER WHITE NOISE REVERB",
+    "user": "SkyernAklea",
+    "sec": 10.2,
+    "license": "CC0",
+    "rating": 4.9,
+    "downloads": 1669,
+    "query": "reverse whoosh",
+    "file": "C-14/C-14_c2_620818_uplifter_white_noise_reverb.mp3",
+    "url": "https://freesound.org/people/SkyernAklea/sounds/620818/"
+   },
+   {
+    "id": 490327,
+    "name": "Clock-Egg timer.wav",
+    "user": "knufds",
+    "sec": 13.6,
+    "license": "CC0",
+    "rating": 4.27,
+    "downloads": 1493,
+    "query": "clock ticking fast",
+    "file": "C-14/C-14_c3_490327_clock_egg_timer_wav.mp3",
+    "url": "https://freesound.org/people/knufds/sounds/490327/"
+   }
+  ]
+ },
+ {
+  "id": "C-15",
+  "title": "물건이 와르르 쓰러짐 (돌발, 쓸지 미정)",
+  "cuts": "마트 생각 고르는 중",
+  "note": "",
+  "candidates": [
+   {
+    "id": 215475,
+    "name": "CardboardBoxes_01.wav",
+    "user": "TheWAVLab",
+    "sec": 3.0,
+    "license": "CC0",
+    "rating": 4.47,
+    "downloads": 5049,
+    "query": "boxes falling crash",
+    "file": "C-15/C-15_c1_215475_cardboardboxes_01_wav.mp3",
+    "url": "https://freesound.org/people/TheWAVLab/sounds/215475/"
+   },
+   {
+    "id": 136887,
+    "name": "box of stuff falls.wav",
+    "user": "animationIsaac",
+    "sec": 1.4,
+    "license": "CC0",
+    "rating": 4.59,
+    "downloads": 7945,
+    "query": "boxes falling crash",
+    "file": "C-15/C-15_c2_136887_box_of_stuff_falls_wav.mp3",
+    "url": "https://freesound.org/people/animationIsaac/sounds/136887/"
+   },
+   {
+    "id": 483640,
+    "name": "Falling Box of Objects - 12.wav",
+    "user": "SpaceJoe",
+    "sec": 1.4,
+    "license": "CC0",
+    "rating": 4.67,
+    "downloads": 288,
+    "query": "boxes falling crash",
+    "file": "C-15/C-15_c3_483640_falling_box_of_objects_12_wav.mp3",
+    "url": "https://freesound.org/people/SpaceJoe/sounds/483640/"
+   }
+  ]
+ },
+ {
+  "id": "C-16",
+  "title": "아이가 뛰어 지나감 (발소리 + 웃음, 돌발, 쓸지 미정)",
+  "cuts": "마트 생각 고르는 중",
+  "note": "",
+  "candidates": [
+   {
+    "id": 422153,
+    "name": "7 - running, children laughing.wav",
+    "user": "14G_Panska_Niklova_Michaela",
+    "sec": 10.9,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 890,
+    "query": "children laughing running",
+    "file": "C-16/C-16_c1_422153_7_running_children_laughing_wav.mp3",
+    "url": "https://freesound.org/people/14G_Panska_Niklova_Michaela/sounds/422153/"
+   },
+   {
+    "id": 681741,
+    "name": "children screaming, running.mp3",
+    "user": "amosnews",
+    "sec": 16.8,
+    "license": "CC0",
+    "rating": 4.83,
+    "downloads": 438,
+    "query": "children laughing running",
+    "file": "C-16/C-16_c2_681741_children_screaming_running_mp3.mp3",
+    "url": "https://freesound.org/people/amosnews/sounds/681741/"
+   }
+  ]
+ },
+ {
+  "id": "C-17",
+  "title": "바코드 삑 (가까이)",
+  "cuts": "K2-1, K3-1",
+  "note": "",
+  "candidates": [
+   {
+    "id": 250104,
+    "name": "Computer Beep",
+    "user": "phatcorns",
+    "sec": 0.2,
+    "license": "CC0",
+    "rating": 4.57,
+    "downloads": 4972,
+    "query": "cash register beep",
+    "file": "C-17/C-17_c1_250104_computer_beep.mp3",
+    "url": "https://freesound.org/people/phatcorns/sounds/250104/"
+   },
+   {
+    "id": 144418,
+    "name": "Store Scanner Beep",
+    "user": "zerolagtime",
+    "sec": 1.2,
+    "license": "CC0",
+    "rating": 4.7,
+    "downloads": 11434,
+    "query": "barcode scanner beep",
+    "file": "C-17/C-17_c2_144418_store_scanner_beep.mp3",
+    "url": "https://freesound.org/people/zerolagtime/sounds/144418/"
+   },
+   {
+    "id": 202530,
+    "name": "scanner beep.wav",
+    "user": "kalisemorrison",
+    "sec": 0.3,
+    "license": "CC0",
+    "rating": 4.59,
+    "downloads": 10774,
+    "query": "barcode scanner beep",
+    "file": "C-17/C-17_c3_202530_scanner_beep_wav.mp3",
+    "url": "https://freesound.org/people/kalisemorrison/sounds/202530/"
+   }
+  ]
+ },
+ {
+  "id": "C-18",
+  "title": "계산대 컨베이어 벨트",
+  "cuts": "K2-1, K3-1",
+  "note": "",
+  "candidates": [
+   {
+    "id": 478247,
+    "name": "Conveyor belt",
+    "user": "TiesWijnen",
+    "sec": 16.5,
+    "license": "CC0",
+    "rating": 4.7,
+    "downloads": 785,
+    "query": "conveyor belt supermarket",
+    "file": "C-18/C-18_c1_478247_conveyor_belt.mp3",
+    "url": "https://freesound.org/people/TiesWijnen/sounds/478247/"
+   },
+   {
+    "id": 495892,
+    "name": "Supermarket checkout conveyor belt with cash register till.wav",
+    "user": "volpone",
+    "sec": 6.6,
+    "license": "CC BY",
+    "rating": 5,
+    "downloads": 172,
+    "query": "checkout conveyor belt",
+    "file": "C-18/C-18_c2_495892_supermarket_checkout_conveyor_belt_with_.mp3",
+    "url": "https://freesound.org/people/volpone/sounds/495892/"
+   }
+  ]
+ },
+ {
+  "id": "C-19",
+  "title": "물건을 컨베이어에 올림",
+  "cuts": "K3-1",
+  "note": "",
+  "candidates": [
+   {
+    "id": 593625,
+    "name": "Grocery Bags.wav",
+    "user": "William020304",
+    "sec": 2.1,
+    "license": "CC0",
+    "rating": 4.2,
+    "downloads": 297,
+    "query": "put down groceries",
+    "file": "C-19/C-19_c1_593625_grocery_bags_wav.mp3",
+    "url": "https://freesound.org/people/William020304/sounds/593625/"
+   },
+   {
+    "id": 873911,
+    "name": "Putting item on counter",
+    "user": "cb9382",
+    "sec": 3.2,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 81,
+    "query": "place items counter",
+    "file": "C-19/C-19_c2_873911_putting_item_on_counter.mp3",
+    "url": "https://freesound.org/people/cb9382/sounds/873911/"
+   },
+   {
+    "id": 593576,
+    "name": "GroceriesPacket.wav",
+    "user": "talithamaree_2L",
+    "sec": 9,
+    "license": "CC BY",
+    "rating": 3.67,
+    "downloads": 133,
+    "query": "put down groceries",
+    "file": "C-19/C-19_c3_593576_groceriespacket_wav.mp3",
+    "url": "https://freesound.org/people/talithamaree_2L/sounds/593576/"
+   }
+  ]
+ },
+ {
+  "id": "D-01",
+  "title": "주머니 속 진동 (드르륵, 옷에 묻힌 소리)",
+  "cuts": "MA-5 직전 (마트 허브)",
+  "note": "",
+  "candidates": [
+   {
+    "id": 369842,
+    "name": "Cell phone vibrate, in bag backpack.wav",
+    "user": "SpliceSound",
+    "sec": 4,
+    "license": "CC0",
+    "rating": 4.32,
+    "downloads": 9302,
+    "query": "phone vibrate pocket",
+    "file": "D-01/D-01_c1_369842_cell_phone_vibrate_in_bag_backpack_wav.mp3",
+    "url": "https://freesound.org/people/SpliceSound/sounds/369842/"
+   },
+   {
+    "id": 369840,
+    "name": "Cell phone vibrate, in hand with tight grip.wav",
+    "user": "SpliceSound",
+    "sec": 6.0,
+    "license": "CC0",
+    "rating": 4.93,
+    "downloads": 2605,
+    "query": "mobile vibrate",
+    "file": "D-01/D-01_c2_369840_cell_phone_vibrate_in_hand_with_tight_gr.mp3",
+    "url": "https://freesound.org/people/SpliceSound/sounds/369840/"
+   },
+   {
+    "id": 121346,
+    "name": "vibrate_PN.wav",
+    "user": "cityrocker",
+    "sec": 16.7,
+    "license": "CC0",
+    "rating": 3.9,
+    "downloads": 1957,
+    "query": "mobile vibrate",
+    "file": "D-01/D-01_c3_121346_vibrate_pn_wav.mp3",
+    "url": "https://freesound.org/people/cityrocker/sounds/121346/"
+   }
+  ]
+ },
+ {
+  "id": "D-03",
+  "title": "알림음 (짧은 한 번) — 실제 앱 고유음 아님",
+  "cuts": "MA-5, O-3 (D-04는 이것을 여러 번)",
+  "note": "",
+  "candidates": [
+   {
+    "id": 740422,
+    "name": "Message Notification 3",
+    "user": "AnthonyRox",
+    "sec": 0.4,
+    "license": "CC0",
+    "rating": 4.8,
+    "downloads": 1613,
+    "query": "message notification",
+    "file": "D-03/D-03_c1_740422_message_notification_3.mp3",
+    "url": "https://freesound.org/people/AnthonyRox/sounds/740422/"
+   },
+   {
+    "id": 750607,
+    "name": "Notification Sound 1",
+    "user": "deadrobotmusic",
+    "sec": 0.6,
+    "license": "CC0",
+    "rating": 4.71,
+    "downloads": 1470,
+    "query": "notification sound",
+    "file": "D-03/D-03_c2_750607_notification_sound_1.mp3",
+    "url": "https://freesound.org/people/deadrobotmusic/sounds/750607/"
+   },
+   {
+    "id": 740423,
+    "name": "Message Notification 4",
+    "user": "AnthonyRox",
+    "sec": 0.3,
+    "license": "CC0",
+    "rating": 4.68,
+    "downloads": 4599,
+    "query": "message notification",
+    "file": "D-03/D-03_c3_740423_message_notification_4.mp3",
+    "url": "https://freesound.org/people/AnthonyRox/sounds/740423/"
+   }
+  ]
+ },
+ {
+  "id": "D-05",
+  "title": "벨소리 (또렷한 것 하나) — 실제 기본 벨소리 아님",
+  "cuts": "K0-1",
+  "note": "실제 제조사 기본 벨소리가 아닌지 듣고 확인 (비슷하면 쓰지 않음)",
+  "candidates": [
+   {
+    "id": 144084,
+    "name": "Cell Phone Ringing EMP",
+    "user": "weyhingj",
+    "sec": 12.4,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 873,
+    "query": "cell phone ringing",
+    "file": "D-05/D-05_c1_144084_cell_phone_ringing_emp.mp3",
+    "url": "https://freesound.org/people/weyhingj/sounds/144084/"
+   },
+   {
+    "id": 619063,
+    "name": "Cell Phone Ring 2 High Tones(1).mp3",
+    "user": "mrrap4food",
+    "sec": 7.2,
+    "license": "CC0",
+    "rating": 4.57,
+    "downloads": 3126,
+    "query": "cell phone ringing",
+    "file": "D-05/D-05_c2_619063_cell_phone_ring_2_high_tones_1_mp3.mp3",
+    "url": "https://freesound.org/people/mrrap4food/sounds/619063/"
+   },
+   {
+    "id": 654935,
+    "name": "cell phone ring",
+    "user": "jordanielmills",
+    "sec": 36.1,
+    "license": "CC0",
+    "rating": 4.68,
+    "downloads": 5817,
+    "query": "cell phone ringing",
+    "file": "D-05/D-05_c3_654935_cell_phone_ring.mp3",
+    "url": "https://freesound.org/people/jordanielmills/sounds/654935/"
+   }
+  ]
+ },
+ {
+  "id": "D-06",
+  "title": "화면 터치 · 타이핑 (톡톡)",
+  "cuts": "O-3, M3-1 계열, C5-1 계열",
+  "note": "",
+  "candidates": [
+   {
+    "id": 445048,
+    "name": "Touchscreen keyboard",
+    "user": "bassboybg",
+    "sec": 15.8,
+    "license": "CC0",
+    "rating": 4.76,
+    "downloads": 4817,
+    "query": "touchscreen typing",
+    "file": "D-06/D-06_c1_445048_touchscreen_keyboard.mp3",
+    "url": "https://freesound.org/people/bassboybg/sounds/445048/"
+   },
+   {
+    "id": 469297,
+    "name": "PhoneTaps.wav",
+    "user": "djf54",
+    "sec": 8.6,
+    "license": "CC0",
+    "rating": 4.54,
+    "downloads": 3276,
+    "query": "phone screen tap",
+    "file": "D-06/D-06_c2_469297_phonetaps_wav.mp3",
+    "url": "https://freesound.org/people/djf54/sounds/469297/"
+   },
+   {
+    "id": 704862,
+    "name": "Finger Tapping Phone",
+    "user": "jentlemen",
+    "sec": 12.6,
+    "license": "CC0",
+    "rating": 4.89,
+    "downloads": 1981,
+    "query": "phone screen tap",
+    "file": "D-06/D-06_c3_704862_finger_tapping_phone.mp3",
+    "url": "https://freesound.org/people/jentlemen/sounds/704862/"
+   }
+  ]
+ },
+ {
+  "id": "D-07",
+  "title": "화면 넘기기 (손가락이 스침, 아주 작게)",
+  "cuts": "M4-1, M4-1g, C5-1i",
+  "note": "후보 2(Swipe Down)만 맞음. 3은 엉뚱한 소리. 직접 녹음(손가락으로 유리)이 가장 쉬움",
+  "candidates": [
+   {
+    "id": 198403,
+    "name": "ANI - Wine glass - Rubbing 1a",
+    "user": "ani_music",
+    "sec": 3.1,
+    "license": "CC0",
+    "rating": 4.8,
+    "downloads": 692,
+    "query": "finger rub glass",
+    "file": "D-07/D-07_c1_198403_ani_wine_glass_rubbing_1a.mp3",
+    "url": "https://freesound.org/people/ani_music/sounds/198403/"
+   },
+   {
+    "id": 592444,
+    "name": "Swipe Down",
+    "user": "Baconation",
+    "sec": 0.6,
+    "license": "CC0",
+    "rating": 5,
+    "downloads": 253,
+    "query": "finger swipe",
+    "file": "D-07/D-07_c2_592444_swipe_down.mp3",
+    "url": "https://freesound.org/people/Baconation/sounds/592444/"
+   },
+   {
+    "id": 330293,
+    "name": "Sci-fi gun shot x6",
+    "user": "humanoide9000",
+    "sec": 9.8,
+    "license": "CC0",
+    "rating": 4.79,
+    "downloads": 4202,
+    "query": "finger swipe",
+    "file": "D-07/D-07_c3_330293_sci_fi_gun_shot_x6.mp3",
+    "url": "https://freesound.org/people/humanoide9000/sounds/330293/"
+   }
+  ]
+ },
+ {
+  "id": "D-08",
+  "title": "전화 받는 소리 / 끊는 소리",
+  "cuts": "K0-1",
+  "note": "",
+  "candidates": [
+   {
+    "id": 453267,
+    "name": "getting hung up on three beeps.wav",
+    "user": "lyd4tuna",
+    "sec": 1.6,
+    "license": "CC0",
+    "rating": 4.79,
+    "downloads": 10802,
+    "query": "call end beep",
+    "file": "D-08/D-08_c1_453267_getting_hung_up_on_three_beeps_wav.mp3",
+    "url": "https://freesound.org/people/lyd4tuna/sounds/453267/"
+   },
+   {
+    "id": 455409,
+    "name": "Phone Off-Hook Tone.wav",
+    "user": "AnthonyRamirez",
+    "sec": 4,
+    "license": "CC0",
+    "rating": 4.65,
+    "downloads": 2159,
+    "query": "phone hang up beep",
+    "file": "D-08/D-08_c2_455409_phone_off_hook_tone_wav.mp3",
+    "url": "https://freesound.org/people/AnthonyRamirez/sounds/455409/"
+   },
+   {
+    "id": 178441,
+    "name": "hangup13.wav",
+    "user": "ondrosik",
+    "sec": 2.0,
+    "license": "CC0",
+    "rating": 4.35,
+    "downloads": 1649,
+    "query": "call end beep",
+    "file": "D-08/D-08_c3_178441_hangup13_wav.mp3",
+    "url": "https://freesound.org/people/ondrosik/sounds/178441/"
+   }
+  ]
+ }
+]

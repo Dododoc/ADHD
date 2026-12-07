@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:37:55.715Z",
+  "sounds": [
+    {
+      "soundId": 416286,
+      "name": "Rummaging through Pockets.wav",
+      "username": "Fugeni",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Fugeni/sounds/416286/",
+      "fileName": "B-04_c1_416286_rummaging_through_pockets_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:54.081Z"
+    },
+    {
+      "soundId": 416287,
+      "name": "Rummaging through Pockets 2.wav",
+      "username": "Fugeni",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Fugeni/sounds/416287/",
+      "fileName": "B-04_c2_416287_rummaging_through_pockets_2_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:54.907Z"
+    },
+    {
+      "soundId": 565969,
+      "name": "Rummaging in a pocket",
+      "username": "melle_teich",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/melle_teich/sounds/565969/",
+      "fileName": "B-04_c3_565969_rummaging_in_a_pocket.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:55.712Z"
+    }
+  ]
+}

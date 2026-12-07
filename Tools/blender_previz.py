@@ -1,0 +1,696 @@
+"""전체 영상 프리비즈 (12/7). 컷마다 시작 → 끝 자리를 부드럽게 잇는 기본 움직임을 낮은 해상도로 렌더한다.
+구도와 움직임을 확인하는 용도. 사람 · 손동작 같은 컷 고유의 연기는 아직 없다 (확인 뒤 컷마다 구현).
+파일은 저장하지 않는다.
+
+  blender -b Art/Blender/mart/mart_layout_v02.blend --python Tools/blender_previz.py -- [컷ID ...] [--pct 25] [--samples 4] [--test]
+  (컷ID를 안 주면 장면의 모든 컷. --board: 콘티(컷마다 처음 · 가운데 · 끝 3장, board/). --test: 같은 3장을 test/에. --fps 12: 두 장에 한 장. --fast: Workbench 빠른 초안 → frames_fast/)
+
+결과: Art/Video/previz/frames/<컷>/f_0000.png ...   컷 목록 · 길이: Art/Video/previz/<장면>_plan.json
+영상으로 묶기: python Tools/previz_assemble.py
+
+기본 움직임 규칙
+- 시작 0.3초와 끝 0.3초는 멈춰 있고, 그 사이를 사람 몸처럼 움직인다 (속도가 종 모양)
+- 위치가 0.3m 넘게 바뀌면 걷는 흔들림을 속도에 비례해 넣는다: 고개 끄덕임 · 기울임(화면 전체), 오르내림 ±0.7cm, 옆 ±1cm(미는 카트도 같이)
+- 손에 든 물건: 시작 · 끝에 다 있으면 자리를 잇고, 끝에만 있으면 화면 아래에서 올라오고, 시작에만 있으면 아래로 내려간다
+- 정지 그림 컷(how에 "정지 이미지" / "근접 그림")은 한 장만 렌더해 2.5초 동안 보여 준다
+- 길이: 컷의 sec, 없으면 이동 거리 · 도는 각도로 정함 (3~9초)
+
+1인칭 값 (컷 파일, 프리비즈 · 최종 렌더만 씀. 콘티 그림에는 영향 없음)
+  path      컷 값. 걸어가며 지나는 점 [[x, y], ...] (선반 · 팔레트를 돌아감). 동선은 Tools/blender_path_check.py로 검사
+  fp_pos    프레임 값. 1인칭 눈 자리 [x, y, z]를 직접 정함 (다가가기를 하면 매대 안으로 들어가는 곳)
+  fp_hold   프레임 값. 렌즈가 24mm가 아니어도 다가가지 않음 (앞 컷 끝과 같은 자리에서 시작해야 할 때)
+  order     컷 값. 단계 순서 "turn,walk,pick,put" 중 쓰는 것 (예: "turn,walk" = 고개를 먼저 돌리고 걸어감). 없으면 걷기와 고개 돌림을 같이
+  face_path 컷 값. 걷는 동안 가는 쪽을 봄 (돌아서 걸어갈 때)
+  look_mid  컷 값. 중간에 한 번 보는 점 [x, y, z] (걸어간 뒤 안내판을 보고 → 고개를 돌림)
+  from/swap 끝 프레임의 든 물건 값. 놓여 있던 자리 [x, y, z]에서 집어 듦, 집는 순간 swap 물체(진열된 같은 물건)를 숨김
+  to        시작 프레임의 든 물건 값. 그 자리 [x, y, z]에 내려놓음 (다 놓으면 끝 프레임의 show가 켜짐)
+  carry     컷 값. 이 컷 안에서 집어 들고 가서 내려놓는 물건 [{"prop", "from", "swap", "to", "xyz", "rot"}]
+  look_dest 컷 값 0~1. 걷는 동안 가는 길 쪽과 가는 곳(끝 프레임의 보는 점) 사이 어디를 볼지 (0.3 = 가는 곳을 흘끗흘끗)
+  item_t    컷 값. 손에 든 물건을 올리거나 내리기 시작하는 시각(초). 없으면 내리기는 첫 단계와 함께, 올리기는 마지막 단계 끝에 맞춤
+  look_seq  컷 값. 제자리에서 시선만 차례로 옮길 점들 [[x, y, z] 또는 "item:<든 물건>", ...] → 마지막에 끝 프레임 방향 (M1-2)
+  hold_items 컷 값 true. 시작 · 끝에 다 있는 든 물건을 몸 기준 자리에 고정 (고개만 돌릴 때 물건이 따라 돌지 않게)
+  keep_lens 프레임 값 true. 24mm로 바꾸지 않고 컷의 렌즈를 씀 (정지 근접 그림 K0-1만)
+  집기      집는 동안은 자동으로 몸을 숙이며(최대 12cm) 집는 물건 쪽을 봄
+  hide/show 이름 끝에 $를 붙이면 이름 전체가 같은 물체만 (PROP_toy_box_2$가 _20을 잡지 않게)
+"""
+import bpy, json, math, os, sys, time
+from mathutils import Vector, Quaternion, Matrix, Euler
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender_cut_frames.py"), encoding="utf-8").read())
+
+FPS = 24
+HOLD = 0.3
+# 1인칭 규칙 (12/8, 사용자: 갑자기 확대되면 사람 눈 같지 않고, 앞으로 '슉' 가면 안 되며 다가가는 느낌이어야 함)
+FP_LENS = 24.0      # 사람 눈은 줌이 없다. 모든 컷 24mm. 컷 파일의 35 · 50 · 85mm는 그만큼 다가가서 보는 것으로 바꾼다
+NEAR_MIN = 0.45     # 다가가도 보는 점에서 이만큼은 떨어진다 (m)
+WALK_V = 0.9        # 카트를 밀며 걷는 속도 (m/s)
+WALK_TA, WALK_TD = 0.9, 1.1   # 걸음을 떼는 시간 · 멈추는 시간 (초)
+TURN_V = 35.0       # 고개를 돌리는 평균 속도 (도/초)
+STILL_KEYS = ("정지 이미지", "근접 그림")
+HANDMADE = ("S0-1", "S0-2", "S1-1")   # 손으로 만든 움직임이 이미 있음 (blender_ref_video.py). 이어 붙일 때 그 영상을 씀
+
+
+def _u(t, a, b):
+    """a~b 초 사이 0→1, 최소 저크(사람 몸의 움직임)."""
+    if t <= a: return 0.0
+    if t >= b: return 1.0
+    x = (t - a) / (b - a)
+    return x * x * x * (10 - 15 * x + 6 * x * x)
+
+
+def _v(t, a, b):
+    """_u의 속도, 가장 빠를 때 1."""
+    if t <= a or t >= b: return 0.0
+    x = (t - a) / (b - a)
+    return 16 * x * x * (1 - x) * (1 - x)
+
+
+ITEM_KEYS = ("from", "to", "swap")   # 물건을 집거나 내려놓는 값 (프리비즈 전용)
+PICK_T = 1.3      # 물건 하나를 집어 드는 시간 (초)
+PUT_T = 1.2       # 내려놓는 시간
+RAISE_T = 1.1     # 손에 든 물건을 화면 아래에서 들어 올리는 시간 (컷 값 item_t: 올리기 · 내리기 시작 시각을 정함)
+LOWER_T = 1.0     # 화면 아래로 내리는 시간
+
+
+def _hit(name, pats):
+    """물체 이름이 목록에 걸리는지: 앞부분이 같으면 걸림, 끝이 $이면 이름 전체가 같아야 걸림 (PROP_toy_box_2가 _20까지 잡지 않게)."""
+    for p in pats or ():
+        if (name == p[:-1]) if p.endswith("$") else name.startswith(p):
+            return True
+    return False
+
+
+def resolve(cut, which):
+    """컷 파일의 시작/끝 프레임을 카메라 · 카트 · 든 물건 값으로 푼다 (blender_cut_frames와 같은 규칙 + 1인칭 값)."""
+    fr = cut[which]
+    pos = Vector(fr["pos"]); fp = fr.get("fp_pos")
+    loc = Vector(fp) if fp else pos.copy()
+    # 폰 · 물건을 가슴 높이에서 볼 때도 카트는 걸을 때와 같은 거리에 둔다 (12/8, 사용자: 폰을 꺼낼 때 카트가 끌려옴).
+    # 콘티 규칙(blender_cut_frames)은 손잡이 바로 뒤(0.8m)로 당겨 그려서, 이어지는 영상에서는 카트가 움직였다
+    def _keep(f):
+        return dict(f, cart_fwd=CART_FWD_WALK) if (f.get("chest") and "cart_fwd" not in f and not isinstance(f.get("target"), str)) else f
+    xf = _cart_xf(_keep(fr), _keep(cut["start"]))
+    if xf and fp and fr.get("cart", "front") == "front":   # 카트를 밀고 그 자리까지 감
+        xf = (xf[0] + Vector((loc.x - pos.x, loc.y - pos.y, 0)), xf[1])
+    t = fr["target"]
+    if isinstance(t, str):
+        base = xf if xf else (Vector((loc.x, loc.y, 0)), 0.0)
+        t = _local(base[0], base[1], PHONE_LOCAL if t == "phone" else BASKET_LOCAL)
+    items = [dict(it) for it in fr.get("held", [])]
+    ch = fr.get("chest")
+    if ch:
+        near = ch.get("near", any(str(it["prop"]).startswith("phone_") for it in ch["items"]))
+        post = {("stand", True): (0.21, 0.15), ("sit", True): (0.21, 0.14), ("car", True): (0.20, 0.15),
+                ("stand", False): (0.27, 0.19), ("sit", False): (0.26, 0.18), ("car", False): (0.26, 0.18)}[(ch.get("posture", "stand"), bool(near))]
+        post = (ch.get("fwd", post[0]), ch.get("drop", post[1]))
+        d = Vector(t) - loc; d.z = 0
+        d = d.normalized() if d.length > 1e-6 else Vector((0, 1, 0))
+        right = Vector((d.y, -d.x, 0))
+        center = loc + d * post[0] - Vector((0, 0, post[1]))
+        look = center + right * ch.get("look_side", 0.0) + Vector((0, 0, ch.get("look_up", 0.03)))
+        if ch.get("look", True):
+            t = look
+        quat = (Vector(t) - loc).to_track_quat("-Z", "Y")
+        inv = (Matrix.Translation(loc) @ quat.to_matrix().to_4x4()).inverted()
+        for it in ch["items"]:
+            w = center + right * it.get("side", 0.0) + Vector((0, 0, it.get("up", 0.0)))
+            pc = inv @ w
+            items.append(dict({"prop": it["prop"], "xyz": [pc.x, pc.y, -pc.z], "rot": it.get("rot", [-8, 0, 0])}, **{k: it[k] for k in ITEM_KEYS if k in it}))
+    else:
+        quat = (Vector(t) - loc).to_track_quat("-Z", "Y")
+    lens = fr.get("lens", cut["lens"])
+    # 집어 든 물건의 진열품(swap)은 그 뒤로 계속 숨김: 이 프레임에 든 물건 + (끝 프레임이면) 시작 프레임에 들고 있던 물건 (12/8 오후, 사용자: 꺼내고 다시 물건이 생김)
+    def _sw(f):
+        its = list(f.get("held") or []) + list((f.get("chest") or {}).get("items") or [])
+        return [x for it in its for x in (it.get("swap") or [])]
+    taken = _sw(fr) + (_sw(cut["start"]) if which == "end" else [])
+    hide0 = list(fr.get("hide") or []); hide0 += [x for x in taken if x not in hide0]
+    if lens != FP_LENS and not fp and not ch and not fr.get("fp_hold"):
+        # 줌 대신 다가가기: 보는 점이 4m 안이면 같은 크기로 보이는 거리까지 다가간다 (fp_hold: 앞 컷 끝과 같은 자리에서 시작해야 하는 프레임)
+        dv = Vector(t) - loc
+        if dv.length < 4.0:
+            new = Vector(t) - dv.normalized() * max(NEAR_MIN, dv.length * FP_LENS / lens)
+            if xf and fr.get("cart", "front") == "front":
+                xf = (xf[0] + Vector((new.x - loc.x, new.y - loc.y, 0)), xf[1])
+            loc = new
+    end = which == "end"
+    # keep_lens: 정지 근접 그림 한 장(K0-1 폰 근접)은 컷으로 바뀌는 그림이라 렌즈를 지킴 (움직이는 줌이 아님, 12/8 오후)
+    return {"loc": loc, "quat": quat, "lens": float(lens) if fr.get("keep_lens") else FP_LENS, "cart": xf, "items": items,
+            "path": cut.get("path") if end else None, "order": cut.get("order") if end else None,
+            "face_path": bool(cut.get("face_path")) if end else False, "look_mid": cut.get("look_mid") if end else None,
+            "carry": (cut.get("carry") or []) if end else [],
+            "look_dest": float(cut.get("look_dest") or 0.0) if end else 0.0, "tgt": Vector(t), "item_t": cut.get("item_t") if end else None,
+            "cart_glue": bool(cut.get("cart_glue")) if end else False, "turn_v": cut.get("turn_v") if end else None,
+            "look_seq": cut.get("look_seq") if end else None, "hold_items": bool(cut.get("hold_items")) if end else False,
+            "hide": hide0, "show": fr.get("show") or [], "move": fr.get("move"), "clock": fr.get("clock")}
+
+
+def _route(a, b):
+    """몸이 지나는 길 (xy 점들). 컷의 path(돌아가는 점들)가 있으면 그 점들을 지나는 둥근 곡선, 없으면 직선."""
+    pts = [Vector((a["loc"].x, a["loc"].y))] + [Vector((p[0], p[1])) for p in (b.get("path") or [])] + [Vector((b["loc"].x, b["loc"].y))]
+    if len(pts) == 2:
+        return pts
+    P = [pts[0]] + pts + [pts[-1]]; out = []
+    for i in range(1, len(P) - 2):   # Catmull-Rom: 모든 점을 지남
+        p0, p1, p2, p3 = P[i - 1], P[i], P[i + 1], P[i + 2]
+        for k in range(16):
+            s = k / 16
+            out.append(0.5 * (2 * p1 + (p2 - p0) * s + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s * s + (3 * p1 - p0 - 3 * p2 + p3) * s * s * s))
+    out.append(pts[-1])
+    return out
+
+
+def _along(pts, f):
+    """길 위 f(0~1) 지점과 그곳의 진행 방향."""
+    L = [0.0]
+    for i in range(1, len(pts)):
+        L.append(L[-1] + (pts[i] - pts[i - 1]).length)
+    s = min(max(f, 0.0), 1.0) * L[-1]
+    for i in range(1, len(pts)):
+        if L[i] >= s or i == len(pts) - 1:
+            seg = pts[i] - pts[i - 1]; k = (s - L[i - 1]) / max(seg.length, 1e-9)
+            return pts[i - 1] + seg * min(max(k, 0.0), 1.0), (seg.normalized() if seg.length > 1e-9 else Vector((0, 1)))
+    return pts[-1], Vector((0, 1))
+
+
+def _plen(a, b):
+    r = _route(a, b)
+    return sum((r[i] - r[i - 1]).length for i in range(1, len(r)))
+
+
+def _angle(a, b):
+    """두 고개 방향 사이의 가장 짧은 각도 (도). rotation_difference().angle은 q와 -q가 같은 방향인데도 360도에 가깝게 셀 때가 있어
+    (12/8: K3-1이 40도를 돌면서 10초 넘게 걸렸음) 내적으로 잰다."""
+    return math.degrees(2 * math.acos(min(1.0, abs(a.dot(b)))))
+
+
+def _dist(a, b):
+    return (Vector((b["loc"].x, b["loc"].y)) - Vector((a["loc"].x, a["loc"].y))).length
+
+
+def _gaze(route, f, ahead=0.8):
+    """걸으며 보는 방향: 길 위로 ahead m 앞의 점 쪽 (꺾이는 곳에서 고개가 갑자기 돌지 않게)."""
+    L = sum((route[i] - route[i - 1]).length for i in range(1, len(route)))
+    p, tan = _along(route, f); q, _ = _along(route, min(1.0, f + ahead / max(L, 1e-6)))
+    g = q - p
+    return g.normalized() if g.length > 0.05 else tan
+
+
+def _qpath(tan):
+    """걸어가는 쪽을 보는 고개 (조금 아래로)."""
+    return Vector((tan.x, tan.y, -0.3)).normalized().to_track_quat("-Z", "Y")
+
+
+def _qwalk(b, loc, gz):
+    """걷는 동안의 고개: 가는 길 쪽, look_dest만큼 가는 곳(끝 프레임의 보는 점) 쪽으로 (12/8, 사용자: 가는 곳을 자연스럽게 보되 너무 응시하지는 않게)."""
+    q = _qpath(gz)
+    w = b.get("look_dest") or 0.0
+    if w > 0:
+        d = b["tgt"] - loc
+        if d.length > 0.3:
+            q = q.slerp(d.to_track_quat("-Z", "Y"), w)
+    return q
+
+
+def _picks(a, b):
+    ap = {x["prop"] for x in a["items"]}
+    return [i for i in b["items"] if i.get("from") and i["prop"] not in ap] + [c for c in b["carry"] if c.get("from")]
+
+
+def _puts(a, b):
+    bp = {x["prop"] for x in b["items"]}
+    return [i for i in a["items"] if i.get("to") and i["prop"] not in bp] + [c for c in b["carry"] if c.get("to")]
+
+
+def _plan(a, b):
+    """컷 안의 단계 순서와 각 단계에 드는 시간. 단계: turn(제자리에서 고개 · 몸 돌림) walk(걷기) pick(집기) put(내려놓기).
+    컷 값 order로 순서를 정한다 (예: "turn,walk" = 고개를 먼저 돌리고 걸어감). 없으면 걷기와 고개 돌림을 같이."""
+    walk = _dist(a, b) > 0.3
+    picks, puts = _picks(a, b), _puts(a, b)
+    order = [x.strip() for x in b["order"].split(",")] if b.get("order") else (["walk"] if walk else ["turn"])
+    if not walk: order = [o for o in order if o != "walk"]
+    if picks and "pick" not in order: order.append("pick")
+    if puts and "put" not in order: order.append("put")
+    if "turn" not in order and "walk" not in order: order.insert(0, "turn")
+    qa, qb = a["quat"], b["quat"]
+    route = _route(a, b) if walk else None
+    qm = None
+    if b.get("look_mid"):   # 중간에 한 번 보는 곳
+        at = b["loc"] if ("walk" in order and "turn" in order and order.index("walk") < order.index("turn")) else a["loc"]
+        qm = (Vector(b["look_mid"]) - at).to_track_quat("-Z", "Y")
+    both = "walk" in order and "turn" in order
+    w_first = both and order.index("walk") < order.index("turn")
+    if both and w_first:
+        # 걷기 끝의 고개 = 걷는 동안의 고개(_qwalk, look_dest 포함)와 같게 (12/8 오후: look_dest가 있으면 돌기 시작할 때 고개가 툭 튐)
+        _e = _along(route, 1.0)[0]
+        h0 = qm or (_qwalk(b, Vector((_e.x, _e.y, b["loc"].z)), _along(route, 1.0)[1]) if b.get("face_path") else qa)
+        turn_ang = _angle(h0, qb)
+    elif both:
+        h0 = None; turn_ang = _angle(qa, qb)
+    else:
+        h0 = None; turn_ang = (_angle(qa, qm) + _angle(qm, qb)) if qm else _angle(qa, qb)
+    dur = {}
+    TURN_V = b.get("turn_v") or globals()["TURN_V"]   # 컷 값 turn_v: 몸을 돌리는 속도 (도/초)
+    walk_t = (_plen(a, b) + abs(b["loc"].z - a["loc"].z)) / WALK_V + (WALK_TA + WALK_TD) / 2 if walk else 0.0
+    if both:
+        dur["turn"] = max(1.0, turn_ang / TURN_V); dur["walk"] = walk_t
+    elif walk:
+        dur["walk"] = max(walk_t, 1.6, turn_ang / TURN_V)
+    else:
+        dur["turn"] = max(1.6, turn_ang / TURN_V)
+    dur["pick"] = PICK_T * len(picks) + 0.2
+    dur["put"] = PUT_T + 0.4 * max(0, len(puts) - 1) + 0.2   # 여러 개는 거의 같이 내려놓음
+    seq = None
+    if b.get("look_seq") and not walk:   # 제자리에서 시선만 여러 곳으로: 옮기고(최소 0.7초, 60도/초) 잠깐 머묾(0.7초) (12/8 오후, M1-2)
+        ca = Matrix.Translation(a["loc"]) @ a["quat"].to_matrix().to_4x4(); ai = {i["prop"]: i for i in a["items"]}
+        seq, qp = [], qa
+        for pt in b["look_seq"]:
+            if isinstance(pt, str) and pt.startswith("item:"):
+                x, y, d = ai[pt[5:]]["xyz"]; w = ca @ Vector((x, y, -d))
+            else:
+                w = Vector(pt)
+            q = (w - a["loc"]).to_track_quat("-Z", "Y"); seq.append((q, max(0.7, _angle(qp, q) / 60.0), 0.7)); qp = q
+        seq.append((qb, max(0.7, _angle(qp, qb) / 60.0), 0.0))
+        order = ["turn"]; dur["turn"] = sum(m + s for _, m, s in seq)
+    face = None
+    if walk and b.get("face_path") and not (both and not w_first):   # 돌아서 걸어갈 때: 먼저 제자리에서 가는 쪽으로 돌아섬
+        qp0 = _qpath(_gaze(route, 0.0)); a0 = _angle(qa, qp0)
+        if a0 > 45:
+            face = qp0; order.insert(order.index("walk"), "face"); dur["face"] = max(0.8, a0 / 55.0)   # 평균 55도/초 (가장 빠를 때 약 100도/초)
+    return {"order": order, "dur": dur, "qm": qm, "h0": h0, "w_first": w_first, "both": both, "walk": walk, "face": face, "seq": seq,
+            "route": route, "picks": picks, "puts": puts, "need": sum(dur[o] for o in order)}
+
+
+def _windows(P, sec):
+    """단계마다 [시작, 끝] 초. 컷이 더 길면 걷기만 조금(최대 25%) 천천히 하고, 남는 시간은 처음과 끝에 가만히 있는 시간으로 나눈다
+    (12/8: 같은 비율로 늘리면 40도 고개 돌림이 몇 초에 걸친 느린 패닝이 되어 사람 같지 않았음)."""
+    free = max(0.0, sec - 2 * HOLD - P["need"]); kw = 1.0
+    if free > 0 and "walk" in P["order"]:
+        add = min(free, 0.25 * P["dur"]["walk"]); kw = 1 + add / P["dur"]["walk"]; free -= add
+    t = HOLD + free * 0.5; w = {}
+    for o in P["order"]:
+        d = P["dur"][o] * (kw if o == "walk" else 1.0); w[o] = (t, t + d); t += d
+    return w
+
+
+def seconds(cut, a, b, still):
+    """컷 길이. 단계(고개 돌림 · 걷기 · 집기 · 내려놓기) 시간의 합 (컷 파일의 sec보다 짧아지지 않음)."""
+    if still:
+        return 2.5
+    s = 2 * HOLD + _plan(a, b)["need"]
+    if {i["prop"] for i in a["items"]} != {i["prop"] for i in b["items"]}:
+        s = max(s, 3.5)
+    s = max(s, float(cut.get("sec") or 0), 3.0)
+    return round(s * 2 + 0.49) / 2
+
+
+def walk_frac(t, t0, t1):
+    """걷는 위치 (0~1)와 속도 비율 (0~1): 천천히 걸음을 떼고 → 같은 속도로 걷고 → 천천히 멈춤."""
+    T = max(t1 - t0, 1e-3); ta, td = WALK_TA, WALK_TD
+    if ta + td > T:
+        k = T / (ta + td); ta *= k; td *= k
+    V = 1.0 / (T - (ta + td) / 2)
+    u = min(max(t - t0, 0.0), T)
+    if u < ta:
+        return V * (u / 2 - ta / (2 * math.pi) * math.sin(math.pi * u / ta)), (1 - math.cos(math.pi * u / ta)) / 2
+    if u < T - td:
+        return V * (ta / 2 + u - ta), 1.0
+    g = u - (T - td)
+    return min(1.0, V * (ta / 2 + (T - td - ta) + g / 2 + td / (2 * math.pi) * math.sin(math.pi * g / td))), (1 + math.cos(math.pi * g / td)) / 2
+
+
+def step_v(a, b, t, sec):
+    """걸음 박자를 셀 속도 비율 (걷지 않는 컷은 0: 흔들림 없음)."""
+    P = _plan(a, b)
+    if not P["walk"]:
+        return 0.0
+    w = _windows(P, sec)["walk"]
+    return walk_frac(t, w[0], w[1])[1]
+
+
+def _lerp(x, y, e):
+    return [p + (q - p) * e for p, q in zip(x, y)]
+
+
+def _slerp3(q0, qm, q1, e):
+    """q0 → (qm) → q1."""
+    if qm is None:
+        return q0.slerp(q1, e)
+    return q0.slerp(qm, min(1.0, e * 2)) if e < 0.5 else qm.slerp(q1, (e - 0.5) * 2)
+
+
+def _bez(p0, p1, p2, p3, k):
+    m = 1 - k
+    return [m * m * m * a + 3 * m * m * k * b + 3 * m * k * k * c + k * k * k * d for a, b, c, d in zip(p0, p1, p2, p3)]
+
+
+def _to_local(loc, quat, w):
+    pc = (Matrix.Translation(loc) @ quat.to_matrix().to_4x4()).inverted() @ Vector(w)
+    return [pc.x, pc.y, -pc.z]
+
+
+def mix(a, b, t, sec, phase):
+    P = _plan(a, b); W = _windows(P, sec)
+    e = _u(t, HOLD, sec - HOLD)                       # 컷 전체 진행 (손에 든 물건 · 렌즈)
+    qa, qb, qm = a["quat"], b["quat"], P["qm"]
+    if P["face"] is not None:                         # 돌아선 뒤부터는 그 방향에서 출발
+        q0 = qa; qa = P["face"]
+    cart = None; v = 0.0; tan = None; p = None; ep = 0.0
+    # --- 몸 위치
+    if P["walk"]:
+        ws, we = W["walk"]
+        ep, v = walk_frac(t, ws, we)
+        p, tan = _along(P["route"], ep); gz = _gaze(P["route"], ep)
+        loc = Vector((p.x, p.y, a["loc"].z + (b["loc"].z - a["loc"].z) * _u(ep, 0.6, 1.0)))   # 앉기 · 일어서기는 도착할 즈음
+    else:
+        hs, he = W["turn"]
+        loc = a["loc"].lerp(b["loc"], _u(t, hs, he))
+    # --- 고개
+    if P["both"] and not P["w_first"]:          # 고개 먼저 돌리고 걸어감
+        ts, te = W["turn"]; quat = qa.slerp(qb, _u(t, ts, te))
+        if P["walk"] and b["face_path"] and t > W["walk"][0]:
+            qp = _qwalk(b, loc, gz); quat = qb.slerp(qp, _u(ep, 0.0, 0.25) * (1 - _u(ep, 0.75, 1.0)))
+    elif P["both"]:                              # 걸어간 뒤 고개를 돌림
+        ws, we = W["walk"]; ts, te = W["turn"]; h0 = P["h0"]
+        if t < ts:
+            if b["face_path"]:
+                quat = qa.slerp(_qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
+                if qm is not None: quat = quat.slerp(qm, _u(ep, 0.75, 1.0))
+            else:
+                quat = qa.slerp(h0, _u(t, ws, we))
+        else:
+            quat = h0.slerp(qb, _u(t, ts, te))
+    elif P["walk"]:                              # 걸으며 고개도 돌림
+        ws, we = W["walk"]
+        if b["face_path"]:
+            quat = qa.slerp(_qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
+            quat = quat.slerp(qb, _u(ep, 0.75, 1.0))
+        else:
+            quat = _slerp3(qa, qm, qb, _u(t, ws, we))
+    elif P["seq"]:
+        tt = W["turn"][0]; quat = qa; qp = qa
+        for q, m, s in P["seq"]:
+            if t < tt + m:
+                quat = qp.slerp(q, _u(t, tt, tt + m)); break
+            quat = q; qp = q; tt += m + s
+            if t < tt: break
+    else:
+        hs, he = W["turn"]; quat = _slerp3(qa, qm, qb, _u(t, hs, he))
+    if P["face"] is not None and t < W["face"][1]:
+        quat = q0.slerp(P["face"], _u(t, W["face"][0], W["face"][1]))
+    # --- 카트
+    same = a["cart"] and b["cart"] and (a["cart"][0] - b["cart"][0]).length < 0.01 and abs(a["cart"][1] - b["cart"][1]) < 0.01
+    def _wrap(x): return (x + math.pi) % (2 * math.pi) - math.pi
+    picks0 = P["picks"]
+    pushed = bool(b.get("cart_glue") and a["cart"]) or bool(P["walk"] and a["cart"] and b["cart"] and not same)
+    if b.get("cart_glue") and a["cart"]:         # 손잡이를 잡고 몸과 함께 돌림: 처음 자리에서 몸을 도는 동안 카트가 몸 앞으로 와서 같이 감 (12/8)
+        def _yaw(q): f = q @ Vector((0, 0, -1)); return math.atan2(-f.x, f.y)
+        y0, y1 = _yaw(a["quat"]), _yaw(quat)
+        rel = Vector((a["cart"][0].x - a["loc"].x, a["cart"][0].y - a["loc"].y))
+        rl = Vector((rel.x * math.cos(-y0) - rel.y * math.sin(-y0), rel.x * math.sin(-y0) + rel.y * math.cos(-y0)))
+        k = _u(t, *W["turn"]) if "turn" in W else 1.0
+        rl = rl.lerp(Vector((0.12, CART_FWD_WALK)), k) * (1 - 0.75 * math.sin(math.pi * k))   # 도는 동안은 손잡이를 몸에 붙여 좁게 돌림 (통로 선반에 닿지 않게. 12/8 오후 0.65→0.75: 허브 통로에서 카트 앞이 왼쪽 선반에 닿았음)
+        rr = _wrap(a["cart"][1] - y0) * (1 - k)
+        cart = (Vector((loc.x + rl.x * math.cos(y1) - rl.y * math.sin(y1), loc.y + rl.x * math.sin(y1) + rl.y * math.cos(y1), 0)), y1 + rr)
+    elif same:                                    # 카트를 세워 두고 움직임
+        cart = a["cart"]
+    elif P["walk"] and a["cart"] and b["cart"]:  # 카트는 몸 앞에서 가는 방향을 따라감 (출발 · 도착 때는 시작 · 끝 자리로)
+        def _rot(d, r): return Vector((d.x * math.cos(r) - d.y * math.sin(r), d.x * math.sin(r) + d.y * math.cos(r)))
+        def _wrap(x): return (x + math.pi) % (2 * math.pi) - math.pi
+        ra, rb = a["cart"][1], b["cart"][1]
+        la = _rot(Vector((a["cart"][0].x - a["loc"].x, a["cart"][0].y - a["loc"].y)), -ra)
+        lb = _rot(Vector((b["cart"][0].x - b["loc"].x, b["cart"][0].y - b["loc"].y)), -rb)
+        mid = ra + _wrap(rb - ra) * ep
+        h = math.atan2(-tan.x, tan.y)
+        if abs(_wrap(h - mid)) > math.pi / 2: h += math.pi   # 뒷걸음질: 카트는 앞을 그대로 봄
+        h = h + _wrap(ra - h) * (1 - _u(ep, 0.0, 0.2))
+        h = h + _wrap(rb - h) * _u(ep, 0.8, 1.0)
+        off = _rot(la.lerp(lb, ep), h)
+        cart = (Vector((p.x + off.x, p.y + off.y, 0)), h)
+    elif a["cart"] and b["cart"]:
+        dr = (b["cart"][1] - a["cart"][1] + math.pi) % (2 * math.pi) - math.pi
+        cart = (a["cart"][0].lerp(b["cart"][0], e), a["cart"][1] + dr * e)
+    if P["walk"]:
+        # 걸음 흔들림 (12/8 오후, 사용자: S1-1에서 카트가 걷는 것 같음. 카트는 앞으로 미끄러지고 내 시선이 흔들려야 함).
+        # 몸 옆으로 흔들리는 만큼 손잡이를 잡은 카트도 같이 가서 카트가 배경 위에서 출렁이지 않게 하고,
+        # 걸음의 흔들림은 주로 고개의 끄덕임 · 기울임(화면 전체가 같이 움직임)으로 준다. 위아래 몸 높이 흔들림은 줄임
+        fh = quat @ Vector((0, 0, -1)); fh.z = 0
+        fh = fh.normalized() if fh.length > 1e-6 else Vector((0, 1, 0))
+        lat = Vector((fh.y, -fh.x, 0)) * (0.010 * math.sin(phase) * v)
+        loc = loc + lat + Vector((0, 0, 0.007 * math.cos(2 * phase) * v))
+        if cart is not None and pushed:
+            cart = (cart[0] + lat, cart[1])
+        nod = math.radians(0.55) * math.cos(2 * phase) * v          # 발이 닿을 때(몸이 낮을 때) 살짝 아래로
+        roll = math.radians(0.45) * math.sin(phase) * v             # 디딤발 쪽으로 살짝 기울어짐
+        # 시선이 한 점에 박혀 있지 않게: 느리고 작은 좌우 · 위아래 흔들림 (12/8)
+        yaw = math.radians(1.2) * math.sin(2 * math.pi * 0.31 * t + 0.7) * v
+        pit = math.radians(0.6) * math.sin(2 * math.pi * 0.53 * t) * v
+        quat = Quaternion((0, 0, 1), yaw) @ quat @ Quaternion((1, 0, 0), pit + nod) @ Quaternion((0, 0, 1), roll)
+    if picks0 and "pick" in W:
+        # 집을 때 몸을 숙이며 시선이 집는 물건으로 내려감 (12/8 오후, 사용자: M1-1 고기를 집을 때 숙이면서 자연스레 아래를 보며 집기)
+        ps, pe = W["pick"]; n0 = len(picks0); st0 = (pe - ps) / n0
+        wgt = _u(t, ps - 0.45, ps + 0.35) * (1 - _u(t, pe - 0.5, pe + 0.15))
+        if wgt > 1e-4:
+            j = min(n0 - 1, max(0, int((t - ps) / st0))) if t >= ps else 0
+            tp = Vector(picks0[j]["from"])
+            if j + 1 < n0:
+                tb = ps + (j + 1) * st0
+                tp = tp.lerp(Vector(picks0[j + 1]["from"]), _u(t, tb - 0.35, tb + 0.15))
+            d = tp - loc; dh = Vector((d.x, d.y, 0))
+            dh = dh.normalized() if dh.length > 1e-6 else Vector((0, 0, 0))
+            dip = min(0.12, max(0.0, (loc.z - tp.z - 0.4) * 0.2))
+            loc = loc + dh * (0.08 * wgt) - Vector((0, 0, dip * wgt))
+            quat = quat.slerp((tp - loc).to_track_quat("-Z", "Y"), 0.7 * wgt)
+    # --- 손에 든 물건
+    picks, puts = P["picks"], P["puts"]
+    special = {i["prop"] for i in picks + puts}
+    items, extra_hide = [], []
+    ai = {i["prop"]: i for i in a["items"] if i["prop"] not in special}
+    bi = {i["prop"]: i for i in b["items"] if i["prop"] not in special}
+    # 시작과 끝에 서로 다른 폰(화면만 다름)이 하나씩 있으면 같은 폰으로 보고 자리를 잇고, 가운데에서 바꾼다 (12/8, O-3 약 알림 → 메모)
+    pa = [q for q in ai if q.startswith("phone_") and q not in bi]; pb = [q for q in bi if q.startswith("phone_") and q not in ai]
+    if len(pa) == 1 and len(pb) == 1:
+        x, y = ai[pa[0]], bi[pb[0]]
+        items.append({"prop": pa[0] if e < 0.5 else pb[0], "xyz": _lerp(x["xyz"], y["xyz"], e), "rot": _lerp(x.get("rot", [0, 0, 0]), y.get("rot", [0, 0, 0]), e)})
+        ai = {k: v2 for k, v2 in ai.items() if k != pa[0]}; bi = {k: v2 for k, v2 in bi.items() if k != pb[0]}
+    # 들어 올리고 내리는 손: 정해진 시간(올림 1.1초, 내림 1.0초) 동안 한 번에 (12/8, 사용자: 컵이 손으로 올리듯 자연스럽게).
+    # 예전에는 컷 전체 진행(e)에 다시 곡선을 씌워 느리게 시작했다가 갑자기 휙 올라왔음
+    first = min(w0 for w0, _ in W.values()); last = max(w1 for _, w1 in W.values())
+    it_t = b.get("item_t")
+    for q in list(ai) + [q for q in bi if q not in ai]:
+        if q in ai and q in bi and b.get("hold_items"):
+            # 손은 가만히 두고 고개만 움직임: 시작 프레임의 자리(몸 기준)에 그대로 둠 (12/8 오후, 사용자: M1-2에서 고기를 들고 움직이고 있음)
+            x, y, d = ai[q]["xyz"]; r = [math.radians(v2) for v2 in ai[q].get("rot", [0, 0, 0])]
+            mw = Matrix.Translation(a["loc"]) @ a["quat"].to_matrix().to_4x4() @ Matrix.Translation((x, y, -d)) @ Euler(r, "XYZ").to_matrix().to_4x4()
+            lm = (Matrix.Translation(loc) @ quat.to_matrix().to_4x4()).inverted() @ mw
+            tr = lm.to_translation(); eu = lm.to_euler("XYZ")
+            items.append({"prop": q, "xyz": [tr.x, tr.y, -tr.z], "rot": [math.degrees(eu.x), math.degrees(eu.y), math.degrees(eu.z)]})
+        elif q in ai and q in bi:
+            items.append({"prop": q, "xyz": _lerp(ai[q]["xyz"], bi[q]["xyz"], e), "rot": _lerp(ai[q].get("rot", [0, 0, 0]), bi[q].get("rot", [0, 0, 0]), e)})
+        else:
+            src = ai.get(q) or bi[q]
+            if q in ai:
+                s0 = it_t if it_t is not None else first
+                off = _u(t, s0, s0 + LOWER_T)
+            else:
+                s1 = (it_t + RAISE_T) if it_t is not None else min(sec - HOLD, last + 0.1)
+                off = 1 - _u(t, s1 - RAISE_T, s1)   # 0 = 제자리, 1 = 화면 아래로 빠짐
+            if off < 0.999:
+                x, y, d = src["xyz"]; r = src.get("rot", [0, 0, 0])
+                items.append({"prop": q, "xyz": [x + 0.05 * off, y - 0.45 * off, d], "rot": [r[0] - 35 * off, r[1], r[2]]})
+    if picks:   # 놓여 있던 물건을 하나씩 집어 듦: 그 자리(월드)에서 손 자리(카메라 기준)로
+        ps, pe = W["pick"]; n = len(picks); step = (pe - ps) / n
+        for j, it in enumerate(picks):
+            s0 = ps + j * step + 0.1; s1 = s0 + step - 0.2
+            if t < s0:
+                continue
+            extra_hide += it.get("swap") or []
+            k = _u(t, s0, s1)
+            if it in b["carry"] and it.get("to") and t >= W["put"][0]:
+                continue   # 내려놓는 단계에서 그림
+            # 선반 · 매대에서 먼저 몸 쪽으로 빼낸 뒤 손 자리로 (12/8 오후, 사용자: 꺼낼 때 물건을 통과하며 나옴)
+            fw = Vector(it["from"]); out = Vector((loc.x - fw.x, loc.y - fw.y, 0))
+            out = out.normalized() * 0.28 if out.length > 1e-6 else Vector((0, 0, 0))
+            src = _to_local(loc, quat, fw); ctl = _to_local(loc, quat, fw + out + Vector((0, 0, 0.06))); dst = it["xyz"]; r = it.get("rot", [0, 0, 0])
+            xyz = _bez(src, ctl, ctl, dst, k)
+            items.append({"prop": it["prop"], "xyz": xyz, "rot": _lerp([r[0] - 40, r[1], r[2]], r, k)})
+    if puts:    # 들고 있던 물건을 하나씩 내려놓음: 손 자리에서 놓을 자리(월드)로, 놓으면 사라지고 끝 프레임의 show가 켜짐
+        us, ue = W["put"]; n = len(puts); span = ue - us
+        for j, it in enumerate(puts):
+            s0 = us + span * (0.05 + (0.25 * j / (n - 1) if n > 1 else 0.0)); s1 = s0 + span * (0.7 if n > 1 else 0.9)
+            if t >= s1:
+                continue
+            if it in b["carry"] and t < us:
+                continue   # 집어서 들고 가는 중 (위에서 그림)
+            if it in b["carry"]:
+                extra_hide += it.get("swap") or []
+            k = _u(t, s0, s1)
+            # 카트 가장자리 위로 들어 올렸다가 내려놓음 (12/8 오후, 사용자: 라면이 카트를 통과해서 들어감)
+            src = it["xyz"]; dst = _to_local(loc, quat, it["to"]); ctl = _to_local(loc, quat, Vector(it["to"]) + Vector((0, 0, 0.32))); r = it.get("rot", [0, 0, 0])
+            xyz = _bez(src, ctl, ctl, dst, k)
+            items.append({"prop": it["prop"], "xyz": xyz, "rot": _lerp(r, [r[0] - 30, r[1], r[2]], k)})
+    # --- 이 프레임에서 켜고 끌 물체: 내려놓는 컷은 다 놓은 뒤, 집는 컷은 집기 시작할 때, 나머지는 가운데에서 끝 프레임 값으로
+    sw = (W["put"][1] - 0.15) if puts else ((W["pick"][0] + 0.1) if picks else sec / 2)
+    side = b if t >= sw else a
+    if a["cart"] is None or b["cart"] is None:
+        cart = cart or (a["cart"] if t < sw else b["cart"])
+    return {"loc": loc, "quat": quat, "lens": a["lens"] if a["lens"] == b["lens"] else FP_LENS, "cart": cart, "items": items,
+            "hide": list(side["hide"]) + extra_hide, "show": side["show"], "move": side["move"], "clock": side["clock"]}
+
+
+class Stage:
+    """한 프레임의 값을 장면에 놓고, 프레임마다 켜고 끈 것을 되돌린다."""
+
+    def __init__(self, s):
+        self.s = s
+        cd = bpy.data.cameras.new("CAM_previz"); cd.sensor_width = 36
+        self.cam = bpy.data.objects.new("CAM_previz", cd); s.collection.objects.link(self.cam); s.camera = self.cam
+        self.cart = bpy.data.objects.get("PROP_cart")
+        self.cart_z = self.cart.location.z if self.cart else 0
+        self.clk = bpy.data.objects.get("SET_clock_num")
+        self.clk0 = self.clk.data.body if self.clk else None
+        self.undo = []
+
+    def put(self, st):
+        for f in self.undo: f()
+        self.undo = []
+        cam = self.cam
+        cam.location = st["loc"]; cam.rotation_euler = st["quat"].to_euler(); cam.data.lens = st["lens"]
+        if self.cart:
+            hide = st["cart"] is None
+            for o in [self.cart] + list(self.cart.children_recursive):
+                if not o.name.startswith(("PROP_phone_glow", "PROP_cartvar")):
+                    o.hide_render = hide
+            if not hide:
+                self.cart.location = (st["cart"][0].x, st["cart"][0].y, self.cart_z); self.cart.rotation_euler = (0, 0, st["cart"][1])
+        bpy.context.view_layer.update()
+        _held(cam, st["items"])
+        for o in bpy.data.objects:
+            if st["hide"] and _hit(o.name, st["hide"]) and not o.hide_render:
+                o.hide_render = True; self.undo.append(lambda o=o: setattr(o, "hide_render", False))
+            elif st["show"] and _hit(o.name, st["show"]) and o.hide_render:
+                o.hide_render = False; self.undo.append(lambda o=o: setattr(o, "hide_render", True))
+        mv = st["move"]
+        if mv:
+            nr = mv.get("near")
+            for o in bpy.data.objects:
+                if o.parent is None and (o.name.startswith(tuple(mv["prefix"])) or (nr and o.type == "LIGHT" and (Vector((o.location.x - nr[0], o.location.y - nr[1])).length <= nr[2]))):
+                    old = o.location.copy(); o.location = o.location + Vector(mv["by"])
+                    self.undo.append(lambda o=o, old=old: setattr(o, "location", old))
+        if self.clk:
+            self.clk.data.body = st["clock"] or self.clk0
+
+
+def bake_and_render(s, stage, A, B, sec, n, out):
+    """프레임마다 값을 키프레임으로 넣고 애니메이션 렌더 한 번으로 그린다 (12/8).
+    한 장씩 render()를 부르면 매번 장면 전체(물체 약 8,800개)를 렌더 엔진에 다시 넘겨 한 장에 4~5초 걸렸다.
+    애니메이션 렌더는 바뀐 물체만 다시 넘긴다. 시계 숫자(글자)는 키프레임이 안 되어 첫 프레임 값으로 둔다."""
+    cam = stage.cam; cam.rotation_mode = "QUATERNION"
+    cart_fam = ([stage.cart] + list(stage.cart.children_recursive)) if stage.cart else []
+    hc = bpy.data.collections.get("HELD"); held = list(hc.all_objects) if hc else []
+    for o in held:
+        if o.parent is None or o.parent.name not in hc.all_objects: o.rotation_mode = "QUATERNION"
+    touched, keyed, q_prev = set(), set(), None
+    phase = 0.0
+    for i in range(n):
+        t = i / FPS
+        phase += 2 * math.pi * 0.9 / FPS * step_v(A, B, t, sec)
+        st = mix(A, B, t, sec, phase)
+        if q_prev is not None and st["quat"].dot(q_prev) < 0: st["quat"] = -st["quat"]
+        q_prev = st["quat"]
+        stage.put(st)
+        cam.rotation_quaternion = st["quat"]
+        cam.keyframe_insert("location", frame=i); cam.keyframe_insert("rotation_quaternion", frame=i); cam.data.keyframe_insert("lens", frame=i)
+        keyed.add(cam); keyed.add(cam.data)
+        if stage.cart:
+            stage.cart.keyframe_insert("location", frame=i); stage.cart.keyframe_insert("rotation_euler", frame=i)
+        for o in cart_fam + held:
+            o.keyframe_insert("hide_render", frame=i); keyed.add(o)
+        for o in held:
+            if o.rotation_mode == "QUATERNION":
+                o.keyframe_insert("location", frame=i); o.keyframe_insert("rotation_quaternion", frame=i); o.keyframe_insert("scale", frame=i)
+        for o in bpy.data.objects:   # 이 프레임에만 켜고 끄는 물체
+            if (st["hide"] and _hit(o.name, st["hide"])) or (st["show"] and _hit(o.name, st["show"])):
+                touched.add(o.name)
+        if st["move"]:
+            for o in bpy.data.objects:
+                if o.parent is None and o.name.startswith(tuple(st["move"]["prefix"])): touched.add(o.name)
+        for nm in touched:
+            o = bpy.data.objects[nm]; o.keyframe_insert("hide_render", frame=i); o.keyframe_insert("location", frame=i); keyed.add(o)
+    for o in keyed:
+        ad = getattr(o, "animation_data", None)
+        if ad and ad.action:
+            for fc in getattr(ad.action, "fcurves", []):
+                for k in fc.keyframe_points: k.interpolation = "CONSTANT"
+    s.frame_start, s.frame_end = 0, n - 1
+    s.render.filepath = os.path.join(out, "f_####")
+    bpy.ops.render.render(animation=True)
+    stage.put(mix(A, B, 0, sec, 0))
+    for o in list(keyed) + ([stage.cart] if stage.cart else []):
+        if getattr(o, "animation_data", None): o.animation_data_clear()
+
+
+def main():
+    a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    pct = int(a[a.index("--pct") + 1]) if "--pct" in a else 25
+    samples = int(a[a.index("--samples") + 1]) if "--samples" in a else 4
+    board = "--board" in a   # 콘티: 컷마다 시작 · 가운데 · 끝 3장만 (Art/Video/previz/board/)
+    test = "--test" in a or board
+    anim = "--anim" in a     # 키프레임 + 애니메이션 렌더 한 번 (시험 중)
+    dry = "--plan" in a   # 렌더 없이 컷 길이만 출력
+    skip = {a[a.index(k) + 1] for k in ("--pct", "--samples", "--fps") if k in a}
+    ids = [x for x in a if not x.startswith("--") and x not in skip]
+    s = bpy.context.scene
+    root = _root()
+    data = json.load(open(os.path.join(root, "Art", "Blender", "layout", f"{s.name}_cuts.json"), encoding="utf-8"))
+    if "--no-palette" not in a:   # 확정된 그림에서 잰 색 (Tools/palette_from_keyframes.py)
+        exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender_palette_apply.py"), encoding="utf-8").read(), globals())
+        apply_palette()
+    if "--fps" in a:   # 프리비즈를 12fps로: 두 장에 한 장만 렌더 (이어 붙일 때 24fps로 늘림)
+        global FPS
+        FPS = int(a[a.index("--fps") + 1])
+    if "--fast" in a:   # 빠른 초안: Workbench (재질의 단색 + 평면 조명, 그림자 없음). 구도 · 움직임 확인용
+        s.render.engine = "BLENDER_WORKBENCH"
+        sh = s.display.shading; sh.light = "FLAT"; sh.color_type = "MATERIAL"; sh.show_shadows = False; sh.show_cavity = False
+        s.display.render_aa = "OFF"
+    s.render.resolution_percentage = pct; s.eevee.taa_render_samples = samples
+    s.render.image_settings.file_format = "PNG"
+    stage = Stage(s)
+    base = os.path.join(root, "Art", "Video", "previz")
+    plan_path = os.path.join(base, f"{s.name}_plan{'_fast' if '--fast' in a else ''}{'_board' if '--board' in a else ''}.json")
+    plan = json.load(open(plan_path, encoding="utf-8")) if os.path.exists(plan_path) else {}
+    for cut in data["cuts"]:
+        if (ids and cut["id"] not in ids) or (not ids and cut["id"] in HANDMADE):
+            continue
+        t0 = time.time()
+        _state(cut.get("state", "pre"), cut.get("show", []))
+        A, B = resolve(cut, "start"), resolve(cut, "end")
+        still = any(k in (cut.get("how") or "") for k in STILL_KEYS)
+        sec = seconds(cut, A, B, still)
+        n = 1 if still else int(round(sec * FPS))
+        if dry:
+            print("PLAN", cut["id"], sec, n, flush=True); continue
+        out = os.path.join(base, "board" if board else ("test" if test else ("frames_fast" if "--fast" in a else "frames")), cut["id"]); os.makedirs(out, exist_ok=True)
+        for f in os.listdir(out):
+            if f.endswith(".png"): os.remove(os.path.join(out, f))
+        if anim and not test:
+            bake_and_render(s, stage, A, B, sec, n, out)
+        want = {0, n // 2, n - 1} if test else None
+        phase = 0.0
+        for i in ([] if (anim and not test) else range(n)):
+            t = i / FPS
+            phase += 2 * math.pi * 0.9 / FPS * step_v(A, B, t, sec)
+            if want is not None and i not in want:
+                continue
+            stage.put(mix(A, B, t, sec, phase))
+            s.render.filepath = os.path.join(out, f"f_{i:04d}.png")
+            bpy.ops.render.render(write_still=True)
+        plan[cut["id"]] = {"sec": sec, "frames": n, "fps": FPS, "still": still, "how": cut.get("how", ""), "note": cut.get("note", ""),
+                           "title": cut.get("title", ""), "render_s": round(time.time() - t0, 1)}
+        json.dump(plan, open(plan_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("PREVIZ_CUT", cut["id"], sec, n, round(time.time() - t0, 1), flush=True)
+    print("PREVIZ_DONE", s.name, flush=True)
+
+
+if __name__ == "__main__":
+    main()

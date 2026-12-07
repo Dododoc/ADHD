@@ -1,0 +1,1821 @@
+{
+  "mode": "built-in image_gen",
+  "source": "Art/Renders/keyframes/regen_1130.html",
+  "sourceSha256": "f15690ea42b471dad2dbc4d0e02ab1f825fd8e90d5d407621025a91c37385ad4",
+  "stage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/",
+  "startedAt": "2026-11-30T06:09:17.189Z",
+  "status": "complete",
+  "order": [
+    "M31",
+    "M32",
+    "M39",
+    "C01",
+    "C08",
+    "C09",
+    "C11",
+    "C12",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C29",
+    "C31",
+    "C38",
+    "C41",
+    "C47",
+    "C51",
+    "C52",
+    "C53",
+    "C55",
+    "C56",
+    "C26",
+    "C27",
+    "M09",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M34",
+    "M25",
+    "M26"
+  ],
+  "frames": [
+    {
+      "no": "M31",
+      "title": "1. M31 · K1-1 start",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/K1-1_start.png",
+        "Art/Renders/conti/K1-1_start.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png",
+      "beforeSha256": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M31_K1-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M31_K1-1_start.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M31_K1-1_start_1130_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/K1-1_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/K1-1_start.png",
+          "sha256": "2703e1fdf2f66c6426ad659155bd2d82c4b0ecaf05d823214e0aed7c229b00b7"
+        },
+        {
+          "logicalPath": "Art/Renders/conti/K1-1_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/conti/K1-1_start.png",
+          "sha256": "753a8b7d8978a192fc672294a871fd807cff0e258060e32cbfb30325c7c4e147"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-320f34e5-4f1a-412e-be38-15675a8282d3.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Widescreen 16:9, like a film still.\nUse Image 1's aisle camera exactly. At the BACK of the checkout lane straight ahead, sliding exit doors are visibly OPEN with a clear bright opening, dark mat and plain small green light box above it. Maintain a clear floor walkway behind the checkout counters; no belt/counter blocks the door. Two cashiers stay back/side-facing with no eyes or mouths. Pale warm grey bright floor, muted orange packages, offwhite shelves. Both first-person fists in grey hoodie sleeves grip the separate red NEAR cart handle along bottom edge, far basket rim remains thin grey wire with red corner caps. No screen text or store labels. Native highest quality widescreen 16:9.",
+      "sha256": "c14b05924302a51d5a6cd6d20b46d8ec2ce592df85699b00756ca3dc8a176cd1",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T06:15:07.137Z",
+      "notes": [],
+      "toolMode": "generate"
+    },
+    {
+      "no": "M32",
+      "title": "2. M32 · K1-1 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. I have pushed my cart into a checkout lane: the counter with its black conveyor belt runs along my left, a small rack of gum and candy stands at its near end, a tall pole with a lit sign box rises beside it, the cashier stands behind the register further along, and the next lanes are visible on the right; tall bright entrance windows fill the back wall. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/K1-1_end.png",
+        "Art/Renders/conti/K1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M32_K1-1_end.png",
+      "beforeSha256": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M32_K1-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M32_K1-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M32_K1-1_end_1130_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/K1-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/K1-1_end.png",
+          "sha256": "43038acee762f6cceae5b52ea78fddda47277cae4df362862f0c5e6d1f6f548c"
+        },
+        {
+          "logicalPath": "Art/Renders/conti/K1-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/conti/K1-1_end.png",
+          "sha256": "5f233a950c399e77c04439e5f393d4c62c2a1fd4fff7c9e73ff1797f51899d68"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M31_K1-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M31_K1-1_start.png",
+          "sha256": "c14b05924302a51d5a6cd6d20b46d8ec2ce592df85699b00756ca3dc8a176cd1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8211643e-0b5a-4e6d-aba5-15a4f1be61e4.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The aisle leads to the checkout area near the entrance: several checkout lanes side by side, each a long counter with a black conveyor belt, a register and a tall pole with a lit sign box on top; tall bright entrance windows fill the back wall. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. I have pushed my cart into a checkout lane: the counter with its black conveyor belt runs along my left, a small rack of gum and candy stands at its near end, a tall pole with a lit sign box rises beside it, the cashier stands behind the register further along, and the next lanes are visible on the right; tall bright entrance windows fill the back wall. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. Both of my hands are closed fists wrapped over the red handle bar of the shopping cart from above, knuckles up. If image 1 shows the handle bar, my hands are on that bar; otherwise the bar and my hands lie along the very bottom edge of the frame. Simple low-poly hands with a flat skin tone and grey hoodie sleeves, no outlines, not cartoonish, no rings or watch, natural hand size from a first-person view. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nImage 1 determines the CLOSE checkout camera: left conveyor dominates foreground, gum rack at bottom left, cashier left-middle, cart at bottom center-right, door directly ahead. Make the glass exit OPEN with a clear daylight opening and plain green light box; leave unobstructed walkway from lane to doorway. Image 4 is continuity/style only; do not copy its distant aisle camera.",
+      "sha256": "1d6b9a990263a4c2e0939bb4642ead273cca9df6ff0d14328bc14df03ebe0e3f",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T06:15:57.304Z",
+      "notes": [],
+      "toolMode": "generate"
+    },
+    {
+      "no": "M39",
+      "title": "3. M39 · K3-1 end",
+      "prompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The checkout counter seen from the customer side: a black conveyor belt with silver side rails, a register and card terminal, a cashier standing behind it, a small rack of gum and candy in the lower left, tall bright entrance windows in the background. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.",
+      "attach": [
+        "Art/Renders/keyframes/mart/K3-1_end.png",
+        "Art/Renders/conti/K3-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M39_K3-1_end.png",
+      "beforeSha256": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M39_K3-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M39_K3-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M39_K3-1_end_1130_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/K3-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/K3-1_end.png",
+          "sha256": "10010145dd2367db7ceb1609ba4a4e5512ef79d5c33478a0aa3df8963eb69c42"
+        },
+        {
+          "logicalPath": "Art/Renders/conti/K3-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/conti/K3-1_end.png",
+          "sha256": "f7699965e0b2549e765a6c645461a7e05552358ca1ebe77232168776b7d24bf9"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M01_S1-1_end.png",
+          "sha256": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M38_K3-1_start.png",
+          "sha256": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-63ddaa52-46fc-41e2-8a12-03e5437f88d4.png",
+      "actualPrompt": "Image 1 is a grey 3D render of my scene from a first-person camera. Keep its exact camera angle, composition, and the position, size and shape of every object. Do not add or remove any object. What the scene shows: The checkout counter seen from the customer side: a black conveyor belt with silver side rails, a register and card terminal, a cashier standing behind it, a small rack of gum and candy in the lower left, tall bright entrance windows in the background. Behind the counters there is a clear walkway of open floor, and in the back wall, straight ahead beyond my lane, an open exit: sliding glass doors slid apart in a dark frame, bright daylight in the opening, a dark floor mat in front of it and a small plain green light box above it (no letters). The lane is not blocked: I can pay and walk straight out through that door. Render it as a stylized low-poly 3D scene with the look of a cinematic indie adventure game: simple faceted geometry, each object shaded with only a few broad blocks of colour, semi-flat shading with soft gradients coming from the lights, no outlines, no line art, no surface textures, no reflections on the floor, no small printed details on packages or labels. It is mid-afternoon inside a large supermarket with every light switched on. The floor is a pale warm grey and must never be blue, navy or dark; shelves, counters and walls are off-white and light grey. Contrast comes from colour and from small crisp slate-blue shadows under shelves and objects, not from darkening the room. Wherever the ceiling is visible it is deep navy with bright white light strips, and wherever the butcher counter is visible its back wall is a calm muted orange, lit only softly by its three hanging lamps: the light cones are faint and the wall is never brighter or more saturated than the orange labels and cartons, so it does not pull the eye away from the rest of the store. Colours are rich but slightly muted: saturated orange on labels and cartons, clear red, deep red meat, against navy, slate blue and off-white. People are simplified low-poly figures seen from the back or side, with no facial features. No hands or body parts are visible. If a shopping cart is visible in image 1, it stands unattended exactly there and no hands touch it. The shopping cart is a wire basket seen from behind, the way the person pushing it sees it: the far rim of the basket is thin grey wire with a small red cap on each far corner and is not a handle; the handle is a separate thick red bar at the near end, closest to me. Basket wires are a medium grey. No readable text except the clock \"15:02\" and the \"1+1\" sign if they are visible. Image 2 is a rough colour sketch of the same frame: use it only to know which objects are dark, light, orange or red, and where stains, labels and screens are; ignore its drawing style. Image 3 is a finished frame of the same place in the final look: match its rendering style, colours, lighting and the look of every object that appears in both (including the shopping cart and my hands), but keep the composition of image 1. Image 4 is the first frame of this same shot: match it exactly except for the camera change. Widescreen 16:9, like a film still.\nCamera/composition MUST follow image 1, looking UP from cart to cashier and open exit. Image 4 is object/style continuity only, do NOT copy its downward camera or hands. NO first-person hands, arms or body anywhere. Unattended cart at lower right as image 1; dark conveyor diagonally across center-left, candy rack lower left, orange cashier side/back with no face. Clear walkway beyond counters leads through visibly open exit.",
+      "sha256": "40fd6aec548243e186811edb91e1462b35ed13e55d79897870e988a734f6ac94",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T06:16:44.276Z",
+      "notes": [],
+      "toolMode": "generate"
+    },
+    {
+      "no": "C01",
+      "title": "4. C01 · C0-2 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+      "beforeSha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C01_C0-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C01_C0-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C01_C0-2_end_1130_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C01_C0-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C01_C0-2_end.png",
+          "sha256": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-8e4888d2-6f38-400e-abcc-1b018d692166.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "1e0bd82249da40ab81fe1575179e5bff326f787dc801dd8ca2793256dcb5c560",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T06:17:39.021Z",
+      "notes": [],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C08",
+      "title": "5. C08 · K4-1 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+      "beforeSha256": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C08_K4-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C08_K4-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C08_K4-1_end_1130_b1.png",
+      "status": "generated",
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C08_K4-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C08_K4-1_end.png",
+          "sha256": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-97eb32dd-d21a-4777-9639-f0f93c583764.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "4948a2d474bd646afc8711257fabaade24f2f1cfb694bff4abd138148364ce95",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T06:18:33.991Z",
+      "notes": [],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C09",
+      "title": "6. C09 · K4-2 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+      "beforeSha256": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C09_K4-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C09_K4-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C09_K4-2_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C09_K4-2_end.png",
+          "sha256": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:/Users/rlarj/.codex/generated_images/01a216b3-25f1-7d73-8780-9040ecebdaa6/exec-831b4818-291b-4af5-9a3b-0d21c1eb88eb.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "924df37b65cc13399232d136d9853ce125200a861e2411c9c5cfe4be0bd6f33d",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:02:09.805Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C09_K4-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C09_K4-2_end.png",
+          "sha256": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C11",
+      "title": "7. C11 · C1c-1 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+      "beforeSha256": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C11_C1c-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C11_C1c-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end_1130_b1.png",
+      "status": "generated",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-99dc49a5-91c4-4d21-9ecc-898d2192bc07.png",
+          "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces."
+        }
+      ],
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C11_C1c-1_end.png",
+          "sha256": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-57cf1030-9dad-4e1b-8b77-5dd89f0e22a3.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nREFINEMENT: Edit image 1 only. The incorrect long rods have been removed correctly, but the replacement tongs are missing. ADD ONE PAIR OF SHORT METAL BARBECUE TONGS visibly lying across the partly cropped meat grill at the BOTTOM LEFT. Keep the camera and cropping unchanged. The joined BLACK RUBBER HANDLE rests on the grill's RIGHT rim, around x=470 y=902 in this 1672x941 image, and the two flat silver arms form a narrow V pointing LEFT across the visible meat to x=260 y=905 and x=270 y=930. Both silver tips lie on the grill/meat, the black joined end lies on the right rim. Do not extend anything into open space at the right. Image 2 gives the tong design only, do NOT add its hand. Everything else in image 1 stays identical.",
+      "sha256": "da5ee7a530c36791d000a759b55042b52bd9442c2279b2b665ed6c74f42ba938",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:03:46.544Z",
+      "notes": [
+        "First result removed rods but omitted replacement; refined using first result plus C10."
+      ],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C11_C1c-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C11_C1c-1_end.png",
+          "sha256": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit",
+      "refinement": {
+        "prompt": "Edit image 1 only. The incorrect long rods have been removed correctly, but the replacement tongs are missing. ADD ONE PAIR OF SHORT METAL BARBECUE TONGS visibly lying across the partly cropped meat grill at the BOTTOM LEFT. Keep the camera and cropping unchanged. The joined BLACK RUBBER HANDLE rests on the grill's RIGHT rim, around x=470 y=902 in this 1672x941 image, and the two flat silver arms form a narrow V pointing LEFT across the visible meat to x=260 y=905 and x=270 y=930. Both silver tips lie on the grill/meat, the black joined end lies on the right rim. Do not extend anything into open space at the right. Image 2 gives the tong design only, do NOT add its hand. Everything else in image 1 stays identical.",
+        "referenceFiles": [
+          {
+            "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-99dc49a5-91c4-4d21-9ecc-898d2192bc07.png",
+            "sha256": "1fb75b9d311c74f11a86b2d1007f759067dd332fc6254b153854955a0ab1ce8e"
+          },
+          {
+            "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+            "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+            "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+          }
+        ]
+      }
+    },
+    {
+      "no": "C12",
+      "title": "8. C12 · C1-1 start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+      "beforeSha256": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C12_C1-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C12_C1-1_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C12_C1-1_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C12_C1-1_start.png",
+          "sha256": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-90806c58-d8ed-4c63-aa3f-1335328c93b2.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "fd9a8b58780a9907b501829920243afe6d1e8570a6a0f65654cac13bc443d100",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:04:50.247Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C12_C1-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C12_C1-1_start.png",
+          "sha256": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C15",
+      "title": "9. C15 · CA-4 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+      "beforeSha256": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C15_CA-4_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C15_CA-4_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C15_CA-4_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C15_CA-4_end.png",
+          "sha256": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-404c07c9-492c-4468-8db4-4e54b937e19f.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nPreserve the large blank dark phone and its holding hand exactly. Tongs partly occluded behind this phone: only the short black joined handle resting on the visible grill rim at the right and short silver arms over the meat may show; never extend rods into open ground.",
+      "sha256": "f995d33d81f3dcbe7209f1c383ac016cb01e698a486549c526063eaca218c997",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:05:55.692Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C15_CA-4_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C15_CA-4_end.png",
+          "sha256": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C16",
+      "title": "10. C16 · CA-5 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+      "beforeSha256": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C16_CA-5_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C16_CA-5_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C16_CA-5_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C16_CA-5_end.png",
+          "sha256": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-076c58ce-51c3-4f85-9175-eda9444965ed.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "f29ef1fe269b1cfa665ded45c98dcca1966495f2227628b0bec9892860769cae",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:06:58.895Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C16_CA-5_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C16_CA-5_end.png",
+          "sha256": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C17",
+      "title": "11. C17 · CA-6 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+      "beforeSha256": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C17_CA-6_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C17_CA-6_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C17_CA-6_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C17_CA-6_end.png",
+          "sha256": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a4eaa5df-3bd3-43bc-b9d0-49929d192e53.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "833837ca76b793460dd2d79e1b33eda7c8390fd0aa94fbdda1f81a6ab194c566",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:08:05.473Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C17_CA-6_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C17_CA-6_end.png",
+          "sha256": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C18",
+      "title": "12. C18 · CA-7 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+      "beforeSha256": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C18_CA-7_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C18_CA-7_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C18_CA-7_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C18_CA-7_end.png",
+          "sha256": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-9079601c-473c-4595-9777-ae9fdffbb76e.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "7b6bb99c8e95b035ab592a523807f1d3668cec6a3608fd15179255a55289c2cf",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:09:09.421Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C18_CA-7_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C18_CA-7_end.png",
+          "sha256": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C21",
+      "title": "13. C21 · C1b-1 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+      "beforeSha256": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C21_C1b-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C21_C1b-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C21_C1b-1_end.png",
+          "sha256": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-cbfb4001-ea70-4fed-8a76-c9af8a6bbd11.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "b923b5847f96357de72fb5aa2952026a3abc10c0e55d511c08563c9cad0930e0",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:10:23.155Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C21_C1b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C21_C1b-1_end.png",
+          "sha256": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C29",
+      "title": "14. C29 · T-1 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+      "beforeSha256": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C29_T-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C29_T-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C29_T-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C29_T-1_end.png",
+          "sha256": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-cb5a1c6e-154f-4dd6-9cbb-c1be6f5206c4.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep all four meat strips BLACK BURNT exactly as image 1; image 2 is tong design only, do not copy its pink meat, hand or camera.",
+      "sha256": "7a3b236ba9d40f47269914d99663dc46d8d65bb7a8349e3d1c76d0cb866ef247",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:11:40.119Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C29_T-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C29_T-1_end.png",
+          "sha256": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C31",
+      "title": "15. C31 · T-3 start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+      "beforeSha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C31_T-3_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C31_T-3_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C31_T-3_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C31_T-3_start.png",
+          "sha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-4fd33e6f-1b65-439f-a81f-f34db143a374.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep the meat BLACK BURNT exactly as image 1; image 2 is tong design only, do not copy its pink meat, hand or camera.",
+      "sha256": "f15ce4c0fa67a3447c9e2f544847fadf5ad5cb06bbbeb6a3b19d058b2d09c80c",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:12:57.651Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C31_T-3_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C31_T-3_start.png",
+          "sha256": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C38",
+      "title": "16. C38 · E2-1 start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png",
+      "beforeSha256": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C38_E2-1_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C38_E2-1_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C38_E2-1_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C38_E2-1_start.png",
+          "sha256": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-320dc6e3-f482-442a-bc86-179564458dba.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "a1a03e35cb79cc18b3f040b007ff01cada739c33a09c57aa4b297a0bb8c3606d",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:14:16.004Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C38_E2-1_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C38_E2-1_start.png",
+          "sha256": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C41",
+      "title": "17. C41 · E2-1b start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png",
+      "beforeSha256": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C41_E2-1b_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C41_E2-1b_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C41_E2-1b_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C41_E2-1b_start.png",
+          "sha256": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a1e113bb-0bec-430b-8ff9-ff14e1815f10.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "860c882d2a4f6578be525e41a6f229e8a720d478adb70d9f38b787253146e196",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:15:43.749Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C41_E2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C41_E2-1b_start.png",
+          "sha256": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C47",
+      "title": "18. C47 · E3-1b start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+      "beforeSha256": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C47_E3-1b_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C47_E3-1b_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C47_E3-1b_start.png",
+          "sha256": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-892a1e9f-c4d1-48e8-9e79-5d1efb73d968.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep the foreground cat-labelled drink can, its two plain cream oval dots, and holding hand absolutely identical. The new tongs are partly occluded BEHIND the can; short black handle on grill's right rim and silver tips on meat only. No loose rods into open space.",
+      "sha256": "ac4c07e87a9facb60194c2406031e8e564eadbdae472dc3e89ae4e4f7d7c9668",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:17:07.785Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C47_E3-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C47_E3-1b_start.png",
+          "sha256": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C51",
+      "title": "19. C51 · E5-1 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+      "beforeSha256": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C51_E5-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C51_E5-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C51_E5-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C51_E5-1_end.png",
+          "sha256": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6851881d-70fb-4cf7-ae04-f88f3d7165ac.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "0ef2591065569059eadef962f4b737cdb7f5b0684a276d18e008b141cea7e1a9",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:18:27.209Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C51_E5-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C51_E5-1_end.png",
+          "sha256": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C52",
+      "title": "20. C52 · E5-2 start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+      "beforeSha256": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C52_E5-2_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C52_E5-2_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C52_E5-2_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C52_E5-2_start.png",
+          "sha256": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-4d570e95-b6ba-45e5-b923-b4c548c67415.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "0c16530d860fb08b197cb5f15a0da500fcbe3df0aef1d02548336c9b97d0b2bd",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:19:50.701Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C52_E5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C52_E5-2_start.png",
+          "sha256": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C53",
+      "title": "21. C53 · E5-2 end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png",
+      "beforeSha256": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C53_E5-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C53_E5-2_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C53_E5-2_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C53_E5-2_end.png",
+          "sha256": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-7f2dd395-4613-42d9-9ec4-551da085c830.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nPreserve both foreground hands and the large orange noodle multipack artwork exactly. Edit only the wrong rods at upper right of the background grill; replacement black-gripped tongs must rest fully on that grill.",
+      "sha256": "9ecd283b0b44c1d1dadc344ea82c457a0e1fff76da0ca8ef337350126c7fd73a",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:21:33.544Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C53_E5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C53_E5-2_end.png",
+          "sha256": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C55",
+      "title": "22. C55 · E5-1b end — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png",
+      "beforeSha256": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C55_E5-1b_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C55_E5-1b_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C55_E5-1b_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C55_E5-1b_end.png",
+          "sha256": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0fc15086-450d-45b0-bf58-6841761bd551.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "b029e795902f16bc569fd7fe33cf9c5f676170e8f3f531e410ee2c7e794e7d54",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:23:06.204Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C55_E5-1b_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C55_E5-1b_end.png",
+          "sha256": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C56",
+      "title": "23. C56 · E5-2b start — 그릴 위 집게를 제대로 놓기 (편집만)",
+      "prompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png",
+        "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png",
+      "beforeSha256": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C56_E5-2b_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C56_E5-2b_start.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C56_E5-2b_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C56_E5-2b_start.png",
+          "sha256": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-5d8d7409-a2b5-4262-b03a-870c214d0275.png",
+      "actualPrompt": "Edit image 1 only. On the round charcoal grill, the two long thin metal rods that stick far out of the grill toward the right and hang in the air are wrong. Remove them completely.\nIn their place draw one pair of metal barbecue tongs lying on the grill, the same tongs as in image 2 (but with no hand): two flat steel arms joined at the handle end, opening into a narrow V, with dark rubber grips on the handle end and wider flat tips. The tongs are about as long as the grill is wide. The tips rest on the meat near the middle of the grill, and the handle end rests on the rim of the grill at the front right, sticking out past the rim only a little. Nothing floats in the air and nothing reaches beyond the grill.\nThe meat, the grate bars, the glowing coals and the smoke stay as they are.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nKeep the foreground cat can with its two plain cream oval dots and hand entirely unchanged. Only replace wrong background grill rods; the short black joined handle lies on the right rim, silver tips near middle of grill, with natural occlusion by can.",
+      "sha256": "8cc90d4f77458e656cdc432e5bfe519b7424fa2447a65c14f2905f1f21db3dc1",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:24:42.141Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C56_E5-2b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C56_E5-2b_start.png",
+          "sha256": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/camp/styled/C10_C0-1_end.png",
+          "sha256": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C26",
+      "title": "24. C26 · C6b-1 end — 팔이 상자 위로 넘어가게 (편집만)",
+      "prompt": "Edit image 1 only. The man in the blue-grey shirt is rummaging in the open olive-green box on the table, but his forearms pass straight through the front wall of the box, which is impossible. Fix only this: both of his forearms go up and over the top rim of the box and then down into the open box from above, so his hands are hidden inside it. The front wall of the box is whole and unbroken, and its top rim is visible in front of his arms. His body, his bowed head seen from behind, and his position stay the same.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+      "beforeSha256": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C26_C6b-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C26_C6b-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C26_C6b-1_end.png",
+          "sha256": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-046c485c-5923-442e-b5af-4234e0b790df.png",
+      "actualPrompt": "Edit image 1 only. The man in the blue-grey shirt is rummaging in the open olive-green box on the table, but his forearms pass straight through the front wall of the box, which is impossible. Fix only this: both of his forearms go up and over the top rim of the box and then down into the open box from above, so his hands are hidden inside it. The front wall of the box is whole and unbroken, and its top rim is visible in front of his arms. His body, his bowed head seen from behind, and his position stay the same.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "28be849b72835f835406aef5161ed0b2cf72079ba5b281d79546f2977a56c658",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:26:22.863Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C26_C6b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C26_C6b-1_end.png",
+          "sha256": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "C27",
+      "title": "25. C27 · C6c-1 end — 팔이 상자 위로 넘어가게 (편집만)",
+      "prompt": "Edit image 1 only. The man in the blue-grey shirt is rummaging in the open olive-green box on the table, but his forearms pass straight through the front wall of the box, which is impossible. Fix only this: both of his forearms go up and over the top rim of the box and then down into the open box from above, so his hands are hidden inside it. The front wall of the box is whole and unbroken, and its top rim is visible in front of his arms. His body, his bowed head seen from behind, and his position stay the same.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png"
+      ],
+      "save": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png",
+      "beforeSha256": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C27_C6c-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/C27_C6c-1_end.png",
+      "backupSave": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C27_C6c-1_end.png",
+          "sha256": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-28a4a113-9a1e-4403-be46-01506a0a36d7.png",
+      "actualPrompt": "Edit image 1 only. The man in the blue-grey shirt is rummaging in the open olive-green box on the table, but his forearms pass straight through the front wall of the box, which is impossible. Fix only this: both of his forearms go up and over the top rim of the box and then down into the open box from above, so his hands are hidden inside it. The front wall of the box is whole and unbroken, and its top rim is visible in front of his arms. His body, his bowed head seen from behind, and his position stay the same.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "1bd97867abbdf7b8aae7790a248b8c09491ac8a0b007a8b5d6e65d5ff85c1263",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:28:17.832Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/camp/styled/C27_C6c-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/C27_C6c-1_end.png",
+          "sha256": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M09",
+      "title": "26. M09 · M2-1 end — 시식대의 라면 묶음을 카트 속 라면과 같게 (편집만)",
+      "prompt": "Edit image 1 only. On the tasting stand, the stack of plain orange slabs with white labels next to the pot is the stack of instant-noodle multipacks. Redraw only that stack as three multipacks lying flat on top of each other. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters. The picture is on the top face of the top pack. The stack stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+      "beforeSha256": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M09_M2-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M09_M2-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M09_M2-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M09_M2-1_end.png",
+          "sha256": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-0d0bc42d-0bd1-4211-b1cb-072dc9714786.png",
+      "actualPrompt": "Edit image 1 only. On the tasting stand, the stack of plain orange slabs with white labels next to the pot is the stack of instant-noodle multipacks. Redraw only that stack as three multipacks lying flat on top of each other. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters. The picture is on the top face of the top pack. The stack stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "sha256": "f61806bfc2a753b64b73e92d3ba9a54f1c7932c9a3964bbe25e9a91e2f3f243a",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:30:03.554Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M09_M2-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M09_M2-1_end.png",
+          "sha256": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M19",
+      "title": "27. M19 · M2-1b start — 시식대의 라면 묶음을 카트 속 라면과 같게 (편집만)",
+      "prompt": "Edit image 1 only. On the counter, the stack of plain orange slabs with white labels in front of the sign is the stack of instant-noodle multipacks. Redraw only that stack as three multipacks lying flat on top of each other, running off the bottom edge of the frame exactly as now. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters. The picture is on the top face of the top pack. The stack stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+        "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+      "beforeSha256": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M19_M2-1b_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M19_M2-1b_start.png",
+          "sha256": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-f53a99aa-5cc6-4bc7-a575-e0132dcf3c7c.png",
+      "actualPrompt": "Edit image 1 only. On the counter, the stack of plain orange slabs with white labels in front of the sign is the stack of instant-noodle multipacks. Redraw only that stack as three multipacks lying flat on top of each other, running off the bottom edge of the frame exactly as now. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters. The picture is on the top face of the top pack. The stack stays in the same place and has the same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nPreserve the original stack footprint at lower right in front of the sign, cropped by bottom frame. Do not zoom out to show the whole stack. Keep pot, sign, tasting cup/pick and orange staff unchanged.",
+      "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:31:58.74Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M19_M2-1b_start.png",
+          "sha256": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M20",
+      "title": "28. M20 · M2-1b end — 라면 묶음 디자인과 위치 (편집만)",
+      "prompt": "Edit image 1 only. Behind the paper cup in my hand, the stack of orange packs on the counter is drawn in the wrong place. It must be the same stack as in image 2 and stand in exactly the same place as in image 2: directly in front of the sign, low at the bottom of the frame, running off the bottom edge. So only the top pack and a little of the second are visible to the right of the cup; the rest is hidden behind the cup and my hand. Use the pack design of image 2.\nThe cup of noodles with its wooden pick, my hand and grey sleeve, the pot, the sign, the staff member and the shopper stay identical.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png",
+        "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png",
+      "beforeSha256": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M20_M2-1b_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M20_M2-1b_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M20_M2-1b_end_1130_b1.png",
+      "status": "generated",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-43bea038-abc7-4043-b766-4341a70519fc.png",
+          "prompt": "Edit image 1 only. Behind the paper cup in my hand, the stack of orange packs on the counter is drawn in the wrong place. It must be the same stack as in image 2 and stand in exactly the same place as in image 2: directly in front of the sign, low at the bottom of the frame, running off the bottom edge. So only the top pack and a little of the second are visible to the right of the cup; the rest is hidden behind the cup and my hand. Use the pack design of image 2.\nThe cup of noodles with its wooden pick, my hand and grey sleeve, the pot, the sign, the staff member and the shopper stay identical.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nImage 1 cup, hand, wooden pick remain precisely unchanged. Lower the stack to match image 2's cropped-bottom footprint; stack mostly hidden by foreground hand and cup, not fully visible to right."
+        }
+      ],
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M20_M2-1b_end.png",
+          "sha256": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-a845d94d-190e-4190-a793-178b4abf136e.png",
+      "actualPrompt": "Edit image 1 only. Behind the paper cup in my hand, the stack of orange packs on the counter is drawn in the wrong place. It must be the same stack as in image 2 and stand in exactly the same place as in image 2: directly in front of the sign, low at the bottom of the frame, running off the bottom edge. So only the top pack and a little of the second are visible to the right of the cup; the rest is hidden behind the cup and my hand. Use the pack design of image 2.\nThe cup of noodles with its wooden pick, my hand and grey sleeve, the pot, the sign, the staff member and the shopper stay identical.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nImage 1 cup, hand, wooden pick remain precisely unchanged. Lower the stack to match image 2's cropped-bottom footprint; stack mostly hidden by foreground hand and cup, not fully visible to right.\nREFINEMENT: Edit image 1 only. Move ONLY the orange noodle pack stack behind the foreground cup DOWN to the bottom edge and slightly LEFT so it is mostly occluded by the cup and hand. The stack's visible top face should start at y=780, not y=666, and its rightmost edge at x=1370, so at the bottom edge only a narrow sliver of the second pack is visible; the third pack is entirely outside the bottom frame. Preserve the artwork, red band and white handle as image 2. Do not move, change or resize the foreground cup, hand, pick, pot, staff, sign or camera. Keep everything else precisely identical.",
+      "sha256": "330497fecf7b3e0f835521208b56198b834ea51c2a8570b1cbab496da570e089",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:34:54.625Z",
+      "notes": [
+        "Refined stack lower, occluded by cup and hand; refinement references first result and new M19."
+      ],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M20_M2-1b_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M20_M2-1b_end.png",
+          "sha256": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "toolMode": "edit",
+      "refinement": {
+        "prompt": "Edit image 1 only. Move ONLY the orange noodle pack stack behind the foreground cup DOWN to the bottom edge and slightly LEFT so it is mostly occluded by the cup and hand. The stack's visible top face should start at y=780, not y=666, and its rightmost edge at x=1370, so at the bottom edge only a narrow sliver of the second pack is visible; the third pack is entirely outside the bottom frame. Preserve the artwork, red band and white handle as image 2. Do not move, change or resize the foreground cup, hand, pick, pot, staff, sign or camera. Keep everything else precisely identical.",
+        "referenceFiles": [
+          {
+            "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-43bea038-abc7-4043-b766-4341a70519fc.png",
+            "sha256": "f41d016b93e81eb438294a0c76a9c17492fe1f275df53b4918a080c274a7a5d1"
+          },
+          {
+            "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+            "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+            "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+          }
+        ]
+      }
+    },
+    {
+      "no": "M21",
+      "title": "29. M21 · M2-1c end — 라면 묶음 디자인 + 직원이 국자를 잡음 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. The stack of orange packs on the counter becomes the same stack as in image 2: same pack design, same place, same size, running off the bottom edge.\n2. Also change the staff member behind the pot: her nearer hand now holds the top of the grey ladle handle that stands in the pot, as if she is about to stir. Her other hand, her orange top and her position stay the same; her face stays out of the frame.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png",
+        "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png",
+      "beforeSha256": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M21_M2-1c_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M21_M2-1c_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M21_M2-1c_end_1130_b1.png",
+      "status": "generated",
+      "attempts": [
+        {
+          "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-10eae0f8-0442-4779-8bcd-e56583bd7248.png",
+          "prompt": "Edit image 1 only. Two changes.\n1. The stack of orange packs on the counter becomes the same stack as in image 2: same pack design, same place, same size, running off the bottom edge.\n2. Also change the staff member behind the pot: her nearer hand now holds the top of the grey ladle handle that stands in the pot, as if she is about to stir. Her other hand, her orange top and her position stay the same; her face stays out of the frame.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nHer nearer hand wraps naturally around the TOP of the tall upright grey ladle handle beside the pot, not floating beside it. The grey utensil extends down into the pot. Keep her other open hand unchanged. Match image 2's pack art and bottom-cropped stack, not image 1's taller fully visible stack."
+        }
+      ],
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M21_M2-1c_end.png",
+          "sha256": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-2753fa62-f1f2-43ea-9d42-b54b2d9014e2.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. The stack of orange packs on the counter becomes the same stack as in image 2: same pack design, same place, same size, running off the bottom edge.\n2. Also change the staff member behind the pot: her nearer hand now holds the top of the grey ladle handle that stands in the pot, as if she is about to stir. Her other hand, her orange top and her position stay the same; her face stays out of the frame.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nHer nearer hand wraps naturally around the TOP of the tall upright grey ladle handle beside the pot, not floating beside it. The grey utensil extends down into the pot. Keep her other open hand unchanged. Match image 2's pack art and bottom-cropped stack, not image 1's taller fully visible stack.\nREFINEMENT: Edit image 1 with TWO small corrections only. (1) The long grey utensil that the staff member grips must be a LADLE IN THE SOUP, not an L-shaped fixture welded to the outside of the pot. Keep her grip/hand exactly where it is. Below her fist, angle the thin grey shaft LEFT and DOWN so it crosses behind the back-right pot rim and disappears into the noodle soup near x=970,y=345. Remove its incorrect lower vertical section outside the pot and do not join it to the pot's horizontal side handle. Keep the pot's horizontal side handle intact. (2) The tiny tasting cup at bottom left of the multipack stack should be back in its original mostly cropped position: only its top rim/noodles and a little pick peek in along the very bottom edge at x=840, not fully visible up on the counter. Match image 2's original cup cropping. All else in image 1 stays identical, including new multipacks and staff grip.",
+      "sha256": "cbbc5cf21b8c0e24c424ea3717308d1390dab355b9939994ea8d29db0c1c8735",
+      "width": 1671,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:37:51.672Z",
+      "notes": [
+        "Refined ladle shaft into soup and restored original bottom-cropped cup using first result plus original M21."
+      ],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M21_M2-1c_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M21_M2-1c_end.png",
+          "sha256": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "toolMode": "edit",
+      "refinement": {
+        "prompt": "Edit image 1 with TWO small corrections only. (1) The long grey utensil that the staff member grips must be a LADLE IN THE SOUP, not an L-shaped fixture welded to the outside of the pot. Keep her grip/hand exactly where it is. Below her fist, angle the thin grey shaft LEFT and DOWN so it crosses behind the back-right pot rim and disappears into the noodle soup near x=970,y=345. Remove its incorrect lower vertical section outside the pot and do not join it to the pot's horizontal side handle. Keep the pot's horizontal side handle intact. (2) The tiny tasting cup at bottom left of the multipack stack should be back in its original mostly cropped position: only its top rim/noodles and a little pick peek in along the very bottom edge at x=840, not fully visible up on the counter. Match image 2's original cup cropping. All else in image 1 stays identical, including new multipacks and staff grip.",
+        "referenceFiles": [
+          {
+            "actualPath": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-10eae0f8-0442-4779-8bcd-e56583bd7248.png",
+            "sha256": "ba23aacb686897a3cd966e33f2ecca8724cdafed0f665757798798b786a47c96"
+          },
+          {
+            "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M21_M2-1c_end.png",
+            "sha256": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93"
+          }
+        ]
+      }
+    },
+    {
+      "no": "M22",
+      "title": "30. M22 · M2-2 start — 라면 묶음 디자인 + 직원이 국자를 잡음 (편집만)",
+      "prompt": "Edit image 1 only. Two changes.\n1. The stack of plain orange slabs with white labels on the counter becomes a stack of the same instant-noodle multipacks as in image 2: same pack design (orange bag, red band, white handle, bowl picture on the top face, no letters). The stack stays in the same place and has the same size.\n2. Also change the staff member behind the pot: her nearer hand now holds the top of the grey ladle handle that stands in the pot, as if she is about to stir. Her other hand, her orange top and her position stay the same; her face stays out of the frame.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png",
+      "beforeSha256": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M22_M2-2_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M22_M2-2_start.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M22_M2-2_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M22_M2-2_start.png",
+          "sha256": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-239d9ecf-6906-4470-ad9b-2b35879fa45e.png",
+      "actualPrompt": "Edit image 1 only. Two changes.\n1. The stack of plain orange slabs with white labels on the counter becomes a stack of the same instant-noodle multipacks as in image 2: same pack design (orange bag, red band, white handle, bowl picture on the top face, no letters). The stack stays in the same place and has the same size.\n2. Also change the staff member behind the pot: her nearer hand now holds the top of the grey ladle handle that stands in the pot, as if she is about to stir. Her other hand, her orange top and her position stay the same; her face stays out of the frame.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nThe grey utensil must be a separate LADLE physically entering the soup, not an L-shaped fixture attached to the pot's exterior. Her nearer hand grips its top at x1100,y170; below her fist the shaft slopes LEFT DOWN over the back-right rim into soup near x970,y350. Remove the wrong exterior vertical leg but preserve the pot's short horizontal side handle. Keep original empty tasting cup with wooden pick unchanged. Use image 2 only for pack design, retain image 1's camera and objects.",
+      "sha256": "7130aed185234ae176362a93cb163bafb0f416620074c55b9c3ae7a5eb700981",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:39:40.396Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M22_M2-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M22_M2-2_start.png",
+          "sha256": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M19_M2-1b_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M19_M2-1b_start.png",
+          "sha256": "8d60d17fd11e97cd25a0c70468d2f53bc58941e2dc209d98c853b98286753ae7"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M34",
+      "title": "31. M34 · K2b-1 end — 카트 속 라면 묶음을 같은 디자인으로 (편집만)",
+      "prompt": "Edit image 1 only. In the shopping cart, the plain orange box partly hidden behind the two dark bottles is the instant-noodle multipack. Redraw only that object as the same pack as in image 2, lying in the same place and still partly hidden behind the bottles. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png",
+        "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png",
+      "beforeSha256": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M34_K2b-1_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M34_K2b-1_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M34_K2b-1_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M34_K2b-1_end.png",
+          "sha256": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-9c104a06-3cda-4f74-bf62-d289af7db9f2.png",
+      "actualPrompt": "Edit image 1 only. In the shopping cart, the plain orange box partly hidden behind the two dark bottles is the instant-noodle multipack. Redraw only that object as the same pack as in image 2, lying in the same place and still partly hidden behind the bottles. Each pack is the same product as the pack in image 2: a soft orange bag with a red band along one edge and a white carry handle, and on its large face a simple picture of a dark bowl with noodles lifted by chopsticks and three steam lines. No letters.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nRespect exact foreground red cart handle occlusion, both bottle positions and cart wires. The pack's bowl artwork can be partly hidden by the red handle and bottles; never move them to expose the picture.",
+      "sha256": "1f053eaee4a14c3a6e2a5962c21bab2cd70b47b6db5408f4147a27bc976a3557",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:41:50.827Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M34_K2b-1_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M34_K2b-1_end.png",
+          "sha256": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "actualPath": "D:/Projects/ADHD/ADHD/Art/Renders/keyframes/mart/styled/M23_M2-2_end.png",
+          "sha256": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M25",
+      "title": "32. M25 · M5-2 start — 가운데 상자를 손에 들 상자로 (편집만)",
+      "prompt": "Edit image 1 only. In the upper row, the orange box in the middle of the frame (the one whose window shows a little brick house and a tree) is the box I am about to pick up. Change only what is inside its window: instead of the house and tree it shows the red brick-built toy car from image 2. The box itself stays an orange box with a red tag with three white dots in its top left corner, a cream-framed window showing a red toy car built from bricks (white cabin block with round studs on top, dark round wheels), and a small red square in the bottom right corner. Same place, same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+        "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+      "beforeSha256": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M25_M5-2_start.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M25_M5-2_start.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M25_M5-2_start_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M25_M5-2_start.png",
+          "sha256": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M26_M5-2_end.png",
+          "sha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-6abde8ac-acec-4132-83b6-d156878e5375.png",
+      "actualPrompt": "Edit image 1 only. In the upper row, the orange box in the middle of the frame (the one whose window shows a little brick house and a tree) is the box I am about to pick up. Change only what is inside its window: instead of the house and tree it shows the red brick-built toy car from image 2. The box itself stays an orange box with a red tag with three white dots in its top left corner, a cream-framed window showing a red toy car built from bricks (white cabin block with round studs on top, dark round wheels), and a small red square in the bottom right corner. Same place, same size.\nNothing else changes: every other object, every person, the lighting, the colours and the framing stay identical. No text, no faces.\nOnly the window contents of the CENTER ORANGE BOX in the middle fully visible shelf row change (x685-1007,y305-501). The lower orange house/tree boxes and right green car box stay unchanged. Copy only the brick-built red car model from image 2, not image 2's extra loose dots or cream/red marker.",
+      "sha256": "5d6460e6417d15fc4eb92ec6d820bbc5d9ded9700df5c0a250a32cd54a1b4ec7",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:43:38.47Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M25_M5-2_start.png",
+          "sha256": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M26_M5-2_end.png",
+          "sha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e"
+        }
+      ],
+      "toolMode": "edit"
+    },
+    {
+      "no": "M26",
+      "title": "33. M26 · M5-2 end — 손에 든 상자를 선반 상자와 같은 디자인으로 (편집만)",
+      "prompt": "Edit image 1 only. The big orange box in my hands must have the same design as the toy boxes on the shelf in image 2. Redraw only the front of the box in my hands: an orange box with a red tag with three white dots in its top left corner, a cream-framed window showing a red toy car built from bricks (white cabin block with round studs on top, dark round wheels), and a small red square in the bottom right corner. Remove the three large loose white dots in the middle left and the white square with a red centre in the bottom left; the front has only the red tag, the framed window with the car, and the small red square.\nThe box stays orange, the same size and in the same place. My two hands and grey sleeves, the hanging tab on top, and the shelf with the robot box and the rabbit box behind stay identical.\nNo text, no faces.",
+      "attach": [
+        "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+        "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png"
+      ],
+      "save": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+      "beforeSha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+      "beforeWidth": 1672,
+      "beforeHeight": 941,
+      "backupStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M26_M5-2_end.png",
+      "outputStage": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M26_M5-2_end.png",
+      "backupSave": "Art/Renders/keyframes/mart/styled/M26_M5-2_end_1130_b1.png",
+      "status": "generated",
+      "actualAttachments": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M26_M5-2_end.png",
+          "sha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M25_M5-2_start.png",
+          "sha256": "5d6460e6417d15fc4eb92ec6d820bbc5d9ded9700df5c0a250a32cd54a1b4ec7"
+        }
+      ],
+      "source": "C:\\Users\\rlarj\\.codex\\generated_images\\01a216b3-25f1-7d73-8780-9040ecebdaa6\\exec-f8c5936f-12ea-4685-b72e-d66bb8c17e8e.png",
+      "actualPrompt": "Edit image 1 only. The big orange box in my hands must have the same design as the toy boxes on the shelf in image 2. Redraw only the front of the box in my hands: an orange box with a red tag with three white dots in its top left corner, a cream-framed window showing a red toy car built from bricks (white cabin block with round studs on top, dark round wheels), and a small red square in the bottom right corner. Remove the three large loose white dots in the middle left and the white square with a red centre in the bottom left; the front has only the red tag, the framed window with the car, and the small red square.\nThe box stays orange, the same size and in the same place. My two hands and grey sleeves, the hanging tab on top, and the shelf with the robot box and the rabbit box behind stay identical.\nNo text, no faces.\nUse the CENTER ORANGE CAR BOX in image 2 as the exact package layout. Retain image 1's close-up held box, hands, camera and large cream hanging tab. Exactly ONE red tag of three white dots at upper left. No loose dots below it. Small red square goes at LOWER RIGHT of the cream window frame, not left.",
+      "sha256": "8c3f4f58641489ec75668c716b8ff2b0b0b9c53f67fb166f091d86c824cfd8ed",
+      "width": 1672,
+      "height": 941,
+      "generatedAt": "2026-11-30T07:45:25.953Z",
+      "notes": [],
+      "referenceFiles": [
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M26_M5-2_end.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/backups/M26_M5-2_end.png",
+          "sha256": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e"
+        },
+        {
+          "logicalPath": "Art/Renders/keyframes/mart/styled/M25_M5-2_start.png",
+          "actualPath": "D:/Projects/Doodle Out/tmp/adhd_regen_1130/run_1796018950600/outputs/M25_M5-2_start.png",
+          "sha256": "5d6460e6417d15fc4eb92ec6d820bbc5d9ded9700df5c0a250a32cd54a1b4ec7"
+        }
+      ],
+      "toolMode": "edit"
+    }
+  ],
+  "protected": {
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end.png": "91819b29ce938a23ef31243b504cb487e5e3eff6318ca665381a4ff1d95a0d28",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_details_b1.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M01_S1-1_end_v9.png": "764ac8e1df98922f58078839e5da3b46482a12899c823166528844f4d2df9ca0",
+    "Art/Renders/keyframes/mart/styled/M02_S0-1_start.png": "402bebd3ffc145b2fcdbad31924c9f3859cc2e1cb03e8237598d08343d9bcb7d",
+    "Art/Renders/keyframes/mart/styled/M03_S0-1_end.png": "7a620acdc05481e954c223c48205c2faf23b272b289e9f9ea4e5fa03d5c9189d",
+    "Art/Renders/keyframes/mart/styled/M04_S0-2_end.png": "1c80c634090c66f7455c236f896435c9bbf73ac6244629d21a2e03754dae6ce5",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end.png": "5d6715cc7a2c7158054b71124fa6e99f7d0dd37c1b594d699fbd9e7558041039",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M05_MA-1_end_label_b1.png": "6ac486b528126fa44953e2215d96316d122763e1da882353cf6abc74067ba6c2",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end.png": "a6157a25288fdf6526a73482bba33e5e20801993b819b3248ca4943ff1dc6a1a",
+    "Art/Renders/keyframes/mart/styled/M06_MA-2_end_b1.png": "3e9c2b2e3a8beccc4d04837bb4e00b97d5af866abb126043e365618a6f23beff",
+    "Art/Renders/keyframes/mart/styled/M07_MA-3_end.png": "ff7be7d55085809482f2d8c01ac2bb30620d28de5bfa3a0affad72ccf58e5ae6",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start.png": "775dc08c3492ca4246c9473fd719b00fdb103a0cd21d6e0da73fb13647797c9b",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M08_M2-1_start_label_b1.png": "8bd4c1f9b733b17dcd76c6725ed964c72e6c9f09d858915a560c0297a737eebf",
+    "Art/Renders/keyframes/mart/styled/M09_M2-1_end_b1.png": "b7faca767a44213ddbc1de5c16f54cedac86795fcfe74236ab7999e5ec9504c1",
+    "Art/Renders/keyframes/mart/styled/M10_M5-1_end.png": "e9d22c062a2e838cc28315cadcf060210ba8a07d86f656dd3b4f0d2b20410a25",
+    "Art/Renders/keyframes/mart/styled/M11_MA-8_end.png": "bc3aacaabc732e938828fde6442c504af0539a9cb0ae8ad2a5c2a39c17f3d466",
+    "Art/Renders/keyframes/mart/styled/M12_M6-1_start.png": "e3dd56e0aec97446de93ad2775b5305bbfeb54ca6d5bbd3ef11410d1d4d672fe",
+    "Art/Renders/keyframes/mart/styled/M13_M6-1_end.png": "f89ecbf82590dfc1b1de45128de8a14d51ba9095fba27226aa1a73325e75f65f",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end.png": "129898def64ed546d4de258045aea89293c38d3d650c60cc9704ccd84b127a41",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M14_M1-1_end_label_b1.png": "3b9fd05b6861702b036c06672a4a39790a384d836a015fcb25aba51c03173f49",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start.png": "4f73dd52a5b5a71758d9ed514080f6bc5e54bb40ee81dca0881c2139a33df80f",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M15_M1-2_start_label_b1.png": "1d48ca5d844dfde476cb5e40bf0a938177714936a9d77e7c6b92a96578420931",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end.png": "9575db024cfef4143f3bddc2bf06aa6a608d5b79c45a023d22719998c371338d",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M16_M1-2_end_label_b1.png": "b1fc332b7e2bdac2232b952945ec4ae0f8ff8c8d0a4066c56f79ad4b62905bda",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end.png": "5be3c15e21dd36195026e6d346727419c9b19e5340e9985501e9f34b3abd3242",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M17_M1-1m_end_label_b1.png": "bf8ab87511038097c0f7543265f4a1c28bf558a7dbf28c1fad3c36f3891b6bbb",
+    "Art/Renders/keyframes/mart/styled/M18_M1-3_end.png": "674b84ef69f5cdc920fd2730d41bebaee18d6e0135ec07935b289b2ef79a2f55",
+    "Art/Renders/keyframes/mart/styled/M19_M2-1b_start_b1.png": "c6aa26a698bb9530853ad6c060c1da8d1456959cbb876807c22e673f09fd8eff",
+    "Art/Renders/keyframes/mart/styled/M20_M2-1b_end_b1.png": "ef648cc13811df682e95bde8b244736c664376c6a4e48f7d887e22f9f5039091",
+    "Art/Renders/keyframes/mart/styled/M21_M2-1c_end_b1.png": "f0a999d0966cf06d9dd5d9a8900741d2dfdf6917162f110c258d56b99e320f93",
+    "Art/Renders/keyframes/mart/styled/M22_M2-2_start_b1.png": "3e851dbebffbacfffce3ccd7c5b1dd8bdac5378256bc262217b2171dbc3eef56",
+    "Art/Renders/keyframes/mart/styled/M23_M2-2_end.png": "bdff2834f80ffeb8b31bb322e63dffea556c5c973bebd914fae66fb1deb70af1",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end.png": "97e40af0b8eb17be1992ab3170b9670429b96aadb3d798d6a9e76cf57d18f934",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M24_M4-2_end_details_b1.png": "2ef8333f1e416d0c3d095e27a6217a0f6207bcbb7ba1fca049e77b2d21dba053",
+    "Art/Renders/keyframes/mart/styled/M25_M5-2_start_b1.png": "bdd3d95f2b0b605fdc3d705f66534f2e41c9cde38479975f8d641cc0ea459e1d",
+    "Art/Renders/keyframes/mart/styled/M26_M5-2_end_b1.png": "d553e7d1a5f97fd8e568b9877027e55196b1263aaab258b7092b5d6f5c75049e",
+    "Art/Renders/keyframes/mart/styled/M27_M5-3_start.png": "1434a1dfcb0794f68c809cd885af19fef139b8b32dbf89c9e4b388470a73d764",
+    "Art/Renders/keyframes/mart/styled/M28_M5-3_end.png": "ea8accb554b020d6b459fb5b2d6f92f4118fd9d9633d527e627975a6633498bd",
+    "Art/Renders/keyframes/mart/styled/M29_M6-2_start.png": "2d4a2c8378c522ff61b3395e600070089c4a9effa01d38b4ab54d88ae169d0f2",
+    "Art/Renders/keyframes/mart/styled/M30_M6-2_end.png": "5041c3ec9bd3102ac121dffd0e973feaa8c6157980873b30962cf8d0b9b8f6a5",
+    "Art/Renders/keyframes/mart/styled/M31_K1-1_start_b1.png": "00a1f1d4fbc8ce69b977ca98a12f73282e191fc5d41e599e615eb54e4b45959a",
+    "Art/Renders/keyframes/mart/styled/M32_K1-1_end_b1.png": "08b7c55faee70ebc6698323e409487cd92f4bdc90f0a00dba850d9b92870f3f5",
+    "Art/Renders/keyframes/mart/styled/M33_K2a-1_end.png": "667b5b1fc34b234b67d42dda00610ce1e8638db1b3dd616109ccc513eae9c035",
+    "Art/Renders/keyframes/mart/styled/M34_K2b-1_end_b1.png": "be840bb328de9a1ff2e0f8ed919be200c14c6665f42482a6fa80be44f5e9ef9c",
+    "Art/Renders/keyframes/mart/styled/M35_K2g-1_end.png": "a2990f049e2a0d380fda9d3bbda74dd6dea5ccff97718f39ff2e1a027f6bcaa8",
+    "Art/Renders/keyframes/mart/styled/M36_K2-1_end.png": "134d42dd0d91dc7cb1fa8e7e47e7afa54056172df7b0622c08178f232b83cbe7",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end.png": "c79e6452407909d9e9190af5e795b0a57764bf7edbc8b4731606550d78e698b4",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M37_K2d-1_end_label_b1.png": "5a53ba7bbb121b8479f579edad6e6f895d5bfc7d67deab098008b77ad9da17f8",
+    "Art/Renders/keyframes/mart/styled/M38_K3-1_start.png": "5b741d1166e299cb572430330660c66eaaa47d23667b251473181236a087224a",
+    "Art/Renders/keyframes/mart/styled/M39_K3-1_end_b1.png": "43d6ce290cfa0099dfbeb0af008a8bac962e62f99a165e449c782f33db11e8b3",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_b1.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C01_C0-2_end_v4.png": "a653280981e52d8b771fe3cea888e4610df1a07f2801aa0008877631ce006125",
+    "Art/Renders/keyframes/camp/styled/C02_O-3_start.png": "185abb765de8a086682739b2431a2761f884ec52ff5263185b7526247114ac6d",
+    "Art/Renders/keyframes/camp/styled/C03_O-4_start.png": "db467e1ff523f16b39f6143b68c574cbfa194acad9dcebb1efed3d2095275d30",
+    "Art/Renders/keyframes/camp/styled/C04_O-4_end.png": "5797a0e7fef73cdd23f066369f2af3997c2a456df8b6d2b0a265cc43aaea9d2f",
+    "Art/Renders/keyframes/camp/styled/C05_K3-2_start.png": "953c7f6823089b58fc85fa11ba26a5d64680986f36cb0223a15dd0113f67d6e0",
+    "Art/Renders/keyframes/camp/styled/C06_K3-2_end.png": "329d07f82147331fc7d54133116f85b696dc38d4360ec9438dfcb7170025b15b",
+    "Art/Renders/keyframes/camp/styled/C07_K4-1_start.png": "2c1f94a7ecf550c0aea189987fb1fec38dcaed37d16c85b79103459689c5b944",
+    "Art/Renders/keyframes/camp/styled/C08_K4-1_end_b1.png": "36fe7665d0720aecbce22eab290df834f704a9767d4e22dfb6abdbd39702f696",
+    "Art/Renders/keyframes/camp/styled/C09_K4-2_end_b1.png": "348bc987841588e3862ba9996b8958c6b819866195a2eed02333fa6b63bf209c",
+    "Art/Renders/keyframes/camp/styled/C10_C0-1_end.png": "c315c929cbe31e9b65a1440e3d6782364dbad7019f4a75fbbb23d1f62024653c",
+    "Art/Renders/keyframes/camp/styled/C11_C1c-1_end_b1.png": "b2f4314e9b6a3faf3a66d5bc4b2a1815138c2c1b9aafb1e4ca05b741dbf6a963",
+    "Art/Renders/keyframes/camp/styled/C12_C1-1_start_b1.png": "14de80ab5a034484afa91eb5befc50f286c98fcfcd84c932542d5cc7af98e266",
+    "Art/Renders/keyframes/camp/styled/C13_C1-1_end.png": "94801eb9ea46ac9bec4c53e0f5e5846c08b5c2e64d6888a1c33fc608299b40a8",
+    "Art/Renders/keyframes/camp/styled/C14_C4-1_end.png": "f7e47d2b62ec3c4944376590afdbc4d1266c05ab17fde3b79231c6150aa37dd4",
+    "Art/Renders/keyframes/camp/styled/C15_CA-4_end_b1.png": "f630c1d3214bcd0e41b21fb5d8311ff5f2a586455972a581bd1b93aa63d6f929",
+    "Art/Renders/keyframes/camp/styled/C16_CA-5_end_b1.png": "cf4f358efea72ffbbe32f7fc323676c127f63a868560770ae01a0ce8a0dadacd",
+    "Art/Renders/keyframes/camp/styled/C17_CA-6_end_b1.png": "90f8e0be4c4f7e623e348495a6b2b2428c683e2a091bfad78e3f848886e31a8d",
+    "Art/Renders/keyframes/camp/styled/C18_CA-7_end_b1.png": "de9dac54a688f3379583e4230413b28f6a0a9830bcb24bd7463d00cd092b6165",
+    "Art/Renders/keyframes/camp/styled/C19_C3-1_start.png": "36a578133bb4861ecea0885f33840b28f491744f750537b8f56c8cf38746418a",
+    "Art/Renders/keyframes/camp/styled/C20_C3-1_end.png": "901dfc5bbfef71958206e4b0c7c1386b3fc22dc232fc21f41a5e7999486cc991",
+    "Art/Renders/keyframes/camp/styled/C21_C1b-1_end_b1.png": "0ebb3c6419960e6dc13fb8a5f628277326e079de30f0868499921a7b22518ff7",
+    "Art/Renders/keyframes/camp/styled/C22_C1c-2_start.png": "6de860e634c025992148b026be42494aa4b84589ea36c17f37b8dc1b6d0b9de0",
+    "Art/Renders/keyframes/camp/styled/C23_C2b-1_end.png": "6d2cd29be70c3fb827ba1f523160f6ec247a6e3cff73c19248b4cc74a13ad223",
+    "Art/Renders/keyframes/camp/styled/C24_C4-2_start.png": "609eddc212a607d3b78222a52e55382109a031f153425b1a12fc41c6dd6c3151",
+    "Art/Renders/keyframes/camp/styled/C25_C6a-1_end.png": "35d825357245f4b6d8cf8797693b04c1273ee0884ee78c94bf40728d5d2ffaa8",
+    "Art/Renders/keyframes/camp/styled/C26_C6b-1_end_b1.png": "631628a7a99b786bf0c5f52eb6c18c7cee8bd8ca1cd20966711bdb87e9145a97",
+    "Art/Renders/keyframes/camp/styled/C27_C6c-1_end_b1.png": "edf849153f8a8bcea8475830c9680e59a4a8310aabdb759758935c7ddec358e3",
+    "Art/Renders/keyframes/camp/styled/C28_T-1_start.png": "1235261ac73547ad1a763191903da233cde90b4eda214a16f9b05c03bd6ce103",
+    "Art/Renders/keyframes/camp/styled/C29_T-1_end_b1.png": "0673805adf9f3cff5147c9f29018882f2f328815ba432b39ee8d7b7a7cfb1a3f",
+    "Art/Renders/keyframes/camp/styled/C30_T-2_end.png": "fdc4a61b38293bd867b92c5694008f1be67eefda69d49f640fa9190288542d2d",
+    "Art/Renders/keyframes/camp/styled/C31_T-3_start_b1.png": "f779105e136b0c9b71d185b1396845e664b5c3ab7667e5690e60c68360e79539",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end.png": "b5b4ea93e26e6f95641a2a79e955484c8c087e7d19807d8fd7eacaac890226b0",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C32_T-3_end_details_b1.png": "2c79369a3634673352860350f95eafc601bc84e87bff39276b6c5faf9a96ea2a",
+    "Art/Renders/keyframes/camp/styled/C33_E1-1_start.png": "9a3f11a9220399c1d02f0a032b7c52dfe85516d76f98592aa66b29c5b7f9dcd6",
+    "Art/Renders/keyframes/camp/styled/C34_E1-1_end.png": "fe3f1d26cd43372251fc4477bee17480c021b7d837f103d775f6f8c207d059bf",
+    "Art/Renders/keyframes/camp/styled/C35_E1-2_end.png": "a56025bc1c201df5fa46432ecef0894bd8fa94ce2aabc5d6f3d321c511491f4e",
+    "Art/Renders/keyframes/camp/styled/C36_E1-1d_start.png": "f8a9204390b2d70c727eb2985dfc3eb498ea7eecff80a363eb83663c14d6dc4b",
+    "Art/Renders/keyframes/camp/styled/C37_E1-1d_end.png": "82163392fca688e79d9bcd4aca555703ae1195231cddab4414b4ca9b41d0d55c",
+    "Art/Renders/keyframes/camp/styled/C38_E2-1_start_b1.png": "c992fa651c19ba17826fd412de3aa6c9f25ce724c337a6f6eafdfef5a54eda4c",
+    "Art/Renders/keyframes/camp/styled/C39_E2-1_end.png": "f1720f675c7f5000dd363c42c77bc055380049d044742de0e8a9e6c40d9dead5",
+    "Art/Renders/keyframes/camp/styled/C40_E2-2_end.png": "8b63c7b255f24fa3dbf8a3bc4d6cd4f56a21fc886b5691e76f18a361c79c796d",
+    "Art/Renders/keyframes/camp/styled/C41_E2-1b_start_b1.png": "15b2e8b3457b40fa80c8c3c16e519561236b609239c5bc1b60da06717a0a4663",
+    "Art/Renders/keyframes/camp/styled/C42_E2-1b_end.png": "644003f4f03566022f0f5b1e2d8ad9dca6a775da2fa2b79d44666223747dd53e",
+    "Art/Renders/keyframes/camp/styled/C43_E3-1_start.png": "ddd3a88ec30ddbad917dc768631b4aac5e40f04b7a6b8ba202225b965fe7303e",
+    "Art/Renders/keyframes/camp/styled/C44_E3-1_end.png": "7f503abf6a50bfad53bd8aaa2cadbf67a99b2df2ef49cbee53d497ebfa528e75",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start.png": "1aef72a5c20d45cd1996399f9a7f12f906e75753f005d4d246014e33fa590ddb",
+    "Art/Renders/keyframes/camp/styled/C45_E3-2_start_b1.png": "6e93ba96e0b53ca25b1e4874a6ca9aeffa351332224500e8cc34ce92a2b75795",
+    "Art/Renders/keyframes/camp/styled/C46_E3-2_end.png": "5c7ce8b073928c93b8937e6789af1af1ba04906a91f53c3b056e35f25f137f81",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_b2.png": "6bf86c6bb41ac59e0da02dde68650496171be9f5805ae3ed69be8e944d5c652c",
+    "Art/Renders/keyframes/camp/styled/C47_E3-1b_start_details_b1.png": "7bdd5e1bf2af56e168633d6ba1520cb1109ca2e212446f99b153e8cc8400294d",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end.png": "13e9a293044c3d66f5cbfe0dc027b3fdb52f8284f4910d0b136331db6840c597",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C48_E3-1b_end_details_b1.png": "2732cae2fe702a4b632c8f9173586ed8c56ead1fa0b25d84e4780af69af0f8eb",
+    "Art/Renders/keyframes/camp/styled/C49_E4-1_end.png": "77cd42aa2b4d178edf8e93f4fab7ce0d4ddc238f2ea142ba72195ee9dfabde4d",
+    "Art/Renders/keyframes/camp/styled/C50_E4-2_end.png": "cb16bfe5e3745ac4f7d23e5f730d01ef3f3710b7d803b9b1a285b95d2c3bedc2",
+    "Art/Renders/keyframes/camp/styled/C51_E5-1_end_b1.png": "88637adcd07cfdbbef9749cab7b28192887311a4d5cf41f8c09d6d9eb7ca8401",
+    "Art/Renders/keyframes/camp/styled/C52_E5-2_start_b1.png": "a2386dec174e80e6486ac1b57c0dfc09785ecf6e30aaa8057f7023aa198af440",
+    "Art/Renders/keyframes/camp/styled/C53_E5-2_end_b1.png": "3b0ae0ab47168ea30116ca32457c5e50e9be3615f8accbb2dade9c69887940ea",
+    "Art/Renders/keyframes/camp/styled/C54_E5-2c_start.png": "71072f584abaab95751797418e693c19ba7c8d9f115dbb9cb52df9a7ece40fc2",
+    "Art/Renders/keyframes/camp/styled/C55_E5-1b_end_b1.png": "00e719c4acd5bc1cf4c315f70f5b2e208d7f8a48a92363f9c7c75ee9f8fae2a1",
+    "Art/Renders/keyframes/camp/styled/C56_E5-2b_start_b1.png": "2f8a6c2f6be29497777cfa35a82d2611c0e7f3d0593d5ecc207f1c59cf39f180",
+    "Art/Renders/keyframes/camp/styled/C57_E5-2b_end.png": "38dbf2feeb7a3c2a7128f67984f2a92920f382f99f5474fe6e2fdcb832288c37",
+    "Art/Renders/keyframes/camp/styled/C58_E6-1_start.png": "e3146273e009b953fa1caf1018eaaa43b73027836e66eb95a19963a85504d358",
+    "Art/Renders/keyframes/camp/styled/C59_E6-1_end.png": "9893d17839d9f3ac00f39871982644850ed46a4d5a60c2cca5b44fd7cafb7031",
+    "Art/Renders/keyframes/camp/styled/C60_E6-3_end.png": "79ecfbe453f6c2d722af5831e8b16f482626b21368f2ac7b98acdc0d42ac84a5",
+    "Art/Renders/keyframes/camp/styled/C61_E6-1d_start.png": "5a14bb1acb9e89c9d3d2f8374290b77877a3b53f8255b505140273d706e791e5",
+    "Art/Renders/keyframes/camp/styled/C62_E6-1d_end.png": "9013acf50378194b03905579b5bf679ef5f040a4e905bb04afb70cccf59f2465"
+  },
+  "verifiedAt": "2026-11-30T07:47:49.139Z",
+  "validation": {
+    "generated": 33,
+    "backups": 33,
+    "protectedUnchanged": 129,
+    "dimensions": [
+      "1672x941",
+      "1671x941"
+    ],
+    "orderVerified": true,
+    "sourceHtmlUnchanged": true,
+    "installedImagesVerified": 33,
+    "installedBackupsVerified": 33
+  },
+  "installedAt": "2026-11-30T07:50:22.0487881Z"
+}

@@ -1,9 +1,10 @@
 """다시 만들 그림만 모은 쪽: 프롬프트 복사 단추 + 붙일 그림을 순서대로 보여 준다.
 
-사용: python Tools/build_regen_page.py <이름> <제목> <번호,번호,...> [편집 md 파일]
+사용: python Tools/build_regen_page.py <이름> <제목> <번호,번호,...> [편집 md 파일] [먼저 할 편집 md 파일]
 예:   python Tools/build_regen_page.py regen_meat_label "고기 상표 통일" M05,M15,M16,M14,M17,M08
 출력: Art/Renders/keyframes/<이름>.html  (프롬프트는 manifest.json에서 가져온다)
 편집 md: '## 번호 · 제목' 아래에 '첨부: ...' 줄과 ``` 프롬프트 ``` 가 있는 글. 새로 뽑지 않고 편집만 하는 그림용.
+         결과를 다른 이름으로 저장해야 하면 '저장: `경로.png`' 줄을 더한다 (없으면 첫째 첨부 그림에 덮어씀).
 """
 import html, io, json, os, re, sys
 
@@ -11,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KF = os.path.join(ROOT, "Art", "Renders", "keyframes")
 name, title, nos = sys.argv[1], sys.argv[2], [n for n in sys.argv[3].split(",") if n]
 edits = sys.argv[4] if len(sys.argv) > 4 else None
+first = sys.argv[5] if len(sys.argv) > 5 else None
 E = html.escape
 m = {f["no"]: f for f in json.load(io.open(os.path.join(KF, "manifest.json"), encoding="utf-8"))["frames"]}
 rel = lambda p: os.path.relpath(os.path.join(ROOT, p), KF).replace("\\", "/")
@@ -48,13 +50,9 @@ def card(n, head, sub, attach, prompt, save):
     H.append(f'<button data-copy="{E(prompt)}">프롬프트 복사</button><span class="save">저장: <code>{E(save)}</code></span><pre>{E(prompt)}</pre></section>')
 
 
-k = 0
-for no in nos:
-    f = m[no]; k += 1
-    att = [(p, ROLE[min(i, 3)] if i < 3 or len(f["attach"]) <= 4 else "참고") for i, p in enumerate(f["attach"])]
-    card(k, f"{no} · {f['cut']} {f['which']}", f.get("title", ""), att, f["prompt"], f["save"])
-if edits:
-    txt = io.open(edits, encoding="utf-8").read()
+def md_cards(path):
+    global k
+    txt = io.open(path, encoding="utf-8").read()
     for sec in re.split(r"^## ", txt, flags=re.M)[1:]:
         head = sec.split("\n", 1)[0].strip()
         pr = re.search(r"```\n(.*?)```", sec, re.S)
@@ -63,8 +61,21 @@ if edits:
             continue
         paths = re.findall(r"`([^`]+\.png)`", at.group(1))
         paths = [p if p.startswith("Art/") else "Art/Renders/keyframes/" + p for p in paths]
+        sv = re.search(r"^저장:\s*`([^`]+\.png)`", sec, re.M)   # 편집 결과가 새 번호의 그림이 될 때만 적는다 (없으면 첫 그림에 덮어씀)
+        save = paths[0] if not sv else sv.group(1) if sv.group(1).startswith("Art/") else "Art/Renders/keyframes/" + sv.group(1)
         k += 1
-        card(k, head + " (편집만)", "새로 뽑지 않고 지금 그림을 편집한다", [(p, "편집할 그림" if i == 0 else "참고") for i, p in enumerate(paths)], pr.group(1).strip(), paths[0])
+        card(k, head + " (편집만)", "새로 뽑지 않고 지금 그림을 편집한다", [(p, "편집할 그림" if i == 0 else "참고") for i, p in enumerate(paths)], pr.group(1).strip(), save)
+
+
+k = 0
+if first:
+    md_cards(first)          # 새로 뽑기보다 먼저 해야 하는 편집 (예: 스타일 기준인 허브 그림)
+for no in nos:
+    f = m[no]; k += 1
+    att = [(p, ROLE[min(i, 3)] if i < 3 or len(f["attach"]) <= 4 else "참고") for i, p in enumerate(f["attach"])]
+    card(k, f"{no} · {f['cut']} {f['which']}", f.get("title", ""), att, f["prompt"], f["save"])
+if edits:
+    md_cards(edits)
 H.append("""</main><script>
 document.addEventListener('click',function(e){var b=e.target.closest('button[data-copy]');if(!b)return;var t=b.getAttribute('data-copy'),o=b.textContent;
 function done(){b.textContent='복사됨';setTimeout(function(){b.textContent=o},1200)}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:27.749Z",
+  "sounds": [
+    {
+      "soundId": 275802,
+      "name": "Ticking Stopwatch (dry)",
+      "username": "DavidJGurney",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/DavidJGurney/sounds/275802/",
+      "fileName": "C-14_c1_275802_ticking_stopwatch_dry.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:20.565Z"
+    },
+    {
+      "soundId": 490327,
+      "name": "Clock-Egg timer.wav",
+      "username": "knufds",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/knufds/sounds/490327/",
+      "fileName": "C-14_c3_490327_clock_egg_timer_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:27.745Z"
+    },
+    {
+      "soundId": 620818,
+      "name": "UPLIFTER WHITE NOISE REVERB",
+      "username": "SkyernAklea",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/SkyernAklea/sounds/620818/",
+      "fileName": "C-14_c2_620818_uplifter_white_noise_reverb.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:23.183Z"
+    }
+  ]
+}

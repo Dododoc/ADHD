@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:36:56.155Z",
+  "sounds": [
+    {
+      "soundId": 332639,
+      "name": "Buying items at the supermarket checkout with ambient sounds.mp3",
+      "username": "evsecrets",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/evsecrets/sounds/332639/",
+      "fileName": "A-04_c3_332639_buying_items_at_the_supermarket_checkout.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:36:56.151Z"
+    },
+    {
+      "soundId": 535882,
+      "name": "Busy Supermarket Grocery Store Checkout",
+      "username": "PostProdDog",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/PostProdDog/sounds/535882/",
+      "fileName": "A-04_c1_535882_busy_supermarket_grocery_store_checkout.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:35:47.150Z"
+    },
+    {
+      "soundId": 654476,
+      "name": "self check out chorus.wav",
+      "username": "overmedium",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/overmedium/sounds/654476/",
+      "fileName": "A-04_c2_654476_self_check_out_chorus_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:36:28.843Z"
+    }
+  ]
+}

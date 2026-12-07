@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:18.024Z",
+  "sounds": [
+    {
+      "soundId": 411221,
+      "name": "Rustling of chips bag.wav",
+      "username": "AndersHolm",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AndersHolm/sounds/411221/",
+      "fileName": "C-13_c2_411221_rustling_of_chips_bag_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:14.348Z"
+    },
+    {
+      "soundId": 550405,
+      "name": "Snack chip bag crinkle sounds.wav",
+      "username": "DrDufus",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/DrDufus/sounds/550405/",
+      "fileName": "C-13_c3_550405_snack_chip_bag_crinkle_sounds_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:18.020Z"
+    },
+    {
+      "soundId": 584864,
+      "name": "Book Put into Old Backpack.wav",
+      "username": "Kawgrim",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Kawgrim/sounds/584864/",
+      "fileName": "C-13_c1_584864_book_put_into_old_backpack_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:13.773Z"
+    }
+  ]
+}

@@ -129,8 +129,9 @@ def groups():
     """(장면, 허브, 초기 생각, [꼬리]) 목록과 판정"""
     out = []
     T = FLOW["tutorial"]
-    out.append(("시작 장면 (연습)", None, None, {"text": T["initial"], "rv": lookup(INITIAL, T["initial"])},
-                [{"id": "tutorial", "text": T["tail"], "rv": lookup(INITIAL, T["tail"])}]))
+    if T.get("initial"):   # 12/5부터 고르는 연습 생각이 없음
+        out.append(("시작 장면 (연습)", None, None, {"text": T["initial"], "rv": lookup(INITIAL, T["initial"])},
+                    [{"id": "tutorial", "text": T["tail"], "rv": lookup(INITIAL, T["tail"])}]))
     for sc, name in (("mart", "마트"), ("camp", "캠핑장")):
         S = FLOW[sc]
         for x in S["initial"]:

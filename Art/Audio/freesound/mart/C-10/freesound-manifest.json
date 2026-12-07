@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:45:26.404Z",
+  "sounds": [
+    {
+      "soundId": 389533,
+      "name": "Grab_close_1.wav",
+      "username": "J0hnLang",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/J0hnLang/sounds/389533/",
+      "fileName": "C-10_c3_389533_grab_close_1_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:26.399Z"
+    },
+    {
+      "soundId": 702399,
+      "name": "Generic Footsteps",
+      "username": "IENBA",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/IENBA/sounds/702399/",
+      "fileName": "C-10_c1_702399_generic_footsteps.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:22.855Z"
+    },
+    {
+      "soundId": 789041,
+      "name": "Various_Fabric_Cloth_Foley",
+      "username": "Mediasaur",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Mediasaur/sounds/789041/",
+      "fileName": "C-10_c2_789041_various_fabric_cloth_foley.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:25.503Z"
+    }
+  ]
+}

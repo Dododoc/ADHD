@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:45.135Z",
+  "sounds": [
+    {
+      "soundId": 144418,
+      "name": "Store Scanner Beep",
+      "username": "zerolagtime",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/zerolagtime/sounds/144418/",
+      "fileName": "C-17_c2_144418_store_scanner_beep.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:44.547Z"
+    },
+    {
+      "soundId": 202530,
+      "name": "scanner beep.wav",
+      "username": "kalisemorrison",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/kalisemorrison/sounds/202530/",
+      "fileName": "C-17_c3_202530_scanner_beep_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:45.127Z"
+    },
+    {
+      "soundId": 250104,
+      "name": "Computer Beep",
+      "username": "phatcorns",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/phatcorns/sounds/250104/",
+      "fileName": "C-17_c1_250104_computer_beep.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:43.702Z"
+    }
+  ]
+}

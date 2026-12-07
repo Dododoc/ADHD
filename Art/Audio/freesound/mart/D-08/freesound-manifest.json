@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:44:41.018Z",
+  "sounds": [
+    {
+      "soundId": 178441,
+      "name": "hangup13.wav",
+      "username": "ondrosik",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ondrosik/sounds/178441/",
+      "fileName": "D-08_c3_178441_hangup13_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:41.015Z"
+    },
+    {
+      "soundId": 453267,
+      "name": "getting hung up on three beeps.wav",
+      "username": "lyd4tuna",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/lyd4tuna/sounds/453267/",
+      "fileName": "D-08_c1_453267_getting_hung_up_on_three_beeps_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:39.565Z"
+    },
+    {
+      "soundId": 455409,
+      "name": "Phone Off-Hook Tone.wav",
+      "username": "AnthonyRamirez",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AnthonyRamirez/sounds/455409/",
+      "fileName": "D-08_c2_455409_phone_off_hook_tone_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:40.414Z"
+    }
+  ]
+}

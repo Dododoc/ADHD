@@ -25,7 +25,7 @@ CHAINS = [
     *[["HUB:camp", f"C{i}-1", "T-1"] for i in range(1, 7)],
     ["T-1", "T-2"],
     # T-2 뒤는 암전으로 시간을 건너뛰므로 엔딩 첫 컷과는 비교하지 않는다
-    ["E1-1", "E1-2"], ["E2-1", "E2-2"], ["E3-1", "E3-2"], ["E4-1", "E4-2"], ["E5-1", "E5-2"], ["T-2", "T-3"], *[["HUB:camp", x] for x in ("C1b-1", "C1c-1", "C2b-1", "C6a-1", "C6b-1", "C6c-1")], ["E6-1", "E6-2", "E6-3"],
+    ["E1-1", "E1-2"], ["E2-1", "E2-2"], ["E3-1", "E3-2"], ["E4-1", "E4-2"], ["E5-1", "E5-2"], ["T-2", "T-3"], *[["HUB:camp", x] for x in ("C1b-1", "C1c-1", "C2b-1", "C6a-1", "C6b-1", "C6c-1")], ["E6-1", "E6-2", "E6-3"], ["E6-1d", "E6-2d", "E6-3d"], ["E1-1d", "E1-2d"], ["E4-1d", "E4-2d"],
 ]
 
 
@@ -88,9 +88,13 @@ def flow_chains():
         for ini in flow[sc]["initial"]:
             ap = ini["approach"]; out.append(["HUB:" + sc] + ap)
             for k in ini["tails"]:
-                rest = [c for c in flow[sc]["tails"][k]["clips"] if c not in ap]
-                if ini.get("return") and rest and rest[0] in flow.get("hub_start", []): rest = [ini["return"]] + rest
-                out.append([ap[-1]] + rest + (["K0-1"] if sc == "mart" else ["T-1"]))
+                tail = flow[sc]["tails"][k]
+                if k in ini.get("routes", {}):   # 초기 생각 × 꼬리 생각에 따로 정한 결과 컷 (12/4)
+                    rest = list(ini["routes"][k])
+                else:
+                    rest = [c for c in tail["clips"] if c not in ap]
+                    if ini.get("return") and rest and rest[0] in flow.get("hub_start", []): rest = [ini["return"]] + rest
+                out.append([ap[-1]] + rest + (["K0-1"] if sc == "mart" else [tail.get("burnt", ["T-1"])[0]]))
     return out
 
 
@@ -100,7 +104,7 @@ def main():
         if node.startswith("HUB:"):
             h = HUB[node[4:]]; return h, h["lens"]
         c = cuts.get(node)
-        return (c[which], c["lens"]) if c else (None, None)
+        return (c[which], c[which].get("lens", c["lens"])) if c else (None, None)   # 프레임에 lens가 있으면 그 값
     for chain in [c for c in CHAINS if not (len(c) > 1 and c[0].startswith('HUB:'))] + flow_chains():
         for a, b in zip(chain, chain[1:]):
             fa, la = frame(a, "end"); fb, lb = frame(b, "start")

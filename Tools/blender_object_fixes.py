@@ -995,3 +995,232 @@ def floor_stain():
             s = o.modifiers.new("thick", "SOLIDIFY"); s.thickness = 0.009 if o.name.endswith("_hi") else 0.006; s.offset = 1
         out.append(o.name)
     return out
+
+
+# ================================================================ 11/30 놓인 집게
+
+REST_TONGS_DIR = {"PROP_tongs": (0.76, -0.65, 0), "POST_tongs": (0.96, 0.28, 0)}
+
+
+def rest_tongs():
+    """그릴 위에 놓인 집게 (PROP_tongs_*, POST_tongs_*)를 손에 든 집게(HELD_tongs)와 같은 모양으로 다시 만든다.
+
+    예전 것은 46cm 막대 두 개가 그릴 밖으로 28cm 나가 공중에 떠 있었다.
+    손잡이 끝을 그릴 테(오른쪽 앞)에 걸치고 집게 날은 고기 위에 얹는다. 테 밖으로는 6cm만 나간다.
+    """
+    held = [o for o in bpy.data.objects["HELD_tongs"].children]
+    done = []
+    for prefix, rim_name in (("PROP_tongs", "PROP_grill_rim"), ("POST_tongs", "POST_grill_rim")):
+        old = [o for o in bpy.data.objects if o.name.startswith(prefix)]
+        rim = bpy.data.objects.get(rim_name)
+        if not old or rim is None:
+            continue
+        like = old[0]; hidden = like.hide_render; cols = list(like.users_collection)
+        for o in old:                                            # 먼저 지워야 같은 이름으로 다시 만들 수 있다
+            bpy.data.objects.remove(o, do_unlink=True)
+        d0 = Vector(REST_TONGS_DIR[prefix]).normalized()         # 그릴 가운데에서 손잡이 쪽
+        rl = rim.matrix_basis.translation                        # 꺼진 컬렉션은 matrix_world가 갱신되지 않아 basis를 쓴다
+        cx, cy = rl.x, rl.y
+        R = max(rim.dimensions.x, rim.dimensions.y) / 2
+        ztop = rl.z + rim.dimensions.z / 2
+        hand = Vector((cx, cy, ztop + 0.006)) + d0 * (R + 0.06)   # 손잡이 끝: 테 위, 6cm 밖
+        tip = Vector((cx, cy, ztop + 0.032)) - d0 * (0.41 - R - 0.06)   # 날: 고기 위
+        y = (tip - hand).normalized(); x = y.cross(Vector((0, 0, 1))).normalized(); z = x.cross(y)
+        M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = hand
+        root = bpy.data.objects.new(prefix, None); root.empty_display_size = 0.05
+        [c.objects.link(root) for c in cols]; root.matrix_world = M; root.hide_render = hidden
+        for k, a in enumerate(sorted(held, key=lambda o: o.name)):
+            o = bpy.data.objects.new(f"{prefix}_arm{k}", a.data); [c.objects.link(o) for c in cols]
+            o.parent = root; o.location = a.location; o.hide_render = hidden
+            sol = o.modifiers.new("thick", "SOLIDIFY"); sol.thickness = 0.004
+        done.append((prefix, [round(v, 3) for v in hand], [round(v, 3) for v in tip]))
+    return done
+
+
+# ================================================================ 11/30 계산대 뒤 통로와 출구
+
+def checkout_exit(dy=-3.0, door_x=-1.99, door_w=1.86):
+    """계산대 끝이 남쪽 창문 벽에 붙어 통로가 막혀 있던 것을 고친다 (mart_layout_v02.blend).
+
+    남쪽 벽 · 창 · 입구를 dy만큼 뒤로 밀고 바닥 · 천장 · 옆벽을 그만큼 늘려 계산대 뒤에 지나갈 길을 만든다.
+    2 · 3번 계산대 사이 통로 정면의 창 한 칸을 열린 자동문으로 바꾼다 (계산하고 그대로 나가는 길).
+    여러 번 불러도 같다 (이미 밀었으면 다시 밀지 않는다).
+    """
+    D = bpy.data.objects
+    wall = D["SET_wall_S"]
+    if not wall.get("exit_done"):
+        for o in D:
+            if o.name == "SET_wall_S" or o.name.startswith("SET_winS_") or o.name == "SET_entrance":
+                o.location.y += dy
+        for n in ("SET_floor", "SET_ceiling", "SET_wall_E", "SET_wall_W"):
+            o = D[n]; o.scale.y += -dy; o.location.y += dy / 2
+        for o in D:
+            if o.name.startswith("SET_beam_x"):
+                o.scale.y *= (29.0 - dy) / 29.0; o.location.y += dy / 2
+        wall["exit_done"] = True
+    _kill("SET_exit_")
+    like = D["SET_winS_sill"]; wy = like.location.y            # 창틀 면
+    dark = _mat("TOON_dark"); ink = _mat("TOON_ink"); day = _mat("EMIT_daylight")
+    glass = _mat("TOON_exitglass", (0.72, 0.80, 0.86)); mat_ = _mat("TOON_exitmat", (0.20, 0.22, 0.26))
+    green = _mat("EMIT_exitsign", (0.20, 0.62, 0.36), emit=((0.20, 0.62, 0.36), 1.2))
+
+    def bx(name, size, loc, mat):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co = Vector((v.co.x * size[0], v.co.y * size[1], v.co.z * size[2]))
+        o = _mesh_obj("SET_exit_" + name, bm, like, [mat]); o.location = loc
+        return o
+
+    # 문 자리의 창턱을 없앤다: 창턱을 문 왼쪽 · 오른쪽 두 조각으로
+    x0, x1 = door_x - door_w / 2, door_x + door_w / 2
+    sx0, sx1 = like.location.x - 6.6, like.location.x + 6.6
+    like.hide_render = True; like.hide_viewport = True
+    bx("sill_L", (x0 - sx0, 0.12, 0.2), ((sx0 + x0) / 2, wy, 0.7), dark)
+    bx("sill_R", (sx1 - x1, 0.12, 0.2), ((x1 + sx1) / 2, wy, 0.7), dark)
+    # 문 뒤 밝은 바깥 (바닥부터)
+    bx("out", (door_w, 0.04, 0.8), (door_x, wy - 0.05, 0.4), day)
+    # 문틀, 옆으로 열린 유리문 두 짝, 문턱 깔개, 문 위 초록 표시등 (글자 없음)
+    bx("post_L", (0.10, 0.16, 2.5), (x0, wy + 0.02, 1.25), ink)
+    bx("post_R", (0.10, 0.16, 2.5), (x1, wy + 0.02, 1.25), ink)
+    bx("head", (door_w + 0.1, 0.16, 0.12), (door_x, wy + 0.02, 2.5), ink)
+    for s, xe in ((-1, x0), (1, x1)):
+        cx = xe + s * 0.40
+        bx(f"leaf{s}", (0.86, 0.03, 2.3), (cx, wy + 0.12, 1.2), glass)
+        bx(f"leaf{s}_rail", (0.90, 0.05, 0.10), (cx, wy + 0.12, 0.08), dark)
+        bx(f"leaf{s}_stile", (0.06, 0.05, 2.3), (xe - s * 0.02, wy + 0.12, 1.2), dark)
+    bx("mat", (door_w - 0.2, 1.1, 0.012), (door_x, wy + 0.75, 0.006), mat_)
+    bx("sign", (0.60, 0.10, 0.22), (door_x, wy + 0.06, 2.78), green)
+    return {"wall_y": round(wall.location.y, 2), "door": (round(x0, 2), round(x1, 2))}
+
+
+def camp_1201():
+    """12/1 팀원 점검: 바닥 얼룩을 그릴 밑에서 테이블 앞 바닥으로, 식사 전 테이블 끝의 휴지를 컵으로 (휴지는 식사 후에만)."""
+    from mathutils import Vector
+    d = Vector((-0.42, 0.2, 0))
+    for o in bpy.data.objects:
+        if o.name.startswith("PROP_floor_stain") and o.parent is None and not o.get("moved_1201"):
+            o.matrix_basis.translation += d; o["moved_1201"] = 1
+    pre = bpy.data.collections["STATE_pre"]; post = bpy.data.collections["STATE_post"]
+    for nm in ("PROP_tissue", "PROP_tissue_core"):
+        o = bpy.data.objects[nm]
+        if post not in o.users_collection:
+            for c in list(o.users_collection): c.objects.unlink(o)
+            post.objects.link(o)
+    if "PROP_cup_2" not in bpy.data.objects:
+        src = bpy.data.objects["PROP_cup_1"]; c = src.copy(); c.name = "PROP_cup_2"; pre.objects.link(c)
+        c.matrix_basis.translation = Vector((0.27, 2.28, src.matrix_basis.translation.z))
+
+
+# ---------------------------------------------------------------- 차 문 안쪽 · 사이드미러 (12/6)
+
+def car_door_detail():
+    """조수석에서 옆 창으로 내다보는 컷(O-4)에 보이는 문 안쪽이 판 한 장 + 흰 타원뿐이고, 창턱과 문 사이가 떠서 바닥이 보이고,
+    사이드미러가 공중에 뜬 덩어리로 보임 → 창턱 덮개 · 위쪽 패드 · 손잡이 홈과 레버 · 창문 스위치 · 문 주머니 · 잠금 핀,
+    미러는 창 앞 아래 모서리의 세모 받침에 붙이고 테두리 안에 거울면. 차 앞 = +y, 문 바깥 = +x. 이름은 CARV_d_*."""
+    _kill("CARV_d_")
+    like = bpy.data.objects["CARV_door"]
+    M = bpy.data.materials
+    trim, seat, dash = M["TOON_car_trim"], M["TOON_car_seat"], M["TOON_car_dash"]
+    ink = M.get("TOON_cink") or _mat("TOON_cink", (0.03, 0.03, 0.04)); metal = M.get("TOON_cmetal") or _mat("TOON_cmetal", (0.6, 0.62, 0.66))
+    glass = _mat("CAR_mirror_face2", (0.10, 0.13, 0.18)); sky = _mat("CAR_mirror_sky2", (0.26, 0.36, 0.48))
+
+    def box(name, loc, size, mat, bevel=0.0, rot=(0, 0, 0)):
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co.x *= size[0]; v.co.y *= size[1]; v.co.z *= size[2]
+        o = _mesh_obj("CARV_d_" + name, bm, like, [mat]); o.location = loc; o.rotation_euler = rot
+        if bevel:
+            b = o.modifiers.new("bevel", "BEVEL"); b.width = bevel; b.segments = 2
+        o.visible_shadow = False
+        return o
+
+    X = 30.57                                                    # 문 안쪽 면
+    for n in ("CARV_sill", "CARV_handle"):                       # 렌즈 모양으로 줄어든 창턱, 흰 타원 손잡이는 새것으로 바꿈
+        if n in bpy.data.objects:
+            bpy.data.objects[n].hide_render = True; bpy.data.objects[n].hide_viewport = True
+    box("cap", (30.565, -30.05, 0.9), (0.15, 1.64, 0.08), trim, 0.015)                    # 창턱 덮개: 문 위를 덮어 틈이 없게 (유리 바깥으로는 나가지 않음: 창밖 아래를 가리지 않게)
+    box("pad", (X - 0.012, -30.0, 0.79), (0.03, 1.42, 0.13), seat, 0.012)                 # 위쪽 부드러운 패드
+    box("cup", (X - 0.004, -29.62, 0.8), (0.012, 0.2, 0.07), ink, 0.006)                  # 손잡이 홈
+    box("lever", (X - 0.016, -29.62, 0.8), (0.014, 0.13, 0.028), metal, 0.006)            # 손잡이 레버
+    box("switch", (30.53, -29.86, 0.763), (0.08, 0.17, 0.012), ink, 0.004)                # 팔걸이 위 창문 스위치 판
+    for k in range(2):
+        box(f"key{k}", (30.53, -29.9 + 0.08 * k, 0.772), (0.045, 0.03, 0.01), metal, 0.003)
+    box("pocket", (X - 0.02, -29.95, 0.38), (0.05, 0.95, 0.13), dash, 0.012)              # 문 주머니
+    box("pocket_in", (X - 0.02, -29.95, 0.445), (0.03, 0.89, 0.006), ink)
+    box("seam", (X - 0.002, -30.0, 0.62), (0.006, 1.42, 0.008), ink)                      # 패널 이음선
+    box("pin", (30.6, -30.45, 0.955), (0.014, 0.014, 0.03), ink, 0.004)                   # 잠금 핀
+    box("corner", (30.6, -29.13, 0.6), (0.2, 0.3, 0.68), trim, 0.015)                     # 문과 대시보드 사이 모서리를 반듯하게
+    # 사이드미러: 창 앞 아래 모서리의 세모 받침 + 몸체 + 테두리 안의 거울면
+    for n in ("CARV_mirror", "CARV_mirror_glass", "CARV_mirror_arm"):
+        if n in bpy.data.objects:
+            bpy.data.objects[n].hide_render = True; bpy.data.objects[n].hide_viewport = True
+    bm = bmesh.new()
+    pts = [(-0.05, -0.1, 0.0), (-0.05, 0.1, 0.0), (-0.05, 0.1, 0.2), (0.07, -0.1, 0.0), (0.07, 0.1, 0.0), (0.07, 0.1, 0.2)]
+    vs = [bm.verts.new(q) for q in pts]
+    for f in ((0, 2, 1), (3, 4, 5), (0, 1, 4, 3), (1, 2, 5, 4), (0, 3, 5, 2)):
+        bm.faces.new([vs[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = _mesh_obj("CARV_d_mirror_base", bm, like, [trim]); o.location = (30.66, -29.33, 0.94); o.scale = (1, 0.8, 0.6); o.visible_shadow = False
+    box("mirror_arm", (30.75, -29.31, 0.99), (0.1, 0.06, 0.045), trim, 0.012)
+    box("mirror_body", (30.87, -29.3, 1.03), (0.2, 0.09, 0.135), trim, 0.035)
+    box("mirror_rim", (30.87, -29.347, 1.03), (0.16, 0.006, 0.098), ink, 0.0)
+    box("mirror_glass", (30.87, -29.351, 1.03), (0.145, 0.006, 0.083), glass, 0.0)
+    box("mirror_sky", (30.87, -29.353, 1.052), (0.145, 0.004, 0.036), sky, 0.0)                # 거울에 비친 하늘 띠
+    return len([o for o in bpy.data.objects if o.name.startswith("CARV_d_")])
+
+
+# ---------------------------------------------------------------- 준비 테이블의 상자 날개 (12/6)
+
+def prep_box_flaps():
+    """준비 테이블 위 초록 상자(PROP_prep_box)의 날개 두 장이 상자 폭의 절반인 작은 판으로 상자 위 공중에 떠 있어,
+    그림에서 정체 모를 작은 네모가 됨 → 상자 폭과 같은 날개를 앞 · 뒤 윗모서리에 붙여 바깥으로 벌어지게."""
+    box = bpy.data.objects["PROP_prep_box"]
+    bb = [box.matrix_world @ Vector(c) for c in box.bound_box]
+    x0, x1 = min(v.x for v in bb), max(v.x for v in bb); y0, y1 = min(v.y for v in bb), max(v.y for v in bb); top = max(v.z for v in bb)
+    h = (y1 - y0) * 0.5
+    for sy, y in ((-1, y0), (1, y1)):
+        o = bpy.data.objects[f"PROP_prep_box_flap{sy}"]
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:
+            v.co.x *= (x1 - x0); v.co.y *= 0.012; v.co.z = (v.co.z + 0.5) * h      # 원점 = 아래 모서리 (경첩)
+        bm.to_mesh(o.data); bm.free()
+        o.modifiers.clear()
+        o.location = ((x0 + x1) / 2, y, top); o.rotation_euler = (math.radians(-38 * sy), 0, 0); o.scale = (1, 1, 1)
+    return (round(x1 - x0, 2), round(h, 2), round(top, 2))
+
+
+def bag_knot():
+    """테이블 위 비닐봉지: 따로 떠 보이던 막대 두 개를 묶은 매듭 + 벌어진 귀 두 장으로 (12/6)."""
+    bag = bpy.data.objects["PROP_bag"]
+    cx, cy = bag.location.x, bag.location.y
+    top = max((bag.matrix_world @ v.co).z for v in bag.data.vertices)
+    knot = bpy.data.objects.get("PROP_bag_knot")
+    if knot is None:
+        knot = bpy.data.objects.new("PROP_bag_knot", bpy.data.meshes.new("PROP_bag_knot"))
+        for c in bag.users_collection: c.objects.link(knot)
+        knot.data.materials.append(bag.data.materials[0])
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.5)
+    for v in bm.verts:
+        v.co.x *= 0.06; v.co.y *= 0.05; v.co.z *= 0.05
+    bm.to_mesh(knot.data); bm.free()
+    knot.location = (cx, cy, top + 0.012)
+    for k in (-1, 1):
+        o = bpy.data.objects[f"PROP_bag_handle_{k}"]
+        bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1.0)
+        for v in bm.verts:       # 아래는 좁고 위로 갈수록 넓은 납작한 귀, 원점은 매듭
+            z = v.co.z + 0.5
+            v.co.x *= 0.022 + 0.03 * z; v.co.y *= 0.012; v.co.z = z * 0.085
+        bm.to_mesh(o.data); bm.free()
+        o.modifiers.clear()
+        o.location = (cx + 0.008 * k, cy, top + 0.02); o.rotation_euler = (0, math.radians(38 * k), 0); o.scale = (1, 1, 1)
+
+
+def drop_pre_chopsticks():
+    """식사 전 테이블에 놓인 젓가락: 넓은 그림에는 안 보이다가 가까운 그림에서만 나타나므로 뺀다 (12/6)."""
+    col = bpy.data.collections.get("STATE_unused") or bpy.data.collections.new("STATE_unused")
+    if col.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(col)
+    col.hide_render = True; col.hide_viewport = True
+    for n in ("PROP_chopsticks_0", "PROP_chopsticks_1"):
+        o = bpy.data.objects[n]
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)

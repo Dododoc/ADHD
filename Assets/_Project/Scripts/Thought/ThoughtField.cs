@@ -342,7 +342,7 @@ public class ThoughtField : ThoughtView
     public override void ResetView()
     {
         Ensure();
-        StopAllCoroutines(); fragRoutine = null;
+        StopAllCoroutines(); fragRoutine = null; flowRoutine = null;
         Reassign(-2, -1, 0f, 1.01f, new Vector2(W / 2, H / 2), 0, 0, 0, 0.5f);
         Reassign(9, -1, 0f, 1.01f, new Vector2(W / 2, H / 2), 0, 0, 0, 0f);
         inkFull = 1f; dropCount = 0; blobOn = Vector4.zero; attract = new Vector4(-1, 0, 0, 0); shed = 0f; forced = -1;
@@ -365,6 +365,7 @@ public class ThoughtField : ThoughtView
         float started = t, lockFor;
 
         // 파편이 풀려 꼬리 생각으로: 파편 입자와 끌려와 있던 먼지를 놓아줌
+        if (flowRoutine != null) { StopCoroutine(flowRoutine); flowRoutine = null; Reassign(FlowSlot, -1, 0f, 1.01f, Center(FlowSlot), 0, 0, 0, 0.6f); }   // 아직 떠 있는 흐르는 생각은 먼지로
         if (fragRoutine != null) { StopCoroutine(fragRoutine); fragRoutine = null; }
         attract = new Vector4(-1, 0, 0, 0); shed = 0f;
 
@@ -506,6 +507,28 @@ public class ThoughtField : ThoughtView
         if (fragRoutine != null) StopCoroutine(fragRoutine);
         fragRoutine = StartCoroutine(MorphFragment(seconds, morph));
         return true;
+    }
+
+    /// 흐르는 생각: 가운데 글자 구역(1)에 고르기 화면과 같은 방식으로 글자가 잠깐 맺혔다가 먼지로 흩어짐.
+    /// 결과 영상 도중에만 부른다 (그때는 고르는 생각이 떠 있지 않아 구역이 비어 있음)
+    public override void Flow(string text, float seconds)
+    {
+        Ensure();
+        if (flowRoutine != null) { StopCoroutine(flowRoutine); Reassign(FlowSlot, -1, 0f, 1.01f, Center(FlowSlot), 0, 0, 0, 0.6f); }
+        slotParam[FlowSlot] = new Vector4(textForm, 0, textRetarget, 0);
+        Bake(text, slotRT[FlowSlot]);
+        Reassign(-2, FlowSlot, FlowSlot * textShare, (FlowSlot + 1) * textShare, Center(FlowSlot), 0f, 0.04f, 0.5f, 0f);
+        flowRoutine = StartCoroutine(FlowOut(seconds));
+    }
+
+    const int FlowSlot = 1;
+    Coroutine flowRoutine;
+
+    IEnumerator FlowOut(float seconds)
+    {
+        yield return Wait(seconds);
+        Reassign(FlowSlot, -1, 0f, 1.01f, Center(FlowSlot), 0, 0, 0, 1.0f);
+        flowRoutine = null;
     }
 
     float videoSeconds;

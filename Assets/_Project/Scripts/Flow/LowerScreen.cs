@@ -1,11 +1,18 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace ADHD.Flow
 {
-    /// 아래 화면(1인칭 영상 자리). 지금은 콘티의 시작 프레임 → 끝 프레임을 교차 페이드로 보여 준다.
-    /// 영상이 나오면 PlayCut 안만 VideoPlayer로 바꾸면 된다 (FlowRunner는 그대로).
+    /// 아래 화면(1인칭 영상 자리). Art/Video/play/{컷}.mp4 가 있으면 그 영상을 틀고,
+    /// 없으면 콘티의 시작 프레임 → 끝 프레임을 교차 페이드로 보여 준다.
+    /// 그림과 영상 위에는 후처리(ADHD/LowerLook: 흑백 톤 또는 픽셀화)를 얹는다. 영상에 굽지 않으므로 실행 중에 바꿀 수 있다.
     public class LowerScreen : MonoBehaviour
     {
         [Header("화면 (16:9 영역)")]
@@ -20,58 +27,473 @@ namespace ADHD.Flow
         [Tooltip("움직임 느낌을 주는 느린 확대 (1 = 끔)")]
         [SerializeField] float pushIn = 1.03f;
 
+        [Header("컷 이음새")]
+        [Tooltip("컷이 바뀔 때 앞 화면을 몇 프레임 겹쳐 넘길지 (24fps 기준, 0 = 끔 = 딱 끊어 붙임). 영상의 마지막 프레임과 다음 컷의 첫 그림이 조금 달라 튀어 보이는 것을 줄인다. F12로 켜고 끔")]
+        [Range(0, 12)] [SerializeField] int crossFrames = 5;
+
         [Header("생각 모드")]
-        [Range(0f, 1f)] [SerializeField] float dimAlpha = 0.55f;
+        [Range(0f, 1f)] [SerializeField] float dimAlpha = 0.3f;   // 12/7: 0.55 → 0.3 (흑백 톤의 대비가 너무 죽지 않게)
         [SerializeField] float dimFadeSeconds = 0.6f;
+
+        [Header("친구 전화 화면")]
+        [Tooltip("이 컷이 나오는 동안 그림 속 폰 화면(비어 있음) 위에 통화 화면을 그린다. 수신 화면으로 시작해 그 컷의 대사 자막이 뜰 때 통화 중으로 바뀐다")]
+        [SerializeField] string callCut = "K0-1";
+        [SerializeField] string callName = "민수";
+        [Tooltip("폰 화면 왼쪽 위의 시계. 매장 시계가 16:02인 순간")]
+        [SerializeField] string callClock = "4:02";
+        [Tooltip("그림 안에서 폰 화면이 있는 자리 (왼쪽 아래 0,0 · 오른쪽 위 1,1 기준의 x, y, 너비, 높이). 꾸민 그림 M46_K0-1 기준")]
+        [SerializeField] Rect callScreen = new Rect(0.4067f, 0.2582f, 0.1866f, 0.6377f);
+
+        [Header("후처리: 흑백 톤 (위 화면과 맞추기)")]
+        [SerializeField] Shader lookShader;
+        [Tooltip("F5로 흑백 톤 → 픽셀화 → 끔(원본) 순서로 바꿈")]
+        [SerializeField] LookMode lookMode = LookMode.Mono;
+        [Range(0.5f, 2.5f)] [SerializeField] float contrast = 1.3f;   // v07 한 프레임으로 맞춤: 대비 1.3 · 밝기 1.1이면 평균 밝기 0.51 (코믹 시안 그림 0.49)
+        [Range(0.3f, 1.5f)] [SerializeField] float brightness = 1.1f;
+        [Tooltip("밝기를 몇 단계로 끊는지 (3~4가 만화 풍)")]
+        [Range(2, 8)] [SerializeField] int toneSteps = 4;
+        [Tooltip("단계 경계의 알갱이")]
+        [Range(0f, 0.4f)] [SerializeField] float grain = 0.12f;
+        [Tooltip("윤곽의 잉크 선")]
+        [Range(0f, 1f)] [SerializeField] float line = 1f;
+        [Tooltip("잉크 선의 굵기")]
+        [Range(0.5f, 4f)] [SerializeField] float lineWidth = 1.6f;
+        [Tooltip("따뜻한 색(주황 · 살구)을 얼마나 남길지. 0 = 완전 흑백")]
+        [Range(0f, 1f)] [SerializeField] float accent = 0f;
+
+        [Header("후처리: 픽셀화 (비교용)")]
+        [Tooltip("가로 칸 수 (세로는 화면 비율대로)")]
+        [Range(120, 480)] [SerializeField] int pixelCols = 320;
+        [Tooltip("밝기를 몇 단계로 끊는지")]
+        [Range(3, 12)] [SerializeField] int pixelSteps = 5;
+        [Tooltip("색을 몇 단계로 끊는지. 2 = 색 수가 적음(분홍 · 초록이 흐려짐), 3 = 기본, 4 = 원래 색에 가까움. S1-1 한 프레임에서 밝기 5단계일 때 2 → 31색, 3 → 54색")]
+        [Range(2, 4)] [SerializeField] int pixelChroma = 3;
+        [Tooltip("칸 사이 색이 크게 다른 곳에 어두운 선")]
+        [SerializeField] bool pixelLine = false;
+
+        [Tooltip("개발용 키: F5 방식 바꾸기 (흑백 톤 → 픽셀화 → 끔), F10 생각 중 어둡게, F6 시험 영상 반복, F12 컷 이음새 겹치기.\n흑백 톤일 때: F1·F2 대비, F3·F4 밝기, F7·F8 알갱이, F9 톤 단계, F11 선 굵기.\n픽셀화일 때: F1·F2 칸 수, F3·F4 밝기 단계, F7·F8 색 단계, F11 윤곽선")]
+        [SerializeField] bool lookKeys = true;
 
         [Header("개발용")]
         [SerializeField] bool showCutLabel = true;
+        [Tooltip("시험: 컷 그림 대신 이 영상을 계속 반복해서 보여 준다 (저장소 기준 경로). F6으로 켜고 끔")]
+        [SerializeField] string testVideo = "Art/Video/play/S1-1.mp4";
+        [SerializeField] bool testVideoLoop = false;
 
-        RawImage imgStart, imgEnd;
-        Image dim;
+        enum LookMode { Off = 0, Mono = 1, Pixel = 2 }   // 셰이더의 _Mode 값과 같다
+
+        RawImage imgStart, imgEnd, imgFade;   // imgFade = 컷이 바뀔 때 잠깐 위에 남는 앞 화면
+        RenderTexture fadeTex;                // 앞 화면이 영상일 때 그 마지막 모습을 옮겨 둔 것
+        bool fading;
+        Image dim, curtain;
+        CanvasGroup diary;
+        Text diaryText, diaryQuestion;
+        Coroutine curtainRoutine;
         Text landed, label;
         RectTransform landRect;
-        float dimTarget;
+        bool dimOn;
+        Material look;
+        VideoPlayer video;
+        RenderTexture videoTex;
+        string videoCut;     // 지금 화면에 남아 있는 영상의 컷 (같은 컷에서 멈출 때 마지막 프레임을 그대로 둠)
+        string labelText = "";
+        bool loopShown;      // 시험 영상 반복이 화면에 떠 있는지
+        Coroutine loopRoutine;
+
+        // 대사 자막 (flow.json의 lines)
+        JObject lines;
+        readonly List<Coroutine> lineWaits = new();
+        CanvasGroup subtitle;
+        Text subWho, subText;
+        Coroutine subRoutine;
+
+        // 친구 전화 화면
+        RectTransform callRoot;
+        CanvasGroup callGroup;
+        Text callStatus;                       // 이름 위의 작은 글: 수신 때 "휴대전화", 통화 중에는 흐른 시간
+        Image callBack, callGreen;
+        readonly List<Image> callRed = new();
+        GameObject callRing, callTalk;         // 수신 때의 버튼들 / 통화 중의 버튼들
+        Sprite circle, gradColor, gradMono;
+        Font iconFont;
+        readonly List<Object> owned = new();   // 코드로 만든 텍스처 · 스프라이트 (끝날 때 지움)
+        bool callOn, callTalking;
+        float callTalkStart;
+        int callShownSecond = -2;
 
         /// 떨어진 생각이 내려앉는 자리 (위쪽 1/4). ThoughtScreen이 떨어뜨릴 목표로 씀
         public RectTransform LandTarget => landRect;
         public float Speed { get; set; } = 1f;
         public bool SkipRequested { get; set; }
+        /// 지금 컷을 그 자리에서 끊는다 (앞 컷으로 돌아갈 때). 넘기기와 달리 영상을 끝까지 보내지 않음
+        public bool StopRequested { get; set; }
+        /// 컷 이름표 뒤에 붙는 글 (다시 보는 중 표시)
+        public string Note { get; set; } = "";
 
         void Awake()
         {
             if (frame == null) frame = (RectTransform)transform;
             UiKit.Fill("Back", frame, new Color32(11, 13, 20, 255));
-            imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End");
+            if (lookShader == null) lookShader = Shader.Find("ADHD/LowerLook");
+            if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
+            imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End"); imgFade = MakeRaw("Fade");
+            BuildCall();
+            video = gameObject.AddComponent<VideoPlayer>();
+            video.playOnAwake = false; video.isLooping = false; video.waitForFirstFrame = true; video.skipOnDrop = true;
+            video.audioOutputMode = VideoAudioOutputMode.None; video.renderMode = VideoRenderMode.RenderTexture;
             dim = UiKit.Fill("Dim", frame, new Color(0.02f, 0.03f, 0.06f, 0f));
+            // 일기장 (끝 장면). 지금은 자리 표시: 어두운 책상 위 종이 한 장. 일기장 그림이 나오면 배경을 그 그림으로 바꾼다
+            var desk = UiKit.Fill("Diary", frame, new Color32(24, 20, 18, 255));
+            diary = desk.gameObject.AddComponent<CanvasGroup>(); diary.alpha = 0; diary.blocksRaycasts = false;
+            var page = UiKit.Rect("Page", desk.transform, new Vector2(0.2f, 0.17f), new Vector2(0.8f, 0.96f));
+            page.gameObject.AddComponent<Image>().color = new Color32(238, 230, 212, 255);
+            page.localRotation = Quaternion.Euler(0, 0, -1.5f);
+            diaryText = UiKit.Label("DiaryText", UiKit.Rect("TextBox", page, new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f)), 40, TextAnchor.UpperLeft, new Color32(40, 36, 46, 255));
+            diaryText.lineSpacing = 1.5f; diaryText.supportRichText = true;
+            // 일기 아래, 책상 위에 뜨는 질문 한 줄 (일기가 다 적힌 뒤)
+            diaryQuestion = UiKit.Label("DiaryQuestion", UiKit.Rect("QuestionBox", desk.transform, new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.14f)), 38, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
+            curtain = UiKit.Fill("Curtain", frame, new Color(0, 0, 0, 0f));
             landRect = UiKit.Rect("Land", frame, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.98f));
             landed = UiKit.Label("LandText", landRect, 44, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
+            BuildSubtitle();
             label = UiKit.Label("CutLabel", UiKit.Rect("CutLabelBox", frame, new Vector2(0.01f, 0.01f), new Vector2(0.6f, 0.07f)),
                                 22, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.6f));
+        }
+
+        /// 대사 자막: 아래쪽 가운데, 말하는 사람은 작게 · 대사는 크게, 글 길이에 맞는 어두운 바탕. 후처리가 걸리지 않는 보통 UI (착지 문장은 위쪽이라 안 겹침)
+        void BuildSubtitle()
+        {
+            var box = UiKit.Rect("Subtitle", frame, new Vector2(0.5f, 0.045f), new Vector2(0.5f, 0.045f));   // 두 줄 대사여도 전화 컷의 폰 아래에 들어가는 높이
+            box.pivot = new Vector2(0.5f, 0f);
+            var back = box.gameObject.AddComponent<Image>(); back.color = new Color(0.03f, 0.04f, 0.06f, 0.78f); back.raycastTarget = false;
+            var lay = box.gameObject.AddComponent<VerticalLayoutGroup>();
+            lay.padding = new RectOffset(44, 44, 14, 20); lay.spacing = 2; lay.childAlignment = TextAnchor.MiddleCenter;
+            lay.childControlWidth = lay.childControlHeight = true; lay.childForceExpandWidth = lay.childForceExpandHeight = false;
+            var fit = box.gameObject.AddComponent<ContentSizeFitter>();
+            fit.horizontalFit = fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            subWho = UiKit.Label("Who", box, 28, TextAnchor.MiddleCenter, new Color(1f, 0.82f, 0.55f, 1f));
+            subText = UiKit.Label("Text", box, 48, TextAnchor.MiddleCenter, new Color(1f, 0.97f, 0.9f, 1f));
+            subWho.horizontalOverflow = subText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            subtitle = box.gameObject.AddComponent<CanvasGroup>(); subtitle.alpha = 0; subtitle.blocksRaycasts = false;
+        }
+
+        /// 친구 전화 화면 (12/7 사용자 레퍼런스: 폰의 기본 통화 화면 구성). 그림 속 폰 화면 자리에 맞춘 판 위에 시계 · 작은 글(휴대전화 → 통화 시간) · 큰 이름,
+        /// 수신 때는 메시지 · 음성 사서함과 거절 · 응답, 통화 중에는 버튼 여섯 개. 그림이 천천히 커질 때 같이 커지도록 화면 크기의 틀 안에 둔다.
+        /// 아이콘은 윈도우 기본 아이콘 글꼴(Segoe MDL2 Assets)의 글자. 그 글꼴이 없는 PC에서는 동그라미만 보인다
+        void BuildCall()
+        {
+            callRoot = UiKit.Rect("Call", frame, Vector2.zero, Vector2.one);
+            callGroup = callRoot.gameObject.AddComponent<CanvasGroup>(); callGroup.alpha = 0; callGroup.blocksRaycasts = false;
+            var phone = UiKit.Rect("Phone", callRoot, callScreen.min, callScreen.max);
+            callBack = phone.gameObject.AddComponent<Image>(); callBack.raycastTarget = false;
+            gradColor = Gradient(new Color32(112, 68, 110, 255), new Color32(38, 38, 50, 255));
+            gradMono = Gradient(new Color32(92, 92, 96, 255), new Color32(30, 30, 34, 255));
+            iconFont = Font.CreateDynamicFontFromOSFont("Segoe MDL2 Assets", 32);
+            var white = new Color32(245, 245, 248, 255); var soft = new Color(1f, 1f, 1f, 0.62f);
+
+            CallText("Clock", phone, 0.968f, 15, white, 0.165f).text = callClock;
+            for (int i = 0; i < 4; i++) Bar("Signal" + i, phone, 0.735f + i * 0.02f, 0.9625f, 0.013f, 0.004f + i * 0.003f, white);
+            Bar("Battery", phone, 0.845f, 0.9625f, 0.07f, 0.012f, white);
+            callStatus = CallText("Status", phone, 0.869f, 17, soft);
+            var name = CallText("Name", phone, 0.822f, 30, white); name.text = callName; name.fontStyle = FontStyle.Bold;
+
+            callRing = UiKit.Rect("Ring", phone, Vector2.zero, Vector2.one).gameObject;
+            Button(callRing.transform, 0.2f, 0.286f, false, 0xE8BD, "메시지 보내기");
+            Button(callRing.transform, 0.8f, 0.286f, false, 0xE77C, "음성 사서함");
+            callRed.Add(Button(callRing.transform, 0.2f, 0.134f, true, 0xE717, "거절", 135f));
+            callGreen = Button(callRing.transform, 0.8f, 0.134f, true, 0xE717, "응답");
+
+            callTalk = UiKit.Rect("Talk", phone, Vector2.zero, Vector2.one).gameObject;
+            Button(callTalk.transform, 0.2f, 0.281f, true, 0xE767, "스피커");
+            Button(callTalk.transform, 0.5f, 0.281f, true, 0xE714, "영상 통화");
+            Button(callTalk.transform, 0.8f, 0.281f, true, 0xEC54, "소리 끔");
+            Button(callTalk.transform, 0.2f, 0.134f, true, 0xE712, "더 보기");
+            callRed.Add(Button(callTalk.transform, 0.5f, 0.134f, true, 0xE717, "종료", 135f));
+            Button(callTalk.transform, 0.8f, 0.134f, true, 0xE75F, "키패드");
+            callTalk.SetActive(false);
+        }
+
+        /// 폰 화면의 동그란 버튼: 반투명 동그라미 + 아이콘 글자 + 아래 이름. big = 큰 버튼(거절 · 응답 · 통화 중 여섯 개), turn = 아이콘을 돌리는 각도
+        Image Button(Transform parent, float x, float y, bool big, int icon, string caption, float turn = 0f)
+        {
+            float width = big ? 0.197f : 0.111f;
+            float phonePx = (frame.rect.width > 1f ? frame.rect.width : 1920f) * callScreen.width;      // 폰 화면의 너비 (캔버스 단위)
+            var dot = Dot(caption, parent, x, y, width); dot.color = new Color(1f, 1f, 1f, 0.16f);
+            var glyph = UiKit.Label("Icon", dot.transform, Mathf.RoundToInt(phonePx * width * 0.46f), TextAnchor.MiddleCenter, Color.white);
+            glyph.font = iconFont; glyph.text = ((char)icon).ToString();
+            glyph.horizontalOverflow = HorizontalWrapMode.Overflow;
+            glyph.rectTransform.localRotation = Quaternion.Euler(0, 0, -turn);
+            CallText(caption + "Label", parent, y - (big ? 0.0625f : 0.0435f), 12, Color.white, x).text = caption;
+            return dot;
+        }
+
+        /// 폰 화면 안의 작은 네모 (신호 막대 · 배터리). x, y = 왼쪽 아래 자리, w, h = 폰 화면에 대한 비율
+        void Bar(string n, Transform parent, float x, float y, float w, float h, Color c)
+        {
+            var img = UiKit.Rect(n, parent, new Vector2(x, y), new Vector2(x + w, y + h)).gameObject.AddComponent<Image>();
+            img.color = c; img.raycastTarget = false;
+        }
+
+        /// 위에서 아래로 색이 바뀌는 바탕
+        Sprite Gradient(Color top, Color bottom)
+        {
+            const int n = 256;
+            var tex = new Texture2D(1, n, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
+            for (int j = 0; j < n; j++) tex.SetPixel(0, j, Color.Lerp(bottom, top, Mathf.SmoothStep(0f, 1f, j / (n - 1f))));
+            tex.Apply();
+            var sp = Sprite.Create(tex, new Rect(0, 0, 1, n), new Vector2(0.5f, 0.5f)); sp.hideFlags = HideFlags.HideAndDontSave;
+            owned.Add(tex); owned.Add(sp);
+            return sp;
+        }
+
+        /// 폰 화면 안의 동그라미 (x, y = 가운데 자리, width = 폰 화면 너비에 대한 비율)
+        Image Dot(string n, Transform parent, float x, float y, float width)
+        {
+            if (circle == null)
+            {
+                const int size = 128;
+                var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave };
+                var px = new Color32[size * size];
+                for (int j = 0; j < size; j++)
+                    for (int i = 0; i < size; i++)
+                    {
+                        float d = Vector2.Distance(new Vector2(i + 0.5f, j + 0.5f), new Vector2(size / 2f, size / 2f));
+                        px[j * size + i] = new Color32(255, 255, 255, (byte)(255 * Mathf.Clamp01(size / 2f - d)));
+                    }
+                tex.SetPixels32(px); tex.Apply();
+                circle = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+                circle.hideFlags = HideFlags.HideAndDontSave;
+                owned.Add(tex); owned.Add(circle);
+            }
+            var rt = UiKit.Rect(n, parent, new Vector2(x - width / 2f, y), new Vector2(x + width / 2f, y));
+            var fit = rt.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight; fit.aspectRatio = 1f;
+            var img = rt.gameObject.AddComponent<Image>(); img.sprite = circle; img.raycastTarget = false;
+            return img;
+        }
+
+        /// 폰 화면 안의 글 한 줄 (y = 세로 자리, x = 가운데 자리)
+        Text CallText(string n, Transform parent, float y, int size, Color c, float x = 0.5f)
+        {
+            var t = UiKit.Label(n, UiKit.Rect(n + "Box", parent, new Vector2(x - 0.5f, y), new Vector2(x + 0.5f, y)), size, TextAnchor.MiddleCenter, c);
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+            return t;
+        }
+
+        void SetCall(bool on)
+        {
+            if (on) { callTalking = false; callShownSecond = -2; }      // 전화 컷이 시작될 때마다 수신 화면부터
+            callOn = on;
+        }
+
+        void UpdateCall()
+        {
+            float rate = crossFrames > 0 ? Time.deltaTime * Mathf.Max(0.05f, Speed) * 24f / crossFrames : 1f;   // 컷 이음새와 같은 빠르기로 나타나고 사라짐
+            callGroup.alpha = Mathf.MoveTowards(callGroup.alpha, callOn ? 1f : 0f, rate);
+            if (callGroup.alpha <= 0f) return;
+            callRoot.localScale = imgStart.rectTransform.localScale;
+            bool ring = !callTalking;
+            if (callRing.activeSelf != ring) { callRing.SetActive(ring); callTalk.SetActive(!ring); }
+            bool mono = lookMode == LookMode.Mono;      // 흑백 톤일 때는 바탕과 버튼도 색 없이
+            callBack.sprite = mono ? gradMono : gradColor;
+            callGreen.color = mono ? new Color32(226, 228, 234, 255) : new Color32(62, 140, 66, 255);
+            var icon = callGreen.GetComponentInChildren<Text>(); icon.color = mono ? new Color32(30, 30, 34, 255) : Color.white;
+            foreach (var r in callRed) r.color = mono ? new Color32(120, 122, 130, 255) : new Color32(192, 44, 34, 255);
+            int sec = ring ? -1 : Mathf.FloorToInt(Time.time - callTalkStart);
+            if (sec == callShownSecond && callStatus.text != "") return;
+            callShownSecond = sec;
+            callStatus.text = ring ? "휴대전화" : $"{sec / 60:00}:{sec % 60:00}";
+        }
+
+        /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
+        public void SetLines(JObject table) => lines = table;
+
+        void StartLines(string cutId)
+        {
+            StopLineWaits();
+            if (lines == null || lines[cutId] is not JArray list) return;
+            float dur = CutSeconds(cutId);
+            foreach (var l in list.OfType<JObject>()) lineWaits.Add(StartCoroutine(LineAt(l, dur)));
+        }
+
+        void StopLineWaits()
+        {
+            foreach (var w in lineWaits) if (w != null) StopCoroutine(w);
+            lineWaits.Clear();
+        }
+
+        IEnumerator LineAt(JObject l, float cutSeconds)
+        {
+            yield return new WaitForSeconds(cutSeconds * (float)l["at"]);
+            Subtitle((string)l["who"], (string)l["text"], (float)l["sec"] / Mathf.Max(1f, Speed));
+        }
+
+        /// 자막 한 번: 0.2초에 걸쳐 나타나 seconds 동안 떠 있다가 사라진다. 떠 있는 중에 새 자막이 오면 바꿔 끼운다. " / "는 줄 바꿈
+        public void Subtitle(string who, string text, float seconds)
+        {
+            if (subRoutine != null) StopCoroutine(subRoutine);
+            subWho.text = who ?? ""; subWho.gameObject.SetActive(!string.IsNullOrEmpty(who));
+            subText.text = (text ?? "").Replace(" / ", "\n");
+            if (callOn && !callTalking) { callTalking = true; callTalkStart = Time.time; }   // 전화 컷: 상대 목소리가 들리면 받은 것
+            subRoutine = StartCoroutine(ShowSubtitle(seconds));
+        }
+
+        IEnumerator ShowSubtitle(float seconds)
+        {
+            while (subtitle.alpha < 1f) { subtitle.alpha = Mathf.MoveTowards(subtitle.alpha, 1f, Time.deltaTime / 0.2f); yield return null; }
+            yield return new WaitForSeconds(seconds);
+            while (subtitle.alpha > 0f) { subtitle.alpha = Mathf.MoveTowards(subtitle.alpha, 0f, Time.deltaTime / 0.2f); yield return null; }
+            subRoutine = null;
+        }
+
+        void ClearSubtitle()
+        {
+            StopLineWaits();
+            if (subRoutine != null) { StopCoroutine(subRoutine); subRoutine = null; }
+            subtitle.alpha = 0;
+        }
+
+        /// 일기 다섯 문장: 첫 줄 · 마트 결과 · 탄 고기 · 엔딩 · 마지막 줄. 엔딩 문장은 diary.ending_alt[엔딩][마트 결과의 extra]가 있으면 그것 (예: E5 × 맥주)
+        public static string[] DiaryLines(JObject diary, string martResult, string extra, string endingId)
+        {
+            string ending = extra != null && diary["ending_alt"]?[endingId] is JObject alt && alt[extra] != null ? (string)alt[extra] : (string)diary["ending"][endingId];
+            return new[] { (string)diary["first"], (string)diary["mart"][martResult], (string)diary["burnt"], ending, (string)diary["last"] };
         }
 
         RawImage MakeRaw(string n)
         {
             var rt = UiKit.Rect(n, frame, Vector2.zero, Vector2.one);
             var r = rt.gameObject.AddComponent<RawImage>(); r.raycastTarget = false; r.color = new Color(1, 1, 1, 0);
+            r.material = look;
             return r;
         }
 
         void Update()
         {
             var c = dim.color;
-            c.a = Mathf.MoveTowards(c.a, dimTarget, Time.deltaTime / Mathf.Max(0.01f, dimFadeSeconds) * dimAlpha);
+            c.a = Mathf.MoveTowards(c.a, dimOn ? dimAlpha : 0f, Time.deltaTime / Mathf.Max(0.01f, dimFadeSeconds) * Mathf.Max(0.1f, dimAlpha));
             dim.color = c;
+            if (fading)
+            {
+                var f = imgFade.color;
+                f.a = crossFrames <= 0 ? 0f : Mathf.MoveTowards(f.a, 0f, Time.deltaTime * Mathf.Max(0.05f, Speed) * 24f / crossFrames);
+                imgFade.color = f;
+                if (f.a <= 0f) { fading = false; imgFade.texture = null; }
+            }
+            UpdateCall();
+            UpdateLook();
         }
 
-        public void SetDim(bool on) => dimTarget = on ? dimAlpha : 0f;
+        void UpdateLook()
+        {
+            if (look == null) return;
+            var k = Keyboard.current;
+            if (lookKeys && k != null)
+            {
+                if (k.f5Key.wasPressedThisFrame) lookMode = lookMode == LookMode.Mono ? LookMode.Pixel : lookMode == LookMode.Pixel ? LookMode.Off : LookMode.Mono;
+                if (k.f6Key.wasPressedThisFrame) SetTestLoop(!testVideoLoop);
+                if (k.f12Key.wasPressedThisFrame) crossFrames = crossFrames > 0 ? 0 : 5;
+                if (k.f10Key.wasPressedThisFrame) dimAlpha = dimAlpha > 0.4f ? 0.3f : dimAlpha > 0.2f ? 0.15f : dimAlpha > 0.05f ? 0f : 0.55f;
+                if (lookMode == LookMode.Mono)
+                {
+                    if (k.f1Key.wasPressedThisFrame) contrast = Mathf.Max(0.5f, contrast - 0.05f);
+                    if (k.f2Key.wasPressedThisFrame) contrast = Mathf.Min(2.5f, contrast + 0.05f);
+                    if (k.f3Key.wasPressedThisFrame) brightness = Mathf.Max(0.3f, brightness - 0.05f);
+                    if (k.f4Key.wasPressedThisFrame) brightness = Mathf.Min(1.5f, brightness + 0.05f);
+                    if (k.f7Key.wasPressedThisFrame) grain = Mathf.Max(0f, grain - 0.02f);
+                    if (k.f8Key.wasPressedThisFrame) grain = Mathf.Min(0.4f, grain + 0.02f);
+                    if (k.f9Key.wasPressedThisFrame) toneSteps = toneSteps >= 6 ? 3 : toneSteps + 1;
+                    if (k.f11Key.wasPressedThisFrame) lineWidth = lineWidth >= 3f ? 0.8f : lineWidth + 0.4f;
+                }
+                else if (lookMode == LookMode.Pixel)
+                {
+                    if (k.f1Key.wasPressedThisFrame) pixelCols = Mathf.Max(120, pixelCols - 40);
+                    if (k.f2Key.wasPressedThisFrame) pixelCols = Mathf.Min(480, pixelCols + 40);
+                    if (k.f3Key.wasPressedThisFrame) pixelSteps = Mathf.Max(3, pixelSteps - 1);
+                    if (k.f4Key.wasPressedThisFrame) pixelSteps = Mathf.Min(12, pixelSteps + 1);
+                    if (k.f7Key.wasPressedThisFrame) pixelChroma = Mathf.Max(2, pixelChroma - 1);
+                    if (k.f8Key.wasPressedThisFrame) pixelChroma = Mathf.Min(4, pixelChroma + 1);
+                    if (k.f11Key.wasPressedThisFrame) pixelLine = !pixelLine;
+                }
+            }
+            look.SetFloat("_Mode", (float)lookMode);
+            look.SetFloat("_Contrast", contrast); look.SetFloat("_Brightness", brightness);
+            look.SetFloat("_Steps", toneSteps); look.SetFloat("_Grain", grain); look.SetFloat("_Line", line); look.SetFloat("_LineWidth", lineWidth); look.SetFloat("_Accent", accent);
+            look.SetFloat("_PixelCols", pixelCols); look.SetFloat("_PixelSteps", pixelSteps); look.SetFloat("_PixelChroma", pixelChroma); look.SetFloat("_PixelLine", pixelLine ? 1f : 0f);
+            if (testVideoLoop && !loopShown && loopRoutine == null) loopRoutine = StartCoroutine(StartLoop());
+            if (!showCutLabel) return;
+            string values = lookMode == LookMode.Mono ? $"흑백 톤 (F5) · 대비 {contrast:0.00} (F1·F2) · 밝기 {brightness:0.00} (F3·F4) · 알갱이 {grain:0.00} (F7·F8) · 톤 {toneSteps}단계 (F9) · 생각 중 어둡게 {dimAlpha:0.00} (F10) · 선 굵기 {lineWidth:0.0} (F11)"
+                : lookMode == LookMode.Pixel ? $"픽셀화 (F5) · 가로 {pixelCols}칸 (F1·F2) · 밝기 {pixelSteps}단계 (F3·F4) · 색 {pixelChroma}단계 (F7·F8) · 윤곽선 {(pixelLine ? "켬" : "끔")} (F11) · 생각 중 어둡게 {dimAlpha:0.00} (F10)"
+                : "후처리 끔 = 원본 (F5)";
+            label.text = $"{labelText}{Note}{(loopShown ? "  [시험 영상 반복, F6으로 끔]" : "")}   {values} · 이음새 {(crossFrames > 0 ? crossFrames + "프레임" : "끔")} (F12)";
+        }
+
+        void OnDestroy()
+        {
+            if (look != null) Destroy(look);
+            if (videoTex != null) { video.targetTexture = null; videoTex.Release(); Destroy(videoTex); }
+            if (fadeTex != null) { fadeTex.Release(); Destroy(fadeTex); }
+            foreach (var o in owned) if (o != null) Destroy(o);
+        }
+
+        /// 컷 이음새 1: 지금 화면을 맨 위에 그대로 붙잡아 둔다 (그 아래에서 다음 컷을 준비하는 동안 화면이 안 바뀜)
+        void KeepScreen()
+        {
+            if (crossFrames <= 0 || imgStart.texture == null || imgStart.color.a < 0.5f) return;
+            if (imgFade.color.a >= 1f && !fading) return;      // 이미 붙잡아 둔 화면이 있음 (영상 열기에 실패해 콘티 그림으로 넘어온 경우)
+            Texture shown = imgStart.texture;
+            if (shown == videoTex)      // 영상 텍스처는 다음 영상이 덮어쓰므로 옮겨 둠
+            {
+                if (fadeTex == null || fadeTex.width != videoTex.width || fadeTex.height != videoTex.height)
+                {
+                    if (fadeTex != null) { fadeTex.Release(); Destroy(fadeTex); }
+                    fadeTex = new RenderTexture(videoTex.width, videoTex.height, 0) { name = "LowerFade" };
+                }
+                Graphics.Blit(videoTex, fadeTex);
+                shown = fadeTex;
+            }
+            imgFade.texture = shown; imgFade.color = Color.white; fading = false;
+            imgFade.rectTransform.localScale = imgStart.rectTransform.localScale;
+        }
+
+        /// 컷 이음새 2: 붙잡아 둔 앞 화면을 crossFrames 프레임에 걸쳐 걷어 낸다 (다음 컷이 화면에 붙은 뒤에 부름)
+        void ReleaseScreen() { if (imgFade.color.a > 0f) fading = true; }
+
+        static string VideoPath(string cutId) => Path.Combine(ContiLibrary.RepoRoot, "Art", "Video", "play", cutId + ".mp4");
+
+        public void SetDim(bool on) => dimOn = on;
+
+        /// 막: 전시의 맨 처음에는 아래 화면이 꺼져 있다가(검정), 첫 생각을 고르면 천천히 열린다
+        public void Curtain(bool closed, float seconds)
+        {
+            if (curtainRoutine != null) StopCoroutine(curtainRoutine);
+            curtainRoutine = StartCoroutine(FadeCurtain(closed ? 1f : 0f, seconds));
+        }
+
+        IEnumerator FadeCurtain(float to, float sec)
+        {
+            float from = curtain.color.a;
+            for (float t = 0; t < sec; t += Time.deltaTime)
+            {
+                curtain.color = new Color(0, 0, 0, Mathf.SmoothStep(from, to, t / sec)); yield return null;
+            }
+            curtain.color = new Color(0, 0, 0, to);
+            curtainRoutine = null;
+        }
 
         /// 컷의 끝 프레임에서 멈춘 화면 (허브, 꼬리 생각 고르기)
         public void Hold(string cutId)
         {
-            imgStart.texture = ContiLibrary.Frame(cutId, true); imgStart.color = Color.white;
+            SetCall(false);
+            if (loopShown) { SetLabel(cutId, "멈춤"); return; }
+            if (videoCut == cutId) { SetLabel(cutId, "멈춤 (영상 끝)"); return; }
+            videoCut = null;
+            var still = ContiLibrary.Frame(cutId, true);
+            bool same = imgStart.texture == still && imgStart.color.a > 0.5f;   // 방금 끝난 컷의 끝 그림 그대로면 겹칠 것이 없음
+            if (!same) KeepScreen();
+            imgStart.texture = still; imgStart.color = Color.white;
             imgEnd.color = new Color(1, 1, 1, 0);
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one * pushIn;
+            if (!same) ReleaseScreen();
             SetLabel(cutId, "멈춤");
         }
 
@@ -84,16 +506,37 @@ namespace ADHD.Flow
 
         public IEnumerator PlayCut(string cutId)
         {
+            StartLines(cutId);      // 이 컷의 대사 자막 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
             var info = ContiLibrary.Info(cutId);
             float dur = (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
+            if (loopShown)      // 시험 영상이 도는 동안: 그림은 바꾸지 않고 컷 길이만큼만 기다림 (흐름은 그대로 진행)
+            {
+                SetLabel(cutId, info.title != "" ? info.title : info.note);
+                SkipRequested = StopRequested = false;
+                for (float t = 0; t < dur && !SkipRequested && !StopRequested && loopShown; t += Time.deltaTime) yield return null;
+                if (SkipRequested || StopRequested) ClearSubtitle();
+                SkipRequested = StopRequested = false;
+                yield break;
+            }
+            if (File.Exists(VideoPath(cutId)))
+            {
+                bool played = false;
+                yield return PlayVideo(cutId, info, ok => played = ok);
+                if (played) yield break;
+            }
+            videoCut = null;
+            KeepScreen();
             imgStart.texture = ContiLibrary.Frame(cutId, false);
             imgEnd.texture = ContiLibrary.Frame(cutId, true);
             imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
+            imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
+            SetCall(cutId == callCut);
+            ReleaseScreen();
             SetLabel(cutId, info.title != "" ? info.title : info.note);
-            SkipRequested = false;
+            SkipRequested = StopRequested = false;
             for (float t = 0; t < dur; t += Time.deltaTime)
             {
-                if (SkipRequested) break;
+                if (SkipRequested || StopRequested) { ClearSubtitle(); break; }      // 넘긴 컷의 대사는 지움 (아직 안 뜬 것도)
                 float u = t / dur;
                 float a = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(holdStart, 1f - holdEnd, u));
                 imgEnd.color = new Color(1, 1, 1, a);
@@ -101,9 +544,97 @@ namespace ADHD.Flow
                 imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one * s;
                 yield return null;
             }
-            SkipRequested = false;
+            SkipRequested = StopRequested = false;
             // 끝 프레임으로 고정 (다음 컷의 시작이나 멈춤 화면과 이어짐)
             imgStart.texture = imgEnd.texture; imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
+        }
+
+        /// 영상 파일을 열어 첫 프레임까지 준비한다 (화면에 붙이는 것은 부르는 쪽에서)
+        IEnumerator OpenVideo(string path, bool loop, System.Action<bool> done)
+        {
+            video.Stop();
+            video.source = VideoSource.Url; video.url = path; video.isLooping = loop;
+            string error = null;
+            VideoPlayer.ErrorEventHandler onError = (_, msg) => error = msg;
+            video.errorReceived += onError;
+            video.Prepare();
+            for (float t = 0; !video.isPrepared && error == null && t < 5f; t += Time.unscaledDeltaTime) yield return null;
+            if (video.isPrepared)
+            {
+                if (videoTex == null || videoTex.width != (int)video.width || videoTex.height != (int)video.height)
+                {
+                    if (videoTex != null) { video.targetTexture = null; videoTex.Release(); Destroy(videoTex); }
+                    videoTex = new RenderTexture((int)video.width, (int)video.height, 0) { name = "LowerVideo" };
+                }
+                video.targetTexture = videoTex;
+                video.playbackSpeed = 1f;
+                video.Play();
+                for (float t = 0; video.frame < 0 && error == null && t < 5f; t += Time.unscaledDeltaTime) yield return null;   // 첫 프레임이 그려진 뒤에 화면을 바꿈
+            }
+            video.errorReceived -= onError;
+            bool ok = video.isPrepared && error == null && video.frame >= 0;
+            if (!ok) Debug.LogWarning($"[Lower] 영상을 열지 못함: {path} {error}");
+            done(ok);
+        }
+
+        void ShowVideo()
+        {
+            imgStart.texture = videoTex; imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
+            imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
+        }
+
+        /// 영상 한 컷. 끝나면 마지막 프레임이 화면에 남는다. 준비에 실패하면 done(false) → 콘티 그림으로 대신 보여 줌
+        IEnumerator PlayVideo(string cutId, ContiLibrary.CutInfo info, System.Action<bool> done)
+        {
+            bool ok = false;
+            KeepScreen();      // 영상을 여는 동안에도 앞 화면이 그대로 보이게 (열기에 실패하면 콘티 그림 쪽에서 다시 잡음)
+            yield return OpenVideo(VideoPath(cutId), false, r => ok = r);
+            if (!ok) { done(false); yield break; }
+            bool ended = false;
+            VideoPlayer.EventHandler onEnd = _ => ended = true;
+            video.loopPointReached += onEnd;
+            ShowVideo();
+            SetCall(cutId == callCut);
+            ReleaseScreen();
+            videoCut = cutId;
+            SetLabel(cutId, "영상 · " + (info.title != "" ? info.title : info.note));
+            SkipRequested = StopRequested = false;
+            bool skipped = false;
+            while (!ended && !loopShown)
+            {
+                if (StopRequested) { ClearSubtitle(); videoCut = null; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
+                if (SkipRequested && !skipped)      // 한 번만 (넘기기 신호가 매 프레임 다시 들어와도 끝 프레임으로 가는 것을 방해하지 않게)
+                {
+                    video.Pause(); video.frame = (long)video.frameCount - 1; video.Play();   // 건너뛰어도 마지막 프레임에서 끝나게
+                    skipped = true;
+                    ClearSubtitle();
+                }
+                SkipRequested = false;
+                video.playbackSpeed = Mathf.Clamp(Speed, 0.1f, 8f);
+                yield return null;
+            }
+            if (!loopShown) video.Pause();
+            SkipRequested = StopRequested = false;
+            video.loopPointReached -= onEnd;
+            done(true);
+        }
+
+        /// 시험: 영상 하나를 계속 반복 (후처리와 위 화면을 함께 보며 맞추는 용도)
+        IEnumerator StartLoop()
+        {
+            string path = Path.Combine(ContiLibrary.RepoRoot, testVideo);
+            bool ok = false;
+            if (File.Exists(path)) yield return OpenVideo(path, true, r => ok = r);
+            else Debug.LogWarning($"[Lower] 시험 영상 없음: {path}");
+            if (ok && testVideoLoop) { ShowVideo(); imgFade.color = new Color(1, 1, 1, 0); fading = false; videoCut = null; loopShown = true; }
+            else testVideoLoop = false;
+            loopRoutine = null;
+        }
+
+        public void SetTestLoop(bool on)
+        {
+            testVideoLoop = on;
+            if (!on && loopShown) { loopShown = false; video.Stop(); imgStart.color = new Color(1, 1, 1, 0); }
         }
 
         public void Land(string text) { landed.text = text; StartCoroutine(FadeLand(1f, 0.25f)); }
@@ -119,13 +650,47 @@ namespace ADHD.Flow
             var e = landed.color; e.a = to; landed.color = e;
         }
 
-        public void Clear()
+        /// 끝 장면: 일기장이 나타나고 문장이 한 줄씩 적힌다 (lineSeconds = 한 줄에 걸리는 시간). question이 있으면 다 적힌 뒤 아래에 뜬다
+        public IEnumerator Diary(string[] lines, float lineSeconds, string question = null)
         {
-            imgStart.color = imgEnd.color = new Color(1, 1, 1, 0);
-            var c = landed.color; c.a = 0; landed.color = c;
-            label.text = "";
+            labelText = "일기장 (자리 표시)"; label.text = showCutLabel ? labelText : "";
+            ClearSubtitle(); SetCall(false);
+            diaryText.text = ""; diaryQuestion.text = question ?? "";
+            var qc = diaryQuestion.color; qc.a = 0; diaryQuestion.color = qc;
+            for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, lineSeconds * 0.6f)) { diary.alpha = t; yield return null; }
+            diary.alpha = 1;
+            var done = "";
+            foreach (var line in lines)
+            {
+                for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, lineSeconds))
+                {
+                    int n = Mathf.Clamp(Mathf.CeilToInt(line.Length * Mathf.Clamp01(t / 0.7f)), 0, line.Length);   // 앞 70% 동안 글자가 적히고 나머지는 쉼
+                    diaryText.text = done + line.Substring(0, n);
+                    yield return null;
+                }
+                done += line + "\n";
+                diaryText.text = done;
+            }
+            if (string.IsNullOrEmpty(question)) yield break;
+            yield return new WaitForSeconds(lineSeconds * 0.5f);
+            for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, lineSeconds * 0.6f)) { qc.a = t; diaryQuestion.color = qc; yield return null; }
+            qc.a = 1; diaryQuestion.color = qc;
         }
 
-        void SetLabel(string id, string note) => label.text = showCutLabel ? $"{id}  {note}" : "";
+        public void Clear()
+        {
+            diary.alpha = 0;
+            ClearSubtitle(); callOn = false; callGroup.alpha = 0;
+            if (!loopShown)
+            {
+                imgStart.color = imgEnd.color = imgFade.color = new Color(1, 1, 1, 0); fading = false;
+                if (video != null) video.Stop();
+            }
+            videoCut = null;
+            var c = landed.color; c.a = 0; landed.color = c;
+            labelText = ""; label.text = "";
+        }
+
+        void SetLabel(string id, string note) { labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : ""; }
     }
 }

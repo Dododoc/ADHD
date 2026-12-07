@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:09.013Z",
+  "sounds": [
+    {
+      "soundId": 131323,
+      "name": "Crushing aluminum can 2.wav",
+      "username": "nahmandub",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/nahmandub/sounds/131323/",
+      "fileName": "C-12_c3_131323_crushing_aluminum_can_2_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:09.009Z"
+    },
+    {
+      "soundId": 624489,
+      "name": "Tin can - small - handle - pick up - put down - metallic.wav",
+      "username": "ValentinPetiteau",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ValentinPetiteau/sounds/624489/",
+      "fileName": "C-12_c1_624489_tin_can_small_handle_pick_up_put_down_me.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:07.341Z"
+    },
+    {
+      "soundId": 842180,
+      "name": "Glass Clink Free",
+      "username": "AardsReal",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AardsReal/sounds/842180/",
+      "fileName": "C-12_c2_842180_glass_clink_free.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:08.140Z"
+    }
+  ]
+}

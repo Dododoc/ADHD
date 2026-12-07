@@ -4,11 +4,15 @@ BlenderMCP에서 exec(open(이 파일).read()) 뒤
   person(name, x, y, face_deg, sex="male", height=1.72, clothes=[...], hair="short02", pose="stand", colors={...})
 pose: "stand"(팔을 내림) / "work"(팔꿈치를 굽혀 앞으로) / "push"(두 팔을 앞으로 뻗음) / "pocket"(한 손은 내림, 한 손은 굽힘)
       / "search"(허리와 고개를 숙이고 두 손을 아래 상자 속으로, 무언가 찾는 자세)
+      / "sit"(캠핑 의자에 기대앉음: 허벅지는 앞으로, 정강이는 아래로, 팔꿈치를 굽혀 팔걸이에) 또는 뼈 회전 사전을 직접 넘김
+dz: 뿌리의 높이 (앉은 자세는 -0.335 = 엉덩이 관절이 의자 앉는 면 위 12cm에 오게, 키 1.62 기준). SIT_DZ
+reach: {"L" 또는 "R": [x, y, z]} 그 손목을 장면 좌표의 그 점에 닿게 함 (팔 IK). 남의 무릎에 손을 얹는 자세 등
+만든 뒤 뿌리에 hand_L · hand_R (손 가운데의 장면 좌표)를 적어 둔다: 컵 같은 소품을 손에 맞춰 놓을 때 씀
 age: 0~1 (MPFB 나이 값, 0.5 = 25세쯤). 아이는 0.1~0.2에 height 1.0~1.2
 만든 뒤 메쉬로 굳혀 리그를 지운다 (가벼움). 얼굴은 보이지 않게 배치하는 규칙은 그대로.
 """
 import bpy, math, os
-from mathutils import Euler
+from mathutils import Euler, Matrix, Vector
 
 exec(open(os.path.join(os.path.dirname(bpy.data.filepath), "..", "..", "..", "Tools", "blender_toon_lib.py"), encoding="utf-8").read())
 from bl_ext.blender_org.mpfb.services.assetservice import AssetService
@@ -30,12 +34,19 @@ POSES = {   # 뼈 이름 → (x, y, z) 도. MPFB 기본 리그의 쉼 자세는 
     # 11/27 '민수 뭐 찾는 것 같은데'가 허브에서 읽히도록: 상체를 숙여 상자 안을 뒤적임
     "search": {"spine03": (18, 0, 0), "spine02": (14, 0, 0), "spine01": (10, 0, 0), "neck01": (14, 0, 0), "head": (16, 0, 0),
                "upperarm01.L": (38, 0, -30), "upperarm01.R": (30, 0, 34), "lowerarm01.L": (28, 0, 0), "lowerarm01.R": (42, 0, 0)},
+    # 12/7 엔딩에서 가까이 앉은 친구. 측정: 허벅지 x -90 = 앞으로 수평, 정강이 x +90 = 무릎을 굽힘, 척추 x - = 뒤로 기댐, y + = 왼쪽으로 틂
+    "sit": {"upperleg01.L": (-86, 0, 0), "upperleg01.R": (-86, 0, 0), "lowerleg01.L": (84, 0, 0), "lowerleg01.R": (84, 0, 0),
+            "spine01": (-5, 0, 0), "spine03": (-5, 0, 0), "neck01": (6, 0, 0),
+            "upperarm01.L": (12, 0, -30), "upperarm01.R": (12, 0, 30), "lowerarm01.L": (50, 0, 0), "lowerarm01.R": (50, 0, 0)},
 }
+SIT_DZ = -0.335
 
 
 def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casualsuit01", "shoes01"), hair="short02",
-           pose="stand", colors=None, collection="CHR", night=False, age=None):
+           pose="stand", colors=None, collection="CHR", night=False, age=None, dz=0.0, reach=None):
     colors = colors or {}
+    k = height / 1.75
+    place = Matrix.Translation((x, y, dz)) @ Matrix.Rotation(math.radians(face_deg + 180), 4, "Z") @ Matrix.Scale(k, 4)   # 뿌리의 변환 (아래에서 뿌리에 그대로 넣음)
     for o in list(bpy.data.objects):
         if o.name == name or o.name.startswith(name + "_"):
             bpy.data.objects.remove(o, do_unlink=True)
@@ -62,11 +73,22 @@ def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casuals
         if p:
             bpy.ops.mpfb.load_library_clothes(filepath=p, object_type="Hair", material_type="MAKESKIN")
     rig = next((o for o in bpy.data.objects if o not in before and o.type == "ARMATURE"), None)
+    hands = {}
     if rig:
-        for bn, rot in POSES.get(pose, {}).items():
+        for bn, rot in (POSES.get(pose, {}) if isinstance(pose, str) else pose).items():
             b = rig.pose.bones.get(bn)
             if b:
                 b.rotation_mode = "XYZ"; b.rotation_euler = Euler(tuple(math.radians(a) for a in rot))
+        for side, world in (reach or {}).items():   # 손목을 장면의 한 점에 닿게: 사람은 아직 원점에 있으므로 그 점을 사람 기준으로 옮겨 IK 목표로 둠
+            e = bpy.data.objects.new(f"_ik_{side}", None); bpy.context.scene.collection.objects.link(e)
+            e.location = place.inverted() @ Vector(world)
+            c = rig.pose.bones[f"lowerarm02.{side}"].constraints.new("IK"); c.target = e; c.chain_count = 4
+        bpy.context.view_layer.update()
+        dg0 = bpy.context.evaluated_depsgraph_get(); re = rig.evaluated_get(dg0)
+        for side in ("L", "R"):
+            w = re.pose.bones.get(f"wrist.{side}")
+            if w:
+                hands[side] = place @ (re.matrix_world @ ((w.head + w.tail) / 2))
     bpy.context.view_layer.update()
     # 메쉬로 굳히기: 몸·옷·머리를 평가된 메쉬로 복사, 원본과 리그는 지움
     kw = dict(t_dark=0.02, t_lit=0.16) if night else {}
@@ -96,7 +118,8 @@ def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casuals
     root = bpy.data.objects.new(name, None); coll(collection).objects.link(root)
     for ob in parts:
         ob.parent = root
-    k = height / 1.75
-    root.scale = (k, k, k); root.location = (x, y, 0); root.rotation_euler.z = math.radians(face_deg + 180)   # MPFB 사람은 -y를 봄. face_deg 0 = +y를 봄 (마네킹과 같은 규칙)
+    root.scale = (k, k, k); root.location = (x, y, dz); root.rotation_euler.z = math.radians(face_deg + 180)   # MPFB 사람은 -y를 봄. face_deg 0 = +y를 봄 (마네킹과 같은 규칙)
+    for side, p in hands.items():
+        root[f"hand_{side}"] = [round(v, 4) for v in p]
     root["placeholder"] = "사람 모델(MPFB, MakeHuman CC0). 이미지 생성 때 캐릭터 레퍼런스로 다듬음"
     return root

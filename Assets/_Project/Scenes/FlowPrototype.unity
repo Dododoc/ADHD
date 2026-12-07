@@ -301,7 +301,7 @@ MonoBehaviour:
   holdStart: 0.25
   holdEnd: 0.25
   pushIn: 1.03
-  dimAlpha: 0.55
+  dimAlpha: 0.3
   dimFadeSeconds: 0.6
   showCutLabel: 1
 --- !u!224 &1162668386

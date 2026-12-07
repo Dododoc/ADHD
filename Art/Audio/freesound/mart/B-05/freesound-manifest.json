@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:38:04.532Z",
+  "sounds": [
+    {
+      "soundId": 235243,
+      "name": "Jacket Rustle_Aggressive 2.wav",
+      "username": "jaredpass24",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/jaredpass24/sounds/235243/",
+      "fileName": "B-05_c2_235243_jacket_rustle_aggressive_2_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:38:03.639Z"
+    },
+    {
+      "soundId": 334218,
+      "name": "Clothes Rustling 2",
+      "username": "WasabiWielder",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/WasabiWielder/sounds/334218/",
+      "fileName": "B-05_c3_334218_clothes_rustling_2.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:38:04.528Z"
+    },
+    {
+      "soundId": 555307,
+      "name": "Foley_Cloth_Movement_Jacket_96khz.wav",
+      "username": "Nox_Sound",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Nox_Sound/sounds/555307/",
+      "fileName": "B-05_c1_555307_foley_cloth_movement_jacket_96khz_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:38:01.415Z"
+    }
+  ]
+}

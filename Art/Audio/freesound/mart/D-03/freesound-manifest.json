@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:44:09.563Z",
+  "sounds": [
+    {
+      "soundId": 740422,
+      "name": "Message Notification 3",
+      "username": "AnthonyRox",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AnthonyRox/sounds/740422/",
+      "fileName": "D-03_c1_740422_message_notification_3.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:08.159Z"
+    },
+    {
+      "soundId": 740423,
+      "name": "Message Notification 4",
+      "username": "AnthonyRox",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AnthonyRox/sounds/740423/",
+      "fileName": "D-03_c3_740423_message_notification_4.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:09.559Z"
+    },
+    {
+      "soundId": 750607,
+      "name": "Notification Sound 1",
+      "username": "deadrobotmusic",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/deadrobotmusic/sounds/750607/",
+      "fileName": "D-03_c2_750607_notification_sound_1.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:44:08.955Z"
+    }
+  ]
+}

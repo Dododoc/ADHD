@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:37:22.898Z",
+  "sounds": [
+    {
+      "soundId": 170502,
+      "name": "Footsteps, Tile, Male Sneakers, Scuffs.wav",
+      "username": "SpliceSound",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/SpliceSound/sounds/170502/",
+      "fileName": "B-01_c2_170502_footsteps_tile_male_sneakers_scuffs_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:16.423Z"
+    },
+    {
+      "soundId": 459964,
+      "name": "Footsteps on concrete",
+      "username": "florianreichelt",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/florianreichelt/sounds/459964/",
+      "fileName": "B-01_c1_459964_footsteps_on_concrete.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:03.278Z"
+    },
+    {
+      "soundId": 707249,
+      "name": "Footsteps on tiles",
+      "username": "Sadiquecat",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Sadiquecat/sounds/707249/",
+      "fileName": "B-01_c3_707249_footsteps_on_tiles.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:37:22.894Z"
+    }
+  ]
+}

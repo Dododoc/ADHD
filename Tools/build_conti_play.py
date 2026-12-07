@@ -20,7 +20,10 @@ for sc in ("mart", "camp"):
     for ini in flow[sc]["initial"]:
         used.update(ini["approach"])
         if ini.get("return"): used.add(ini["return"])
+        for v in ini.get("routes", {}).values(): used.update(v)
+    for t in flow[sc]["tails"].values(): used.update(t.get("burnt", []))
 for r in flow["mart"]["results"].values(): used.update(r["cart"])
+for t in flow["mart"]["tails"].values(): used.update(t.get("cart", []))
 for en in flow["endings"].values():
     for k in ("clips", "맥주", "drink"): used.update(en.get(k, []))
 
@@ -66,7 +69,7 @@ let hist = [], auto = null;
 const $ = id => document.getElementById(id);
 let timer = null, queue = [], after = null, picked = {}, log = [];
 function speed(){ return parseFloat($('speed').value); }
-function show(cid, which){ $('img').src = 'data:image/jpeg;base64,' + FR[cid][which]; $('cid').textContent = cid + (which ? ' 끝' : ' 시작'); $('note').textContent = NOTE[cid] || ''; $('sub').innerHTML = SUB[cid] ? '<span>' + SUB[cid] + '</span>' : ''; }
+function show(cid, which){ const fl = FLOW.flowing && FLOW.flowing[cid]; if (fl && which) $('fall').textContent = '(흐르는 생각) ' + [].concat(fl).map(x => x.text.replace(' / ', ' ')).join('  ·  '); $('img').src = 'data:image/jpeg;base64,' + FR[cid][which]; $('cid').textContent = cid + (which ? ' 끝' : ' 시작'); $('note').textContent = NOTE[cid] || ''; const ln = FLOW.lines && FLOW.lines[cid]; $('sub').innerHTML = (SUB[cid] ? '<span>' + SUB[cid] + '</span>' : '') + (ln && which ? ln.map(x => '<span style="background:#1d2a3a;color:#ffe9b0">' + x.who + ': “' + x.text.replace(' / ', ' ') + '”</span>').join('') : ''); }
 function manual(){ return $('mode').value === 'manual'; }
 function say(t){ log.push(t); $('log').textContent = log.join('\n'); }
 function upper(html){ $('upper').innerHTML = html; }
@@ -82,26 +85,23 @@ function think(scene, then){ stop(); const S = FLOW[scene]; show(S.hub, 1); $('s
   upper('<span class="hint">화면이 멈춤. 초기 생각 하나를 고름 (파랑)</span>' + S.initial.map((x, i) => '<button class="ini" data-i="' + i + '">' + x.text + '</button>').join(''));
   $('upper').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.i === undefined) return; const x = S.initial[+b.dataset.i]; $('upper').onclick = null; $('fall').textContent = x.text; say((scene === 'mart' ? '마트' : '캠핑장') + ' 초기 생각: "' + x.text + '"');
     play(x.approach, () => { $('stage').classList.add('dim'); upper('<span class="hint">그 자리에서 멈춤. 이어지는 생각 하나를 고름 (연두)</span>' + x.tails.map(k => '<button class="tail" data-k="' + k + '">' + S.tails[k].text + '</button>').join(''));
-      $('upper').onclick = e2 => { const b2 = e2.target.closest('button'); if (!b2 || !b2.dataset.k) return; const t = S.tails[b2.dataset.k]; $('upper').onclick = null; $('fall').textContent = t.text; then(t, x.approach, x['return']); }; }); }; }
-function start(){ stop(); log = []; hist = []; queue = []; after = null; picked = {}; $('log').textContent = ''; $('fall').textContent = ''; $('img').removeAttribute('src'); $('cid').textContent = ''; $('note').textContent = '시작 장면: 연습 생각을 골라 조작법을 익힘'; $('stage').classList.add('dim');
-  const T = FLOW.tutorial;
-  upper('<span class="hint">연습 · 생각을 클릭</span><button class="ini" id="t1">' + T.initial + '</button>');
-  $('upper').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 't1') upper('<span class="hint">' + T.initial + ' →</span><button class="tail" id="t2">' + T.tail + '</button>');
-    else if (b.id === 't2') { $('upper').onclick = null; $('fall').textContent = T.tail; say('연습: ' + T.tail); play(FLOW.sequences.opening, mart); } }; }
-function mart(){ think('mart', (t, ap, rt) => { picked.m = t; const R = FLOW.mart.results[t.result]; say('마트: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.type + '형' + (R.extra ? ', +' + R.extra : '') + ')');
-  play(withRet(t.clips.filter(c => !ap.includes(c)), rt).concat(FLOW.sequences.to_checkout, R.cart, FLOW.sequences.to_camp), camp); }); }
-function camp(){ think('camp', (t, ap, rt) => { picked.c = t; const R = FLOW.camp.results[t.result]; say('캠핑장: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.family + ')');
-  play(withRet(t.clips.filter(c => !ap.includes(c)), rt).concat(FLOW.sequences.burnt), ending); }); }
+      $('upper').onclick = e2 => { const b2 = e2.target.closest('button'); if (!b2 || !b2.dataset.k) return; const t = S.tails[b2.dataset.k]; $('upper').onclick = null; $('fall').textContent = t.text; const r = x.routes && x.routes[b2.dataset.k]; then(t, r ? r.slice() : withRet(t.clips.filter(c => !x.approach.includes(c)), x['return'])); }; }); }; }
+function start(){ stop(); log = []; hist = []; queue = []; after = null; picked = {}; $('log').textContent = ''; $('fall').textContent = ''; $('img').removeAttribute('src'); $('cid').textContent = ''; $('note').textContent = '시작: 아래 화면이 열리며 차가 주차장에 들어옴 (일기장 장면은 그림이 나오면 이 앞에 들어감)'; $('stage').classList.add('dim');
+  upper('<span class="hint">시작 · 고르는 것 없음. 차 안에서 생각이 차례로 떠오름</span>'); say('시작: 아래 화면이 열림'); play((FLOW.tutorial.approach || []).concat(FLOW.sequences.opening), mart); }
+function mart(){ think('mart', (t, clips) => { picked.m = t; const R = FLOW.mart.results[t.result]; say('마트: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.type + '형' + (R.extra ? ', +' + R.extra : '') + ')');
+  play(clips.concat(FLOW.sequences.to_checkout, t.cart || R.cart, FLOW.sequences.to_camp), camp); }); }
+function camp(){ think('camp', (t, clips) => { picked.c = t; const R = FLOW.camp.results[t.result]; say('캠핑장: "' + t.text + '" → ' + t.result + ' ' + R.name + ' (' + R.family + ')');
+  play(clips.concat(t.burnt || FLOW.sequences.burnt), ending); }); }
 function ending(){ const M = FLOW.mart.results[picked.m.result], C = FLOW.camp.results[picked.c.result]; const id = FLOW.ending_rule[C.family][M.type], E = FLOW.endings[id];
   let clips = E.clips; if (M.extra === '맥주' && E['맥주']) clips = E['맥주']; else if (M.type === '빠뜨림' && M.drink && E.drink) clips = E.drink;
   say('엔딩: ' + C.family + ' × ' + M.type + '형 → ' + id + ' "' + E.name + '"');
-  play(clips, () => { upper('<span class="hint">끝 · ' + id + ' "' + E.name + '"</span><button id="again">다른 생각으로 다시</button>'); $('upper').onclick = e => { if (e.target.id === 'again') start(); }; }); }
+  play(clips, () => { const D = FLOW.diary; const alt = D.ending_alt && D.ending_alt[id] && M.extra && D.ending_alt[id][M.extra]; const lines = [D.first, D.mart[picked.m.result], D.burnt, alt || D.ending[id], D.last]; $('fall').textContent = '(일기) ' + lines.join(' ');
+    upper('<span class="hint">끝 · ' + id + ' "' + E.name + '" · 일기장으로 돌아옴</span><span class="hint">' + D.question + '</span><button id="again">다른 생각으로 다시</button>'); $('upper').onclick = e => { if (e.target.id === 'again') start(); }; }); }
 $('skip').onclick = nextCut; $('prev').onclick = prevCut; $('restart').onclick = () => { auto = null; start(); };
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') nextCut(); else if (e.key === 'ArrowLeft') prevCut(); });
 // 추천 경로: 생각을 대신 골라 줌 (첫 제작 경로 M3 → C4 → E4)
 function pick(match){ const btn = [...document.querySelectorAll('#upper button')].find(b => b.textContent.includes(match)); if (btn) btn.click(); return !!btn; }
-$('route').onclick = () => { auto = ['드디어', '맞다, 급하게', '(진동)', '카톡이 이렇게', '연기 엄청', '별 많다']; start(); tick(); };
+$('route').onclick = () => { auto = ['(진동)', '카톡이 이렇게', '연기 엄청', '별 많다']; start(); tick(); };
 function tick(){ if (!auto || !auto.length) return; if (pick(auto[0])) auto.shift(); setTimeout(tick, 120); }
 start();
 </script></main></body></html>"""

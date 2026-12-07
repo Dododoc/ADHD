@@ -1,0 +1,27 @@
+{
+ "requests": [
+  {
+   "index": 0,
+   "id": "MA-2",
+   "save": "Art/Video/mart/MA-2_v01.mp4",
+   "params": {
+    "model": "kling3_0",
+    "mode": "pro",
+    "sound": "off",
+    "aspect_ratio": "16:9",
+    "duration": 4,
+    "medias": [
+     {
+      "role": "start_image",
+      "value": "7d17aa46-11d7-48b2-8833-20464fc083ac"
+     },
+     {
+      "role": "end_image",
+      "value": "a126851b-aa17-488f-afec-75df69a9915b"
+     }
+    ],
+    "prompt": "First-person view through my own eyes: the camera is my head, carried by a living body. Standing still. My right hand leaves the cart handle, goes down to my pocket below the frame and comes back up holding a smartphone upright at chest height. My gaze tilts down to the phone, so the store slides up out of view and the cart basket is seen from above. My left hand stays on the red handle. The phone screen stays plain dark.\n\nMy head tilts like a real neck, eyes first, easing in and out, never at a constant speed; my hand and my head move together but not in perfect sync. While I stand still the view breathes with a faint, slow sway, never locked like a tripod, but nothing shakes: the shopping cart and anything else standing on the floor stays perfectly still. In the final half second every movement comes to rest, exactly on the last frame. While they are still in view, the staff member at the tasting stand on the left stirs her pot and the butcher behind the showcase works with his head lowered; as my gaze tilts down they slide out of the top of the frame together with the rest of the store and do not come back into view.\n\nKeep the stylized low-poly 3D look of the input frames exactly: the same faceted shapes, flat colour blocks, soft gradients and lighting. Every object is rigid and keeps its shape, colour, count and position; nothing morphs, appears or disappears. Background people are alive, never frozen like mannequins, but they stay in their places: they do not walk away, do not turn their faces to the camera, and settle into exactly the pose shown in the last frame. No text appears or changes. One continuous first-person shot at normal real-time speed: no cuts, no zoom effects, no slow motion, no speed ramps, constant exposure and colour."
+   }
+  }
+ ]
+}

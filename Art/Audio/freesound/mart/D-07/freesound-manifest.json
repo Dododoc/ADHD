@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:49:49.422Z",
+  "sounds": [
+    {
+      "soundId": 198403,
+      "name": "ANI - Wine glass - Rubbing 1a",
+      "username": "ani_music",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/ani_music/sounds/198403/",
+      "fileName": "D-07_c1_198403_ani_wine_glass_rubbing_1a.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:49:44.813Z"
+    },
+    {
+      "soundId": 330293,
+      "name": "Sci-fi gun shot x6",
+      "username": "humanoide9000",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/humanoide9000/sounds/330293/",
+      "fileName": "D-07_c3_330293_sci_fi_gun_shot_x6.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:49:49.056Z"
+    },
+    {
+      "soundId": 592444,
+      "name": "Swipe Down",
+      "username": "Baconation",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Baconation/sounds/592444/",
+      "fileName": "D-07_c2_592444_swipe_down.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:49:45.877Z"
+    }
+  ]
+}

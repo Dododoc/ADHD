@@ -1,0 +1,1054 @@
+{
+ "EMIT_bed": {
+  "lit": "#B6A3A3",
+  "px": 241336,
+  "pics": 8,
+  "spread": 23.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_light": {
+  "lit": "#AE9A9F",
+  "px": 238220,
+  "pics": 30,
+  "spread": 104.5,
+  "src": "all",
+  "use": true
+ },
+ "EMIT_fridge": {
+  "lit": "#DFC3B7",
+  "px": 117133,
+  "pics": 3,
+  "spread": 5.7,
+  "src": "all",
+  "use": true
+ },
+ "EMIT_daylight": {
+  "lit": "#FBF9FD",
+  "px": 112711,
+  "pics": 4,
+  "spread": 27.4,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 127도 바뀜)",
+  "org": "#EAD9BE"
+ },
+ "TOON_easel_board": {
+  "lit": "#DBC0C1",
+  "px": 111709,
+  "pics": 8,
+  "spread": 29.0,
+  "src": "all",
+  "use": true
+ },
+ "PKG_cream": {
+  "lit": "#C3947B",
+  "px": 107199,
+  "pics": 12,
+  "spread": 85.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_leaf": {
+  "lit": "#AABC63",
+  "px": 105755,
+  "pics": 21,
+  "spread": 41.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_cart_frame": {
+  "lit": "#E0C1BD",
+  "px": 99145,
+  "pics": 19,
+  "spread": 24.1,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 150도 바뀜)",
+  "org": "#6F7681"
+ },
+ "PKG_warm": {
+  "lit": "#FD9021",
+  "px": 97505,
+  "pics": 21,
+  "spread": 33.7,
+  "src": "all",
+  "use": true
+ },
+ "PKG_meat": {
+  "lit": "#DC6159",
+  "px": 97447,
+  "pics": 16,
+  "spread": 17.1,
+  "src": "all",
+  "use": true
+ },
+ "HELD_screen": {
+  "lit": "#252A3C",
+  "px": 85689,
+  "pics": 5,
+  "spread": 21.0,
+  "src": "all",
+  "use": false,
+  "why": "폰 화면은 Unity가 덮는 자리",
+  "org": "#E4E1DA"
+ },
+ "TOON_co_rack": {
+  "lit": "#BB9FA3",
+  "px": 77526,
+  "pics": 15,
+  "spread": 34.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_floor": {
+  "lit": "#8B6152",
+  "px": 71795,
+  "pics": 2,
+  "spread": 14.3,
+  "src": "base",
+  "use": true
+ },
+ "TOON_twall_peg": {
+  "lit": "#FBDBC5",
+  "px": 59082,
+  "pics": 12,
+  "spread": 62.0,
+  "src": "all",
+  "use": true
+ },
+ "PKG_box": {
+  "lit": "#FD9E36",
+  "px": 50730,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_toy_car": {
+  "lit": "#7EA265",
+  "px": 44665,
+  "pics": 5,
+  "spread": 10.4,
+  "src": "all",
+  "use": true
+ },
+ "TOON_twall_band": {
+  "lit": "#FDA35B",
+  "px": 42703,
+  "pics": 12,
+  "spread": 73.4,
+  "src": "all",
+  "use": true
+ },
+ "TOON_drink_navy": {
+  "lit": "#38435B",
+  "px": 38096,
+  "pics": 3,
+  "spread": 9.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_easel_band": {
+  "lit": "#CDB7B9",
+  "px": 34981,
+  "pics": 5,
+  "spread": 19.3,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 41도 바뀜)",
+  "org": "#F9CB89"
+ },
+ "TOON_toy_robot": {
+  "lit": "#E02E24",
+  "px": 33829,
+  "pics": 6,
+  "spread": 10.4,
+  "src": "all",
+  "use": true
+ },
+ "TOON_toy_block": {
+  "lit": "#FD9737",
+  "px": 31213,
+  "pics": 7,
+  "spread": 66.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_drink_bottle": {
+  "lit": "#D2BDB9",
+  "px": 31010,
+  "pics": 3,
+  "spread": 57.4,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 175도)",
+  "org": "#F3F6F7"
+ },
+ "TOON_toy_plush": {
+  "lit": "#324C90",
+  "px": 28436,
+  "pics": 6,
+  "spread": 22.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_fridge_frame": {
+  "lit": "#333744",
+  "px": 27899,
+  "pics": 3,
+  "spread": 22.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_exitglass": {
+  "lit": "#E6E3E1",
+  "px": 27656,
+  "pics": 4,
+  "spread": 17.7,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 177도)",
+  "org": "#DDE7EF"
+ },
+ "TOON_catdoll": {
+  "lit": "#59596C",
+  "px": 24873,
+  "pics": 3,
+  "spread": 4.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_staff_sample_top": {
+  "lit": "#FD7F10",
+  "px": 24709,
+  "pics": 6,
+  "spread": 10.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_drink_red": {
+  "lit": "#C73938",
+  "px": 24306,
+  "pics": 3,
+  "spread": 24.6,
+  "src": "all",
+  "use": true
+ },
+ "PKG_tray": {
+  "lit": "#ECCEC7",
+  "px": 24253,
+  "pics": 10,
+  "spread": 36.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_ink": {
+  "lit": "#272732",
+  "px": 23645,
+  "pics": 2,
+  "spread": 8.3,
+  "src": "base",
+  "use": true
+ },
+ "TOON_butcher_wall": {
+  "lit": "#BE5B34",
+  "px": 22627,
+  "pics": 2,
+  "spread": 7.9,
+  "src": "base",
+  "use": true
+ },
+ "TOON_plush_board": {
+  "lit": "#F1D0B7",
+  "px": 21264,
+  "pics": 9,
+  "spread": 32.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_shelf": {
+  "lit": "#B88166",
+  "px": 21065,
+  "pics": 2,
+  "spread": 42.0,
+  "src": "base",
+  "use": true
+ },
+ "PKG_window": {
+  "lit": "#BFA19C",
+  "px": 20984,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 142도 바뀜)",
+  "org": "#2A2C33"
+ },
+ "TOON_beam": {
+  "lit": "#354560",
+  "px": 19672,
+  "pics": 10,
+  "spread": 214.1,
+  "src": "all",
+  "use": true
+ },
+ "TOON_chrome": {
+  "lit": "#C0AFAF",
+  "px": 19514,
+  "pics": 20,
+  "spread": 40.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_wall": {
+  "lit": "#2A2B35",
+  "px": 19333,
+  "pics": 2,
+  "spread": 3.9,
+  "src": "base",
+  "use": true
+ },
+ "TOON_noodle": {
+  "lit": "#F56B0B",
+  "px": 17966,
+  "pics": 5,
+  "spread": 10.1,
+  "src": "all",
+  "use": true
+ },
+ "PKG_label": {
+  "lit": "#F9E8DC",
+  "px": 16650,
+  "pics": 6,
+  "spread": 7.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_drink_silver": {
+  "lit": "#AC9FA6",
+  "px": 16009,
+  "pics": 3,
+  "spread": 54.0,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 113도)",
+  "org": "#DADDE1"
+ },
+ "PKG_red": {
+  "lit": "#DE6B2E",
+  "px": 14984,
+  "pics": 9,
+  "spread": 44.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_off": {
+  "lit": "#B37359",
+  "px": 9672,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": false,
+  "why": "작은 흰 물건이 조명색에 물듦",
+  "org": "#EDEBE6"
+ },
+ "TOON_CHR_shopper_wall_bottom": {
+  "lit": "#42465A",
+  "px": 9637,
+  "pics": 5,
+  "spread": 7.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_fridge_strip": {
+  "lit": "#CBBABC",
+  "px": 9182,
+  "pics": 2,
+  "spread": 3.7,
+  "src": "all",
+  "use": true
+ },
+ "HELD_ink": {
+  "lit": "#242A3B",
+  "px": 9155,
+  "pics": 5,
+  "spread": 115.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_plush_bin": {
+  "lit": "#CD8950",
+  "px": 8872,
+  "pics": 6,
+  "spread": 26.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_dark": {
+  "lit": "#3F3638",
+  "px": 8837,
+  "pics": 2,
+  "spread": 12.9,
+  "src": "base",
+  "use": false,
+  "why": "고유색 (색상이 127도 바뀜)",
+  "org": "#3E424A"
+ },
+ "PKG_cup": {
+  "lit": "#DDC4C7",
+  "px": 7209,
+  "pics": 4,
+  "spread": 3.6,
+  "src": "all",
+  "use": true
+ },
+ "HELD_dark": {
+  "lit": "#313546",
+  "px": 6536,
+  "pics": 2,
+  "spread": 140.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_co_steel": {
+  "lit": "#3D4353",
+  "px": 5828,
+  "pics": 6,
+  "spread": 157.1,
+  "src": "all",
+  "use": false,
+  "why": "작은 흰 물건이 조명색에 물듦",
+  "org": "#DFE2E5"
+ },
+ "TOON_co_good0": {
+  "lit": "#BD813A",
+  "px": 5670,
+  "pics": 4,
+  "spread": 80.0,
+  "src": "all",
+  "use": true
+ },
+ "EMIT_lane": {
+  "lit": "#FEEBC1",
+  "px": 5521,
+  "pics": 2,
+  "spread": 7.8,
+  "src": "all",
+  "use": true
+ },
+ "PKG_grey": {
+  "lit": "#BAB5C0",
+  "px": 5222,
+  "pics": 5,
+  "spread": 31.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_co_good3": {
+  "lit": "#3E578C",
+  "px": 4808,
+  "pics": 4,
+  "spread": 107.1,
+  "src": "all",
+  "use": true
+ },
+ "HELD_grey": {
+  "lit": "#323748",
+  "px": 4801,
+  "pics": 5,
+  "spread": 16.2,
+  "src": "all",
+  "use": true
+ },
+ "TOON_brick_yellow": {
+  "lit": "#FBB02C",
+  "px": 4791,
+  "pics": 4,
+  "spread": 6.5,
+  "src": "all",
+  "use": true
+ },
+ "PKG_toyside_plush": {
+  "lit": "#1E2B57",
+  "px": 4735,
+  "pics": 5,
+  "spread": 21.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_staff_sample_skin": {
+  "lit": "#E2CCCF",
+  "px": 4567,
+  "pics": 6,
+  "spread": 20.2,
+  "src": "all",
+  "use": true
+ },
+ "TOON_co_good2": {
+  "lit": "#6A7B48",
+  "px": 4551,
+  "pics": 4,
+  "spread": 107.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_co_good1": {
+  "lit": "#CB3A30",
+  "px": 4436,
+  "pics": 4,
+  "spread": 101.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_brick_red": {
+  "lit": "#CD3A2A",
+  "px": 4189,
+  "pics": 4,
+  "spread": 7.5,
+  "src": "all",
+  "use": true
+ },
+ "PKG_navy": {
+  "lit": "#3E4C6A",
+  "px": 4135,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_brick_green": {
+  "lit": "#788F54",
+  "px": 3931,
+  "pics": 4,
+  "spread": 9.3,
+  "src": "all",
+  "use": true
+ },
+ "PKG_toyside_block": {
+  "lit": "#535667",
+  "px": 3574,
+  "pics": 4,
+  "spread": 42.4,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 152도 바뀜)",
+  "org": "#C8703A"
+ },
+ "TOON_co_dark": {
+  "lit": "#AD9C9C",
+  "px": 3526,
+  "pics": 3,
+  "spread": 21.0,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 144도)",
+  "org": "#6F7379"
+ },
+ "TOON_board": {
+  "lit": "#C2886A",
+  "px": 3411,
+  "pics": 2,
+  "spread": 30.4,
+  "src": "base",
+  "use": true
+ },
+ "TOON_red": {
+  "lit": "#785A54",
+  "px": 3406,
+  "pics": 2,
+  "spread": 12.8,
+  "src": "base",
+  "use": false,
+  "why": "카트 손잡이 빨강",
+  "org": "#C23A2E"
+ },
+ "PKG_car": {
+  "lit": "#F0473A",
+  "px": 3315,
+  "pics": 4,
+  "spread": 27.9,
+  "src": "all",
+  "use": true
+ },
+ "PKG_ink": {
+  "lit": "#7B4C45",
+  "px": 3241,
+  "pics": 8,
+  "spread": 66.6,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 141도 바뀜)",
+  "org": "#0B0D14"
+ },
+ "PKG_rabbit": {
+  "lit": "#F6DCCA",
+  "px": 3007,
+  "pics": 5,
+  "spread": 6.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_exitmat": {
+  "lit": "#ECBFBA",
+  "px": 2811,
+  "pics": 4,
+  "spread": 68.1,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 146도)",
+  "org": "#7C818B"
+ },
+ "PKG_toyside_robot": {
+  "lit": "#611B1F",
+  "px": 2469,
+  "pics": 5,
+  "spread": 27.0,
+  "src": "all",
+  "use": true
+ },
+ "PKG_tray_in": {
+  "lit": "#CFBDBA",
+  "px": 2434,
+  "pics": 3,
+  "spread": 20.2,
+  "src": "all",
+  "use": true
+ },
+ "PKG_robot": {
+  "lit": "#9EA9C0",
+  "px": 2283,
+  "pics": 4,
+  "spread": 5.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_wine": {
+  "lit": "#FE8F28",
+  "px": 2263,
+  "pics": 9,
+  "spread": 94.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_shopper_wall_top": {
+  "lit": "#929973",
+  "px": 2232,
+  "pics": 8,
+  "spread": 46.8,
+  "src": "all",
+  "use": true
+ },
+ "TOON_fridge_shelf": {
+  "lit": "#D7BCB6",
+  "px": 2139,
+  "pics": 2,
+  "spread": 27.0,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 171도)",
+  "org": "#EDEFF0"
+ },
+ "TOON_pk_amber": {
+  "lit": "#D06C1F",
+  "px": 2129,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": true
+ },
+ "TOON_CHR_staff_sample_hair": {
+  "lit": "#322A36",
+  "px": 2105,
+  "pics": 6,
+  "spread": 18.1,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 56도 바뀜)",
+  "org": "#1E2129"
+ },
+ "TOON_co_bag": {
+  "lit": "#FBEAE5",
+  "px": 1992,
+  "pics": 4,
+  "spread": 6.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_sage": {
+  "lit": "#90617A",
+  "px": 1989,
+  "pics": 9,
+  "spread": 71.8,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 116도 바뀜)",
+  "org": "#93A27C"
+ },
+ "TOON_CHR_staff_cashier_top": {
+  "lit": "#F2842E",
+  "px": 1733,
+  "pics": 3,
+  "spread": 64.3,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_char": {
+  "lit": "#655D69",
+  "px": 1714,
+  "pics": 6,
+  "spread": 90.9,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 60도 바뀜)",
+  "org": "#3E424A"
+ },
+ "TOON_lantern_body": {
+  "lit": "#554F55",
+  "px": 1711,
+  "pics": 5,
+  "spread": 38.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_friend_bottom": {
+  "lit": "#716C74",
+  "px": 1707,
+  "pics": 3,
+  "spread": 139.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_esc_side": {
+  "lit": "#56403B",
+  "px": 1661,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 161도)",
+  "org": "#E5E6E7"
+ },
+ "TOON_CHR_friend_top": {
+  "lit": "#404863",
+  "px": 1610,
+  "pics": 3,
+  "spread": 160.6,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_sand": {
+  "lit": "#8A768A",
+  "px": 1609,
+  "pics": 10,
+  "spread": 78.3,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 92도 바뀜)",
+  "org": "#F8D2A8"
+ },
+ "TOON_pk_brown": {
+  "lit": "#865A34",
+  "px": 1509,
+  "pics": 2,
+  "spread": 7.3,
+  "src": "base",
+  "use": true
+ },
+ "TOON_CHR_shopper_wall_skin": {
+  "lit": "#FDB590",
+  "px": 1498,
+  "pics": 5,
+  "spread": 11.9,
+  "src": "all",
+  "use": true
+ },
+ "PKG_toyside_car": {
+  "lit": "#41553A",
+  "px": 1460,
+  "pics": 3,
+  "spread": 6.9,
+  "src": "all",
+  "use": true
+ },
+ "EMIT_bar": {
+  "lit": "#97A3B4",
+  "px": 1434,
+  "pics": 3,
+  "spread": 77.1,
+  "src": "all",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 172도)",
+  "org": "#EDEBE6"
+ },
+ "TOON_CHR_staff_butcher_top": {
+  "lit": "#E9DAD8",
+  "px": 1417,
+  "pics": 5,
+  "spread": 29.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_fridge_tag": {
+  "lit": "#FE902F",
+  "px": 1400,
+  "pics": 2,
+  "spread": 91.1,
+  "src": "all",
+  "use": true
+ },
+ "TOON_warm_l": {
+  "lit": "#C18564",
+  "px": 1340,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": true
+ },
+ "TOON_pk_terra": {
+  "lit": "#A2768C",
+  "px": 1318,
+  "pics": 9,
+  "spread": 73.3,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 53도 바뀜)",
+  "org": "#C8703A"
+ },
+ "TOON_pk_teal": {
+  "lit": "#DDC1B6",
+  "px": 1282,
+  "pics": 5,
+  "spread": 161.0,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 160도 바뀜)",
+  "org": "#4F7C7A"
+ },
+ "HELD_warm": {
+  "lit": "#303444",
+  "px": 1266,
+  "pics": 4,
+  "spread": 12.7,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 162도 바뀜)",
+  "org": "#F2A65A"
+ },
+ "TOON_pk_mustard": {
+  "lit": "#726975",
+  "px": 1196,
+  "pics": 5,
+  "spread": 71.4,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 115도 바뀜)",
+  "org": "#D8A848"
+ },
+ "TOON_pk_cream": {
+  "lit": "#AE7351",
+  "px": 1155,
+  "pics": 2,
+  "spread": 8.0,
+  "src": "base",
+  "use": false,
+  "why": "작은 흰 물건이 조명색에 물듦",
+  "org": "#EDEBE6"
+ },
+ "TOON_pk_kraft": {
+  "lit": "#C99069",
+  "px": 1138,
+  "pics": 5,
+  "spread": 79.9,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_sky": {
+  "lit": "#D3B8B0",
+  "px": 1094,
+  "pics": 6,
+  "spread": 63.2,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 173도 바뀜)",
+  "org": "#A9BCC6"
+ },
+ "TOON_CHR_shopper_wall_hair": {
+  "lit": "#5A3B3D",
+  "px": 1066,
+  "pics": 4,
+  "spread": 29.5,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 132도 바뀜)",
+  "org": "#1E2129"
+ },
+ "PKG_toy_red": {
+  "lit": "#E33A2B",
+  "px": 953,
+  "pics": 2,
+  "spread": 3.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_mallow_bag": {
+  "lit": "#D27560",
+  "px": 937,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": true
+ },
+ "EMIT_lantern_glass": {
+  "lit": "#FEEACE",
+  "px": 929,
+  "pics": 5,
+  "spread": 56.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_plush_3": {
+  "lit": "#899B5D",
+  "px": 862,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_plush_1": {
+  "lit": "#D38B4D",
+  "px": 860,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_plush_2": {
+  "lit": "#FB989F",
+  "px": 779,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "PKG_toy_green": {
+  "lit": "#738B4A",
+  "px": 743,
+  "pics": 3,
+  "spread": 13.8,
+  "src": "all",
+  "use": true
+ },
+ "TOON_esc_glass": {
+  "lit": "#322429",
+  "px": 715,
+  "pics": 2,
+  "spread": 4.9,
+  "src": "base",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 140도)",
+  "org": "#E1ECF1"
+ },
+ "TOON_brick_blue": {
+  "lit": "#2F4F93",
+  "px": 623,
+  "pics": 3,
+  "spread": 15.1,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_clear": {
+  "lit": "#B35918",
+  "px": 612,
+  "pics": 2,
+  "spread": 31.8,
+  "src": "base",
+  "use": false,
+  "why": "그림과 자리가 어긋남 (색상 95도)",
+  "org": "#C9CEC9"
+ },
+ "TOON_warm": {
+  "lit": "#C5581E",
+  "px": 604,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "base",
+  "use": true
+ },
+ "TOON_CHR_shopper_fridge_bottom": {
+  "lit": "#353847",
+  "px": 580,
+  "pics": 1,
+  "spread": 0.0,
+  "src": "all",
+  "use": true
+ },
+ "TOON_pk_navy": {
+  "lit": "#FE9028",
+  "px": 550,
+  "pics": 6,
+  "spread": 94.9,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 169도 바뀜)",
+  "org": "#2F3E5C"
+ },
+ "TOON_twall_flag1": {
+  "lit": "#FDB73B",
+  "px": 534,
+  "pics": 2,
+  "spread": 2.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_staff_cashier_hair": {
+  "lit": "#ECE6AD",
+  "px": 527,
+  "pics": 2,
+  "spread": 140.1,
+  "src": "all",
+  "use": false,
+  "why": "고유색 (색상이 169도 바뀜)",
+  "org": "#1E2129"
+ },
+ "TOON_CHR_shopper_toy_top": {
+  "lit": "#3F4C63",
+  "px": 514,
+  "pics": 6,
+  "spread": 46.5,
+  "src": "all",
+  "use": true
+ },
+ "TOON_twall_flag2": {
+  "lit": "#566384",
+  "px": 500,
+  "pics": 2,
+  "spread": 12.4,
+  "src": "all",
+  "use": true
+ },
+ "TOON_twall_flag0": {
+  "lit": "#DC865F",
+  "px": 492,
+  "pics": 2,
+  "spread": 29.7,
+  "src": "all",
+  "use": true
+ },
+ "TOON_twall_flag3": {
+  "lit": "#91945D",
+  "px": 490,
+  "pics": 2,
+  "spread": 7.2,
+  "src": "all",
+  "use": true
+ },
+ "TOON_CHR_staff_cashier_bottom": {
+  "lit": "#4E4C58",
+  "px": 450,
+  "pics": 3,
+  "spread": 40.3,
+  "src": "all",
+  "use": true
+ }
+}

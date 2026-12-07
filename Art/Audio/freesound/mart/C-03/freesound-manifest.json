@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:49:16.070Z",
+  "sounds": [
+    {
+      "soundId": 265024,
+      "name": "refrigerator door opening and closing.wav",
+      "username": "sethlind",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/sethlind/sounds/265024/",
+      "fileName": "C-03_c1_265024_refrigerator_door_opening_and_closing_wa.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:48:51.785Z"
+    },
+    {
+      "soundId": 339980,
+      "name": "Refrigerator ",
+      "username": "Filmscore",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Filmscore/sounds/339980/",
+      "fileName": "C-03_c3_339980_refrigerator.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:49:15.866Z"
+    },
+    {
+      "soundId": 431209,
+      "name": "sounds kitchen refrigerator fridge open close rummaging jars plastic hum of motor kicks on at end - homemade.wav",
+      "username": "buzzatsea",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/buzzatsea/sounds/431209/",
+      "fileName": "C-03_c2_431209_sounds_kitchen_refrigerator_fridge_open_.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:49:08.459Z"
+    }
+  ]
+}

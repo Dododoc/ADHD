@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:45:19.934Z",
+  "sounds": [
+    {
+      "soundId": 209746,
+      "name": "20131119_Shopping Cart Being Removed_H2nXY.wav",
+      "username": "Soundscape_Leuphana",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Soundscape_Leuphana/sounds/209746/",
+      "fileName": "C-05_c3_209746_20131119_shopping_cart_being_removed_h2n.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:19.931Z"
+    },
+    {
+      "soundId": 218329,
+      "name": "Shopping cart - wheels, slow speed.wav",
+      "username": "SpliceSound",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/SpliceSound/sounds/218329/",
+      "fileName": "C-05_c2_218329_shopping_cart_wheels_slow_speed_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:18.262Z"
+    },
+    {
+      "soundId": 419467,
+      "name": "09 - shopping basket.wav",
+      "username": "14G_Panska_Vagnerova_Adela",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/14G_Panska_Vagnerova_Adela/sounds/419467/",
+      "fileName": "C-05_c1_419467_09_shopping_basket_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:45:10.618Z"
+    }
+  ]
+}

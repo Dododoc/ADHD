@@ -13,12 +13,15 @@ BlenderMCP에서: exec(open('Tools/blender_cut_frames.py').read()) 뒤에
   chest  가슴 높이에 들고 고개를 숙여 봄 {"posture": "stand"|"sit"|"car", "items": [{"prop", "side", "up", "rot"}], "look": true}
          target은 몸이 향한 방향만 정함. look이 false면 target을 보고 물건은 가슴 높이에 둠
   hide   이 프레임에서 숨길 물건 이름 목록 (예: 손에 든 폰과 겹치는 카트 속 폰)
+  show/hide (프레임 안에) 이 프레임에서만 켜고 끌 물건 이름 앞부분 목록
+  cart_fwd 카트까지의 거리(m)를 이 프레임만 바꿈 (좁은 곳에서 카트가 선반에 겹칠 때)
   cart   "front"(이 프레임의 시선 방향 앞) / "front_start"(시작 프레임 때 자리 그대로) / "none"(숨김) / {"pos":[x,y],"rot":도}
 """
 import bpy, json, math, os
 from mathutils import Vector
 
 CART_OFFSET = (0.12, 0.8)        # 카메라에서 본 카트 원점 (오른쪽, 앞)
+CART_FWD_WALK = 1.35             # 앞을 보고 걷거나 서 있을 때의 카트 거리. 손잡이와 카트 속 상추가 화면 아래에 실제로 보이게 함 (12/4). 프레임의 "cart_fwd"로 바꿀 수 있음
 PHONE_LOCAL = (-0.05, 0.7, 0.70)  # 카트 원점에서 본 폰
 BASKET_LOCAL = (0.0, 0.5, 0.62)   # 카트 원점에서 본 바구니 안 가운데
 
@@ -41,7 +44,9 @@ def _cart_xf(frame, start_frame):
     else:
         d = Vector(t) - p; heading = math.atan2(-d.x, d.y)
     rot = heading
-    off = Vector((CART_OFFSET[0] * math.cos(rot) - CART_OFFSET[1] * math.sin(rot), CART_OFFSET[0] * math.sin(rot) + CART_OFFSET[1] * math.cos(rot), 0))
+    fwd = src.get("cart_fwd", CART_OFFSET[1] if (isinstance(t, str) or src.get("chest")) else CART_FWD_WALK)   # 카트를 내려다보거나 폰·물건을 가슴 높이에서 볼 때는 손잡이 바로 뒤에 선 거리
+    right = src.get("cart_right", 0.0 if t == "cart" else CART_OFFSET[0])   # 카트 안을 내려다볼 때는 카트를 몸 정면에 둔다: 옆으로 비켜 있으면 시선이 틀어져 손잡이와 테두리가 기울어 보임 (12/7)
+    off = Vector((right * math.cos(rot) - fwd * math.sin(rot), right * math.sin(rot) + fwd * math.cos(rot), 0))
     return Vector((p.x, p.y, 0)) + off, rot
 
 
@@ -90,8 +95,21 @@ def _clay():
     m = bpy.data.materials.get("CLAY_grey") or bpy.data.materials.new("CLAY_grey")
     m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     o = nt.nodes.new("ShaderNodeOutputMaterial"); d = nt.nodes.new("ShaderNodeBsdfDiffuse")
-    d.inputs["Color"].default_value = (0.55, 0.55, 0.55, 1); nt.links.new(d.outputs[0], o.inputs["Surface"])
+    # 회색 0.55에 물체 색(object.color, 기본 흰색)을 곱한다: 카트만 물체 색을 어둡게 해서 밝은 바닥 위에서도 철사가 읽히게 함 (12/7)
+    info = nt.nodes.new("ShaderNodeObjectInfo"); mul = nt.nodes.new("ShaderNodeMixRGB"); mul.blend_type = "MULTIPLY"; mul.inputs[0].default_value = 1.0
+    mul.inputs[1].default_value = (0.55, 0.55, 0.55, 1); nt.links.new(info.outputs["Color"], mul.inputs[2])
+    nt.links.new(mul.outputs[0], d.inputs["Color"]); nt.links.new(d.outputs[0], o.inputs["Surface"])
     return m
+
+
+CART_GREY = 0.22   # 회색 렌더에서 카트 철사 · 테두리의 밝기 (다른 물체는 1)
+
+
+def _cart_tint(v):
+    cart = bpy.data.objects.get("PROP_cart")
+    for ob in ([cart] + list(cart.children_recursive) if cart else []):
+        if not ob.name.startswith(("PROP_phone_glow", "PROP_cartvar", "PROP_cartgood")):
+            ob.color = (v, v, v, 1)
 
 
 def render_cuts(ids=None, pct=19, samples=8, out=None, grey=False):
@@ -99,14 +117,23 @@ def render_cuts(ids=None, pct=19, samples=8, out=None, grey=False):
     vl = bpy.context.view_layer
     keep_ovr = vl.material_override
     if grey:
-        vl.material_override = _clay()
+        vl.material_override = _clay(); _cart_tint(CART_GREY)
     try:
-        return _render_cuts(ids, pct, samples, out)
+        return _render_cuts(ids, pct, samples, out, grey)
     finally:
+        if grey: _cart_tint(1.0)
         vl.material_override = keep_ovr if not grey else None
 
 
-def _render_cuts(ids, pct, samples, out):
+def _white(path):
+    """저장된 렌더에서 거의 흰색인 화소의 비율."""
+    import numpy as np
+    im = bpy.data.images.load(path, check_existing=False); im.colorspace_settings.name = "Non-Color"
+    a = np.empty(len(im.pixels), dtype=np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im)
+    return float((a.reshape(-1, 4)[:, :3].min(axis=1) >= 0.98).mean())
+
+
+def _render_cuts(ids, pct, samples, out, grey=False):
     s = bpy.context.scene
     root = _root()
     data = json.load(open(os.path.join(root, "Art", "Blender", "layout", f"{s.name}_cuts.json"), encoding="utf-8"))
@@ -128,7 +155,7 @@ def _render_cuts(ids, pct, samples, out):
             if cam is None:
                 cd = bpy.data.cameras.new(name); cd.sensor_width = 36
                 cam = bpy.data.objects.new(name, cd); col.objects.link(cam)
-            cam.data.lens = cut["lens"]
+            cam.data.lens = fr.get("lens", cut["lens"])   # 프레임에 lens가 있으면 그 프레임만 다른 렌즈 (앞 컷의 끝 그림을 그대로 이어받을 때)
             cam.location = Vector(fr["pos"])
             xf = _cart_xf(fr, cut["start"])
             if cart:
@@ -171,10 +198,33 @@ def _render_cuts(ids, pct, samples, out):
             _held(cam, items)
             hidden = [o for o in bpy.data.objects if fr.get("hide") and o.name.startswith(tuple(fr["hide"])) and not o.hide_render]
             for o in hidden: o.hide_render = True
+            shown_fr = [o for o in bpy.data.objects if fr.get("show") and o.name.startswith(tuple(fr["show"])) and o.hide_render]   # 이 프레임에서만 보일 물건
+            for o in shown_fr: o.hide_render = False
+            mv = fr.get("move")   # 이 프레임에서만 물체 묶음을 옮김 (차 세트를 캠핑장 입구에 세울 때). {"prefix": [...], "by": [x, y, z], "near": [x, y, 반경]}
+            moved = []
+            if mv:
+                nr = mv.get("near")
+                for o in bpy.data.objects:
+                    if o.parent is None and (o.name.startswith(tuple(mv["prefix"])) or (nr and o.type == "LIGHT" and (Vector((o.location.x - nr[0], o.location.y - nr[1])).length <= nr[2]))):
+                        moved.append((o, o.location.copy())); o.location = o.location + Vector(mv["by"])
+                bpy.context.view_layer.update()
+            _clk = bpy.data.objects.get("SET_clock_num") if fr.get("clock") else None   # 매장 시계 숫자를 이 프레임에서만 바꿈
+            _clk_old = _clk.data.body if _clk else None
+            if _clk: _clk.data.body = fr["clock"]
             s.camera = cam
             s.render.filepath = os.path.join(out, f"{cut['id']}_{which}.png")
             bpy.ops.render.render(write_still=True)
+            if grey:   # 회색 렌더가 하얗게 날아가면(화면의 10% 넘게) 이 프레임만 노출을 낮춰 다시 렌더: 선이 안 보이면 그림 도구가 형태를 지어냄 (12/7)
+                exp0 = s.view_settings.exposure
+                for _ in range(4):
+                    if _white(s.render.filepath) <= 0.10: break
+                    s.view_settings.exposure -= 0.6
+                    bpy.ops.render.render(write_still=True)
+                s.view_settings.exposure = exp0
             for o in hidden: o.hide_render = False
+            for o in shown_fr: o.hide_render = True
+            for o, loc in moved: o.location = loc
+            if _clk: _clk.data.body = _clk_old
         done.append(cut["id"])
     if cart:
         for o in [cart] + list(cart.children_recursive):

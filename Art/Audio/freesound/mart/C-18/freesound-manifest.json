@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:43:54.057Z",
+  "sounds": [
+    {
+      "soundId": 478247,
+      "name": "Conveyor belt",
+      "username": "TiesWijnen",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/TiesWijnen/sounds/478247/",
+      "fileName": "C-18_c1_478247_conveyor_belt.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:51.578Z"
+    },
+    {
+      "soundId": 495892,
+      "name": "Supermarket checkout conveyor belt with cash register till.wav",
+      "username": "volpone",
+      "license": "http://creativecommons.org/licenses/by/3.0/",
+      "url": "https://freesound.org/people/volpone/sounds/495892/",
+      "fileName": "C-18_c2_495892_supermarket_checkout_conveyor_belt_with_.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:43:54.054Z"
+    }
+  ]
+}

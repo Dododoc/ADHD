@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프리비즈 보기</title>
+<!-- Tools/previz_assemble.py가 컷 목록을 채워 Art/Video/previz/previz_view.html로 복사한다. 이 파일(틀)은 직접 열지 않는다. -->
+<style>
+  :root { --bg:#14161b; --panel:#1c1f26; --line:#2a2e37; --text:#e6e6e6; --dim:#8b909b; --acc:#ffd54a; --memo:#7fd1ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Malgun Gothic", sans-serif; display:grid; grid-template-columns: 1fr 380px; height:100vh; }
+  main { padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  video { width:100%; max-height:62vh; background:#000; border-radius:6px; }
+  .now { display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  .time { font:700 28px Consolas, monospace; color:var(--acc); }
+  .cutid { font-size:22px; font-weight:700; }
+  .sec { color:var(--dim); }
+  .desc { color:#cfd3da; min-height:1.4em; }
+  .bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  button { background:#2a2f3a; color:var(--text); border:1px solid #3a404c; border-radius:5px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button:hover { background:#353b48; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  .memo-in { display:flex; gap:6px; }
+  .memo-in input { flex:1; background:#0f1115; color:var(--text); border:1px solid #3a404c; border-radius:5px; padding:7px 9px; font:inherit; }
+  .keys { color:var(--dim); font-size:12px; }
+  aside { background:var(--panel); border-left:1px solid var(--line); overflow:auto; }
+  aside h3 { margin:0; padding:10px 12px 4px; font-size:12px; color:var(--dim); font-weight:400; position:sticky; top:0; background:var(--panel); }
+  .row { display:grid; grid-template-columns: 62px 58px 1fr; gap:6px; padding:5px 12px; cursor:pointer; border-left:3px solid transparent; }
+  .row:hover { background:#232733; }
+  .row.cur { background:#2b2a1e; border-left-color:var(--acc); }
+  .row .t { font-family:Consolas, monospace; color:var(--dim); }
+  .row .c { font-weight:700; }
+  .row .d { color:#b9bec8; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .m { grid-column: 1 / -1; color:var(--memo); font-size:12px; padding-left:68px; }
+  #memos { white-space:pre-wrap; background:#0f1115; border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-height:40px; color:var(--memo); font-size:13px; overflow:auto; max-height:18vh; }
+  .missing { color:#ff9b7a; font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <video id="v" src="previz_full.mp4" controls preload="auto"></video>
+  <div class="now"><span class="time" id="time">00:00.00</span><span class="cutid" id="cut">-</span><span class="sec" id="sec"></span></div>
+  <div class="desc" id="desc"></div>
+  <div class="bar">
+    <button id="prev">◀ 이전 컷</button><button id="play">재생 / 멈춤</button><button id="next">다음 컷 ▶</button>
+    <button id="loop">이 컷만 반복</button>
+    <span style="width:12px"></span>
+    <button data-rate="0.25">0.25배</button><button data-rate="0.5">0.5배</button><button data-rate="1" class="on">1배</button><button data-rate="2">2배</button>
+  </div>
+  <div class="memo-in"><input id="memo" placeholder="지금 시각에 메모 (예: 고개가 너무 빨리 돈다) → Enter"><button id="add">메모 추가</button></div>
+  <div class="bar"><button id="copy">메모 전체 복사</button><button id="clear">메모 지우기</button><span class="keys">Space 재생 · ←/→ 1초 · Shift+←/→ 5초 · ,/. 한 장 · [/] 이전·다음 컷 · L 반복 · M 메모 칸</span></div>
+  <div id="memos"></div>
+  <div class="missing" id="missing"></div>
+</main>
+<aside id="list"></aside>
+<script>
+const ROWS = [{"t": 0.0, "d": 6.0, "cut": "S0-1", "sec": "오프닝", "desc": "손으로 만든 움직임 (참고 영상)", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 6.0, "d": 5.0, "cut": "S0-2", "sec": "오프닝", "desc": "손으로 만든 움직임 (참고 영상)", "how": "손에 든 물건은 화면 아래에서 한 방향으로만 움직임"}, {"t": 11.0, "d": 7.0, "cut": "S1-1", "sec": "오프닝", "desc": "손으로 만든 움직임 (참고 영상)", "how": "카메라만 움직임"}, {"t": 18.0, "d": 3.0, "cut": "S1-3", "sec": "오프닝", "desc": "허브 화면에서 멈춤 → 생각 고르기", "how": "카메라만 움직임"}, {"t": 21.0, "d": 8.0, "cut": "MA-1", "sec": "마트 생각 1: 일단 고기 담으러 가볼까", "desc": "쇼케이스 앞으로 걸어감", "how": "카메라만 움직임"}, {"t": 29.0, "d": 3.5, "cut": "M1-1", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 와 이거 때깔 좋다", "desc": "쇼케이스 앞, 고기 두 구역", "how": "손에 든 물건은 화면 아래에서 한 방향으로만 움직임"}, {"t": 32.5, "d": 4.0, "cut": "M1-2", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 와 이거 때깔 좋다", "desc": "삼겹살 쪽 → 목살 쪽으로 시선이 오감", "how": "카메라만 움직임"}, {"t": 36.5, "d": 3.5, "cut": "M1-1m", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "desc": "폰 메모를 다시 봄", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 40.0, "d": 3.5, "cut": "M1-1mr", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "desc": "메모를 내리고 쇼케이스를 봄", "how": "카메라만 움직임"}, {"t": 43.5, "d": 2.5, "cut": "M1-3", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 저번에 고기 좀 부족했으니까 넉넉히 담자", "desc": "고기를 넉넉히 담음", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 46.0, "d": 3.0, "cut": "M2-1", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 아 라면냄새 장난 아니다", "desc": "정육 코너를 보다가 왼쪽 라면 시식대로", "how": "카메라만 움직임"}, {"t": 49.0, "d": 3.5, "cut": "M2-1b", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 아 라면냄새 장난 아니다", "desc": "시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷)", "how": "라면 시식: 컵이 입 쪽으로 올라오다 컷 → M2-1c"}, {"t": 52.5, "d": 3.5, "cut": "M2-1c", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 아 라면냄새 장난 아니다", "desc": "컵이 내려가며 '맛있네'", "how": "컵이 내려가며 '맛있네'. 컵 하나만 움직임"}, {"t": 56.0, "d": 4.0, "cut": "M2-2", "sec": "마트 생각 1: 일단 고기 담으러 가볼까 → 아 라면냄새 장난 아니다", "desc": "라면 묶음을 들어 보고 카트 안에", "how": "라면 묶음을 들어 봄 → 물건을 따라 카트로 시선이 내려감. 손은 물건을 쥔 채 한 방향으로만"}, {"t": 60.0, "d": 4.0, "cut": "MA-2", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모)", "desc": "주머니에서 폰을 꺼내 메모를 봄", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 64.0, "d": 3.5, "cut": "MA-2r", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모)", "desc": "폰을 주머니에 넣고 고개를 듦", "how": "카메라만 움직임"}, {"t": 67.5, "d": 3.0, "cut": "M3-1c", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모) → 언제 카톡이 이렇게 쌓였지", "desc": "폰: 메신저 목록", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 70.5, "d": 3.5, "cut": "M3-2", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모) → 언제 카톡이 이렇게 쌓였지", "desc": "폰을 보다가 고개를 들면 시간이 훌쩍 지나 있음 (시계 15:02 → 16:02, 진열 변화는 편집)", "how": "시간이 빨리 흐름: 고정 카메라 + 시계 숫자와 진열 변화. 빨리 감기는 편집으로"}, {"t": 74.0, "d": 3.0, "cut": "M3-1", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모) → 아 맞다 이번 주 과제…", "desc": "주머니에서 꺼낸 폰 (알림 내용은 화면에 덧씌움)", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 77.0, "d": 3.0, "cut": "M3-1n", "sec": "마트 생각 2: 아까 사려던 게 뭐였더라 (폰 메모) → 갑자기 웬 공지? 중간 성적은 언제 올라오지?", "desc": "폰: 공지 글", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 80.0, "d": 6.5, "cut": "MA-3", "sec": "마트 생각 3: 저기 ○○ 세일 행사하네? [설문S1]", "desc": "할인 안내판 앞으로", "how": "카메라만 움직임"}, {"t": 86.5, "d": 2.5, "cut": "M3-1sp", "sec": "마트 생각 3: 저기 ○○ 세일 행사하네? [설문S1] → 코팡이 더 싸네, 장바구니 담아놔야겠다", "desc": "폰: 쇼핑 앱 (할인 안내판 앞에서)", "how": "장소가 안 보이는 폰 근접 그림(어느 자리에서든 같은 그림) + Unity 화면"}, {"t": 89.0, "d": 6.0, "cut": "M3-2p", "sec": "마트 생각 3: 저기 ○○ 세일 행사하네? [설문S1] → 코팡이 더 싸네, 장바구니 담아놔야겠다", "desc": "고개를 들면 할인 안내판 앞 그대로", "how": "폰이 화면 아래로 내려가고 시선이 올라감"}, {"t": 95.0, "d": 4.0, "cut": "MA-5", "sec": "마트 생각 5: (진동) 뭐지 연락왔나", "desc": "주머니에서 폰을 꺼내 잠금 화면을 봄", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 99.0, "d": 3.5, "cut": "MA-5r", "sec": "마트 생각 5: (진동) 뭐지 연락왔나", "desc": "폰을 주머니에 넣고 고개를 듦", "how": "카메라만 움직임"}, {"t": 102.5, "d": 3.0, "cut": "M3-1g", "sec": "마트 생각 5: (진동) 뭐지 연락왔나 → 팀플 단톡 답장해야 하는데", "desc": "폰: 단체 대화방", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 105.5, "d": 3.0, "cut": "M4-1", "sec": "마트 생각 5: (진동) 뭐지 연락왔나 → 오? 이 사진 진짜 오랜만이다ㅋㅋㅋㅋㅋ", "desc": "폰 사진첩", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 108.5, "d": 3.0, "cut": "M4-2", "sec": "마트 생각 5: (진동) 뭐지 연락왔나 → 오? 이 사진 진짜 오랜만이다ㅋㅋㅋㅋㅋ", "desc": "마시멜로 굽던 사진을 보다가 고개를 들면 매장 시계가 넘어가 있음 (폰은 손에 든 채)", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 111.5, "d": 4.0, "cut": "MA-6", "sec": "마트 생각 6: 아까 주차장에서 본 고양이 사진...", "desc": "주머니에서 폰을 꺼내 고양이 사진을 봄", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 115.5, "d": 3.5, "cut": "MA-6r", "sec": "마트 생각 6: 아까 주차장에서 본 고양이 사진...", "desc": "폰을 주머니에 넣고 고개를 듦", "how": "카메라만 움직임"}, {"t": 119.0, "d": 3.0, "cut": "M4-1g", "sec": "마트 생각 6: 아까 주차장에서 본 고양이 사진... → 아 그때 사진 찍어놓은 거 있었는데 어딨지", "desc": "폰: 사진첩을 넘김", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 122.0, "d": 13.5, "cut": "M5-1", "sec": "마트 생각 6: 아까 주차장에서 본 고양이 사진... → 오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네", "desc": "허브에서 오른쪽 안쪽 장난감 섬 앞까지 걸어감 (나도 모르게 끌려가듯)", "how": "카메라만 움직임"}, {"t": 135.5, "d": 3.5, "cut": "M5-3", "sec": "마트 생각 6: 아까 주차장에서 본 고양이 사진... → 오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네", "desc": "장난감 섬 위의 고양이 인형 → 들고 봄 ('고양이랑 똑같이 생겼네'가 성립하는 순간)", "how": "손에 든 물건은 화면 아래에서 한 방향으로만 움직임"}, {"t": 139.0, "d": 3.5, "cut": "M5-2", "sec": "마트 생각 7: 오 레고 코너다 → 어릴 때도 비쌌지만 여전히 비싸네", "desc": "쪼그려 앉아 블록 상자를 봄 (천천히 다가감)", "how": "손에 든 물건은 화면 아래에서 한 방향으로만 움직임"}, {"t": 142.5, "d": 2.5, "cut": "M4-1gp", "sec": "마트 생각 7: 오 레고 코너다 → 아 그때 사진 찍어놓은 거 있었는데 어딨지", "desc": "폰: 사진첩을 넘김 (허브가 아닌 자리에서)", "how": "장소가 안 보이는 폰 근접 그림(어느 자리에서든 같은 그림) + Unity 화면"}, {"t": 145.0, "d": 2.5, "cut": "M4-1p", "sec": "마트 생각 7: 오 레고 코너다 → 아 그때 사진 찍어놓은 거 있었는데 어딨지", "desc": "폰: 사진첩 (허브가 아닌 자리에서)", "how": "장소가 안 보이는 폰 근접 그림(어느 자리에서든 같은 그림) + Unity 화면"}, {"t": 147.5, "d": 13.5, "cut": "M4-2t", "sec": "마트 생각 7: 오 레고 코너다 → 아 그때 사진 찍어놓은 거 있었는데 어딨지", "desc": "고개를 들면 장난감 섬 앞 그대로", "how": "폰이 화면 아래로 내려가고 시선이 올라감"}, {"t": 161.0, "d": 4.0, "cut": "MA-8", "sec": "마트 생각 8: 지난번 캠핑 진짜 재밌었는데", "desc": "캠핑 시즌 매대 앞으로", "how": "카메라만 움직임"}, {"t": 165.0, "d": 4.0, "cut": "M4-2p", "sec": "마트 생각 8: 지난번 캠핑 진짜 재밌었는데 → 마시멜로 구워먹었던 게 좋았지", "desc": "고개를 들면 캠핑 매대 앞 그대로", "how": "폰이 화면 아래로 내려가고 시선이 올라감"}, {"t": 169.0, "d": 6.0, "cut": "MA-8w", "sec": "마트 생각 8: 지난번 캠핑 진짜 재밌었는데 → 저번에 고기 좀 부족했으니까 넉넉히 담자", "desc": "캠핑 매대 → 정육 쇼케이스 앞으로", "how": "카메라만 움직임"}, {"t": 175.0, "d": 3.0, "cut": "M6-1", "sec": "마트 생각 9: [설문S3] 어? ○○다!", "desc": "할인 안내판 → 사은품 보냉백 (꼬리 생각 '보냉백 콜라보네?')", "how": "카메라만 움직임"}, {"t": 178.0, "d": 3.5, "cut": "M6-2", "sec": "마트 생각 9: [설문S3] 어? ○○다! → 맥주 사면 ○○ 보냉백 주는 거야?", "desc": "냉장고 속 캔 (천천히 다가감)", "how": "냉장고 문을 열고 캔을 꺼냄: 문이 열리다 컷 → 캔이 화면으로 들어옴"}, {"t": 181.5, "d": 10.5, "cut": "M6-1w", "sec": "마트 생각 9: [설문S3] 어? ○○다! → 요즘은 무슨 캐릭터가 제일 인기있나?", "desc": "할인 안내판 앞 → 장난감 섬 앞으로", "how": "카메라만 움직임"}, {"t": 192.0, "d": 2.5, "cut": "K0-1", "sec": "계산대", "desc": "친구 전화 (폰 근접)", "how": "장소가 안 보이는 폰 근접 그림(어느 자리에서든 같은 그림) + Unity 화면. 영상 없음"}, {"t": 194.5, "d": 10.0, "cut": "K1-1", "sec": "계산대", "desc": "계산대로 급하게. 시선은 계산대 쪽(앞)으로 올려 카트 안은 화면 아래로 빠짐 (12/6: 경로마다 카트 내용이 달라서)", "how": "카메라만 움직임"}, {"t": 204.5, "d": 10.5, "cut": "K3-1", "sec": "캠핑장 가는 길", "desc": "카트 → 계산대 컨베이어", "how": "카메라만 움직임"}, {"t": 215.0, "d": 3.0, "cut": "K2-1", "sec": "흐름에 없는 컷", "desc": "계산대 앞에서 카트 안을 내려다봄", "how": "카메라만 움직임"}, {"t": 218.0, "d": 2.5, "cut": "K2h-1", "sec": "흐름에 없는 컷", "desc": "친구가 고기를 가지러 정육 코너로 뛰어감 (M2~M6)", "how": "가까이 본 정지 이미지 + Unity 흔들림"}, {"t": 220.5, "d": 2.5, "cut": "K2f-1", "sec": "흐름에 없는 컷", "desc": "친구가 고기를 대신 넣어 줌 (M3 · M4 · M5)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 223.0, "d": 2.5, "cut": "K2i-1", "sec": "흐름에 없는 컷", "desc": "친구가 고기를 대신 넣어 줌 (M3: 음료 있는 카트)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 225.5, "d": 2.5, "cut": "K2j-1", "sec": "흐름에 없는 컷", "desc": "카트: 쌈 · 음료 · 고기 (M3, 친구가 채운 뒤)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 228.0, "d": 2.5, "cut": "K2a-1", "sec": "흐름에 없는 컷", "desc": "쌈 · 고기. M1의 카트, 또는 친구가 고기를 채운 뒤 (M3 · M4 · M5)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 230.5, "d": 2.5, "cut": "K2b-1", "sec": "흐름에 없는 컷", "desc": "쌈 · 라면 · 고기. 친구가 고기를 채운 뒤의 카트 (M2)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 233.0, "d": 2.5, "cut": "K2d-1", "sec": "흐름에 없는 컷", "desc": "쌈 · 콜라보 맥주 · 보냉백 · 음료 · 고기. 친구가 고기를 채운 뒤의 카트 (M6)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 235.5, "d": 3.0, "cut": "M3-1s", "sec": "흐름에 없는 컷", "desc": "폰: 쇼핑 앱", "how": "주머니에서 폰을 꺼내 드는 영상(장면 공용) → 폰 근접 이미지 + Unity 화면. 넘김은 화면 내용이 움직이고, 누를 때만 엄지 조각이 움직임"}, {"t": 238.5, "d": 2.5, "cut": "K2g-1", "sec": "흐름에 없는 컷", "desc": "카트: 쌈 · 음료 (M3 도착 시)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 241.0, "d": 2.5, "cut": "K2k-1", "sec": "흐름에 없는 컷", "desc": "카트: 쌈 · 고기 두 팩 (M1 넉넉히)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 243.5, "d": 2.5, "cut": "K2m-1", "sec": "흐름에 없는 컷", "desc": "카트: 쌈 · 라면 (M2 도착 시)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}, {"t": 246.0, "d": 2.5, "cut": "K2n-1", "sec": "흐름에 없는 컷", "desc": "카트: 쌈 · 맥주 · 보냉백 · 음료 (M6 도착 시)", "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)"}];
+const MISSING = ["O-2", "O-3", "O-4", "K3-1b", "K3-2", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2", "C1c-1", "C1-1", "C3-1", "C1c-2", "C2b-1", "C5-1s", "C1b-1", "C2-1", "C4-1", "C4-2", "CA-4", "CA-4r", "C5-1m", "C5-1i", "CA-5", "CA-5r", "C6c-1", "CA-6", "CA-6r", "C6a-1", "C6b-1", "CA-7", "CA-7r", "T-1", "T-2", "T-3", "E1-1", "E1-2", "E1-1d", "E1-2d", "E2-1", "E2-2", "E2-1b", "E2-2b", "E3-1", "E3-2", "E3-1b", "E3-2b", "E4-0", "E4-1", "E4-2", "E4-3", "E4-1d", "E4-2d", "E5-1", "E5-2", "E5-2c", "E5-1b", "E5-2b", "E6-1", "E6-2", "E6-3", "E6-1d", "E6-2d", "E6-3d"];
+const v = document.getElementById("v"), list = document.getElementById("list");
+const KEY = "previz_memos_v1";
+let memos = JSON.parse(localStorage.getItem(KEY) || "[]"), loop = false, curIdx = -1;
+const fmt = t => { const m = Math.floor(t / 60), s = t - m * 60; return String(m).padStart(2, "0") + ":" + s.toFixed(2).padStart(5, "0"); };
+const idxAt = t => { for (let i = ROWS.length - 1; i >= 0; i--) if (t >= ROWS[i].t - 1e-3) return i; return 0; };
+function build() {
+  list.innerHTML = ""; let lastSec = null;
+  ROWS.forEach((r, i) => {
+    if (r.sec !== lastSec) { const h = document.createElement("h3"); h.textContent = r.sec; list.appendChild(h); lastSec = r.sec; }
+    const d = document.createElement("div"); d.className = "row"; d.id = "r" + i;
+    d.innerHTML = `<span class="t">${fmt(r.t)}</span><span class="c">${r.cut}</span><span class="d" title="${(r.desc + " / " + r.how).replace(/"/g, "&quot;")}">${r.d.toFixed(1)}초 · ${r.desc}</span>`;
+    memos.filter(m => m.cut === r.cut).forEach(m => { const e = document.createElement("div"); e.className = "m"; e.textContent = `${fmt(m.t)} (컷 안 ${m.local.toFixed(1)}초) ${m.text}`; d.appendChild(e); });
+    d.onclick = () => { v.currentTime = r.t + 0.001; };
+    list.appendChild(d);
+  });
+  document.getElementById("memos").textContent = memos.length ? memos.map(m => `${fmt(m.t)}  ${m.cut} 컷 안 ${m.local.toFixed(1)}초  ${m.text}`).join("\n") : "(메모 없음)";
+  document.getElementById("missing").textContent = MISSING.length ? "아직 렌더되지 않은 컷: " + MISSING.join(" ") : "";
+  curIdx = -1; tick();
+}
+function tick() {
+  const t = v.currentTime, i = idxAt(t), r = ROWS[i];
+  document.getElementById("time").textContent = fmt(t);
+  if (r) {
+    if (loop && t >= r.t + r.d - 0.05) { v.currentTime = r.t + 0.001; }
+    if (i !== curIdx) {
+      document.querySelectorAll(".row.cur").forEach(e => e.classList.remove("cur"));
+      const e = document.getElementById("r" + i); if (e) { e.classList.add("cur"); e.scrollIntoView({ block: "nearest" }); }
+      document.getElementById("cut").textContent = r.cut; document.getElementById("sec").textContent = r.sec;
+      document.getElementById("desc").textContent = r.desc + (r.how ? "  ·  " + r.how : ""); curIdx = i;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+function addMemo() {
+  const inp = document.getElementById("memo"), text = inp.value.trim(); if (!text) return;
+  const t = v.currentTime, r = ROWS[idxAt(t)];
+  memos.push({ t, cut: r ? r.cut : "-", local: r ? t - r.t : t, text }); memos.sort((a, b) => a.t - b.t);
+  localStorage.setItem(KEY, JSON.stringify(memos)); inp.value = ""; build();
+}
+const jumpCut = d => { const i = Math.max(0, Math.min(ROWS.length - 1, idxAt(v.currentTime) + d)); v.currentTime = ROWS[i].t + 0.001; };
+document.getElementById("prev").onclick = () => jumpCut(-1);
+document.getElementById("next").onclick = () => jumpCut(1);
+document.getElementById("play").onclick = () => v.paused ? v.play() : v.pause();
+document.getElementById("loop").onclick = e => { loop = !loop; e.target.classList.toggle("on", loop); };
+document.getElementById("add").onclick = addMemo;
+document.getElementById("memo").addEventListener("keydown", e => { if (e.key === "Enter") addMemo(); e.stopPropagation(); });
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(document.getElementById("memos").textContent);
+document.getElementById("clear").onclick = () => { if (confirm("메모를 모두 지울까요?")) { memos = []; localStorage.setItem(KEY, "[]"); build(); } };
+document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { v.playbackRate = +b.dataset.rate; document.querySelectorAll("[data-rate]").forEach(x => x.classList.toggle("on", x === b)); });
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === "ArrowLeft") { e.preventDefault(); v.currentTime -= e.shiftKey ? 5 : 1; }
+  else if (k === "ArrowRight") { e.preventDefault(); v.currentTime += e.shiftKey ? 5 : 1; }
+  else if (k === ",") { v.pause(); v.currentTime -= 1 / 24; }
+  else if (k === ".") { v.pause(); v.currentTime += 1 / 24; }
+  else if (k === "[") jumpCut(-1);
+  else if (k === "]") jumpCut(1);
+  else if (k === "l" || k === "L") document.getElementById("loop").click();
+  else if (k === "m" || k === "M") { e.preventDefault(); document.getElementById("memo").focus(); }
+});
+build();
+</script>
+</body>
+</html>

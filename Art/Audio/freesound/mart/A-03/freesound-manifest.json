@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:48:44.994Z",
+  "sounds": [
+    {
+      "soundId": 473996,
+      "name": "Space Arp F Chords.wav",
+      "username": "BuytheField",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/BuytheField/sounds/473996/",
+      "fileName": "A-03_c1_473996_space_arp_f_chords_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:47:35.307Z"
+    },
+    {
+      "soundId": 561190,
+      "name": "Tropicorp Advertisement",
+      "username": "code_box",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/code_box/sounds/561190/",
+      "fileName": "A-03_c3_561190_tropicorp_advertisement.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:48:44.985Z"
+    },
+    {
+      "soundId": 691837,
+      "name": "Easy Going Music Loop",
+      "username": "Seth_Makes_Sounds",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Seth_Makes_Sounds/sounds/691837/",
+      "fileName": "A-03_c2_691837_easy_going_music_loop.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:48:33.512Z"
+    }
+  ]
+}

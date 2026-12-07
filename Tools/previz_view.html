@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>프리비즈 보기</title>
+<!-- Tools/previz_assemble.py가 컷 목록을 채워 Art/Video/previz/previz_view.html로 복사한다. 이 파일(틀)은 직접 열지 않는다. -->
+<style>
+  :root { --bg:#14161b; --panel:#1c1f26; --line:#2a2e37; --text:#e6e6e6; --dim:#8b909b; --acc:#ffd54a; --memo:#7fd1ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Malgun Gothic", sans-serif; display:grid; grid-template-columns: 1fr 380px; height:100vh; }
+  main { padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  video { width:100%; max-height:62vh; background:#000; border-radius:6px; }
+  .now { display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  .time { font:700 28px Consolas, monospace; color:var(--acc); }
+  .cutid { font-size:22px; font-weight:700; }
+  .sec { color:var(--dim); }
+  .desc { color:#cfd3da; min-height:1.4em; }
+  .bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  button { background:#2a2f3a; color:var(--text); border:1px solid #3a404c; border-radius:5px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button:hover { background:#353b48; }
+  button.on { border-color:var(--acc); color:var(--acc); }
+  .memo-in { display:flex; gap:6px; }
+  .memo-in input { flex:1; background:#0f1115; color:var(--text); border:1px solid #3a404c; border-radius:5px; padding:7px 9px; font:inherit; }
+  .keys { color:var(--dim); font-size:12px; }
+  aside { background:var(--panel); border-left:1px solid var(--line); overflow:auto; }
+  aside h3 { margin:0; padding:10px 12px 4px; font-size:12px; color:var(--dim); font-weight:400; position:sticky; top:0; background:var(--panel); }
+  .row { display:grid; grid-template-columns: 62px 58px 1fr; gap:6px; padding:5px 12px; cursor:pointer; border-left:3px solid transparent; }
+  .row:hover { background:#232733; }
+  .row.cur { background:#2b2a1e; border-left-color:var(--acc); }
+  .row .t { font-family:Consolas, monospace; color:var(--dim); }
+  .row .c { font-weight:700; }
+  .row .d { color:#b9bec8; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .m { grid-column: 1 / -1; color:var(--memo); font-size:12px; padding-left:68px; }
+  #memos { white-space:pre-wrap; background:#0f1115; border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-height:40px; color:var(--memo); font-size:13px; overflow:auto; max-height:18vh; }
+  .missing { color:#ff9b7a; font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <video id="v" src="previz_full.mp4" controls preload="auto"></video>
+  <div class="now"><span class="time" id="time">00:00.00</span><span class="cutid" id="cut">-</span><span class="sec" id="sec"></span></div>
+  <div class="desc" id="desc"></div>
+  <div class="bar">
+    <button id="prev">◀ 이전 컷</button><button id="play">재생 / 멈춤</button><button id="next">다음 컷 ▶</button>
+    <button id="loop">이 컷만 반복</button>
+    <span style="width:12px"></span>
+    <button data-rate="0.25">0.25배</button><button data-rate="0.5">0.5배</button><button data-rate="1" class="on">1배</button><button data-rate="2">2배</button>
+  </div>
+  <div class="memo-in"><input id="memo" placeholder="지금 시각에 메모 (예: 고개가 너무 빨리 돈다) → Enter"><button id="add">메모 추가</button></div>
+  <div class="bar"><button id="copy">메모 전체 복사</button><button id="clear">메모 지우기</button><span class="keys">Space 재생 · ←/→ 1초 · Shift+←/→ 5초 · ,/. 한 장 · [/] 이전·다음 컷 · L 반복 · M 메모 칸</span></div>
+  <div id="memos"></div>
+  <div class="missing" id="missing"></div>
+</main>
+<aside id="list"></aside>
+<script>
+const ROWS = /*ROWS*/[];
+const MISSING = /*MISSING*/[];
+const v = document.getElementById("v"), list = document.getElementById("list");
+const KEY = "previz_memos_v1";
+let memos = JSON.parse(localStorage.getItem(KEY) || "[]"), loop = false, curIdx = -1;
+const fmt = t => { const m = Math.floor(t / 60), s = t - m * 60; return String(m).padStart(2, "0") + ":" + s.toFixed(2).padStart(5, "0"); };
+const idxAt = t => { for (let i = ROWS.length - 1; i >= 0; i--) if (t >= ROWS[i].t - 1e-3) return i; return 0; };
+function build() {
+  list.innerHTML = ""; let lastSec = null;
+  ROWS.forEach((r, i) => {
+    if (r.sec !== lastSec) { const h = document.createElement("h3"); h.textContent = r.sec; list.appendChild(h); lastSec = r.sec; }
+    const d = document.createElement("div"); d.className = "row"; d.id = "r" + i;
+    d.innerHTML = `<span class="t">${fmt(r.t)}</span><span class="c">${r.cut}</span><span class="d" title="${(r.desc + " / " + r.how).replace(/"/g, "&quot;")}">${r.d.toFixed(1)}초 · ${r.desc}</span>`;
+    memos.filter(m => m.cut === r.cut).forEach(m => { const e = document.createElement("div"); e.className = "m"; e.textContent = `${fmt(m.t)} (컷 안 ${m.local.toFixed(1)}초) ${m.text}`; d.appendChild(e); });
+    d.onclick = () => { v.currentTime = r.t + 0.001; };
+    list.appendChild(d);
+  });
+  document.getElementById("memos").textContent = memos.length ? memos.map(m => `${fmt(m.t)}  ${m.cut} 컷 안 ${m.local.toFixed(1)}초  ${m.text}`).join("\n") : "(메모 없음)";
+  document.getElementById("missing").textContent = MISSING.length ? "아직 렌더되지 않은 컷: " + MISSING.join(" ") : "";
+  curIdx = -1; tick();
+}
+function tick() {
+  const t = v.currentTime, i = idxAt(t), r = ROWS[i];
+  document.getElementById("time").textContent = fmt(t);
+  if (r) {
+    if (loop && t >= r.t + r.d - 0.05) { v.currentTime = r.t + 0.001; }
+    if (i !== curIdx) {
+      document.querySelectorAll(".row.cur").forEach(e => e.classList.remove("cur"));
+      const e = document.getElementById("r" + i); if (e) { e.classList.add("cur"); e.scrollIntoView({ block: "nearest" }); }
+      document.getElementById("cut").textContent = r.cut; document.getElementById("sec").textContent = r.sec;
+      document.getElementById("desc").textContent = r.desc + (r.how ? "  ·  " + r.how : ""); curIdx = i;
+    }
+  }
+  requestAnimationFrame(tick);
+}
+function addMemo() {
+  const inp = document.getElementById("memo"), text = inp.value.trim(); if (!text) return;
+  const t = v.currentTime, r = ROWS[idxAt(t)];
+  memos.push({ t, cut: r ? r.cut : "-", local: r ? t - r.t : t, text }); memos.sort((a, b) => a.t - b.t);
+  localStorage.setItem(KEY, JSON.stringify(memos)); inp.value = ""; build();
+}
+const jumpCut = d => { const i = Math.max(0, Math.min(ROWS.length - 1, idxAt(v.currentTime) + d)); v.currentTime = ROWS[i].t + 0.001; };
+document.getElementById("prev").onclick = () => jumpCut(-1);
+document.getElementById("next").onclick = () => jumpCut(1);
+document.getElementById("play").onclick = () => v.paused ? v.play() : v.pause();
+document.getElementById("loop").onclick = e => { loop = !loop; e.target.classList.toggle("on", loop); };
+document.getElementById("add").onclick = addMemo;
+document.getElementById("memo").addEventListener("keydown", e => { if (e.key === "Enter") addMemo(); e.stopPropagation(); });
+document.getElementById("copy").onclick = () => navigator.clipboard.writeText(document.getElementById("memos").textContent);
+document.getElementById("clear").onclick = () => { if (confirm("메모를 모두 지울까요?")) { memos = []; localStorage.setItem(KEY, "[]"); build(); } };
+document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { v.playbackRate = +b.dataset.rate; document.querySelectorAll("[data-rate]").forEach(x => x.classList.toggle("on", x === b)); });
+document.addEventListener("keydown", e => {
+  const k = e.key;
+  if (k === " ") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  else if (k === "ArrowLeft") { e.preventDefault(); v.currentTime -= e.shiftKey ? 5 : 1; }
+  else if (k === "ArrowRight") { e.preventDefault(); v.currentTime += e.shiftKey ? 5 : 1; }
+  else if (k === ",") { v.pause(); v.currentTime -= 1 / 24; }
+  else if (k === ".") { v.pause(); v.currentTime += 1 / 24; }
+  else if (k === "[") jumpCut(-1);
+  else if (k === "]") jumpCut(1);
+  else if (k === "l" || k === "L") document.getElementById("loop").click();
+  else if (k === "m" || k === "M") { e.preventDefault(); document.getElementById("memo").focus(); }
+});
+build();
+</script>
+</body>
+</html>

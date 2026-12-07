@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:42:40.446Z",
+  "sounds": [
+    {
+      "soundId": 389548,
+      "name": "Plastic_bag_bread_crinkle_1.wav",
+      "username": "J0hnLang",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/J0hnLang/sounds/389548/",
+      "fileName": "C-08_c1_389548_plastic_bag_bread_crinkle_1_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:34.648Z"
+    },
+    {
+      "soundId": 389667,
+      "name": "Plastic bag crinkle; medium distant.wav",
+      "username": "TylerAM",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/TylerAM/sounds/389667/",
+      "fileName": "C-08_c3_389667_plastic_bag_crinkle_medium_distant_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:40.442Z"
+    },
+    {
+      "soundId": 582298,
+      "name": "instant noodle foil crackle 01.wav",
+      "username": "TitanKaempfer",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/TitanKaempfer/sounds/582298/",
+      "fileName": "C-08_c2_582298_instant_noodle_foil_crackle_01_wav.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:42:36.529Z"
+    }
+  ]
+}

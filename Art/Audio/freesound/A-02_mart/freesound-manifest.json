@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-07T13:09:13.663Z",
+  "sounds": [
+    {
+      "soundId": 237331,
+      "name": "Supermarket",
+      "username": "Soundkrampf",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Soundkrampf/sounds/237331/",
+      "fileName": "cand04_237331_soundkrampf.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:05:51.810Z"
+    },
+    {
+      "soundId": 326629,
+      "name": "russia auchan",
+      "username": "KEDR_SFX",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/KEDR_SFX/sounds/326629/",
+      "fileName": "cand06_326629_russia_auchan_binaural.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:09:13.657Z"
+    },
+    {
+      "soundId": 395618,
+      "name": "Supermarket ambience.wav",
+      "username": "BeeProductive",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/BeeProductive/sounds/395618/",
+      "fileName": "cand02_395618_uk_walk_no_tills.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:05:14.385Z"
+    },
+    {
+      "soundId": 456401,
+      "name": "Hungarian Grocery Store Ambience (Aldi)",
+      "username": "Frigus_XIII",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/Frigus_XIII/sounds/456401/",
+      "fileName": "cand01_456401_aldi_quiet_fridge.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:04:07.999Z"
+    },
+    {
+      "soundId": 617520,
+      "name": "Supermarket Ambience",
+      "username": "neilraouf",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/neilraouf/sounds/617520/",
+      "fileName": "cand03_617520_swiss.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:05:31.575Z"
+    },
+    {
+      "soundId": 727872,
+      "name": "ambience, city, lenta, kashier, supermarket, Moscow",
+      "username": "AlexanderChe",
+      "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://freesound.org/people/AlexanderChe/sounds/727872/",
+      "fileName": "cand05_727872_moscow_lenta.mp3",
+      "quality": "hq",
+      "format": "mp3",
+      "downloadedAt": "2026-12-07T13:06:34.066Z"
+    }
+  ]
+}

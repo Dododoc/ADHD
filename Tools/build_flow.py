@@ -16,7 +16,7 @@ MART_TAILS = {
  "m_color": ("와 이거 때깔 좋다", "M1", ["M1-1", "M1-2"]),
  "m_howmuch": ("삼겹살 몇 근, 목살 몇 근?", "M1", ["M1-1", "M1-2"]),
  "m_list": ("잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "M1", ["M1-1m", "M1-1mr", "M1-1", "M1-2"]),
- "m_plenty": ("저번에 고기 좀 부족했으니까 넉넉히 담자", "M1", ["M1-1", "M1-2", "M1-3"]),
+ "m_plenty": ("저번에 고기 좀 부족했으니까 넉넉히 담자", "M1", ["M1-1", "M1-2", "M1-3", "M1-3w"]),
  "m_smell": ("아 라면냄새 장난 아니다", "M2", ["M2-1", "M2-1b", "M2-1c", "M2-2"]),
  "m_taste": ("이쪽으로 온 김에 라면 시식이나 하고 가자", "M2", ["M2-1", "M2-1b", "M2-1c", "M2-2"]),
  "m_yum": ("맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?", "M2", ["M2-1", "M2-1b", "M2-1c", "M2-2"]),
@@ -37,6 +37,8 @@ MART_TAILS = {
  "m_dmart": ("앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지", "M6", ["M6-1", "M6-2"]),
  "m_cute": ("아 귀엽다.. 맥주 살 겸 이걸로 하나 살까", "M6", ["M6-1", "M6-2"]),
 }
+# 꼬리 생각에 따라 계산대 카트가 달라지는 경우 (없으면 결과의 cart를 쓴다)
+TAIL_CART = {"m_plenty": ["K2-1k", "K2k-1"]}   # 고기를 두 팩 담았으므로 계산대 카트에도 두 팩
 MART_INITIAL = [
  ("일단 고기 담으러 가볼까", ["m_color", "m_howmuch", "m_list", "m_plenty", "m_smell", "m_taste"]),
  ("아까 사려던 게 뭐였더라 (폰 메모)", ["m_howmuch", "m_list", "m_katalk", "m_homework", "m_notice"]),
@@ -94,13 +96,90 @@ CAMP_TAILS["c_warm"] = (CAMP_TAILS["c_warm"][0], "C1", ["C1-1", "C3-1"])
 for _k in ("c_tomorrow", "c_star", "c_space"):
     CAMP_TAILS[_k] = (CAMP_TAILS[_k][0], "C4", ["C4-1", "C4-2"])
 
+# 12/8 오후: 계산대 카트 정지 그림 앞에는 카트 안을 내려다보는 영상(K2-1, 내용별 K2-1a · k · m · n)을 먼저 둔다 (K1-1에서 정지 그림으로 확 바뀌지 않게)
+# 12/4: 카트에는 화면에서 집은 것만 있다. meat = 내가 직접 고기를 샀는가 (M1만). 나머지는 계산대에서 친구가 가져옴(K2h-1).
+# drink = 음료를 집었는가 (M6의 냉장고에서만). 엔딩 규칙(유형)은 그대로
 MART_RESULTS = {  # 유형: 빠뜨림 = 추가 물건 없음 / 더함 = 추가 물건 있음. cart = 계산대 카트 컷
- "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2a-1"]},
- "M2": {"name": "시식 · 라면", "type": "더함", "meat": True, "drink": True, "extra": "라면", "cart": ["K2b-1"]},
- "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": True, "extra": None, "cart": ["K2g-1", "K2a-1"]},
- "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2a-1"]},
- "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2a-1"]},
- "M6": {"name": "콜라보 맥주", "type": "더함", "meat": True, "drink": True, "extra": "맥주", "cart": ["K2d-1"]},
+ "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2-1a", "K2a-1"]},
+ "M2": {"name": "시식 · 라면", "type": "더함", "meat": False, "drink": False, "extra": "라면", "cart": ["K2-1m", "K2m-1", "K2h-1", "K2b-1"]},
+ "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2a-1"]},
+ "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2a-1"]},
+ "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2a-1"]},
+ "M6": {"name": "콜라보 맥주", "type": "더함", "meat": False, "drink": True, "extra": "맥주", "cart": ["K2-1n", "K2n-1", "K2h-1", "K2d-1"]},
+}
+# 그림 번호를 지키려고 남기는 옛 순서 (12/4 전의 계산대 카트 순서). 흐름에서 빠진 K2g · K2i · K2j도 번호는 유지
+KEEP_NUMBERS = ["K2a-1", "K2b-1", "K2g-1", "K2h-1", "K2i-1", "K2j-1", "K2-1", "K2f-1", "K2d-1"]
+# 초기 생각 × 꼬리 생각에 따라 결과 컷을 통째로 바꾸는 경우 (다가간 자리에서 결과 자리로 순간이동하지 않게, 12/4)
+# 없으면 예전 규칙: 꼬리 생각의 clips 중 approach에 없는 컷 (+ 필요하면 return 컷)
+_SALE, _CAMPING, _LEGO, _S3, _MEMO = "저기 ○○ 세일 행사하네? [설문S1]", "지난번 캠핑 진짜 재밌었는데", "오 레고 코너다", "[설문S3] 어? ○○다!", "아까 사려던 게 뭐였더라 (폰 메모)"
+ROUTES = {
+ _MEMO: {"m_howmuch": ["MA-2r", "MA-1", "M1-1", "M1-2"], "m_list": ["MA-2r", "MA-1", "M1-1", "M1-2"]},   # 폰을 넣고 쇼케이스까지 걸어감 (방금 메모를 봤으므로 M1-1m은 뺌)
+ # 12/8: 라면 시식대는 다가간 자리에서 출발하고, 카트를 둔 그 자리로 돌아와 라면을 넣음 (허브로 순간이동하지 않게)
+ "일단 고기 담으러 가볼까": {"m_smell": ["M2-1m", "M2-1b", "M2-1c", "M2-2m"], "m_taste": ["M2-1m", "M2-1b", "M2-1c", "M2-2m"]},
+ _SALE: {"m_shop": ["M3-1sp", "M3-2p"],                                                                 # 안내판 앞에서 폰 → 그 자리에서 고개를 듦
+         "m_smell": ["M2-1s", "M2-1b", "M2-1c", "M2-2s"], "m_taste": ["M2-1s", "M2-1b", "M2-1c", "M2-2s"], "m_put": ["M2-1s", "M2-1b", "M2-1c", "M2-2s"]},
+ _CAMPING: {"m_mallow": ["M4-1p", "M4-2p"], "m_where": ["M4-1gp", "M4-1p", "M4-2p"], "m_longtime": ["M4-1p", "M4-2p"],
+            "m_plenty": ["MA-8w", "M1-1", "M1-2", "M1-3", "M1-3w"]},                                             # 캠핑 매대 → 쇼케이스까지 걸어감
+ _LEGO: {"m_where": ["M4-1gt", "M4-1t", "M4-2t"]},                                                     # 12/8: 장난감 섬 앞에서 폰을 봄 (배경이 그 자리)
+ _S3: {"m_kids": ["M6-1w", "M5-2"]},                                                                    # 안내판 앞 → 장난감 섬까지 걸어감
+}
+# 꼬리 생각에 따라 탄 고기 장면이 달라지는 경우: 조리대에 가 있는 채로 고기가 탐
+TAIL_BURNT = {"c_minsu": ["T-1b", "T-2", "T-3"], "c_speaker": ["T-1c", "T-2", "T-3"]}
+# 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
+# 문구 출처: Tools/build_thought_review.py의 FLOWING (Figma 메모 "맛있네→ 흐생"). M4-2 계열은 12/4에 같은 문구로 추가
+FLOWING = {
+ "M2-1c": {"at": 0.45, "sec": 2.2, "text": "맛있네"},
+ "M3-1s": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"}, "M3-1sp": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"},
+ "M5-3": {"at": 0.55, "sec": 2.4, "text": "진짜 똑같이 / 생겼네!"},
+}
+for _c in ("M3-2", "M3-2p", "M4-2", "M4-2p", "M4-2t"):
+    FLOWING[_c] = {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}
+# 12/5: 시작. 고르는 연습 생각을 없애고, 차 안 컷에 생각 여러 개가 차례로 뜬다 (한 컷에 여러 개면 목록)
+FLOWING["O-2"] = [{"at": 0.2, "sec": 2.2, "text": "오늘 재밌겠다"}, {"at": 0.65, "sec": 2.0, "text": "다들 벌써 / 와 있으려나"}]
+FLOWING["O-3"] = [{"at": 0.12, "sec": 3.2, "text": "맞다, 급하게 나오느라 / 오늘 약을 못 먹었네"}, {"at": 0.62, "sec": 2.2, "text": "어쩔 수 없지..."}]
+# 12/7: 엔딩의 흐르는 생각. E1은 엔딩 이름 그대로, E3는 말하는 화제가 계속 바뀌는 것 (주인공 목소리는 없으므로 화제를 위 화면에). 문구는 초안
+FLOWING["E1-2"] = {"at": 0.55, "sec": 2.6, "text": "뭐였더라?"}
+FLOWING["E3-1"] = [{"at": 0.12, "sec": 2.0, "text": "이 라면 / 신상이래"}, {"at": 0.58, "sec": 2.0, "text": "아 맞다, / 그 영화 봤어?"}]
+FLOWING["E3-1b"] = [{"at": 0.12, "sec": 2.0, "text": "이 맥주 / 콜라보래"}, {"at": 0.58, "sec": 2.0, "text": "아 맞다, / 그 영화 봤어?"}]
+FLOWING["E3-2"] = [{"at": 0.1, "sec": 2.0, "text": "근데 내일 아침은 / 뭐 먹지?"}, {"at": 0.55, "sec": 2.0, "text": "아 그리고 / 저번에 말이야"}]
+FLOWING["E3-2b"] = FLOWING["E3-2"]   # 맥주 경로의 둘째 컷 (12/7)
+# 12/7: 대사 (자막). 컷 도중 아래 화면 아래쪽에 잠깐 뜬다 (12/3 결정 "대사는 그림에 넣지 않고 Unity에서 소리와 자막으로").
+# at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간, who = 말하는 사람. 한 컷에 여러 개면 차례로. 빈칸(＿)은 들리지 않는 단어 (E1). 문구는 초안
+# 엔딩의 이야기가 그림만으로는 안 읽히던 것을 메움: E1 잊은 부탁 / E3 떠드는 나에게 건성으로 대답하는 친구 / E5 말리는 친구
+LINES = {
+ "K0-1": [{"at": 0.35, "sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?"}],   # 전화. 거는 사람 이름 "민수"는 12/7 사용자 결정 (adhd-aa 세션에서)
+ "T-3": [{"at": 0.3, "sec": 3.0, "who": "친구", "text": "버리고 다른 줄 굽자. / 키친타월 좀 갖다줘"}],
+ "E1-1": [{"at": 0.35, "sec": 2.6, "who": "친구", "text": "아까 부탁한 건?"}],
+ "E1-2": [{"at": 0.08, "sec": 3.2, "who": "친구 (아까)", "text": "＿＿＿＿ 좀 갖다줘"}],
+ "E3-1": [{"at": 0.75, "sec": 2.2, "who": "친구", "text": "응, 응…"}],
+ "E3-1b": [{"at": 0.75, "sec": 2.2, "who": "친구", "text": "응, 응…"}],
+ "E3-2": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "방금 영화 얘기 아니었어?"}, {"at": 0.78, "sec": 2.4, "who": "친구", "text": "야, 숨 좀 쉬어"}],
+ "E3-2b": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "방금 영화 얘기 아니었어?"}, {"at": 0.78, "sec": 2.4, "who": "친구", "text": "야, 숨 좀 쉬어"}],
+ # 12/7 엔딩마다 가까이 앉은 친구가 말을 건다 (시나리오의 대사). E2 · E4 · E6
+ "E2-2": [{"at": 0.55, "sec": 2.4, "who": "친구", "text": "왜 이렇게 두리번거려?"}],
+ "E2-2b": [{"at": 0.55, "sec": 2.4, "who": "친구", "text": "왜 이렇게 두리번거려?"}],
+ "E4-3": [{"at": 0.2, "sec": 2.6, "who": "친구", "text": "왜 이렇게 바빠?"}],
+ "E6-1": [{"at": 0.1, "sec": 2.2, "who": "친구", "text": "접시 좀 갖다줘"}],
+ "E6-2": [{"at": 0.45, "sec": 2.4, "who": "친구", "text": "접시는?"}],
+ "E5-2": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "야, 고기 굽다 말고 뭐 해"}],
+ "E5-2c": [{"at": 0.2, "sec": 2.6, "who": "친구", "text": "그만해, 고기부터 굽자니까"}],
+ "E5-2b": [{"at": 0.12, "sec": 2.2, "who": "친구", "text": "야, 고기 굽다 말고 뭐 해"}, {"at": 0.6, "sec": 2.4, "who": "친구", "text": "그만해, 고기부터 굽자니까"}],
+}
+# 12/5: 끝의 일기. 겪은 경로대로 문장이 채워진다 (first → 마트 결과 → burnt → 엔딩 → last, 그 뒤 question). 문구는 초안
+DIARY = {
+ "first": "친구들이랑 캠핑을 다녀왔다.",
+ "mart": {"M1": "마트에서 고기만 한참 고르다가 음료를 빼먹었다.", "M2": "마트에서 시식을 하다가 고기는 잊고 라면을 샀다.",
+          "M3": "마트에서 폰만 보다가 고기를 빼먹었다.", "M4": "마트에서 옛날 사진을 보다가 고기를 빼먹었다.",
+          "M5": "마트에서 장난감 구경을 하다가 고기를 빼먹었다.", "M6": "마트에서 고기는 잊고 계획에 없던 맥주를 샀다."},
+ "burnt": "고기는 내가 굽다가 다 태웠다.",
+ # 12/7: E3 · E5는 새 고기를 굽는 중의 엔딩이라 "밥을 다 먹고도" · "또 끓였다"가 그림과 안 맞았음 → 굽는 중으로 고침
+ "ending": {"E1": "친구가 부탁한 게 있었는데, 뭐였는지 끝내 기억나지 않았다.", "E2": "작은 소리가 날 때마다 자꾸 두리번거렸다.",
+            "E3": "고기를 굽는 내내 쉬지 않고 떠들었다.", "E4": "가만히 앉아 있는데도 손이랑 다리를 계속 떨었다.",
+            "E5": "고기를 굽다 말고, 그만하라는데도 라면부터 끓였다.", "E6": "접시를 갖다 달라는데 딴 것부터 했다."},
+ # 12/7: 마트에서 더 산 물건(results의 extra)에 따라 문장이 달라지는 엔딩. 없으면 위의 ending 문장. 키는 ENDINGS의 변형 이름과 같음
+ "ending_alt": {"E5": {"맥주": "고기를 굽다 말고, 그만하라는데도 맥주부터 땄다."}},
+ "last": "애들한테 미안했다.",
+ "question": "타인의 행동은 보지만, 그 속의 과정을 생각해 본 적이 있나요?",
 }
 CAMP_RESULTS = {
  "C1": {"name": "다른 곳에 시선", "family": "부주의"}, "C3": {"name": "친구 말을 흘려들음", "family": "부주의"},
@@ -108,20 +187,34 @@ CAMP_RESULTS = {
  "C5": {"name": "폰으로 이것저것", "family": "충동"}, "C6": {"name": "친구들 테이블로", "family": "충동"},
 }
 ENDING_RULE = {"부주의": {"빠뜨림": "E1", "더함": "E2"}, "과잉행동": {"빠뜨림": "E4", "더함": "E3"}, "충동": {"빠뜨림": "E6", "더함": "E5"}}
-ENDINGS = {  # 변형: 라면 / 맥주 / 음료(M3일 때)
- "E1": {"name": "뭐였더라?", "clips": ["E1-1", "E1-2"], "drink": ["E1-1d", "E1-2"]},
- "E2": {"name": "놓치지 않을 거예요", "clips": ["E2-1", "E2-2"], "맥주": ["E2-1b", "E2-2"]},
- "E3": {"name": "다음, 다음!", "clips": ["E3-1", "E3-2"], "맥주": ["E3-1b", "E3-2"]},
- "E4": {"name": "가만히 있는데도 바빠", "clips": ["E4-1", "E4-2"]},
+ENDINGS = {  # 변형: 라면 / 맥주. drink(음료 캔 버전)는 12/4부터 고르는 경로가 없음 (M3가 음료를 집지 않음). 그림 번호 유지를 위해 목록만 남김
+ "E1": {"name": "뭐였더라?", "clips": ["E1-1", "E1-2"], "drink": ["E1-1d", "E1-2d"]},
+ "E2": {"name": "놓치지 않을 거예요", "clips": ["E2-1", "E2-2"], "맥주": ["E2-1b", "E2-2b"]},
+ "E3": {"name": "다음, 다음!", "clips": ["E3-1", "E3-2"], "맥주": ["E3-1b", "E3-2b"]},
+ "E4": {"name": "가만히 있는데도 바빠", "clips": ["E4-0", "E4-1", "E4-2", "E4-3"], "drink": ["E4-0", "E4-1d", "E4-2d", "E4-3"]},
  "E5": {"name": "브레이크 고장", "clips": ["E5-1", "E5-2", "E5-2c"], "맥주": ["E5-1b", "E5-2b"]},
- "E6": {"name": "더 중요한 것 같았어", "clips": ["E6-1", "E6-2", "E6-3"], "drink": ["E6-1d", "E6-2", "E6-3"]},
+ "E6": {"name": "더 중요한 것 같았어", "clips": ["E6-1", "E6-2", "E6-3"], "drink": ["E6-1d", "E6-2d", "E6-3d"]},
 }
 SEQ = {
  "opening": ["O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],
  "to_checkout": ["K0-1", "K1-1"],
- "to_camp": ["K3-1", "K3-2", "K4-1", "K4-2", "C0-1", "C0-2"],
+ "to_camp": ["K3-1", "K3-1b", "K3-2", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
  "burnt": ["T-1", "T-2", "T-3"],
 }
+# 12/8: 결과 장면이 끝난 자리에서 전화가 와 폰을 꺼내며 계산대 쪽으로 출발(K0?-1) → 전화 화면(K0-1) → 계산대 앞 걷기(K1-1).
+# 출발 컷은 결과가 끝난 자리마다 다르므로 계산대로 가는 컷을 결과 컷 뒤에 붙이고, sequences.to_checkout은 비운다 (사용자 선택 '전화 받으며 출발')
+CALL_START = {"M1-2": "K0a-1", "M1-3w": "K0b-1", "M2-2": "K0c-1", "M2-2m": "K0d-1", "M2-2s": "K0e-1", "M3-2": "K0f-1", "M3-2p": "K0g-1",
+              "M4-2": "K0h-1", "M4-2p": "K0i-1", "M4-2t": "K0j-1", "M5-2": "K0k-1", "M5-3": "K0l-1", "M6-2": "K0m-1"}
+TO_CHECKOUT = ["K0-1", "K1-1"]
+
+
+def _with_checkout(clips):
+    return list(clips) + [CALL_START[clips[-1]]] + TO_CHECKOUT
+
+
+MART_TAILS = {k: (v[0], v[1], _with_checkout(v[2])) for k, v in MART_TAILS.items()}
+ROUTES = {t: {k: _with_checkout(v) for k, v in r.items()} for t, r in ROUTES.items()}
+SEQ["to_checkout"] = []
 
 
 def hub_start():
@@ -137,14 +230,19 @@ def hub_start():
 
 def build():
     flow = {
-        "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 꼬리 생각의 clips 중 approach에 없는 컷",
-        "tutorial": {"initial": "드디어 캠핑 가는 날이네", "tail": "맞다, 급하게 나오느라 오늘 약을 못 먹었네. 어쩔 수 없지..."},
+        "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 초기 생각의 routes[꼬리 생각]이 있으면 그 컷들, 없으면 꼬리 생각의 clips 중 approach에 없는 컷. 탄 고기는 꼬리 생각의 burnt가 있으면 그것. flowing = 그 컷 도중 위 화면에 잠깐 뜨는 생각",
+        # 12/4: 연습도 본편과 같은 두 단계. 아래 화면은 꺼져 있다가 첫 생각을 고르면 열리며 approach(차가 주차장에 들어와 섬)가 나오고,
+        # 그 끝 화면에서 멈춰 꼬리 생각 → sequences.opening (폰 · 고양이 · 마트)
+        # 12/5: 고르는 연습 생각은 없앰. 아래 화면이 열리며 approach(차가 주차장에 들어와 섬)가 바로 나오고 생각은 flowing으로 뜬다
+        "tutorial": {"approach": ["O-2"]},
+        "diary": DIARY,
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in MART_INITIAL],
-                 "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
+        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {})) for t, ts in MART_INITIAL],
+                 "keep_numbers": KEEP_NUMBERS,
+                 "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],
-                 "tails": {k: {"text": v[0], "result": v[1], "clips": v[2]} for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
-        "ending_rule": ENDING_RULE, "endings": ENDINGS,
+                 "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"burnt": TAIL_BURNT[k]} if k in TAIL_BURNT else {})) for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
+        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "lines": LINES,
         "hub_start": hub_start(),
     }
     return flow
@@ -155,17 +253,20 @@ def check(flow):
     for sc in ("mart", "camp"):
         for c in json.load(open(os.path.join(ROOT, "Art", "Blender", "layout", f"{sc}_cuts.json"), encoding="utf-8"))["cuts"]:
             cut_ids.add(c["id"])
-    used = set(sum(SEQ.values(), []))
+    used = set(sum(SEQ.values(), [])) | set(flow["tutorial"].get("approach", []))
     problems = []
     for sc in ("mart", "camp"):
         tails = flow[sc]["tails"]
         for k, t in tails.items():
-            used.update(t["clips"])
+            used.update(t["clips"]); used.update(t.get("burnt", []))
             if t["result"] not in flow[sc]["results"]: problems.append(f"{k}: 결과 {t['result']} 없음")
         linked = set()
         for ini in flow[sc]["initial"]:
             used.update(ini["approach"])
             if ini.get("return"): used.add(ini["return"])
+            for k, v in ini.get("routes", {}).items():
+                used.update(v)
+                if k not in ini["tails"]: problems.append(f"routes: {k}는 이 초기 생각의 꼬리 생각이 아님")
             for k in ini["tails"]:
                 if k in tails and not [c for c in tails[k]["clips"] if c not in ini["approach"]]: problems.append(f"{k}: 다가가는 컷을 빼면 결과 컷이 없음")
                 linked.add(k)
@@ -173,8 +274,18 @@ def check(flow):
         for k in tails:
             if k not in linked: problems.append(f"{k}: 어느 초기 생각에서도 이어지지 않음")
     for r in MART_RESULTS.values(): used.update(r["cart"])
+    for v in TAIL_CART.values(): used.update(v)
     for en in ENDINGS.values():
-        for key in ("clips", "맥주", "drink"): used.update(en.get(key, []))
+        for key in ("clips", "맥주"): used.update(en.get(key, []))
+    for c in FLOWING:
+        if c not in used: problems.append(f"flowing: {c}는 쓰는 컷이 아님")
+    for c, ls in LINES.items():
+        if c not in used: problems.append(f"lines: {c}는 쓰는 컷이 아님")
+        for l in ls:
+            if not (0 <= l["at"] <= 1 and l["sec"] > 0 and l.get("who") and l.get("text")): problems.append(f"lines: {c}의 값이 이상함 {l}")
+    for eid, alts in DIARY.get("ending_alt", {}).items():
+        for k in alts:
+            if k not in ENDINGS.get(eid, {}): problems.append(f"diary.ending_alt: {eid}에 '{k}' 변형이 없음")
     for cid in sorted(used):
         if cid not in cut_ids: problems.append(f"컷 {cid}: 좌표 파일에 없음")
         elif not os.path.exists(os.path.join(ROOT, "Art", "Renders", "conti", f"{cid}_end.png")): problems.append(f"컷 {cid}: 구도 렌더 없음")
