@@ -35,6 +35,8 @@ namespace ADHD.Flow
 
         /// 떨어진 생각이 내려앉는 자리 (위쪽 1/4). ThoughtScreen이 떨어뜨릴 목표로 씀
         public RectTransform LandTarget => landRect;
+        public float FrameBlend => imgEnd.color.a;
+        public float FrameScale => imgStart.rectTransform.localScale.x;
         public float Speed { get; set; } = 1f;
         public bool SkipRequested { get; set; }
 

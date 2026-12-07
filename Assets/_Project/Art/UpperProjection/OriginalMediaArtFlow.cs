@@ -23,7 +23,10 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
     bool opening, martReady, campReady;
     int martWord=-1, martBranch=-1, campMain=-1, campTail=-1, campVersion;
     float nextDemoSubmit;
-    bool autoPilot;
+    bool autoPilot, playingCuts;
+    int cutSequence;
+    enum StoryPart { Survey, Opening, MarketChoice, MarketApproach, MarketResult, MarketPuzzle, CampChoice, CampResult, Ending }
+
     public bool AutoPilot
     {
         get=>autoPilot;
@@ -63,15 +66,21 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
             camp=value;camp.CompanionMode=true;
             camp.CompanionMainSelected+=index=>
             {
+                if(camp != value) return;
                 campMain=index;campVersion++;
                 Say("원본 캠핑 선택: "+CampThoughts.Main[index].Words.Replace('\n',' '));
             };
             camp.CompanionCommitted+=(main,tail)=>
             {
+                if(camp != value) return;
                 if(campMain!=main){campMain=main;campVersion++;}
                 campTail=tail;
             };
-            camp.CompanionResult+=(main,tail)=>{campMain=main;campTail=tail;campReady=true;};
+            camp.CompanionResult+=(main,tail)=>
+            {
+                if(camp != value) return;
+                campMain=main;campTail=tail;campReady=true;
+            };
         };
     }
 
@@ -83,7 +92,13 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         {
             if(keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
             if(keyboard.rKey.wasPressedThisFrame){Restart();return;}
-            if(keyboard.rightArrowKey.wasPressedThisFrame)lower.SkipRequested=true;
+            // The text-entry chat owns the arrows and Space while the artwork is disabled.
+            if (art != null && art.isActiveAndEnabled)
+            {
+                if (keyboard.leftArrowKey.wasPressedThisFrame) StepBack();
+                else if (keyboard.rightArrowKey.wasPressedThisFrame) StepForward(true);
+                else if (keyboard.spaceKey.wasPressedThisFrame) StepForward(false);
+            }
             if(keyboard.leftBracketKey.wasPressedThisFrame)Speed=speed/2;
             if(keyboard.rightBracketKey.wasPressedThisFrame)Speed=speed*2;
         }
@@ -96,40 +111,147 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         else art.CompanionDemoTick();
     }
 
-    IEnumerator Run()
+    void StepForward(bool replayChoice)
     {
-        Phase="survey/intro"; lower.Clear();lower.SetDim(true);
-        while(!opening)yield return null;
-        Phase="opening";
-        yield return Play(Sequence("opening"));
-        Phase="mart/choose";
-        lower.Hold((string)data["mart"]["hub"]);lower.SetDim(true);
-        while(martWord<0)yield return null;
-        int initialIndex=martWord==13?8:MartInitial[martBranch];
-        var initial=data["mart"]["initial"][initialIndex];
-        var approach=Items(initial["approach"]);
-        lower.Land(art.CompanionMainText(martWord));
-        Phase="mart/approach";yield return Play(approach);
-        lower.SetDim(true);
-        while(!martReady)yield return null;
-        string tailId=martWord==13?"m_kids":MartTail[martBranch];
-        var tail=data["mart"]["tails"][tailId];
-        var market=data["mart"]["results"][(string)tail["result"]];
-        Say("마트 결과: "+tail["result"]+" / 원본 연상: "+art.CompanionStory(martBranch));
-        lower.Land(art.CompanionStory(martBranch));
-        Phase="mart/result";
-        yield return Play(WithReturn(Items(tail["clips"]).Except(approach).ToList(),(string)initial["return"])
-            .Concat(Sequence("to_checkout")).Concat(Items(market["cart"])).Concat(Sequence("to_camp")).ToList());
+        bool advanced = replayChoice ? art.GoToNextBeat() : art.SkipToNextBeat();
+        if (!advanced && playingCuts)
+        {
+            cutSequence++;
+            playingCuts = false;
+        }
+    }
 
-        Phase="mart/puzzle";
-        art.CompanionCampAllowed=true;
-        while(camp==null) yield return null;
+    void StepBack()
+    {
+        StoryPart resume;
+        if (Phase == "ending")
+            resume = StoryPart.CampResult;
+        else
+        {
+            if (!art.GoToPreviousBeat()) return;
+            var beat = art.CurrentNavigationBeat;
+            if (beat != UpperProjectionParticles.NavigationBeat.Camp)
+            {
+                camp = null;
+                campMain = campTail = -1;
+                campReady = false;
+            }
+            switch (beat)
+            {
+                case UpperProjectionParticles.NavigationBeat.Camp:
+                    campMain = camp.NavigationMain;
+                    campTail = camp.NavigationTail;
+                    campReady = camp.NavigationResultReady;
+                    campVersion++;
+                    resume = campReady ? StoryPart.CampResult : StoryPart.CampChoice;
+                    break;
+                case UpperProjectionParticles.NavigationBeat.MarketPuzzle:
+                    martReady = true;
+                    resume = StoryPart.MarketPuzzle;
+                    break;
+                case UpperProjectionParticles.NavigationBeat.MarketObject:
+                    martReady = true;
+                    resume = StoryPart.MarketResult;
+                    break;
+                case UpperProjectionParticles.NavigationBeat.MarketForming:
+                case UpperProjectionParticles.NavigationBeat.MarketBurst:
+                    martReady = false;
+                    resume = StoryPart.MarketApproach;
+                    break;
+                default:
+                    martWord = martBranch = -1;
+                    martReady = false;
+                    opening = beat == UpperProjectionParticles.NavigationBeat.MarketChoice ||
+                        beat == UpperProjectionParticles.NavigationBeat.DissolvingLandscape;
+                    resume = opening ? StoryPart.MarketChoice : StoryPart.Survey;
+                    break;
+            }
+        }
+
+        StopAllCoroutines();
+        cutSequence++;
+        playingCuts = false;
+        lower.StopAllCoroutines();
+        lower.Clear();
+        lower.SkipRequested = false;
+        art.CompanionCampAllowed = (int)resume >= (int)StoryPart.MarketPuzzle;
+        if (resume == StoryPart.MarketPuzzle)
+            lower.Hold(Sequence("to_camp").Last());
+        StartCoroutine(Run(resume));
+    }
+
+    JToken MarketInitialNode => data["mart"]["initial"][martWord == 13 ? 8 : MartInitial[martBranch]];
+    JToken MarketTailNode => data["mart"]["tails"][martWord == 13 ? "m_kids" : MartTail[martBranch]];
+    JToken MarketResultNode => data["mart"]["results"][(string)MarketTailNode["result"]];
+    JToken CampTailNode => data["camp"]["tails"][CampTail[campTail]];
+
+    IEnumerator Run(StoryPart start = StoryPart.Survey)
+    {
+        for (var part = start; (int)part <= (int)StoryPart.Ending; part++)
+        {
+            switch (part)
+            {
+                case StoryPart.Survey:
+                    Phase="survey/intro"; lower.Clear(); lower.SetDim(true);
+                    while (!opening) yield return null;
+                    break;
+                case StoryPart.Opening:
+                    Phase="opening";
+                    yield return Play(Sequence("opening"));
+                    art.FinishOpeningVideo();
+                    break;
+                case StoryPart.MarketChoice:
+                    Phase="mart/choose";
+                    lower.Hold((string)data["mart"]["hub"]); lower.SetDim(true);
+                    while (martWord < 0) yield return null;
+                    break;
+                case StoryPart.MarketApproach:
+                    Phase="mart/approach";
+                    lower.Land(art.CompanionMainText(martWord));
+                    yield return Play(Items(MarketInitialNode["approach"]));
+                    lower.SetDim(true);
+                    while (!martReady) yield return null;
+                    break;
+                case StoryPart.MarketResult:
+                    Phase="mart/result";
+                    Say("마트 결과: "+MarketTailNode["result"]+" / 원본 연상: "+art.CompanionStory(martBranch));
+                    lower.Land(art.CompanionStory(martBranch));
+                    yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"])).ToList(),
+                        (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketResultNode["cart"]))
+                        .Concat(Sequence("to_camp")).ToList());
+                    break;
+                case StoryPart.MarketPuzzle:
+                    Phase="mart/puzzle";
+                    art.CompanionCampAllowed=true;
+                    while (camp == null) yield return null;
+                    break;
+                case StoryPart.CampChoice:
+                    yield return WaitForCampChoice();
+                    break;
+                case StoryPart.CampResult:
+                    Phase="camp/result";
+                    var initial = data["camp"]["initial"][campMain];
+                    Say("캠핑 결과: "+CampTailNode["result"]+" / 원본 꼬리 생각: "+CampThoughts.TailWords(campMain,campTail).Replace('\n',' '));
+                    yield return Play(WithReturn(Items(CampTailNode["clips"]).Except(Items(initial["approach"])).ToList(),
+                        (string)initial["return"]).Concat(Sequence("burnt")).ToList());
+                    break;
+                case StoryPart.Ending:
+                    yield return PlayEnding();
+                    break;
+            }
+        }
+        while(HoldEnding) yield return null;
+        yield return new WaitForSeconds(endHoldSeconds);
+        Restart();
+    }
+
+    IEnumerator WaitForCampChoice()
+    {
         Phase="camp/choose";lower.ClearLand();
         lower.Hold((string)data["camp"]["hub"]);lower.SetDim(true);
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;
-        List<string> campApproach=new();
         string previousReturn=null;
         while(!campReady)
         {
@@ -137,10 +259,9 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
             {
                 if(preview!=null)StopCoroutine(preview);
                 var current=data["camp"]["initial"][campMain];
-                campApproach=Items(current["approach"]);
                 var clips=new List<string>();
                 if(previousReturn!=null)clips.Add(previousReturn);
-                clips.AddRange(campApproach);
+                clips.AddRange(Items(current["approach"]));
                 previousReturn=(string)current["return"];
                 previewDone=false;
                 preview=StartCoroutine(Preview(clips,()=>previewDone=true));
@@ -149,13 +270,12 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
             yield return null;
         }
         while(!previewDone)yield return null;
-        var campInitial=data["camp"]["initial"][campMain];
-        var campTail=data["camp"]["tails"][CampTail[this.campTail]];
-        var result=data["camp"]["results"][(string)campTail["result"]];
-        Say("캠핑 결과: "+campTail["result"]+" / 원본 꼬리 생각: "+CampThoughts.TailWords(campMain,this.campTail).Replace('\n',' '));
-        Phase="camp/result";
-        yield return Play(WithReturn(Items(campTail["clips"]).Except(campApproach).ToList(),(string)campInitial["return"])
-            .Concat(Sequence("burnt")).ToList());
+    }
+
+    IEnumerator PlayEnding()
+    {
+        var result = data["camp"]["results"][(string)CampTailNode["result"]];
+        var market = MarketResultNode;
         string endingId=(string)data["ending_rule"][(string)result["family"]][(string)market["type"]];
         var ending=data["endings"][endingId];
         var endingClips=Items(ending["clips"]);
@@ -163,9 +283,6 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         else if((string)market["type"]=="빠뜨림"&&(bool)market["drink"]&&ending["drink"]!=null)endingClips=Items(ending["drink"]);
         Say("엔딩: "+endingId+" "+ending["name"]);
         Phase="ending";lower.ClearLand();yield return Play(endingClips);
-        while(HoldEnding)yield return null;
-        yield return new WaitForSeconds(endHoldSeconds);
-        Restart();
     }
 
     IEnumerator Preview(List<string> clips,Action done)
@@ -175,7 +292,20 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
     IEnumerator Play(List<string> clips)
     {
         lower.SetDim(false);
-        foreach(string clip in clips)yield return lower.PlayCut(clip);
+        int sequence = ++cutSequence;
+        playingCuts = clips.Count > 0;
+        foreach (string clip in clips)
+        {
+            // When the artwork is waiting, forward lands on the last frame of this group.
+            var cut = lower.PlayCut(clip);
+            while (sequence == cutSequence && cut.MoveNext()) yield return cut.Current;
+            if (sequence != cutSequence)
+            {
+                lower.Hold(clips[clips.Count-1]);
+                yield break;
+            }
+        }
+        playingCuts = false;
     }
     List<string> Sequence(string name)=>Items(data["sequences"][name]);
     static List<string> Items(JToken token)=>token==null||token.Type==JTokenType.Null?new():token.Select(t=>(string)t).ToList();
@@ -187,6 +317,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
     public void Restart()
     {
         StopAllCoroutines();
+        playingCuts = false;
         if(rig!=null){rig.SetActive(false);Destroy(rig);}
         rig=Instantiate(rigPrefab);rig.name="Original Media Art Rig";
         opening=martReady=campReady=false;

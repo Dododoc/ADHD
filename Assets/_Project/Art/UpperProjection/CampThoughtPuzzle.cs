@@ -2,305 +2,269 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Object = UnityEngine.Object;
+using UnityEngine.UI;
 
-// A folded type field between the market sculpture and the first camping thought.
-// Coordinates are measured from the upper-left corner, as in CampChapter.
+// The two reading beats and their unattended fallback still belong to the market/camp handoff.
+// Positions are metres in the fixed upper camera's frame, +Z away from the visitor.
 internal sealed class CampThoughtPuzzle : IDisposable
 {
-    const int Columns = 10, Rows = 6, Count = Columns*Rows;
-    const int Width = 1600, Height = 900;
-    const float DwellSeconds = .72f, SlideSeconds = .54f;
-    internal const float ArrivalSeconds = 3.35f;
-    static readonly Rect Full = new(0,0,Width,Height);
-    static readonly Rect[] ReadAreas = { new(.015f,.01f,.63f,.315f),new(.34f,.675f,.65f,.312f) };
-    static readonly Vector2[] Corners = {new(-1,-1),new(1,-1),new(1,1),new(-1,1)};
-    readonly MarketPuzzleField field=new();
-    static readonly Vector2[] satellites={new(.285f,.385f),new(.65f,.59f)};
-    readonly bool[] read = new bool[2];
-    readonly float[] seatedAt = {float.MaxValue,float.MaxValue};
-    readonly Material material;
-    readonly RenderTexture surface;
-    readonly Mesh board;
-    readonly string thought, association;
+    internal const float Duration = 16f;
+    internal const float ArrivalBlend = 1.4f;
+    readonly Camera camera;
+    readonly Matrix4x4 room;
+    readonly Material ink;
+    readonly CommandBuffer draw;
+    readonly GameObject canvasObject;
+    readonly RawImage image;
+    RenderTexture plate;
     readonly float started;
-    int hole = 25, focus = -1, lastSeated = -1, assembled;
-    float focusStarted, lastAttention, settledAt;
-    bool branched;
-    Vector2 focusScreen, focusPage;
+    readonly int campWord;
+    readonly Cloud landscape, echo, basket, keepsake, selected, associated, neighbour, passing, distant;
+    readonly bool[] read = new bool[2];
+    readonly Vector2[] readingPoints = new Vector2[2];
+    readonly List<Cloud> clouds = new();
+    int focus = -1;
+    float focusStarted;
 
-    internal CampThoughtPuzzle(MarketLettering lettering,string thought,string association,float now,int branch,Camera sourceCamera)
+    internal struct Grain
     {
-        started = lastAttention = now;
-        this.thought = thought;
-        this.association = association;
-        Shader shader=Resources.Load<Shader>("CampThoughtPuzzle");
-        if(shader==null || !shader.isSupported) return;
-        material=new Material(shader) { hideFlags=HideFlags.DontSave };
-        var phrases=lettering.Tails[branch];
-        string earlier=phrases[0]==association ? phrases[1] : phrases[0];
-        string later=phrases[phrases.Length-1]==association ? phrases[phrases.Length-2] : phrases[phrases.Length-1];
-        board=BuildBoard(lettering,PuzzleSculptureImprint.Capture(sourceCamera),earlier,later);
-        surface=new RenderTexture(Width,Height,24,RenderTextureFormat.ARGB32)
+        internal Vector3 point;
+        internal float radius;
+        internal Vector3 destination;
+        internal float value;
+        internal Grain(Vector3 p, float r, float v)
         {
-            name="Market type in movable grains", hideFlags=HideFlags.DontSave,
-            wrapMode=TextureWrapMode.Clamp, filterMode=FilterMode.Bilinear
-        };
-        surface.Create();
-    }
-
-    internal Vector2 DemoPoint
-    {
-        get
-        {
-            Vector2 center=ReadAreas[read[0] ? 1 : 0].center;
-            return field.Project(center);
+            point = p; radius = r; value = v; destination = Vector3.zero;
         }
     }
-    internal bool IsReady(float now) => assembled==2 && now>=settledAt+.66f;
+
+    sealed class Cloud
+    {
+        internal readonly ComputeBuffer grains;
+        internal readonly MaterialPropertyBlock properties = new();
+        internal Cloud(List<Grain> points)
+        {
+            if (points.Count == 0) return;
+            grains = new ComputeBuffer(points.Count, 32);
+            grains.SetData(points);
+            properties.SetBuffer("_Grains",grains);
+        }
+    }
+
+    internal CampThoughtPuzzle(Camera upper, int layer, MarketLettering lettering, string thought,
+        string association, int word, int branch, ThoughtAssociations links, float now)
+    {
+        camera = upper;
+        started = now;
+        room = Matrix4x4.TRS(upper.transform.position,upper.transform.rotation,Vector3.one);
+        var shader = Resources.Load<Shader>("CampThoughtPuzzle");
+        if (!shader || !shader.isSupported)
+            throw new InvalidOperationException("The memory particle shader is unavailable.");
+        ink = new Material(shader) {hideFlags=HideFlags.DontSave, enableInstancing=true};
+        draw = new CommandBuffer {name="Thought sorting volume"};
+        canvasObject = new GameObject("생각 정리 공간",typeof(RectTransform),typeof(Canvas));
+        canvasObject.layer = layer;
+        var canvas = canvasObject.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = upper;
+        canvas.targetDisplay = upper.targetDisplay;
+        canvas.planeDistance = upper.nearClipPlane+.4f;
+        canvas.sortingOrder = 2;
+        var surface = new GameObject("입자 지형",typeof(RectTransform),typeof(RawImage));
+        surface.layer = layer;
+        var rect = (RectTransform)surface.transform;
+        rect.SetParent(canvasObject.transform,false);
+        rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        image = surface.GetComponent<RawImage>();
+        image.raycastTarget = false;
+        image.color=Color.clear;
+        try
+        {
+            // The bridge anticipates an existing thought in camp. It never chooses that branch.
+            int[] campEcho = { 1,5,0,5,1,3,0,5 };
+            campWord = campEcho[branch];
+            string next = CampThoughts.Main[campWord].Words;
+            int peer = (branch+1)%8;
+            float best = -1;
+            for (int i=0;i<8;i++)
+            {
+                if (i==branch) continue;
+                float relevance = links==null ? 0 : links.Affinity(word,i)+.23f*links.Memory(i);
+                if (relevance>best) { best=relevance; peer=i; }
+            }
+            string bystander = branch==4 ? lettering.Ambient[3] : "시식 코너";
+            string aside = branch==6 ? "계산대" : "사진첩";
+            lettering.Cache(thought+association+next+lettering.Main[peer]+bystander+aside);
+            var goal = Glyphs(lettering,next,.48f,5.4f);
+            var grainArt = new MemoryGrains(4151+word*103);
+            landscape = Add(grainArt.Terrain());
+            echo = Add(grainArt.Sculpture(word,branch));
+            basket = Add(grainArt.Basket());
+            keepsake = Add(grainArt.Handset(branch==5));
+            selected = Words(lettering,thought,.59f,6.5f,goal,0);
+            associated = Words(lettering,Wrap(association),.54f,6.5f,goal,1);
+            neighbour = Words(lettering,lettering.Main[peer],.43f,5f,null,2);
+            passing = Words(lettering,bystander,.40f,3.6f,null,3);
+            distant = Words(lettering,aside,.38f,3.4f,null,4);
+        }
+        catch { Dispose(); throw; }
+    }
+
+    static string Wrap(string text)
+    {
+        if (text.Contains("\n") || text.Length<13) return text;
+        int split=text.LastIndexOf(' ',Mathf.Min(text.Length-1,text.Length/2+2));
+        return split>2 ? text.Substring(0,split)+"\n"+text.Substring(split+1) : text;
+    }
+
+    static List<Vector3> Glyphs(MarketLettering face,string text,float size,float width)
+    {
+        var points=new List<Vector3>();
+        face.Typeset(points,text,Vector2.zero,size,width);
+        return points;
+    }
+
+    Cloud Add(List<Grain> points)
+    {
+        var cloud=new Cloud(points);
+        clouds.Add(cloud);
+        return cloud;
+    }
+
+    Cloud Words(MarketLettering face,string text,float size,float width,List<Vector3> goal,int salt)
+    {
+        var glyph=Glyphs(face,text,size,width);
+        var rng=new System.Random(617+salt);
+        // Stratify target samples so both phrases leave a legible sentence at the far bank.
+        int count=goal==null ? glyph.Count : Mathf.Max(glyph.Count,(goal.Count+1)/2);
+        var grains=new List<Grain>(count);
+        for(int i=0;i<count && glyph.Count>0;i++)
+        {
+            Vector3 p=glyph[(int)((long)i*glyph.Count/count)];
+            float n=(float)rng.NextDouble();
+            p.z=.022f*(n-.5f)+.015f*Mathf.Sin(p.x*2f);
+            var g=new Grain(p,size*(.023f+.009f*n),.65f+.30f*n);
+            if(goal!=null && goal.Count!=0)
+            {
+                int index=(int)((long)i*goal.Count/count)+salt;
+                g.destination=goal[index%goal.Count];
+            }
+            grains.Add(g);
+        }
+        return Add(grains);
+    }
+
+    static float Ramp(float lo,float hi,float t) =>
+        Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo,hi,t));
+
+    // Integral of the forward velocity. The last stretch brakes to a drift.
+    static float Distance(float t)
+    {
+        t=Mathf.Max(0,t);
+        float lead=Mathf.Min(t,9.5f);
+        float first=3.35f*(lead-1.35f*(1-Mathf.Exp(-lead/1.35f)));
+        float tail=Mathf.Max(0,t-9.5f);
+        return first+8.11f*(1-Mathf.Exp(-tail/2.45f))+.04f*tail;
+    }
+
+    internal Vector2 DemoPoint => readingPoints[read[0] ? 1 : 0];
+    internal bool IsReady(float now) => now-started>=Duration && read[0] && read[1];
 
     internal void Update(float now,Vector2 pointer,bool valid)
     {
-        float t=now-started;
-        field.Step(t,-1,pointer,valid);
-        if(assembled==2 || t<1.55f || now<settledAt) return;
-        int hovered=-1;
-        if(field.HasHit)
-            for(int i=0;i<read.Length;i++)
-                if(!read[i] && ReadAreas[i].Contains(field.Hit)) hovered=i;
-        // A fixed eye can briefly look through a moving seam. Continue the same
-        // fixation there, while a real exit or a glance at the other thought resets it.
-        if(valid && hovered<0 && focus>=0 && Vector2.Distance(pointer,focusScreen)<.042f) hovered=focus;
-        if(hovered!=focus)
-        {
-            focus=hovered; focusStarted=now; branched=false;
-            if(focus>=0) { focusScreen=pointer; focusPage=field.Hit; }
-        }
-        if(focus>=0)
-        {
-            lastAttention=now;
-            if(!branched && now-focusStarted>=.25f)
-            {
-                field.Associate(focusPage,satellites[focus],t);
-                branched=true;
-            }
-            if(now-focusStarted>=DwellSeconds) MoveThrough(focusPage,focus,now);
-        }
-        else if(now-lastAttention>=10f)
-        {
-            int part=read[0] ? 1 : 0;
-            MoveThrough(ReadAreas[part].center,part,now);
-            lastAttention=now-6.3f;
-        }
+        float age=now-started;
+        Paint(age,1);
+        int part=read[0] ? 1 : 0;
+        if (read[part] || age<(part==0 ? 1.6f : 5.6f)) return;
+        Vector2 d=pointer-readingPoints[part];
+        bool hit=valid && Mathf.Abs(d.x)<.13f && Mathf.Abs(d.y)<.075f;
+        if(!hit || focus!=part) { focusStarted=now; focus=hit ? part : -1; }
+        if ((hit && now-focusStarted>=.72f) || age>=(part==0 ? 8f : 13.5f))
+        { read[part]=true; focus=-1; }
     }
 
-    static bool FullViewport(Vector2 p) => p.x>=0 && p.x<1 && p.y>=0 && p.y<1;
-    static int Cell(Vector2 p) => Mathf.Clamp(Mathf.FloorToInt(p.x*Columns),0,Columns-1)
-                                  +Columns*Mathf.Clamp(Mathf.FloorToInt(p.y*Rows),0,Rows-1);
-    static Vector2 CellOrigin(int i) => new((i%Columns)/(float)Columns,(i/Columns)/(float)Rows);
+    internal void PaintArrival(float age) => Paint(Duration+age,1-Ramp(0,ArrivalBlend,age));
 
-    void MoveThrough(Vector2 at,int part,float now)
+    void Paint(float age,float handoff)
     {
-        int target=Cell(at);
-        int steps=Math.Abs(target%Columns-hole%Columns)+Math.Abs(target/Columns-hole/Columns);
-        hole=target;
-        field.Commit(at,satellites[part],now-started);
-        read[part]=true;
-        lastSeated=part;
-        assembled++;
-        settledAt=now+Mathf.Max(0,steps-1)*.095f+SlideSeconds;
-        seatedAt[part]=settledAt-started;
-        lastAttention=now;
-        focus=-1;
+        int width=Mathf.Clamp(camera.pixelWidth,32,2560);
+        int height=Mathf.Max(1,Mathf.RoundToInt(width*(float)camera.pixelHeight/Mathf.Max(1,camera.pixelWidth)));
+        if(!plate || plate.width!=width || plate.height!=height)
+        {
+            if(plate){ plate.Release(); UnityEngine.Object.Destroy(plate); }
+            plate=new RenderTexture(width,height,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.sRGB)
+            {name="Thought sorting depth",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+            plate.Create();
+            image.texture=plate;
+        }
+        draw.Clear();
+        draw.SetRenderTarget(plate);
+        draw.ClearRenderTarget(true,true,Color.black);
+        image.color=new Color(1,1,1,handoff);
+        var view=camera.worldToCameraMatrix;
+        var projection=GL.GetGPUProjectionMatrix(camera.projectionMatrix,true);
+        float travel=Distance(age);
+        float join=Ramp(8.4f,14.3f,age);
+        float clear=Ramp(.08f,1.9f,age);
+        float finish=Ramp(13.4f,16.8f,age);
+        var want=CampThoughts.MainPositions[campWord];
+        float alignment=Mathf.Lerp(.54f,1f,Ramp(12.3f,15.8f,age));
+        Vector3 goal=camera.ViewportToWorldPoint(new Vector3(Mathf.Lerp(.5f,want.x,alignment),
+            Mathf.Lerp(.54f,1-want.y,alignment),13.5f));
+        Matrix4x4 landing=Matrix4x4.TRS(goal,camera.transform.rotation,Vector3.one);
+        void Show(Cloud cloud,Vector3 pos,Vector3 angles,float opacity,float scatter=0,float morph=0,bool field=false)
+        {
+            if(cloud?.grains==null || opacity*clear<.001f) return;
+            var props=cloud.properties;
+            props.SetMatrix("_Frame",room*Matrix4x4.TRS(pos,Quaternion.Euler(angles),Vector3.one));
+            props.SetMatrix("_Landing",landing);
+            props.SetVector("_Playback",new Vector4(age,Mathf.Clamp01(opacity*clear),scatter,morph));
+            props.SetVector("_Lens",new Vector4(plate.height,field ? 1 : 0,0,0));
+            props.SetMatrix("_MemoryView",view);
+            props.SetMatrix("_MemoryProjection",projection);
+            draw.DrawProcedural(Matrix4x4.identity,ink,0,MeshTopology.Triangles,6,cloud.grains.count,props);
+        }
+
+        Show(landscape,new Vector3(0,0,-travel),Vector3.zero,.98f-.58f*finish,field:true);
+        // A piece of the previous sculpture detaches; its relief turns as it passes the visitor.
+        Show(echo,new Vector3(1.65f+.064f*travel,-.63f+.25f*Mathf.Sin(age*.36f),11.6f-.35f*travel),
+            new Vector3(-6f,Mathf.Lerp(-16f,27f,Ramp(0,11,age)),4f),1-Ramp(8.1f,12.7f,age),Ramp(5.3f,10.6f,age)*.94f);
+        Show(basket,new Vector3(-4.7f,-.91f,24.8f-travel),new Vector3(13,22+age*1.9f,-9),
+            Ramp(1.7f,4.2f,age)*(1-Ramp(9.7f,13f,age)));
+        Show(keepsake,new Vector3(4.4f,1.45f,34f-travel),new Vector3(-12,-28+age*1.3f,13),
+            Ramp(2.4f,5.4f,age)*(1-Ramp(11.4f,14.7f,age)));
+
+        Vector3 parent=new(-2.7f+.45f*join,1.05f+.12f*Mathf.Sin(age*.55f),13.5f-.20f*travel);
+        Vector3 story=new(3.9f-1.25f*join,.92f-.52f*join,26.3f-.48f*travel);
+        readingPoints[0]=PagePoint(parent);
+        readingPoints[1]=PagePoint(story);
+        float gather=Ramp(read[0] ? 8.3f : 9.3f,14.65f,age);
+        Show(selected,parent,new Vector3(1,-9,2),Ramp(.8f,2.7f,age),0,gather);
+        Show(associated,story,new Vector3(-3,12,-2),Ramp(2.6f,5.8f,age),0,Ramp(read[1]?9.6f:10.5f,14.9f,age));
+        Show(neighbour,new Vector3(-4.4f,-1.65f,26.7f-.86f*travel),new Vector3(7,-20,4),
+            Ramp(1.5f,4.1f,age)*(.84f-.64f*join),Ramp(6.6f,10.6f,age));
+        Show(passing,new Vector3(5.8f,-1.3f,21.8f-travel),new Vector3(2,19,-6),
+            .64f*(1-Ramp(6.2f,9.2f,age)),Ramp(4.5f,8.1f,age));
+        Show(distant,new Vector3(-5.1f,2.4f,43f-travel),new Vector3(4,-14,7),
+            .62f*Ramp(2,6,age)*(1-.77f*finish),.25f*join);
+        Graphics.ExecuteCommandBuffer(draw);
     }
 
-    internal void PaintBoard(float now) => Paint(now,-1);
-    internal void FollowArrival(float age,Vector2 pointer,bool valid) =>
-        field.Step(settledAt+.66f-started+age,age,pointer,valid);
-    internal void PaintArrival(float age) => Paint(settledAt+.66f+age,age);
-    internal static float ArrivalPrint(float age) => Mathf.SmoothStep(0,1,Mathf.InverseLerp(2.47f,3.25f,age));
-
-    void Paint(float now,float arrival)
+    Vector2 PagePoint(Vector3 p)
     {
-        if(surface==null)
-        {
-            var style=new GUIStyle(GUI.skin.label) {fontSize=44,alignment=TextAnchor.MiddleCenter,wordWrap=true};
-            for(int i=0;i<2;i++)
-            {
-                Rect r=ReadAreas[i];
-                GUI.Label(new Rect(r.x*Width,r.y*Height,r.width*Width,r.height*Height),i==0 ? thought : association,style);
-            }
-            return;
-        }
-        field.Bind(material);
-        float charge=focus<0 ? 0 : Mathf.Clamp01((now-focusStarted)/DwellSeconds);
-        material.SetVector("_Read",new Vector4(seatedAt[0],seatedAt[1],focus,charge));
-        material.SetVector("_TimeOnPage",new Vector4(now-started,arrival,lastSeated,assembled));
-        RenderTexture old=RenderTexture.active;
-        try
-        {
-            RenderTexture.active=surface;
-            GL.Clear(true,true,Color.clear);
-            if(material.SetPass(0)) Graphics.DrawMeshNow(board,Matrix4x4.identity,0);
-            if(material.SetPass(1)) Graphics.DrawMeshNow(board,Matrix4x4.identity,1);
-            if(material.SetPass(2)) Graphics.DrawMeshNow(board,Matrix4x4.identity,2);
-        }
-        finally { RenderTexture.active=old; }
-
-        GUI.color=Color.white;
-        GUI.DrawTexture(Full,surface,ScaleMode.StretchToFill,true);
-        GUI.color=Color.white;
-    }
-
-    static (string,string) Divide(string phrase)
-    {
-        var text=phrase.Trim();
-        int pos=text.IndexOf('\n');
-        if(pos<0)
-        {
-            int midpoint=text.Length/2, best=int.MaxValue;
-            for(int i=1;i<text.Length-1;i++)
-                if(text[i]==' ' && Math.Abs(i-midpoint)<best) { best=Math.Abs(i-midpoint); pos=i; }
-        }
-        return pos>0 ? (text.Substring(0,pos).Trim(),text.Substring(pos+1).Trim()) : (text,"");
-    }
-
-    Mesh BuildBoard(MarketLettering lettering,List<Vector2> sculpture,string earlier,string later)
-    {
-        var vertices=new List<Vector3>();
-        var corners=new List<Vector2>();
-        var ink=new List<Vector4>();
-        var ends=new List<Vector4>();
-        var memory=new List<Vector4>();
-        var sky=new List<int>();
-        var parents=new[]{new List<Vector2>(),new List<Vector2>()};
-        var panels=new List<int>();
-        var print=new List<int>();
-        var random=new System.Random(9413);
-        var camp=new List<Vector3>();
-        lettering.Cache(earlier+later+thought+association+CampChapter.OpeningThought+"사진첩 진동 시식 코너 계산대");
-        lettering.Typeset(camp,CampChapter.OpeningThought,Vector2.zero,CampChapter.OpeningTypeSize,
-            CampChapter.OpeningTypeWidth-8);
-        sculpture.Sort((a,b)=>(a.x+.19f*a.y).CompareTo(b.x+.19f*b.y));
-        float Rand() => (float)random.NextDouble();
-
-        void Face(int v,List<int> indices)
-        {
-            indices.Add(v); indices.Add(v+1); indices.Add(v+2);
-            indices.Add(v); indices.Add(v+2); indices.Add(v+3);
-        }
-        void Panel(int id,int side)
-        {
-            int v=vertices.Count;
-            for(int k=0;k<4;k++)
-            {
-                Vector2 c=side<0 ? Corners[k] : Corners[(side+(k==1 || k==2 ? 1 : 0))%4];
-                vertices.Add(new Vector3(c.x*.5f,c.y*.5f,side>=0 && k>=2 ? -.027f : 0));
-                corners.Add(c);
-                ink.Add(new Vector4(id,side,0,0)); ends.Add(Vector4.zero); memory.Add(Vector4.zero);
-            }
-            Face(v,panels);
-        }
-        void Quad(Vector2 point,int cell,int kind,float radius,float tone,List<int> indices)
-        {
-            float seed=Rand();
-            Vector3 p=camp.Count>0 ? camp[random.Next(camp.Count)] : Vector3.zero;
-            Vector2 end=CampChapter.OpeningCenter+new Vector2(p.x/Width,-p.y/Height);
-            float rank=Mathf.Clamp01(.80f*point.x+.16f*point.y+(Rand()-.5f)*.15f);
-            Vector2 source=sculpture.Count>0 ? sculpture[Mathf.RoundToInt(rank*(sculpture.Count-1))] :
-                new Vector2(.5f+.15f*Mathf.Cos(seed*80),.49f+.09f*Mathf.Sin(seed*109));
-            Vector2 parent=point;
-            if(kind>=0 && kind<2) parents[kind].Add(point);
-            if(kind==3 || kind==4)
-            {
-                var bank=parents[kind-3];
-                if(bank.Count>0) parent=bank[random.Next(bank.Count)];
-            }
-            int v=vertices.Count;
-            foreach(var c in Corners)
-            {
-                vertices.Add(point); corners.Add(c);
-                ink.Add(new Vector4(cell,kind,radius,seed)); ends.Add(new Vector4(end.x,end.y,tone,0));
-                memory.Add(new Vector4(source.x,source.y,parent.x,parent.y));
-            }
-            Face(v,indices);
-        }
-        for(int i=0;i<Count;i++)
-            for(int side=-1;side<4;side++) Panel(i,side);
-
-        // Sample actual Hangul outlines on a jittered screen. Small type uses finer
-        // grain, so its counters and letter spacing survive at exhibition distance.
-        void SetType(string text,Vector2 center,int width,int height,float em,int kind,float pitch)
-        {
-            if(string.IsNullOrWhiteSpace(text)) return;
-            var mask=new byte[width*height];
-            Rect area=new(-width*.5f,-height*.5f,width,height);
-            lettering.Typeset(null,text,Vector2.zero,em,width-6,0,
-                (c,x,y,size)=>lettering.StampGlyph(mask,0,width,width,height,area,c,x,y,size));
-            for(float y=pitch*.5f;y<height;y+=pitch)
-            for(float x=pitch*.5f;x<width;x+=pitch)
-            {
-                float sx=x+(Rand()-.5f)*pitch*.59f, sy=y+(Rand()-.5f)*pitch*.59f;
-                int mx=Mathf.Clamp((int)sx,0,width-1), my=Mathf.Clamp((int)sy,0,height-1);
-                byte coverage=mask[my*width+mx];
-                if(coverage<45) continue;
-                Vector2 p=center+new Vector2((sx-width*.5f)/Width,(height*.5f-sy)/Height);
-                if(!FullViewport(p)) continue;
-                Quad(p,Cell(p),kind,pitch*(.47f+.24f*Rand()),coverage/255f,print);
-            }
-        }
-        var (headline,subhead)=Divide(thought);
-        var (recall,ending)=Divide(association);
-        SetType(headline,new Vector2(.34f,.123f),935,148,135,0,2.9f);
-        SetType(subhead,new Vector2(.34f,.273f),940,133,121,0,2.85f);
-        SetType(recall,new Vector2(.64f,.745f),967,132,127,1,2.85f);
-        SetType(ending,new Vector2(.64f,.893f),966,130,121,1,2.85f);
-        SetType("진동",new Vector2(.815f,.147f),365,110,92,2,3.0f);
-        SetType("시식 코너",new Vector2(.82f,.387f),430,92,77,2,2.6f);
-        SetType("사진첩",new Vector2(.13f,.57f),328,100,87,2,2.7f);
-        SetType("계산대",new Vector2(.14f,.84f),324,111,86,2,2.7f);
-        SetType(earlier,satellites[0],645,75,38,3,1.50f);
-        SetType(later,satellites[1],665,76,38,4,1.48f);
-        // Each strand has ordered samples. The shader sends blue grains along
-        // the same cubic as the red thread and the outgoing letter strokes.
-        for(int route=0;route<MarketPuzzleField.Routes;route++)
-        for(int strand=0;strand<8;strand++)
-        for(int j=0;j<240;j++)
-            Quad(new Vector2((j+Rand())/240,(strand+.5f)/8),route,strand<6 ? 6 : 7,
-                strand==0 ? 1.28f : .80f,1,print);
-        Quad(Vector2.zero,0,-3,0,1,sky);
-        for(int i=0;i<24000;i++)
-            Quad(new Vector2(Rand(),Rand()),i%Count,8,.65f+Rand()*.65f,.88f,sky);
-        for(int i=0;i<7000;i++)
-        {
-            Vector2 p=new(Rand(),Rand());
-            Quad(p,Cell(p),9,1.1f+Rand()*1.6f,.9f,print);
-        }
-        for(int i=0;i<12500;i++) Quad(new Vector2(Rand(),Rand()),i%Count,11,.67f+Rand()*.93f,.86f,print);
-        for(int i=0;i<280;i++) Quad(new Vector2(Rand(),Rand()),i%Count,10,1+Rand()*2,.75f,print);
-        var mesh=new Mesh {name="Movable type and paper grain",indexFormat=IndexFormat.UInt32,hideFlags=HideFlags.DontSave};
-        mesh.SetVertices(vertices); mesh.SetUVs(0,corners); mesh.SetUVs(1,ink); mesh.SetUVs(2,ends);
-        mesh.SetUVs(3,memory);
-        mesh.subMeshCount=3;
-        mesh.SetTriangles(sky,0,false);
-        mesh.SetTriangles(panels,1,false);
-        mesh.SetTriangles(print,2,false);
-        mesh.bounds=new Bounds(Vector3.zero,Vector3.one*10);
-        mesh.UploadMeshData(true);
-        return mesh;
-    }
-
-    internal static void PlaceCanvas(Camera camera)
-    {
-        Rect view=camera.pixelRect;
-        GUI.matrix=Matrix4x4.TRS(new Vector3(view.x,Screen.height-view.yMax,0),
-            Quaternion.identity,new Vector3(view.width/Width,view.height/Height,1));
+        Vector3 uv=camera.WorldToViewportPoint(room.MultiplyPoint3x4(p));
+        return new Vector2(uv.x,1-uv.y);
     }
 
     public void Dispose()
     {
-        if(surface!=null) {surface.Release();Object.Destroy(surface);}
-        if(board!=null) Object.Destroy(board);
-        if(material!=null) Object.Destroy(material);
+        foreach(var c in clouds) c.grains?.Release();
+        clouds.Clear();
+        draw?.Release();
+        if(canvasObject){ canvasObject.SetActive(false); UnityEngine.Object.Destroy(canvasObject); }
+        if(plate){ plate.Release(); UnityEngine.Object.Destroy(plate); }
+        if(ink) UnityEngine.Object.Destroy(ink);
     }
 }
+

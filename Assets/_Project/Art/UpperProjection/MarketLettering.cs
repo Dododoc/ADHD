@@ -19,9 +19,6 @@ internal sealed class MarketLettering : IDisposable
     public readonly List<(Vector3 home, Vector2 travel)> Opening = new();
     public readonly string[] Main, Ambient;
     public readonly string[][] Tails;
-    static readonly string[] OpeningLines = {
-        "맞다 급하게 나오느라", "오늘 약을 못 먹었네.", "어쩔 수 없지…"
-    };
     static readonly string[] Interruptions = {
         "와르르!  뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
         "아, 집에 보일러 안 끄고 나왔다!", "옷에 실밥이…",
@@ -61,7 +58,7 @@ internal sealed class MarketLettering : IDisposable
             new[]{"그때 사진 찍어 놓은 거 있었는데 어디 있지","오? 이 사진 진짜 오랜만이다ㅋㅋㅋ","이 인형 아까 봤던 고양이랑 똑같이 생겼네"},
             new[]{"마시멜로 구워먹었던 게 좋았지","아 그때 사진 어디 있지?","캠핑 가면 "+A(3)+" 하고 싶었지"}
         };
-        var alphabet = string.Concat(Main)+string.Concat(Ambient)+string.Concat(OpeningLines)
+        var alphabet = string.Concat(Main)+string.Concat(Ambient)
                       + string.Concat(Interruptions);
         foreach(var lines in Tails) alphabet += string.Concat(lines);
         font = NewFont();
@@ -73,46 +70,14 @@ internal sealed class MarketLettering : IDisposable
     private void BuildOpeningGrains()
     {
         var random=new System.Random(1731);
-        for(int line=0;line<OpeningLines.Length;line++)
+        // The waterfall hands loose strands to the market words across the whole frame.
+        for(int i=0;i<4096;i++)
         {
-            int word=line*8;
-            Typeset(null,OpeningLines[line],new Vector2(0,(1-line)*1.12f),.86f,10.7f,stamp:(c,left,baseline,size)=>
-            {
-                if(char.IsWhiteSpace(c)) { word++; return; }
-                if(!glyphMasks.TryGetValue(c,out var glyph)) return;
-                float unit=size/Em;
-                bool Inside(Vector2 p)
-                {
-                    int x=Mathf.FloorToInt(p.x),y=Mathf.FloorToInt(p.y);
-                    return (uint)x<glyph.width && (uint)y<glyph.height && glyph.ink[y*glyph.width+x]>=96;
-                }
-                // Measure a short path that can be travelled in both directions inside this stroke.
-                float Reach(Vector2 p,Vector2 dir)
-                {
-                    int steps=0;
-                    while(steps<8 && Inside(p+(steps+1)*dir) && Inside(p+(steps+.5f)*dir)) steps++;
-                    return steps;
-                }
-                for(int i=0;i<glyph.width*glyph.height/3;i++)
-                {
-                    var p=new Vector2((float)random.NextDouble()*glyph.width,(float)random.NextDouble()*glyph.height);
-                    if(!Inside(p)) continue;
-                    float angle=(float)random.NextDouble()*Mathf.PI;
-                    var direction=new Vector2(Mathf.Cos(angle),Mathf.Sin(angle));
-                    Vector2 best=Vector2.zero;
-                    float longest=-1;
-                    for(int k=0;k<3;k++)
-                    {
-                        float reach=Mathf.Min(Reach(p,direction),Reach(p,-direction));
-                        if(reach>longest) { longest=reach; best=direction; }
-                        direction=new Vector2(.5f*direction.x-.8660254f*direction.y,
-                                              .8660254f*direction.x+.5f*direction.y);
-                    }
-                    var home=new Vector3(left+(glyph.left+p.x)*unit,
-                        baseline+(glyph.bottom+p.y)*unit-.35f*size,word);
-                    Opening.Add((home,best*((.20f+longest*.91f)*unit)));
-                }
-            });
+            float u=(float)random.NextDouble(), v=(float)random.NextDouble();
+            int lane=i%5;
+            float a=u*7+lane*.8f;
+            var point=new Vector3((u-.5f)*13,(lane-2)*.88f+.54f*Mathf.Sin(a)+(v-.5f)*.6f,lane);
+            Opening.Add((point,new Vector2(.08f,.025f*Mathf.Cos(a))));
         }
         Opening.Sort((a,b)=>(a.home.x+.23f*a.home.y).CompareTo(b.home.x+.23f*b.home.y));
     }
@@ -299,11 +264,7 @@ internal sealed class MarketLettering : IDisposable
         {
             void Layout(List<Vector3> points, Action<char,float,float,float> stamp = null)
             {
-                if (i == 14)
-                {
-                    for (int row = 0; row < OpeningLines.Length; row++)
-                        Typeset(points,OpeningLines[row],new Vector2(0,(1-row)*1.12f),.86f,10.7f,0,stamp);
-                }
+                if (i == 14) return;
                 else if (i < 8) Typeset(points, Main[i], MainCenters[i], MainEm[i], 3.92f, 0, stamp);
                 else if (i == 13) Typeset(points, Main[8], MainCenters[8], .29f, 3.8f, 0, stamp);
                 else Typeset(points, Ambient[i-8], SideCenters[i-8], .285f, 5.7f, 0, stamp);

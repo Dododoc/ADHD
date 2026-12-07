@@ -17,6 +17,9 @@ namespace ADHD.Flow
 
         public static string RepoRoot => Directory.GetParent(Application.dataPath).FullName;
 
+        static string StoryboardRoot => !Application.isEditor && Directory.Exists(Path.Combine(Application.streamingAssetsPath, "Passage"))
+            ? Path.Combine(Application.streamingAssetsPath, "Passage") : RepoRoot;
+
         // Play 때 도메인 리로드를 끄고 있어 static 캐시가 남는다. 지난 Play의 텍스처는 파괴되어 있으므로 시작할 때 비운다
         // (다시 렌더한 콘티와 고친 컷 정보도 이때 새로 읽힘).
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -26,12 +29,12 @@ namespace ADHD.Flow
         {
             string key = cutId + (end ? "_end" : "_start");
             if (texCache.TryGetValue(key, out var t)) return t;
-            string path = Path.Combine(RepoRoot, "Art", "Renders", "conti", key + ".png");
+            string path = Path.Combine(StoryboardRoot, "Art", "Renders", "conti", key + ".png");
             t = null;
             if (File.Exists(path))
             {
                 t = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = key, wrapMode = TextureWrapMode.Clamp };
-                if (!t.LoadImage(File.ReadAllBytes(path))) { Object.Destroy(t); t = null; }
+                if (!t.LoadImage(File.ReadAllBytes(path), true)) { Object.Destroy(t); t = null; }
             }
             if (t == null) Debug.LogWarning($"[Conti] 프레임 없음: {path}");
             texCache[key] = t;
@@ -49,7 +52,7 @@ namespace ADHD.Flow
             cuts = new Dictionary<string, CutInfo>();
             foreach (var scene in new[] { "mart", "camp" })
             {
-                string path = Path.Combine(RepoRoot, "Art", "Blender", "layout", scene + "_cuts.json");
+                string path = Path.Combine(StoryboardRoot, "Art", "Blender", "layout", scene + "_cuts.json");
                 if (!File.Exists(path)) { Debug.LogWarning($"[Conti] 컷 파일 없음: {path}"); continue; }
                 foreach (var c in (JArray)JObject.Parse(File.ReadAllText(path))["cuts"])
                 {
@@ -64,3 +67,4 @@ namespace ADHD.Flow
         }
     }
 }
+

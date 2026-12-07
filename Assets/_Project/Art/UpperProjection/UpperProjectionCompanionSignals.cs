@@ -28,7 +28,9 @@ public sealed partial class UpperProjectionParticles
         }
         if (openingActivatedAt < 0)
         {
-            SetExternalPointer(openingWaiting ? OpeningLandscape.FocusPoint(2) : new Vector2(.5f,.94f), true);
+            SetExternalPointer(openingWaiting && PlaybackNow >= nextOpeningPageAt
+                ? openingSurvey.Center(openingSurvey.Stage switch { 0 => 2, 1 => 0, 2 => 2, _ => 1 })
+                : new Vector2(.5f,.94f), true);
             return;
         }
         if (stage == Stage.Main && properties != null && properties.GetFloat("_WashPhase") >= 1)
