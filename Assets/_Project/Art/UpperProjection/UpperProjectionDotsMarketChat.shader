@@ -63,6 +63,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float _WashReverse, _WashCount;
                 float4 _WashDrops[14];
                 float4 _WordCascade;
+                float _LocalMarketBloom;
                 float2 _CascadeHeading;
                 float _CascadeReturn;
                 float4 _WordBursts[14];
@@ -196,8 +197,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             {
                 // The moving print stays exposed while the water lays down the sheet.
                 float remaining=1-smoothstep(9.1,14.85,_OpeningFlow.y);
-                float light=OpeningThreads(position)*remaining;
-                return half4(light.xxx,1);
+                float3 print=SAMPLE_TEXTURE2D(_OpeningThreads,sampler_OpeningThreads,FrameUV(position)).rgb;
+                return half4(print*remaining,1);
             }
 
             Varyings OpeningCurrent(Attributes input)
@@ -239,6 +240,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             {
                 float x=FrameUV(_ThoughtNodes[(int)clamp(group,0,13)].xy).x;
                 float delay=.18+4.7*abs(x-.50)+1.12*frac(group*.618034)+step(8,group)*.70;
+                if (_LocalMarketBloom>.5) delay=.2+fmod(group*5,14)*.42;
                 return _ThoughtAge-delay;
             }
 
@@ -279,6 +281,17 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float h = frac(sin(dot(glyph,float2(97.17,43.91))+group*61.7)*43758.5453);
                 float k = frac(sin(dot(glyph,float2(31.71,96.22))+group*28.3)*37183.741);
                 float age = _WordCascade.z-cue.z;
+                if (_LocalMarketBloom>.5)
+                {
+                    float time=max(0,age-.26*k);
+                    float rays=15+fmod(group,5);
+                    float angle=6.28318*(floor(h*rays)+.16*k)/rays+.41*group;
+                    float2 radial=float2(cos(angle),sin(angle));
+                    float travel=(1-exp(-1.12*time))*(.35+2.05*sqrt(k));
+                    amount=smoothstep(0,1.05,time);
+                    float2 launch=lerp(glyph,cue.xy,.67*amount);
+                    return launch+radial*travel+float2(.11*sin(time+h*6)*amount,-.097*time*time);
+                }
                 float2 axis = _CascadeHeading;
                 float2 side = float2(-axis.y,axis.x);
                 float2 local = glyph-cue.xy;
@@ -468,6 +481,17 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     grainJitter*=1-.70*mid;
                     breathing*=1-u;
                 }
+                if (_LocalMarketBloom>.5 && localAge<3.3)
+                {
+                    float u=saturate(localAge/3.3);
+                    float petal=sin(3.14159*u);
+                    float2 direction=float2(cos(phase*2.17),sin(phase*2.17));
+                    float2 origin=node.xy+(anchor+_ThoughtOffsets[word].xy-node.xy)*smoothstep(0,.78,u);
+                    float2 bloom=origin+direction*(.28+1.2*seed)*petal;
+                    float2 rest=motion+anchor;
+                    motion=lerp(bloom,rest,smoothstep(.52,1,u))-anchor;
+                    entry=lerp(.26,1,smoothstep(0,.9,u));
+                }
                 float dispersal;
                 float2 dust = CascadeGlyph(glyph,group,dispersal);
                 float2 position = dust + (motion+anchor-glyph+grainJitter+breathing*gather)*(1-dispersal);
@@ -498,6 +522,15 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 output.rune = glint*dispersal;
                 output.tint=lerp(.72,1,gather)*lerp(1,.84,ambient);
                 output.tint = lerp(output.tint,.86,dispersal*.66);
+                if (_LocalMarketBloom>.5)
+                    output.tint=lerp(float3(.78,.48,.37),output.tint,smoothstep(.3,3.1,localAge));
+                if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
+                {
+                    float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
+                    float3 amber=lerp(float3(.87,.64,.47),float3(.75,.48,.49),seed);
+                    output.tint=lerp(output.tint,amber,smoothstep(.16,2.25,clock));
+                    output.opacity*=1-smoothstep(1.15,2.75+.55*seed,clock);
+                }
                 return output;
             }
 
@@ -567,7 +600,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float2 core = center+direction*(.035+.18*seed);
                 position = lerp(position,core,charge*influence);
                 float age = _MarketBurst.z;
-                if (_WordCascade.w > .5 && age < 1)
+                if (_WordCascade.w > .5 && age < 1 && _LocalMarketBloom<.5)
                 {
                     center = _MarketBurst.xy;
                     influence = 1-smoothstep(.65,3.55,length(basePoint-center));
@@ -1210,7 +1243,8 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                         float bend=4*catchUp*(1-catchUp);
                         carrier+=float2(side*(.80+input.detail.w*1.4),.32*sin(input.detail.z+catchUp*4))*bend;
                         scene.positionCS = lerp(TransformObjectToHClip(float3(carrier,0)),scene.positionCS,catchUp);
-                        scene.opacity = lerp(CarrierOpacity(input),scene.opacity,catchUp);
+                        // First expose the grains on their way into the word, after they leave the horizontal starting bands.
+                        scene.opacity *= smoothstep(.32,.88,catchUp);
                         scene.tint = lerp(.96,scene.tint,catchUp);
                     }
                     if (input.detail.x >= -2 && _WashReverse > .5 && _WashPhase > .48)
@@ -1484,62 +1518,6 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 return glow*Stipple(q-.014*sin(float2(3,5)*age+q.yx*7),.29)*cue.z*.59;
             }
 
-            uint OpeningRows(int glyph, int row)
-            {
-                int pair = (row >> 1) & 3;
-                switch (glyph)
-                {
-                    case 0: return row < 8 ? uint4(0x06000000u,0x078607feu,0xff86ff86u,0x07860786u)[pair] : uint4(0x000007feu,0x3ff83ffcu,0x3c380ef0u,0x0000301cu)[pair];
-                    case 1: return row < 8 ? uint4(0x06000000u,0x060607feu,0x06060606u,0xfe060606u)[pair] : uint4(0x06060606u,0x07fe0606u,0x06000600u,0x00000000u)[pair];
-                    case 2: return row < 8 ? uint4(0x1ff80000u,0x10001000u,0x10001000u,0x00000000u)[pair] : uint4(0x00003ffcu,0x300c300cu,0x3ffc3ffcu,0x00003ffcu)[pair];
-                    case 3: return row < 8 ? uint4(0x06000000u,0x06000678u,0x06fc07feu,0xfe780678u)[pair] : uint4(0x06780648u,0x06780678u,0x06000600u,0x00000000u)[pair];
-                    case 4: return row < 8 ? uint4(0x48000000u,0x498049feu,0x49804980u,0x4f804980u)[pair] : uint4(0x49804980u,0x49804980u,0x48004800u,0x00000000u)[pair];
-                    case 5: return row < 8 ? uint4(0x06000000u,0x06060606u,0x06060606u,0xfe060606u)[pair] : uint4(0x06060606u,0x07fe0606u,0x06000600u,0x00000000u)[pair];
-                    case 6: return row < 8 ? uint4(0x07e00000u,0x18180ff0u,0x18181818u,0x0ff01818u)[pair] : uint4(0x018007e0u,0x3ffc0180u,0x00003ffcu,0x00000000u)[pair];
-                    case 7: return row < 8 ? uint4(0x00080000u,0x00080008u,0x00080008u,0x00080008u)[pair] : uint4(0x00001ff8u,0x3ffc0000u,0x00000000u,0x00000000u)[pair];
-                    case 8: return row < 8 ? uint4(0x06000000u,0x078007feu,0x07800780u,0xfe0607feu)[pair] : uint4(0x06060606u,0x07fe0606u,0x06000600u,0x00000000u)[pair];
-                    case 9: return row < 8 ? uint4(0x00080000u,0x00080008u,0x1ff80008u,0x00000000u)[pair] : uint4(0x00003ffcu,0x3ff83ffcu,0x3ffc3ffcu,0x00003ffcu)[pair];
-                    case 10: return row < 8 ? uint4(0x06000000u,0xfefc0678u,0xff86ff86u,0x06fcff86u)[pair] : uint4(0x00000678u,0x3ff83ffcu,0x30003000u,0x00003000u)[pair];
-                    case 11: return row < 8 ? uint4(0x0ff00000u,0x18181ff8u,0x0ff01ff8u,0x00000000u)[pair] : uint4(0x00003ffcu,0x3ff83ffcu,0x3ffc3ffcu,0x00003ffcu)[pair];
-                    case 12: return row < 8 ? uint4(0x1ff80000u,0x10081008u,0x1ff81008u,0x01800180u)[pair] : uint4(0x3ffc3ffcu,0x07e00180u,0x3c380e70u,0x0000300cu)[pair];
-                    case 13: return row < 8 ? uint4(0x30000000u,0x318631feu,0x3f863f86u,0x31863186u)[pair] : uint4(0x000031feu,0x3ff83ffcu,0x30003000u,0x00003000u)[pair];
-                    case 14: return row < 8 ? uint4(0x30000000u,0x30fc3078u,0x3f863f86u,0x30fc3186u)[pair] : uint4(0x00003078u,0x0e700c30u,0x33d81ef8u,0x0000338cu)[pair];
-                    case 15: return row < 8 ? uint4(0x48000000u,0x48064806u,0x48064806u,0x4f064806u)[pair] : uint4(0x48064806u,0x49fe4806u,0x48004800u,0x00000000u)[pair];
-                    case 16: return row < 8 ? uint4(0x30000000u,0x30fc3078u,0x318630ccu,0x3f863186u)[pair] : uint4(0x30cc3186u,0x307830fcu,0x30003000u,0x00000000u)[pair];
-                    case 17: return row < 8 ? uint4(0x30000000u,0x30cc31feu,0x3ffc3ffcu,0x31fe30fcu)[pair] : uint4(0x000031b6u,0x3ff83ffcu,0x3ffc3ffcu,0x00003ffcu)[pair];
-                    case 18: return row < 8 ? uint4(0x01800000u,0x03c003c0u,0x0e700660u,0x18180c30u)[pair] : uint4(0x00001818u,0x01803ffcu,0x01800180u,0x00000000u)[pair];
-                    case 19: return row < 8 ? uint4(0x30000000u,0x30fc3078u,0x3f863f86u,0x30fc3186u)[pair] : uint4(0x00003078u,0x0f8c0d8cu,0x33fc1ffcu,0x000033fcu)[pair];
-                    case 20: return row < 8 ? uint4(0x18000000u,0x183019feu,0x18781830u,0x18cc1878u)[pair] : uint4(0x18cc18ccu,0x19861986u,0x18001800u,0x00000000u)[pair];
-                    case 21: return row < 8 ? uint4(0x00000000u,0x00000000u,0x00000000u,0x00000000u)[pair] : uint4(0x00000000u,0x00000000u,0x00001110u,0x00000000u)[pair];
-                    default: return 0u;
-                }
-            }
-
-            float OpeningPhrase(float2 p)
-            {
-                const int line1[11] = { 0, 1, -1, 2, 3, 4, -1, 5, 6, 7, 8 };
-                const int line2[11] = { 6, 9, -1, 10, 11, -1, 12, -1, 13, 14, 15 };
-                const int line3[8] = { 16, 17, -1, 18, -1, 19, 20, 21 };
-                float2 grid = float2(p.x/.84,(1.72-p.y)/1.12);
-                if (grid.y < 0 || grid.y >= 3) return 0;
-                int lineIndex = (int)floor(grid.y);
-                int count = lineIndex == 0 ? 11 : (lineIndex == 1 ? 11 : 8);
-                grid.x += count*.5;
-                if (grid.x < 0 || grid.x >= count) return 0;
-                int index = (int)floor(grid.x);
-                int glyph = -1;
-                if (lineIndex == 0) glyph = line1[index];
-                else if (lineIndex == 1) glyph = line2[index];
-                else glyph = line3[index];
-                float2 cell = frac(grid)*float2(16,19.5);
-                if (cell.y >= 16) return 0;
-                int row = (int)floor(cell.y);
-                uint bit = (OpeningRows(glyph,row) >> ((row & 1)*16+(int)floor(cell.x))) & 1u;
-                float2 grainCell = floor(cell)+float2(index*19,lineIndex*23);
-                float2 grain = float2(InkHash(grainCell+17),InkHash(grainCell+68))-.5;
-                return bit*(1-smoothstep(.30,.52,length(frac(cell)-.5-grain*.27)));
-            }
-
             float ProfileDotPhrase(float2 local, float row, float2 size)
             {
                 float2 uv = local/size+.5;
@@ -1567,58 +1545,6 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 if (_Branch == 2) caption = ProfileDotPhrase(p-float2(.12,-3.02),1,float2(6.4,.63));
                 if (_Branch == 7) caption = ProfileDotPhrase(p-float2(.12,-3.02),3,float2(6.4,.63));
                 return caption*.72*_RelatedBuild*(1-smoothstep(.01,.24,_MorphProgress));
-            }
-
-            float CodeRain(float2 p, float phase, float depth)
-            {
-                float2 lane = p/(.19+.15*depth);
-                lane.x += (phase-.5)*(.45+depth*.95);
-                float column = floor(lane.x);
-                float seed = InkHash(float2(column,31+depth));
-                lane.y += phase*(23+16*seed+12*depth);
-                float row = floor(lane.y);
-                float streak = frac((row+seed*32)/14);
-                float tail = smoothstep(.43,.98,streak);
-                float gap = step(.34,seed)*step(.15,InkHash(float2(row,column)));
-                float rune = floor(16*InkHash(float2(row+depth*7,column)));
-                float2 tile = float2(fmod(rune,8),floor(rune/8));
-                float2 uv = (tile+frac(lane)*.82+.09)/float2(8,2);
-                float mark = SAMPLE_TEXTURE2D(_RuneAtlas,sampler_RuneAtlas,uv).r;
-                if (_ThoughtProfileReady > .5)
-                {
-                    float thought = floor(4*seed);
-                    float cell = fmod(abs(row+floor(seed*71)),16);
-                    float2 profileUV = float2((cell+frac(lane.x))/16,
-                        (4+thought+frac(lane.y))/8);
-                    float typed = SAMPLE_TEXTURE2D(_ThoughtProfileAtlas,sampler_ThoughtProfileAtlas,profileUV).r;
-                    mark = lerp(typed,mark,step(.88,seed)*.55);
-                }
-                return mark*gap*tail*(.11+.23*depth);
-            }
-
-            float OpeningThought(float2 p)
-            {
-                float phase = saturate((_InkProgress-.335)/.645);
-                float rain = max(CodeRain(p+float2(.073,0),phase,.26),
-                    max(CodeRain(p+float2(.18,.29),phase,.60),CodeRain(p,phase,1)));
-                float arrive = smoothstep(.32,.53,phase);
-                float depart = smoothstep(.63,.985,phase);
-                float scale = lerp(.57,1,arrive);
-                float2 perspective = float2(p.x/scale,p.y/(scale+.09*(1-arrive)));
-                perspective.x += p.y*.21*(1-arrive);
-                float2 island = floor(p*2.16);
-                float id = InkHash(island);
-                float tangent = id*6.283185+phase*(2.6+id*5.4);
-                float2 jet = float2(cos(tangent),sin(tangent));
-                float broken = smoothstep(.62+id*.10,.92+id*.05,phase);
-                perspective += jet*((1-arrive)*.12+broken*(1.30+2.8*id));
-                float caption = OpeningPhrase(perspective)*arrive*(1-smoothstep(.74,1,phase));
-                float halo = OpeningPhrase(perspective*1.15+float2(.51,-.16))*(1-arrive)*.24;
-                float fallApart = smoothstep(.23+id*.14,.45+id*.12,phase);
-                float grains = Stipple(p*.34-jet*(broken+fallApart*.43), .16)*
-                    max(broken,fallApart*(1-arrive)*.80)*(1-depart)*.74;
-                return max(max(caption,halo),max(grains,rain*lerp(1,.36,arrive)))*
-                    smoothstep(0,.105,phase)*(1-smoothstep(.89,1,phase));
             }
 
             half4 RenderInk(float2 position)
@@ -1670,24 +1596,9 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 return smoothstep(order-.095,order+.095,(_WashPhase-.49)*2.3-.12);
             }
 
-            float DepositedPaper(float2 uv)
-            {
-                float age=_OpeningFlow.y;
-                if(age<=6.65) return 0;
-                if(age>=13.9) return 1;
-                float fill=smoothstep(6.65,13.9,age);
-                float crest=lerp(-.18,1.22,fill);
-                float bank=.041*sin(uv.x*6.4+fill*2.5)+.024*sin(uv.x*14.8-fill*3);
-                float scatter=.051*(PaperNoise(uv*float2(65,18))-.5);
-                float edge=uv.y+bank+scatter-crest;
-                float body=1-smoothstep(-.082,.117,edge);
-                float grains=PaperHash(floor(uv*float2(1030,580)));
-                return saturate(body+(grains-.5)*.47*4*body*(1-body));
-            }
-
             float PaperAt(float2 uv)
             {
-                if(_InkProgress<1) return DepositedPaper(uv);
+                if(_InkProgress<1) return 0;
                 if(_WashPhase>=1 || _WashReverse>.5) return 0;
                 if(_WashPhase<=0) return 1;
                 float aspect=max(.25,_OpeningFlow.z);

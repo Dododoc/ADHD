@@ -162,8 +162,7 @@ Shader "Hidden/Capstone/CampDusk"
                 [unroll] for (int i=0;i<3;i++)
                     echo = max(echo,ThoughtStream(uv,_CampStreamA[i],_CampStreamB[i],flow,time));
                 float dust = arrival*(back*.25 + near*(.21+.22*flow.w)+echo);
-                float handoff = time < 3.2 ? PassageDots(uv,_Time.y)*(1-smoothstep(0,3.2,time)) : 0;
-                float white = saturate(handoff + dust + depth*groundInk + field + ripple*.27 + disruption);
+                float white = saturate(.70*dust + depth*groundInk + field + ripple*.27 + disruption);
                 if (_WeaveInk > .001) white=max(white,_WeaveInk*tex2D(_WeaveMap,uv).r);
                 // This texture already contains integrated particle radiance.
                 // Mixing its alpha a second time loses the dim interior and the far bank.

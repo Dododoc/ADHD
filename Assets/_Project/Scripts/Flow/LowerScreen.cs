@@ -13,7 +13,7 @@ namespace ADHD.Flow
     /// 아래 화면(1인칭 영상 자리). Art/Video/play/{컷}.mp4 가 있으면 그 영상을 틀고,
     /// 없으면 콘티의 시작 프레임 → 끝 프레임을 교차 페이드로 보여 준다.
     /// 그림과 영상 위에는 후처리(ADHD/LowerLook: 흑백 톤 또는 픽셀화)를 얹는다. 영상에 굽지 않으므로 실행 중에 바꿀 수 있다.
-    public class LowerScreen : MonoBehaviour
+    public partial class LowerScreen : MonoBehaviour
     {
         [Header("화면 (16:9 영역)")]
         [SerializeField] RectTransform frame;
@@ -123,6 +123,8 @@ namespace ADHD.Flow
 
         /// 떨어진 생각이 내려앉는 자리 (위쪽 1/4). ThoughtScreen이 떨어뜨릴 목표로 씀
         public RectTransform LandTarget => landRect;
+        public float FrameBlend => imgEnd.color.a;
+        public float FrameScale => imgStart.rectTransform.localScale.x;
         public float Speed { get; set; } = 1f;
         public bool SkipRequested { get; set; }
         /// 지금 컷을 그 자리에서 끊는다 (앞 컷으로 돌아갈 때). 넘기기와 달리 영상을 끝까지 보내지 않음
@@ -483,6 +485,7 @@ namespace ADHD.Flow
         /// 컷의 끝 프레임에서 멈춘 화면 (허브, 꼬리 생각 고르기)
         public void Hold(string cutId)
         {
+            restingOnEndFrame = true;
             SetCall(false);
             if (loopShown) { SetLabel(cutId, "멈춤"); return; }
             if (videoCut == cutId) { SetLabel(cutId, "멈춤 (영상 끝)"); return; }
@@ -507,6 +510,7 @@ namespace ADHD.Flow
         public IEnumerator PlayCut(string cutId)
         {
             StartLines(cutId);      // 이 컷의 대사 자막 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
+            restingOnEndFrame = false;
             var info = ContiLibrary.Info(cutId);
             float dur = (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
             if (loopShown)      // 시험 영상이 도는 동안: 그림은 바꾸지 않고 컷 길이만큼만 기다림 (흐름은 그대로 진행)
@@ -546,6 +550,7 @@ namespace ADHD.Flow
             }
             SkipRequested = StopRequested = false;
             // 끝 프레임으로 고정 (다음 컷의 시작이나 멈춤 화면과 이어짐)
+            restingOnEndFrame = true;
             imgStart.texture = imgEnd.texture; imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
         }
 
@@ -680,6 +685,8 @@ namespace ADHD.Flow
         public void Clear()
         {
             diary.alpha = 0;
+            shownCut = null;
+            if (memoryCue) memoryCue.enabled = false;
             ClearSubtitle(); callOn = false; callGroup.alpha = 0;
             if (!loopShown)
             {
@@ -691,6 +698,6 @@ namespace ADHD.Flow
             labelText = ""; label.text = "";
         }
 
-        void SetLabel(string id, string note) { labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : ""; }
+        void SetLabel(string id, string note) { shownCut = id; labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : ""; }
     }
 }

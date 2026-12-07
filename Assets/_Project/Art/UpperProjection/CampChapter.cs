@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using UnityEngine;
@@ -9,14 +10,30 @@ internal sealed partial class CampChapter : MonoBehaviour
 {
     private enum Phase { Arrival, Looking, Following, Interrupted, Gathering, Forming, Result }
 
-    private const float ArrivalSeconds = 6.4f;
+    private const float DisperseSeconds = 8f;
+    // The puzzle destroys the camp renderer. Only the visited decisions need to survive that boundary.
+    internal sealed class VisitHistory
+    {
+        private readonly (Phase phase, int main, int tail, bool interrupted)[] visited;
+
+        internal VisitHistory(CampChapter camp) => visited = camp.beats.ToArray();
+
+        internal void RestoreInto(CampChapter camp)
+        {
+            if (camp.phase != Phase.Arrival || visited.Length == 0) return;
+            camp.beats.Clear();
+            camp.beats.AddRange(visited);
+            camp.beatIndex = 0;
+        }
+    }
+
+    private readonly ChoiceWave campEntrance = new();
+    internal bool ShowChoiceWave { get; set; } = true;
+    internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
     private const float DecisionSeconds = 60f;
     private const float InterruptAt = 14f;
     private const float GatherSeconds = 1.65f;
     private const float ShapeSeconds = 6.35f;
-    internal const int OpeningTypeSize = 67, OpeningTypeWidth = 780;
-    internal static readonly Vector2 OpeningCenter = new(.5f,.448f);
-    internal const string OpeningThought = "고기 언제 뒤집지…\n왜 이렇게 안 익어";
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
 
     private readonly float[] thoughtTime = new float[CampThoughts.Main.Length];
@@ -24,6 +41,14 @@ internal sealed partial class CampChapter : MonoBehaviour
     private readonly Vector2[] driftTravel = new Vector2[CampThoughts.Main.Length];
     private readonly float[,] tailTime = new float[CampThoughts.Main.Length, CampThoughts.Tail.Length];
     private Phase phase;
+    // Checkpoints describe what the visitor actually saw, including switched words and interruptions.
+    private readonly List<(Phase phase, int main, int tail, bool interrupted)> beats = new();
+    private int beatIndex = -1, arrivalRoute;
+    private MindSpaceProfile arrivalProfile;
+    private bool enterFromSorting;
+    internal int NavigationMain => mainIndex;
+    internal int NavigationTail => selectedTail;
+    internal bool NavigationResultReady => phase == Phase.Result;
     private float began, phaseStarted, selectionStarted, focusAge, formationStarted;
     private int mainIndex = -1, selectedTail = -1, selectedRow = -1, focus = -1, interruption;
     private bool interrupted, waitForMovement;
@@ -34,7 +59,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Material upperScene, tailMaterial;
     private CampDotType dots;
     private CampFormation formation;
-    private CampThoughtPuzzle entryPuzzle;
+    private ThoughtGrainFormation colourFormation;
+    private OpeningLandscape arrivalLandscape;
     private ThoughtWeave campWeave;
     private static readonly int[] MainEm = {43,51,45,37,50,42,38};
     private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
@@ -47,9 +73,12 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int upperDisplay;
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
-        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, CampThoughtPuzzle entry)
+        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default, bool enterFromSorting = false)
     {
-        entryPuzzle = entry;
+        arrivalRoute = spaceRoute;
+        arrivalProfile = profile;
+        this.enterFromSorting = enterFromSorting;
+        if (!enterFromSorting) arrivalLandscape = new OpeningLandscape(arrivalRoute,GetComponent<MarketThoughtChat>(),arrivalProfile);
         gazeFlow = sharedFlow;
         resultClips = clips;
         upperDisplay = upperCamera.targetDisplay;
@@ -61,7 +90,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (graphemes.LengthInTextElements > 22) wish = graphemes.SubstringByTextElements(0,22) + "…";
         personalThought = "캠핑 오면 ‘" + wish + "’ 하고 싶었지";
         interruption = Mathf.Max(0, previousThought) % CampThoughts.Interruptions.Length;
-        var alphabet = new StringBuilder(OpeningThought);
+        var alphabet = new StringBuilder();
         alphabet.Append(personalThought).Append(CampThoughts.Graduation);
         foreach (var thought in CampThoughts.Main) alphabet.Append(thought.Words);
         foreach (string thought in CampThoughts.Tail) alphabet.Append(thought);
@@ -100,7 +129,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         Shader environment = Resources.Load<Shader>("CampDusk");
         if (environment != null && environment.isSupported)
             upperScene = new Material(environment) { hideFlags = HideFlags.DontSave };
-        began = phaseStarted = Time.unscaledTime;
+        began = phaseStarted = selectionStarted = Time.unscaledTime;
+        RememberBeat();
     }
 
     internal void SetExternalPointer(Vector2 viewport, bool valid)
@@ -109,26 +139,129 @@ internal sealed partial class CampChapter : MonoBehaviour
         externalValid = valid;
     }
 
+    internal bool SkipToNextBeat(bool replayChoice = false)
+    {
+        float now = Time.unscaledTime;
+        switch (phase)
+        {
+            case Phase.Looking:
+            case Phase.Following:
+                if (!replayChoice || beatIndex + 1 >= beats.Count) return false;
+                var next = beats[beatIndex + 1];
+                if (next.phase == Phase.Following) OpenMain(next.main, now);
+                else if (next.phase == Phase.Gathering) Commit(next.main, next.tail, now);
+                else if (next.phase == Phase.Interrupted)
+                {
+                    interrupted = true;
+                    RequireNewFocus();
+                    ChangePhase(Phase.Interrupted, now);
+                }
+                else return false;
+                break;
+            case Phase.Arrival:
+                phaseStarted = now - SurveyFlightPath.VistaTime - DisperseSeconds - .002f;
+                break;
+            case Phase.Interrupted:
+                phaseStarted = now - 2.202f;
+                break;
+            case Phase.Gathering:
+                phaseStarted = now - GatherSeconds - .002f;
+                formationStarted = phaseStarted;
+                break;
+            case Phase.Forming:
+                formationStarted = now - ShapeSeconds - .002f;
+                break;
+            default:
+                return false;
+        }
+        return true;
+    }
+
+    internal bool RewindToPreviousBeat()
+    {
+        if (beatIndex <= 0) return false;
+        var previous = beats[--beatIndex];
+        float now = Time.unscaledTime;
+        if (phase == Phase.Result) StopResult();
+        interrupted = previous.interrupted;
+
+        // The formation is still live between these three beats. Seek its original timeline.
+        if (previous.phase == Phase.Gathering || previous.phase == Phase.Forming)
+        {
+            formationStarted = previous.phase == Phase.Gathering ? now : now - GatherSeconds;
+            ChangePhase(previous.phase, now, remember:false);
+            return true;
+        }
+
+        ReleaseFormation();
+        mainIndex = selectedTail = selectedRow = -1;
+        fringe = outgoingFringe = null;
+        System.Array.Clear(thoughtTime, 0, thoughtTime.Length);
+        System.Array.Clear(tailTime, 0, tailTime.Length);
+        RequireNewFocus();
+        if (previous.phase == Phase.Arrival)
+        {
+            if (!enterFromSorting) arrivalLandscape = new OpeningLandscape(arrivalRoute,GetComponent<MarketThoughtChat>(),arrivalProfile);
+            began = selectionStarted = now;
+        }
+        else
+        {
+            // Restored words are immediately readable, with a fresh dwell and decision interval.
+            selectionStarted = now - DisperseSeconds;
+            if (previous.phase == Phase.Following)
+            {
+                OpenMain(previous.main, now, remember:false);
+                return true;
+            }
+        }
+        ChangePhase(previous.phase, now, remember:false);
+        return true;
+    }
+
+    private void RememberBeat()
+    {
+        var current = (phase, mainIndex, selectedTail, interrupted);
+        int next = beatIndex + 1;
+        if (next < beats.Count && !beats[next].Equals(current))
+            beats.RemoveRange(next, beats.Count - next);
+        if (next == beats.Count) beats.Add(current);
+        beatIndex = next;
+    }
+
+    internal CampThoughtPuzzle ArrivingMemories { private get; set; }
+
     private void Update()
     {
         float now = Time.unscaledTime;
         float age = now - phaseStarted;
+        if (ArrivingMemories!=null)
+        {
+            if (phase==Phase.Arrival && age<CampThoughtPuzzle.ArrivalBlend)
+                ArrivingMemories.PaintArrival(age);
+            else { ArrivingMemories.Dispose(); ArrivingMemories=null; }
+        }
         Mouse mouse = Mouse.current;
         cursor = MousePosition(mouse);
         bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
         bool sculpture = (phase == Phase.Forming || phase == Phase.Result) && now - formationStarted > 2;
         gazeFlow.Update(CampUV(cursor),inside,Time.unscaledDeltaTime,sculpture);
         if (upperScene != null) gazeFlow.Bind(upperScene);
-        if (phase == Phase.Arrival || phase == Phase.Looking || phase == Phase.Following)
+        if (phase == Phase.Looking || phase == Phase.Following)
             MoveCampThoughts(now);
         switch (phase)
         {
             case Phase.Arrival:
-                if(age<CampThoughtPuzzle.ArrivalSeconds) entryPuzzle?.FollowArrival(age,cursor,inside);
-                if (age >= ArrivalSeconds)
+                if (enterFromSorting)
                 {
-                    entryPuzzle?.Dispose();
-                    entryPuzzle = null;
+                    if (age >= CampThoughtPuzzle.ArrivalBlend + 1f) ChangePhase(Phase.Looking, now);
+                    break;
+                }
+                float release=age-SurveyFlightPath.VistaTime;
+                arrivalLandscape.RenderReturn(projectionCamera,age,release,CampUV(cursor),inside);
+                if (release >= DisperseSeconds)
+                {
+                    arrivalLandscape.Dispose();
+                    arrivalLandscape = null;
                     selectionStarted = now;
                     ChangePhase(Phase.Looking, now);
                 }
@@ -147,7 +280,11 @@ internal sealed partial class CampChapter : MonoBehaviour
                 }
                 break;
             case Phase.Gathering:
-                if (age >= GatherSeconds) ChangePhase(Phase.Forming, now);
+                if (age >= GatherSeconds)
+                {
+                    campEntrance.Release();
+                    ChangePhase(Phase.Forming, now);
+                }
                 break;
             case Phase.Forming:
                 if (now - formationStarted >= ShapeSeconds)
@@ -243,12 +380,12 @@ internal sealed partial class CampChapter : MonoBehaviour
         focusAge += dt;
         thoughtTime[target] += dt;
         if (now - phaseStarted < .30f) return;
-        if (focusAge < ThoughtFringe.ReadSeconds) return;
+        if (focusAge < ChoiceDwellSeconds) return;
 
         OpenMain(target, now);
     }
 
-    private void OpenMain(int target, float now)
+    private void OpenMain(int target, float now, bool remember = true)
     {
         mainIndex = target;
         int[] connections = CampThoughts.Main[target].Connections;
@@ -272,9 +409,10 @@ internal sealed partial class CampChapter : MonoBehaviour
         var strokes = new System.Collections.Generic.List<Vector2>(source.Count);
         foreach (Vector3 dot in source)
             strokes.Add(center + new Vector2(dot.x/Reference.x,-dot.y/Reference.y));
-        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes, gazeFlow);
+        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes, gazeFlow, keepNearbyClear:true, readSeconds:ChoiceDwellSeconds);
         RequireNewFocus();
-        ChangePhase(Phase.Following, now);
+        ChangePhase(Phase.Following, now, remember);
+        if (!remember) return;
         gazeFlow?.Pulse(CampUV(center),-.56f);
         CompanionMainSelected?.Invoke(target);
     }
@@ -327,25 +465,63 @@ internal sealed partial class CampChapter : MonoBehaviour
         selectedTail = tail;
         CompanionCommitted?.Invoke(cluster, tail);
         CampThoughts.Thought main = CampThoughts.Main[cluster];
-        var label = selectedRow < 0 ? dots.Get(main.Words, MainEm[cluster], 432) : fringe.LabelAt(selectedRow);
         Vector2 source = selectedRow < 0 ? MainPosition(cluster) : fringe.CenterAt(selectedRow);
-        int neighbour = campAssociations.Neighbour(cluster);
-        if (neighbour < 0) neighbour = cluster;
-        var echo = dots.Get(CampThoughts.Main[neighbour].Words, MainEm[neighbour], 432);
-        formation = new CampFormation(formationShader, main.Motif, cluster,
-            source, label.Points, selectedRow < 0 ? 1f : fringe.LabelScale,
-            MainPosition(neighbour), echo.Points, gazeFlow);
+        var label = selectedRow < 0 ? dots.Get(main.Words, MainEm[cluster], 432) : fringe.LabelAt(selectedRow);
+        float scale = selectedRow < 0 ? 1f : fringe.LabelScale;
+        ThoughtPlate? plate = main.Motif switch
+        {
+            CampThoughts.Image.Family => ThoughtPlate.Family, CampThoughts.Image.Fire => ThoughtPlate.Fire,
+            CampThoughts.Image.Smoke => ThoughtPlate.Smoke, CampThoughts.Image.Phone => ThoughtPlate.Calendar,
+            CampThoughts.Image.Music => ThoughtPlate.Music, CampThoughts.Image.Table => ThoughtPlate.Table,
+            CampThoughts.Image.Solitude => ThoughtPlate.Solitude, _ => null
+        };
+        float aspect = projectionCamera.pixelRect.width / Mathf.Max(1, projectionCamera.pixelRect.height);
+        var glyph = new Vector2[Mathf.Min(1024, label.Points.Count)];
+        for (int i = 0; i < glyph.Length; i++)
+        {
+            Vector3 p = label.Points[i * label.Points.Count / glyph.Length];
+            Vector2 uv = CampUV(source) + new Vector2(p.x / Reference.x, p.y / Reference.y) * scale;
+            glyph[i] = ThoughtGrainFormation.PageUV(uv, aspect);
+        }
+        ReleaseFormation();
+        colourFormation = plate.HasValue ? ThoughtGrainFormation.Create(plate.Value, glyph) : null;
+        if (colourFormation == null)
+        {
+            int neighbour = campAssociations.Neighbour(cluster);
+            if (neighbour < 0) neighbour = cluster;
+            var echo = dots.Get(CampThoughts.Main[neighbour].Words, MainEm[neighbour], 432);
+            formation = new CampFormation(formationShader, main.Motif, cluster,
+                source, label.Points, selectedRow < 0 ? 1f : fringe.LabelScale,
+                MainPosition(neighbour), echo.Points, gazeFlow);
+        }
         gazeFlow?.Pulse(CampUV(source),.76f);
         formationStarted = now;
         ChangePhase(Phase.Gathering, now);
     }
 
-    private void ChangePhase(Phase next, float now)
+    private void ChangePhase(Phase next, float now, bool remember = true)
     {
         phase = next;
         phaseStarted = now;
         focus = -1;
         focusAge = 0;
+        if (remember) RememberBeat();
+    }
+
+    private void ReleaseFormation()
+    {
+        colourFormation?.Dispose();
+        colourFormation = null;
+        formation?.Dispose();
+        formation = null;
+    }
+
+    private void StopResult()
+    {
+        if (resultProjection == null) return;
+        resultProjection.gameObject.SetActive(false);
+        Destroy(resultProjection.gameObject);
+        resultProjection = null;
     }
 
     private void PlayResult()
@@ -380,7 +556,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         float shock = phase == Phase.Interrupted ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(age / 2.2f)) : 0;
         float wave = phase == Phase.Forming ? 1 - Mathf.Abs(.5f - Ease((now - formationStarted - 1f) / 5.4f)) * 2 : 0;
         if (upperScene != null)
-            SetMaterial(upperScene,now - began,power,shock,wave);
+            SetMaterial(upperScene,Mathf.Max(0,now-selectionStarted),power,shock,wave);
     }
 
     private void SetMaterial(Material material, float time, float power, float shock, float wave)
@@ -414,9 +590,42 @@ internal sealed partial class CampChapter : MonoBehaviour
         float now = Time.unscaledTime;
         float age = now - phaseStarted;
         Rect full = new(0,0,Reference.x,Reference.y);
-        Fill(full, Color.black);
+        float arrivalMix=ArrivingMemories!=null ? Ease(age/CampThoughtPuzzle.ArrivalBlend) : 1;
+        Fill(full, new Color(0,0,0,arrivalMix));
+        if (phase == Phase.Arrival)
+        {
+            if (enterFromSorting)
+            {
+                DrawAmbient(now);
+                DrawChoices(age,false);
+                return;
+            }
+            if (arrivalLandscape?.Texture != null)
+            {
+                float fade = 1-Ease((age-SurveyFlightPath.VistaTime-5f)/3f);
+                GUI.color = new Color(1,1,1,fade*arrivalMix);
+                GUI.DrawTexture(full,arrivalLandscape.Texture,ScaleMode.StretchToFill,true);
+                GUI.color = Color.white;
+            }
+            if (ShowChoiceWave) campEntrance.Paint(projectionCamera,age-SurveyFlightPath.VistaTime);
+            return;
+        }
         float coverage = phase == Phase.Gathering ? Ease(age/GatherSeconds) : 1;
-        if (upperScene != null)
+        if (colourFormation != null)
+        {
+            Rect viewport = projectionCamera.pixelRect;
+            Vector2 uv = ThoughtGrainFormation.PageUV(CampUV(cursor), viewport.width / Mathf.Max(1,viewport.height));
+            bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
+            colourFormation.Render(now - formationStarted, Time.unscaledDeltaTime, uv, inside);
+            Rect area = new(viewport.x, Screen.height - viewport.yMax, viewport.width, viewport.height);
+            Matrix4x4 layout = GUI.matrix;
+            GUI.matrix = Matrix4x4.identity;
+            GUI.color = new Color(1,1,1,coverage);
+            GUI.DrawTexture(area, colourFormation.Surface, ScaleMode.ScaleToFit, true);
+            GUI.color = Color.white;
+            GUI.matrix = layout;
+        }
+        else if (upperScene != null)
         {
             upperScene.SetFloat("_SculptureInk",formation?.Surface != null ? coverage : 0);
             if (formation?.Surface != null) upperScene.SetTexture("_SculptureMap",formation.Surface);
@@ -433,25 +642,14 @@ internal sealed partial class CampChapter : MonoBehaviour
             GUI.color = Color.white;
         }
 
+        if (phase == Phase.Looking || phase == Phase.Following || phase == Phase.Interrupted || phase == Phase.Gathering)
+        {
+            float exit=phase==Phase.Gathering ? Ease(age/GatherSeconds) : 0;
+            if (ShowChoiceWave) campEntrance.Paint(projectionCamera,DisperseSeconds+now-selectionStarted,exit,overThoughts:true);
+        }
+
         switch (phase)
         {
-            case Phase.Arrival:
-                float release = Ease((age - 4.35f) / 2f);
-                if (entryPuzzle != null)
-                {
-                    Fill(full,new Color(0,0,0,1-Ease(age/1.72f)));
-                    if (age < CampThoughtPuzzle.ArrivalSeconds)
-                        entryPuzzle.PaintArrival(age);
-                    Write(OpeningThought,OpeningCenter,OpeningTypeSize,OpeningTypeWidth,
-                        CampThoughtPuzzle.ArrivalPrint(age)*(1-release),release*1.55f);
-                }
-                else
-                {
-                    float gather = Ease((age - .7f) / 1.64f);
-                    Write(OpeningThought,OpeningCenter,OpeningTypeSize,OpeningTypeWidth,gather*(1-release),
-                        (1-gather)*.82f + release*1.55f);
-                }
-                break;
             case Phase.Looking:
                 DrawAmbient(now);
                 DrawChoices(age, false);
@@ -491,7 +689,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival);
         }
         Vector2 personal = new(.343f,.763f);
-        float visibility = AmbientVisibility(personal, .33f);
+        float visibility = AmbientVisibility(personal, .33f)*Ease((now-selectionStarted)/1.2f);
         Write(personalThought,personal,32,560,.92f * visibility,
             .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility);
     }
@@ -515,7 +713,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             float visible = ChoiceArrival(i);
             float delay = .59f*Mathf.Repeat(i*.618f,1);
             float exit = Ease((1-fade-delay)/(1-delay));
-            float progress = focus == i ? Mathf.Clamp01(focusAge / ThoughtFringe.ReadSeconds) : 0;
+            float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
             float shade = 1;
             if (following && i != mainIndex)
                 shade = fringe != null && fringe.Covers(MainBounds(i)) ? .035f : .56f;
@@ -581,13 +779,15 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void OnDisable()
     {
-        entryPuzzle?.Dispose();
-        entryPuzzle = null;
-        if (resultProjection != null) Destroy(resultProjection.gameObject);
+        ArrivingMemories?.Dispose(); ArrivingMemories=null;
+        arrivalLandscape?.Dispose();
+        arrivalLandscape = null;
+        campEntrance.Release();
+        StopResult();
         if (upperScene != null) Destroy(upperScene);
         if (tailMaterial != null) Destroy(tailMaterial);
         campWeave?.Dispose();
-        formation?.Dispose();
+        ReleaseFormation();
         dots?.Dispose();
     }
 }
