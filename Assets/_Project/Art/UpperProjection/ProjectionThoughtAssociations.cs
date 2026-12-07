@@ -11,6 +11,7 @@ public sealed partial class UpperProjectionParticles
 
     private void BuildAssociations()
     {
+        ResetMarketReads();
         if (projectionCamera == null || !ViewportOnPaper(Vector2.zero,out Vector3 origin) ||
             !ViewportOnPaper(Vector2.right,out Vector3 right) ||
             !ViewportOnPaper(Vector2.up,out Vector3 top)) return;
@@ -46,6 +47,13 @@ public sealed partial class UpperProjectionParticles
 
     private void MoveMarketThoughts(float age)
     {
+        // The upper-only scene has no lower frame. Keep actual readable word fixations
+        // separately from the simulated attention that naturally spreads to its neighbours.
+        if (!CompanionMode)
+        {
+            bool seen=stage==Stage.Main && cursorWasInside && dwellWord>=0 && PlaybackNow-dwellLastSeen<.085f;
+            marketWordReads.Observe(seen ? MarketWordMemory(dwellWord) : default,Time.unscaledDeltaTime);
+        }
         if (marketAssociations == null) return;
         float arrival = Mathf.SmoothStep(0,1,Mathf.Clamp01(age/3));
         float peak = 0;

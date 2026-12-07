@@ -1126,6 +1126,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreOpening(NavigationBeat beat, float now, bool rebuild = false)
     {
+        ResetMarketReads();
         RestoreMainMesh(now);
         if (rebuild || openingLandscape == null)
         {
@@ -1398,7 +1399,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         int branch = BranchForWord(lastWord);
         campPuzzle = new CampThoughtPuzzle(projectionCamera,gameObject.layer,lettering,
-            CompanionMainText(lastWord),CompanionStory(branch),lastWord,branch,marketAssociations,now);
+            lastWord,branch,VisitMemories(),now);
         meshFilter.sharedMesh=null;
         Advance(Stage.CampPuzzle,now);
     }

@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 
 // The original artwork sends semantic signals. Only the lower screen is driven
 // from the host flow.json. No host option text is ever written into the artwork.
-public sealed class OriginalMediaArtFlow : MonoBehaviour
+public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 {
     [SerializeField] LowerScreen lower;
     [SerializeField] TextAsset flowJson;
@@ -163,6 +163,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
                     martReady = false;
                     opening = beat == UpperProjectionParticles.NavigationBeat.MarketChoice ||
                         beat == UpperProjectionParticles.NavigationBeat.DissolvingLandscape;
+                    if (opening) art.ForgetLowerBranch();
                     resume = opening ? StoryPart.MarketChoice : StoryPart.Survey;
                     break;
             }
@@ -207,7 +208,8 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case StoryPart.MarketApproach:
                     Phase="mart/approach";
-                    lower.Land(art.CompanionMainText(martWord));
+                    liveMarketCaption=art.MarketWordMemory(martWord);
+                    lower.Land(liveMarketCaption.Text);
                     yield return Play(Items(MarketInitialNode["approach"]));
                     lower.SetDim(true);
                     while (!martReady) yield return null;
@@ -215,7 +217,8 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
                 case StoryPart.MarketResult:
                     Phase="mart/result";
                     Say("마트 결과: "+MarketTailNode["result"]+" / 원본 연상: "+art.CompanionStory(martBranch));
-                    lower.Land(art.CompanionStory(martBranch));
+                    liveMarketCaption=art.MarketStoryMemory(martWord,martBranch);
+                    lower.Land(liveMarketCaption.Text);
                     yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"])).ToList(),
                         (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketResultNode["cart"]))
                         .Concat(Sequence("to_camp")).ToList());
@@ -322,6 +325,7 @@ public sealed class OriginalMediaArtFlow : MonoBehaviour
         rig=Instantiate(rigPrefab);rig.name="Original Media Art Rig";
         opening=martReady=campReady=false;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
+        liveMarketCaption=default;
         Log.Clear();Bind();StartCoroutine(Run());
     }
     void Say(string text){Log.Add(text);Debug.Log("[OriginalMediaArtFlow] "+text);}

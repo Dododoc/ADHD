@@ -6,7 +6,7 @@ namespace ADHD.Flow
 {
     /// 아래 화면(1인칭 영상 자리). 지금은 콘티의 시작 프레임 → 끝 프레임을 교차 페이드로 보여 준다.
     /// 영상이 나오면 PlayCut 안만 VideoPlayer로 바꾸면 된다 (FlowRunner는 그대로).
-    public class LowerScreen : MonoBehaviour
+    public partial class LowerScreen : MonoBehaviour
     {
         [Header("화면 (16:9 영역)")]
         [SerializeField] RectTransform frame;
@@ -71,6 +71,7 @@ namespace ADHD.Flow
         /// 컷의 끝 프레임에서 멈춘 화면 (허브, 꼬리 생각 고르기)
         public void Hold(string cutId)
         {
+            restingOnEndFrame = true;
             imgStart.texture = ContiLibrary.Frame(cutId, true); imgStart.color = Color.white;
             imgEnd.color = new Color(1, 1, 1, 0);
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one * pushIn;
@@ -86,6 +87,7 @@ namespace ADHD.Flow
 
         public IEnumerator PlayCut(string cutId)
         {
+            restingOnEndFrame = false;
             var info = ContiLibrary.Info(cutId);
             float dur = (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
             imgStart.texture = ContiLibrary.Frame(cutId, false);
@@ -105,6 +107,7 @@ namespace ADHD.Flow
             }
             SkipRequested = false;
             // 끝 프레임으로 고정 (다음 컷의 시작이나 멈춤 화면과 이어짐)
+            restingOnEndFrame = true;
             imgStart.texture = imgEnd.texture; imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
         }
 
@@ -123,11 +126,17 @@ namespace ADHD.Flow
 
         public void Clear()
         {
+            shownCut = null;
+            if (memoryCue) memoryCue.enabled = false;
             imgStart.color = imgEnd.color = new Color(1, 1, 1, 0);
             var c = landed.color; c.a = 0; landed.color = c;
             label.text = "";
         }
 
-        void SetLabel(string id, string note) => label.text = showCutLabel ? $"{id}  {note}" : "";
+        void SetLabel(string id, string note)
+        {
+            shownCut=id;
+            label.text=showCutLabel ? $"{id}  {note}" : "";
+        }
     }
 }

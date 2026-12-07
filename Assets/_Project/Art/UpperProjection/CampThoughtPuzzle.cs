@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
@@ -8,7 +9,7 @@ using UnityEngine.UI;
 // Positions are metres in the fixed upper camera's frame, +Z away from the visitor.
 internal sealed class CampThoughtPuzzle : IDisposable
 {
-    internal const float Duration = 16f;
+    internal const float Duration = 28f;
     internal const float ArrivalBlend = 1.4f;
     readonly Camera camera;
     readonly Matrix4x4 room;
@@ -19,7 +20,18 @@ internal sealed class CampThoughtPuzzle : IDisposable
     RenderTexture plate;
     readonly float started;
     readonly int campWord;
-    readonly Cloud landscape, echo, basket, keepsake, selected, associated, neighbour, passing, distant;
+    readonly Cloud landscape, echo, uncuedArrival;
+    readonly List<Encounter> encounters = new();
+    // Separate passing shelves from the two slow exhibits that can be read at eye level.
+    static readonly Vector2[] PassingPlaces = {
+        new(-2.15f,-2.15f),new(2.55f,2.13f),new(-5.45f,2.23f),new(5.75f,-1.98f)
+    };
+
+    sealed class Encounter
+    {
+        internal Cloud form, letters;
+        internal float seed, crossing, attention;
+    }
     readonly bool[] read = new bool[2];
     readonly Vector2[] readingPoints = new Vector2[2];
     readonly List<Cloud> clouds = new();
@@ -51,8 +63,8 @@ internal sealed class CampThoughtPuzzle : IDisposable
         }
     }
 
-    internal CampThoughtPuzzle(Camera upper, int layer, MarketLettering lettering, string thought,
-        string association, int word, int branch, ThoughtAssociations links, float now)
+    internal CampThoughtPuzzle(Camera upper, int layer, MarketLettering lettering, int word,
+        int branch, MarketMemory[] memories, float now)
     {
         camera = upper;
         started = now;
@@ -85,28 +97,35 @@ internal sealed class CampThoughtPuzzle : IDisposable
             int[] campEcho = { 1,5,0,5,1,3,0,5 };
             campWord = campEcho[branch];
             string next = CampThoughts.Main[campWord].Words;
-            int peer = (branch+1)%8;
-            float best = -1;
-            for (int i=0;i<8;i++)
-            {
-                if (i==branch) continue;
-                float relevance = links==null ? 0 : links.Affinity(word,i)+.23f*links.Memory(i);
-                if (relevance>best) { best=relevance; peer=i; }
-            }
-            string bystander = branch==4 ? lettering.Ambient[3] : "시식 코너";
-            string aside = branch==6 ? "계산대" : "사진첩";
-            lettering.Cache(thought+association+next+lettering.Main[peer]+bystander+aside);
+            // A visit is frozen on entry. Only fixations from this visit become floating exhibits.
+            // Hold the two most-read exhibits within reading distance; let the others fly past.
+            var ranked = memories.Where(memory => !string.IsNullOrWhiteSpace(memory.Text))
+                .OrderByDescending(memory => memory.Attention).ToList();
+            lettering.Cache(next + string.Concat(ranked.ConvertAll(memory => memory.Text)));
             var goal = Glyphs(lettering,next,.48f,5.4f);
             var grainArt = new MemoryGrains(4151+word*103);
             landscape = Add(grainArt.Terrain());
             echo = Add(grainArt.Sculpture(word,branch));
-            basket = Add(grainArt.Basket());
-            keepsake = Add(grainArt.Handset(branch==5));
-            selected = Words(lettering,thought,.59f,6.5f,goal,0);
-            associated = Words(lettering,Wrap(association),.54f,6.5f,goal,1);
-            neighbour = Words(lettering,lettering.Main[peer],.43f,5f,null,2);
-            passing = Words(lettering,bystander,.40f,3.6f,null,3);
-            distant = Words(lettering,aside,.38f,3.4f,null,4);
+            var forms = new Dictionary<MarketMemoryKind,Cloud>();
+            for (int i=0; i<ranked.Count; i++)
+            {
+                var memory=ranked[i];
+                if (!forms.TryGetValue(memory.Kind,out var form))
+                {
+                    form=Add(MemoryKeepsakes.Create(memory.Kind));
+                    forms.Add(memory.Kind,form);
+                }
+                var letters=Words(lettering,Wrap(memory.Text),i<2 ? .55f : .45f,
+                    i<2 ? 5.6f : 4.7f,i<2 ? goal : null,i);
+                float along=ranked.Count<=3 ? .48f : (i-2f)/(ranked.Count-3f);
+                encounters.Add(new Encounter {
+                    form=form, letters=letters, seed=.83f+2.4f*i+.19f*(int)memory.Kind,
+                    crossing=Distance(Mathf.Lerp(4.4f,21.6f,along)),
+                    attention=Mathf.Clamp01(memory.Attention/3f)
+                });
+            }
+            if (encounters.Count==0)
+                uncuedArrival=Words(lettering,next,.48f,5.4f,goal,0);
         }
         catch { Dispose(); throw; }
     }
@@ -137,7 +156,7 @@ internal sealed class CampThoughtPuzzle : IDisposable
         var glyph=Glyphs(face,text,size,width);
         var rng=new System.Random(617+salt);
         // Stratify target samples so both phrases leave a legible sentence at the far bank.
-        int count=goal==null ? glyph.Count : Mathf.Max(glyph.Count,(goal.Count+1)/2);
+        int count=goal==null ? glyph.Count : Mathf.Max(glyph.Count,goal.Count);
         var grains=new List<Grain>(count);
         for(int i=0;i<count && glyph.Count>0;i++)
         {
@@ -162,25 +181,31 @@ internal sealed class CampThoughtPuzzle : IDisposable
     static float Distance(float t)
     {
         t=Mathf.Max(0,t);
-        float lead=Mathf.Min(t,9.5f);
-        float first=3.35f*(lead-1.35f*(1-Mathf.Exp(-lead/1.35f)));
-        float tail=Mathf.Max(0,t-9.5f);
-        return first+8.11f*(1-Mathf.Exp(-tail/2.45f))+.04f*tail;
+        const float brakeAt=22.2f, topSpeed=8.7f;
+        float run=Mathf.Min(t,brakeAt);
+        float cruise=topSpeed*(run-1.10f*(1-Mathf.Exp(-run/1.10f)));
+        // Two slight surges on the long flight, retaining a continuous velocity at the brake.
+        const float swell=.55f;
+        cruise+=swell*(1-Mathf.Cos(run*.57f))/.57f;
+        float tail=Mathf.Max(0,t-brakeAt);
+        float entrySpeed=topSpeed+swell*Mathf.Sin(brakeAt*.57f);
+        return cruise+(entrySpeed-.14f)*2.05f*(1-Mathf.Exp(-tail/2.05f))+.14f*tail;
     }
 
-    internal Vector2 DemoPoint => readingPoints[read[0] ? 1 : 0];
-    internal bool IsReady(float now) => now-started>=Duration && read[0] && read[1];
+    internal Vector2 DemoPoint => encounters.Count==0 ? new Vector2(.5f,.5f)
+        : readingPoints[read[0] && encounters.Count>1 ? 1 : 0];
+    internal bool IsReady(float now) => now-started>=Duration;
 
     internal void Update(float now,Vector2 pointer,bool valid)
     {
         float age=now-started;
         Paint(age,1);
         int part=read[0] ? 1 : 0;
-        if (read[part] || age<(part==0 ? 1.6f : 5.6f)) return;
+        if(part>=encounters.Count || read[part] || age<(part==0 ? 1.8f : 3.0f)) return;
         Vector2 d=pointer-readingPoints[part];
-        bool hit=valid && Mathf.Abs(d.x)<.13f && Mathf.Abs(d.y)<.075f;
+        bool hit=valid && Mathf.Abs(d.x)<.12f && Mathf.Abs(d.y)<.075f;
         if(!hit || focus!=part) { focusStarted=now; focus=hit ? part : -1; }
-        if ((hit && now-focusStarted>=.72f) || age>=(part==0 ? 8f : 13.5f))
+        if ((hit && now-focusStarted>=.72f) || age>=(part==0 ? 11f : 17f))
         { read[part]=true; focus=-1; }
     }
 
@@ -205,49 +230,83 @@ internal sealed class CampThoughtPuzzle : IDisposable
         var view=camera.worldToCameraMatrix;
         var projection=GL.GetGPUProjectionMatrix(camera.projectionMatrix,true);
         float travel=Distance(age);
-        float join=Ramp(8.4f,14.3f,age);
-        float clear=Ramp(.08f,1.9f,age);
-        float finish=Ramp(13.4f,16.8f,age);
+        float speed=(Distance(age+.025f)-travel)/.025f;
+        float clear=Ramp(0,1.45f,age);
+        float finish=Ramp(23.2f,28.9f,age);
         var want=CampThoughts.MainPositions[campWord];
-        float alignment=Mathf.Lerp(.54f,1f,Ramp(12.3f,15.8f,age));
+        float alignment=Mathf.Lerp(.54f,1f,Ramp(22.2f,27.8f,age));
         Vector3 goal=camera.ViewportToWorldPoint(new Vector3(Mathf.Lerp(.5f,want.x,alignment),
             Mathf.Lerp(.54f,1-want.y,alignment),13.5f));
         Matrix4x4 landing=Matrix4x4.TRS(goal,camera.transform.rotation,Vector3.one);
-        void Show(Cloud cloud,Vector3 pos,Vector3 angles,float opacity,float scatter=0,float morph=0,bool field=false)
+        void Show(Cloud cloud,Vector3 pos,Vector3 angles,float opacity,float scatter=0,float morph=0,float role=0,float scale=1)
         {
             if(cloud?.grains==null || opacity*clear<.001f) return;
             var props=cloud.properties;
-            props.SetMatrix("_Frame",room*Matrix4x4.TRS(pos,Quaternion.Euler(angles),Vector3.one));
+            props.SetMatrix("_Frame",room*Matrix4x4.TRS(pos,Quaternion.Euler(angles),Vector3.one*scale));
             props.SetMatrix("_Landing",landing);
             props.SetVector("_Playback",new Vector4(age,Mathf.Clamp01(opacity*clear),scatter,morph));
-            props.SetVector("_Lens",new Vector4(plate.height,field ? 1 : 0,0,0));
+            props.SetVector("_Lens",new Vector4(plate.height,role,travel,speed));
             props.SetMatrix("_MemoryView",view);
             props.SetMatrix("_MemoryProjection",projection);
             draw.DrawProcedural(Matrix4x4.identity,ink,0,MeshTopology.Triangles,6,cloud.grains.count,props);
         }
 
-        Show(landscape,new Vector3(0,0,-travel),Vector3.zero,.98f-.58f*finish,field:true);
-        // A piece of the previous sculpture detaches; its relief turns as it passes the visitor.
-        Show(echo,new Vector3(1.65f+.064f*travel,-.63f+.25f*Mathf.Sin(age*.36f),11.6f-.35f*travel),
-            new Vector3(-6f,Mathf.Lerp(-16f,27f,Ramp(0,11,age)),4f),1-Ramp(8.1f,12.7f,age),Ramp(5.3f,10.6f,age)*.94f);
-        Show(basket,new Vector3(-4.7f,-.91f,24.8f-travel),new Vector3(13,22+age*1.9f,-9),
-            Ramp(1.7f,4.2f,age)*(1-Ramp(9.7f,13f,age)));
-        Show(keepsake,new Vector3(4.4f,1.45f,34f-travel),new Vector3(-12,-28+age*1.3f,13),
-            Ramp(2.4f,5.4f,age)*(1-Ramp(11.4f,14.7f,age)));
+        float roll=travel*.105f+2.8f*Mathf.Sin(travel*.025f);
+        Show(landscape,new Vector3(0,0,-travel),new Vector3(0,0,roll),1-.58f*finish,role:1);
+        // Only the previous sculpture lingers at the entrance, as it comes apart.
+        Show(echo,new Vector3(1.50f+travel*.11f,-.62f,12.5f-.52f*travel),
+            new Vector3(-5,age*8-18,-5+roll),.83f*(1-Ramp(1.35f,3.9f,age)),Ramp(.35f,3.2f,age),role:-1);
 
-        Vector3 parent=new(-2.7f+.45f*join,1.05f+.12f*Mathf.Sin(age*.55f),13.5f-.20f*travel);
-        Vector3 story=new(3.9f-1.25f*join,.92f-.52f*join,26.3f-.48f*travel);
-        readingPoints[0]=PagePoint(parent);
-        readingPoints[1]=PagePoint(story);
-        float gather=Ramp(read[0] ? 8.3f : 9.3f,14.65f,age);
-        Show(selected,parent,new Vector3(1,-9,2),Ramp(.8f,2.7f,age),0,gather);
-        Show(associated,story,new Vector3(-3,12,-2),Ramp(2.6f,5.8f,age),0,Ramp(read[1]?9.6f:10.5f,14.9f,age));
-        Show(neighbour,new Vector3(-4.4f,-1.65f,26.7f-.86f*travel),new Vector3(7,-20,4),
-            Ramp(1.5f,4.1f,age)*(.84f-.64f*join),Ramp(6.6f,10.6f,age));
-        Show(passing,new Vector3(5.8f,-1.3f,21.8f-travel),new Vector3(2,19,-6),
-            .64f*(1-Ramp(6.2f,9.2f,age)),Ramp(4.5f,8.1f,age));
-        Show(distant,new Vector3(-5.1f,2.4f,43f-travel),new Vector3(4,-14,7),
-            .62f*Ramp(2,6,age)*(1-.77f*finish),.25f*join);
+        for (int i=0;i<encounters.Count;i++)
+        {
+            var memory=encounters[i];
+            bool held=i<2;
+            float side=(i%2==0) ? -1 : 1;
+            float phase=memory.seed;
+            float z=held
+                ? Mathf.Lerp(22.0f+3.8f*i,12.0f+1.4f*i,Ramp(.65f,23f,age))
+                : 15.7f+(memory.crossing-travel)*.57f;
+            if(z<.55f || z>92) continue;
+
+            // Neighboring objects are carried by the same circulating current. Their own
+            // buoyancy and slow tumble are independent, and their labels stay easy to read.
+            Vector2 lane=held ? new Vector2(side*4.65f,side*.83f-.48f) :
+                PassingPlaces[(i-2)%PassingPlaces.Length];
+            float x=lane.x+.47f*Mathf.Sin(.28f*age+phase);
+            float y=lane.y+.53f*Mathf.Sin(.37f*age+phase);
+            float orbit=.22f*Mathf.Sin(travel*.019f+phase)+.095f*Mathf.Sin(.43f*age+phase);
+            Vector3 centre=new(x*Mathf.Cos(orbit)-y*Mathf.Sin(orbit),
+                y*Mathf.Cos(orbit)+x*Mathf.Sin(orbit), z+.40f*Mathf.Sin(.34f*age+phase));
+            if (!held)
+            {
+                // Carry near memories past the edge before their letters fill the centre.
+                float pass=1f-Ramp(4.0f,13.0f,z);
+                centre.x+=Mathf.Sign(lane.x)*5.8f*pass;
+                centre.y+=Mathf.Sign(lane.y)*1.5f*pass;
+            }
+            var tilt=new Vector3(7*Mathf.Sin(.61f*age+phase),19*Mathf.Sin(.42f*age+phase),
+                8*Mathf.Sin(.49f*age+phase)+side*4);
+            float appear=Ramp(held ? .25f+1.15f*i : .7f,held ? 2.6f+1.15f*i : 3.1f,age);
+            float leave=held ? Ramp(20.5f+memory.attention,25.5f+memory.attention,age) : Ramp(21.8f,26f,age);
+            var objectOrigin=centre;
+            objectOrigin.x+=side*.045f*(held ? Mathf.Max(0,travel-Distance(19f)) : 0);
+            objectOrigin.z-=leave*(held ? 7f : 1f);
+            Show(memory.form,objectOrigin,tilt,appear*(1-leave),.68f*leave,role:-1,scale:held ? 1.06f : 1.18f);
+            bool below=!held && lane.y>0;
+            Vector3 caption=centre+new Vector3(.16f*Mathf.Sin(.54f*age+phase),
+                below ? -1.87f : 2.08f,-.36f);
+            var letteringAngle=new Vector3(2*Mathf.Sin(phase+age*.28f),
+                side*8f+3*Mathf.Sin(age*.25f+phase),side*3f+2.4f*Mathf.Sin(.48f*age+phase));
+            if(held)
+            {
+                readingPoints[i]=PagePoint(caption);
+                float gather=Ramp(20.5f+i*.47f+(read[i] ? 0 : .7f),26.4f+i*.35f,age);
+                Show(memory.letters,caption,letteringAngle,appear,0,gather);
+            }
+            else Show(memory.letters,caption,letteringAngle,appear*(1-leave)*.94f*Ramp(5f,10f,z),.72f*leave);
+        }
+        if(uncuedArrival!=null)
+            Show(uncuedArrival,Vector3.zero,Vector3.zero,Ramp(23.8f,27.2f,age),morph:1);
         Graphics.ExecuteCommandBuffer(draw);
     }
 
