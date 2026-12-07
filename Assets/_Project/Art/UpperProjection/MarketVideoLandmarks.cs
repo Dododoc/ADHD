@@ -18,6 +18,12 @@ internal static class MarketVideoLandmarks
     static readonly Patch CartFront = new(MarketMemoryKind.Basket,"장바구니",.38f,.73f,.70f,1f);
     static readonly Patch Phone = new(MarketMemoryKind.Phone,"휴대폰",.406f,.28f,.593f,.98f);
     static readonly Patch MeatCase = new(MarketMemoryKind.Meat,"정육 코너",.08f,.44f,.91f,.67f);
+    // The opening uses a tighter phone close-up than the later shots in the aisle.
+    static readonly Patch CarPhone = new(MarketMemoryKind.Phone,"휴대폰",.35f,.16f,.64f,1f);
+    static readonly Patch[] Reminder = { new(MarketMemoryKind.Phone,"아침 약 알림",.38f,.39f,.62f,.68f), CarPhone };
+    static readonly Patch[] CarMemo = { new(MarketMemoryKind.Memo,"장보기 메모",.38f,.39f,.62f,.91f), CarPhone };
+    static readonly Patch[] CatFar = { new(MarketMemoryKind.Cat,"주차장의 고양이",.545f,.90f,.612f,1f) };
+    static readonly Patch[] CatNear = { new(MarketMemoryKind.Cat,"주차장의 고양이",.462f,.32f,.548f,.55f) };
     static readonly Patch[] Hub = {
         new(MarketMemoryKind.Sale,"행사표",.75f,.13f,.88f,.32f),
         new(MarketMemoryKind.Meat,"정육 코너",.285f,.365f,.64f,.48f),
@@ -58,8 +64,9 @@ internal static class MarketVideoLandmarks
     static readonly Patch[] CartBeer = { new(MarketMemoryKind.Beer,"맥주",.34f,.79f,.57f,.99f),CartMeat[0],CartOnly[0] };
     static readonly Patch[] SaleApproach = { new(MarketMemoryKind.Sale,"행사표",.35f,.08f,.61f,.43f) };
 
-    static (Patch[] start,Patch[] end) Views(string cut) => cut switch
+    static (Patch[] start,Patch[] end) Views(string cut,bool includeArrival) => cut switch
     {
+        "O-3" when includeArrival => (Reminder,CarMemo), "O-4" when includeArrival => (CatFar,CatNear),
         "S0-1" => (Aisle,Memo), "S0-2" => (Memo,Aisle),
         "S1-1" => (Aisle,Hub), "S1-3" => (Hub,Hub),
         "MA-1" => (Hub,Display), "MA-2" => (Hub,Memo), "MA-2r" => (Memo,Hub),
@@ -80,9 +87,9 @@ internal static class MarketVideoLandmarks
         _ => (null,null)
     };
 
-    internal static MarketMemory Hit(string cut,bool end,Vector2 imageUv)
+    internal static MarketMemory Hit(string cut,bool end,Vector2 imageUv,bool includeArrival = false)
     {
-        var views=Views(cut);
+        var views=Views(cut,includeArrival);
         var patches=end ? views.end : views.start;
         if (patches==null) return default;
         var topOrigin=new Vector2(imageUv.x,1-imageUv.y);

@@ -21,11 +21,13 @@ internal sealed class ThoughtFringe
     private readonly Vector2[] drift;
     private int focus = -1;
     private float held;
+    private readonly float readSeconds;
 
     internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, Vector2 anchor,
-        IReadOnlyList<Rect> nearby, Material dotMaterial, IReadOnlyList<Vector2> parentInk, UpperProjectionFlowField field = null, bool keepNearbyClear = false)
+        IReadOnlyList<Rect> nearby, Material dotMaterial, IReadOnlyList<Vector2> parentInk, UpperProjectionFlowField field = null, bool keepNearbyClear = false, float readSeconds = ReadSeconds)
     {
         this.anchor = anchor;
+        this.readSeconds = readSeconds;
         this.parentInk = parentInk;
         this.dotMaterial = dotMaterial;
         this.field = field;
@@ -173,9 +175,9 @@ internal sealed class ThoughtFringe
         return focus;
     }
 
-    internal bool Confirmed => focus >= 0 && held >= ReadSeconds;
+    internal bool Confirmed => focus >= 0 && held >= readSeconds;
     internal int FocusedRow => focus;
-    internal float FocusProgress => Mathf.Clamp01(held / ReadSeconds);
+    internal float FocusProgress => Mathf.Clamp01(held / readSeconds);
 
     internal CampDotType.Label LabelAt(int row) => labels[row];
     internal int Count => labels.Length;

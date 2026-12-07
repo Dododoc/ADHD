@@ -28,6 +28,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     }
 
     private readonly ChoiceWave campEntrance = new();
+    internal bool ShowChoiceWave { get; set; } = true;
+    internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
     private const float DecisionSeconds = 60f;
     private const float InterruptAt = 14f;
     private const float GatherSeconds = 1.65f;
@@ -378,7 +380,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         focusAge += dt;
         thoughtTime[target] += dt;
         if (now - phaseStarted < .30f) return;
-        if (focusAge < ThoughtFringe.ReadSeconds) return;
+        if (focusAge < ChoiceDwellSeconds) return;
 
         OpenMain(target, now);
     }
@@ -407,7 +409,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         var strokes = new System.Collections.Generic.List<Vector2>(source.Count);
         foreach (Vector3 dot in source)
             strokes.Add(center + new Vector2(dot.x/Reference.x,-dot.y/Reference.y));
-        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes, gazeFlow, keepNearbyClear:true);
+        fringe = new ThoughtFringe(dots, words, center, nearby, tailMaterial, strokes, gazeFlow, keepNearbyClear:true, readSeconds:ChoiceDwellSeconds);
         RequireNewFocus();
         ChangePhase(Phase.Following, now, remember);
         if (!remember) return;
@@ -605,7 +607,7 @@ internal sealed partial class CampChapter : MonoBehaviour
                 GUI.DrawTexture(full,arrivalLandscape.Texture,ScaleMode.StretchToFill,true);
                 GUI.color = Color.white;
             }
-            campEntrance.Paint(projectionCamera,age-SurveyFlightPath.VistaTime);
+            if (ShowChoiceWave) campEntrance.Paint(projectionCamera,age-SurveyFlightPath.VistaTime);
             return;
         }
         float coverage = phase == Phase.Gathering ? Ease(age/GatherSeconds) : 1;
@@ -643,7 +645,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (phase == Phase.Looking || phase == Phase.Following || phase == Phase.Interrupted || phase == Phase.Gathering)
         {
             float exit=phase==Phase.Gathering ? Ease(age/GatherSeconds) : 0;
-            campEntrance.Paint(projectionCamera,DisperseSeconds+now-selectionStarted,exit,overThoughts:true);
+            if (ShowChoiceWave) campEntrance.Paint(projectionCamera,DisperseSeconds+now-selectionStarted,exit,overThoughts:true);
         }
 
         switch (phase)
@@ -711,7 +713,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             float visible = ChoiceArrival(i);
             float delay = .59f*Mathf.Repeat(i*.618f,1);
             float exit = Ease((1-fade-delay)/(1-delay));
-            float progress = focus == i ? Mathf.Clamp01(focusAge / ThoughtFringe.ReadSeconds) : 0;
+            float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
             float shade = 1;
             if (following && i != mainIndex)
                 shade = fringe != null && fringe.Covers(MainBounds(i)) ? .035f : .56f;

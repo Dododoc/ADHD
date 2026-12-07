@@ -16,7 +16,8 @@ Shader "Hidden/UpperProjection/MemoryGrains"
             struct Grain { float3 origin; float radius; float3 destination; float value; };
             StructuredBuffer<Grain> _Grains;
             float4x4 _Frame, _Landing, _MemoryView, _MemoryProjection;
-            float4 _Playback, _Lens;
+            float4 _Playback, _Lens, _PocketBloom;
+            float _GatherDepth;
 
             struct Dot
             {
@@ -63,15 +64,38 @@ Shader "Hidden/UpperProjection/MemoryGrains"
                     }
                     else
                     {
-                        float phase=p.z*.135-t*.61;
-                        float a=.068*sin(phase*.43)+.025*sin(p.z*.081+t*.22+p.y*.19);
+                        float distanceZ=p.z-_Lens.z;
+                        float phase=(_GatherDepth>.5 ? distanceZ : p.z)*.135-t*.61;
+                        float waveZ=_GatherDepth>.5 ? distanceZ : p.z;
+                        float a=.068*sin(phase*.43)+.025*sin(waveZ*.081+t*.22+p.y*.19);
                         p.xy+=a*float2(-p.y,p.x);
                         p.y+=.105*sin(phase+p.x*.42);
+                        if (_GatherDepth>.5)
+                        {
+                            // Deform a single continuous sheet in camera-local depth. All
+                            // repeated mesh sections evaluate the same shape at their join.
+                            float u=saturate(distanceZ/132);
+                            float bend=smoothstep(0,1,u);
+                            float twist=-.050*distanceZ+.38*sin(5*u-.18*t)*sin(3.14159*u);
+                            float2 radial=float2(cos(twist)*p.x-sin(twist)*p.y,
+                                                 sin(twist)*p.x+cos(twist)*p.y);
+                            float taper=(1-.97*pow(u,1.45))*(1+.25*sin(3.14159*u));
+                            float2 axis=lerp(float2(0,0),float2(-1.75,-.45+.19*cos(t*.039)),bend);
+                            p.xy=axis+taper*radial;
+                        }
                     }
                     world=mul(_Frame,float4(p,1)).xyz;
                 }
                 else
                 {
+                    if (_PocketBloom.w>.5)
+                    {
+                        float opening=_PocketBloom.x, bloom=_PocketBloom.y;
+                        float radius=.46*(1-opening)+.24*sin(opening*3.14159)+1.38*bloom;
+                        p.xy+=g.destination.xy*radius;
+                        p.z+=radius*(g.destination.z-.65);
+                        p.y-=.55*bloom*bloom;
+                    }
                     float jitter=Hash(id+317), scatter=Hash(id+1381);
                     dissolve=smoothstep(jitter*.36,.73+jitter*.27,_Playback.z);
                     p+=dissolve*float3(2.2+2.1*scatter,1.3*(jitter-.43)+.8*sin(3*seed+t*.37),1.5*(seed-.5));
@@ -89,11 +113,13 @@ Shader "Hidden/UpperProjection/MemoryGrains"
                 bool crest=field && g.destination.z>.1 && !deepOpening;
                 bool dust=field && g.destination.z<-.8;
                 bool prop=_Lens.y<-.5;
+                bool relief=_Lens.y<-1.5;
                 float fieldLimit=crest ? 2.75 : lerp(1.62,2.9,smoothstep(.72,.98,g.value));
                 float pixelRadius=field ? clamp(radius,.59,deepOpening ? 3.2 : fieldLimit) :
                     clamp(radius*(prop ? 1.12 : 1.08),prop ? .86 : 1.02,4.1);
                 float2 corner=float2(vertex==1 || vertex==2 || vertex==4 ? 1 : -1,
                                      vertex==2 || vertex==4 || vertex==5 ? 1 : -1);
+                if(relief) pixelRadius=clamp(radius*.84,.65,1.62);
                 if(coreLight) pixelRadius=radius;
                 float2 offset=corner*pixelRadius;
                 if(field && !deepOpening)
@@ -140,7 +166,14 @@ Shader "Hidden/UpperProjection/MemoryGrains"
                     }
                     else
                     {
-                        float distanceFall=1-smoothstep(102,132,depth);
+                        float distanceFall=1-smoothstep(_GatherDepth>.5 ? 124 : 102,132,depth);
+                        if (_GatherDepth>.5)
+                        {
+                            float warmth=smoothstep(21,125,depth);
+                            color=lerp(color,float3(.99,.77,.63)*(.59+.41*tone),.66*warmth);
+                            // Leave breathing room for the finer, faraway folds where the two fields meet.
+                            alpha*=(1+.30*warmth)*(1-.78*smoothstep(57,119,depth));
+                        }
                         float legibility=lerp(.66,1.0,smoothstep(.08,.65,tone));
                         alpha*=distanceFall*saturate(.30+radius/.62)*legibility;
                         if(crest)
@@ -161,6 +194,28 @@ Shader "Hidden/UpperProjection/MemoryGrains"
                     float tone=prop ? .33+.66*sqrt(value) : .80+.19*value;
                     float3 surface=lerp(float3(.80,.58,.42),float3(1,.90,.72),smoothstep(.20,.83,value));
                     color=(prop ? surface : float3(1,.962,.892))*tone*mid;
+                    if(relief)
+                    {
+                        // Decode an octahedral normal from the packed point record.
+                        uint normalBits=(uint)g.value;
+                        float2 oct=float2(normalBits&255u,normalBits>>8)/127.5-1;
+                        float3 n=float3(oct,1-dot(abs(oct),float2(1,1)));
+                        if(n.z<0) n.xy=(1-abs(n.yx))*float2(oct.x<0 ? -1:1,oct.y<0 ? -1:1);
+                        n=normalize(mul((float3x3)_MemoryView,mul((float3x3)_Frame,n)));
+                        float key=saturate(dot(n,normalize(float3(-.44,.48,.76))));
+                        float grazing=pow(1-saturate(abs(n.z)),2);
+                        float3 pigment=pow(saturate(g.destination),.88);
+                        // Let the pale marbling and whisker tips emerge from darker local grain.
+                        float sourceLight=dot(pigment,float3(.32,.53,.15));
+                        pigment*=lerp(.80,1.09,smoothstep(.22,.79,sourceLight));
+                        color=pigment*(.74+.28*key)+grazing*.05*sqrt(pigment);
+                    }
+                    if (_PocketBloom.w>.5)
+                    {
+                        float3 rose=lerp(float3(.70,.39,.32),float3(.92,.61,.39),seed);
+                        color=lerp(rose,color,smoothstep(.16,.97,_PocketBloom.x));
+                        color=lerp(color,rose,smoothstep(.08,.80,_PocketBloom.y));
+                    }
                     alpha*=saturate((prop ? .51 : .72)+radius/.62)*(1-.78*dissolve)*(1-smoothstep(105,145,depth));
                     o.coverageCut=.038;
                 }

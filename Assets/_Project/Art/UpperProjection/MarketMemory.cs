@@ -108,14 +108,23 @@ public sealed partial class UpperProjectionParticles
     {
         if (!CompanionMode)
             return new List<MarketMemory>(marketWordReads.Readings).ToArray();
-        var merged = new List<MarketMemory>(lowerBeforeChoice.Readings);
+        var merged = new List<MarketMemory>();
+        FillVisitMemories(merged);
+        return merged.ToArray();
+    }
+
+    private void FillVisitMemories(List<MarketMemory> merged)
+    {
+        merged.Clear();
+        merged.AddRange(lowerBeforeChoice.Readings);
         foreach (var memory in lowerAfterChoice.Readings)
         {
-            int match=merged.FindIndex(old => old.Kind == memory.Kind && old.Text == memory.Text);
+            int match=-1;
+            for (int i=0; i<merged.Count; i++)
+                if (merged[i].Kind==memory.Kind && merged[i].Text==memory.Text) { match=i; break; }
             if (match<0) merged.Add(memory);
             else merged[match] = new MarketMemory(memory.Text,memory.Kind,memory.Word,merged[match].Attention+memory.Attention);
         }
-        return merged.ToArray();
     }
 }
 

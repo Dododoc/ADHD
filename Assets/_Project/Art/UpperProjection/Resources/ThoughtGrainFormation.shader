@@ -7,7 +7,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             Cull Off ZWrite Off ZTest Always
             Blend One One
             BlendOp Max
-            ColorMask RGB
+            ColorMask RGBA
             HLSLPROGRAM
             #pragma target 4.5
             #pragma multi_compile_local __ TRACED_THOUGHT
@@ -268,6 +268,17 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 float exit=smoothstep(0,1,_Moment.y);
                 uv+=exit*exit*float2((seed.y-.5)*.028,.022+.025*seed.z);
                 float reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-exit);
+                if (_Moment.z>.5)
+                {
+                    // Let the lowest particles leave first. The same coordinates continue
+                    // across the seam onto the lower picture before its first moving frame.
+                    float delay=.15*uv.y+.16*seed.z+.045*sin(7*uv.x);
+                    float fall=saturate((_Moment.y-delay)/(.81-delay*.45));
+                    float swing=sin(fall*3.14159);
+                    uv.x+=swing*(.033*sin(8*uv.y+seed.x*4)+.017*(seed.z-.5));
+                    uv.y-=fall*fall*(1.22+.27*seed.y);
+                    reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-smoothstep(.70,.99,fall));
+                }
                 float2 quad=float2(corner==1 || corner==2 || corner==4 ? 1 : -1,
                                     corner==2 || corner==4 || corner==5 ? 1 : -1);
                 float radius=lerp(.91,2.45,colour.w)*(.92+.12*mask.w);
@@ -275,6 +286,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 radius *= 2.15;
                 #endif
                 uv+=quad*radius/size;
+                if (_Moment.z>.5) uv.y=.5+.5*uv.y;
                 Dot o;
                 o.pos=float4(uv*2-1,0,1);
                 #if UNITY_UV_STARTS_AT_TOP
@@ -300,7 +312,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 #ifndef UNITY_COLORSPACE_GAMMA
                     c=GammaToLinearSpace(c);
                 #endif
-                return float4(c,1);
+                return float4(c, _Moment.z>.5 ? saturate(max(c.r,max(c.g,c.b))*2.4) : 1);
             }
             ENDHLSL
         }

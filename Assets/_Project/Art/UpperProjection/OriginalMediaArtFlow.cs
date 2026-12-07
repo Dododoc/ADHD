@@ -17,6 +17,8 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     [SerializeField] GameObject rig;
     [SerializeField] float speed = 1f;
     [SerializeField] float endHoldSeconds = 6f;
+    [Tooltip("풍경이 끝난 뒤 하단 영상에서 바라본 단어들을 상단에 모읍니다.")]
+    [SerializeField] bool gatherWordsAfterLandscape;
     UpperProjectionParticles art;
     CampChapter camp;
     JObject data;
@@ -53,6 +55,8 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     {
         art=rig.GetComponentInChildren<UpperProjectionParticles>(true);
         art.CompanionMode=true;
+        art.WordGatheringEnabled=gatherWordsAfterLandscape;
+        if (gatherWordsAfterLandscape) art.FilmScreen=lower;
         art.CompanionCampAllowed=false;
         art.CompanionOpeningActivated+=()=>opening=true;
         art.CompanionMartSelected+=(word,branch)=>
@@ -145,13 +149,24 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     campVersion++;
                     resume = campReady ? StoryPart.CampResult : StoryPart.CampChoice;
                     break;
+                case UpperProjectionParticles.NavigationBeat.GatheringWords:
+                    martWord = martBranch = -1;
+                    martReady = false;
+                    opening = true;
+                    resume = StoryPart.Opening;
+                    break;
+                case UpperProjectionParticles.NavigationBeat.MarketFilm:
+                case UpperProjectionParticles.NavigationBeat.MarketDescent:
+                    martReady = true;
+                    resume = StoryPart.MarketApproach;
+                    break;
                 case UpperProjectionParticles.NavigationBeat.MarketPuzzle:
                     martReady = true;
                     resume = StoryPart.MarketPuzzle;
                     break;
                 case UpperProjectionParticles.NavigationBeat.MarketObject:
                     martReady = true;
-                    resume = StoryPart.MarketResult;
+                    resume = gatherWordsAfterLandscape ? StoryPart.MarketApproach : StoryPart.MarketResult;
                     break;
                 case UpperProjectionParticles.NavigationBeat.MarketForming:
                 case UpperProjectionParticles.NavigationBeat.MarketBurst:
@@ -162,7 +177,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     martWord = martBranch = -1;
                     martReady = false;
                     opening = beat == UpperProjectionParticles.NavigationBeat.MarketChoice ||
-                        beat == UpperProjectionParticles.NavigationBeat.DissolvingLandscape;
+                        (!gatherWordsAfterLandscape && beat == UpperProjectionParticles.NavigationBeat.DissolvingLandscape);
                     if (opening) art.ForgetLowerBranch();
                     resume = opening ? StoryPart.MarketChoice : StoryPart.Survey;
                     break;
@@ -194,12 +209,21 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             {
                 case StoryPart.Survey:
                     Phase="survey/intro"; lower.Clear(); lower.SetDim(true);
+                    if (gatherWordsAfterLandscape) lower.HidePictures(true);
                     while (!opening) yield return null;
                     break;
                 case StoryPart.Opening:
                     Phase="opening";
+                    if (gatherWordsAfterLandscape) lower.HidePictures(false);
                     yield return Play(Sequence("opening"));
                     art.FinishOpeningVideo();
+                    if (gatherWordsAfterLandscape)
+                    {
+                        Phase="mart/gathered";
+                        art.ObserveLower(default, false);
+                        while (art.CurrentNavigationBeat == UpperProjectionParticles.NavigationBeat.GatheringWords)
+                            yield return null;
+                    }
                     break;
                 case StoryPart.MarketChoice:
                     Phase="mart/choose";
@@ -208,6 +232,13 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case StoryPart.MarketApproach:
                     Phase="mart/approach";
+                    if (gatherWordsAfterLandscape)
+                    {
+                        lower.Hold((string)data["mart"]["hub"]);
+                        lower.SetDim(true);
+                        while (art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
+                            yield return null;
+                    }
                     liveMarketCaption=art.MarketWordMemory(martWord);
                     lower.Land(liveMarketCaption.Text);
                     yield return Play(Items(MarketInitialNode["approach"]));

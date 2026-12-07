@@ -11,6 +11,53 @@ namespace ADHD.Flow
         Text memoryCue;
         float indicatedAt;
         Canvas frameCanvas;
+        Image pictureCover;
+
+        RawImage fallingInk;
+
+        internal ProjectionFilmEdge CreateGalleryEdge(RawImage artwork, Camera camera, bool fit = false)
+        {
+            // Keep the lower film's camera push-in inside its original frame.
+            if (imgStart.transform.parent == frame)
+            {
+                var crop = UiKit.Rect("영상 표시 영역",frame,Vector2.zero,Vector2.one);
+                crop.SetSiblingIndex(imgStart.transform.GetSiblingIndex());
+                crop.gameObject.AddComponent<RectMask2D>();
+                imgStart.rectTransform.SetParent(crop,false);
+                imgEnd.rectTransform.SetParent(crop,false);
+            }
+            var box = UiKit.Rect("상하단 색 조정",frame,Vector2.one*.5f,Vector2.one*.5f);
+            var edge = box.gameObject.AddComponent<ProjectionFilmEdge>();
+            edge.Configure((RectTransform)frame.parent,imgStart,imgEnd,dim);
+            edge.Follow(artwork,camera,fit);
+            return edge;
+        }
+
+        internal void ShowFallingInk(Texture ink)
+        {
+            if (!ink)
+            {
+                if (fallingInk) { fallingInk.texture = null; fallingInk.enabled = false; }
+                return;
+            }
+            if (!fallingInk)
+            {
+                var area = UiKit.Rect("상단에서 내려오는 입자", frame, Vector2.zero, Vector2.one);
+                fallingInk = area.gameObject.AddComponent<RawImage>();
+                fallingInk.raycastTarget = false;
+                fallingInk.uvRect = new Rect(0,0,1,.5f);
+            }
+            fallingInk.texture = ink;
+            fallingInk.enabled = true;
+        }
+
+        // Frame16x9 can be letterboxed. Cover its whole lower viewport during the landscape.
+        internal void HidePictures(bool hide)
+        {
+            if (!pictureCover && hide)
+                pictureCover = UiKit.Fill("풍경 재생 중", frame.parent, Color.black);
+            if (pictureCover) pictureCover.enabled = hide;
+        }
 
         // Calibrated viewport is relative to the lower picture only, bottom left = (0,0).
         internal bool TryMouseInFrame(out Vector2 uv)
@@ -28,7 +75,7 @@ namespace ADHD.Flow
             return true;
         }
 
-        internal MarketMemory MemoryUnderPointer(Vector2 uv,MarketMemory caption,out bool onCaption)
+        internal MarketMemory MemoryUnderPointer(Vector2 uv,MarketMemory caption,out bool onCaption,bool includeArrival = false)
         {
             onCaption=false;
             if (shownCut==null || !imgStart || !imgStart.texture || imgStart.color.a<.35f) return default;
@@ -48,9 +95,9 @@ namespace ADHD.Flow
             var imageUv=(uv-Vector2.one*.5f)/FrameScale+Vector2.one*.5f;
             float blend=FrameBlend;
             bool end=restingOnEndFrame || blend>=.5f;
-            var hit=MarketVideoLandmarks.Hit(shownCut,end,imageUv);
+            var hit=MarketVideoLandmarks.Hit(shownCut,end,imageUv,includeArrival);
             if (!restingOnEndFrame && blend>.36f && blend<.64f &&
-                MarketVideoLandmarks.Hit(shownCut,!end,imageUv).Text!=hit.Text) return default;
+                MarketVideoLandmarks.Hit(shownCut,!end,imageUv,includeArrival).Text!=hit.Text) return default;
             return hit;
         }
 
@@ -109,7 +156,10 @@ public sealed partial class OriginalMediaArtFlow
     {
         if (!art || !lower) return;
         bool afterChoice=Phase=="mart/approach" || Phase=="mart/result";
-        if (!afterChoice && Phase!="opening" && Phase!="mart/choose") return;
+        bool recording = Phase=="opening" || (!gatherWordsAfterLandscape && Phase=="mart/choose");
+        if (!afterChoice && !recording) return;
+        if (afterChoice && gatherWordsAfterLandscape && art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
+            return;
         bool valid;
         Vector2 uv;
         if (lowerTracker)
@@ -124,7 +174,7 @@ public sealed partial class OriginalMediaArtFlow
             return;
         }
         var caption=afterChoice ? liveMarketCaption : default;
-        var hit=lower.MemoryUnderPointer(uv,caption,out bool onCaption);
+        var hit=lower.MemoryUnderPointer(uv,caption,out bool onCaption,gatherWordsAfterLandscape);
         if (art.ObserveLower(hit,afterChoice) && !onCaption) lower.ShowMemoryCue(hit.Text,uv);
     }
 }

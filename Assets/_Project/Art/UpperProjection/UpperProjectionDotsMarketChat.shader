@@ -63,6 +63,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float _WashReverse, _WashCount;
                 float4 _WashDrops[14];
                 float4 _WordCascade;
+                float _LocalMarketBloom;
                 float2 _CascadeHeading;
                 float _CascadeReturn;
                 float4 _WordBursts[14];
@@ -239,6 +240,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
             {
                 float x=FrameUV(_ThoughtNodes[(int)clamp(group,0,13)].xy).x;
                 float delay=.18+4.7*abs(x-.50)+1.12*frac(group*.618034)+step(8,group)*.70;
+                if (_LocalMarketBloom>.5) delay=.2+fmod(group*5,14)*.42;
                 return _ThoughtAge-delay;
             }
 
@@ -279,6 +281,17 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float h = frac(sin(dot(glyph,float2(97.17,43.91))+group*61.7)*43758.5453);
                 float k = frac(sin(dot(glyph,float2(31.71,96.22))+group*28.3)*37183.741);
                 float age = _WordCascade.z-cue.z;
+                if (_LocalMarketBloom>.5)
+                {
+                    float time=max(0,age-.26*k);
+                    float rays=15+fmod(group,5);
+                    float angle=6.28318*(floor(h*rays)+.16*k)/rays+.41*group;
+                    float2 radial=float2(cos(angle),sin(angle));
+                    float travel=(1-exp(-1.12*time))*(.35+2.05*sqrt(k));
+                    amount=smoothstep(0,1.05,time);
+                    float2 launch=lerp(glyph,cue.xy,.67*amount);
+                    return launch+radial*travel+float2(.11*sin(time+h*6)*amount,-.097*time*time);
+                }
                 float2 axis = _CascadeHeading;
                 float2 side = float2(-axis.y,axis.x);
                 float2 local = glyph-cue.xy;
@@ -468,6 +481,17 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                     grainJitter*=1-.70*mid;
                     breathing*=1-u;
                 }
+                if (_LocalMarketBloom>.5 && localAge<3.3)
+                {
+                    float u=saturate(localAge/3.3);
+                    float petal=sin(3.14159*u);
+                    float2 direction=float2(cos(phase*2.17),sin(phase*2.17));
+                    float2 origin=node.xy+(anchor+_ThoughtOffsets[word].xy-node.xy)*smoothstep(0,.78,u);
+                    float2 bloom=origin+direction*(.28+1.2*seed)*petal;
+                    float2 rest=motion+anchor;
+                    motion=lerp(bloom,rest,smoothstep(.52,1,u))-anchor;
+                    entry=lerp(.26,1,smoothstep(0,.9,u));
+                }
                 float dispersal;
                 float2 dust = CascadeGlyph(glyph,group,dispersal);
                 float2 position = dust + (motion+anchor-glyph+grainJitter+breathing*gather)*(1-dispersal);
@@ -498,6 +522,15 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 output.rune = glint*dispersal;
                 output.tint=lerp(.72,1,gather)*lerp(1,.84,ambient);
                 output.tint = lerp(output.tint,.86,dispersal*.66);
+                if (_LocalMarketBloom>.5)
+                    output.tint=lerp(float3(.78,.48,.37),output.tint,smoothstep(.3,3.1,localAge));
+                if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
+                {
+                    float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
+                    float3 amber=lerp(float3(.87,.64,.47),float3(.75,.48,.49),seed);
+                    output.tint=lerp(output.tint,amber,smoothstep(.16,2.25,clock));
+                    output.opacity*=1-smoothstep(1.15,2.75+.55*seed,clock);
+                }
                 return output;
             }
 
@@ -567,7 +600,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float2 core = center+direction*(.035+.18*seed);
                 position = lerp(position,core,charge*influence);
                 float age = _MarketBurst.z;
-                if (_WordCascade.w > .5 && age < 1)
+                if (_WordCascade.w > .5 && age < 1 && _LocalMarketBloom<.5)
                 {
                     center = _MarketBurst.xy;
                     influence = 1-smoothstep(.65,3.55,length(basePoint-center));

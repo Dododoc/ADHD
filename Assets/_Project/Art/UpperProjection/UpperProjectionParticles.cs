@@ -58,7 +58,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private static readonly Vector4 RelatedColor = Vector4.one;
     private static readonly Vector2[] Corners = { new(-1, -1), new(1, -1), new(1, 1), new(-1, 1) };
     private static readonly RectInt[] Regions = { new(163,850,354,153), new(990,955,290,114), new(725,662,270,170), new(1520,760,260,123), new(183,441,245,122), new(1170,439,240,115), new(552,166,387,131), new(1471,138,378,154) };
-    private enum Stage { Main, InkSpreading, Bursting, Forming, HoldingObject, CampPuzzle, RestoringMain }
+    private enum Stage { Main, InkSpreading, Bursting, Forming, HoldingObject, CampPuzzle, FallingToFilm, BranchFilm, RestoringMain }
     private Stage stage;
     private MarketLettering lettering;
     private float marketInterruption;
@@ -66,7 +66,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private const int MarketStarCount = 1000;
     private const int MarketDistantStarCount = 5200;
     private const int MarketFormationStarCount = MarketStarCount + MarketDistantStarCount;
-    private const float MarketBurstSeconds = 3.65f;
+    private float MarketBurstSeconds => WordGatheringEnabled ? 9.8f : 3.65f;
+    private float SculptureHold => WordGatheringEnabled ? 4.8f : Mathf.Max(15f, 4f * displaySeconds);
+    private const float DescentSeconds = 4.6f;
+    internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
+    private MarketWordGathering branchFilm;
+    private readonly List<MarketMemory> filmReadings = new();
+    private float filmClosingAt = -1f;
     private Vector2 starTarget, starBurstCenter;
     private float starCharge, starBurstStart = -1f;
     private int starGazeGroup = -1;
@@ -195,6 +201,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private ThoughtWeave marketWeave;
     private void ReleaseMeshes()
     {
+        CloseWordGathering();
+        CloseBranchFilm();
         ClosePicture();
         openingLandscape?.Dispose();
         openingLandscape = null;
@@ -388,6 +396,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void ClosePicture()
     {
+        if (FilmScreen) FilmScreen.ShowFallingInk(null);
         picture?.Dispose();
         picture=null;
     }
@@ -419,6 +428,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         if (picture.Ready)
         {
+            if (FilmScreen && picture is ProjectedGrainPicture grainPicture)
+                grainPicture.JoinFilm(FilmScreen,projectionCamera);
             meshFilter.sharedMesh = null;
             properties.SetFloat("_Branch", word);
             properties.SetFloat(ProgressProperty, 0);
@@ -503,16 +514,18 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             int order = ArrivalCost(a).CompareTo(ArrivalCost(b));
             return order == 0 ? a.CompareTo(b) : order;
         });
-        wordBursts[word] = new Vector4(anchor.x, anchor.y, 0f, 1f);
+        Vector2 origin = WordGatheringEnabled ? (Vector2)DriftingBounds(word).center : anchor;
+        wordBursts[word] = new Vector4(origin.x, origin.y, 0f, 1f);
         for (int rank = 0; rank < pending.Count; rank++)
         {
             int group = pending[rank];
             Vector4 burst = wordBursts[group];
-            burst.z = .30f + rank * 2.65f / Mathf.Max(1, pending.Count - 1);
+            burst.z = WordGatheringEnabled ? .65f + rank * .53f : .30f + rank * 2.65f / Mathf.Max(1, pending.Count - 1);
             burst.w = .68f;
             wordBursts[group] = burst;
         }
         properties.SetVectorArray("_WordBursts", wordBursts);
+        properties.SetFloat("_LocalMarketBloom",WordGatheringEnabled ? 1 : 0);
         SetCascade(0f, true);
         Advance(Stage.Bursting, now);
     }
@@ -917,7 +930,62 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private const float OpeningPhrasePhase = .67f;
     private float fieldReleaseAt=-1, focusSince=-1;
     private bool lowerStarted,lowerComplete;
-    internal void FinishOpeningVideo() => lowerComplete=true;
+    internal bool WordGatheringEnabled { get; set; }
+    private MarketWordGathering wordGathering;
+    private float gatheringStartedAt, gatheringClosingAt = -1f;
+    private const float LandscapeFadeSeconds = 1.65f;
+    private float GatheringCloseSeconds => wordGathering.ClosingSeconds;
+
+    internal void FinishOpeningVideo()
+    {
+        lowerComplete = true;
+        if (wordGathering != null && gatheringClosingAt < 0)
+            gatheringClosingAt = Mathf.Max(PlaybackNow, gatheringStartedAt + wordGathering.ReadyAt);
+    }
+
+    private void BeginWordGathering(float now)
+    {
+        ResetMarketReads();
+        meshFilter.sharedMesh = null;
+        properties.SetTexture("_OpeningThreads", Texture2D.blackTexture);
+        meshRenderer.SetPropertyBlock(properties);
+        ReleaseMesh(openingDustMesh);
+        openingDustMesh = null;
+        openingLandscape?.Dispose();
+        openingLandscape = null;
+        wordGathering = new MarketWordGathering(projectionCamera, gameObject.layer, lettering, FilmScreen);
+        gatheringStartedAt = now;
+        gatheringClosingAt = -1f;
+        lowerComplete = false;
+        lowerStarted = true;
+        CompanionOpeningActivated?.Invoke();
+    }
+
+    private void CloseWordGathering()
+    {
+        wordGathering?.Dispose();
+        wordGathering = null;
+        gatheringClosingAt = -1f;
+    }
+
+    private void UpdateWordGathering(float now)
+    {
+        float close = gatheringClosingAt < 0 ? 0f : (now - gatheringClosingAt) / GatheringCloseSeconds;
+        if (close < 1f)
+        {
+            wordGathering.Paint(now - gatheringStartedAt, lowerBeforeChoice.Readings, close);
+            return;
+        }
+
+        CloseWordGathering();
+        RestoreMainMesh(now);
+        properties.SetFloat("_WashPhase", 1f);
+        properties.SetFloat(InkProperty, 1f);
+        properties.SetFloat("_ThoughtAge", 0f);
+        properties.SetFloat("_LocalMarketBloom",1f);
+        meshRenderer.SetPropertyBlock(properties);
+        fieldReleaseAt = now - OpeningTransitionSeconds;
+    }
     private MindSpaceSurvey openingSurvey;
     private int openingRoute = -1, openingOption = -1, blockedOpeningOption = -1;
     private float nextOpeningPageAt = -1;
@@ -958,17 +1026,21 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
         }
         float worldAge=openingActivatedAt<0 ? -1 : now-openingActivatedAt;
-        if(worldAge>=ThoughtHabitat.BuildTime && !lowerStarted){
+        if(!WordGatheringEnabled && worldAge>=ThoughtHabitat.BuildTime && !lowerStarted){
             lowerStarted=true;
             CompanionOpeningActivated?.Invoke();
         }
         bool lowerFinished=CompanionMode ? lowerComplete : worldAge>=ThoughtHabitat.BuildTime+8f;
-        if(fieldReleaseAt<0 && lowerStarted && lowerFinished && worldAge>=(openingLandscape?.MinimumTravelSeconds??0))
+        bool releaseLandscape = WordGatheringEnabled ? worldAge >= ThoughtHabitat.BuildTime : lowerStarted && lowerFinished;
+        if(fieldReleaseAt<0 && releaseLandscape && worldAge>=(openingLandscape?.MinimumTravelSeconds??0))
         {
             releaseWorldAge = worldAge;
             fieldReleaseAt = now;
         }
         float age=fieldReleaseAt<0 ? 0 : now-fieldReleaseAt;
+        // The opening plate's ink fades out by 15 seconds on its material clock.
+        // In the final cut this dissolve finishes before the first lower frame.
+        if (WordGatheringEnabled) age *= 15f / LandscapeFadeSeconds;
         float drain = Mathf.Clamp01(age/OpeningDrainSeconds);
         if (openingActivatedAt >= 0)
             phase = Mathf.Lerp(OpeningRestPhase,OpeningPhrasePhase,drain);
@@ -1039,12 +1111,16 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             ChooseOpeningAnswer(openingSurvey.SavedAnswer, CurrentOpeningEye(), now);
             return true;
         }
+        if (wordGathering != null)
+            return gatheringClosingAt >= 0 && SeekPlayback(gatheringClosingAt + GatheringCloseSeconds);
         if (fieldReleaseAt < 0)
         {
             float minAge = CompanionMode ? ThoughtHabitat.BuildTime : ThoughtHabitat.BuildTime + 8f;
             return SeekPlayback(openingActivatedAt + Mathf.Max(minAge, openingLandscape?.MinimumTravelSeconds ?? 0));
         }
-        if (now < fieldReleaseAt + OpeningTransitionSeconds)
+        if (WordGatheringEnabled && openingDustMesh != null)
+            return SeekPlayback(fieldReleaseAt + LandscapeFadeSeconds);
+        if (!WordGatheringEnabled && now < fieldReleaseAt + OpeningTransitionSeconds)
             return SeekPlayback(fieldReleaseAt + OpeningTransitionSeconds);
 
         switch (stage)
@@ -1062,7 +1138,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             case Stage.InkSpreading: return SeekPlayback(stageStart + WashSeconds);
             case Stage.Bursting: return SeekPlayback(stageStart + MarketBurstSeconds);
             case Stage.Forming: return SeekPlayback(stageStart + formationSeconds + 2.2f);
-            case Stage.HoldingObject: return SeekPlayback(stageStart + Mathf.Max(15f, 4f * displaySeconds));
+            case Stage.HoldingObject: return SeekPlayback(stageStart + SculptureHold);
+            case Stage.FallingToFilm: return SeekPlayback(stageStart + DescentSeconds);
+            case Stage.BranchFilm: return filmClosingAt >= 0 && SeekPlayback(filmClosingAt + branchFilm.ClosingSeconds);
             case Stage.RestoringMain: return SeekPlayback(stageStart + .65f);
             case Stage.CampPuzzle:
                 BeginCampChapter();
@@ -1074,7 +1152,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     internal enum NavigationBeat
     {
         Intro, Survey, Landscape, DissolvingLandscape, MarketChoice, MarketBurst,
-        MarketForming, MarketObject, MarketPuzzle, Camp
+        MarketForming, MarketObject, MarketPuzzle, Camp, GatheringWords, MarketDescent, MarketFilm
     }
 
     internal NavigationBeat CurrentNavigationBeat
@@ -1085,13 +1163,17 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (openingActivatedAt < 0)
                 return inkStart < 0 || PlaybackNow - inkStart < OpeningReadyAge
                     ? NavigationBeat.Intro : NavigationBeat.Survey;
+            if (wordGathering != null) return NavigationBeat.GatheringWords;
             if (fieldReleaseAt < 0) return NavigationBeat.Landscape;
-            if (PlaybackNow - fieldReleaseAt < OpeningTransitionSeconds) return NavigationBeat.DissolvingLandscape;
+            if (WordGatheringEnabled && openingDustMesh != null) return NavigationBeat.DissolvingLandscape;
+            if (!WordGatheringEnabled && PlaybackNow - fieldReleaseAt < OpeningTransitionSeconds) return NavigationBeat.DissolvingLandscape;
             return stage switch
             {
                 Stage.Bursting => NavigationBeat.MarketBurst,
                 Stage.Forming => NavigationBeat.MarketForming,
                 Stage.HoldingObject => NavigationBeat.MarketObject,
+                Stage.FallingToFilm => NavigationBeat.MarketDescent,
+                Stage.BranchFilm => NavigationBeat.MarketFilm,
                 Stage.CampPuzzle => NavigationBeat.MarketPuzzle,
                 _ => NavigationBeat.MarketChoice
             };
@@ -1126,6 +1208,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreOpening(NavigationBeat beat, float now, bool rebuild = false)
     {
+        CloseWordGathering();
         ResetMarketReads();
         RestoreMainMesh(now);
         if (rebuild || openingLandscape == null)
@@ -1193,10 +1276,16 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 RestoreOpening(NavigationBeat.Survey, now, true);
                 break;
             case NavigationBeat.DissolvingLandscape:
+            case NavigationBeat.GatheringWords:
                 RestoreOpening(NavigationBeat.Landscape, now);
                 break;
             case NavigationBeat.MarketChoice:
-                RestoreOpening(NavigationBeat.DissolvingLandscape, now);
+                if (WordGatheringEnabled)
+                {
+                    RestoreMainMesh(now);
+                    BeginWordGathering(now);
+                }
+                else RestoreOpening(NavigationBeat.DissolvingLandscape, now);
                 break;
             case NavigationBeat.MarketBurst:
                 RestoreMainMesh(now);
@@ -1211,6 +1300,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 RestoreMainMesh(now);
                 ShowBranch(BranchForWord(lastWord), now);
                 break;
+            case NavigationBeat.MarketDescent:
+                RestoreMarketObject(now);
+                break;
+            case NavigationBeat.MarketFilm:
+                CloseBranchFilm();
+                ForgetLowerBranch();
+                RestoreMarketObject(now);
+                BeginDescent(now);
+                break;
             case NavigationBeat.MarketPuzzle:
                 campPuzzle?.Dispose();
                 campPuzzle = null;
@@ -1224,7 +1322,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 campChapter = null;
                 meshRenderer.enabled = true;
                 RestoreMarketObject(now);
-                BeginCampPuzzle(now);
+                if (WordGatheringEnabled)
+                {
+                    ForgetLowerBranch();
+                    BeginBranchFilm(now);
+                }
+                else BeginCampPuzzle(now);
                 break;
         }
         return true;
@@ -1246,6 +1349,28 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             inkStart = now;
         float duration = OpeningDuration;
         UpdateMarketPointer();
+        if (stage == Stage.FallingToFilm)
+        {
+            float progress = Mathf.Clamp01((now-stageStart)/DescentSeconds);
+            if (picture != null) DrawPicture(now,progress);
+            else Apply(1f,1f-progress,RelatedColor,branchPointCount);
+            if (progress >= 1) BeginBranchFilm(now);
+            return;
+        }
+        if (stage == Stage.BranchFilm)
+        {
+            FillVisitMemories(filmReadings);
+            if (CompanionCampAllowed && filmClosingAt < 0)
+                filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
+            float close = filmClosingAt < 0 ? 0 : Mathf.Clamp01((now-filmClosingAt)/branchFilm.ClosingSeconds);
+            branchFilm.Paint(now-stageStart,filmReadings,close);
+            if (close >= 1)
+            {
+                CloseBranchFilm();
+                BeginCampChapter();
+            }
+            return;
+        }
         if (stage == Stage.CampPuzzle)
         {
             Vector2 pointer = cursorWasInside ? ThoughtViewport(cursorPosition) : Vector2.zero;
@@ -1259,6 +1384,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (campPuzzle.IsReady(now)) BeginCampChapter(true);
             return;
         }
+        if (WordGatheringEnabled && openingDustMesh != null && fieldReleaseAt >= 0
+            && now - fieldReleaseAt >= LandscapeFadeSeconds)
+            BeginWordGathering(now);
+        if (wordGathering != null)
+        {
+            UpdateWordGathering(now);
+            return;
+        }
         if (openingDustMesh != null && fieldReleaseAt >= 0 && now-fieldReleaseAt >= OpeningTransitionSeconds)
         {
             properties.SetFloat("_WashPhase",1f);
@@ -1268,7 +1401,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             openingLandscape?.Dispose();
             openingLandscape = null;
         }
-        if (fieldReleaseAt < 0 || now-fieldReleaseAt < OpeningTransitionSeconds)
+        if (fieldReleaseAt < 0 || (WordGatheringEnabled ? openingDustMesh != null : now-fieldReleaseAt < OpeningTransitionSeconds))
         {
             float ink = UpdateOpening(now,duration);
             if (openingDustMesh != null && openingActivatedAt >= 0 && meshFilter.sharedMesh != openingDustMesh)
@@ -1343,7 +1476,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 break;
             case Stage.HoldingObject:
-                float hold = Mathf.Max(15f, 4f * displaySeconds);
+                float hold = SculptureHold;
                 if(picture!=null) DrawPicture(now,0);
                 else
                 {
@@ -1351,7 +1484,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                     properties.SetFloat("_Shed",Mathf.Clamp01(age/hold));
                     Apply(1f,1f,RelatedColor,branchPointCount);
                 }
-                if (age >= hold && (!CompanionMode || CompanionCampAllowed))
+                if (age >= hold && WordGatheringEnabled)
+                    BeginDescent(now);
+                else if (age >= hold && (!CompanionMode || CompanionCampAllowed))
                     BeginCampPuzzle(now);
                 break;
             case Stage.RestoringMain:
@@ -1395,6 +1530,30 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         stageStart = now;
     }
 
+    private void BeginDescent(float now)
+    {
+        if (picture is ProjectedGrainPicture grains && FilmScreen)
+            FilmScreen.ShowFallingInk(grains.StartDescent());
+        Advance(Stage.FallingToFilm,now);
+    }
+
+    private void BeginBranchFilm(float now)
+    {
+        ClosePicture();
+        meshFilter.sharedMesh = null;
+        branchFilm = new MarketWordGathering(projectionCamera,gameObject.layer,lettering,FilmScreen,withObjects:true);
+        filmClosingAt = -1;
+        CompanionCampAllowed = false;
+        Advance(Stage.BranchFilm,now);
+    }
+
+    private void CloseBranchFilm()
+    {
+        branchFilm?.Dispose();
+        branchFilm = null;
+        filmClosingAt = -1;
+    }
+
     private void BeginCampPuzzle(float now)
     {
         int branch = BranchForWord(lastWord);
@@ -1408,6 +1567,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         if(Event.current.type!=EventType.Repaint) return;
         if (campChapter == null && fieldReleaseAt >= 0 &&
+            !WordGatheringEnabled &&
             (stage == Stage.Main || stage == Stage.InkSpreading || stage == Stage.Bursting))
         {
             float now=PlaybackNow;
@@ -1431,6 +1591,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (!blendArrival) campPuzzle?.Dispose();
         campPuzzle = null;
         campChapter = gameObject.AddComponent<CampChapter>();
+        if (WordGatheringEnabled)
+        {
+            campChapter.ChoiceDwellSeconds = 5f;
+            campChapter.ShowChoiceWave = false;
+        }
         campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
             projectionCamera, lettering, useMouse, gazeFlow, openingRoute, openingSurvey.Profile, enterFromSorting:true);
         campChapter.ArrivingMemories=arriving;
@@ -1538,7 +1703,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             (1 - Mathf.SmoothStep(0, 1, (age - .94f) / .54f));
     }
 
-    private float DwellDuration => Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);
+    private float DwellDuration => WordGatheringEnabled ? 5f : Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);
     private float ReadingProgress(float now) => dwellStart < 0 ? 0 : Mathf.Clamp01((now-dwellStart)/DwellDuration);
 
     private void UpdateDwell(float now)
@@ -1552,7 +1717,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if (FieldBounds(i).size.x <= 0) continue;
                 // Match MarketWordAge in the shader and wait for the stroke to become readable.
                 float arrival = i < BranchCount ? .18f+3.95f*Mathf.Repeat(i*.618034f,1) : .22f+.79f*(i-BranchCount);
-                if (properties.GetFloat("_ThoughtAge") < arrival+2.28f) continue;
+                if (WordGatheringEnabled) arrival = .2f + (i*5 % 14)*.42f;
+                if (properties.GetFloat("_ThoughtAge") < arrival+(WordGatheringEnabled ? 2.85f : 2.28f)) continue;
                 float distance = DriftingBounds(i).SqrDistance(position);
                 float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
                 if (distance > margin * margin || distance >= nearest)
