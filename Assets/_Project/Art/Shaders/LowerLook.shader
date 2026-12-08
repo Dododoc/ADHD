@@ -14,6 +14,7 @@ Shader "ADHD/LowerLook"
         _Line ("윤곽선 세기", Range(0, 1)) = 1
         _LineWidth ("윤곽선 굵기 (기준 화소)", Range(0.5, 4)) = 1.6
         _Accent ("따뜻한 색 남기기", Range(0, 1)) = 0
+        _ColorAmt ("컬러 톤: 원래 색을 끊은 밝기에 얹기 (1 = 컬러, 0 = 흑백)", Range(0, 1)) = 0
         _RefWidth ("알갱이 기준 폭 (px)", Float) = 1664
         _PixelCols ("픽셀화: 가로 칸 수", Range(120, 480)) = 320
         _PixelSteps ("픽셀화: 밝기 단계 수", Range(3, 12)) = 5
@@ -37,7 +38,7 @@ Shader "ADHD/LowerLook"
             struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; };
 
             sampler2D _MainTex; float4 _MainTex_TexelSize;
-            float _Mode, _Contrast, _Brightness, _Steps, _Grain, _Line, _LineWidth, _Accent, _RefWidth, _PixelCols, _PixelSteps, _PixelChroma, _PixelLine;
+            float _Mode, _Contrast, _Brightness, _Steps, _Grain, _Line, _LineWidth, _Accent, _ColorAmt, _RefWidth, _PixelCols, _PixelSteps, _PixelChroma, _PixelLine;
 
             v2f vert(appdata v)
             {
@@ -134,7 +135,7 @@ Shader "ADHD/LowerLook"
                     float3 ink = float3(0.012, 0.014, 0.02);
                     float3 mono = q * float3(0.95, 0.96, 0.98) + ink;
                     float3 tint = raw * (q / max(lum(raw), 0.05));            // 원래 색을 끊은 밝기에 맞춤
-                    col = lerp(mono, saturate(tint), warmth(raw) * _Accent);
+                    col = lerp(mono, saturate(tint), max(warmth(raw) * _Accent, _ColorAmt));
                     float e = saturate((edge(i.uv, ref, _LineWidth) - 0.06) * 10);
                     col = lerp(col, ink, e * _Line);
                 }

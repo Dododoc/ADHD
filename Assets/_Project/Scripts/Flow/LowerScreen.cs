@@ -46,8 +46,8 @@ namespace ADHD.Flow
 
         [Header("후처리: 흑백 톤 (위 화면과 맞추기)")]
         [SerializeField] Shader lookShader;
-        [Tooltip("F5로 흑백 톤 → 픽셀화 → 끔(원본) 순서로 바꿈")]
-        [SerializeField] LookMode lookMode = LookMode.Mono;
+        [Tooltip("F5로 컬러 톤 → 흑백 톤 → 픽셀화 → 끔(원본) 순서로 바꿈. 바꿀 때 왼쪽 위에 이름이 잠깐 뜬다")]
+        [SerializeField] LookMode lookMode = LookMode.Color;
         [Range(0.5f, 2.5f)] [SerializeField] float contrast = 1.3f;   // v07 한 프레임으로 맞춤: 대비 1.3 · 밝기 1.1이면 평균 밝기 0.51 (코믹 시안 그림 0.49)
         [Range(0.3f, 1.5f)] [SerializeField] float brightness = 1.1f;
         [Tooltip("밝기를 몇 단계로 끊는지 (3~4가 만화 풍)")]
@@ -71,7 +71,7 @@ namespace ADHD.Flow
         [Tooltip("칸 사이 색이 크게 다른 곳에 어두운 선")]
         [SerializeField] bool pixelLine = false;
 
-        [Tooltip("개발용 키: F5 방식 바꾸기 (흑백 톤 → 픽셀화 → 끔), F10 생각 중 어둡게, F6 시험 영상 반복, F12 컷 이음새 겹치기.\n흑백 톤일 때: F1·F2 대비, F3·F4 밝기, F7·F8 알갱이, F9 톤 단계, F11 선 굵기.\n픽셀화일 때: F1·F2 칸 수, F3·F4 밝기 단계, F7·F8 색 단계, F11 윤곽선")]
+        [Tooltip("개발용 키: H 아래쪽 개발용 글자 숨기기, F5 방식 바꾸기 (흑백 톤 → 픽셀화 → 끔), F10 생각 중 어둡게, F6 시험 영상 반복, F12 컷 이음새 겹치기.\n컬러 · 흑백 톤일 때: F1·F2 대비, F3·F4 밝기, F7·F8 알갱이, F9 톤 단계, F11 선 굵기.\n픽셀화일 때: F1·F2 칸 수, F3·F4 밝기 단계, F7·F8 색 단계, F11 윤곽선")]
         [SerializeField] bool lookKeys = true;
 
         [Header("시연 (영상이 다 나오기 전)")]
@@ -80,7 +80,7 @@ namespace ADHD.Flow
         [SerializeField] string photoMark = "콘티 · 영상 제작 중";
         [Tooltip("콘티 그림 컷만 이 배속으로 (영상 컷은 그대로). 2 = 절반 시간")]
         [Range(0.5f, 4f)] [SerializeField] float photoSpeed = 1f;
-        [Tooltip("N 또는 PageDown: 지금 컷 하나만 넘기기 (영상은 마지막 프레임으로, 콘티는 끝 그림으로). ← → · 스페이스는 위 화면 단계 이동(OriginalMediaArtFlow)")]
+        [Tooltip("N 또는 PageDown: 지금 컷 하나만 넘기기 (영상은 마지막 프레임으로, 콘티는 끝 그림으로). B 또는 PageUp: 앞 컷을 다시 틀고 지금 컷으로 돌아옴 (여러 번 누르면 더 앞으로). ← → · 스페이스는 위 화면 단계 이동(OriginalMediaArtFlow)")]
         [SerializeField] bool nextCutKey = true;
 
         [Header("개발용")]
@@ -89,7 +89,7 @@ namespace ADHD.Flow
         [SerializeField] string testVideo = "Art/Video/play/S1-1.mp4";
         [SerializeField] bool testVideoLoop = false;
 
-        enum LookMode { Off = 0, Mono = 1, Pixel = 2 }   // 셰이더의 _Mode 값과 같다
+        enum LookMode { Off = 0, Mono = 1, Pixel = 2, Color = 3 }   // 셰이더의 _Mode 값과 같다. Color는 흑백 톤과 같은 길(_Mode 1)에 색만 얹음 (_ColorAmt)
 
         RawImage imgStart, imgEnd, imgFade;   // imgFade = 컷이 바뀔 때 잠깐 위에 남는 앞 화면
         RenderTexture fadeTex;                // 앞 화면이 영상일 때 그 마지막 모습을 옮겨 둔 것
@@ -172,11 +172,16 @@ namespace ADHD.Flow
             photoBadge = UiKit.Label("PhotoMark", UiKit.Rect("PhotoMarkBox", frame, new Vector2(0.6f, 0.93f), new Vector2(0.99f, 0.99f)),
                                      22, TextAnchor.UpperRight, new Color(1, 1, 1, 0.55f));
             photoBadge.text = "";
+            modeToast = UiKit.Label("LookName", UiKit.Rect("LookNameBox", frame, new Vector2(0.01f, 0.92f), new Vector2(0.5f, 0.99f)),
+                                    26, TextAnchor.UpperLeft, new Color(1, 1, 1, 0));
+            modeToast.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.85f);
             var badgeEdge = photoBadge.gameObject.AddComponent<Outline>();      // 흰 그림 위에서도 읽히게
             badgeEdge.effectColor = new Color(0, 0, 0, 0.85f); badgeEdge.effectDistance = new Vector2(1.5f, -1.5f);
         }
 
-        Text photoBadge;
+        Text photoBadge, modeToast;
+        float toastUntil;
+        static string LookName(LookMode m) => m == LookMode.Color ? "컬러 톤" : m == LookMode.Mono ? "흑백 톤" : m == LookMode.Pixel ? "픽셀화" : "원본 (후처리 끔)";
         /// 영상이 있는 컷인지 (Art/Video/play/{컷}.mp4). 실행 중에 넣어도 다음에 그 컷이 나올 때 바로 쓴다
         public static bool HasVideo(string cutId) => File.Exists(VideoPath(cutId));
         void SetPhotoMark(bool on) { if (photoBadge != null) photoBadge.text = on && markPhotoCuts ? photoMark : ""; }
@@ -404,6 +409,7 @@ namespace ADHD.Flow
             UpdateLook();
             var kb = Keyboard.current;
             if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
+            if (nextCutKey && kb != null && (kb.bKey.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame)) { StopRequested = true; backPending = true; }
         }
 
         void UpdateLook()
@@ -412,11 +418,16 @@ namespace ADHD.Flow
             var k = Keyboard.current;
             if (lookKeys && k != null)
             {
-                if (k.f5Key.wasPressedThisFrame) lookMode = lookMode == LookMode.Mono ? LookMode.Pixel : lookMode == LookMode.Pixel ? LookMode.Off : LookMode.Mono;
+                if (k.f5Key.wasPressedThisFrame)
+                {
+                    lookMode = lookMode == LookMode.Color ? LookMode.Mono : lookMode == LookMode.Mono ? LookMode.Pixel : lookMode == LookMode.Pixel ? LookMode.Off : LookMode.Color;
+                    if (modeToast != null) { modeToast.text = "디자인: " + LookName(lookMode) + "  (F5)"; toastUntil = Time.unscaledTime + 1.6f; }
+                }
                 if (k.f6Key.wasPressedThisFrame) SetTestLoop(!testVideoLoop);
+                if (k.hKey.wasPressedThisFrame) { showCutLabel = !showCutLabel; if (!showCutLabel) label.text = ""; }   // H: 아래쪽 개발용 글자(컷 이름 · F키 값) 숨기기 / 보이기 (시연용)
                 if (k.f12Key.wasPressedThisFrame) crossFrames = crossFrames > 0 ? 0 : 5;
                 if (k.f10Key.wasPressedThisFrame) dimAlpha = dimAlpha > 0.4f ? 0.3f : dimAlpha > 0.2f ? 0.15f : dimAlpha > 0.05f ? 0f : 0.55f;
-                if (lookMode == LookMode.Mono)
+                if (lookMode == LookMode.Mono || lookMode == LookMode.Color)
                 {
                     if (k.f1Key.wasPressedThisFrame) contrast = Mathf.Max(0.5f, contrast - 0.05f);
                     if (k.f2Key.wasPressedThisFrame) contrast = Mathf.Min(2.5f, contrast + 0.05f);
@@ -438,13 +449,14 @@ namespace ADHD.Flow
                     if (k.f11Key.wasPressedThisFrame) pixelLine = !pixelLine;
                 }
             }
-            look.SetFloat("_Mode", (float)lookMode);
+            if (modeToast != null) { var tc = modeToast.color; tc.a = Mathf.Clamp01((toastUntil - Time.unscaledTime) / 0.4f); modeToast.color = tc; }
+            look.SetFloat("_Mode", lookMode == LookMode.Color ? 1f : (float)lookMode); look.SetFloat("_ColorAmt", lookMode == LookMode.Color ? 1f : 0f);
             look.SetFloat("_Contrast", contrast); look.SetFloat("_Brightness", brightness);
             look.SetFloat("_Steps", toneSteps); look.SetFloat("_Grain", grain); look.SetFloat("_Line", line); look.SetFloat("_LineWidth", lineWidth); look.SetFloat("_Accent", accent);
             look.SetFloat("_PixelCols", pixelCols); look.SetFloat("_PixelSteps", pixelSteps); look.SetFloat("_PixelChroma", pixelChroma); look.SetFloat("_PixelLine", pixelLine ? 1f : 0f);
             if (testVideoLoop && !loopShown && loopRoutine == null) loopRoutine = StartCoroutine(StartLoop());
             if (!showCutLabel) return;
-            string values = lookMode == LookMode.Mono ? $"흑백 톤 (F5) · 대비 {contrast:0.00} (F1·F2) · 밝기 {brightness:0.00} (F3·F4) · 알갱이 {grain:0.00} (F7·F8) · 톤 {toneSteps}단계 (F9) · 생각 중 어둡게 {dimAlpha:0.00} (F10) · 선 굵기 {lineWidth:0.0} (F11)"
+            string values = lookMode == LookMode.Mono || lookMode == LookMode.Color ? $"{(lookMode == LookMode.Color ? "컬러 톤" : "흑백 톤")} (F5) · 대비 {contrast:0.00} (F1·F2) · 밝기 {brightness:0.00} (F3·F4) · 알갱이 {grain:0.00} (F7·F8) · 톤 {toneSteps}단계 (F9) · 생각 중 어둡게 {dimAlpha:0.00} (F10) · 선 굵기 {lineWidth:0.0} (F11)"
                 : lookMode == LookMode.Pixel ? $"픽셀화 (F5) · 가로 {pixelCols}칸 (F1·F2) · 밝기 {pixelSteps}단계 (F3·F4) · 색 {pixelChroma}단계 (F7·F8) · 윤곽선 {(pixelLine ? "켬" : "끔")} (F11) · 생각 중 어둡게 {dimAlpha:0.00} (F10)"
                 : "후처리 끔 = 원본 (F5)";
             label.text = $"{labelText}{Note}{(loopShown ? "  [시험 영상 반복, F6으로 끔]" : "")}   {values} · 이음새 {(crossFrames > 0 ? crossFrames + "프레임" : "끔")} (F12)";
@@ -529,7 +541,29 @@ namespace ADHD.Flow
             return (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
         }
 
+        // 이전 컷 (B · PageUp): 끝까지 본 컷을 적어 두고, 누르면 지금 컷을 멈춘 뒤 앞 컷부터 다시 틀어 지금 컷으로 돌아온다.
+        // 흐름 코드(OriginalMediaArtFlow · FlowRunner)는 PlayCut 한 번이 끝나기만 기다리므로 손대지 않아도 된다
+        readonly List<string> seenCuts = new();
+        bool backPending;
         public IEnumerator PlayCut(string cutId)
+        {
+            var queue = new List<string> { cutId };
+            while (queue.Count > 0)
+            {
+                string c = queue[0];
+                backPending = false;
+                yield return PlayOne(c);
+                if (backPending)
+                {
+                    backPending = false;
+                    if (seenCuts.Count > 0) { queue.Insert(0, seenCuts[seenCuts.Count - 1]); seenCuts.RemoveAt(seenCuts.Count - 1); }
+                    continue;
+                }
+                seenCuts.Add(c); queue.RemoveAt(0);
+            }
+        }
+
+        IEnumerator PlayOne(string cutId)
         {
             StartLines(cutId);      // 이 컷의 대사 자막 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
             restingOnEndFrame = false;
@@ -709,6 +743,7 @@ namespace ADHD.Flow
 
         public void Clear()
         {
+            seenCuts.Clear(); backPending = false;
             SetPhotoMark(false);
             diary.alpha = 0;
             shownCut = null;

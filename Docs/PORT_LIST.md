@@ -10,7 +10,7 @@
 
 | 무엇 | 어디에 | 상태 | 옮길 때 볼 것 |
 |---|---|---|---|
-| 후처리 셰이더 (흑백 톤 · 픽셀화 · 원본) | `Art/Shaders/LowerLook.shader` | 확인 (스타일 결정 대기) | 셰이더 파일과 머티리얼 값(대비 · 밝기 · 칸 수 등). 선형 색 공간 기준 |
+| 후처리 셰이더 (컬러 톤(기본) · 흑백 톤 · 픽셀화 · 원본, F5) | `Art/Shaders/LowerLook.shader` | 확인 (스타일 결정 대기) | 셰이더 파일과 머티리얼 값(대비 · 밝기 · 칸 수 등). 선형 색 공간 기준 |
 | 컷 이음새 겹쳐 넘기기 (5프레임) | `Scripts/Flow/LowerScreen.cs` `KeepScreen` · `ReleaseScreen` | 옮김 | 영상 텍스처를 복사해 붙잡아 두는 방식. 허브 이음매 문제(12/7 ADHD 세션)와 같이 볼 것 |
 | 생각 고르는 동안 어둡게 (0.3) | `LowerScreen.cs` `dimAlpha` | 옮김 | 값만 |
 | 친구 전화 화면 (K0-1, 수신 → 통화 중) | `LowerScreen.cs` `BuildCall` · `UpdateCall` | 옮김 | 폰 화면 자리(`callScreen`)는 영상이 나오면 다시 맞춤. 아이콘 글꼴이 전시 PC에 있는지 |
@@ -20,7 +20,7 @@
 | 방향키 · 스페이스 단계 이동 (팀원, 12/8 합침) | `Art/UpperProjection/OriginalMediaArtFlow.cs` `StepBack` · `StepForward` | 확인 | 12/7 컷 다시 보기 방향키는 뺐음. 전시 씬은 `Scenes/FlowFinal.unity`(팀원)일 수 있음 |
 | F키 조절 (F1 ~ F12), 컷 이름표 | `LowerScreen.cs` `UpdateLook` | 안 옮김 (검토용) | 정한 값만 옮김 |
 | 시험 영상 반복 | `LowerScreen.cs` `testVideoLoop` | 안 옮김 | |
-| 콘티 컷 표시 · N/PageDown 컷 넘기기 · 콘티 컷 배속 (멘토 시연, 12/8) | `LowerScreen.cs` 시연 칸 (`markPhotoCuts` · `photoSpeed` · `nextCutKey`) | 안 옮김 (시연용) | 영상이 다 나오면 끔. 영상 넣기는 `Tools/demo_videos.py` |
+| 콘티 컷 표시 · N/PageDown 다음 컷 · B/PageUp 이전 컷 · H 아래쪽 개발용 글자 숨기기 · 콘티 컷 배속 (멘토 시연, 12/8) | `LowerScreen.cs` 시연 칸 (`markPhotoCuts` · `photoSpeed` · `nextCutKey`) | 안 옮김 (시연용) | 영상이 다 나오면 끔. 영상 넣기는 `Tools/demo_videos.py` |
 | 설문 입력 화면 없앰 (12/8) | `Art/UpperProjection/MarketThoughtChat.cs` `surveyEnabled`(기본 꺼짐), `MarketLettering.cs` 문구 두 곳 | 옮김 | 전시 씬(`FlowFinal`)의 프리팹에서 `surveyEnabled`가 꺼져 있는지 |
 
 ## 소리

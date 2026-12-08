@@ -1,7 +1,7 @@
 """팀원 PC 렌더 묶음 만들기 (12/8). 프리비즈 .blend에 컷 목록을 넣고 외부 파일을 모두 싸서, 렌더 스크립트 · 실행 파일과 함께 한 폴더 · zip으로 만든다.
 
   blender -b Art/Blender/previz/mart_previz.blend --python Tools/handoff/make_bundle.py
-결과: Art/Handoff/<장면>_render/ (mart_previz_render.blend, render_cuts.py, RENDER.bat, TEST.bat, GPT_안내문.md)
+결과: Art/Handoff/<장면>_render/ (mart_previz_render.blend, render_cuts.py, RENDER.bat, TEST.bat, FRONT.bat(앞부분만), GPT_안내문.md)
       Art/Handoff/<장면>_render.zip
 안내문은 Tools/handoff/GPT_안내문_<장면>.md를 복사한다 (사람 이름 · 연락처를 넣지 않는다).
 """
@@ -50,9 +50,18 @@ echo.
 echo Finished. Check the last lines above: ALL_DONE = all cuts done, NOT_DONE = run again.
 pause
 """
-for fn, args in (("RENDER.bat", ""), ("TEST.bat", "--test")):
+# 앞부분 먼저 (12/8 밤, 사용자: 앞부분을 먼저 뽑아 스타일 입히기 테스트). 경로 1(고기 · 때깔) + 오프닝, 약 62초.
+# 같은 renders/ 폴더에 쓰므로 나중에 RENDER.bat을 돌리면 이 컷들은 건너뜀.
+FRONT = {"mart": ["S0-1", "S0-2", "S1-1", "S1-3", "MA-1", "M1-1", "M1-2", "K0a-1", "K0-1", "K1-1", "K2-1a", "K2a-1"]}
+names = {c["cut"] for c in cuts}
+front = [c for c in FRONT.get(scene, []) if c in names]
+jobs = [("RENDER.bat", ""), ("TEST.bat", "--test")] + ([("FRONT.bat", " ".join(front))] if front else [])
+for fn, args in jobs:
     with open(os.path.join(out, fn), "w", encoding="ascii", newline="\r\n") as f:
         f.write(BAT.replace("__BLEND__", os.path.basename(blend)).replace("__ARGS__", args))
 
+for f in os.listdir(out):   # Blender가 저장할 때 남기는 예전 파일(.blend1)은 넣지 않음
+    if f.endswith(".blend1"): os.remove(os.path.join(out, f))
 zp = shutil.make_archive(os.path.join(root, "Art", "Handoff", name), "zip", os.path.join(root, "Art", "Handoff"), name)
+print("FRONT", len(front), "cuts", sum(c["frames"] for c in cuts if c["cut"] in front), "frames", " ".join(front), flush=True)
 print("BUNDLE_DONE", out, zp, f"{os.path.getsize(zp) / 1e6:.1f}MB", len(cuts), "cuts", sum(c["frames"] for c in cuts), "frames", flush=True)

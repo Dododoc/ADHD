@@ -269,8 +269,9 @@ def _plan(a, b):
                 x, y, d = ai[pt[5:]]["xyz"]; w = ca @ Vector((x, y, -d))
             else:
                 w = Vector(pt)
-            q = (w - a["loc"]).to_track_quat("-Z", "Y"); seq.append((q, max(0.55, _angle(qp, q) / 70.0), 0.9 if len(seq) % 2 == 0 else 0.6)); qp = q
-        seq.append((qb, max(0.6, _angle(qp, qb) / 70.0), 0.0))
+            # 12/8 밤 2차 (사용자: 좌 · 우 · 가운데가 딱딱함, 가운데는 안 봐도 됨, 이즈인 · 이즈아웃): 70도/초 → 35도/초, 최소 0.9초
+            q = (w - a["loc"]).to_track_quat("-Z", "Y"); seq.append((q, max(0.9, _angle(qp, q) / 35.0), 0.8)); qp = q
+        seq.append((qb, max(0.9, _angle(qp, qb) / 35.0), 0.0))
         order = ["turn"]; dur["turn"] = sum(m + s for _, m, s in seq)
     face = None
     if walk and b.get("face_path") and not (both and not w_first):   # 돌아서 걸어갈 때: 먼저 제자리에서 가는 쪽으로 돌아섬
@@ -402,7 +403,9 @@ def _cart_slot(it, show, cart):
     data = h.children[0].data
     for o in bpy.data.objects:
         if o.name.startswith("PROP_cartvar") and o.data is data and _hit(o.name, show):
-            rel = co.matrix_world.inverted() @ o.matrix_world
+            # 카트 기준 자리는 부모 관계에서 바로 계산 (숨겨진 물체의 matrix_world는 갱신되지 않아 예전 카트 자리 기준이었음.
+            # 12/8 밤 2차, 사용자: M1-3 고기를 내려놓으며 모양이 바뀜 → 고기가 카트 끝으로 날아가고 다른 자리에 나타났음)
+            rel = (o.matrix_parent_inverse @ o.matrix_basis) if o.parent == co else (co.matrix_world.inverted() @ o.matrix_world)
             mc = Matrix.Translation((cart[0].x, cart[0].y, co.location.z)) @ Matrix.Rotation(cart[1], 4, "Z")
             return mc @ rel
     return None
@@ -461,10 +464,12 @@ def mix(a, b, t, sec, phase):
         tt = W["turn"][0]; quat = qa; qp = qa
         for q, m, s in P["seq"]:
             if t < tt + m:
-                # 눈이 먼저 가듯 빠르게 가서 살짝 지나쳤다가 자리 잡음 (12/8 밤, 사용자: M1-2 고개가 딱딱함)
-                f = _u(t, tt, tt + m * 0.8) + 0.06 * math.sin(math.pi * min(1.0, max(0.0, (t - tt - 0.45 * m) / (0.55 * m))))
-                quat = _qturn(qp, q, f); break
-            quat = q; qp = q; tt += m + s
+                # 천천히 가속해서 천천히 멈춤 (최소 저크). 예전의 빠른 이동 + 지나침은 휙 도는 느낌이었음 (12/8 밤 2차)
+                quat = _qturn(qp, q, _u(t, tt, tt + m)); break
+            # 머무는 동안 멈춰 굳지 않고 보던 방향으로 조금 더(이동의 10%) 흘러감: 라벨을 훑어보듯
+            qd = _qturn(qp, q, 1.10) if s > 0 else q
+            quat = _qturn(q, qd, _u(t, tt + m, tt + m + s)) if s > 0 else q
+            qp = qd; tt += m + s
             if t < tt: break
     else:
         hs, he = W["turn"]; quat = _qturn3(qa, qm, qb, _u(t, hs, he))
@@ -493,7 +498,14 @@ def mix(a, b, t, sec, phase):
         la = _rot(Vector((a["cart"][0].x - a["loc"].x, a["cart"][0].y - a["loc"].y)), -ra)
         lb = _rot(Vector((b["cart"][0].x - b["loc"].x, b["cart"][0].y - b["loc"].y)), -rb)
         mid = ra + _wrap(rb - ra) * ep
-        h = math.atan2(-tan.x, tan.y)
+        # 카트는 무거워서 몸 방향을 늦게 따라감: 지나온 0.7m ~ 앞 0.25m의 길 방향을 평균 (꺾인 길에서 툭툭 돌지 않게, 12/8 밤, 사용자: K1-1 카트가 너무 가벼워 보임)
+        Lr = sum((P["route"][i] - P["route"][i - 1]).length for i in range(1, len(P["route"])))
+        acc = Vector((0.0, 0.0, 0.0))
+        for k in range(9):
+            _, tk = _along(P["route"], min(1.0, max(0.0, ep + (-0.7 + 0.95 * k / 8) / max(Lr, 1e-6))))
+            acc += Vector((tk.x, tk.y, 0.0)) * (1.0 - abs(k - 5) / 9)
+        if acc.length < 1e-6: acc = Vector((tan.x, tan.y, 0.0))
+        h = math.atan2(-acc.x, acc.y)
         if abs(_wrap(h - mid)) > math.pi / 2: h += math.pi   # 뒷걸음질: 카트는 앞을 그대로 봄
         h = h + _wrap(ra - h) * (1 - _u(ep, 0.0, 0.2))
         h = h + _wrap(rb - h) * _u(ep, 0.7, 1.0)   # 도착 직전 카트를 끝 방향으로 돌리는 것을 길게 (0.8→0.7, 12/8 밤, 사용자: K1-1 카트가 너무 가벼워 보임)

@@ -370,20 +370,20 @@
        ]
       }
      ],
-     "look": true
+     "look": true,
+     "look_side": 0.12
     },
     "hide": [
      "PROP_showpkg_5$",
      "PROP_showpkg_6$"
     ]
    },
-   "note": "고기 두 팩을 내려다보다가(M1-1 끝) 손은 그대로 둔 채 시선만 왼손의 삼겹살 → 오른손의 목살 → 다시 가운데로 (12/8 오후)",
+   "note": "고기 두 팩을 내려다보다가(M1-1 끝) 손은 그대로 둔 채 시선만 왼손의 삼겹살 → 오른손의 목살로 천천히 옮기고, 목살을 본 채 끝남. 가운데로 돌아오지 않음 (12/8 밤 2차, 사용자: 좌 · 우 · 가운데가 딱딱함)",
    "kind": "video",
    "level": "쉬움",
    "how": "카메라(고개)만 움직임, 손에 든 고기는 그대로",
    "look_seq": [
-    "item:meat_a",
-    "item:meat_b"
+    "item:meat_a"
    ],
    "hold_items": true
   },
@@ -1816,6 +1816,7 @@
    },
    "note": "친구의 손(남색 패딩 소매)이 고기 팩을 카트에 넣는 순간. '야 고기는??' 뒤 (M3 · M4 · M5)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat"
    ],
    "kind": "insert",
@@ -1984,6 +1985,7 @@
    },
    "note": "쌈 · 고기. M1의 카트, 또는 친구가 고기를 채운 뒤 (M3 · M4 · M5)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat"
    ],
    "kind": "insert",
@@ -2035,6 +2037,7 @@
    },
    "note": "쌈 · 라면 · 고기. 친구가 고기를 채운 뒤의 카트 (M2)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat",
     "PROP_cartvar_ramen"
    ],
@@ -2087,6 +2090,7 @@
    },
    "note": "쌈 · 콜라보 맥주 · 보냉백 · 음료 · 고기. 친구가 고기를 채운 뒤의 카트 (M6)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat",
     "PROP_cartvar_drink",
     "PROP_cartvar_beer"
@@ -2142,6 +2146,7 @@
    "level": "쉬움",
    "how": "카메라만 움직임",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat"
    ],
    "sec": 4.0
@@ -2333,7 +2338,8 @@
        ]
       }
      ],
-     "look": true
+     "look": true,
+     "look_side": 0.12
     },
     "hide": [
      "PROP_showpkg_5$",
@@ -3341,6 +3347,7 @@
    },
    "note": "'넉넉히 담자'를 고른 M1 전용. 쌈 · 고기 두 팩",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_meat",
     "PROP_cartvar_xmeat"
    ],
@@ -3966,6 +3973,7 @@
    "level": "쉬움",
    "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_ramen"
    ],
    "title": "카트: 쌈 · 라면 (M2 도착 시)",
@@ -4022,6 +4030,7 @@
    "level": "쉬움",
    "how": "가까운 정지 이미지 + Unity 흔들림 (E4는 흔들림이 연출 자체)",
    "show": [
+    "CHR_friend",
     "PROP_cartvar_drink",
     "PROP_cartvar_beer"
    ],
@@ -4577,7 +4586,8 @@
        ]
       }
      ],
-     "look": true
+     "look": true,
+     "look_side": 0.12
     },
     "hide": [
      "PROP_showpkg_5$",
