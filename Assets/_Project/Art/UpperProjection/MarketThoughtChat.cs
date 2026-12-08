@@ -14,6 +14,9 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
         "가장 좋아하는 캐릭터는?", "친구와 캠핑 가면 가장 기대되는 건?"
     };
     static readonly string[] Examples = { "치약", "파워레인저", "푸앙이", "별 보기" };
+    // 12/8: 체험 전 설문을 없앰 (꺼 두면 입력 창 없이 바로 시작하고, 답 자리에 화면 속 물건이 들어감). 켜면 원래 설문 그대로
+    [SerializeField] bool surveyEnabled = false;
+    static readonly string[] NoSurvey = { "과자 1+1", "어릴 때 갖고 놀던 블록", "고양이 캔맥주", "별 보기" };
     readonly List<string> answers = new List<string>();
     UpperProjectionParticles art;
     UIDocument document;
@@ -28,10 +31,11 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
     string activeKeys = "", activeText = "";
     int activeStart;
     int compositionEnded = -100;
-    public string Answer(int i) => i < answers.Count ? answers[i] : Examples[i];
+    public string Answer(int i) => !surveyEnabled ? NoSurvey[i] : i < answers.Count ? answers[i] : Examples[i];
 
     void Awake()
     {
+        if (!surveyEnabled) { done = true; return; }
         art = GetComponent<UpperProjectionParticles>();
         if (art != null) art.enabled = false;
         font = MarketLettering.NewFont();

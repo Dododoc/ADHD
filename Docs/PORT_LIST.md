@@ -20,6 +20,8 @@
 | 방향키 · 스페이스 단계 이동 (팀원, 12/8 합침) | `Art/UpperProjection/OriginalMediaArtFlow.cs` `StepBack` · `StepForward` | 확인 | 12/7 컷 다시 보기 방향키는 뺐음. 전시 씬은 `Scenes/FlowFinal.unity`(팀원)일 수 있음 |
 | F키 조절 (F1 ~ F12), 컷 이름표 | `LowerScreen.cs` `UpdateLook` | 안 옮김 (검토용) | 정한 값만 옮김 |
 | 시험 영상 반복 | `LowerScreen.cs` `testVideoLoop` | 안 옮김 | |
+| 콘티 컷 표시 · N/PageDown 컷 넘기기 · 콘티 컷 배속 (멘토 시연, 12/8) | `LowerScreen.cs` 시연 칸 (`markPhotoCuts` · `photoSpeed` · `nextCutKey`) | 안 옮김 (시연용) | 영상이 다 나오면 끔. 영상 넣기는 `Tools/demo_videos.py` |
+| 설문 입력 화면 없앰 (12/8) | `Art/UpperProjection/MarketThoughtChat.cs` `surveyEnabled`(기본 꺼짐), `MarketLettering.cs` 문구 두 곳 | 옮김 | 전시 씬(`FlowFinal`)의 프리팹에서 `surveyEnabled`가 꺼져 있는지 |
 
 ## 소리
 

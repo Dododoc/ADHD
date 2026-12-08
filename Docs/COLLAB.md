@@ -1,0 +1,30 @@
+# 같이 작업할 때 충돌 피하기 (12/8)
+
+위 화면 미디어아트는 팀원이 맡고 있고, 아래 화면 · 영상 · 흐름 데이터는 이쪽(사용자와 Claude 세션들)이 맡는다.
+같은 파일을 동시에 고치지 않는 것이 충돌을 피하는 가장 확실한 방법이다.
+
+## 누가 어떤 파일을 고치나
+
+| 담당 | 파일 · 폴더 |
+|---|---|
+| **팀원 (위 화면 미디어아트)** | `Assets/_Project/Art/UpperProjection/` 전부 (`OriginalMediaArtFlow.cs`, `OriginalMediaArtRig.prefab`, 셰이더 · 재질 포함), `Scenes/UpperProjection.unity`, `Scenes/FlowFinal.unity`, `Docs/MEDIA_ART_*`, `Docs/UPPER_PROJECTION_WORKSPACE.md` |
+| **이쪽 (아래 화면 · 흐름 · 영상)** | `Assets/_Project/Scripts/` (`LowerScreen.cs`, `FlowRunner.cs`, `ContiLibrary.cs`, `Thought/`), `Assets/_Project/Data/`, `Assets/_Project/Audio/`, `Tools/`, `Art/` (Blender · 렌더 · 영상), 나머지 `Docs/` |
+| **같이 쓰는 것 (고치기 전에 말하기)** | `Scenes/FlowPrototype.unity` (위아래를 합친 확인용 씬), `ProjectSettings/`, `Packages/`, `Docs/DESIGN_LOG.md` (자기 줄만 더하기) |
+
+- 상대 담당 파일은 **꼭 필요할 때만, 몇 줄만** 고치고 아래 "상대 파일을 고친 기록"에 적는다. 파일을 통째로 바꾸거나 지우지 않는다.
+- 씬(`.unity`)과 프리팹(`.prefab`)은 git이 잘 합치지 못한다. 담당이 아닌 씬 · 프리팹은 **저장하지 않는다** (Play 중 바꾼 값은 저장되지 않으니 확인만은 괜찮다).
+
+## 작업 순서
+
+1. 시작 전에 `git pull` (이쪽은 Claude에게 "pull 해줘").
+2. 작게 나눠 커밋하고 **자주 push** 한다. 오래 쌓아 두면 합칠 것이 커진다.
+3. 상대 담당 파일을 고쳤으면 push한 뒤 상대에게 알린다.
+4. 충돌이 나면 상대 담당 파일은 상대 쪽 내용을 기준으로 하고, 이쪽 변경은 다시 얹는다.
+
+## 상대 파일을 고친 기록
+
+| 날짜 | 파일 | 무엇을 · 왜 | 되돌리려면 |
+|---|---|---|---|
+| 12/8 | `Art/UpperProjection/OriginalMediaArtFlow.cs` | 아래 화면 대사 자막(`lower.SetLines`), 엔딩 뒤 일기장, 마트 꼬리의 `cart`를 먼저 쓰기 (m_plenty 고기 두 팩). 합치기에서 방향키는 팀원 것을 씀 | 해당 줄 삭제 |
+| 12/8 | `Art/UpperProjection/MarketThoughtChat.cs` | 체험 전 설문 없앰 (사용자 결정): `surveyEnabled` 스위치(기본 꺼짐). 꺼져 있으면 입력 창 없이 바로 시작하고, 답 자리에 화면 속 물건(과자 1+1 · 어릴 때 갖고 놀던 블록 · 고양이 캔맥주 · 별 보기)이 들어감. 원래 설문 코드는 그대로 | 인스펙터에서 `surveyEnabled` 켜기 |
+| 12/8 | `Art/UpperProjection/MarketLettering.cs` | 문구 두 곳: "세일하네?" → "행사하네?", "맥주 사면 ○○ 보냉백" → "고양이 보냉백" (flow.json 문구와 맞춤) | 두 줄 되돌리기 |

@@ -11,6 +11,10 @@
 - 예외: Blender 원본(.blend), 렌더, 영상 원본·중간 파일은 저장소 루트의 `Art/`에 둔다 (Unity가 .blend를 임포트하지 않도록 `Assets/` 밖). 규칙은 `blender-safe-ops`, `shot-pipeline`, `video-finish` 스킬.
 - `Library/`, `Temp/`, `Logs/`는 건드리지 않는다. `.meta`는 직접 지우지 않는다 (훅이 막는다).
 
+## 팀원과 나눠 쓰는 파일 (12/8)
+- 위 화면 미디어아트(`Assets/_Project/Art/UpperProjection/`, `Scenes/UpperProjection.unity`, `Scenes/FlowFinal.unity`)는 **팀원 담당**. 꼭 필요할 때만 몇 줄 고치고 `Docs/COLLAB.md`의 "상대 파일을 고친 기록"에 적는다. 통째로 바꾸거나 지우지 않는다.
+- 담당이 아닌 씬 · 프리팹은 저장하지 않는다. 작업 전 pull, 작게 커밋해 자주 push (push는 사용자가 말할 때). 자세한 것은 `Docs/COLLAB.md`.
+
 ## Unity 작업 방식
 - **Unity CLI + Pipeline 패키지(`com.unity.pipeline`)로 한다** (11/26부터, unityMCP 대신). 명령은 `unity command <그룹> <이름>`, 다른 Unity 프로젝트가 같이 열려 있을 수 있으니 항상 `--project-path D:/Projects/ADHD/ADHD`.
   - 시작: `unity status --until-ready` (안 붙으면 Unity 창을 한 번 클릭해 패키지를 읽게 함), `unity command editor set_auto_tick --enabled true`

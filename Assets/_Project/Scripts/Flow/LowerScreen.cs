@@ -74,6 +74,15 @@ namespace ADHD.Flow
         [Tooltip("개발용 키: F5 방식 바꾸기 (흑백 톤 → 픽셀화 → 끔), F10 생각 중 어둡게, F6 시험 영상 반복, F12 컷 이음새 겹치기.\n흑백 톤일 때: F1·F2 대비, F3·F4 밝기, F7·F8 알갱이, F9 톤 단계, F11 선 굵기.\n픽셀화일 때: F1·F2 칸 수, F3·F4 밝기 단계, F7·F8 색 단계, F11 윤곽선")]
         [SerializeField] bool lookKeys = true;
 
+        [Header("시연 (영상이 다 나오기 전)")]
+        [Tooltip("영상(Art/Video/play/{컷}.mp4)이 없어 콘티 그림으로 대신하는 컷에 오른쪽 위 작은 표시를 띄운다")]
+        [SerializeField] bool markPhotoCuts = true;
+        [SerializeField] string photoMark = "콘티 · 영상 제작 중";
+        [Tooltip("콘티 그림 컷만 이 배속으로 (영상 컷은 그대로). 2 = 절반 시간")]
+        [Range(0.5f, 4f)] [SerializeField] float photoSpeed = 1f;
+        [Tooltip("N 또는 PageDown: 지금 컷 하나만 넘기기 (영상은 마지막 프레임으로, 콘티는 끝 그림으로). ← → · 스페이스는 위 화면 단계 이동(OriginalMediaArtFlow)")]
+        [SerializeField] bool nextCutKey = true;
+
         [Header("개발용")]
         [SerializeField] bool showCutLabel = true;
         [Tooltip("시험: 컷 그림 대신 이 영상을 계속 반복해서 보여 준다 (저장소 기준 경로). F6으로 켜고 끔")]
@@ -160,7 +169,17 @@ namespace ADHD.Flow
             BuildSubtitle();
             label = UiKit.Label("CutLabel", UiKit.Rect("CutLabelBox", frame, new Vector2(0.01f, 0.01f), new Vector2(0.6f, 0.07f)),
                                 22, TextAnchor.LowerLeft, new Color(1, 1, 1, 0.6f));
+            photoBadge = UiKit.Label("PhotoMark", UiKit.Rect("PhotoMarkBox", frame, new Vector2(0.6f, 0.93f), new Vector2(0.99f, 0.99f)),
+                                     22, TextAnchor.UpperRight, new Color(1, 1, 1, 0.55f));
+            photoBadge.text = "";
+            var badgeEdge = photoBadge.gameObject.AddComponent<Outline>();      // 흰 그림 위에서도 읽히게
+            badgeEdge.effectColor = new Color(0, 0, 0, 0.85f); badgeEdge.effectDistance = new Vector2(1.5f, -1.5f);
         }
+
+        Text photoBadge;
+        /// 영상이 있는 컷인지 (Art/Video/play/{컷}.mp4). 실행 중에 넣어도 다음에 그 컷이 나올 때 바로 쓴다
+        public static bool HasVideo(string cutId) => File.Exists(VideoPath(cutId));
+        void SetPhotoMark(bool on) { if (photoBadge != null) photoBadge.text = on && markPhotoCuts ? photoMark : ""; }
 
         /// 대사 자막: 아래쪽 가운데, 말하는 사람은 작게 · 대사는 크게, 글 길이에 맞는 어두운 바탕. 후처리가 걸리지 않는 보통 UI (착지 문장은 위쪽이라 안 겹침)
         void BuildSubtitle()
@@ -313,7 +332,7 @@ namespace ADHD.Flow
         {
             StopLineWaits();
             if (lines == null || lines[cutId] is not JArray list) return;
-            float dur = CutSeconds(cutId);
+            float dur = CutSeconds(cutId) / (HasVideo(cutId) ? 1f : Mathf.Max(0.1f, photoSpeed));   // 콘티 컷 배속에 맞춤
             foreach (var l in list.OfType<JObject>()) lineWaits.Add(StartCoroutine(LineAt(l, dur)));
         }
 
@@ -383,6 +402,8 @@ namespace ADHD.Flow
             }
             UpdateCall();
             UpdateLook();
+            var kb = Keyboard.current;
+            if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
         }
 
         void UpdateLook()
@@ -485,6 +506,7 @@ namespace ADHD.Flow
         /// 컷의 끝 프레임에서 멈춘 화면 (허브, 꼬리 생각 고르기)
         public void Hold(string cutId)
         {
+            SetPhotoMark(!HasVideo(cutId));
             restingOnEndFrame = true;
             SetCall(false);
             if (loopShown) { SetLabel(cutId, "멈춤"); return; }
@@ -529,6 +551,8 @@ namespace ADHD.Flow
                 if (played) yield break;
             }
             videoCut = null;
+            SetPhotoMark(true);
+            dur /= Mathf.Max(0.1f, photoSpeed);
             KeepScreen();
             imgStart.texture = ContiLibrary.Frame(cutId, false);
             imgEnd.texture = ContiLibrary.Frame(cutId, true);
@@ -602,6 +626,7 @@ namespace ADHD.Flow
             SetCall(cutId == callCut);
             ReleaseScreen();
             videoCut = cutId;
+            SetPhotoMark(false);
             SetLabel(cutId, "영상 · " + (info.title != "" ? info.title : info.note));
             SkipRequested = StopRequested = false;
             bool skipped = false;
@@ -659,7 +684,7 @@ namespace ADHD.Flow
         public IEnumerator Diary(string[] lines, float lineSeconds, string question = null)
         {
             labelText = "일기장 (자리 표시)"; label.text = showCutLabel ? labelText : "";
-            ClearSubtitle(); SetCall(false);
+            ClearSubtitle(); SetCall(false); SetPhotoMark(false);
             diaryText.text = ""; diaryQuestion.text = question ?? "";
             var qc = diaryQuestion.color; qc.a = 0; diaryQuestion.color = qc;
             for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, lineSeconds * 0.6f)) { diary.alpha = t; yield return null; }
@@ -684,6 +709,7 @@ namespace ADHD.Flow
 
         public void Clear()
         {
+            SetPhotoMark(false);
             diary.alpha = 0;
             shownCut = null;
             if (memoryCue) memoryCue.enabled = false;

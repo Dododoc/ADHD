@@ -269,8 +269,8 @@ def _plan(a, b):
                 x, y, d = ai[pt[5:]]["xyz"]; w = ca @ Vector((x, y, -d))
             else:
                 w = Vector(pt)
-            q = (w - a["loc"]).to_track_quat("-Z", "Y"); seq.append((q, max(0.7, _angle(qp, q) / 60.0), 0.7)); qp = q
-        seq.append((qb, max(0.7, _angle(qp, qb) / 60.0), 0.0))
+            q = (w - a["loc"]).to_track_quat("-Z", "Y"); seq.append((q, max(0.55, _angle(qp, q) / 70.0), 0.9 if len(seq) % 2 == 0 else 0.6)); qp = q
+        seq.append((qb, max(0.6, _angle(qp, qb) / 70.0), 0.0))
         order = ["turn"]; dur["turn"] = sum(m + s for _, m, s in seq)
     face = None
     if walk and b.get("face_path") and not (both and not w_first):   # 돌아서 걸어갈 때: 먼저 제자리에서 가는 쪽으로 돌아섬
@@ -332,6 +332,31 @@ def _lerp(x, y, e):
     return [p + (q - p) * e for p, q in zip(x, y)]
 
 
+def _yp(q):
+    f = q @ Vector((0, 0, -1)); return math.atan2(-f.x, f.y), math.asin(max(-1.0, min(1.0, f.z)))
+
+
+def _qturn(q0, q1, u):
+    """고개 돌리기: 좌우(yaw) · 위아래(pitch)를 따로 잇고 수평은 지킴 (12/8 밤, 사용자: 원을 그리듯 돌지 말고 사람 시선처럼).
+    두 방향 사이를 quaternion으로 바로 이으면 고개가 기울며(roll) 비스듬한 호를 그림. 위아래는 조금 먼저 움직임 (폰에서 눈을 들고 → 돌아봄)."""
+    y0, p0 = _yp(q0); y1, p1 = _yp(q1)
+    dy = (y1 - y0 + math.pi) % (2 * math.pi) - math.pi
+    up = min(1.0, u * 1.25) if abs(p1 - p0) > 1e-4 else u
+    up = up * up * (3 - 2 * up) if 0 < up < 1 else up
+    y = y0 + dy * u; pt = p0 + (p1 - p0) * up
+    d = Vector((-math.sin(y) * math.cos(pt), math.cos(y) * math.cos(pt), math.sin(pt)))
+    # 시작 · 끝 자세에 원래 있던 기울기는 그대로 이어서 이음새가 정확히 맞게
+    r0 = (q0 @ Vector((0, 0, -1))).to_track_quat("-Z", "Y").inverted() @ q0
+    r1 = (q1 @ Vector((0, 0, -1))).to_track_quat("-Z", "Y").inverted() @ q1
+    return d.to_track_quat("-Z", "Y") @ r0.slerp(r1, max(0.0, min(1.0, u)))
+
+
+def _qturn3(q0, qm, q1, e):
+    if qm is None:
+        return _qturn(q0, q1, e)
+    return _qturn(q0, qm, min(1.0, e * 2)) if e < 0.5 else _qturn(qm, q1, (e - 0.5) * 2)
+
+
 def _slerp3(q0, qm, q1, e):
     """q0 → (qm) → q1."""
     if qm is None:
@@ -342,6 +367,45 @@ def _slerp3(q0, qm, q1, e):
 def _bez(p0, p1, p2, p3, k):
     m = 1 - k
     return [m * m * m * a + 3 * m * m * k * b + 3 * m * k * k * c + k * k * k * d for a, b, c, d in zip(p0, p1, p2, p3)]
+
+
+def _rq(r):
+    return Euler([math.radians(v) for v in r], "XYZ").to_quaternion()
+
+
+def _rd(q):
+    e = q.to_euler("XYZ"); return [math.degrees(e.x), math.degrees(e.y), math.degrees(e.z)]
+
+
+def _held_pose(loc, quat, mw, prop):
+    """월드 행렬 mw(진열품 · 카트 속 물건)와 똑같이 보이려면 손에 든 물건(HELD_<prop>)을 카메라 기준 어디에 어떤 방향으로 둬야 하나.
+    (12/8 밤, 사용자: 고기 · 라면을 집거나 넣을 때 모양이 바뀜 → 바꿔치는 순간 같은 자리 · 같은 방향)"""
+    h = bpy.data.objects.get("HELD_" + prop)
+    if not h or not h.children:
+        return None
+    me = mw @ h.children[0].matrix_local.inverted()
+    lm = (Matrix.Translation(loc) @ quat.to_matrix().to_4x4()).inverted() @ me
+    tr = lm.to_translation()
+    return [tr.x, tr.y, -tr.z], lm.to_3x3().normalized().to_quaternion(), me.to_translation()
+
+
+def _shelf_obj(it):
+    sw = it.get("swap") or []
+    return bpy.data.objects.get(sw[0].rstrip("$")) if sw else None
+
+
+def _cart_slot(it, show, cart):
+    """카트에 넣는 물건이 놓일 카트 속 물체(끝 프레임 show의 PROP_cartvar 중 같은 모델)의 지금 월드 행렬."""
+    h = bpy.data.objects.get("HELD_" + it["prop"]); co = bpy.data.objects.get("PROP_cart")
+    if not h or not h.children or not co or cart is None:
+        return None
+    data = h.children[0].data
+    for o in bpy.data.objects:
+        if o.name.startswith("PROP_cartvar") and o.data is data and _hit(o.name, show):
+            rel = co.matrix_world.inverted() @ o.matrix_world
+            mc = Matrix.Translation((cart[0].x, cart[0].y, co.location.z)) @ Matrix.Rotation(cart[1], 4, "Z")
+            return mc @ rel
+    return None
 
 
 def _to_local(loc, quat, w):
@@ -367,37 +431,45 @@ def mix(a, b, t, sec, phase):
         loc = a["loc"].lerp(b["loc"], _u(t, hs, he))
     # --- 고개
     if P["both"] and not P["w_first"]:          # 고개 먼저 돌리고 걸어감
-        ts, te = W["turn"]; quat = qa.slerp(qb, _u(t, ts, te))
+        ts, te = W["turn"]; quat = _qturn(qa, qb, _u(t, ts, te))
         if P["walk"] and b["face_path"] and t > W["walk"][0]:
-            qp = _qwalk(b, loc, gz); quat = qb.slerp(qp, _u(ep, 0.0, 0.25) * (1 - _u(ep, 0.75, 1.0)))
+            qp = _qwalk(b, loc, gz); quat = _qturn(qb, qp, _u(ep, 0.0, 0.25) * (1 - _u(ep, 0.75, 1.0)))
     elif P["both"]:                              # 걸어간 뒤 고개를 돌림
         ws, we = W["walk"]; ts, te = W["turn"]; h0 = P["h0"]
         if t < ts:
             if b["face_path"]:
-                quat = qa.slerp(_qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
-                if qm is not None: quat = quat.slerp(qm, _u(ep, 0.75, 1.0))
+                quat = _qturn(qa, _qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
+                if qm is not None: quat = _qturn(quat, qm, _u(ep, 0.75, 1.0))
             else:
-                quat = qa.slerp(h0, _u(t, ws, we))
+                quat = _qturn(qa, h0, _u(t, ws, we))
         else:
-            quat = h0.slerp(qb, _u(t, ts, te))
+            quat = _qturn(h0, qb, _u(t, ts, te))
     elif P["walk"]:                              # 걸으며 고개도 돌림
         ws, we = W["walk"]
         if b["face_path"]:
-            quat = qa.slerp(_qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
-            quat = quat.slerp(qb, _u(ep, 0.75, 1.0))
+            quat = _qturn(qa, _qwalk(b, loc, gz), _u(ep, 0.0, 0.25))
+            qend = qb; g0 = 0.75
+            if P["picks"] and "pick" in W and W["pick"][0] >= W["walk"][1] - 0.01:
+                g0 = 0.5   # 다가가는 동안 일찍 물건을 찾아 봄 (끝에 급히 내려다보지 않게, 12/8 밤)
+                # 걸어가서 집는 컷: 다가가는 끝에는 집을 물건을 보고, 집는 동안 끝 방향(든 물건)으로 (12/8 오후: 가슴 쪽을 먼저 내려다봤다가 다시 올려다봤음)
+                fp0 = Vector(P["picks"][0]["from"]); qe = (fp0 - b["loc"]).to_track_quat("-Z", "Y")
+                qend = _qturn(qe, qb, _u(t, *W["pick"]))
+            quat = _qturn(quat, qend, _u(ep, g0, 1.0))
         else:
-            quat = _slerp3(qa, qm, qb, _u(t, ws, we))
+            quat = _qturn3(qa, qm, qb, _u(t, ws, we))
     elif P["seq"]:
         tt = W["turn"][0]; quat = qa; qp = qa
         for q, m, s in P["seq"]:
             if t < tt + m:
-                quat = qp.slerp(q, _u(t, tt, tt + m)); break
+                # 눈이 먼저 가듯 빠르게 가서 살짝 지나쳤다가 자리 잡음 (12/8 밤, 사용자: M1-2 고개가 딱딱함)
+                f = _u(t, tt, tt + m * 0.8) + 0.06 * math.sin(math.pi * min(1.0, max(0.0, (t - tt - 0.45 * m) / (0.55 * m))))
+                quat = _qturn(qp, q, f); break
             quat = q; qp = q; tt += m + s
             if t < tt: break
     else:
-        hs, he = W["turn"]; quat = _slerp3(qa, qm, qb, _u(t, hs, he))
+        hs, he = W["turn"]; quat = _qturn3(qa, qm, qb, _u(t, hs, he))
     if P["face"] is not None and t < W["face"][1]:
-        quat = q0.slerp(P["face"], _u(t, W["face"][0], W["face"][1]))
+        quat = _qturn(q0, P["face"], _u(t, W["face"][0], W["face"][1]))
     # --- 카트
     same = a["cart"] and b["cart"] and (a["cart"][0] - b["cart"][0]).length < 0.01 and abs(a["cart"][1] - b["cart"][1]) < 0.01
     def _wrap(x): return (x + math.pi) % (2 * math.pi) - math.pi
@@ -424,7 +496,7 @@ def mix(a, b, t, sec, phase):
         h = math.atan2(-tan.x, tan.y)
         if abs(_wrap(h - mid)) > math.pi / 2: h += math.pi   # 뒷걸음질: 카트는 앞을 그대로 봄
         h = h + _wrap(ra - h) * (1 - _u(ep, 0.0, 0.2))
-        h = h + _wrap(rb - h) * _u(ep, 0.8, 1.0)
+        h = h + _wrap(rb - h) * _u(ep, 0.7, 1.0)   # 도착 직전 카트를 끝 방향으로 돌리는 것을 길게 (0.8→0.7, 12/8 밤, 사용자: K1-1 카트가 너무 가벼워 보임)
         off = _rot(la.lerp(lb, ep), h)
         cart = (Vector((p.x + off.x, p.y + off.y, 0)), h)
     elif a["cart"] and b["cart"]:
@@ -446,6 +518,10 @@ def mix(a, b, t, sec, phase):
         yaw = math.radians(1.2) * math.sin(2 * math.pi * 0.31 * t + 0.7) * v
         pit = math.radians(0.6) * math.sin(2 * math.pi * 0.53 * t) * v
         quat = Quaternion((0, 0, 1), yaw) @ quat @ Quaternion((1, 0, 0), pit + nod) @ Quaternion((0, 0, 1), roll)
+    # 서 있을 때도 완전히 멈춘 카메라가 아니게: 숨 쉬는 작은 끄덕임 · 흔들림 (컷 처음 · 끝 0.6초는 0이라 이음새는 그대로, 12/8 밤)
+    env = _u(t, 0.0, 0.6) * (1 - _u(t, sec - 0.6, sec)) * (1 - v)
+    if env > 1e-4:
+        quat = Quaternion((0, 0, 1), math.radians(0.3) * math.sin(2 * math.pi * 0.13 * t + 1.1) * env) @ quat @ Quaternion((1, 0, 0), math.radians(0.35) * math.sin(2 * math.pi * 0.27 * t) * env)
     if picks0 and "pick" in W:
         # 집을 때 몸을 숙이며 시선이 집는 물건으로 내려감 (12/8 오후, 사용자: M1-1 고기를 집을 때 숙이면서 자연스레 아래를 보며 집기)
         ps, pe = W["pick"]; n0 = len(picks0); st0 = (pe - ps) / n0
@@ -460,7 +536,7 @@ def mix(a, b, t, sec, phase):
             dh = dh.normalized() if dh.length > 1e-6 else Vector((0, 0, 0))
             dip = min(0.12, max(0.0, (loc.z - tp.z - 0.4) * 0.2))
             loc = loc + dh * (0.08 * wgt) - Vector((0, 0, dip * wgt))
-            quat = quat.slerp((tp - loc).to_track_quat("-Z", "Y"), 0.7 * wgt)
+            quat = _qturn(quat, (tp - loc).to_track_quat("-Z", "Y"), 0.7 * wgt)
     # --- 손에 든 물건
     picks, puts = P["picks"], P["puts"]
     special = {i["prop"] for i in picks + puts}
@@ -509,11 +585,16 @@ def mix(a, b, t, sec, phase):
             if it in b["carry"] and it.get("to") and t >= W["put"][0]:
                 continue   # 내려놓는 단계에서 그림
             # 선반 · 매대에서 먼저 몸 쪽으로 빼낸 뒤 손 자리로 (12/8 오후, 사용자: 꺼낼 때 물건을 통과하며 나옴)
-            fw = Vector(it["from"]); out = Vector((loc.x - fw.x, loc.y - fw.y, 0))
+            r = it.get("rot", [0, 0, 0]); ob = _shelf_obj(it); hp = _held_pose(loc, quat, ob.matrix_world, it["prop"]) if ob else None
+            if hp:   # 진열품과 같은 자리 · 방향에서 시작
+                src, q0, fw = hp
+            else:
+                fw = Vector(it["from"]); src = _to_local(loc, quat, fw); q0 = _rq([r[0] - 40, r[1], r[2]])
+            out = Vector((loc.x - fw.x, loc.y - fw.y, 0))
             out = out.normalized() * 0.28 if out.length > 1e-6 else Vector((0, 0, 0))
-            src = _to_local(loc, quat, fw); ctl = _to_local(loc, quat, fw + out + Vector((0, 0, 0.06))); dst = it["xyz"]; r = it.get("rot", [0, 0, 0])
+            ctl = _to_local(loc, quat, fw + out + Vector((0, 0, 0.06))); dst = it["xyz"]
             xyz = _bez(src, ctl, ctl, dst, k)
-            items.append({"prop": it["prop"], "xyz": xyz, "rot": _lerp([r[0] - 40, r[1], r[2]], r, k)})
+            items.append({"prop": it["prop"], "xyz": xyz, "rot": _rd(q0.slerp(_rq(r), _u(k, 0.15, 1.0)))})
     if puts:    # 들고 있던 물건을 하나씩 내려놓음: 손 자리에서 놓을 자리(월드)로, 놓으면 사라지고 끝 프레임의 show가 켜짐
         us, ue = W["put"]; n = len(puts); span = ue - us
         for j, it in enumerate(puts):
@@ -526,9 +607,14 @@ def mix(a, b, t, sec, phase):
                 extra_hide += it.get("swap") or []
             k = _u(t, s0, s1)
             # 카트 가장자리 위로 들어 올렸다가 내려놓음 (12/8 오후, 사용자: 라면이 카트를 통과해서 들어감)
-            src = it["xyz"]; dst = _to_local(loc, quat, it["to"]); ctl = _to_local(loc, quat, Vector(it["to"]) + Vector((0, 0, 0.32))); r = it.get("rot", [0, 0, 0])
+            r = it.get("rot", [0, 0, 0]); slot = _cart_slot(it, b["show"], cart); hp = _held_pose(loc, quat, slot, it["prop"]) if slot is not None else None
+            if hp:   # 카트 속 물건(끝 프레임에 켜지는 것)과 같은 자리 · 방향으로 내려놓음
+                dst, q1, tw = hp
+            else:
+                tw = Vector(it["to"]); dst = _to_local(loc, quat, tw); q1 = _rq([r[0] - 30, r[1], r[2]])
+            src = it["xyz"]; ctl = _to_local(loc, quat, tw + Vector((0, 0, 0.32)))
             xyz = _bez(src, ctl, ctl, dst, k)
-            items.append({"prop": it["prop"], "xyz": xyz, "rot": _lerp(r, [r[0] - 30, r[1], r[2]], k)})
+            items.append({"prop": it["prop"], "xyz": xyz, "rot": _rd(_rq(r).slerp(q1, _u(k, 0.0, 0.85)))})
     # --- 이 프레임에서 켜고 끌 물체: 내려놓는 컷은 다 놓은 뒤, 집는 컷은 집기 시작할 때, 나머지는 가운데에서 끝 프레임 값으로
     sw = (W["put"][1] - 0.15) if puts else ((W["pick"][0] + 0.1) if picks else sec / 2)
     side = b if t >= sw else a
