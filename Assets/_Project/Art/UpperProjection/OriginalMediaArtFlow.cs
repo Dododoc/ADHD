@@ -118,6 +118,11 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 
     void StepForward(bool replayChoice)
     {
+        if (replayChoice && gatherWordsAfterLandscape && Phase == "diary")
+        {
+            Restart();
+            return;
+        }
         bool advanced = replayChoice ? art.GoToNextBeat() : art.SkipToNextBeat();
         if (!advanced && playingCuts)
         {
@@ -129,11 +134,19 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     void StepBack()
     {
         StoryPart resume;
-        if (Phase == "ending")
+        if (Phase == "diary" && gatherWordsAfterLandscape)
+            resume = StoryPart.Ending;
+        else if (Phase == "ending")
             resume = StoryPart.CampResult;
         else
         {
-            if (!art.GoToPreviousBeat()) return;
+            if (!art.GoToPreviousBeat())
+            {
+                if (art.CurrentNavigationBeat == UpperProjectionParticles.NavigationBeat.Intro
+                    && TryGetComponent<ExhibitionGazeRouting>(out var exhibition))
+                    exhibition.OpenCalibration();
+                return;
+            }
             var beat = art.CurrentNavigationBeat;
             if (beat != UpperProjectionParticles.NavigationBeat.Camp)
             {

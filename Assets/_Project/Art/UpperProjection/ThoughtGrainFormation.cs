@@ -14,6 +14,8 @@ internal sealed class ThoughtGrainFormation : IDisposable
     Material material;
     int count;
     bool twoScreens;
+    bool spatial;
+    ThoughtFlightSettings flightSettings;
     CommandBuffer commands;
     Vector2 pointer;
     float attention;
@@ -27,18 +29,23 @@ internal sealed class ThoughtGrainFormation : IDisposable
 
     internal static ThoughtGrainFormation Create(ThoughtPlate plate, Vector2[] glyph)
     {
-        var data = Resources.Load<TextAsset>("ThoughtGrains/" + plate);
+        var composition = Resources.Load<TextAsset>("ThoughtGrains/Compositions/" + plate);
+        var data = composition ? composition : Resources.Load<TextAsset>("ThoughtGrains/" + plate);
         var shader = Resources.Load<Shader>("ThoughtGrainFormation");
         if (!shader || !shader.isSupported || !data) return null;
         byte[] bytes = data.bytes;
         if (bytes.Length < 16) return null;
-        int stride = bytes[3] == '2' ? 4 : 3;
-        if ((bytes.Length - 4) % (stride * sizeof(uint)) != 0 ||
-            bytes[0] != 'G' || bytes[1] != 'R' || bytes[2] != 'N' || (bytes[3] != '1' && bytes[3] != '2')) return null;
+        bool spatial = composition != null && bytes[3] == '3';
+        int stride = bytes[3] == '2' || spatial ? 4 : 3;
+        int header = spatial ? 8 : 4;
+        if (bytes.Length < header + stride * sizeof(uint) ||
+            (bytes.Length - header) % (stride * sizeof(uint)) != 0 ||
+            bytes[0] != 'G' || bytes[1] != 'R' || bytes[2] != 'N' || (bytes[3] != '1' && bytes[3] != '2' && !spatial)) return null;
         var result = new ThoughtGrainFormation();
         try
         {
-            result.Prepare(plate, shader, bytes, glyph, stride);
+            result.spatial = spatial;
+            result.Prepare(plate, shader, bytes, glyph, stride, composition != null);
             return result;
         }
         catch (Exception error)
@@ -49,18 +56,20 @@ internal sealed class ThoughtGrainFormation : IDisposable
         }
     }
 
-    void Prepare(ThoughtPlate plate, Shader shader, byte[] bytes, Vector2[] glyph, int stride)
+    void Prepare(ThoughtPlate plate, Shader shader, byte[] bytes, Vector2[] glyph, int stride, bool composition)
     {
-        var words = new uint[(bytes.Length - 4) / sizeof(uint)];
-        Buffer.BlockCopy(bytes, 4, words, 0, words.Length * sizeof(uint));
+        int header = spatial ? 8 : 4;
+        var words = new uint[(bytes.Length - header) / sizeof(uint)];
+        Buffer.BlockCopy(bytes, header, words, 0, words.Length * sizeof(uint));
         grains = new ComputeBuffer(words.Length, sizeof(uint));
         grains.SetData(words);
         if (glyph == null || glyph.Length == 0) glyph = new[] { new Vector2(.5f, .5f) };
         sources = new ComputeBuffer(glyph.Length, 2 * sizeof(float));
         sources.SetData(glyph);
         material = new Material(shader) { hideFlags = HideFlags.DontSave };
-        bool traced = plate == ThoughtPlate.Feline || plate == ThoughtPlate.Ramen;
-        if (traced)
+        bool traced = !composition && (plate == ThoughtPlate.Feline || plate == ThoughtPlate.Ramen);
+        if (composition) material.EnableKeyword("EXHIBITION_COMPOSITION");
+        else if (traced)
         {
             string path = "ThoughtGrains/" + plate;
             var laneHeights = Resources.Load<Texture2D>(path + "Lanes");
@@ -81,7 +90,45 @@ internal sealed class ThoughtGrainFormation : IDisposable
         const int grainsPerRibbon = 384 * 64;
         int lanes = plate == ThoughtPlate.Sale || plate == ThoughtPlate.Bricks || plate == ThoughtPlate.Family ||
             plate == ThoughtPlate.Smoke || plate == ThoughtPlate.Table ? 2 : 3;
-        count = traced ? baseGrains : baseGrains + grainsPerRibbon * lanes;
+        count = traced || composition ? baseGrains : baseGrains + grainsPerRibbon * lanes;
+        if (spatial)
+        {
+            flightSettings = Resources.Load<ThoughtFlightSettings>("ThoughtFlightSettings");
+            var flightAnchor = new Vector4(
+                BitConverter.ToUInt16(bytes,4) / 65535f, BitConverter.ToUInt16(bytes,6) / 65535f, 0, 0);
+            material.SetVector("_ThoughtFlightAnchor",flightAnchor);
+            float paletteExposure = plate switch
+            {
+                ThoughtPlate.Meat => 1.14f,
+                ThoughtPlate.Memo => .72f,
+                ThoughtPlate.Sale => .93f,
+                ThoughtPlate.Phone => .86f,
+                ThoughtPlate.Bricks => 1.06f,
+                ThoughtPlate.Tent => .88f,
+                ThoughtPlate.Family => .78f,
+                ThoughtPlate.Fire => .73f,
+                ThoughtPlate.Smoke => .75f,
+                ThoughtPlate.Calendar => 1.14f,
+                ThoughtPlate.Music => .90f,
+                ThoughtPlate.Table => 1.18f,
+                ThoughtPlate.Solitude => .92f,
+                ThoughtPlate.Feline => 1.56f,
+                ThoughtPlate.Ramen => 1.16f,
+                _ => 1f,
+            };
+            material.SetFloat("_ThoughtGradeGain", paletteExposure);
+            int spacing = ThoughtFlightSettings.TrailSpacing;
+            int samples = ThoughtFlightSettings.TrailSamples;
+            int trailCount = ((baseGrains + spacing - 1) / spacing) * samples;
+            int splinterSpacing = ThoughtFlightSettings.SplinterSpacing;
+            int splinters = ThoughtFlightSettings.SplintersPerGrain;
+            material.SetInt("_ThoughtTrailSpacing",spacing);
+            material.SetInt("_ThoughtTrailSamples",samples);
+            material.SetInt("_ThoughtTrailCount",trailCount);
+            material.SetInt("_ThoughtSplinterSpacing",splinterSpacing);
+            material.SetInt("_ThoughtSplintersPerGrain",splinters);
+            count += trailCount + ((baseGrains + splinterSpacing - 1) / splinterSpacing) * splinters;
+        }
         SetSurface(false);
     }
 
@@ -101,18 +148,33 @@ internal sealed class ThoughtGrainFormation : IDisposable
         if (previous) { previous.Release(); UnityEngine.Object.Destroy(previous); }
     }
 
-    internal void Render(float age, float dt, Vector2 uv, bool inside, float release = 0)
+    internal void Render(float age, float dt, Vector2 uv, bool inside, float release = 0, float flightAge = -1)
     {
         inside &= uv.x >= 0 && uv.x <= 1 && uv.y >= 0 && uv.y <= 1;
         // Let a fading stroke stay where the viewer actually left it.
         if (inside) pointer = uv;
         attention = Mathf.Lerp(attention, inside ? 1 : 0, 1 - Mathf.Exp(-12 * dt));
-        material.SetVector("_Moment", new Vector4(Mathf.Max(0, age), Mathf.Clamp01(release), twoScreens ? 1 : 0, 0));
+        var moment = new Vector4(Mathf.Max(0, age), Mathf.Clamp01(release), twoScreens ? 1 : 0, 0);
+        material.SetVector("_Moment",moment);
+        if (spatial)
+        {
+            Vector4 motion = flightSettings ? flightSettings.Motion : ThoughtFlightSettings.DefaultMotion;
+            float lifetime = flightSettings ? flightSettings.Lifetime : ThoughtFlightSettings.DefaultLifetime;
+            float burst = flightSettings ? flightSettings.Burst : ThoughtFlightSettings.DefaultBurst;
+            float clock = flightAge < 0 ? age : flightAge;
+            material.SetVector("_ThoughtFlight",motion);
+            material.SetVector("_ThoughtRelease", flightSettings ? flightSettings.Release : ThoughtFlightSettings.DefaultRelease);
+            material.SetFloat("_ThoughtLifetime",lifetime);
+            material.SetFloat("_ThoughtBurst",burst);
+            material.SetFloat("_ThoughtFlightAge",clock);
+        }
         material.SetVector("_Pointer", new Vector4(pointer.x, pointer.y, attention, .092f));
         material.SetVectorArray("_Wake", wake.Update(uv, inside, .087f));
         material.SetVectorArray("_Travel", wake.Directions);
         Graphics.ExecuteCommandBuffer(commands);
     }
+
+    internal bool UsesSpatialFlight => spatial;
 
     public void Dispose()
     {
@@ -141,7 +203,10 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
         FitArtwork(new Vector2(ThoughtGrainFormation.Width, ThoughtGrainFormation.Height));
     }
 
+    internal bool UsesSpatialFlight => formation != null && formation.UsesSpatialFlight;
+
     bool falling;
+    float lastFlightAge;
     ProjectionFilmEdge edge;
 
     internal void JoinFilm(ADHD.Flow.LowerScreen film, Camera camera)
@@ -164,7 +229,9 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
         Vector2 uv = new(.5f + point.x / ThoughtGrainFormation.Width, .5f + point.y / ThoughtGrainFormation.Height);
         view.color = new Color(1,1,1,falling ? 1 : 1-release);
         if (edge) edge.strength = falling ? 1-Mathf.SmoothStep(0,1,Mathf.Clamp01(release*3)) : 1;
-        formation.Render(age, dt, uv, onImage, release);
+        // Preserve the spatial pose as the existing downward handoff takes over.
+        if (!falling) lastFlightAge = age;
+        formation.Render(age, dt, uv, onImage, release, lastFlightAge);
     }
 
     protected override void Release()

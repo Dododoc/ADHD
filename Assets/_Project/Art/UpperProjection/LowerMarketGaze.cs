@@ -65,9 +65,16 @@ namespace ADHD.Flow
             uv=default;
             if (!frame || Mouse.current==null || !Application.isFocused) return false;
             if (!frameCanvas) frameCanvas=frame.GetComponentInParent<Canvas>().rootCanvas;
-            if (Mouse.current.displayIndex.ReadValue()!=frameCanvas.targetDisplay) return false;
+            return Mouse.current.displayIndex.ReadValue()==frameCanvas.targetDisplay
+                && TryScreenPointInFrame(Mouse.current.position.ReadValue(),out uv);
+        }
+
+        internal bool TryScreenPointInFrame(Vector2 pixel,out Vector2 uv)
+        {
+            uv=default;
+            if (!frame) return false;
+            if (!frameCanvas) frameCanvas=frame.GetComponentInParent<Canvas>().rootCanvas;
             var camera=frameCanvas.renderMode==RenderMode.ScreenSpaceOverlay ? null : frameCanvas.worldCamera;
-            Vector2 pixel=Mouse.current.position.ReadValue();
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(frame,pixel,camera,out var local)) return false;
             var bounds=frame.rect;
             if (!bounds.Contains(local)) return false;

@@ -172,6 +172,7 @@ GameObject:
   - component: {fileID: 990954815}
   - component: {fileID: 990954814}
   - component: {fileID: 990954818}
+  - component: {fileID: 990954819}
   m_Layer: 0
   m_Name: Flow
   m_TagString: Untagged
@@ -267,6 +268,19 @@ MonoBehaviour:
   rig: {fileID: 545921184}
   speed: 1
   endHoldSeconds: 6
+--- !u!114 &990954819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 990954813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef7440dfb4a14a788a62d06d3c6b8d8c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ExhibitionGazeRouting
+  lower: {fileID: 1162668385}
 --- !u!1 &1162668384
 GameObject:
   m_ObjectHideFlags: 0

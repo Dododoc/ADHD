@@ -10,7 +10,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             ColorMask RGBA
             HLSLPROGRAM
             #pragma target 4.5
-            #pragma multi_compile_local __ TRACED_THOUGHT
+            #pragma multi_compile_local __ TRACED_THOUGHT EXHIBITION_COMPOSITION
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
@@ -197,6 +197,80 @@ Shader "UpperProjection/ThoughtGrainFormation"
             #include "ThoughtSoftFeline.hlsl"
             #include "ThoughtSoftRamen.hlsl"
             #endif
+            #if defined(EXHIBITION_COMPOSITION)
+            float _ThoughtGradeGain;
+            #include "ThoughtParticleFlight.hlsl"
+// Packed motion vectors use screen UV units. Rotation is solved in the oblique
+// plane of the wheel or record so its silhouette stays attached to the chassis.
+// Joint animation happens in camera-space XYZ before the common fly-through.
+float2 poseSolid(uint rig, float t, float3 seed, float2 home, inout float depth, out float ink)
+{
+    uint role=rig&255u;
+    float2 joint=(float2((rig>>8)&4095u,(rig>>20)&4095u)-2048)/2047;
+    float3 p=float3((home-.5)*aspect*depth/1.96,depth);
+    float act=smoothstep(3.0,5.22,t);
+    ink=1;
+    if (role==150u) ink=1.17;
+    if (role==149u || role==150u)
+    {
+        float sway=sin(3.14159*act);
+        p+=joint.x*float3(-.72*act,1.12*(act-1),-.15*act);
+        if (role==150u) p.x+=.075*sway*sin(5*joint.x)*(1-joint.x);
+    }
+    else if (role>=151u && role<=154u)
+    {
+        float turn=smoothstep(3.10,5.06,t);
+        if (role==151u || role==152u)
+        {
+            float lengthBelow=max(0,joint.x)*2.40;
+            float angle=turn*(2.97+.42*sin(3.14159*turn)*joint.x+.09*joint.y);
+            p.y+=lengthBelow*(1-cos(angle));
+            p.z-=lengthBelow*sin(angle);
+            if (role==152u)
+            {
+                // Date ink lifts from the curling leaf on individual trajectories.
+                float k=smoothstep(3.86+.46*seed.z,5.64+.35*seed.y,t);
+                p+=k*float3(.19+.57*seed.x,.14+.78*seed.y,-.18-.61*seed.z);
+                ink=1-smoothstep(.44,1,k);
+            }
+        }
+        else ink=smoothstep(.06,.64,turn);
+    }
+    depth=p.z;
+    return flightProjection(p);
+}
+
+float2 actOnGrain(float2 home, uint rig, float t)
+{
+    uint role=rig&255u;
+    float2 v=(float2((rig>>8)&4095u,(rig>>20)&4095u)-2048)/8192;
+    float act=smoothstep(2.95,5.17,t);
+    float reach=sin(act*3.141593);
+    float2 p=home;
+    if (role==146u) p+=act*float2(.067,.014);
+    if (_Plate==4) p.x+=.20*(act-.48);
+    if (role==133u || role==137u || role==139u || role==141u)
+    {
+        float flatten=role==133u ? .63 : (role==137u ? 3.3 : 1);
+        float angle=role==133u ? -7.35*act : (role==137u ? -6.28*act :
+                    (role==139u ? .52*reach : -.36*reach));
+        float s,c;
+        sincos(angle,s,c);
+        p+=float2(v.x*(c-1)-v.y*flatten*s/aspect.x,
+                  v.y*(c-1)+v.x*aspect.x*s/flatten);
+    }
+    else if(role==134u) p+=v*(act-1); // lift from the soup up to the sampled position
+    else if(role==135u) p+=v*act+reach*.009*float2(sin(9*act),cos(9*act));
+    else if(role==136u) p+=v*sin(18*act)*reach;
+    else if(role==138u) p+=v*reach;
+    else if(role==140u) p+=v*float2(sin(29*act)*reach,reach);
+    else if(role==142u) p+=v*float2(sin(4.4*act+home.y*8)*act,act);
+    else if(role==143u || role==144u) p+=v*reach;
+    else if(role==145u) p+=v*act;
+    return p;
+}
+
+            #endif
             float2 perturb(float2 uv, float3 seed)
             {
                 float2 delta=(uv-_Pointer.xy)*aspect;
@@ -219,13 +293,38 @@ Shader "UpperProjection/ThoughtGrainFormation"
 
             Dot vert(uint corner : SV_VertexID, uint id : SV_InstanceID)
             {
+                float lag = 0;
+                bool trail = false;
+                #if defined(EXHIBITION_COMPOSITION)
+                uint splinterStart = (uint)(_BaseGrains+_ThoughtTrailCount);
+                bool splinter = id >= splinterStart;
+                trail = id >= (uint)_BaseGrains && !splinter;
+                float splinterSeed = 0;
+                if (trail)
+                {
+                    uint extra = id - (uint)_BaseGrains;
+                    uint group = extra / (uint)_ThoughtTrailSamples;
+                    uint pick = mixBits(group+491u) % (uint)_ThoughtTrailSpacing;
+                    id = min(group*(uint)_ThoughtTrailSpacing + pick,(uint)(_BaseGrains-1));
+                    float stamp = (float)(extra % (uint)_ThoughtTrailSamples);
+                    lag = _ThoughtFlight.w*(stamp+.46+.34*random01(mixBits(group)))/(float)_ThoughtTrailSamples;
+                }
+                else if (splinter)
+                {
+                    uint extra = id-splinterStart;
+                    uint group = extra/(uint)_ThoughtSplintersPerGrain;
+                    uint pick = mixBits(group+193u) % (uint)_ThoughtSplinterSpacing;
+                    id = min(group*(uint)_ThoughtSplinterSpacing + pick,(uint)(_BaseGrains-1));
+                    splinterSeed = random01(mixBits(extra+727u));
+                }
+                #endif
                 uint bits=mixBits(id+17u);
                 float3 seed=float3(random01(bits),random01(mixBits(bits+71u)),random01(mixBits(bits+131u)));
                 float t=_Moment.x;
                 float2 home,offset=0;
-                float light=1, pointerWeight=1;
+                float light=1, pointerWeight=1, flightVisibility=1, flightSize=1;
                 float4 colour,mask=0;
-                #if !defined(TRACED_THOUGHT)
+                #if !defined(TRACED_THOUGHT) && !defined(EXHIBITION_COMPOSITION)
                 if(id>=(uint)_BaseGrains){
                     incomingFibre(id-(uint)_BaseGrains,seed,t,home,colour,light);
                     if(light<.001){
@@ -242,7 +341,75 @@ Shader "UpperProjection/ThoughtGrainFormation"
                     uint rig=0u;
                     if(_GrainStride==4)rig=_Grains[word+3];
                     uint role=rig&255u;
-                    #if defined(TRACED_THOUGHT)
+                    #if defined(EXHIBITION_COMPOSITION)
+                    if (_ThoughtFlight.x > 0)
+                    {
+                        float depthSpan = (rig & 128u) != 0u ? 48.0 : 22.0;
+                        float depth = 4 + depthSpan*((_Grains[word+2] >> 8) & 65535u)/65535.0;
+                        float separated, visible;
+                        float stampTime = _ThoughtFlightAge-lag;
+                        float travel = flightTravel(stampTime);
+                        float solidInk=1;
+                        bool solid=role>=149u && role<=154u;
+                        float2 posed=solid ? poseSolid(rig,stampTime,seed,home,depth,solidInk) : home;
+                        light*=solidInk;
+                        float released = releasedTravel(depth,mask.w,seed.z,travel);
+                        if (splinter && released <= 0)
+                        {
+                            Dot hidden = (Dot)0;
+                            hidden.pos = float4(3,3,0,1);
+                            return hidden;
+                        }
+                        if (role >= 129u && role <= 145u) light /= max(.5,_ThoughtGradeGain);
+
+                        if (_Plate == 14 && (role == 129u || role == 130u))
+                        {
+                            float weight = ((rig >> 8) & 255u)/255.0;
+                            float beat = 6.283185*smoothstep(2.1,4.62,stampTime);
+                            if (role == 129u)
+                                posed += weight*(.5+.5*cos(beat))*float2(-.015,-.034);
+                            else
+                                posed += weight*pow(saturate(.5-.5*cos(beat-.48)),3)*float2(.022,.005);
+                        }
+                        else if (role >= 132u && !solid)
+                            posed=actOnGrain(home,rig,stampTime);
+                        float3 position=flyGrain(posed,depth,seed,travel,released,separated,visible);
+                        // A slight change of viewing angle reveals the two sides of relief props.
+                        float shellOrigin=mask.x*48;
+                        if ((rig & 128u) != 0u && shellOrigin>.1)
+                            position.x+=(depth-shellOrigin)*.21*sin(.47*travel)*smoothstep(0,1.5,travel);
+                        if (trail)
+                        {
+                            // Only a sparse set of released grains leaves individual snapshots.
+                            // Each snapshot is evaluated on that grain's path at an older time.
+                            float onset = smoothstep(.016,.085,separated);
+                            float fading = 1-smoothstep(0,_ThoughtFlight.w,lag);
+                            visible *= onset*fading*.72;
+                        }
+                        else if (splinter)
+                        {
+                            // Each short-lived fragment inherits its original dot's colour and breakup time.
+                            float lifetime = _ThoughtLifetime*lerp(.66,1.10,splinterSeed);
+                            float pulse = smoothstep(.02,.32,separated)
+                                * (1-smoothstep(.26*lifetime,lifetime,separated));
+                            float angle = splinterSeed*tau;
+                            float2 direction = float2(cos(angle),sin(angle));
+                            float fling = _ThoughtBurst*(1-exp(-.85*separated))*lerp(.33,.79,seed.y);
+                            position.xy += fling*direction;
+                            position.z += .12*fling*(splinterSeed-.5);
+                            visible = pulse*lerp(.46,.86,seed.x)*smoothstep(.43,.97,position.z);
+                        }
+                        if (visible < .013)
+                        {
+                            Dot hidden = (Dot)0;
+                            hidden.pos = float4(3,3,0,1);
+                            return hidden;
+                        }
+                        offset = flightProjection(position)-home;
+                        flightVisibility = visible;
+                        flightSize = clamp(pow(depth/max(.61,position.z),.24),.84,1.65);
+                    }
+                    #elif defined(TRACED_THOUGHT)
                     if (role>=128u && role<=143u) softCurrent(home,rig,seed,t,offset,light);
                     else if (_Plate==14) softFeline(home,rig,mask,seed,t,offset,light);
                     else softRamen(home,rig,mask,seed,t,offset,light);
@@ -267,7 +434,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 uv+=perturb(uv,seed)*smoothstep(.12,.83,f)*pointerWeight;
                 float exit=smoothstep(0,1,_Moment.y);
                 uv+=exit*exit*float2((seed.y-.5)*.028,.022+.025*seed.z);
-                float reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-exit);
+                float reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-exit)*flightVisibility;
                 if (_Moment.z>.5)
                 {
                     // Let the lowest particles leave first. The same coordinates continue
@@ -277,13 +444,15 @@ Shader "UpperProjection/ThoughtGrainFormation"
                     float swing=sin(fall*3.14159);
                     uv.x+=swing*(.033*sin(8*uv.y+seed.x*4)+.017*(seed.z-.5));
                     uv.y-=fall*fall*(1.22+.27*seed.y);
-                    reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-smoothstep(.70,.99,fall));
+                    reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-smoothstep(.70,.99,fall))*flightVisibility;
                 }
                 float2 quad=float2(corner==1 || corner==2 || corner==4 ? 1 : -1,
                                     corner==2 || corner==4 || corner==5 ? 1 : -1);
                 float radius=lerp(.91,2.45,colour.w)*(.92+.12*mask.w);
                 #if defined(TRACED_THOUGHT)
                 radius *= 2.15;
+                #elif defined(EXHIBITION_COMPOSITION)
+                radius = lerp(.79,2.46,colour.w)*flightSize*(splinter ? .67 : (trail ? .67 : .88));
                 #endif
                 uv+=quad*radius/size;
                 if (_Moment.z>.5) uv.y=.5+.5*uv.y;
@@ -297,6 +466,22 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 return o;
             }
 
+            #if defined(EXHIBITION_COMPOSITION)
+            float3 gradeThought(float3 colour)
+            {
+                const float3 luma = float3(.2126,.7152,.0722);
+                float luminance = dot(colour,luma);
+                float exposed = luminance*_ThoughtGradeGain;
+                // Soft highlight shoulder preserves contrast in the brighter reference plates.
+                const float knee = .73;
+                const float shoulder = .23;
+                float mapped = min(exposed,knee) + shoulder*(1-exp(-max(0,exposed-knee)/shoulder));
+                float3 warm = lerp(float3(1,.85,.70),float3(1,.91,.80),smoothstep(.32,.88,exposed));
+                float3 chroma = lerp(colour/max(luminance,.001),warm/dot(warm,luma),.76);
+                return saturate(mapped*chroma);
+            }
+            #endif
+
             float4 frag(Dot i) : SV_Target
             {
                 float r=length(i.disk);
@@ -308,6 +493,10 @@ Shader "UpperProjection/ThoughtGrainFormation"
                 #else
                 float coverage=1-smoothstep(.43,1,r);
                 float3 c=i.ink*coverage;
+                #endif
+                #if defined(EXHIBITION_COMPOSITION)
+                    // The prior composition format can still render without a grade.
+                    if (_ThoughtGradeGain > 0) c=gradeThought(c);
                 #endif
                 #ifndef UNITY_COLORSPACE_GAMMA
                     c=GammaToLinearSpace(c);

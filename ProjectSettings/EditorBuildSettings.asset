@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/ExhibitionCalibration.unity
+    guid: 9864e63e068557b3aa7bb6a9ffa5e27b
+  - enabled: 1
+    path: Assets/_Project/Scenes/FlowFinal.unity
+    guid: 05bd7650fb6a46459ca2c6fa82d47219
+  - enabled: 1
     path: Assets/_Project/Scenes/FlowPrototype.unity
     guid: 3d06e4982e32c88428e755cf3e967b02
   m_configObjects:

@@ -54,6 +54,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private bool interrupted, waitForMovement;
     private Vector2 cursor = new(-1,-1), previousFocus, externalViewport;
     private bool externalValid, useMouse;
+    internal bool SuppressMouseForGaze { get; set; }
     private float tailsOpened, outgoingOpened;
     private string personalThought;
     private Material upperScene, tailMaterial;
@@ -139,14 +140,21 @@ internal sealed partial class CampChapter : MonoBehaviour
         externalValid = valid;
     }
 
-    internal bool SkipToNextBeat(bool replayChoice = false)
+    internal bool SkipToNextBeat(bool replayChoice = false, bool chooseNew = false)
     {
         float now = Time.unscaledTime;
         switch (phase)
         {
             case Phase.Looking:
             case Phase.Following:
-                if (!replayChoice || beatIndex + 1 >= beats.Count) return false;
+                if (!replayChoice) return false;
+                if (beatIndex + 1 >= beats.Count)
+                {
+                    if (!chooseNew) return false;
+                    if (phase == Phase.Looking) OpenMain(Mathf.Max(0,focus), now);
+                    else Commit(mainIndex, CampThoughts.Main[mainIndex].Connections[0], now);
+                    break;
+                }
                 var next = beats[beatIndex + 1];
                 if (next.phase == Phase.Following) OpenMain(next.main, now);
                 else if (next.phase == Phase.Gathering) Commit(next.main, next.tail, now);
@@ -240,7 +248,7 @@ internal sealed partial class CampChapter : MonoBehaviour
                 ArrivingMemories.PaintArrival(age);
             else { ArrivingMemories.Dispose(); ArrivingMemories=null; }
         }
-        Mouse mouse = Mouse.current;
+        Mouse mouse = SuppressMouseForGaze ? null : Mouse.current;
         cursor = MousePosition(mouse);
         bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
         bool sculpture = (phase == Phase.Forming || phase == Phase.Result) && now - formationStarted > 2;

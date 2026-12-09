@@ -67,7 +67,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private const int MarketDistantStarCount = 5200;
     private const int MarketFormationStarCount = MarketStarCount + MarketDistantStarCount;
     private float MarketBurstSeconds => WordGatheringEnabled ? 9.8f : 3.65f;
-    private float SculptureHold => WordGatheringEnabled ? 4.8f : Mathf.Max(15f, 4f * displaySeconds);
+    private float SculptureHold => WordGatheringEnabled
+        ? (picture is ProjectedGrainPicture grains && grains.UsesSpatialFlight ? 6.8f : 4.8f)
+        : Mathf.Max(15f, 4f * displaySeconds);
     private const float DescentSeconds = 4.6f;
     internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
     private MarketWordGathering branchFilm;
@@ -79,7 +81,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private readonly Vector4[] wordBursts = new Vector4[BranchCount + 6];
     private CampThoughtPuzzle campPuzzle;
     private Vector2 cursorPosition, cursorVelocity;
-    private bool cursorWasInside;
+    private bool cursorWasInside, suppressMouseForGaze;
     private float cursorVisibility;
     private float WashSeconds => Mathf.Max(5.8f,relatedSeconds);
     private Mesh mainMesh;
@@ -113,6 +115,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private int dwellWord = -1;
     private int lastWord = -1;
 
+
+    internal void SetMouseSuppressedForGaze(bool suppress)
+    {
+        suppressMouseForGaze = suppress;
+        if (campChapter != null) campChapter.SuppressMouseForGaze = suppress;
+    }
 
     public void SetExternalPointer(Vector2 lowerViewport, bool valid)
     {
@@ -1005,7 +1013,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         {
             int option = cursorWasInside ? openingSurvey.Hit(eye, openingOption) : -1;
             if (option != blockedOpeningOption) blockedOpeningOption = -1;
-            bool clicked = useMouse && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+            bool clicked = useMouse && !suppressMouseForGaze && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             if (now < nextOpeningPageAt || (!clicked && option == blockedOpeningOption)) option = -1;
             if (option != openingOption || option < 0)
             {
@@ -1101,14 +1109,20 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private bool AdvanceNavigation(bool replayChoice)
     {
         if (!isActiveAndEnabled || mainMesh == null || projectionCamera == null) return false;
-        if (campChapter != null) return campChapter.SkipToNextBeat(replayChoice);
+        if (campChapter != null) return campChapter.SkipToNextBeat(replayChoice, WordGatheringEnabled);
         float now = PlaybackNow;
         if (inkStart < 0) inkStart = now;
         if (openingActivatedAt < 0)
         {
             if (SeekPlayback(inkStart + OpeningReadyAge)) return true;
-            if (!replayChoice || openingSurvey.SavedAnswer < 0 || openingLandscape == null) return false;
-            ChooseOpeningAnswer(openingSurvey.SavedAnswer, CurrentOpeningEye(), now);
+            if (!replayChoice || openingLandscape == null || now < nextOpeningPageAt) return false;
+            int answer = openingSurvey.SavedAnswer;
+            if (answer < 0)
+            {
+                if (!WordGatheringEnabled) return false;
+                answer = Mathf.Max(0, openingOption);
+            }
+            ChooseOpeningAnswer(answer, openingSurvey.Center(answer), now);
             return true;
         }
         if (wordGathering != null)
@@ -1128,8 +1142,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             case Stage.Main:
                 if (properties.GetFloat("_WashPhase") >= 1)
                 {
-                    if (!replayChoice || savedMarketWord < 0) return false;
-                    BeginWordBurst(savedMarketWord, DriftingBounds(savedMarketWord).center, now);
+                    if (!replayChoice) return false;
+                    int word = savedMarketWord;
+                    if (word < 0)
+                    {
+                        if (!WordGatheringEnabled) return false;
+                        word = Mathf.Max(0, dwellWord);
+                    }
+                    BeginWordBurst(word, DriftingBounds(word).center, now);
                     return true;
                 }
                 SeekPlayback(fieldReleaseAt + OpeningTransitionSeconds + MarketWashAt);
@@ -1598,6 +1618,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
             projectionCamera, lettering, useMouse, gazeFlow, openingRoute, openingSurvey.Profile, enterFromSorting:true);
+        campChapter.SuppressMouseForGaze = suppressMouseForGaze;
         campChapter.ArrivingMemories=arriving;
         savedCampHistory?.RestoreInto(campChapter);
         savedCampHistory = null;
@@ -1753,7 +1774,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         position = default;
         Vector2 viewport = externalViewport;
-        if (!externalValid && useMouse)
+        if (!externalValid && useMouse && !suppressMouseForGaze)
         {
             if (!Application.isFocused || Mouse.current == null)
                 return false;

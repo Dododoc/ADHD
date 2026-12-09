@@ -17,6 +17,9 @@ crashlytics-buildid.txt
 *.aab
 *.unitypackage
 
+# Portable exhibition runtime with Python, native libraries, and model weights.
+/UniGazeRuntime/
+
 # IDE
 .vs/
 .vscode/
