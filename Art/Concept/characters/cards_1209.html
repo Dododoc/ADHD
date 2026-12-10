@@ -1,0 +1,273 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12/9 인물 시트 (ChatGPT)</title><style>:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2433;--sub:#5d6677;--line:#dcdad3;--acc:#c8621e;--code:#f0eee8}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--card:#1c2330;--ink:#e8eaf0;--sub:#9aa3b5;--line:#2e3747;--acc:#f0935a;--code:#111620}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 6px}
+p.lead{color:var(--sub);margin:0 0 20px}.job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.imgs{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:10px 0}figure{margin:0}figure img{width:100%;display:block;border-radius:6px;background:#000}
+figcaption{font-size:13px;color:var(--sub);margin-top:4px;word-break:break-all}figcaption b{color:var(--ink)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;margin:8px 0 0;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+button{font:14px inherit;padding:6px 14px;border:1px solid var(--acc);border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+.chk{float:right;font-size:14px;color:var(--sub)}.save{color:var(--sub);font-size:14px}</style></head><body><main>
+<h1>12/9 인물 시트 — ChatGPT로 만들기</h1>
+<p class="lead">두 컷 이상 나오는 사람 15명 + 주인공 손 (16번, 12/10) (마트 친구 = 캠핑 민수라 한 장). 그림 두 장을 순서대로 붙이고 프롬프트를 붙여 넣는다. 옷 · 머리 · 색은 Blender 렌더와 똑같아야 한다(다르면 영상 중에 옷이 바뀜). 얼굴은 한 번 정하면 그 시트를 모든 영상에 넣는다. 마음에 안 들면 다시 뽑아도 됨 (ChatGPT라 크레딧 없음). 민수 · 친구 B · C부터.</p>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>1. 친구 B (초록 윗옷) <small>(캠핑 · 55컷 · <code>CHR_friend_b</code>)</small></h2><div>조리대 옆 친구. T-3에서 내 식탁까지 걸어오고, 엔딩에서는 식탁 건너편 · 내 옆자리에 앉음 (VAR_fsit · fside · freach도 같은 사람)</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_friend_b.png" target="_blank"><img src="blender/CHR_friend_b.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_friend_b.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p1').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p1">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her early 20s, a close friend of the viewer, warm and lively, dark hair in a ponytail as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_friend_b_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>2. 친구 C (짙은 빨강 티) <small>(캠핑 · 45컷 · <code>CHR_friend_c</code>)</small></h2><div>캠핑 친구 (12/9 민수와 겹치지 않게 윗옷을 짙은 빨강으로)</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_friend_c.png" target="_blank"><img src="blender/CHR_friend_c.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_friend_c.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p2').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p2">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his early 20s, a close friend of the viewer, easygoing and friendly, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_friend_c_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>3. 민수 (마트 친구 = 캠핑 민수) <small>(마트 · 캠핑 · 76컷 · <code>CHR_friend</code>)</small></h2><div>같이 장 보는 친구이자 전화 건 친구(화면 이름 &#x27;민수&#x27;). 캠핑에서는 조리대에서 상자를 뒤지는 사람. 12/9 두 장소 옷을 같게 맞춤 (캠핑 CHR_friend_minsu도 이 시트)</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_friend.png" target="_blank"><img src="blender/CHR_friend.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_friend.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p3').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p3">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his early 20s, a close friend of the viewer, easygoing and friendly, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_friend_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>4. 정육 점원 <small>(마트 · 32컷 · <code>CHR_staff_butcher</code>)</small></h2><div>정육 쇼케이스 뒤 직원. 앞모습으로 일하는 중. <b style="color:var(--acc)">12/10 다시 뽑기: 직원 유니폼(남색 앞치마 · 흰 위생모)을 입혀 첨부 2를 새로 찍음</b></div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_staff_butcher.png" target="_blank"><img src="blender/CHR_staff_butcher.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_staff_butcher.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p4').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p4">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his late 20s, a supermarket butcher-counter clerk, polite and focused, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view. Store uniform as in Image 2: dark navy bib apron from chest to knee over the white T-shirt, and a white cylindrical hygiene cap. Plain, no logo, no text.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_staff_butcher_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>5. 계산원 <small>(마트 · 43컷 · <code>CHR_staff_cashier</code>)</small></h2><div>계산대 직원. <b style="color:var(--acc)">12/10 다시 뽑기: 직원 유니폼(남색 앞치마 · 흰 이름표)을 입혀 첨부 2를 새로 찍음</b></div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_staff_cashier.png" target="_blank"><img src="blender/CHR_staff_cashier.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_staff_cashier.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p5').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p5">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her 30s, a supermarket cashier, kind and tired at the end of the day, dark hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view. Store uniform as in Image 2: dark navy bib apron from chest to knee over the orange T-shirt, with a small blank white name badge on the left chest (no text). Plain, no logo.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_staff_cashier_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>6. 시식 직원 <small>(마트 · 31컷 · <code>CHR_staff_sample</code>)</small></h2><div>라면 시식대 직원. <b style="color:var(--acc)">12/10 다시 뽑기: 직원 유니폼(남색 앞치마 · 흰 이름표)을 입혀 첨부 2를 새로 찍음</b></div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_staff_sample.png" target="_blank"><img src="blender/CHR_staff_sample.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_staff_sample.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p6').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p6">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her 20s, a supermarket food-sampling staff member, cheerful, dark hair in a ponytail as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view. Store uniform as in Image 2: dark navy bib apron from chest to knee over the orange T-shirt, with a small blank white name badge on the left chest (no text). Plain, no logo.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_staff_sample_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>7. 장난감 코너 손님 <small>(마트 · 38컷 · <code>CHR_shopper_toy</code>)</small></h2><div>장난감 섬 근처 손님</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_shopper_toy.png" target="_blank"><img src="blender/CHR_shopper_toy.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_shopper_toy.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p7').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p7">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his 30s, an ordinary shopper, neutral expression, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_shopper_toy_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>8. 벽 쪽 손님 <small>(마트 · 29컷 · <code>CHR_shopper_wall</code>)</small></h2><div>벽 진열대 앞 손님</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_shopper_wall.png" target="_blank"><img src="blender/CHR_shopper_wall.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_shopper_wall.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p8').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p8">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her 20s, an ordinary shopper, neutral expression, long straight black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_shopper_wall_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>9. 줄 선 손님 <small>(마트 · 21컷 · <code>CHR_shopper_queue</code>)</small></h2><div>계산 줄에 선 손님</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_shopper_queue.png" target="_blank"><img src="blender/CHR_shopper_queue.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_shopper_queue.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p9').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p9">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his 40s, an ordinary shopper, neutral expression, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_shopper_queue_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>10. 냉장고 앞 손님 <small>(마트 · 8컷 · <code>CHR_shopper_fridge</code>)</small></h2><div>냉장고 문을 여는 손님</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_shopper_fridge.png" target="_blank"><img src="blender/CHR_shopper_fridge.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_shopper_fridge.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p10').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p10">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her 30s, an ordinary shopper, neutral expression, shoulder-length dark hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_shopper_fridge_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>11. 옆 사이트 가족 어른 <small>(캠핑 · 57컷 · <code>CHR_nfam0_adult</code>)</small></h2><div>옆 사이트에서 접시를 놓는 어른</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_nfam0_adult.png" target="_blank"><img src="blender/CHR_nfam0_adult.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_nfam0_adult.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p11').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p11">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her late 30s, a parent at the next campsite, relaxed and friendly, short dark hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_nfam0_adult_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>12. 옆 사이트 아이 <small>(캠핑 · 40컷 · <code>CHR_nfam0_kid</code>)</small></h2><div>옆 사이트 아이</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_nfam0_kid.png" target="_blank"><img src="blender/CHR_nfam0_kid.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_nfam0_kid.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p12').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p12">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean girl about 6 years old, playful, dark hair in a ponytail as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_nfam0_kid_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>13. 다른 가족 아빠 <small>(캠핑 · 9컷 · <code>CHR_nfam1_dad</code>)</small></h2><div>먼 사이트 가족</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_nfam1_dad.png" target="_blank"><img src="blender/CHR_nfam1_dad.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_nfam1_dad.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p13').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p13">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean man in his late 30s, a father at a nearby campsite, relaxed, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_nfam1_dad_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>14. 다른 가족 엄마 <small>(캠핑 · 11컷 · <code>CHR_nfam1_mom</code>)</small></h2><div>먼 사이트 가족</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_nfam1_mom.png" target="_blank"><img src="blender/CHR_nfam1_mom.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_nfam1_mom.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p14').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p14">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean woman in her late 30s, a mother at a nearby campsite, relaxed, dark hair in a ponytail as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_nfam1_mom_sheet.png</code></p></section><section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>15. 다른 가족 아이 <small>(캠핑 · 9컷 · <code>CHR_nfam1_kid</code>)</small></h2><div>먼 사이트 가족</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_nfam1_kid.png" target="_blank"><img src="blender/CHR_nfam1_kid.png"></a><figcaption><b>첨부 2</b> Blender 앞 · 3/4 · 옆 · 뒤 <code>blender/CHR_nfam1_kid.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p15').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p15">Make a character reference sheet for an animated short film.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 is the 3D model of this person in four views (front, three-quarter, side, back). Keep exactly from Image 2: body shape and height, hairstyle, every clothing piece and its color, shoes. Do not add or remove any clothing, accessory, bag, hat, apron or logo.
+
+Person: Korean boy about 7 years old, curious, short black hair as in Image 2. Natural, calm expression. A simple low-poly face that fits the style of Image 1, with clear and consistent features: the same face in every view.
+
+Layout, 16:9: plain medium-grey background, even soft studio light (not the dark store lighting) so the colors read clearly.
+Top row: full body, front / three-quarter / side / back, relaxed standing pose, arms down.
+Bottom row: head close-ups, front / three-quarter / side.
+No text, no labels, no numbers.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_nfam1_kid_sheet.png</code></p></section>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>16. 주인공 손 · 소매 <b style="color:var(--acc)">(12/10 2판: 폰은 왼손, 아랫줄 클로즈업 없앰)</b> <small>(마트 · 캠핑 모든 1인칭 컷 · <code>FP_skin</code> · <code>FP_sleeve</code>, 12/10 추가)</small></h2><div>얼굴 · 몸은 안 나오고 손과 회색 후드 소매만. 맨손, 반지 · 시계 · 매니큐어 없음. 영상마다 손가락 수 · 소매 색 · 손 크기가 바뀌지 않게 모든 영상에 이 시트를 넣는다. 첨부 2의 바깥 시점(오른쪽)에서 팔이 어깨 쪽에서 끊긴 것은 1인칭 렌더용으로 잘라 둔 것이라 그리지 않아도 됨</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure>
+<figure><a href="blender/CHR_hero_arms.png" target="_blank"><img src="blender/CHR_hero_arms.png"></a><figcaption><b>첨부 2</b> Blender 1인칭 손: 전화 받기 · 메모 폰 들기 · 카트 손잡이 (바깥 시점) <code>blender/CHR_hero_arms.png</code></figcaption></figure></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p16').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p16">Make a hands reference sheet for a first-person animated short film. The viewer is the main character, so only the hands and forearms are ever seen, never the face or body.
+
+Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+Image 2 shows the 3D model of these hands. Keep exactly from Image 2: skin tone, hand size, and the plain medium-grey hoodie sleeves that end at the wrists.
+
+Hands: a Korean young adult in their early 20s, gender not shown (neutral, slim hands). Bare hands, exactly five fingers on each hand, short natural nails, no rings, no watch, no bracelet, no nail polish. Plain grey hoodie sleeves with soft cuffs, no logo, no print, no stripes.
+
+Layout, 16:9, three large panels in one row, all seen in first person (from the eyes, looking down and forward), plain medium-grey background, even soft studio light:
+1. The LEFT hand holds a phone upright, screen facing the viewer: the left arm comes from the lower left, the left thumb rests on the right edge of the phone, the four fingers wrap the left edge. The screen is plain light grey with nothing on it. The right hand is not in this panel.
+2. Both hands grip a red shopping-cart handle from above, left hand on the left, right hand on the right, knuckles up.
+3. The RIGHT hand reaches forward, palm up and open, coming from the lower right. The left hand is not in this panel.
+No close-ups, no extra hands, no text, no labels, no numbers, no faces.</pre>
+<p class="save">저장: <code>Art/Concept/characters/CHR_hero_hands_sheet.png</code></p></section>
+</main></body></html>

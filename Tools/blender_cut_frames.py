@@ -20,8 +20,8 @@ BlenderMCP에서: exec(open('Tools/blender_cut_frames.py').read()) 뒤에
 import bpy, json, math, os
 from mathutils import Vector
 
-CART_OFFSET = (0.12, 0.8)        # 카메라에서 본 카트 원점 (오른쪽, 앞)
-CART_FWD_WALK = 1.35             # 앞을 보고 걷거나 서 있을 때의 카트 거리. 손잡이와 카트 속 상추가 화면 아래에 실제로 보이게 함 (12/4). 프레임의 "cart_fwd"로 바꿀 수 있음
+CART_OFFSET = (0.12, float(os.environ.get("PREVIZ_CART_NEAR", "0.45")))        # 카메라에서 본 카트 원점 (오른쪽, 앞). 12/9: 0.8 → 0.45 (1인칭 팔이 손잡이에 닿는 거리)
+CART_FWD_WALK = float(os.environ.get("PREVIZ_CART_FWD", "0.45"))   # 12/9: 1.35 → 0.45 (사용자 승인: 손이 닿는 실제 거리. 손잡이 · 손은 화면 바로 아래, 바구니 앞만 보임). 예전 설명: 앞을 보고 걷거나 서 있을 때의 카트 거리. 손잡이와 카트 속 상추가 화면 아래에 실제로 보이게 함 (12/4). 프레임의 "cart_fwd"로 바꿀 수 있음
 PHONE_LOCAL = (-0.05, 0.7, 0.70)  # 카트 원점에서 본 폰
 BASKET_LOCAL = (0.0, 0.5, 0.62)   # 카트 원점에서 본 바구니 안 가운데
 

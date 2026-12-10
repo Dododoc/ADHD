@@ -1,0 +1,474 @@
+[
+ {
+  "from": "C0-2",
+  "to": "C1c-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp1-c_warm",
+   "camp1-c_family",
+   "camp1-c_laugh",
+   "camp1-c_child",
+   "camp1-c_table"
+  ]
+ },
+ {
+  "from": "C1c-1",
+  "to": "C1-1",
+  "kind": "CUT",
+  "why": [
+   "자리 1.29m",
+   "방향 24도"
+  ],
+  "routes": [
+   "camp1-c_warm"
+  ]
+ },
+ {
+  "from": "C1-1",
+  "to": "C3-1",
+  "kind": "CUT",
+  "why": [
+   "자리 0.38m"
+  ],
+  "routes": [
+   "camp1-c_warm",
+   "camp2-c_warm",
+   "camp2-c_child",
+   "camp2-c_asmr"
+  ]
+ },
+ {
+  "from": "C1c-1",
+  "to": "C1c-2",
+  "kind": "CUT",
+  "why": [
+   "방향 8도"
+  ],
+  "routes": [
+   "camp1-c_family",
+   "camp2-c_family"
+  ]
+ },
+ {
+  "from": "C1c-1",
+  "to": "C1c-1r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp1-c_laugh",
+   "camp1-c_table"
+  ]
+ },
+ {
+  "from": "C1c-1r",
+  "to": "C2b-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp1-c_laugh"
+  ]
+ },
+ {
+  "from": "C1c-1",
+  "to": "C3-1",
+  "kind": "CUT",
+  "why": [
+   "자리 3.06m",
+   "방향 20도"
+  ],
+  "routes": [
+   "camp1-c_child"
+  ]
+ },
+ {
+  "from": "C1c-1r",
+  "to": "C5-1s",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp1-c_table"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "C1-1",
+  "kind": "CUT",
+  "why": [
+   "자리 1.29m",
+   "방향 11도"
+  ],
+  "routes": [
+   "camp2-c_warm",
+   "camp2-c_wood",
+   "camp2-c_family",
+   "camp2-c_future",
+   "camp2-c_child",
+   "camp2-c_asmr"
+  ]
+ },
+ {
+  "from": "C1-1",
+  "to": "C1b-1",
+  "kind": "CUT",
+  "why": [
+   "자리 2.68m",
+   "방향 13도"
+  ],
+  "routes": [
+   "camp2-c_wood"
+  ]
+ },
+ {
+  "from": "C1-1",
+  "to": "C1c-1",
+  "kind": "CUT",
+  "why": [
+   "자리 2.68m",
+   "방향 13도"
+  ],
+  "routes": [
+   "camp2-c_family"
+  ]
+ },
+ {
+  "from": "C1-1",
+  "to": "C2-1",
+  "kind": "CUT",
+  "why": [
+   "자리 2.68m",
+   "방향 13도"
+  ],
+  "routes": [
+   "camp2-c_future"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "C4-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp3-c_grad",
+   "camp3-c_future",
+   "camp3-c_tomorrow",
+   "camp3-c_star",
+   "camp3-c_space"
+  ]
+ },
+ {
+  "from": "C4-1",
+  "to": "C4-1r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp3-c_grad",
+   "camp3-c_future"
+  ]
+ },
+ {
+  "from": "C4-1r",
+  "to": "C2-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp3-c_grad",
+   "camp3-c_future"
+  ]
+ },
+ {
+  "from": "C4-1",
+  "to": "C4-2",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp3-c_tomorrow",
+   "camp3-c_star",
+   "camp3-c_space",
+   "camp4-c_tomorrow",
+   "camp7-c_tomorrow"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "CA-4",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_grad",
+   "camp4-c_webtoon",
+   "camp4-c_tomorrow",
+   "camp4-c_pop",
+   "camp4-c_insta"
+  ]
+ },
+ {
+  "from": "CA-4",
+  "to": "CA-4r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_grad",
+   "camp4-c_tomorrow",
+   "camp4-c_pop",
+   "camp4-c_insta"
+  ]
+ },
+ {
+  "from": "CA-4r",
+  "to": "C2-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_grad"
+  ]
+ },
+ {
+  "from": "CA-4",
+  "to": "C3-1",
+  "kind": "CUT",
+  "why": [
+   "자리 3.06m",
+   "방향 26도",
+   "든 물건 ['phone', 'tongs']→['tongs']"
+  ],
+  "routes": [
+   "camp4-c_webtoon"
+  ]
+ },
+ {
+  "from": "CA-4r",
+  "to": "C4-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_tomorrow"
+  ]
+ },
+ {
+  "from": "CA-4r",
+  "to": "C5-1m",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_pop"
+  ]
+ },
+ {
+  "from": "CA-4r",
+  "to": "C5-1i",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp4-c_insta"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "CA-5",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_webtoon",
+   "camp5-c_pop",
+   "camp5-c_insta",
+   "camp5-c_table",
+   "camp5-c_speaker"
+  ]
+ },
+ {
+  "from": "CA-5",
+  "to": "CA-5r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_webtoon",
+   "camp5-c_pop",
+   "camp5-c_insta",
+   "camp5-c_table",
+   "camp5-c_speaker"
+  ]
+ },
+ {
+  "from": "CA-5r",
+  "to": "C3-1",
+  "kind": "CUT",
+  "why": [
+   "자리 3.06m",
+   "방향 12도"
+  ],
+  "routes": [
+   "camp5-c_webtoon"
+  ]
+ },
+ {
+  "from": "CA-5r",
+  "to": "C5-1m",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_pop"
+  ]
+ },
+ {
+  "from": "CA-5r",
+  "to": "C5-1i",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_insta"
+  ]
+ },
+ {
+  "from": "CA-5r",
+  "to": "C5-1s",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_table"
+  ]
+ },
+ {
+  "from": "CA-5r",
+  "to": "C6c-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp5-c_speaker"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "CA-6",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_pop",
+   "camp6-c_table",
+   "camp6-c_angry",
+   "camp6-c_minsu",
+   "camp6-c_speaker"
+  ]
+ },
+ {
+  "from": "CA-6",
+  "to": "CA-6r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_pop",
+   "camp6-c_table",
+   "camp6-c_angry",
+   "camp6-c_minsu",
+   "camp6-c_speaker"
+  ]
+ },
+ {
+  "from": "CA-6r",
+  "to": "C5-1m",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_pop"
+  ]
+ },
+ {
+  "from": "CA-6r",
+  "to": "C5-1s",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_table"
+  ]
+ },
+ {
+  "from": "CA-6r",
+  "to": "C6a-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_angry"
+  ]
+ },
+ {
+  "from": "CA-6r",
+  "to": "C6b-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_minsu"
+  ]
+ },
+ {
+  "from": "CA-6r",
+  "to": "C6c-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp6-c_speaker"
+  ]
+ },
+ {
+  "from": "C0-2",
+  "to": "CA-7",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_grad",
+   "camp7-c_future",
+   "camp7-c_tomorrow",
+   "camp7-c_pop",
+   "camp7-c_angry"
+  ]
+ },
+ {
+  "from": "CA-7",
+  "to": "CA-7r",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_grad",
+   "camp7-c_future",
+   "camp7-c_tomorrow",
+   "camp7-c_pop",
+   "camp7-c_angry"
+  ]
+ },
+ {
+  "from": "CA-7r",
+  "to": "C2-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_grad",
+   "camp7-c_future"
+  ]
+ },
+ {
+  "from": "CA-7r",
+  "to": "C4-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_tomorrow"
+  ]
+ },
+ {
+  "from": "CA-7r",
+  "to": "C5-1m",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_pop"
+  ]
+ },
+ {
+  "from": "CA-7r",
+  "to": "C6a-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "camp7-c_angry"
+  ]
+ }
+]

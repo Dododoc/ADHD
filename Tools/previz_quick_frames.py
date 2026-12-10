@@ -47,15 +47,17 @@ s.render.use_overwrite = True
 pp = os.path.join(pv, f"{scene}_plan.json")
 plan = json.load(open(pp, encoding="utf-8")) if os.path.exists(pp) and argv else {}
 t0 = time.time()
+clk = bpy.data.objects.get("SET_clock_num"); clk0 = clk.data.body if clk else None
 for n, c in enumerate(cuts, 1):
     cid = c["cut"]; d = os.path.join(pv, "frames", cid)
+    if clk: clk.data.body = c.get("clock") or clk0   # 시간이 지난 컷(15:39 · 15:42). 글자는 키프레임이 안 됨 (12/9)
     shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     still = any(k in (c.get("how") or "") for k in STILL_KEYS)
     s.frame_start = c["frame"] + (c["frames"] // 2 if still else 0)
     s.frame_end = s.frame_start if still else c["frame"] + c["frames"] - 1
     s.render.filepath = os.path.join(d, "f_")
     bpy.ops.render.render(animation=True)
-    for k, f in enumerate(sorted(x for x in os.listdir(d) if x.endswith(".png"))):   # f_0720.png → f_0000.png
+    for k, f in enumerate(sorted((x for x in os.listdir(d) if x.endswith(".png")), key=lambda x: int(x[2:-4]))):   # f_0720.png → f_0000.png. 숫자로 정렬 (12/9: 9999 → 10000을 넘는 컷은 글자 순서로 뒷부분이 앞에 옴)
         os.replace(os.path.join(d, f), os.path.join(d, f"tmp_{k:04d}.png"))
     for f in os.listdir(d):
         os.replace(os.path.join(d, f), os.path.join(d, f.replace("tmp_", "f_")))

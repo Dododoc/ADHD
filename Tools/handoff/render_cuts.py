@@ -4,7 +4,8 @@
   blender.exe -b mart_previz_render.blend --python render_cuts.py -- --test        (시험: 여기저기 5컷의 3프레임만, 1/4 크기 → renders_test/)
   blender.exe -b mart_previz_render.blend --python render_cuts.py -- M1-2 K1-1     (고른 컷만)
 
-결과: .blend 옆 renders/<컷ID>.mp4 (1920x1080, 24fps, H.264), renders/render_log.txt
+결과: .blend 옆 renders/<컷ID>.mp4 (1280x720, 24fps, H.264), renders/render_log.txt
+12/9: 검토 · 메모용과 Seedance 움직임 참고 영상용이라 720p · 16샘플 (1080p · 32샘플보다 3~4배 빠름). 최종 그림이 필요한 컷만 따로 1080p로
 컷 목록은 .blend 안의 텍스트 'previz_cuts.json'(없으면 옆의 같은 이름 파일)에서 읽는다.
 """
 import bpy, json, os, sys, time, glob
@@ -34,11 +35,11 @@ def say(*a):
 
 
 r = s.render
-r.resolution_x, r.resolution_y = 1920, 1080
+r.resolution_x, r.resolution_y = 1280, 720
 r.resolution_percentage = 25 if TEST else 100
 r.fps = 24; r.fps_base = 1.0
 r.use_motion_blur = False
-s.eevee.taa_render_samples = 8 if TEST else 32
+s.eevee.taa_render_samples = 8 if TEST else 16
 im = r.image_settings
 im.media_type = "VIDEO"; im.file_format = "FFMPEG"
 r.ffmpeg.format = "MPEG4"; r.ffmpeg.codec = "H264"

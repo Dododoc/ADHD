@@ -74,7 +74,7 @@ def place_mart_people():
     mannequin("staff_sample", -3.25, 4.95, -90, 1.62, "staff", "work")    # 시식 직원: 시식대 옆에서 불판 쪽을 봄 (옆모습)
     mannequin("staff_cashier", -0.38, -12.95, 90, 1.66, "staff", "work")  # 계산원: 스캐너 쪽을 봄 (옆모습)
     mannequin("shopper_wall", -4.0, 7.5, 90, 1.6)                          # 왼쪽 벽 진열을 보는 손님
-    mannequin("shopper_toy", 5.3, 11.2, 0, 1.7)                            # 장난감 섬 오른쪽, 멀리 (등)
+    mannequin("shopper_toy", 5.35, 11.6, -45, 1.7)                         # 장난감 섬 오른쪽, 멀리 (등). 12/9: 11.2 → 11.6, K0k-3 카트가 돌 때 닿음. 12/9: 0 → -45(북동쪽), M5-2k에서 옆얼굴이 보였음 (blender_shopper_face_fix.py)
     mannequin("shopper_queue", 2.0, -10.7, 180, 1.74, None, "push")        # 계산대 줄 (등)
-    mannequin("shopper_fridge", 8.05, 6.3, -90, 1.65)                      # 주류 냉장고 앞 (옆모습)
+    mannequin("shopper_fridge", 8.05, 2.75, -90, 1.65)                     # 주류 냉장고 남쪽 끝 (옆모습). 12/9: 6.3(→5.9) → 2.75, M6에서 캔맥주 · 보냉백 탁자 앞을 가리고 카트와 겹쳤음
     return [o.name for o in c.objects if o.parent is None]

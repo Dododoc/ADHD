@@ -1,0 +1,16 @@
+{
+ "_note": "12/10 마트 색감 (사용자 그림 Art/Concept/mart_tone/mart_tone_1210.jpg): 밝은 형광등 마트. 큰 면(바닥 · 벽 · 천장 · 선반 · 계산대)만 바꾸고 상품 색은 그대로. Tools/blender_mart_tone.py가 mart_palette.json에 덮어씀",
+ "TOON_floor": "#C8C2BE",
+ "TOON_wall": "#CEC8C4",
+ "TOON_butcher_wall": "#D6D0CC",
+ "TOON_ceiling": "#E4E1DF",
+ "TOON_butcher_upper": "#D2CCC8",
+ "TOON_case_base": "#C9C9CE",
+ "TOON_beam": "#DAD7D6",
+ "TOON_shelf": "#D8D8DC",
+ "TOON_board": "#E2E0E0",
+ "TOON_light": "#DCDCE0",
+ "TOON_co_rack": "#CFCFD4",
+ "TOON_off": "#E6DDD3",
+ "TOON_dark": "#44474E"
+}

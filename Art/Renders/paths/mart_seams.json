@@ -56,13 +56,9 @@
  },
  {
   "from": "K0a-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 7.72m",
-   "방향 176도",
-   "카트 5.09m"
-  ],
+  "to": "K1-1a",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart1-m_color",
    "mart1-m_howmuch",
@@ -72,61 +68,7 @@
   ]
  },
  {
-  "from": "K0-1",
-  "to": "K1-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 3.00m",
-   "방향 180도",
-   "카트 5.71m"
-  ],
-  "routes": [
-   "mart1-m_color",
-   "mart1-m_howmuch",
-   "mart1-m_list",
-   "mart1-m_plenty",
-   "mart1-m_smell",
-   "mart1-m_taste",
-   "mart2-m_howmuch",
-   "mart2-m_list",
-   "mart2-m_katalk",
-   "mart2-m_homework",
-   "mart2-m_notice",
-   "mart3-m_smell",
-   "mart3-m_taste",
-   "mart3-m_put",
-   "mart3-m_shop",
-   "mart4-m_smell",
-   "mart4-m_taste",
-   "mart4-m_yum",
-   "mart4-m_put",
-   "mart5-m_katalk",
-   "mart5-m_homework",
-   "mart5-m_team",
-   "mart5-m_notice",
-   "mart5-m_longtime",
-   "mart6-m_where",
-   "mart6-m_longtime",
-   "mart6-m_catdoll",
-   "mart6-m_katalk",
-   "mart6-m_notice",
-   "mart7-m_pricey",
-   "mart7-m_kids",
-   "mart7-m_catdoll",
-   "mart7-m_s2",
-   "mart7-m_where",
-   "mart8-m_mallow",
-   "mart8-m_where",
-   "mart8-m_longtime",
-   "mart8-m_plenty",
-   "mart9-m_bag",
-   "mart9-m_dmart",
-   "mart9-m_cute",
-   "mart9-m_kids"
-  ]
- },
- {
-  "from": "K1-1",
+  "from": "K1-1a",
   "to": "K2-1a",
   "kind": "OK",
   "why": [],
@@ -141,6 +83,19 @@
  {
   "from": "K2-1a",
   "to": "K2a-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart1-m_color",
+   "mart1-m_howmuch",
+   "mart1-m_list",
+   "mart2-m_howmuch",
+   "mart2-m_list"
+  ]
+ },
+ {
+  "from": "K2a-1",
+  "to": "K3-1a",
   "kind": "OK",
   "why": [],
   "routes": [
@@ -190,6 +145,26 @@
  },
  {
   "from": "M1-3",
+  "to": "M1-3b",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart1-m_plenty",
+   "mart8-m_plenty"
+  ]
+ },
+ {
+  "from": "M1-3b",
+  "to": "M1-3c",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart1-m_plenty",
+   "mart8-m_plenty"
+  ]
+ },
+ {
+  "from": "M1-3c",
   "to": "M1-3w",
   "kind": "OK",
   "why": [],
@@ -210,20 +185,16 @@
  },
  {
   "from": "K0b-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 4.73m",
-   "방향 176도",
-   "카트 2.11m"
-  ],
+  "to": "K1-1k",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart1-m_plenty",
    "mart8-m_plenty"
   ]
  },
  {
-  "from": "K1-1",
+  "from": "K1-1k",
   "to": "K2-1k",
   "kind": "OK",
   "why": [],
@@ -235,6 +206,16 @@
  {
   "from": "K2-1k",
   "to": "K2k-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart1-m_plenty",
+   "mart8-m_plenty"
+  ]
+ },
+ {
+  "from": "K2k-1",
+  "to": "K3-1k",
   "kind": "OK",
   "why": [],
   "routes": [
@@ -272,7 +253,6 @@
    "mart1-m_taste",
    "mart3-m_smell",
    "mart3-m_taste",
-   "mart3-m_put",
    "mart4-m_smell",
    "mart4-m_taste",
    "mart4-m_yum",
@@ -301,20 +281,16 @@
  },
  {
   "from": "K0d-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 4.34m",
-   "방향 176도",
-   "카트 1.74m"
-  ],
+  "to": "K1-1m",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart1-m_smell",
    "mart1-m_taste"
   ]
  },
  {
-  "from": "K1-1",
+  "from": "K1-1m",
   "to": "K2-1m",
   "kind": "OK",
   "why": [],
@@ -332,7 +308,7 @@
  },
  {
   "from": "K2-1m",
-  "to": "K2m-1",
+  "to": "K2h-1m",
   "kind": "OK",
   "why": [],
   "routes": [
@@ -348,14 +324,10 @@
   ]
  },
  {
-  "from": "K2m-1",
-  "to": "K2h-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "from": "K2h-1m",
+  "to": "K2f-1m",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart1-m_smell",
    "mart1-m_taste",
@@ -369,14 +341,27 @@
   ]
  },
  {
-  "from": "K2h-1",
+  "from": "K2f-1m",
   "to": "K2b-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart1-m_smell",
+   "mart1-m_taste",
+   "mart3-m_smell",
+   "mart3-m_taste",
+   "mart3-m_put",
+   "mart4-m_smell",
+   "mart4-m_taste",
+   "mart4-m_yum",
+   "mart4-m_put"
+  ]
+ },
+ {
+  "from": "K2b-1",
+  "to": "K3-1m",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart1-m_smell",
    "mart1-m_taste",
@@ -461,13 +446,9 @@
  },
  {
   "from": "K0f-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 1.00m",
-   "방향 180도",
-   "카트 3.71m"
-  ],
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart2-m_katalk",
    "mart2-m_homework",
@@ -514,12 +495,8 @@
  {
   "from": "K2-1",
   "to": "K2h-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart2-m_katalk",
    "mart2-m_homework",
@@ -549,12 +526,8 @@
  {
   "from": "K2h-1",
   "to": "K2f-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart2-m_katalk",
    "mart2-m_homework",
@@ -583,7 +556,38 @@
  },
  {
   "from": "K2f-1",
-  "to": "K2a-1",
+  "to": "K2e-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart2-m_katalk",
+   "mart2-m_homework",
+   "mart2-m_notice",
+   "mart3-m_shop",
+   "mart5-m_katalk",
+   "mart5-m_homework",
+   "mart5-m_team",
+   "mart5-m_notice",
+   "mart5-m_longtime",
+   "mart6-m_where",
+   "mart6-m_longtime",
+   "mart6-m_catdoll",
+   "mart6-m_katalk",
+   "mart6-m_notice",
+   "mart7-m_pricey",
+   "mart7-m_kids",
+   "mart7-m_catdoll",
+   "mart7-m_s2",
+   "mart7-m_where",
+   "mart8-m_mallow",
+   "mart8-m_where",
+   "mart8-m_longtime",
+   "mart9-m_kids"
+  ]
+ },
+ {
+  "from": "K2e-1",
+  "to": "K3-1",
   "kind": "OK",
   "why": [],
   "routes": [
@@ -670,8 +674,7 @@
   "why": [],
   "routes": [
    "mart3-m_smell",
-   "mart3-m_taste",
-   "mart3-m_put"
+   "mart3-m_taste"
   ]
  },
  {
@@ -681,8 +684,7 @@
   "why": [],
   "routes": [
    "mart3-m_smell",
-   "mart3-m_taste",
-   "mart3-m_put"
+   "mart3-m_taste"
   ]
  },
  {
@@ -692,8 +694,7 @@
   "why": [],
   "routes": [
    "mart3-m_smell",
-   "mart3-m_taste",
-   "mart3-m_put"
+   "mart3-m_taste"
   ]
  },
  {
@@ -703,19 +704,14 @@
   "why": [],
   "routes": [
    "mart3-m_smell",
-   "mart3-m_taste",
-   "mart3-m_put"
+   "mart3-m_taste"
   ]
  },
  {
   "from": "K0e-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 2.23m",
-   "방향 135도",
-   "카트 0.53m"
-  ],
+  "to": "K1-1m",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart3-m_smell",
    "mart3-m_taste",
@@ -724,12 +720,45 @@
  },
  {
   "from": "MA-3",
+  "to": "M2-3s",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart3-m_put"
+  ]
+ },
+ {
+  "from": "M2-3s",
+  "to": "M2-4s",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart3-m_put"
+  ]
+ },
+ {
+  "from": "M2-4s",
+  "to": "K0e-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart3-m_put"
+  ]
+ },
+ {
+  "from": "MA-3",
+  "to": "M3-0sp",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart3-m_shop"
+  ]
+ },
+ {
+  "from": "M3-0sp",
   "to": "M3-1sp",
-  "kind": "STILL",
-  "why": [
-   "방향 37도",
-   "든 물건 []→['phone']"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart3-m_shop"
   ]
@@ -754,13 +783,9 @@
  },
  {
   "from": "K0g-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 2.13m",
-   "방향 134도",
-   "카트 0.61m"
-  ],
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart3-m_shop"
   ]
@@ -815,13 +840,9 @@
  },
  {
   "from": "K0c-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 0.75m",
-   "방향 180도",
-   "카트 3.46m"
-  ],
+  "to": "K1-1m",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart4-m_smell",
    "mart4-m_taste",
@@ -920,13 +941,9 @@
  },
  {
   "from": "K0h-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 1.00m",
-   "방향 180도",
-   "카트 3.71m"
-  ],
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart5-m_longtime",
    "mart6-m_where",
@@ -1013,16 +1030,36 @@
  },
  {
   "from": "K0l-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 12.72m",
-   "방향 150도",
-   "카트 있음/없음"
-  ],
+  "to": "K0l-2",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart6-m_catdoll",
    "mart7-m_catdoll"
+  ]
+ },
+ {
+  "from": "K0l-2",
+  "to": "K0k-3",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart6-m_catdoll",
+   "mart7-m_catdoll"
+  ]
+ },
+ {
+  "from": "K0k-3",
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart6-m_catdoll",
+   "mart7-m_pricey",
+   "mart7-m_kids",
+   "mart7-m_catdoll",
+   "mart7-m_s2",
+   "mart9-m_kids"
   ]
  },
  {
@@ -1063,7 +1100,6 @@
   "why": [],
   "routes": [
    "mart7-m_pricey",
-   "mart7-m_kids",
    "mart7-m_s2"
   ]
  },
@@ -1074,20 +1110,24 @@
   "why": [],
   "routes": [
    "mart7-m_pricey",
-   "mart7-m_kids",
-   "mart7-m_s2",
-   "mart9-m_kids"
+   "mart7-m_s2"
   ]
  },
  {
   "from": "K0k-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 12.25m",
-   "방향 171도",
-   "카트 있음/없음"
-  ],
+  "to": "K0k-2",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart7-m_pricey",
+   "mart7-m_s2"
+  ]
+ },
+ {
+  "from": "K0k-2",
+  "to": "K0k-3",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart7-m_pricey",
    "mart7-m_kids",
@@ -1097,12 +1137,47 @@
  },
  {
   "from": "M5-1",
+  "to": "M5-2k",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart7-m_kids"
+  ]
+ },
+ {
+  "from": "M5-2k",
+  "to": "K0k-1k",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart7-m_kids",
+   "mart9-m_kids"
+  ]
+ },
+ {
+  "from": "K0k-1k",
+  "to": "K0k-2",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart7-m_kids",
+   "mart9-m_kids"
+  ]
+ },
+ {
+  "from": "M5-1",
+  "to": "M4-0gt",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart7-m_where"
+  ]
+ },
+ {
+  "from": "M4-0gt",
   "to": "M4-1gt",
-  "kind": "STILL",
-  "why": [
-   "방향 20도",
-   "든 물건 []→['phone']"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart7-m_where"
   ]
@@ -1136,13 +1211,9 @@
  },
  {
   "from": "K0j-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 9.47m",
-   "방향 165도",
-   "카트 6.81m"
-  ],
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart7-m_where"
   ]
@@ -1161,12 +1232,19 @@
  },
  {
   "from": "MA-8",
+  "to": "M4-0p",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart8-m_mallow",
+   "mart8-m_longtime"
+  ]
+ },
+ {
+  "from": "M4-0p",
   "to": "M4-1p",
-  "kind": "STILL",
-  "why": [
-   "방향 16도",
-   "든 물건 []→['phone']"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart8-m_mallow",
    "mart8-m_longtime"
@@ -1196,13 +1274,9 @@
  },
  {
   "from": "K0i-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 0.87m",
-   "방향 177도",
-   "카트 1.84m"
-  ],
+  "to": "K1-1",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart8-m_mallow",
    "mart8-m_where",
@@ -1211,12 +1285,18 @@
  },
  {
   "from": "MA-8",
+  "to": "M4-0gp",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart8-m_where"
+  ]
+ },
+ {
+  "from": "M4-0gp",
   "to": "M4-1gp",
-  "kind": "STILL",
-  "why": [
-   "방향 16도",
-   "든 물건 []→['phone']"
-  ],
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart8-m_where"
   ]
@@ -1284,13 +1364,9 @@
  },
  {
   "from": "K0m-1",
-  "to": "K0-1",
-  "kind": "PHONE",
-  "why": [
-   "자리 7.59m",
-   "방향 94도",
-   "카트 2.83m"
-  ],
+  "to": "K0m-2",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart9-m_bag",
    "mart9-m_dmart",
@@ -1298,7 +1374,18 @@
   ]
  },
  {
-  "from": "K1-1",
+  "from": "K0m-2",
+  "to": "K1-1n",
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart9-m_bag",
+   "mart9-m_dmart",
+   "mart9-m_cute"
+  ]
+ },
+ {
+  "from": "K1-1n",
   "to": "K2-1n",
   "kind": "OK",
   "why": [],
@@ -1310,7 +1397,7 @@
  },
  {
   "from": "K2-1n",
-  "to": "K2n-1",
+  "to": "K2h-1n",
   "kind": "OK",
   "why": [],
   "routes": [
@@ -1320,14 +1407,10 @@
   ]
  },
  {
-  "from": "K2n-1",
-  "to": "K2h-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "from": "K2h-1n",
+  "to": "K2f-1n",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart9-m_bag",
    "mart9-m_dmart",
@@ -1335,14 +1418,21 @@
   ]
  },
  {
-  "from": "K2h-1",
+  "from": "K2f-1n",
   "to": "K2d-1",
-  "kind": "STILL",
-  "why": [
-   "자리 2.30m",
-   "방향 174도",
-   "카트 있음/없음"
-  ],
+  "kind": "OK",
+  "why": [],
+  "routes": [
+   "mart9-m_bag",
+   "mart9-m_dmart",
+   "mart9-m_cute"
+  ]
+ },
+ {
+  "from": "K2d-1",
+  "to": "K3-1n",
+  "kind": "OK",
+  "why": [],
   "routes": [
    "mart9-m_bag",
    "mart9-m_dmart",
@@ -1360,7 +1450,7 @@
  },
  {
   "from": "M6-1w",
-  "to": "M5-2",
+  "to": "M5-2k",
   "kind": "OK",
   "why": [],
   "routes": [

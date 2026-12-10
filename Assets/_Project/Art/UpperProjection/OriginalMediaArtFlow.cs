@@ -60,6 +60,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         data=JObject.Parse(flowJson.text);
         lower.SetLines(data["lines"] as JObject);
         lower.CutStarted += BreakLowerFixation;
+        lower.SetPhoneTrack(data["phone_track"] as JObject);   // 12/9: 걸으며 든 폰 위에 통화 화면 (flow.json phone_track)
         Bind();
         StartCoroutine(Run());
     }

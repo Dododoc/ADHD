@@ -16,7 +16,7 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
     static readonly string[] Examples = { "치약", "파워레인저", "푸앙이", "별 보기" };
     // 12/8: 체험 전 설문을 없앰 (꺼 두면 입력 창 없이 바로 시작하고, 답 자리에 화면 속 물건이 들어감). 켜면 원래 설문 그대로
     [SerializeField] bool surveyEnabled = false;
-    static readonly string[] NoSurvey = { "과자 1+1", "어릴 때 갖고 놀던 블록", "고양이 캔맥주", "별 보기" };
+    static readonly string[] NoSurvey = { "라면 1+1", "어릴 때 갖고 놀던 블록", "고양이 캔맥주", "별 보기" };
     readonly List<string> answers = new List<string>();
     UpperProjectionParticles art;
     UIDocument document;

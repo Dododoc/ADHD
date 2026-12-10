@@ -29,7 +29,9 @@ except AttributeError:
 im = s.render.image_settings; im.media_type = "IMAGE"; im.file_format = "PNG"; im.color_mode = "RGB"
 print("CONTI engine", s.render.engine, flush=True)
 t0 = time.time()
+clk = bpy.data.objects.get("SET_clock_num"); clk0 = clk.data.body if clk else None
 for n, c in enumerate(cuts, 1):
+    if clk: clk.data.body = c.get("clock") or clk0   # 시간이 지난 컷(15:39 · 15:42). 글자는 키프레임이 안 됨 (12/9)
     still = any(k in (c.get("how") or "") for k in STILL_KEYS)
     a, b = c["frame"], c["frame"] + c["frames"] - 1
     if still:

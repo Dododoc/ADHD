@@ -21,6 +21,7 @@
 | F키 조절 (F1 ~ F12), 컷 이름표 | `LowerScreen.cs` `UpdateLook` | 안 옮김 (검토용) | 정한 값만 옮김 |
 | 시험 영상 반복 | `LowerScreen.cs` `testVideoLoop` | 안 옮김 | |
 | 콘티 컷 표시 · N/PageDown 다음 컷 · B/PageUp 이전 컷 · H 아래쪽 개발용 글자 숨기기 · 콘티 컷 배속 (멘토 시연, 12/8) | `LowerScreen.cs` 시연 칸 (`markPhotoCuts` · `photoSpeed` · `nextCutKey`) | 안 옮김 (시연용) | 영상이 다 나오면 끔. 영상 넣기는 `Tools/demo_videos.py` |
+| 컷 연출: 눈 깜빡임(M3-2 · M4-2 계열, 12/9 영상이 나올 때까지 끔: `blinkEnabled`) · K3-1b 앞 암전 · M5-1 가격 숫자, 카트 내용별 컷 그림이 없으면 기본 컷 그림 (12/9) | `LowerScreenCutFx.cs`, `ContiLibrary.Frame` | 옮김 (같은 LowerScreen을 씀) | 가격 값 · 카드 자리는 영상이 들어오면 다시 맞춤 |
 | 설문 입력 화면 없앰 (12/8) | `Art/UpperProjection/MarketThoughtChat.cs` `surveyEnabled`(기본 꺼짐), `MarketLettering.cs` 문구 두 곳 | 옮김 | 전시 씬(`FlowFinal`)의 프리팹에서 `surveyEnabled`가 꺼져 있는지 |
 
 ## 소리

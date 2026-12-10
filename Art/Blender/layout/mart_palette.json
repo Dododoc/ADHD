@@ -8,11 +8,11 @@
   "use": true
  },
  "TOON_light": {
-  "lit": "#AE9A9F",
+  "lit": "#DCDCE0",
   "px": 238220,
   "pics": 30,
   "spread": 104.5,
-  "src": "all",
+  "src": "tone_1210",
   "use": true
  },
  "EMIT_fridge": {
@@ -94,19 +94,19 @@
   "org": "#E4E1DA"
  },
  "TOON_co_rack": {
-  "lit": "#BB9FA3",
+  "lit": "#CFCFD4",
   "px": 77526,
   "pics": 15,
   "spread": 34.6,
-  "src": "all",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_floor": {
-  "lit": "#8B6152",
+  "lit": "#C8C2BE",
   "px": 71795,
   "pics": 2,
   "spread": 14.3,
-  "src": "base",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_twall_peg": {
@@ -252,11 +252,11 @@
   "use": true
  },
  "TOON_butcher_wall": {
-  "lit": "#BE5B34",
+  "lit": "#D6D0CC",
   "px": 22627,
   "pics": 2,
   "spread": 7.9,
-  "src": "base",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_plush_board": {
@@ -268,11 +268,11 @@
   "use": true
  },
  "TOON_shelf": {
-  "lit": "#B88166",
+  "lit": "#D8D8DC",
   "px": 21065,
   "pics": 2,
   "spread": 42.0,
-  "src": "base",
+  "src": "tone_1210",
   "use": true
  },
  "PKG_window": {
@@ -286,11 +286,11 @@
   "org": "#2A2C33"
  },
  "TOON_beam": {
-  "lit": "#354560",
+  "lit": "#DAD7D6",
   "px": 19672,
   "pics": 10,
   "spread": 214.1,
-  "src": "all",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_chrome": {
@@ -302,11 +302,11 @@
   "use": true
  },
  "TOON_wall": {
-  "lit": "#2A2B35",
+  "lit": "#CEC8C4",
   "px": 19333,
   "pics": 2,
   "spread": 3.9,
-  "src": "base",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_noodle": {
@@ -344,11 +344,11 @@
   "use": true
  },
  "TOON_off": {
-  "lit": "#B37359",
+  "lit": "#E6DDD3",
   "px": 9672,
   "pics": 1,
   "spread": 0.0,
-  "src": "base",
+  "src": "tone_1210",
   "use": false,
   "why": "작은 흰 물건이 조명색에 물듦",
   "org": "#EDEBE6"
@@ -386,11 +386,11 @@
   "use": true
  },
  "TOON_dark": {
-  "lit": "#3F3638",
+  "lit": "#44474E",
   "px": 8837,
   "pics": 2,
   "spread": 12.9,
-  "src": "base",
+  "src": "tone_1210",
   "use": false,
   "why": "고유색 (색상이 127도 바뀜)",
   "org": "#3E424A"
@@ -546,11 +546,11 @@
   "org": "#6F7379"
  },
  "TOON_board": {
-  "lit": "#C2886A",
+  "lit": "#E2E0E0",
   "px": 3411,
   "pics": 2,
   "spread": 30.4,
-  "src": "base",
+  "src": "tone_1210",
   "use": true
  },
  "TOON_red": {
@@ -1050,5 +1050,17 @@
   "spread": 40.3,
   "src": "all",
   "use": true
+ },
+ "TOON_ceiling": {
+  "lit": "#E4E1DF",
+  "src": "tone_1210"
+ },
+ "TOON_butcher_upper": {
+  "lit": "#D2CCC8",
+  "src": "tone_1210"
+ },
+ "TOON_case_base": {
+  "lit": "#C9C9CE",
+  "src": "tone_1210"
  }
 }

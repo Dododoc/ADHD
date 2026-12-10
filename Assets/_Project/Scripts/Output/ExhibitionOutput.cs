@@ -1,0 +1,138 @@
+using Klak.Spout;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace ADHD.Output
+{
+    /// 전시 출력 (12/10). Unity가 그린 화면 전체(위 생각 + 아래 영상, 1920×2160)를 Spout로 TouchDesigner에 넘긴다.
+    /// 씬 · 프리팹을 고치지 않도록 게임이 시작될 때 스스로 생겨서 씬이 바뀌어도 남는다 (보정 씬 → FlowFinal).
+    /// G: 매핑용 격자 화면 켜기/끄기 · M: 마우스 커서 보이기/숨기기 (실행 파일에서는 처음에 숨김)
+    public sealed class ExhibitionOutput : MonoBehaviour
+    {
+        const string PrefabPath = "ExhibitionOutput";      // Resources/ExhibitionOutput.prefab (SpoutSender가 붙어 있음)
+
+        [Header("Spout")]
+        [Tooltip("TouchDesigner의 Syphon Spout In TOP에서 고를 이름")]
+        [SerializeField] string spoutName = "ADHD_Main";
+        [SerializeField] SpoutSender sender;
+
+        [Header("매핑 격자 (G)")]
+        [SerializeField] int gridStep = 120;
+        [Tooltip("위 · 아래 화면 경계 (화면 아래에서부터, 픽셀). 1920×2160이면 1080")]
+        [SerializeField] int boundaryY = 1080;
+        [Tooltip("경계 위아래로 두 프로젝터가 겹치는 폭 (픽셀, 한쪽). 매핑 팀원과 정함")]
+        [SerializeField] int overlap = 60;
+
+        static ExhibitionOutput instance;
+        bool gridOn;
+        Texture2D gridTex;
+
+        public static ExhibitionOutput Instance => instance;
+        public bool GridVisible => gridOn;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (instance) return;
+            var prefab = Resources.Load<GameObject>(PrefabPath);
+            if (!prefab) { Debug.LogWarning("[Output] Resources/ExhibitionOutput 프리팹이 없어 Spout를 보내지 않음"); return; }
+            var go = Instantiate(prefab);
+            go.name = "Exhibition Output";
+            DontDestroyOnLoad(go);
+        }
+
+        void Awake()
+        {
+            if (instance && instance != this) { Destroy(gameObject); return; }
+            instance = this;
+            if (sender) sender.spoutName = spoutName;
+            if (!Application.isEditor) Cursor.visible = false;
+            Debug.Log($"[Output] Spout '{spoutName}' 보냄 {Screen.width}×{Screen.height}");
+        }
+
+        void OnDestroy()
+        {
+            if (instance == this) instance = null;
+            if (gridTex) Destroy(gridTex);
+        }
+
+        void Update()
+        {
+            var k = Keyboard.current;
+            if (k == null) return;
+            if (k.gKey.wasPressedThisFrame) SetGrid(!GridVisible);
+            if (k.mKey.wasPressedThisFrame) Cursor.visible = !Cursor.visible;
+            if (GridVisible && gridTex && (gridTex.width != Screen.width || gridTex.height != Screen.height)) DrawGrid();
+        }
+
+        public void SetGrid(bool on)
+        {
+            gridOn = on;
+            if (on) DrawGrid();
+        }
+
+        /// IMGUI로 그림: 보정 화면이 OnGUI로 그려져 uGUI 캔버스를 덮으므로, 격자는 그보다 앞(depth 가장 작게)에 둔다
+        void OnGUI()
+        {
+            GUI.depth = -10000;     // 모든 이벤트에서 정해야 순서에 반영됨 (Repaint에서만 정하면 무시됨)
+            if (!gridOn || !gridTex || Event.current.type != EventType.Repaint) return;
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), gridTex, ScaleMode.StretchToFill, false);
+        }
+
+        /// 격자: 회색 칸(gridStep) · 흰 가운데 십자 · 빨간 위아래 경계 · 노란 겹침 띠 · 네 모서리 초록 L자 · 위/아래 구역 색 띠
+        void DrawGrid()
+        {
+            int w = Mathf.Max(2, Screen.width), h = Mathf.Max(2, Screen.height);
+            float sy = h / 2160f;       // 화면이 1920×2160이 아닐 때 경계 · 겹침을 비율로 맞춤
+            int by = Mathf.RoundToInt(boundaryY * sy), ov = Mathf.RoundToInt(overlap * sy);
+            if (gridTex) Destroy(gridTex);
+            gridTex = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            var px = new Color32[w * h];
+            var upperTint = new Color32(0, 28, 48, 255);
+            var lowerTint = new Color32(36, 20, 0, 255);
+            for (int y = 0; y < h; y++)
+            {
+                var row = y >= by ? upperTint : lowerTint;
+                if (Mathf.Abs(y - by) <= ov) row = new Color32(70, 64, 0, 255);
+                for (int x = 0; x < w; x++) px[y * w + x] = row;
+            }
+            void Put(int x, int y, Color32 c) { if (x >= 0 && x < w && y >= 0 && y < h) px[y * w + x] = c; }
+            void HLine(int y, int t, Color32 c) { for (int d = 0; d < t; d++) for (int x = 0; x < w; x++) Put(x, y + d - t / 2, c); }
+            void VLine(int x, int t, Color32 c) { for (int d = 0; d < t; d++) for (int y = 0; y < h; y++) Put(x + d - t / 2, y, c); }
+            var gray = new Color32(110, 110, 110, 255);
+            int step = Mathf.Max(8, Mathf.RoundToInt(gridStep * sy));
+            for (int x = 0; x <= w; x += step) VLine(x, 1, gray);
+            for (int y = 0; y <= h; y += step) HLine(y, 1, gray);
+            var white = new Color32(255, 255, 255, 255);
+            VLine(w / 2, 3, white);
+            HLine(by + (h - by) / 2, 3, white);     // 위 화면 가운데
+            HLine(by / 2, 3, white);                // 아래 화면 가운데
+            var yellow = new Color32(255, 220, 0, 255);
+            HLine(by + ov, 2, yellow); HLine(by - ov, 2, yellow);
+            HLine(by, 5, new Color32(255, 40, 40, 255));
+            var green = new Color32(0, 255, 90, 255);
+            int arm = Mathf.RoundToInt(160 * sy);
+            for (int d = 0; d < 6; d++)
+                for (int i = 0; i < arm; i++)
+                {
+                    Put(i, d, green); Put(d, i, green);
+                    Put(w - 1 - i, d, green); Put(w - 1 - d, i, green);
+                    Put(i, h - 1 - d, green); Put(d, h - 1 - i, green);
+                    Put(w - 1 - i, h - 1 - d, green); Put(w - 1 - d, h - 1 - i, green);
+                }
+            // 원: 위 · 아래 화면 가운데에 지름 = 칸 4개 (워프가 찌그러졌는지 보기)
+            void Circle(int cx, int cy, int r, Color32 c)
+            {
+                for (int a = 0; a < 2000; a++)
+                {
+                    float t = a / 2000f * Mathf.PI * 2f;
+                    for (int d = -1; d <= 1; d++) Put(cx + Mathf.RoundToInt((r + d) * Mathf.Cos(t)), cy + Mathf.RoundToInt((r + d) * Mathf.Sin(t)), c);
+                }
+            }
+            Circle(w / 2, by + (h - by) / 2, step * 2, white);
+            Circle(w / 2, by / 2, step * 2, white);
+            gridTex.SetPixels32(px);
+            gridTex.Apply(false);
+        }
+    }
+}

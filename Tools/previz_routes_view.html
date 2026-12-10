@@ -69,6 +69,10 @@
 <aside id="list"></aside>
 <script>
 const ROUTES = /*ROUTES*/[];
+// 메모 처리 상태 (Tools/previz_memo_status.json): 컷 + 메모 앞부분으로 찾아 "✓ 반영" / "… 대기"를 붙임 (12/8 밤, 사용자: 고쳤는지 알 수 없음)
+const STATUS = /*STATUS*/[];
+const stOf = m => STATUS.find(s => s.cut === m.cut && m.text.startsWith(s.text));
+const stTxt = m => { const s = stOf(m); return s ? (s.done ? `  → ✓ 반영 (${s.date}): ${s.note}` : `  → … 대기: ${s.note}`) : ""; };
 const v = document.getElementById("v"), nav = document.getElementById("nav"), list = document.getElementById("list");
 const KEY = "previz_route_memos_v1";
 let memos = JSON.parse(localStorage.getItem(KEY) || "[]"), R = null, ri = 0, curIdx = -1, seamMode = false, seamStop = null;
@@ -102,12 +106,12 @@ function buildList() {
     if (i && c.after_tail && !R.cuts[i - 1].after_tail) { const s = document.createElement("div"); s.className = "split"; s.textContent = "── 꼬리 생각을 고른 뒤 ──"; list.appendChild(s); }
     const d = document.createElement("div"); d.className = "row"; d.id = "r" + i;
     d.innerHTML = `<span class="t">${fmt(c.t)}</span><span><span class="c">${c.cut}</span>${seamTag(c.seam)}${c.still ? ' <span class="n" style="color:var(--dim);font-size:11px">정지</span>' : ""}</span><span class="d">${c.d.toFixed(1)}초 · ${c.desc}</span>`;
-    memos.filter(m => m.route === R.key && m.cut === c.cut).forEach(m => { const e = document.createElement("div"); e.className = "m"; e.textContent = `${fmt(m.t)} (컷 안 ${m.local.toFixed(1)}초) ${m.text}`; d.appendChild(e); });
+    memos.filter(m => m.route === R.key && m.cut === c.cut).forEach(m => { const e = document.createElement("div"); e.className = "m"; e.textContent = `${fmt(m.t)} (컷 안 ${m.local.toFixed(1)}초) ${m.text}${stTxt(m)}`; const s = stOf(m); if (s && s.done) e.style.color = "#7fd49a"; d.appendChild(e); });
     d.onclick = () => { v.currentTime = c.t + 0.001; };
     list.appendChild(d);
   });
   const mine = memos.filter(m => m.route === R.key);
-  document.getElementById("memos").textContent = mine.length ? mine.map(m => `${fmt(m.t)}  ${m.cut} 컷 안 ${m.local.toFixed(1)}초  ${m.text}`).join("\n") : "(이 경로 메모 없음)";
+  document.getElementById("memos").textContent = mine.length ? mine.map(m => `${fmt(m.t)}  ${m.cut} 컷 안 ${m.local.toFixed(1)}초  ${m.text}${stTxt(m)}`).join("\n") : "(이 경로 메모 없음)";
   curIdx = -1;
 }
 function tick() {

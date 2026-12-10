@@ -11,7 +11,7 @@
   THROUGH   다음 위치까지 가는 길에 물건이 있음: 무릎(0.4m) · 허리(1.0m) 높이 수평 광선
   CART      카트 바닥 자리에 물건이 있음 (카트 중심 · 앞뒤 · 좌우 5점에서 아래로)
   FACE      보는 방향 0.3m 안에 물건 (얼굴이 붙음)
-  SPEED     걷는 속도 1.1m/s 넘음      TURN   고개 도는 속도 120도/초 넘음
+  SPEED     걷는 속도 1.1m/s 넘음      TURN   고개 도는 속도 60도/초 넘음 (12/9 규칙 2판, 예전 120)
 """
 import bpy, json, math, os
 from mathutils import Vector
@@ -101,7 +101,7 @@ def main():
                     if seg.length / DT > 1.1:
                         issues.append({"t": smp["t"], "kind": "SPEED", "obj": f"{seg.length / DT:.2f}m/s", "x": p.x, "y": p.y})
                 ang = math.degrees(math.acos(max(-1, min(1, Vector((samples[-2]["fx"], samples[-2]["fy"], samples[-2]["fz"])).dot(fwd)))))
-                if ang / DT > 120:
+                if ang / DT > 60:   # 12/9 1인칭 규칙 2판: 120 → 60 (영상 생성 한계, Docs/FIRST_PERSON_RULES.md)
                     issues.append({"t": smp["t"], "kind": "TURN", "obj": f"{ang / DT:.0f}deg/s", "x": p.x, "y": p.y})
             prev = p
         kinds = sorted({x["kind"] for x in issues})

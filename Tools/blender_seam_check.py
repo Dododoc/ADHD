@@ -2,7 +2,7 @@
 눈 위치 · 보는 방향 · 카트 · 든 물건이 같은지 본다 (프리비즈와 같은 1인칭 값).
 
   blender -b --python Tools/blender_seam_check.py -- mart
-종류: OK 이어짐 / BREAK 끊김 / STILL 정지 그림 컷과의 이음새 / PHONE 장소가 안 보이는 폰 근접 컷(K0-1)과의 이음새
+종류: OK 이어짐 / BREAK 끊김 / CUT 렌즈가 확 바뀌는 편집 컷(12/9) / STILL 정지 그림 컷과의 이음새 / PHONE 장소가 안 보이는 폰 근접 컷(K0-1)과의 이음새
 결과: Art/Renders/paths/<장면>_seams.json, 화면에 이음새 목록 (OK / BREAK)
 """
 import json, math, os, sys
@@ -55,7 +55,10 @@ for (a, b), used in pairs.items():
     ph = lambda x: "phone" if x.startswith("phone_") else x   # 같은 폰에서 화면만 바뀌는 것은 이어짐 (화면은 Unity)
     ia = sorted(ph(i["prop"]) for i in A["items"]); ib = sorted(ph(i["prop"]) for i in B["items"])
     still = any(any(k in (cuts[c].get("how") or "") for k in STILL_KEYS) for c in (a, b))
-    kind = "PHONE" if a in PHONE_CUT or b in PHONE_CUT else ("OK" if d < 0.05 and ang < 3 and cart < 0.05 and ia == ib else ("STILL" if still else "BREAK"))
+    la, lb = cuts[a].get("lens", 24), cuts[b].get("lens", 24)
+    lens_cut = max(la, lb) / max(1, min(la, lb)) >= 1.5   # 12/9: 렌즈가 1.5배 넘게 바뀜 = 의도한 편집 컷 (캠핑 C1-1 50mm · C3-1 85mm 근접). 화면 크기가 확 달라져 끊김으로 안 보임
+    ok = d < 0.05 and ang < 3 and cart < 0.05 and ia == ib
+    kind = "PHONE" if a in PHONE_CUT or b in PHONE_CUT else ("OK" if ok else ("STILL" if still else ("CUT" if lens_cut else "BREAK")))
     why = []
     if d >= 0.05: why.append(f"자리 {d:.2f}m")
     if ang >= 3: why.append(f"방향 {ang:.0f}도")
@@ -64,4 +67,4 @@ for (a, b), used in pairs.items():
     out.append({"from": a, "to": b, "kind": kind, "why": why, "routes": used})
     print("SEAM", kind, a, "->", b, "; ".join(why), f"({len(used)}경로)", flush=True)
 json.dump(out, open(os.path.join(ROOT, "Art", "Renders", "paths", f"{scene}_seams.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("SEAM_DONE", {k: sum(1 for o in out if o["kind"] == k) for k in ("OK", "BREAK", "STILL", "PHONE")})
+print("SEAM_DONE", {k: sum(1 for o in out if o["kind"] == k) for k in ("OK", "BREAK", "STILL", "PHONE", "CUT")})

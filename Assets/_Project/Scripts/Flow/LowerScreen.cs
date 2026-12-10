@@ -56,8 +56,10 @@ namespace ADHD.Flow
         [Tooltip("이 컷이 나오는 동안 그림 속 폰 화면(비어 있음) 위에 통화 화면을 그린다. 수신 화면으로 시작해 그 컷의 대사 자막이 뜰 때 통화 중으로 바뀐다")]
         [SerializeField] string callCut = "K0-1";
         [SerializeField] string callName = "민수";
-        [Tooltip("폰 화면 왼쪽 위의 시계. 매장 시계가 16:02인 순간")]
-        [SerializeField] string callClock = "4:02";
+        [Tooltip("폰 화면 시계. 매장 시계가 15:39인 순간 (12/9: 매장 15:02 → 15:39, 계산대 15:42, 약속은 3시 반). 울리는 동안은 크게")]
+        [SerializeField] string callClock = "3:39";
+        [Tooltip("울리는 동안 이름 아래에 뜨는 글 (12/9 사용자 승인: 이미 전화가 왔었는데 몰랐음 = 시간이 흐름)")]
+        [SerializeField] string callMissed = "부재중 전화 2통";
         [Tooltip("그림 안에서 폰 화면이 있는 자리 (왼쪽 아래 0,0 · 오른쪽 위 1,1 기준의 x, y, 너비, 높이). 꾸민 그림 M46_K0-1 기준")]
         [SerializeField] Rect callScreen = new Rect(0.4067f, 0.2582f, 0.1866f, 0.6377f);
 
@@ -146,6 +148,9 @@ namespace ADHD.Flow
         bool callOn, callTalking;
         float callTalkStart;
         int callShownSecond = -2;
+        RectTransform callPhone;               // 폰 화면 판 (callScreen 자리, 또는 phone_track을 따라 움직임)
+        Text callClockSmall, callClockBig, callMissedText;
+        JObject phoneTrack;                    // flow.json phone_track: 컷 → [[t, cx, cy, w, h, rot], ...] (Tools/blender_phone_track.py)
 
         /// 떨어진 생각이 내려앉는 자리 (위쪽 1/4). ThoughtScreen이 떨어뜨릴 목표로 씀
         public RectTransform LandTarget => landRect;
@@ -194,6 +199,7 @@ namespace ADHD.Flow
             modeToast.gameObject.AddComponent<Outline>().effectColor = new Color(0, 0, 0, 0.85f);
             var badgeEdge = photoBadge.gameObject.AddComponent<Outline>();      // 흰 그림 위에서도 읽히게
             badgeEdge.effectColor = new Color(0, 0, 0, 0.85f); badgeEdge.effectDistance = new Vector2(1.5f, -1.5f);
+            BuildCutFx();      // 눈 깜빡임 · 암전 · 가격 숫자 (LowerScreenCutFx.cs)
         }
 
         Text photoBadge, modeToast;
@@ -227,14 +233,16 @@ namespace ADHD.Flow
         {
             callRoot = UiKit.Rect("Call", frame, Vector2.zero, Vector2.one);
             callGroup = callRoot.gameObject.AddComponent<CanvasGroup>(); callGroup.alpha = 0; callGroup.blocksRaycasts = false;
-            var phone = UiKit.Rect("Phone", callRoot, callScreen.min, callScreen.max);
+            var phone = callPhone = UiKit.Rect("Phone", callRoot, callScreen.min, callScreen.max);
             callBack = phone.gameObject.AddComponent<Image>(); callBack.raycastTarget = false;
             gradColor = Gradient(new Color32(112, 68, 110, 255), new Color32(38, 38, 50, 255));
             gradMono = Gradient(new Color32(92, 92, 96, 255), new Color32(30, 30, 34, 255));
             iconFont = Font.CreateDynamicFontFromOSFont("Segoe MDL2 Assets", 32);
             var white = new Color32(245, 245, 248, 255); var soft = new Color(1f, 1f, 1f, 0.62f);
 
-            CallText("Clock", phone, 0.968f, 15, white, 0.165f).text = callClock;
+            callClockSmall = CallText("Clock", phone, 0.968f, 15, white, 0.165f); callClockSmall.text = callClock;
+            callClockBig = CallText("ClockBig", phone, 0.918f, 30, white); callClockBig.text = callClock;     // 울리는 동안: 크게 (시간이 흐른 것이 읽히게)
+            callMissedText = CallText("Missed", phone, 0.772f, 15, new Color32(255, 140, 128, 255)); callMissedText.text = callMissed;
             for (int i = 0; i < 4; i++) Bar("Signal" + i, phone, 0.735f + i * 0.02f, 0.9625f, 0.013f, 0.004f + i * 0.003f, white);
             Bar("Battery", phone, 0.845f, 0.9625f, 0.07f, 0.012f, white);
             callStatus = CallText("Status", phone, 0.869f, 17, soft);
@@ -324,7 +332,7 @@ namespace ADHD.Flow
 
         void SetCall(bool on)
         {
-            if (on) { callTalking = false; callShownSecond = -2; }      // 전화 컷이 시작될 때마다 수신 화면부터
+            if (on && !callOn) { callTalking = false; callShownSecond = -2; }      // 전화가 시작될 때 수신 화면부터. 통화하며 다음 컷으로 이어지면 그대로 (12/9)
             callOn = on;
         }
 
@@ -336,6 +344,8 @@ namespace ADHD.Flow
             callRoot.localScale = imgStart.rectTransform.localScale;
             bool ring = !callTalking;
             if (callRing.activeSelf != ring) { callRing.SetActive(ring); callTalk.SetActive(!ring); }
+            callClockBig.gameObject.SetActive(ring); callMissedText.gameObject.SetActive(ring); callClockSmall.gameObject.SetActive(!ring);
+            PlacePhone();
             bool mono = lookMode == LookMode.Mono;      // 흑백 톤일 때는 바탕과 버튼도 색 없이
             callBack.sprite = mono ? gradMono : gradColor;
             callGreen.color = mono ? new Color32(226, 228, 234, 255) : new Color32(62, 140, 66, 255);
@@ -347,6 +357,36 @@ namespace ADHD.Flow
             callStatus.text = ring ? "휴대전화" : $"{sec / 60:00}:{sec % 60:00}";
         }
 
+        /// 전화 컷에서 손에 든 폰 화면의 자리 표를 받아 둔다 (flow.json phone_track). 이 표에 있는 컷이 나오는 동안 통화 화면이 폰을 따라 움직인다
+        public void SetPhoneTrack(JObject table) => phoneTrack = table;
+
+        bool IsCallCut(string cutId) => cutId == callCut || phoneTrack?[cutId] is JArray;
+
+        /// 폰 화면 판을 지금 컷 위치(CutTime01)의 폰 자리로 옮김. 표가 없는 컷(K0-1 정지 그림)은 callScreen 자리. 폰이 안 보이는 순간은 숨김
+        void PlacePhone()
+        {
+            if (shownCut == null || phoneTrack?[shownCut] is not JArray tr || tr.Count == 0)
+            {
+                callPhone.anchorMin = callScreen.min; callPhone.anchorMax = callScreen.max;
+                callPhone.sizeDelta = Vector2.zero; callPhone.anchoredPosition = Vector2.zero;
+                callPhone.localScale = Vector3.one; callPhone.localRotation = Quaternion.identity; callPhone.gameObject.SetActive(true);
+                return;
+            }
+            float t = CutTime01; JArray a = null, b = null;
+            foreach (var row in tr.OfType<JArray>()) { if ((float)row[0] <= t) a = row; else { b = row; break; } }
+            bool seen = a != null && (b == null ? t - (float)a[0] < 0.03f : (float)b[0] - (float)a[0] < 0.05f);   // 표본 사이가 벌어지면 폰이 안 보이던 구간
+            callPhone.gameObject.SetActive(seen);
+            if (!seen) return;
+            float k = b == null ? 0f : Mathf.InverseLerp((float)a[0], (float)b[0], t);
+            float V(int i) => Mathf.Lerp((float)a[i], (float)(b ?? a)[i], k);
+            var c = new Vector2(V(1), V(2));
+            callPhone.anchorMin = callPhone.anchorMax = c; callPhone.anchoredPosition = Vector2.zero;
+            var size = frame.rect.size;
+            callPhone.sizeDelta = new Vector2(size.x * callScreen.width, size.y * callScreen.height);          // 꾸민 화면 크기 그대로 두고 비율로 줄임 (글자 크기가 같이 줄도록)
+            callPhone.localScale = new Vector3(V(3) / callScreen.width, V(4) / callScreen.height, 1f);
+            callPhone.localRotation = Quaternion.Euler(0f, 0f, V(5));
+        }
+
         /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
         public void SetLines(JObject table) => lines = table;
 
@@ -354,8 +394,7 @@ namespace ADHD.Flow
         {
             StopLineWaits();
             if (lines == null || lines[cutId] is not JArray list) return;
-            float dur = CutSeconds(cutId) / (HasVideo(cutId) ? 1f : Mathf.Max(0.1f, photoSpeed));   // 콘티 컷 배속에 맞춤
-            foreach (var l in list.OfType<JObject>()) lineWaits.Add(StartCoroutine(LineAt(l, dur)));
+            foreach (var l in list.OfType<JObject>()) lineWaits.Add(StartCoroutine(LineAt(cutId, l)));   // 12/9: 초가 아니라 컷 안의 비율로 (영상 길이가 프리비즈와 달라도 맞게)
         }
 
         void StopLineWaits()
@@ -364,9 +403,11 @@ namespace ADHD.Flow
             lineWaits.Clear();
         }
 
-        IEnumerator LineAt(JObject l, float cutSeconds)
+        IEnumerator LineAt(string cutId, JObject l)
         {
-            yield return new WaitForSeconds(cutSeconds * (float)l["at"]);
+            bool still = false;
+            yield return WaitCut01(cutId, (float)l["at"], ok => still = ok);
+            if (!still) yield break;
             Subtitle((string)l["who"], (string)l["text"], (float)l["sec"] / Mathf.Max(1f, Speed));
         }
 
@@ -583,17 +624,22 @@ namespace ADHD.Flow
 
         IEnumerator PlayOne(string cutId)
         {
-            StartLines(cutId);      // 이 컷의 대사 자막 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
+            yield return BeginCutFx(cutId);     // 이 컷 앞의 암전 (K3-1b)
+            StartLines(cutId);      // 이 컷의 대사 자막
+            StartCutFx(cutId);      // 깜빡임 · 가격 숫자 · 암전 풀기 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
             restingOnEndFrame = false;
             var info = ContiLibrary.Info(cutId);
             float dur = (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
             if (loopShown)      // 시험 영상이 도는 동안: 그림은 바꾸지 않고 컷 길이만큼만 기다림 (흐름은 그대로 진행)
             {
                 SetLabel(cutId, info.title != "" ? info.title : info.note);
+                LinkBegin(cutId);
                 SkipRequested = StopRequested = false;
-                for (float t = 0; t < dur && !SkipRequested && !StopRequested && loopShown; t += Time.deltaTime) yield return null;
+                for (float t = 0; t < dur && !SkipRequested && !StopRequested && loopShown; t += Time.deltaTime) { linkPhoto01 = t / dur; yield return null; }
+                bool stoppedLoop = StopRequested;
                 if (SkipRequested || StopRequested) ClearSubtitle();
                 SkipRequested = StopRequested = false;
+                LinkEnd(cutId, !stoppedLoop);
                 yield break;
             }
             if (File.Exists(VideoPath(cutId)))
@@ -610,14 +656,17 @@ namespace ADHD.Flow
             imgEnd.texture = ContiLibrary.Frame(cutId, true);
             imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
-            SetCall(cutId == callCut);
+            SetCall(IsCallCut(cutId));
             ReleaseScreen();
             SetLabel(cutId, info.title != "" ? info.title : info.note);
+            LinkBegin(cutId);
             SkipRequested = StopRequested = false;
+            bool stoppedPhoto = false;
             for (float t = 0; t < dur; t += Time.deltaTime)
             {
-                if (SkipRequested || StopRequested) { ClearSubtitle(); break; }      // 넘긴 컷의 대사는 지움 (아직 안 뜬 것도)
+                if (SkipRequested || StopRequested) { stoppedPhoto = StopRequested; ClearSubtitle(); break; }      // 넘긴 컷의 대사는 지움 (아직 안 뜬 것도)
                 float u = t / dur;
+                linkPhoto01 = u;
                 float a = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(holdStart, 1f - holdEnd, u));
                 imgEnd.color = new Color(1, 1, 1, a);
                 float s = Mathf.Lerp(1f, pushIn, u);
@@ -628,6 +677,7 @@ namespace ADHD.Flow
             // 끝 프레임으로 고정 (다음 컷의 시작이나 멈춤 화면과 이어짐)
             restingOnEndFrame = true;
             imgStart.texture = imgEnd.texture; imgStart.color = Color.white; imgEnd.color = new Color(1, 1, 1, 0);
+            LinkEnd(cutId, !stoppedPhoto);
         }
 
         /// 영상 파일을 열어 첫 프레임까지 준비한다 (화면에 붙이는 것은 부르는 쪽에서)
@@ -681,17 +731,18 @@ namespace ADHD.Flow
             VideoPlayer.EventHandler onEnd = _ => ended = true;
             video.loopPointReached += onEnd;
             ShowVideo();
-            SetCall(cutId == callCut);
+            SetCall(IsCallCut(cutId));
             ReleaseScreen();
             videoCut = cutId;
             SetPhotoMark(false);
             SetLabel(cutId, "영상 · " + (info.title != "" ? info.title : info.note));
+            LinkBegin(cutId);
             SkipRequested = StopRequested = false;
-            bool skipped = false;
+            bool skipped = false, stoppedVideo = false;
             while (!ended && !loopShown)
             {
                 if (calibrationPaused) { yield return null; continue; }
-                if (StopRequested) { ClearSubtitle(); videoCut = null; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
+                if (StopRequested) { ClearSubtitle(); videoCut = null; stoppedVideo = true; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
                 if (SkipRequested && !skipped)      // 한 번만 (넘기기 신호가 매 프레임 다시 들어와도 끝 프레임으로 가는 것을 방해하지 않게)
                 {
                     video.Pause(); video.frame = (long)video.frameCount - 1; video.Play();   // 건너뛰어도 마지막 프레임에서 끝나게
@@ -705,6 +756,7 @@ namespace ADHD.Flow
             if (!loopShown) video.Pause();
             SkipRequested = StopRequested = false;
             video.loopPointReached -= onEnd;
+            LinkEnd(cutId, !stoppedVideo);
             done(true);
         }
 
@@ -769,6 +821,7 @@ namespace ADHD.Flow
         public void Clear()
         {
             seenCuts.Clear(); backPending = false;
+            StopCutFx(); dipped = false; if (dipCover != null) SetDip(0f);
             SetPhotoMark(false);
             diary.alpha = 0;
             shownCut = null;

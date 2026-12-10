@@ -43,6 +43,7 @@ namespace ADHD.Flow
         {
             F = JObject.Parse(flowJson.text);
             lower.SetLines(F["lines"] as JObject);
+            lower.SetPhoneTrack(F["phone_track"] as JObject);   // 12/9: 걸으며 든 폰 위에 통화 화면
             Restart();
         }
 

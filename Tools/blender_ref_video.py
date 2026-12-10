@@ -279,7 +279,7 @@ def s0_12(only=None):
         return (*path[-1][1], path[-1][2])
     def gaze(t):
         fy = -2.5 * _mj(t, 1.5, 2.9) * (1 - _mj(t, 3.0, 4.4))                    # 친구가 왼쪽으로 돌 때 눈 · 고개가 조금 따라감
-        down = _mj(t, 3.3, 4.9)                                                  # 폰이 화면에 들어온 뒤 고개가 늦게 숙여짐
+        down = _mj(t, 2.7, 5.1)                                                  # 폰을 올리는 동안 고개도 천천히 같이 숙임 (12/9 사용자 메모 S0-1 3.1: 늦게 · 빠르게 숙여 딱딱했음, 3.3~4.9초 → 2.7~5.1초)
         up = _mj(t, 6.35, 7.6)
         out, back = _mj(t, 7.1, 8.0), _mj(t, 8.7, 9.65)
         drift = 2.0 * _mj(t, 7.8, 8.9) * (1 - back)
@@ -303,7 +303,7 @@ def s0_12(only=None):
         cam.location = pos - R_EYE + eye + Vector((0.002 * br, 0, 0.003 * br))
         cam.rotation_euler = _head(yaw, pitch, -0.07 * (yaw - y1)).to_euler()
         bpy.context.view_layer.update()
-        h = _mj(t, 2.3, 4.0) * (1 - _mj(t, 6.2, 7.5))                            # 폰: 주머니 → 얼굴 앞 → 주머니
+        h = _mj(t, 2.2, 4.4) * (1 - _mj(t, 6.2, 7.5))                            # 폰: 주머니 → 얼굴 앞 → 주머니 (12/9: 올리는 시간 1.7 → 2.2초)
         sh = 0.002 * math.sin(7.3 * t) * h                                       # 손 떨림 2mm
         w = center + POCKET * (1 - h) + Vector((sh, 0.05 * math.sin(math.pi * h), 0.6 * sh))
         pc = cam.matrix_world.inverted() @ w

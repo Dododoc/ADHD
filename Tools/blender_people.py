@@ -43,7 +43,8 @@ SIT_DZ = -0.335
 
 
 def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casualsuit01", "shoes01"), hair="short02",
-           pose="stand", colors=None, collection="CHR", night=False, age=None, dz=0.0, reach=None):
+           pose="stand", colors=None, collection="CHR", night=False, age=None, dz=0.0, reach=None, split=0.98, keep_rig=False):
+    """keep_rig=True (12/10): 메쉬로 굳히지 않고 뼈대를 남김 (컷 안에서 팔을 움직일 사람, 예: K2f-1 친구). 뼈대 = <이름>_rig, 뿌리 아래"""
     colors = colors or {}
     k = height / 1.75
     place = Matrix.Translation((x, y, dz)) @ Matrix.Rotation(math.radians(face_deg + 180), 4, "Z") @ Matrix.Scale(k, 4)   # 뿌리의 변환 (아래에서 뿌리에 그대로 넣음)
@@ -98,7 +99,10 @@ def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casuals
     new_objs = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
     parts = []
     for o in new_objs:
-        me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+        if keep_rig:   # 원본 메쉬에 재질만 바꿔 그대로 씀 (뼈대 변형 유지)
+            me = o.data
+        else:
+            me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
         n = o.name.lower()
         key = "hair" if ("hair" in n or hair and hair in n) else "shoes" if "shoe" in n else "skin" if o == basemesh else "top"
         me.materials.clear()
@@ -106,17 +110,32 @@ def person(name, x, y, face_deg, sex="male", height=1.72, clothes=("male_casuals
             me.materials.append(toon(f"TOON_{name}_top", col["top"], **kw)); me.materials.append(toon(f"TOON_{name}_bottom", col["bottom"], **kw))
             zs = [v.co.z for v in me.vertices]; zc = min(zs) + (max(zs) - min(zs)) * 0.0 if zs else 0
             for p in me.polygons:
-                p.material_index = 1 if (o.matrix_world @ me.vertices[p.vertices[0]].co).z < 0.98 else 0
+                p.material_index = 1 if (o.matrix_world @ me.vertices[p.vertices[0]].co).z < split else 0   # split: 윗옷/아랫옷 색 경계 높이 (셔츠 뒷자락이 내려오는 옷은 낮춤)
         else:
             me.materials.append(toon(f"TOON_{name}_{key}", col[key], **kw))
         for p in me.polygons:
             p.use_smooth = True
-        ob = bpy.data.objects.new(f"{name}_{key}_{len(parts)}", me); coll(collection).objects.link(ob)
-        ob.matrix_world = o.matrix_world.copy(); parts.append(ob)
+        if keep_rig:
+            ob = o; ob.name = f"{name}_{key}_{len(parts)}"
+            for uc in list(ob.users_collection): uc.objects.unlink(ob)
+            coll(collection).objects.link(ob); parts.append(ob)
+        else:
+            ob = bpy.data.objects.new(f"{name}_{key}_{len(parts)}", me); coll(collection).objects.link(ob)
+            ob.matrix_world = o.matrix_world.copy(); parts.append(ob)
+    if keep_rig and rig:
+        rig.name = f"{name}_rig"
+        for uc in list(rig.users_collection): uc.objects.unlink(rig)
+        coll(collection).objects.link(rig)
+        for bn in [b for b in rig.pose.bones for c in b.constraints if c.type == "IK"]:
+            for c in list(bn.constraints):
+                if c.type == "IK": bn.constraints.remove(c)
+        parts.append(rig)
     for o in [o for o in bpy.data.objects if o not in before and o not in parts]:
         bpy.data.objects.remove(o, do_unlink=True)
     root = bpy.data.objects.new(name, None); coll(collection).objects.link(root)
     for ob in parts:
+        if keep_rig and ob.parent in parts:
+            continue   # 뼈대 · 몸에 붙은 메쉬는 부모를 따라감
         ob.parent = root
     root.scale = (k, k, k); root.location = (x, y, dz); root.rotation_euler.z = math.radians(face_deg + 180)   # MPFB 사람은 -y를 봄. face_deg 0 = +y를 봄 (마네킹과 같은 규칙)
     for side, p in hands.items():

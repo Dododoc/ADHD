@@ -8,6 +8,7 @@
 보는 법: 파일을 열고 Space(재생). 화면은 카메라 시점 · 단색(Solid, 재질 색)으로 저장됨. 타임라인의 마커를 눌러 컷으로 이동
 
 움직임 규칙은 Tools/blender_previz.py와 같다 (시작 → 끝을 사람 몸처럼, 걷는 흔들림, 든 물건이 아래에서 올라오고 내려감).
+12/9부터 1인칭 팔(회색 후드 소매 + 맨손)이 들어감 (blender_fp_arms.py, --no-arms로 끔).
 아직 없는 것: 사람 · 손동작 연기, 시계 숫자 바꾸기, S0-1 · S0-2 · S1-1의 손으로 만든 움직임(여기서는 기본 움직임)
 """
 import bpy, json, math, os, sys
@@ -114,6 +115,14 @@ def main():
     cartk = {"f": [], "loc": [], "rz": []}
     heldk = {p: {"f": [], "loc": [], "q": [], "sc": []} for p in held_roots}
     movek = {}
+    # 컷 값 actors로 움직이는 물체 (친구 · 친구 손): 모든 프레임에 자리를 넣고, 그 컷 밖에서는 원래 자리 (12/8 밤 2차)
+    act_objs = {}
+    for cid, _ in seq:
+        for ac in cuts[cid].get("actors") or []:
+            o = bpy.data.objects.get(ac["obj"])
+            if o and o.name not in act_objs:
+                o.rotation_mode = "XYZ"; act_objs[o.name] = (tuple(o.location), tuple(o.rotation_euler))
+    actk = {nm: {"f": [], "v": []} for nm in act_objs}
     table = []
     f0 = 0; q_prev = None
     for cid, label in seq:
@@ -123,7 +132,8 @@ def main():
         still = any(k in (cut.get("how") or "") for k in STILL_KEYS)
         sec = seconds(cut, A, B, still)
         n = int(round(sec * FPS))
-        table.append({"cut": cid, "frame": f0, "frames": n, "sec": sec, "section": label, "title": cut.get("title", ""), "note": cut.get("note", ""), "how": cut.get("how", "")})
+        table.append({"cut": cid, "frame": f0, "frames": n, "sec": sec, "section": label, "title": cut.get("title", ""), "note": cut.get("note", ""), "how": cut.get("how", ""),
+                      "clock": (cut.get("end") or {}).get("clock") or (cut.get("start") or {}).get("clock")})   # 시계 글자는 키프레임이 안 되어 컷마다 빠른 렌더가 바꿈 (12/9)
         s.timeline_markers.new(cid, frame=f0)
         phase = 0.0; last_sig = None
         for i in range(n):
@@ -135,6 +145,9 @@ def main():
             if q_prev is not None and q.dot(q_prev) < 0: q = -q
             q_prev = q
             camk["f"].append(fr); camk["loc"].append(tuple(st["loc"])); camk["q"].append(tuple(q)); camk["lens"].append(st["lens"])
+            for nm, (l0, r0) in act_objs.items():
+                av = st.get("actors", {}).get(nm)
+                actk[nm]["f"].append(fr); actk[nm]["v"].append(tuple(av) if av else l0 + r0)
             if cart:
                 hid = st["cart"] is None
                 for o in cart_fam: vis.set(o.name, fr, hid)
@@ -187,6 +200,10 @@ def main():
         for j in range(3): fcurve_set(r, "location", j, k["f"], [v[j] for v in k["loc"]], "CONSTANT")
         for j in range(4): fcurve_set(r, "rotation_quaternion", j, k["f"], [v[j] for v in k["q"]], "CONSTANT")
         for j in range(3): fcurve_set(r, "scale", j, k["f"], [v[j] for v in k["sc"]], "CONSTANT")
+    for nm, k in actk.items():
+        o = bpy.data.objects[nm]
+        for j in range(3): fcurve_set(o, "location", j, k["f"], [v[j] for v in k["v"]])
+        for j in range(3): fcurve_set(o, "rotation_euler", j, k["f"], [v[3 + j] for v in k["v"]])
     for nm, ev in vis.ev.items():
         o = bpy.data.objects[nm]
         if ev[0][0] != 0: ev = [(0, base_hidden[nm])] + ev
@@ -211,6 +228,10 @@ def main():
                 sp.overlay.show_overlays = False
     out = os.path.join(root, "Art", "Blender", "previz"); os.makedirs(out, exist_ok=True)
     json.dump(table, open(os.path.join(out, f"{s.name}_previz_cuts.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if "--no-arms" not in sys.argv:   # 1인칭 팔 (12/9): 카메라 · 카트 · 든 물건 키를 읽어 손 목표를 키로 넣음 (Tools/blender_fp_arms.py)
+        _ns = {"__name__": "fp_arms"}
+        exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender_fp_arms.py"), encoding="utf-8").read(), _ns)
+        _ns["add_fp_arms"]()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, f"{s.name}_previz.blend"))
     print("SCENE_DONE", s.name, len(seq), "cuts", f0, "frames", flush=True)
 

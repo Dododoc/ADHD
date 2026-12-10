@@ -78,6 +78,7 @@ internal static partial class MarketVideoLandmarks
         "M2-2" => (Pot,Pack), "M3-1" => (Lock,Lock), "M3-2" => (Lock,Hub),
         "M3-1c" or "M3-1g" => (Conversation,Conversation),
         "M3-1s" or "M3-1n" => (Handset,Handset), "M4-1" or "M4-1g" => (Gallery,Gallery),
+        "M3-1sp" => (Handset,Handset), "M4-1p" or "M4-1gp" or "M4-1t" or "M4-1gt" => (Gallery,Gallery),   // 12/9: 폰 그림을 허브 M4-1과 같은 렌즈(24)로 다시 그림 → 같은 폰 자리
         "M4-2" => (CampPhoto,TinyPhone), "M5-1" => (Hub,Toys), "M5-2" => (Toys,ToyBox),
         "M5-3" => (PlushShelf,Plush), "M6-1" => (SaleSign,Cooler), "M6-2" => (BeerShelf,BeerCan),
         "K0-1" => (Hub,Handset), "K1-1" => (CounterFar,Counter), "K2-1" => (Counter,Cart),

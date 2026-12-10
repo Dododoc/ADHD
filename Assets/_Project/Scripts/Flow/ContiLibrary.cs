@@ -36,7 +36,13 @@ namespace ADHD.Flow
                 t = new Texture2D(2, 2, TextureFormat.RGB24, false) { name = key, wrapMode = TextureWrapMode.Clamp };
                 if (!t.LoadImage(File.ReadAllBytes(path), true)) { Object.Destroy(t); t = null; }
             }
-            if (t == null) Debug.LogWarning($"[Conti] 프레임 없음: {path}");
+            if (t == null)
+            {
+                // 카트 내용별로 나눈 컷(K1-1a · K1-1m 등)의 그림이 아직 없으면 같은 움직임의 기본 컷(K1-1) 그림을 대신 씀
+                string baseId = System.Text.RegularExpressions.Regex.Replace(cutId, "(?<=\\d)[a-z]+$", "");
+                if (baseId != cutId) { Debug.Log($"[Conti] {key} 없음 → {baseId} 그림으로 대신"); t = Frame(baseId, end); }
+                else Debug.LogWarning($"[Conti] 프레임 없음: {path}");
+            }
             texCache[key] = t;
             return t;
         }
