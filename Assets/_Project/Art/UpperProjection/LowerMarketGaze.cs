@@ -60,15 +60,6 @@ namespace ADHD.Flow
         }
 
         // Calibrated viewport is relative to the lower picture only, bottom left = (0,0).
-        internal bool TryMouseInFrame(out Vector2 uv)
-        {
-            uv=default;
-            if (!frame || Mouse.current==null || !Application.isFocused) return false;
-            if (!frameCanvas) frameCanvas=frame.GetComponentInParent<Canvas>().rootCanvas;
-            return Mouse.current.displayIndex.ReadValue()==frameCanvas.targetDisplay
-                && TryScreenPointInFrame(Mouse.current.position.ReadValue(),out uv);
-        }
-
         internal bool TryScreenPointInFrame(Vector2 pixel,out Vector2 uv)
         {
             uv=default;
@@ -82,31 +73,15 @@ namespace ADHD.Flow
             return true;
         }
 
-        internal MarketMemory MemoryUnderPointer(Vector2 uv,MarketMemory caption,out bool onCaption,bool includeArrival = false)
+        internal bool IsOverMemoryCaption(Vector2 viewport, string caption)
         {
-            onCaption=false;
-            if (shownCut==null || !imgStart || !imgStart.texture || imgStart.color.a<.35f) return default;
-            if (uv.x<0 || uv.y<0 || uv.x>1 || uv.y>1) return default;
-            if (caption.Text!=null && landed.text==caption.Text && landed.color.a>.35f)
-            {
-                var local=landRect.InverseTransformPoint(frame.TransformPoint(Rect.NormalizedToPoint(frame.rect,uv)));
-                var size=new Vector2(Mathf.Min(landed.preferredWidth,landRect.rect.width),landed.preferredHeight);
-                if (new Rect(landRect.rect.center-size*.5f,size).Contains(local))
-                {
-                    onCaption=true;
-                    return caption;
-                }
-            }
-            // The two rendered frames dissolve in place. During their overlap, only use the
-            // dominant image or a landmark actually shared by both images at this pixel.
-            var imageUv=(uv-Vector2.one*.5f)/FrameScale+Vector2.one*.5f;
-            float blend=FrameBlend;
-            bool end=restingOnEndFrame || blend>=.5f;
-            var hit=MarketVideoLandmarks.Hit(shownCut,end,imageUv,includeArrival);
-            if (!restingOnEndFrame && blend>.36f && blend<.64f &&
-                MarketVideoLandmarks.Hit(shownCut,!end,imageUv,includeArrival).Text!=hit.Text) return default;
-            return hit;
+            if (caption == null || landed.text != caption || landed.color.a <= .35f) return false;
+            var local = landRect.InverseTransformPoint(frame.TransformPoint(Rect.NormalizedToPoint(frame.rect, viewport)));
+            var size = new Vector2(Mathf.Min(landed.preferredWidth,landRect.rect.width),landed.preferredHeight);
+            return new Rect(landRect.rect.center-size*.5f,size).Contains(local);
         }
+
+        partial void PublishLinkedCutState();
 
         internal void ShowMemoryCue(string text,Vector2 uv)
         {
@@ -126,6 +101,7 @@ namespace ADHD.Flow
 
         void LateUpdate()
         {
+            PublishLinkedCutState();
             if (!memoryCue || !memoryCue.enabled) return;
             float age=Time.unscaledTime-indicatedAt;
             if (age>.96f) {memoryCue.enabled=false;return;}
@@ -161,28 +137,43 @@ public sealed partial class OriginalMediaArtFlow
 
     void LateUpdate()
     {
-        if (!art || !lower) return;
+        if (CalibrationPaused || !art || !lower) return;
         bool afterChoice=Phase=="mart/approach" || Phase=="mart/result";
         bool recording = Phase=="opening" || (!gatherWordsAfterLandscape && Phase=="mart/choose");
         if (!afterChoice && !recording) return;
         if (afterChoice && gatherWordsAfterLandscape && art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
             return;
-        bool valid;
-        Vector2 uv;
-        if (lowerTracker)
-        {
-            uv=lowerPoint;
-            valid=lowerSampleValid && Time.realtimeSinceStartup-lowerSampleAt<.20f;
-        }
-        else valid=lower.TryMouseInFrame(out uv);
-        if (!valid)
+        if (!TryReadLowerPointer(out var viewport, out var videoUv))
         {
             art.ObserveLower(default,afterChoice);
             return;
         }
-        var caption=afterChoice ? liveMarketCaption : default;
-        var hit=lower.MemoryUnderPointer(uv,caption,out bool onCaption,gatherWordsAfterLandscape);
-        if (art.ObserveLower(hit,afterChoice) && !onCaption) lower.ShowMemoryCue(hit.Text,uv);
+        var caption = afterChoice ? liveMarketCaption : default;
+        bool onCaption = lower.IsOverMemoryCaption(viewport, caption.Text);
+        var hit = onCaption ? caption : LandmarkAt(videoUv);
+        if (art.ObserveLower(hit,afterChoice) && !onCaption) lower.ShowMemoryCue(hit.Text,viewport);
+    }
+
+    MarketMemory LandmarkAt(Vector2 videoUv) => MarketVideoLandmarks.Hit(lower.CurrentCut, lower.CutTime01, videoUv,
+        gatherWordsAfterLandscape, !lower.IsVideo && !lower.IsHolding);
+
+    bool TryReadLowerPointer(out Vector2 viewport, out Vector2 videoUv)
+    {
+        viewport = videoUv = default;
+        if (!lowerTracker)
+        {
+            if (!lower.TryMouseInFrame(out videoUv)) return false;
+            return Mouse.current != null && lower.TryScreenPointInFrame(Mouse.current.position.ReadValue(), out viewport);
+        }
+        if (!lowerSampleValid || Time.realtimeSinceStartup - lowerSampleAt >= .20f || !lower.LandTarget)
+            return false;
+        viewport = lowerPoint;
+        var frame = (RectTransform)lower.LandTarget.parent;
+        var canvas = frame.GetComponentInParent<Canvas>().rootCanvas;
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var pixel = RectTransformUtility.WorldToScreenPoint(camera,
+            frame.TransformPoint(Rect.NormalizedToPoint(frame.rect, viewport)));
+        videoUv = lower.ScreenToVideoUv(pixel);
+        return videoUv.x >= 0 && videoUv.x <= 1 && videoUv.y >= 0 && videoUv.y <= 1;
     }
 }
-

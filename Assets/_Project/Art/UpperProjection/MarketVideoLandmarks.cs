@@ -2,7 +2,7 @@ using UnityEngine;
 
 // The lower storyboard dissolves between two rendered views of each cut. Bounds are in the
 // original, uncropped image, measured from its top left. Small foreground props get first pick.
-internal static class MarketVideoLandmarks
+internal static partial class MarketVideoLandmarks
 {
     readonly struct Patch
     {

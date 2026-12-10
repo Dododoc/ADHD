@@ -15,6 +15,23 @@ namespace ADHD.Flow
     /// 그림과 영상 위에는 후처리(ADHD/LowerLook: 흑백 톤 또는 픽셀화)를 얹는다. 영상에 굽지 않으므로 실행 중에 바꿀 수 있다.
     public partial class LowerScreen : MonoBehaviour
     {
+        bool calibrationPaused, resumeVideo;
+
+        internal void SetCalibrationPaused(bool paused)
+        {
+            if (calibrationPaused == paused) return;
+            calibrationPaused = paused;
+            if (paused)
+            {
+                resumeVideo = video != null && video.isPlaying;
+                if (resumeVideo) video.Pause();
+            }
+            else if (resumeVideo)
+            {
+                resumeVideo = false;
+                if (video != null && video.isPrepared) video.Play();
+            }
+        }
         [Header("화면 (16:9 영역)")]
         [SerializeField] RectTransform frame;
 
@@ -395,6 +412,7 @@ namespace ADHD.Flow
 
         void Update()
         {
+            if (calibrationPaused) return;
             var c = dim.color;
             c.a = Mathf.MoveTowards(c.a, dimOn ? dimAlpha : 0f, Time.deltaTime / Mathf.Max(0.01f, dimFadeSeconds) * Mathf.Max(0.1f, dimAlpha));
             dim.color = c;
@@ -622,6 +640,7 @@ namespace ADHD.Flow
             video.errorReceived += onError;
             video.Prepare();
             for (float t = 0; !video.isPrepared && error == null && t < 5f; t += Time.unscaledDeltaTime) yield return null;
+            while (calibrationPaused) yield return null;
             if (video.isPrepared)
             {
                 if (videoTex == null || videoTex.width != (int)video.width || videoTex.height != (int)video.height)
@@ -632,8 +651,13 @@ namespace ADHD.Flow
                 video.targetTexture = videoTex;
                 video.playbackSpeed = 1f;
                 video.Play();
-                for (float t = 0; video.frame < 0 && error == null && t < 5f; t += Time.unscaledDeltaTime) yield return null;   // 첫 프레임이 그려진 뒤에 화면을 바꿈
+                for (float t = 0; video.frame < 0 && error == null && t < 5f;)
+                {
+                    yield return null;
+                    if (!calibrationPaused) t += Time.unscaledDeltaTime;
+                }   // 첫 프레임이 그려진 뒤에 화면을 바꿈
             }
+            while (calibrationPaused) yield return null;
             video.errorReceived -= onError;
             bool ok = video.isPrepared && error == null && video.frame >= 0;
             if (!ok) Debug.LogWarning($"[Lower] 영상을 열지 못함: {path} {error}");
@@ -666,6 +690,7 @@ namespace ADHD.Flow
             bool skipped = false;
             while (!ended && !loopShown)
             {
+                if (calibrationPaused) { yield return null; continue; }
                 if (StopRequested) { ClearSubtitle(); videoCut = null; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
                 if (SkipRequested && !skipped)      // 한 번만 (넘기기 신호가 매 프레임 다시 들어와도 끝 프레임으로 가는 것을 방해하지 않게)
                 {

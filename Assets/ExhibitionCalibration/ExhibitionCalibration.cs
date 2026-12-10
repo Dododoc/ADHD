@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
-#if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
+#if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
 
@@ -13,19 +13,39 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     [Tooltip("Called once after the ninth release and a successful fit. The live tracker survives a scene change.")]
     public UnityEvent onCompleted = new UnityEvent();
 
+    const string FinalScene = "Assets/_Project/Scenes/FlowFinal.unity";
     static string skippedScene;
 
+    internal enum PointerMode { EyeTracking, Mouse }
+
+    internal static PointerMode? ReadModeKey()
+    {
+#if ENABLE_INPUT_SYSTEM
+        var keyboard = Keyboard.current;
+        if (keyboard == null) return null;
+        if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame) return PointerMode.Mouse;
+        if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame) return PointerMode.EyeTracking;
+#else
+        if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2)) return PointerMode.Mouse;
+        if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1)) return PointerMode.EyeTracking;
+#endif
+        return null;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ClearSkip() => skippedScene = null;
+    static void ResetNavigation()
+    {
+        skippedScene = null;
+    }
 
     internal static bool ConsumeSkip(string scenePath)
     {
         bool skipped = string.Equals(skippedScene, scenePath, StringComparison.Ordinal);
-        ClearSkip();
+        skippedScene = null;
         return skipped;
     }
 
-    enum Passage { Invitation, Preparing, Instruction, FirstPoint, Following, Complete, Retry }
+    enum Passage { Invitation, Preparing, Instruction, FirstPoint, Following, MouseFollowing, Complete, Retry }
     const float HandoffDuration = .85f;
     const float FirstPointHold = 2f;
     const float FaceLossGrace = 2f;
@@ -38,6 +58,18 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     float preparationAge, readiness, previewAge, stageAge, faceMissingAge;
     int startCameraFrame;
     bool panel;
+    PointerMode mode;
+    Action<PointerMode> returnToArtwork;
+    float mouseHold;
+    int mousePointIndex;
+    double cameraHintUntil;
+    const string CameraMissing = "연결된 카메라가 없습니다. 마우스로 계속할 수 있어요.";
+    Vector2 invitationCenter;
+    bool IsFlowCalibration => nextScene == FinalScene || returnToArtwork != null;
+    bool IsMouseInvitation => mode == PointerMode.Mouse && passage == Passage.Invitation;
+    const float MouseStartHold = .85f;
+    const float MousePointHold = .65f;
+    Vector2 MouseTarget => ToPixels(Tracker.GetCalibrationTarget(mousePointIndex));
     WebCamDevice[] cameras = Array.Empty<WebCamDevice>();
     string preferredCamera, details, retryHint;
     Font font;
@@ -67,6 +99,12 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         preparationArt = new ExhibitionPreparationArt();
     }
 
+    internal void BeginOverlay(Action<PointerMode> resume)
+    {
+        returnToArtwork = resume;
+        StartPassage();
+    }
+
     void OnDestroy()
     {
         if (Tracker)
@@ -94,6 +132,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void StartPassage()
     {
+        mode = PointerMode.EyeTracking;
         updated = Now;
         burstEnds = 0;
         preparationAge = readiness = previewAge = stageAge = faceMissingAge = 0f;
@@ -119,12 +158,43 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     {
         // The tracker has advanced its index before notifying us.
         Vector2? destination = index + 1 < Tracker.PointCount ? Tracker.CalibrationTargetPixels : (Vector2?)null;
-        particles.Burst(ToPixels(target), Radius, destination);
+        FlyParticles(ToPixels(target), Radius, destination);
+    }
+
+    void FlyParticles(Vector2 source, float radius, Vector2? destination)
+    {
+        particles.Burst(source, radius, destination);
         burstEnds = Now + (destination.HasValue ? ExhibitionParticleTarget.FlightDuration : ExhibitionParticleTarget.BurstDuration);
     }
 
     void Update()
     {
+        if (passage == Passage.Complete) return;
+        if (IsFlowCalibration)
+        {
+            var requested = ReadModeKey();
+            if (requested == PointerMode.Mouse)
+            {
+                if (returnToArtwork != null)
+                {
+                    ContinueWithMouse();
+                    return;
+                }
+                if (mode != PointerMode.Mouse)
+                {
+                    ReturnToInvitation();
+                    mode = PointerMode.Mouse;
+                    invitationCenter = Center;
+                    updated = Now;
+                }
+            }
+            else if (requested == PointerMode.EyeTracking && (CanStart || mode == PointerMode.Mouse))
+            {
+                if (mode == PointerMode.Mouse && WebCamTexture.devices.Length == 0)
+                    cameraHintUntil = Now + 4;
+                else StartPassage();
+            }
+        }
 #if ENABLE_INPUT_SYSTEM && !ENABLE_LEGACY_INPUT_MANAGER
         var keyboard = Keyboard.current;
         if (keyboard != null)
@@ -147,12 +217,76 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         double now = Now;
         float dt = Mathf.Min(.1f, (float)(now - updated));
         updated = now;
-        if (InPrelude) UpdatePreparation(dt);
+        if (IsMouseInvitation && !panel)
+            UpdateMouseInvitation(dt);
+        else if (passage == Passage.MouseFollowing && now >= burstEnds)
+        {
+            if (mousePointIndex == Tracker.PointCount) ContinueWithMouse();
+            else if (!panel) UpdateMousePoint(dt);
+        }
+        else if (InPrelude) UpdatePreparation(dt);
         else if (passage == Passage.Following)
         {
             if (Tracker.Phase == UniGazeTracker.Stage.Error) { AllowRetry(); return; }
             if (Tracker.IsCalibrated && now >= burstEnds) Finish();
         }
+    }
+
+    static Vector2? ReadMouse()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Mouse.current != null)
+        {
+            Vector2 screen = Mouse.current.position.ReadValue();
+            return new Vector2(screen.x, Screen.height - screen.y);
+        }
+#else
+        if (Input.mousePresent)
+        {
+            Vector2 screen = Input.mousePosition;
+            return new Vector2(screen.x, Screen.height - screen.y);
+        }
+#endif
+        return null;
+    }
+
+    static bool NearTarget(Vector2 pointer, Vector2 target, float radius)
+        => (pointer - target).sqrMagnitude <= radius * radius;
+
+    void UpdateMouseInvitation(float dt)
+    {
+        var pointer = ReadMouse();
+        Vector2 offset = pointer.HasValue ? pointer.Value - Center : Vector2.zero;
+        bool near = pointer.HasValue && NearTarget(pointer.Value, Center, InvitationRadius * 1.2f);
+        Vector2 target = Center + (near ? offset * .22f : Vector2.zero);
+        invitationCenter = Vector2.Lerp(invitationCenter, target, 1f - Mathf.Exp(-12f * dt));
+        mouseHold = near ? mouseHold + dt : 0f;
+        if (mouseHold >= MouseStartHold) BeginMousePoints();
+    }
+
+    void BeginMousePoints()
+    {
+        if (!CanLoadNextScene()) return;
+        mousePointIndex = 0;
+        mouseHold = 0f;
+        passage = Passage.MouseFollowing;
+        FlyParticles(invitationCenter, InvitationRadius, MouseTarget);
+    }
+
+    void UpdateMousePoint(float dt)
+    {
+        var pointer = ReadMouse();
+        bool near = pointer.HasValue && NearTarget(pointer.Value, MouseTarget, Radius * 1.25f);
+        mouseHold = near ? mouseHold + dt : 0f;
+        if (mouseHold >= MousePointHold) AcceptMousePoint();
+    }
+
+    void AcceptMousePoint()
+    {
+        Vector2 source = MouseTarget;
+        mousePointIndex++;
+        mouseHold = 0f;
+        FlyParticles(source, Radius, mousePointIndex < Tracker.PointCount ? MouseTarget : (Vector2?)null);
     }
 
     void UpdatePreparation(float dt)
@@ -176,7 +310,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             if (ready && readiness >= 1f)
             {
                 stageAge = 0f;
-                passage = Passage.Instruction;
+                passage = returnToArtwork != null ? Passage.FirstPoint : Passage.Instruction;
             }
             return;
         }
@@ -219,20 +353,31 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (key == KeyCode.LeftArrow)
         {
             if (passage == Passage.Invitation) return false;
-            Tracker.StopCamera();
-            passage = Passage.Invitation;
-            panel = false;
-            details = retryHint = null;
+            ReturnToInvitation();
             return true;
         }
 
-        if (key != KeyCode.RightArrow || !CanLoadNextScene()) return false;
-        Tracker.StopCamera();
-        skippedScene = nextScene;
-        passage = Passage.Complete;
-        panel = false;
-        SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Single);
+        if (key != KeyCode.RightArrow || (returnToArtwork == null && !CanLoadNextScene())) return false;
+        ContinueWithMouse();
         return true;
+    }
+
+    void ReturnToInvitation()
+    {
+        Tracker.StopCamera();
+        startCameraFrame = -1;
+        passage = Passage.Invitation;
+        panel = false;
+        details = retryHint = null;
+        mouseHold = 0f;
+        invitationCenter = Center;
+    }
+
+    void ContinueWithMouse()
+    {
+        Tracker.StopCamera();
+        if (returnToArtwork == null) skippedScene = nextScene;
+        Complete(PointerMode.Mouse);
     }
 
     bool CanLoadNextScene()
@@ -246,10 +391,22 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void Finish()
     {
+        Complete(PointerMode.EyeTracking);
+    }
+
+    void Complete(PointerMode input)
+    {
         passage = Passage.Complete;
         panel = false;
-        onCompleted?.Invoke();
-        if (CanLoadNextScene()) SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Single);
+        if (input == PointerMode.EyeTracking) onCompleted?.Invoke();
+        if (returnToArtwork != null)
+        {
+            var resume = returnToArtwork;
+            returnToArtwork = null;
+            resume(input);
+            Destroy(gameObject);
+        }
+        else if (CanLoadNextScene()) SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Single);
     }
 
     void TogglePanel()
@@ -282,8 +439,17 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             }
             return true;
         }
-        if (!CanStart || (position - Center).sqrMagnitude > Mathf.Pow(InvitationRadius * 1.2f, 2f)) return false;
-        StartPassage();
+        if (passage == Passage.MouseFollowing)
+        {
+            if (Now < burstEnds || mousePointIndex >= Tracker.PointCount || !NearTarget(position, MouseTarget, Radius * 1.25f))
+                return false;
+            AcceptMousePoint();
+            return true;
+        }
+
+        if (!CanStart || !NearTarget(position, Center, InvitationRadius * 1.2f)) return false;
+        if (IsMouseInvitation) BeginMousePoints();
+        else StartPassage();
         return true;
     }
 
@@ -305,15 +471,17 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             if (panel) DrawOperatorPanel();
             return;
         }
+        GUI.depth = -100;
         var previous = GUI.color;
-        GUI.color = Color.black;
+        GUI.color = returnToArtwork == null ? Color.black : new Color(0, 0, 0, .91f);
         GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
         GUI.color = previous;
         var center = Center;
         float radius = Radius;
         if (CanStart)
         {
-            particles.DrawTarget(center, InvitationRadius, 1f);
+            particles.DrawTarget(IsMouseInvitation ? invitationCenter : center, InvitationRadius,
+                IsMouseInvitation ? mouseHold / MouseStartHold : 1f);
             if (passage == Passage.Retry) DrawHint(retryHint, (float)(Now - retryAt));
         }
         else if (InPrelude)
@@ -332,12 +500,32 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         else
         {
             particles.DrawBursts();
-            if (Tracker.Phase == UniGazeTracker.Stage.Collecting && Now >= burstEnds)
+            if (passage == Passage.MouseFollowing && mousePointIndex < Tracker.PointCount && Now >= burstEnds)
+                particles.DrawTarget(MouseTarget, Radius, mouseHold / MousePointHold);
+            else if (Tracker.Phase == UniGazeTracker.Stage.Collecting && Now >= burstEnds)
                 particles.DrawTarget(Tracker.CalibrationTargetPixels, radius, Tracker.PointSampleCount / 6f);
             else if (Tracker.Phase == UniGazeTracker.Stage.Resetting)
                 particles.DrawTarget(ToPixels(Tracker.FirstCalibrationTarget), radius, 0f);
         }
+        if (IsFlowCalibration) DrawModeHint();
+        if (Now < cameraHintUntil) DrawHint(CameraMissing, 4f - (float)(cameraHintUntil - Now));
         if (panel) DrawOperatorPanel();
+    }
+
+    void DrawModeHint()
+    {
+        PrepareType();
+        hint.fontSize = Mathf.RoundToInt(Mathf.Clamp(Screen.width * .016f, 13f, 28f));
+        hint.normal.textColor = new Color(.76f, .77f, .8f, .82f);
+        string text;
+        if (passage == Passage.MouseFollowing)
+            text = $"마우스로 빛을 따라가세요  ·  {Mathf.Min(mousePointIndex + 1, Tracker.PointCount)}/{Tracker.PointCount}\n1 시선 추적   ·   2 마우스";
+        else if (IsMouseInvitation)
+            text = "빛 위에 마우스를 잠시 올리거나 클릭해 시작하세요.\n1 시선 추적   ·   2 마우스";
+        else if (returnToArtwork != null)
+            text = "현재 장면의 시선 보정  ·  2 마우스로 돌아가기";
+        else text = "1 시선 추적   ·   2 마우스";
+        GUI.Label(new Rect(Screen.width * .08f, Screen.height * .84f, Screen.width * .84f, hint.fontSize * 3.5f), text, hint);
     }
 
     bool CanStart => passage == Passage.Invitation || passage == Passage.Retry;

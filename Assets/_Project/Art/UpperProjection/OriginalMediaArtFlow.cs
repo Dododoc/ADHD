@@ -39,6 +39,17 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     public string Phase { get; private set; }
     public List<string> Log { get; } = new();
     public UpperProjectionParticles Artwork => art;
+    internal bool CalibrationPaused
+    {
+        get => calibrationPaused;
+        set
+        {
+            calibrationPaused = value;
+            if (lower) lower.SetCalibrationPaused(value);
+            if (art) art.SetCalibrationPaused(value);
+        }
+    }
+    bool calibrationPaused;
     static readonly int[] MartInitial = {0,1,6,2,3,4,5,7};
     static readonly string[] MartTail = {"m_plenty","m_list","m_pricey","m_bag","m_yum","m_team","m_where","m_mallow"};
     // Source indices are kept verbatim; source's speaker and Minsu are 16,17.
@@ -48,6 +59,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     {
         data=JObject.Parse(flowJson.text);
         lower.SetLines(data["lines"] as JObject);
+        lower.CutStarted += BreakLowerFixation;
         Bind();
         StartCoroutine(Run());
     }
@@ -60,9 +72,11 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         if (gatherWordsAfterLandscape) art.FilmScreen=lower;
         art.CompanionCampAllowed=false;
         art.CompanionOpeningActivated+=()=>opening=true;
+        art.CompanionMartHover += PreloadMarketApproach;
         art.CompanionMartSelected+=(word,branch)=>
         {
             martWord=word;martBranch=branch;
+            PreloadMarketApproach(word,branch);
             Say("원본 마트 선택: "+art.CompanionMainText(word).Replace('\n',' '));
         };
         art.CompanionMartResult+=branch=>martReady=true;
@@ -73,6 +87,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             {
                 if(camp != value) return;
                 campMain=index;campVersion++;
+                lower.Preload(Items(data["camp"]["initial"][index]["approach"]));
                 Say("원본 캠핑 선택: "+CampThoughts.Main[index].Words.Replace('\n',' '));
             };
             camp.CompanionCommitted+=(main,tail)=>
@@ -91,11 +106,13 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 
     void Update()
     {
+        if (CalibrationPaused) return;
         lower.Speed=speed;
         var keyboard=Keyboard.current;
         if(keyboard!=null)
         {
             if(keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
+            if(keyboard.lKey.wasPressedThisFrame) showLowerLink = !showLowerLink;
             if(keyboard.rKey.wasPressedThisFrame){Restart();return;}
             // The text-entry chat owns the arrows and Space while the artwork is disabled.
             if (art != null && art.isActiveAndEnabled)
@@ -107,6 +124,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             if(keyboard.leftBracketKey.wasPressedThisFrame)Speed=speed/2;
             if(keyboard.rightBracketKey.wasPressedThisFrame)Speed=speed*2;
         }
+        UpdateBranchIdle();
         if(!AutoPilot||art==null)return;
         var survey=art.GetComponent<MarketThoughtChat>();
         if(survey!=null&&!survey.CompanionSurveyDone)
@@ -206,11 +224,12 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         lower.SkipRequested = false;
         art.CompanionCampAllowed = (int)resume >= (int)StoryPart.MarketPuzzle;
         if (resume == StoryPart.MarketPuzzle)
-            lower.Hold(Sequence("to_camp").Last());
+            WaitScreen(Sequence("to_camp").Last());
         StartCoroutine(Run(resume));
     }
 
-    JToken MarketInitialNode => data["mart"]["initial"][martWord == 13 ? 8 : MartInitial[martBranch]];
+    JToken MarketInitialNode => MarketInitialFor(martWord, martBranch);
+    JToken MarketInitialFor(int word, int branch) => data["mart"]["initial"][word == 13 ? 8 : MartInitial[branch]];
     JToken MarketTailNode => data["mart"]["tails"][martWord == 13 ? "m_kids" : MartTail[martBranch]];
     JToken MarketResultNode => data["mart"]["results"][(string)MarketTailNode["result"]];
     JToken CampTailNode => data["camp"]["tails"][CampTail[campTail]];
@@ -241,15 +260,14 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case StoryPart.MarketChoice:
                     Phase="mart/choose";
-                    lower.Hold((string)data["mart"]["hub"]); lower.SetDim(true);
+                    WaitScreen((string)data["mart"]["hub"]);
                     while (martWord < 0) yield return null;
                     break;
                 case StoryPart.MarketApproach:
                     Phase="mart/approach";
                     if (gatherWordsAfterLandscape)
                     {
-                        lower.Hold((string)data["mart"]["hub"]);
-                        lower.SetDim(true);
+                        WaitScreen((string)data["mart"]["hub"]);
                         while (art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
                             yield return null;
                     }
@@ -296,7 +314,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     IEnumerator WaitForCampChoice()
     {
         Phase="camp/choose";lower.ClearLand();
-        lower.Hold((string)data["camp"]["hub"]);lower.SetDim(true);
+        WaitScreen((string)data["camp"]["hub"]);
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;
@@ -354,7 +372,16 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         {
             // When the artwork is waiting, forward lands on the last frame of this group.
             var cut = lower.PlayCut(clip);
-            while (sequence == cutSequence && cut.MoveNext()) yield return cut.Current;
+            while (sequence == cutSequence)
+            {
+                if (CalibrationPaused) { yield return null; continue; }
+                if (!cut.MoveNext())
+                {
+                    NotifyLowerCutComplete(clip);
+                    break;
+                }
+                yield return cut.Current;
+            }
             if (sequence != cutSequence)
             {
                 lower.Hold(clips[clips.Count-1]);
@@ -379,6 +406,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         opening=martReady=campReady=false;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
         liveMarketCaption=default;
+        ResetBranchIdle();
         Log.Clear();Bind();StartCoroutine(Run());
     }
     void Say(string text){Log.Add(text);Debug.Log("[OriginalMediaArtFlow] "+text);}

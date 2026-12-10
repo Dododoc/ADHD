@@ -105,7 +105,19 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private bool externalValid;
     private float dwellLastSeen;
     private float playbackOffset;
-    private float PlaybackNow => Time.unscaledTime + playbackOffset;
+    private float calibrationPauseAt = -1f;
+    private float PlaybackNow => (calibrationPauseAt >= 0f ? calibrationPauseAt : Time.unscaledTime) + playbackOffset;
+
+    internal void SetCalibrationPaused(bool paused)
+    {
+        if (paused && calibrationPauseAt < 0f) calibrationPauseAt = Time.unscaledTime;
+        else if (!paused && calibrationPauseAt >= 0f)
+        {
+            playbackOffset -= Time.unscaledTime - calibrationPauseAt;
+            calibrationPauseAt = -1f;
+        }
+        if (campChapter != null) campChapter.SetCalibrationPaused(paused);
+    }
     private float inkStart = -1f;
     private float stageStart;
     private float dwellStart = -1f;
@@ -118,7 +130,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     internal void SetMouseSuppressedForGaze(bool suppress)
     {
+        if (suppressMouseForGaze == suppress) return;
         suppressMouseForGaze = suppress;
+        dwellWord = -1;
+        dwellStart = -1f;
+        openingOption = -1;
+        openingHold = 0f;
+        cursorWasInside = false;
+        lowerBeforeChoice.BreakFixation();
+        lowerAfterChoice.BreakFixation();
         if (campChapter != null) campChapter.SuppressMouseForGaze = suppress;
     }
 
@@ -1354,7 +1374,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     }
     private void Update()
     {
-        if (!Application.isPlaying || mainMesh == null || projectionCamera == null) return;
+        if (calibrationPauseAt >= 0f || !Application.isPlaying || mainMesh == null || projectionCamera == null) return;
         var keyboard = Keyboard.current;
         if (!CompanionMode && keyboard != null)
         {
@@ -1764,15 +1784,19 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         {
             dwellWord = word;
             dwellStart = now;
+            CompanionMartHover?.Invoke(word, BranchForWord(word));
         }
         dwellLastSeen = now;
         if (ReadingProgress(now) >= 1f)
             BeginWordBurst(word, MarketGazePoint(ThoughtViewportBounds(DriftingBounds(word)), position), now);
     }
 
-    private bool ReadPointer(out Vector3 position)
+    internal bool UsesGazePointer => suppressMouseForGaze;
+
+    internal bool ReadPointer(out Vector3 position)
     {
         position = default;
+        if (!projectionCamera) return false;
         Vector2 viewport = externalViewport;
         if (!externalValid && useMouse && !suppressMouseForGaze)
         {

@@ -17,12 +17,14 @@ public sealed class MarketSideThoughtHover : MonoBehaviour
     private MeshRenderer projection;
     private MaterialPropertyBlock properties;
     private Camera projectionCamera;
+    private UpperProjectionParticles artwork;
     private int cue = -1;
     private float started;
     private float visibility;
 
     private void OnEnable()
     {
+        artwork = GetComponent<UpperProjectionParticles>();
         projection = GetComponent<MeshRenderer>();
         properties = new MaterialPropertyBlock();
         projectionCamera = Camera.main;
@@ -48,6 +50,9 @@ public sealed class MarketSideThoughtHover : MonoBehaviour
 
     private int GetHoveredCaption()
     {
+        if (artwork && artwork.UsesGazePointer)
+            return artwork.ReadPointer(out var local) ? CaptionAt(local) : -1;
+
         if (!Application.isFocused || Mouse.current == null || projectionCamera == null)
             return -1;
 
@@ -60,7 +65,11 @@ public sealed class MarketSideThoughtHover : MonoBehaviour
         if (!plane.Raycast(ray, out float distance))
             return -1;
 
-        Vector2 point = transform.InverseTransformPoint(ray.GetPoint(distance));
+        return CaptionAt(transform.InverseTransformPoint(ray.GetPoint(distance)));
+    }
+
+    private static int CaptionAt(Vector2 point)
+    {
         for (int i = 0; i < CaptionBounds.Length; i++)
             if (CaptionBounds[i].Contains(point))
                 return i;

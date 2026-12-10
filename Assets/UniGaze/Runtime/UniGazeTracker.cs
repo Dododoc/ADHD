@@ -41,7 +41,8 @@ public sealed class UniGazeTracker : MonoBehaviour
     public Quaternion? InteractionRawHead => LaptopMode ? (HasRecentReply ? head : null) : Head;
     bool HasRecentReply => receivedAt.HasValue && Now - receivedAt.Value <= .25;
     // GUI space (upper-left origin), identical to the nine browser calibration targets.
-    public Vector2 CalibrationTarget => targets[Mathf.Clamp(PointIndex, 0, targets.Length - 1)];
+    public Vector2 CalibrationTarget => GetCalibrationTarget(PointIndex);
+    public Vector2 GetCalibrationTarget(int index) => targets[Mathf.Clamp(index, 0, targets.Length - 1)];
     public Vector2 FirstCalibrationTarget => targets[0];
     public int PointCount => targets.Length;
 

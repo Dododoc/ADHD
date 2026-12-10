@@ -54,7 +54,19 @@ internal sealed partial class CampChapter : MonoBehaviour
     private bool interrupted, waitForMovement;
     private Vector2 cursor = new(-1,-1), previousFocus, externalViewport;
     private bool externalValid, useMouse;
-    internal bool SuppressMouseForGaze { get; set; }
+    private bool suppressMouseForGaze;
+    internal bool SuppressMouseForGaze
+    {
+        get => suppressMouseForGaze;
+        set
+        {
+            if (suppressMouseForGaze == value) return;
+            suppressMouseForGaze = value;
+            focus = -1;
+            focusAge = 0f;
+            fringe?.ResetFocus();
+        }
+    }
     private float tailsOpened, outgoingOpened;
     private string personalThought;
     private Material upperScene, tailMaterial;
@@ -130,7 +142,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         Shader environment = Resources.Load<Shader>("CampDusk");
         if (environment != null && environment.isSupported)
             upperScene = new Material(environment) { hideFlags = HideFlags.DontSave };
-        began = phaseStarted = selectionStarted = Time.unscaledTime;
+        began = phaseStarted = selectionStarted = PlaybackTime;
         RememberBeat();
     }
 
@@ -142,7 +154,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     internal bool SkipToNextBeat(bool replayChoice = false, bool chooseNew = false)
     {
-        float now = Time.unscaledTime;
+        float now = PlaybackTime;
         switch (phase)
         {
             case Phase.Looking:
@@ -189,7 +201,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         if (beatIndex <= 0) return false;
         var previous = beats[--beatIndex];
-        float now = Time.unscaledTime;
+        float now = PlaybackTime;
         if (phase == Phase.Result) StopResult();
         interrupted = previous.interrupted;
 
@@ -238,9 +250,23 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     internal CampThoughtPuzzle ArrivingMemories { private get; set; }
 
+    private float calibrationPauseAt = -1f, pausedTime;
+    private float PlaybackTime => (calibrationPauseAt >= 0f ? calibrationPauseAt : Time.unscaledTime) - pausedTime;
+
+    internal void SetCalibrationPaused(bool paused)
+    {
+        if (paused && calibrationPauseAt < 0f) calibrationPauseAt = Time.unscaledTime;
+        else if (!paused && calibrationPauseAt >= 0f)
+        {
+            pausedTime += Time.unscaledTime - calibrationPauseAt;
+            calibrationPauseAt = -1f;
+        }
+    }
+
     private void Update()
     {
-        float now = Time.unscaledTime;
+        if (calibrationPauseAt >= 0f) return;
+        float now = PlaybackTime;
         float age = now - phaseStarted;
         if (ArrivingMemories!=null)
         {
@@ -572,14 +598,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         BindCampStreams(material);
         material.SetVector("_CampScene",new Vector4(time,power,shock,wave));
         if (mainIndex>=0)
-            material.SetVector("_SculptureState",new Vector4(Time.unscaledTime-formationStarted,
+            material.SetVector("_SculptureState",new Vector4(PlaybackTime-formationStarted,
                 (int)CampThoughts.Main[mainIndex].Motif,0,0));
     }
 
     private void OnGUI()
     {
         if (Event.current.type != EventType.Repaint) return;
-        formation?.Render(Time.unscaledTime - formationStarted, cursor);
+        formation?.Render(PlaybackTime - formationStarted, cursor);
         Matrix4x4 previousMatrix = GUI.matrix;
         Color previousColor = GUI.color;
         int previousDepth = GUI.depth;
@@ -595,7 +621,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void Paint()
     {
-        float now = Time.unscaledTime;
+        float now = PlaybackTime;
         float age = now - phaseStarted;
         Rect full = new(0,0,Reference.x,Reference.y);
         float arrivalMix=ArrivingMemories!=null ? Ease(age/CampThoughtPuzzle.ArrivalBlend) : 1;
@@ -711,7 +737,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Vector2 AmbientPosition(int i, float now) => CampThoughts.AmbientPositions[i] +
         Vector2.Scale(ThoughtFringe.AirDrift(i+7,now-began),new Vector2(.042f,.019f));
 
-    private float ChoiceArrival(int i) => Ease((Time.unscaledTime-selectionStarted-
+    private float ChoiceArrival(int i) => Ease((PlaybackTime-selectionStarted-
         .63f*((i*3)%7))/(1.27f+.19f*(i%4)));
 
     private void DrawChoices(float age, bool following, float fade = 1)
@@ -728,7 +754,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (focus >= 0 && focus != i && MainBounds(focus).Overlaps(MainBounds(i)))
                 shade *= 1-.55f*Ease(focusAge/.7f);
             float unravel = following && i == mainIndex && fringe != null
-                ? Ease((Time.unscaledTime-tailsOpened)/2.1f) : 0;
+                ? Ease((PlaybackTime-tailsOpened)/2.1f) : 0;
             float echo = campAssociations.Signal(i), memory = campAssociations.Memory(i);
             if (focus >= 0) shade *= 1-.36f*campAssociations.Memory(focus)*(1-Mathf.Clamp01(echo+memory));
             float transmitted = (.76f*echo+.24f*memory)*(1-progress);
@@ -748,20 +774,20 @@ internal sealed partial class CampChapter : MonoBehaviour
         Vector2 center = Vector2.Scale(at,Reference);
         Vector2 start = center - art.Size * .5f;
         float settle = 1-.46f*Mathf.Clamp01(motion);
-        float buoyancy = phase==Phase.Arrival ? Ease((Time.unscaledTime-phaseStarted-1.15f)/.85f) :
-            phase==Phase.Gathering ? 1-Ease((Time.unscaledTime-phaseStarted)/GatherSeconds) : 1;
+        float buoyancy = phase==Phase.Arrival ? Ease((PlaybackTime-phaseStarted-1.15f)/.85f) :
+            phase==Phase.Gathering ? 1-Ease((PlaybackTime-phaseStarted)/GatherSeconds) : 1;
         if (art.PaintFloating(new Rect(start,art.Size),settle,alpha,reading,transmitted,buoyancy)) return;
         GUI.color = new Color(1,1,1,alpha);
         if ((motion > .04f || reading > 0 || transmitted > .025f) && tailMaterial != null)
         {
             GUI.color = Color.white;
             ThoughtFringe.PaintInk(tailMaterial,new Rect(start,art.Size),art.Texture,
-                new Vector4(1-.46f*Mathf.Clamp01(motion),Time.unscaledTime-began,words.Length*.73f,reading),alpha,transmitted);
+                new Vector4(1-.46f*Mathf.Clamp01(motion),PlaybackTime-began,words.Length*.73f,reading),alpha,transmitted);
         }
         else GUI.DrawTexture(new Rect(start,art.Size),art.Texture);
         if (motion < .018f) return;
 
-        float time = Time.unscaledTime - began;
+        float time = PlaybackTime - began;
         int increment = Mathf.Max(7,art.Points.Count / 85);
         float spread = 4 + motion*69;
         for (int index = 0; index < art.Points.Count; index += increment)

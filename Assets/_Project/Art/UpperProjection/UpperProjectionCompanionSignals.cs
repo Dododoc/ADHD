@@ -8,6 +8,17 @@ public sealed partial class UpperProjectionParticles
     public bool CompanionCampAllowed { get; set; }
     public event Action CompanionOpeningActivated;
     public event Action<int, int> CompanionMartSelected;
+    internal event Action<int, int> CompanionMartHover;
+    const int DemoMarketWord = 5;
+    internal bool HasMarketChoiceFocus => dwellWord >= 0;
+    internal bool CompanionMarketChoiceReady => stage == Stage.Main && fieldReleaseAt >= 0 &&
+        properties != null && properties.GetFloat("_WashPhase") >= 1f;
+
+    internal void CompanionChooseIdleMarket()
+    {
+        if (CompanionMarketChoiceReady)
+            BeginWordBurst(DemoMarketWord, DriftingBounds(DemoMarketWord).center, PlaybackNow);
+    }
     public event Action<int> CompanionMartResult;
     internal event Action<CampChapter> CompanionCampStarted;
     public Camera CompanionCamera => projectionCamera;
@@ -35,7 +46,7 @@ public sealed partial class UpperProjectionParticles
         }
         if (stage == Stage.Main && properties != null && properties.GetFloat("_WashPhase") >= 1)
         {
-            Vector3 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(DriftingBounds(5).center));
+            Vector3 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(DriftingBounds(DemoMarketWord).center));
             SetExternalPointer(uv, true);
         }
         else SetExternalPointer(new Vector2(.5f,.2f),true);
@@ -48,6 +59,13 @@ internal sealed partial class CampChapter
     internal event Action<int> CompanionMainSelected;
     internal event Action<int,int> CompanionCommitted;
     internal event Action<int,int> CompanionResult;
+    internal bool IsChoosing => phase == Phase.Looking || phase == Phase.Following;
+    internal bool HasChoiceFocus => focus >= 0 || (fringe != null && fringe.FocusedRow >= 0);
+
+    internal void CompanionChooseIdleCamp()
+    {
+        if (IsChoosing) ChooseMostWatched(PlaybackTime);
+    }
     internal void CompanionDemoTick()
     {
         Vector2 at = MainPosition(2);
