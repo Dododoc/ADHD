@@ -198,9 +198,9 @@ Shader "UpperProjection/ThoughtGrainFormation"
             #include "ThoughtSoftFeline.hlsl"
             #include "ThoughtSoftRamen.hlsl"
             #endif
+            #include "ThoughtParticleFlight.hlsl"
             #if defined(EXHIBITION_COMPOSITION)
             float _ThoughtGradeGain;
-            #include "ThoughtParticleFlight.hlsl"
 // Packed motion vectors use screen UV units. Rotation is solved in the oblique
 // plane of the wheel or record so its silhouette stays attached to the chassis.
 // Joint animation happens in camera-space XYZ before the common fly-through.
@@ -340,6 +340,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 float3 seed=float3(random01(bits),random01(mixBits(bits+71u)),random01(mixBits(bits+131u)));
                 float t=_Moment.x;
                 bool wide=_SheetScale>0 && _SheetScale<.999;
+                uint objectRole=256u; // moving ribbon, outside the packed object buffer
                 float2 home,offset=0;
                 float light=1, pointerWeight=1, flightVisibility=1, flightSize=1;
                 float4 colour,mask=0;
@@ -360,6 +361,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     uint rig=0u;
                     if(_GrainStride==4)rig=_Grains[word+3];
                     uint role=rig&255u;
+                    objectRole=role;
                     #if defined(EXHIBITION_COMPOSITION)
                     if (_ThoughtFlight.x > 0)
                     {
@@ -372,15 +374,8 @@ float2 actOnGrain(float2 home, uint rig, float t)
                         bool solid=role>=149u && role<=154u;
                         float2 posed=solid ? poseSolid(rig,stampTime,seed,home,depth,solidInk) : home;
                         light*=solidInk;
-                        float released = releasedTravel(depth,mask.w,seed.z,travel);
-                        if (wide)
-                        {
-                            // Even the far scenery must detach before the hand-off.
-                            // Use the original near-plane simulation, including its trails.
-                            float farLayer=saturate((depth-8)/34);
-                            float partAt=6.0+5.8*farLayer+1.36*seed.z+.57*(1-mask.w);
-                            released=max(released,travel-flightTravel(partAt));
-                        }
+                        float released = wide ? wallRelease(depth,mask.w,seed.z,travel)
+                                              : releasedTravel(depth,mask.w,seed.z,travel);
                         if (splinter && released <= 0)
                         {
                             Dot hidden = (Dot)0;
@@ -402,13 +397,8 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             posed=actOnGrain(home,rig,stampTime);
                         // Move gently while each layer is legible. Passing through a
                         // still-intact prop used to cut it off before it could separate.
-                        float cameraRun=travel;
-                        if (wide)
-                        {
-                            float approach=.11*depth*(1-exp(-3.0*(travel-released)/depth));
-                            cameraRun=lerp(approach+released,travel,smoothstep(.26,2.75,released));
-                        }
-                        float3 position=flyGrain(posed,depth,seed,cameraRun,released,separated,visible);
+                        float cameraRun=wide ? wallCameraRun(depth,travel,released) : travel;
+                        float3 position=flyGrain(posed,depth,seed,cameraRun,released,wide,separated,visible);
                         // A slight change of viewing angle reveals the two sides of relief props.
                         float shellOrigin=mask.x*48;
                         if ((rig & 128u) != 0u && shellOrigin>.1)
@@ -462,16 +452,29 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 {
                     featherContour(home,seed,_Moment.w,destination,light);
                     #if !defined(EXHIBITION_COMPOSITION)
-                    // The older beer plate and its moving ribbons have no stored depth.
-                    // Free the warm cores first and keep dim grains adrift until descent.
-                    float band=saturate(length((home-.5)*aspect));
-                    float partAt=5.55+3.8*band+2.4*seed.z+.36*sin(11*home.y+8*home.x);
-                    float elapsed=max(0,_Moment.w-partAt);
-                    float angle=seed.x*tau+.20*elapsed;
-                    float2 flight=float2(cos(angle),sin(angle));
-                    float spread=elapsed-.52*(1-exp(-elapsed/.52));
-                    destination+=spread*(flight*lerp(.022,.091,seed.y)+float2(.008,.012))/aspect;
-                    light*=lerp(1,.18+.29*seed.x,smoothstep(0,3,elapsed));
+                    if (_Plate==6 && _ThoughtFlight.x>0)
+                    {
+                        // Retain the authored foam, lamp and moving ribbons. Assign
+                        // depth in rest coordinates, so bubbles stay in their glass.
+                        float z = 40-16*saturate(length((home-.5)*aspect));
+                        float table = 1-smoothstep(.20,.43,home.y);
+                        z = lerp(z,8+12*home.y,table);
+                        float bottle = (1-smoothstep(.050,.074,abs(home.x-.616))) *
+                                       (1-smoothstep(.69,.77,home.y));
+                        z = lerp(z,13.4,bottle);
+                        if (objectRole==1u || objectRole==8u || objectRole==9u) z=10.6;
+                        if (objectRole==10u || objectRole==11u) z=14.4;
+                        if (objectRole==256u) z=15+22*home.y;
+                        float travel=flightTravel(_ThoughtFlightAge);
+                        // This still has no secondary splinter buffer. Keep a
+                        // sprinkling of the far tent visible through the handoff.
+                        float loose=wallRelease(z,.5,seed.z,travel);
+                        float separated;
+                        float3 p=flyGrain(destination,z,seed,wallCameraRun(z,travel,loose),loose,
+                                          true,separated,flightVisibility);
+                        destination=flightProjection(p);
+                        flightSize=clamp(pow(z/max(.61,p.z),.24),.84,1.65);
+                    }
                     #endif
                 }
                 float2 origin=_Sources[bits % (uint)_SourceCount];
@@ -516,6 +519,8 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 radius *= 2.15;
                 #elif defined(EXHIBITION_COMPOSITION)
                 radius = lerp(.79,2.46,colour.w)*flightSize*(splinter ? .67 : (trail ? .67 : .88));
+                #else
+                radius *= flightSize;
                 #endif
                 uv+=quad*radius/size;
                 if (_Moment.z>.5) uv.y=.5+.5*uv.y;

@@ -130,6 +130,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float stageStart;
     private float dwellStart = -1f;
     private float marketEventAge;
+    private readonly PassingThoughts passingThoughts = new();
     private int savedMarketWord = -1;
     private float releaseWorldAge;
     private int dwellWord = -1;
@@ -184,6 +185,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void OnDisable()
     {
+        passingThoughts.Dispose();
         campPuzzle?.Dispose();
         campPuzzle = null;
         if (campChapter != null)
@@ -1527,7 +1529,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (thoughtField) MoveMarketThoughts(thoughtAge);
         bool reading = dwellWord >= 0;
         bool allowIntrusion = stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1;
-        if (allowIntrusion && !reading) marketEventAge += Time.unscaledDeltaTime;
+        // Do not launch a new intrusion over a reading. Let one that has already
+        // arrived finish leaving, even if a word gains focus during its fade.
+        bool leaving = marketEventAge >= 3.8f && PassingThoughts.MarketAge(marketEventAge) < 4.2f;
+        if (allowIntrusion && (!reading || leaving)) marketEventAge += Time.unscaledDeltaTime;
         properties.SetFloat("_IntrusionAge",allowIntrusion ? marketEventAge : -1);
         marketInterruption = allowIntrusion ? MarketInterruption(marketEventAge) : 0;
         meshRenderer.SetPropertyBlock(properties);
@@ -1692,6 +1697,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 GUI.depth = -15;
                 GUI.matrix = Matrix4x4.TRS(new Vector3(view.x, Screen.height-view.yMax,0),
                     Quaternion.identity,new Vector3(view.width/ThoughtFringe.CanvasSize.x,view.height/ThoughtFringe.CanvasSize.y,1));
+                if (CompanionMarketChoiceReady) passingThoughts.Market(marketEventAge);
                 marketPreview.Paint(PlaybackNow,DwellDuration*(1-ReadingProgress(PlaybackNow)));
             }
             finally { GUI.matrix = oldMatrix; GUI.depth = depth; }

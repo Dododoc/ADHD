@@ -26,7 +26,28 @@ float releasedTravel(float depth,float edge,float seed,float travel)
     return max(0,travel-max(depth-start,flightTravel(gate)));
 }
 
-float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,
+// The full exhibition wall has a much longer handoff than the original sheet.
+// Advance along the optical axis *before* the grains come loose. Integrating
+// a fractional depth velocity keeps distant scenery moving and avoids a
+// camera-plane cut through near props as their individual gestures finish.
+float wallCameraRun(float depth, float travel, float loose)
+{
+    float away = max(0,travel-3.25);
+    float brake = away-1.6*(1-exp(-away/1.6));
+    float logDepth = (.023+.40/(depth+6))*travel + .043*brake;
+    float approach = depth*(1-exp(-logDepth));
+    // Blend in the grain's forward momentum, never switch coordinate systems.
+    return approach + loose - .72*(1-exp(-loose/.72));
+}
+
+float wallRelease(float depth, float edge, float seed, float travel)
+{
+    float layer = saturate((depth-8)/34);
+    float deadline = 6.0+7.75*layer+1.48*smoothstep(.58,1,layer)+1.36*seed+.57*(1-edge);
+    return max(releasedTravel(depth,edge,seed,travel),travel-flightTravel(deadline));
+}
+
+float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,bool wall,
                 out float age,out float visible)
 {
     float speed=max(.25,1.38*_ThoughtFlight.x);
@@ -41,8 +62,9 @@ float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,
     float s,c;
     sincos(angle,s,c);
     xy=float2(c*xy.x-s*xy.y,s*xy.x+c*xy.y);
-    xy-=.70*advected*(_ThoughtFlightAnchor.xy-.5)*aspect/1.96;
-    xy+=path*float2(.25*sin(.29*advected)-.016*advected,.12*sin(.435*advected));
+    float2 sway=float2(.25*sin(.29*advected)-.016*advected,.12*sin(.435*advected));
+    xy-=(wall ? 1.0 : .70)*advected*(_ThoughtFlightAnchor.xy-.5)*aspect/1.96;
+    xy+=path*sway*(wall ? .36 : 1.0);
     float2 tangent=float2(cos(6.283*seed.x),sin(6.283*seed.x));
     float2 side=float2(-tangent.y,tangent.x);
     float spread=(1-exp(-.92*age))*_ThoughtBurst;

@@ -113,9 +113,9 @@ Shader "Hidden/FlowFinal/Market"
                 float side = fmod(id,2)*2-1;
                 float row = fmod(id,6);
                 float shockStart = row < .5 ? .82 : .18;
-                float pulse = smoothstep(shockStart,shockStart+.11,age) *
+                float pulse = smoothstep(shockStart,shockStart+.34,age) *
                     (1-smoothstep(shockStart+.32,shockStart+1.08,age))*step(3.8,_IntrusionAge);
-                return float4(age,row,side,pulse);
+                return float4(age,row,side,pulse*.065);
             }
 
             float DotPhrase(float2 local, float row, float width, float height)
@@ -125,7 +125,14 @@ Shader "Hidden/FlowFinal/Market"
                 uv.y = (6-row+uv.y)/7;
                 float2 mask = SAMPLE_TEXTURE2D(_IntrusionAtlas,sampler_IntrusionAtlas,uv).rg;
                 float lettering = smoothstep(.11,.72,mask.g);
-                if (_WashPhase > 0) return lettering;
+                if (_WashPhase > 0)
+                {
+                    float2 dots=local/.023;
+                    float2 key=floor(dots);
+                    float2 shift=float2(PaperHash(key),PaperHash(key+17.2))-.5;
+                    float r=length(frac(dots)-.5-.22*shift);
+                    return lettering*lerp(1,.26,smoothstep(.32,.56,r));
+                }
                 float2 grain = local/.041;
                 float2 cell = floor(grain);
                 float2 jitter = float2(PaperHash(cell),PaperHash(cell+31.1))-.5;
@@ -438,9 +445,8 @@ Shader "Hidden/FlowFinal/Market"
                 float radius = lerp(.009+star*(.014+.008*twinkle),lerp(.0080,.0110,seed),gather);
 
                 float4 burstCue = Intrusion();
-                float delay = saturate((1+burstCue.z*anchor.x*.17)*.42)*.19;
-                float scatter = burstCue.w*(1-delay)*lerp(.34,1.0,seed);
-                motion += scatter*float2(-burstCue.z*.46+cos(phase)*.46,sin(phase)*.55);
+                float hush = step(3.8,_IntrusionAge)*
+                    smoothstep(.03,.47,burstCue.x)*(1-smoothstep(2.48,3.54,burstCue.x));
                 float airPhase=phase+_Time.y*(.81+.65*seed);
                 float loose=smoothstep(.75,1,seed)*pow(.5+.5*sin(airPhase*.69+phase),3);
                 float2 grainJitter=float2(cos(airPhase),sin(airPhase*1.16+phase))*(.003+.006*seed+.029*loose)*gather;
@@ -448,9 +454,9 @@ Shader "Hidden/FlowFinal/Market"
                 int word = (int)clamp(group,0,13);
                 float4 node = _ThoughtNodes[word], peer = _ThoughtPeers[word];
                 float clockTime=_Time.y;
-                float2 lift=WordFloat(group,input.landing.z,clockTime);
+                float2 lift=WordFloat(group,input.landing.z,clockTime)*(1-.64*hush);
                 motion+=lift*gather;
-                float2 breathing=BreatheStroke(input,group,input.landing.z,clockTime,saturate(node.z+node.w));
+                float2 breathing=BreatheStroke(input,group,input.landing.z,clockTime,saturate(node.z+node.w))*(1-.57*hush);
                 float transferLight=1;
                 float attention=saturate(node.z+.75*node.w);
                 if (input.landing.z != input.landing.w && seed < .10)
@@ -475,6 +481,9 @@ Shader "Hidden/FlowFinal/Market"
                 if (_LocalMarketBloom>.5 && localAge<3.3)
                 {
                     float u=saturate(localAge/3.3);
+                    // Let the last strokes settle as the cans tip. Keep the original
+                    // per-word arrival and the time at which a word accepts input.
+                    u=lerp(u,1,smoothstep(3.23,4.54,_IntrusionAge)*smoothstep(.05,1.48,localAge));
                     float petal=sin(3.14159*u);
                     float2 direction=float2(cos(phase*2.17),sin(phase*2.17));
                     float2 origin=node.xy+(anchor+_ThoughtOffsets[word].xy-node.xy)*smoothstep(0,.78,u);
@@ -513,11 +522,13 @@ Shader "Hidden/FlowFinal/Market"
                 output.opacity = lerp(output.opacity,.19+.60*seed,dispersal)*_Reveal;
                 float shade = 1-saturate(_ThoughtOffsets[word].w)*(1-dispersal);
                 output.opacity *= shade;
+                // Keep the words in place and only lower their brightness once.
+                float dim = 1-.53*hush*(1-saturate(node.z+node.w));
                 output.isPaper = 4;
                 output.rune = glint*dispersal;
                 output.tint=lerp(.72,1,gather)*lerp(1,.84,ambient);
                 output.tint = lerp(output.tint,.86,dispersal*.66);
-                output.tint *= pow(shade,1.45);
+                output.tint *= pow(shade,1.45)*dim;
                 if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
                 {
                     float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
@@ -1328,32 +1339,6 @@ Shader "Hidden/FlowFinal/Market"
                 return (1-smoothstep(size,size+.16,distance))*(.48+.52*InkHash(cell+31));
             }
 
-            float Cascade(float2 p, float side, float age)
-            {
-                float ink = 0;
-                [unroll] for (int i=0; i<4; i++)
-                {
-                    float actor = i;
-                    float motion = saturate((age-actor*.097)/.84);
-                    float bounce = sin(motion*3.141593);
-                    float2 center = float2(side*(7.6-actor*.46-motion*(2.6+actor*.23)),
-                        1.48+actor*.49+bounce*.34-motion*motion*(3.0+actor*.39));
-                    float2 q = Rotate(p-center,side*motion*(1.4+actor*.71));
-                    float2 halfSize = float2(.39+.035*actor,.36+.095*actor);
-                    float rim = abs(max(abs(q.x)-halfSize.x,abs(q.y)-halfSize.y));
-                    float marking = max(abs(q.y+.12)-.019,abs(q.x)-halfSize.x*.8);
-                    ink = max(ink,max(1-smoothstep(.005,.050,rim),.52*(1-smoothstep(0,.045,marking))) *
-                        Stipple(q,.25)*smoothstep(actor*.06,actor*.06+.12,age)*
-                        (1-smoothstep(.84+actor*.10,1.38+actor*.11,age)));
-                }
-                float impact = max(0,age-.83);
-                float2 d = (p-float2(side*4.39,-1.48))*float2(.77,1.17);
-                float rays = .35+.65*pow(abs(sin(atan2(d.y,d.x+.0001)*8)),4);
-                float pulse = 1-smoothstep(.17,.63,abs(length(d)-(.10+impact*4.6)));
-                ink = max(ink,pulse*rays*Stipple(p,.19)*step(.83,age)*(1-smoothstep(.05,.50,impact)));
-                return ink;
-            }
-
             float RenderIntrusion(float2 p, float4 burstCue)
             {
                 float age = burstCue.x;
@@ -1361,27 +1346,19 @@ Shader "Hidden/FlowFinal/Market"
                 if (_IntrusionAge < 3.8 || age > 4.2) return 0;
                 bool cascade = burstCue.y < .5;
                 float onset = cascade ? .75 : .06;
-                float enter = smoothstep(onset,onset+.30,age);
+                float enter = smoothstep(onset,onset+.44,age);
                 float fade = 1-smoothstep(2.18,3.70,age);
-                float2 center = float2(side*lerp(10.2,.19,enter),.30+.20*sin(age*3));
+                // An open lane between the second and third rows, measured from below.
+                float2 anchor=float2(.54,.466);
+                if (burstCue.y==1) anchor=float2(.38,.622);
+                if (burstCue.y==3) anchor=float2(.455,.466);
+                if (burstCue.y==5) anchor=float2(.549,.466);
+                float2 center=lerp(_OpeningFrame.xy,_OpeningFrame.zw,anchor);
+                center.x+=side*(1-enter)*.29;
+                center.y+=.022*sin(age*2.25);
                 float2 q = p-center;
-                q.y += q.x*side*.037*(1-enter);
-                float text = DotPhrase(q,burstCue.y,13.8,1.10)*enter*fade;
-                if (!cascade) return text;
-
-                float echoClock = age-1.04;
-                float echoes = 0;
-                [unroll] for (int k=0; k<5; k++)
-                {
-                    float id = k;
-                    float beat = echoClock-id*.096;
-                    float2 pos = float2((frac(id*.618)-.5)*11.4,(frac(id*.393+.23)-.5)*6.6);
-                    float2 copy = Rotate(p-pos,(id-2)*.14);
-                    float echo = DotPhrase(copy,6,6.0+id*.42,.64+id*.08);
-                    echoes = max(echoes,echo*smoothstep(0,.075,beat)*
-                        (1-smoothstep(.31,.93,beat))*.81);
-                }
-                return max(max(Cascade(p,side,age),text),echoes);
+                float size=burstCue.y==5 ? .91 : 1;
+                return DotPhrase(q,burstCue.y,7.8*size,.622*size)*enter*fade*.91;
             }
 
             uint BabyCaptionRows(int glyph, int row)
@@ -1545,10 +1522,11 @@ Shader "Hidden/FlowFinal/Market"
                 {
                     float4 cue = Intrusion();
                     float profile = PersonalizedThoughts(position)*(1-.70*cue.w)*_Reveal;
-                    float shade = max(RenderIntrusion(position,cue),
-                        max(Surround(position),profile));
+                    float shade = max(Surround(position),profile);
                     if (_WeaveInk > .001)
                         shade = max(shade,.55*_WeaveInk*SAMPLE_TEXTURE2D(_WeaveMap,sampler_WeaveMap,FrameUV(position)).r);
+                    float veil=step(3.8,_IntrusionAge)*smoothstep(.03,.42,cue.x)*(1-smoothstep(2.45,3.56,cue.x));
+                    shade = max(RenderIntrusion(position,cue),shade*(1-.34*veil));
                     float scene = smoothstep(.66,.99,_MorphProgress);
                     if (scene > .001 && _Branch >= 0 && _Branch < 8)
                         shade = lerp(shade, _ImageDotFormation > .5 ? 0 : _Reveal *

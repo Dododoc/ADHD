@@ -18,6 +18,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
     int count;
     bool twoScreens;
     bool spatial;
+    bool layeredStill;
     ThoughtFlightSettings flightSettings;
     CommandBuffer commands;
     Vector2 pointer;
@@ -71,6 +72,14 @@ internal sealed class ThoughtGrainFormation : IDisposable
         sources.SetData(glyph);
         material = new Material(shader) { hideFlags = HideFlags.DontSave };
         material.SetFloat("_SheetScale",Width/(float)surfaceWidth);
+        // Beer has an animated 2D rig rather than a GRN3 depth channel. Let the
+        // exhibition shader place it in depth without changing its hold duration.
+        layeredStill = surfaceWidth > Width && !composition && plate == ThoughtPlate.Beer;
+        if (layeredStill)
+        {
+            flightSettings = Resources.Load<ThoughtFlightSettings>("ThoughtFlightSettings");
+            material.SetVector("_ThoughtFlightAnchor", new Vector4(.5f,.5f,0,0));
+        }
         bool traced = !composition && (plate == ThoughtPlate.Feline || plate == ThoughtPlate.Ramen);
         if (composition) material.EnableKeyword("EXHIBITION_COMPOSITION");
         else if (traced)
@@ -162,7 +171,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         float clock = flightAge < 0 ? age : flightAge;
         var moment = new Vector4(Mathf.Max(0, age), Mathf.Clamp01(release), twoScreens ? 1 : 0, clock);
         material.SetVector("_Moment",moment);
-        if (spatial)
+        if (spatial || layeredStill)
         {
             Vector4 motion = flightSettings ? flightSettings.Motion : ThoughtFlightSettings.DefaultMotion;
             float lifetime = flightSettings ? flightSettings.Lifetime : ThoughtFlightSettings.DefaultLifetime;
@@ -235,9 +244,12 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
         Vector2 uv = new(.5f + point.x / ThoughtGrainFormation.Width, .5f + point.y / ThoughtGrainFormation.Height);
         view.color = new Color(1,1,1,falling ? 1 : 1-release);
         if (edge) edge.strength = falling ? 1-Mathf.SmoothStep(0,1,Mathf.Clamp01(release*3)) : 1;
-        // Preserve the spatial pose as the existing downward handoff takes over.
+        // Ease the dolly out as gravity takes over, rather than holding an
+        // identical frame for the staggered delay before each grain falls.
         if (!falling) lastFlightAge = age;
-        formation.Render(age, dt, uv, onImage, release, lastFlightAge);
+        float coast = falling && formation.Surface.width > ThoughtGrainFormation.Width
+            ? .72f * (1 - Mathf.Exp(-Mathf.Max(0,age-lastFlightAge)/.72f)) : 0f;
+        formation.Render(age, dt, uv, onImage, release, lastFlightAge + coast);
     }
 
     protected override void Release()

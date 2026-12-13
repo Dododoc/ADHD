@@ -35,6 +35,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
     private const float DecisionSeconds = 60f;
     private const float InterruptAt = 14f;
+    private const int PassingEm = 43;
     private const float GatherSeconds = ThoughtFringe.OverlapSeconds;
     // Each initial thought and each peripheral phrase gets its own ignition.
     private static readonly int PhraseCount = CampThoughts.Main.Length + CampThoughts.Ambient.Length + 1;
@@ -63,6 +64,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int mainIndex = -1, selectedTail = -1, focus = -1, interruption;
     private float focusSince, lastSeen;
     private bool interrupted, waitForMovement;
+    private readonly PassingThoughts passingThoughts = new();
     private Vector2 cursor = new(-1,-1), previousFocus, externalViewport;
     private bool externalValid, useMouse;
     private bool suppressMouseForGaze;
@@ -155,7 +157,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         BuildCampAssociations();
         campWeave = new ThoughtWeave(campAssociations,lettering,true);
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
-        dots.Get(CampThoughts.Interruptions[interruption],72,1000);
+        dots.Get(CampThoughts.Interruptions[interruption],PassingEm,1000);
         tailMaterial = ThoughtFringe.CreateMaterial();
         formationShader = Resources.Load<Shader>("CampFormation");
         Shader environment = Resources.Load<Shader>("CampDusk");
@@ -585,17 +587,16 @@ internal sealed partial class CampChapter : MonoBehaviour
         float power = phase == Phase.Result ? 1 :
             phase == Phase.Forming ? Ease((now - formationStarted - 2f) / 3.9f) :
             phase == Phase.Arrival ? .22f * (1 - Ease((age - 2) / 3.5f)) : 0;
-        float shock = phase == Phase.Interrupted ? Mathf.Sin(Mathf.PI * Mathf.Clamp01(age / 2.2f)) : 0;
-        float wave = phase == Phase.Forming ? 1 - Mathf.Abs(.5f - Ease((now - formationStarted - 1f) / 5.4f)) * 2 : 0;
         if (upperScene != null)
-            SetMaterial(upperScene,Mathf.Max(0,now-selectionStarted),power,shock,wave);
+            SetMaterial(upperScene,Mathf.Max(0,now-selectionStarted),power);
     }
 
-    private void SetMaterial(Material material, float time, float power, float shock, float wave)
+    private void SetMaterial(Material material, float time, float power)
     {
         BindCampStreams(material);
         material.SetFloat("_UpperAspect",Reference.x/Reference.y);
-        material.SetVector("_CampScene",new Vector4(time,power,shock,wave));
+        // Leave the shared sky's concentric shock and ripple channels off in FlowFinal.
+        material.SetVector("_CampScene",new Vector4(time,power,0,0));
         if (mainIndex>=0)
             material.SetVector("_SculptureState",new Vector4(Mathf.Max(0,PlaybackTime-formationStarted),
                 (int)CampThoughts.Main[mainIndex].Motif,0,0));
@@ -630,7 +631,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (enterFromSorting)
             {
                 DrawAmbient(now);
-                DrawChoices(age);
+                DrawChoices();
                 return;
             }
             if (arrivalLandscape?.Texture != null)
@@ -686,24 +687,30 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             case Phase.Looking:
                 DrawAmbient(now);
-                DrawChoices(age);
+                DrawChoices();
                 preview.Paint(now, ChoiceDwellSeconds-focusAge);
                 break;
             case Phase.Interrupted:
-                float hush = 1 - Ease(age / .52f);
-                DrawChoices(age,hush);
-                float burst = Ease((age - .24f) / .47f) * (1 - Ease((age - 1.39f) / .81f));
-                Write(CampThoughts.Interruptions[interruption],new(.50f,.470f),72,1000,burst,
-                    burst * (.50f + .60f * (1-burst)));
+                float burst = Ease((age - .12f) / .46f) * (1 - Ease((age - 1.53f) / .66f));
+                float background = 1-.39f*burst;
+                DrawAmbient(now,background);
+                DrawChoices(background);
+                passingThoughts.Paint(true,interruption,age);
+                Vector2 caption=interruption switch {
+                    0 => new(.498f,.612f), 1 => new(.402f,.604f),
+                    2 => new(.451f,.575f), _ => new(.413f,.615f)
+                };
+                Write(CampThoughts.Interruptions[interruption],caption,PassingEm,1000,burst,
+                    burst * (.045f + .44f * (1-burst)));
                 break;
             case Phase.Gathering:
                 DrawAmbient(phaseStarted);
-                DrawChoices(age);
+                DrawChoices();
                 break;
         }
     }
 
-    private void DrawAmbient(float now)
+    private void DrawAmbient(float now, float brightness = 1)
     {
         float t = now - began;
         for (int i = 0; i < CampThoughts.Ambient.Length; i++)
@@ -711,12 +718,12 @@ internal sealed partial class CampChapter : MonoBehaviour
             float sway = Mathf.Sin(t * .49f + i * 2.26f);
             Vector2 place = AmbientPosition(i,now);
             float flicker = Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.71f+i*2.1f)),11);
-            float backing = AmbientVisibility(place, .27f);
+            float backing = AmbientVisibility(place, .27f)*brightness;
             float arrival = Ease((now-selectionStarted-i*.42f)/1.20f);
             Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival,phrase:CampThoughts.Main.Length+i);
         }
         Vector2 personal = new(.343f,.763f);
-        float visibility = AmbientVisibility(personal, .33f)*Ease((now-selectionStarted)/1.2f);
+        float visibility = AmbientVisibility(personal, .33f)*Ease((now-selectionStarted)/1.2f)*brightness;
         Write(personalThought,personal,32,560,.92f * visibility,
             .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility,phrase:PhraseCount-1);
     }
@@ -737,13 +744,11 @@ internal sealed partial class CampChapter : MonoBehaviour
     private float ChoiceArrival(int i) => Ease((PlaybackTime-selectionStarted-
         .63f*((i*3)%7))/(1.27f+.19f*(i%4)));
 
-    private void DrawChoices(float age, float fade = 1)
+    private void DrawChoices(float brightness = 1)
     {
         for (int i = 0; i < CampThoughts.MainPositions.Length; i++)
         {
             float visible = ChoiceArrival(i);
-            float delay = .59f*Mathf.Repeat(i*.618f,1);
-            float exit = Ease((1-fade-delay)/(1-delay));
             float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
             float shade = 1;
             var shown=preview.Active;
@@ -757,7 +762,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             float transmitted = (.76f*echo+.24f*memory)*(1-progress);
             float drift = .82f*(1-visible);
             Write(CampThoughts.Main[i].Words,MainPosition(i),mainEm[i],mainWidth,
-                (1-exit) * shade * visible * (.91f + .09f * progress), (drift + .80f*exit) * visible * (1-exit),progress,transmitted,i);
+                brightness * shade * visible * (.91f + .09f * progress), drift * visible,progress,transmitted,i);
         }
     }
 
@@ -815,6 +820,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void OnDisable()
     {
+        passingThoughts.Dispose();
         ArrivingMemories?.Dispose(); ArrivingMemories=null;
         arrivalLandscape?.Dispose();
         arrivalLandscape = null;
