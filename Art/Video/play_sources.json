@@ -454,9 +454,9 @@
    "note": "허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)"
   },
   "M2-2": {
-   "file": "Art/Video/A_1211/gen/M2-2_queuefix_joined.mp4",
+   "file": "Art/Video/A_1211/gen/M2-2_queuefix_bob.mp4",
    "kind": "gen",
-   "note": "12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78)"
+   "note": "12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78) + 걸어가는 226~302프레임에 편집 반동(Tools/add_walk_bob.py)"
   },
   "M4-0gp": {
    "file": "Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4",
