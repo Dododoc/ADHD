@@ -1,0 +1,882 @@
+[
+ {
+  "cut": "S0-1",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 0,
+  "why": "",
+  "note": "통로를 보다가 주머니에서 폰을 꺼내 메모를 봄"
+ },
+ {
+  "cut": "S0-2",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 0,
+  "why": "손에 물건",
+  "note": "폰에서 고개를 들어 오른쪽을 잠깐 봤다가 정면으로 (끝 화면은 S1-1 "
+ },
+ {
+  "cut": "S1-1",
+  "grade": "A",
+  "sec": 8.5,
+  "group": 0,
+  "why": "보이는 사람 staff_sample 34%",
+  "note": "카트를 밀고 허브까지 전진"
+ },
+ {
+  "cut": "S1-3",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 0,
+  "why": "보이는 사람 staff_sample 34%",
+  "note": "허브 화면에서 멈춤 → 생각 고르기"
+ },
+ {
+  "cut": "MA-1",
+  "grade": "A",
+  "sec": 8.5,
+  "group": 0,
+  "why": "보이는 사람 staff_butcher 52%",
+  "note": "쇼케이스 앞으로 걸어감"
+ },
+ {
+  "cut": "M1-1",
+  "grade": "B",
+  "sec": 7.5,
+  "group": 0,
+  "why": "손에 물건, 보이는 사람 staff_butcher 96%",
+  "note": "쇼케이스 앞, 카트를 두고 왼쪽으로 돌아 쇼케이스 앞으로 다가가 고기 두"
+ },
+ {
+  "cut": "M1-2",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 1,
+  "why": "손에 물건, 보이는 사람 staff_butcher 100%",
+  "note": "고기 두 팩을 내려다보다가(M1-1 끝) 손은 그대로 둔 채 시선만 왼손"
+ },
+ {
+  "cut": "K0a-1",
+  "grade": "B",
+  "sec": 23.5,
+  "group": 2,
+  "why": "손에 물건, 보이는 사람 shopper_queue 27%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 정육 쇼케이스 앞 (고기를 든 채)"
+ },
+ {
+  "cut": "K1-1a",
+  "grade": "B",
+  "sec": 10.5,
+  "group": 2,
+  "why": "손에 물건, 보이는 사람 shopper_queue 63%",
+  "note": "계산대 앞 걷기: M1 (고기 두 팩)"
+ },
+ {
+  "cut": "M1-1m",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 3,
+  "why": "",
+  "note": "폰 메모를 다시 봄"
+ },
+ {
+  "cut": "M1-1mr",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 3,
+  "why": "손에 물건, 보이는 사람 staff_butcher 53%",
+  "note": "메모를 내리고 쇼케이스를 봄"
+ },
+ {
+  "cut": "M1-3",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 4,
+  "why": "손에 물건",
+  "note": "고기를 넉넉히 담음"
+ },
+ {
+  "cut": "M1-3b",
+  "grade": "B",
+  "sec": 9.5,
+  "group": 4,
+  "why": "손에 물건, 보이는 사람 staff_butcher 100%",
+  "note": "넉넉히: 다시 돌아서 두 팩을 더 집음"
+ },
+ {
+  "cut": "M1-3c",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 4,
+  "why": "손에 물건",
+  "note": "넉넉히: 두 팩을 더 카트에 넣음 (네 팩)"
+ },
+ {
+  "cut": "M1-3w",
+  "grade": "A",
+  "sec": 5.0,
+  "group": 4,
+  "why": "",
+  "note": "고기를 넣은 카트 옆으로 돌아 손잡이 쪽으로 가서 카트를 잡음. 도는 동"
+ },
+ {
+  "cut": "K0b-1",
+  "grade": "B",
+  "sec": 14.5,
+  "group": 5,
+  "why": "손에 물건, 보이는 사람 shopper_queue 26%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 정육 쇼케이스 앞 카트"
+ },
+ {
+  "cut": "K1-1k",
+  "grade": "B",
+  "sec": 10.5,
+  "group": 5,
+  "why": "손에 물건, 보이는 사람 shopper_queue 63%",
+  "note": "계산대 앞 걷기: M1 넉넉히 (고기 네 팩)"
+ },
+ {
+  "cut": "M2-1m",
+  "grade": "A",
+  "sec": 8.5,
+  "group": 6,
+  "why": "보이는 사람 staff_sample 100%",
+  "note": "라면 시식대로 걸어감 (정육)"
+ },
+ {
+  "cut": "M2-1b",
+  "grade": "B",
+  "sec": 4.5,
+  "group": 7,
+  "why": "손에 물건, 보이는 사람 staff_sample 100%",
+  "note": "시식대의 라면 냄비 → 시식 컵이 입 쪽으로 올라옴 (동작 도중에 컷) "
+ },
+ {
+  "cut": "M2-1c",
+  "grade": "B",
+  "sec": 4.5,
+  "group": 7,
+  "why": "손에 물건, 보이는 사람 staff_sample 100%",
+  "note": "컵이 내려가며 '맛있네'"
+ },
+ {
+  "cut": "M2-2m",
+  "grade": "B",
+  "sec": 16.0,
+  "group": 7,
+  "why": "손에 물건, 보이는 사람 staff_sample 100%",
+  "note": "라면을 들고 카트로 돌아와 넣음 (정육)"
+ },
+ {
+  "cut": "K0d-1",
+  "grade": "B",
+  "sec": 14.5,
+  "group": 8,
+  "why": "손에 물건, 보이는 사람 shopper_queue 26%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 정육 쇼케이스 앞 카트"
+ },
+ {
+  "cut": "K1-1m",
+  "grade": "B",
+  "sec": 10.5,
+  "group": 8,
+  "why": "손에 물건, 보이는 사람 shopper_queue 63%",
+  "note": "계산대 앞 걷기: M2 (라면)"
+ },
+ {
+  "cut": "MA-2",
+  "grade": "P",
+  "sec": 4.0,
+  "group": 9,
+  "why": "",
+  "note": "주머니에서 폰을 꺼내 메모를 봄"
+ },
+ {
+  "cut": "MA-2r",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 9,
+  "why": "손에 물건, 보이는 사람 staff_sample 36%",
+  "note": "폰을 주머니에 넣고 고개를 듦"
+ },
+ {
+  "cut": "M3-1c",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 10,
+  "why": "",
+  "note": "폰: 메신저 목록"
+ },
+ {
+  "cut": "M3-2",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 10,
+  "why": "손에 물건, 보이는 사람 staff_sample 36%",
+  "note": "폰을 보다가 고개를 들면 시간이 훌쩍 지나 있음 (시계 15:02 → 1"
+ },
+ {
+  "cut": "K0f-1",
+  "grade": "B",
+  "sec": 8.0,
+  "group": 10,
+  "why": "손에 물건, 보이는 사람 staff_sample 34%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 허브"
+ },
+ {
+  "cut": "K1-1",
+  "grade": "B",
+  "sec": 10.5,
+  "group": 10,
+  "why": "손에 물건, 보이는 사람 shopper_queue 63%",
+  "note": "통화를 마치고 폰을 내리며 고개를 들어 계산대 쪽으로 서둘러 감 (K0-"
+ },
+ {
+  "cut": "M3-1",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 11,
+  "why": "",
+  "note": "주머니에서 꺼낸 폰 (알림 내용은 화면에 덧씌움)"
+ },
+ {
+  "cut": "M3-1n",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 11,
+  "why": "",
+  "note": "폰: 공지 글"
+ },
+ {
+  "cut": "MA-3",
+  "grade": "A",
+  "sec": 5.5,
+  "group": 12,
+  "why": "보이는 사람 staff_sample 38%",
+  "note": "할인 안내판 앞으로"
+ },
+ {
+  "cut": "M2-1s",
+  "grade": "A",
+  "sec": 8.5,
+  "group": 13,
+  "why": "보이는 사람 staff_sample 100%",
+  "note": "라면 시식대로 걸어감 (할인)"
+ },
+ {
+  "cut": "M2-2s",
+  "grade": "B",
+  "sec": 19.0,
+  "group": 14,
+  "why": "손에 물건, 보이는 사람 staff_sample 100%",
+  "note": "라면을 들고 카트로 돌아와 넣음 (할인)"
+ },
+ {
+  "cut": "K0e-1",
+  "grade": "B",
+  "sec": 12.0,
+  "group": 15,
+  "why": "손에 물건, 보이는 사람 staff_sample 39%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 할인 안내판 앞 카트"
+ },
+ {
+  "cut": "M2-3s",
+  "grade": "B",
+  "sec": 9.5,
+  "group": 16,
+  "why": "손에 물건, 보이는 사람 shopper_toy 34%",
+  "note": "안내판 앞: 라면을 집어 들고 망설임"
+ },
+ {
+  "cut": "M2-4s",
+  "grade": "B",
+  "sec": 6.5,
+  "group": 16,
+  "why": "손에 물건, 보이는 사람 shopper_toy 35%",
+  "note": "안내판 앞: 결국 라면을 카트에 넣음"
+ },
+ {
+  "cut": "M3-0sp",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 17,
+  "why": "",
+  "note": "안내판 앞: 폰을 꺼내 봄"
+ },
+ {
+  "cut": "M3-1sp",
+  "grade": "P",
+  "sec": 2.5,
+  "group": 17,
+  "why": "",
+  "note": "폰: 쇼핑 앱 (할인 안내판 앞에서)"
+ },
+ {
+  "cut": "M3-2p",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 17,
+  "why": "손에 물건, 보이는 사람 shopper_toy 21%",
+  "note": "고개를 들면 할인 안내판 앞 그대로"
+ },
+ {
+  "cut": "K0g-1",
+  "grade": "B",
+  "sec": 11.0,
+  "group": 17,
+  "why": "손에 물건, 보이는 사람 staff_sample 41%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 할인 안내판 앞"
+ },
+ {
+  "cut": "M2-1",
+  "grade": "A",
+  "sec": 8.0,
+  "group": 18,
+  "why": "보이는 사람 staff_sample 100%",
+  "note": "허브에서 왼쪽 라면 시식대로 고개를 먼저 돌리고 걸어감. 카트는 허브에 "
+ },
+ {
+  "cut": "M2-2",
+  "grade": "B",
+  "sec": 17.0,
+  "group": 19,
+  "why": "손에 물건, 보이는 사람 staff_sample 100%",
+  "note": "시식대에서 라면 묶음을 집어 들고 허브에 둔 카트로 돌아가 카트 안에 넣"
+ },
+ {
+  "cut": "K0c-1",
+  "grade": "B",
+  "sec": 8.0,
+  "group": 20,
+  "why": "손에 물건, 보이는 사람 shopper_queue 26%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 허브 카트"
+ },
+ {
+  "cut": "MA-5",
+  "grade": "P",
+  "sec": 4.0,
+  "group": 21,
+  "why": "",
+  "note": "주머니에서 폰을 꺼내 잠금 화면을 봄"
+ },
+ {
+  "cut": "MA-5r",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 21,
+  "why": "손에 물건, 보이는 사람 staff_sample 36%",
+  "note": "폰을 주머니에 넣고 고개를 듦"
+ },
+ {
+  "cut": "M3-1g",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 22,
+  "why": "",
+  "note": "폰: 단체 대화방"
+ },
+ {
+  "cut": "M4-1",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 22,
+  "why": "",
+  "note": "폰 사진첩"
+ },
+ {
+  "cut": "M4-2",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 22,
+  "why": "",
+  "note": "마시멜로 굽던 사진을 보다가 고개를 들면 매장 시계가 넘어가 있음 (폰은"
+ },
+ {
+  "cut": "K0h-1",
+  "grade": "B",
+  "sec": 8.0,
+  "group": 22,
+  "why": "손에 물건, 보이는 사람 staff_sample 34%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 허브 (폰을 든 채)"
+ },
+ {
+  "cut": "MA-6",
+  "grade": "P",
+  "sec": 4.0,
+  "group": 23,
+  "why": "",
+  "note": "주머니에서 폰을 꺼내 고양이 사진을 봄"
+ },
+ {
+  "cut": "MA-6r",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 23,
+  "why": "손에 물건, 보이는 사람 staff_sample 36%",
+  "note": "폰을 주머니에 넣고 고개를 듦"
+ },
+ {
+  "cut": "M4-1g",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 24,
+  "why": "",
+  "note": "폰: 사진첩을 넘김"
+ },
+ {
+  "cut": "M5-1",
+  "grade": "A",
+  "sec": 14.0,
+  "group": 25,
+  "why": "보이는 사람 shopper_toy 72%",
+  "note": "허브에서 오른쪽 안쪽 장난감 섬 앞까지 걸어감 (나도 모르게 끌려가듯)"
+ },
+ {
+  "cut": "M5-3",
+  "grade": "B",
+  "sec": 9.0,
+  "group": 26,
+  "why": "손에 물건, 보이는 사람 shopper_toy 100%",
+  "note": "장난감 섬 앞(M5-1 끝)에서 카트를 두고 오른쪽으로 돌아 들어가 섬 "
+ },
+ {
+  "cut": "K0l-1",
+  "grade": "B",
+  "sec": 5.5,
+  "group": 27,
+  "why": "손에 물건",
+  "note": "장난감 섬: 인형을 다시 놓고 폰을 봄"
+ },
+ {
+  "cut": "K0l-2",
+  "grade": "B",
+  "sec": 7.5,
+  "group": 27,
+  "why": "손에 물건, 보이는 사람 shopper_toy 89%",
+  "note": "장난감 섬: 카트 손잡이로 감 (인형 쪽)"
+ },
+ {
+  "cut": "K0k-3",
+  "grade": "B",
+  "sec": 20.5,
+  "group": 27,
+  "why": "손에 물건, 보이는 사람 shopper_toy 95%",
+  "note": "장난감 섬: 카트를 밀며 돌아 나감"
+ },
+ {
+  "cut": "M5-2",
+  "grade": "B",
+  "sec": 9.5,
+  "group": 28,
+  "why": "손에 물건, 보이는 사람 shopper_toy 92%",
+  "note": "장난감 섬 앞(M5-1 끝)에서 카트를 두고 왼쪽으로 돌아 들어가 쪼그려"
+ },
+ {
+  "cut": "K0k-1",
+  "grade": "B",
+  "sec": 5.5,
+  "group": 29,
+  "why": "손에 물건",
+  "note": "장난감 섬: 상자를 다시 넣고 일어나 폰을 봄"
+ },
+ {
+  "cut": "K0k-2",
+  "grade": "B",
+  "sec": 8.5,
+  "group": 29,
+  "why": "손에 물건, 보이는 사람 shopper_toy 100%",
+  "note": "장난감 섬: 카트 손잡이로 감"
+ },
+ {
+  "cut": "M5-2k",
+  "grade": "A",
+  "sec": 9.0,
+  "group": 30,
+  "why": "보이는 사람 shopper_toy 100%",
+  "note": "12/9 메모 2차: 사용자 M5-2 m_kids: 상자를 들지 않고 둘"
+ },
+ {
+  "cut": "K0k-1k",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 30,
+  "why": "손에 물건",
+  "note": "장난감 섬: 상자를 다시 넣고 일어나 폰을 봄"
+ },
+ {
+  "cut": "M4-0gt",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 31,
+  "why": "",
+  "note": "장난감 섬 앞: 폰을 꺼내 봄 (사진 목록)"
+ },
+ {
+  "cut": "M4-1gt",
+  "grade": "P",
+  "sec": 2.5,
+  "group": 31,
+  "why": "",
+  "note": "폰: 사진첩을 넘김 (장난감 섬 앞에서)"
+ },
+ {
+  "cut": "M4-1t",
+  "grade": "P",
+  "sec": 2.5,
+  "group": 31,
+  "why": "",
+  "note": "폰: 사진첩 (장난감 섬 앞에서)"
+ },
+ {
+  "cut": "M4-2t",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 31,
+  "why": "손에 물건",
+  "note": "고개를 들면 장난감 섬 앞 그대로"
+ },
+ {
+  "cut": "K0j-1",
+  "grade": "B",
+  "sec": 19.5,
+  "group": 31,
+  "why": "손에 물건, 보이는 사람 staff_butcher 42%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 장난감 섬 앞"
+ },
+ {
+  "cut": "MA-8",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 32,
+  "why": "보이는 사람 staff_sample 43%",
+  "note": "캠핑 시즌 매대 앞으로"
+ },
+ {
+  "cut": "M4-0p",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 32,
+  "why": "",
+  "note": "캠핑 매대 앞: 폰을 꺼내 봄 (사진)"
+ },
+ {
+  "cut": "M4-1p",
+  "grade": "P",
+  "sec": 2.5,
+  "group": 32,
+  "why": "",
+  "note": "폰: 사진첩 (캠핑 매대 앞에서)"
+ },
+ {
+  "cut": "M4-2p",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 32,
+  "why": "손에 물건",
+  "note": "고개를 들면 캠핑 매대 앞 그대로"
+ },
+ {
+  "cut": "K0i-1",
+  "grade": "B",
+  "sec": 10.0,
+  "group": 32,
+  "why": "손에 물건, 보이는 사람 shopper_queue 27%",
+  "note": "전화가 와서 폰을 꺼내며 출발: 캠핑 시즌 매대 앞"
+ },
+ {
+  "cut": "M4-0gp",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 33,
+  "why": "",
+  "note": "캠핑 매대 앞: 폰을 꺼내 봄 (사진 목록)"
+ },
+ {
+  "cut": "M4-1gp",
+  "grade": "P",
+  "sec": 2.5,
+  "group": 33,
+  "why": "",
+  "note": "폰: 사진첩을 넘김 (캠핑 매대 앞에서)"
+ },
+ {
+  "cut": "MA-8w",
+  "grade": "A",
+  "sec": 10.0,
+  "group": 34,
+  "why": "보이는 사람 staff_butcher 52%",
+  "note": "캠핑 매대 → 정육 쇼케이스 앞으로"
+ },
+ {
+  "cut": "M6-1",
+  "grade": "A",
+  "sec": 12.5,
+  "group": 35,
+  "why": "보이는 사람 shopper_fridge 46%",
+  "note": "허브에서 할인 안내판 앞까지 걸어가 안내판을 보고 → 사은품 보냉백 쪽으"
+ },
+ {
+  "cut": "M6-2",
+  "grade": "B+C",
+  "sec": 12.0,
+  "group": 36,
+  "why": "손에 물건, 사람 연기()",
+  "note": "안내판 앞에 카트를 두고 냉장고까지 걸어가 문을 열고 캔을 꺼냄 (12/"
+ },
+ {
+  "cut": "K0m-1",
+  "grade": "B",
+  "sec": 7.5,
+  "group": 36,
+  "why": "손에 물건",
+  "note": "전화가 와서 폰을 꺼내며 출발: 냉장고 앞 (캔을 든 채, 카트는 안내판"
+ },
+ {
+  "cut": "K0m-2",
+  "grade": "B",
+  "sec": 18.0,
+  "group": 36,
+  "why": "손에 물건, 보이는 사람 shopper_fridge 83%",
+  "note": "통화하며 카트 손잡이를 잡고 돌아 계산대 쪽으로: 할인 팔레트 앞 카트"
+ },
+ {
+  "cut": "K1-1n",
+  "grade": "B",
+  "sec": 10.5,
+  "group": 36,
+  "why": "손에 물건, 보이는 사람 shopper_queue 63%",
+  "note": "계산대 앞 걷기: M6 (캔맥주 두 캔)"
+ },
+ {
+  "cut": "M6-1w",
+  "grade": "A",
+  "sec": 10.0,
+  "group": 37,
+  "why": "보이는 사람 shopper_toy 84%",
+  "note": "할인 안내판 앞 → 장난감 섬 앞으로"
+ },
+ {
+  "cut": "K0-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 38,
+  "why": "",
+  "note": "친구 전화 (폰 근접)"
+ },
+ {
+  "cut": "K2-1",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 39,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "계산대 앞에서 카트 안을 내려다봄 친구는 사라지지 않고 시선이 내려가며 "
+ },
+ {
+  "cut": "K2-1a",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 40,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트 안을 내려다봄: M1 (고기 한 팩)"
+ },
+ {
+  "cut": "K2-1k",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 41,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트 안을 내려다봄: M1 넉넉히 (고기 두 팩)"
+ },
+ {
+  "cut": "K2-1m",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 42,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트 안을 내려다봄: M2 (라면)"
+ },
+ {
+  "cut": "K2-1n",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 43,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트 안을 내려다봄: M6 (음료 · 맥주)"
+ },
+ {
+  "cut": "K2h-1",
+  "grade": "C",
+  "sec": 13.5,
+  "group": 43,
+  "why": "사람 연기(friend, friend, friend), 보이는 사람 friend 100%",
+  "note": "친구가 고기를 가지러 뛰어감: M3 · M4 · M5"
+ },
+ {
+  "cut": "K2f-1",
+  "grade": "C",
+  "sec": 5.0,
+  "group": 43,
+  "why": "사람 연기(k2ffriend), 보이는 사람 k2ffriend 100%",
+  "note": "친구 손이 고기를 카트에 넣음: M3 · M4 · M5"
+ },
+ {
+  "cut": "K2h-1m",
+  "grade": "C",
+  "sec": 13.5,
+  "group": 43,
+  "why": "사람 연기(friend, friend, friend), 보이는 사람 friend 100%",
+  "note": "친구가 고기를 가지러 뛰어감: M2 (라면)"
+ },
+ {
+  "cut": "K2f-1m",
+  "grade": "C",
+  "sec": 5.0,
+  "group": 43,
+  "why": "사람 연기(k2ffriend), 보이는 사람 k2ffriend 100%",
+  "note": "친구 손이 고기를 카트에 넣음: M2 (라면)"
+ },
+ {
+  "cut": "K2h-1n",
+  "grade": "C",
+  "sec": 13.5,
+  "group": 43,
+  "why": "사람 연기(friend, friend, friend), 보이는 사람 friend 100%",
+  "note": "친구가 고기를 가지러 뛰어감: M6 (음료 · 맥주)"
+ },
+ {
+  "cut": "K2f-1n",
+  "grade": "C",
+  "sec": 5.0,
+  "group": 43,
+  "why": "사람 연기(k2ffriend), 보이는 사람 k2ffriend 100%",
+  "note": "친구 손이 고기를 카트에 넣음: M6 (음료 · 맥주)"
+ },
+ {
+  "cut": "K2e-1",
+  "grade": "C",
+  "sec": 2.5,
+  "group": 43,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "카트: 쌈 · 고기 한 팩 (M3 · M4 · M5, 친구가 넣은 뒤)"
+ },
+ {
+  "cut": "K2i-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 44,
+  "why": "",
+  "note": "친구가 고기를 대신 넣어 줌 (M3: 음료 있는 카트)"
+ },
+ {
+  "cut": "K2j-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 44,
+  "why": "",
+  "note": "카트: 쌈 · 음료 · 고기 (M3, 친구가 채운 뒤)"
+ },
+ {
+  "cut": "K2a-1",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 45,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "쌈 · 고기. M1의 카트, 또는 친구가 고기를 채운 뒤 (M3 · M4"
+ },
+ {
+  "cut": "K2b-1",
+  "grade": "C",
+  "sec": 2.5,
+  "group": 45,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "쌈 · 라면 · 고기. 친구가 고기를 채운 뒤의 카트 (M2) 12/8 "
+ },
+ {
+  "cut": "K2d-1",
+  "grade": "C",
+  "sec": 2.5,
+  "group": 45,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "쌈 · 콜라보 맥주 · 보냉백 · 음료 · 고기. 친구가 고기를 채운 뒤"
+ },
+ {
+  "cut": "K3-1",
+  "grade": "C",
+  "sec": 4.0,
+  "group": 45,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "카트 안을 보다가 몸을 펴며 계산대 컨베이어로 시선을 올림 (12/8) "
+ },
+ {
+  "cut": "K3-1a",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 46,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트를 보다 고개를 들어 계산대로: M1 (고기 두 팩)"
+ },
+ {
+  "cut": "K3-1k",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 47,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트를 보다 고개를 들어 계산대로: M1 넉넉히 (고기 네 팩)"
+ },
+ {
+  "cut": "K3-1m",
+  "grade": "C",
+  "sec": 4.0,
+  "group": 48,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "카트를 보다 고개를 들어 계산대로: M2 (라면 · 고기)"
+ },
+ {
+  "cut": "K3-1n",
+  "grade": "C",
+  "sec": 4.0,
+  "group": 49,
+  "why": "사람 연기(friend), 보이는 사람 friend 100%",
+  "note": "카트를 보다 고개를 들어 계산대로: M6 (음료 · 맥주 · 고기)"
+ },
+ {
+  "cut": "M3-1s",
+  "grade": "P",
+  "sec": 3.0,
+  "group": 50,
+  "why": "",
+  "note": "폰: 쇼핑 앱"
+ },
+ {
+  "cut": "K2g-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 51,
+  "why": "",
+  "note": "카트: 쌈 · 음료 (M3 도착 시)"
+ },
+ {
+  "cut": "K2k-1",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 51,
+  "why": "보이는 사람 staff_cashier 57%",
+  "note": "카트: 쌈 · 고기 두 팩 (M1 넉넉히)"
+ },
+ {
+  "cut": "K2m-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 51,
+  "why": "",
+  "note": "카트: 쌈 · 라면 (M2 도착 시)"
+ },
+ {
+  "cut": "K2n-1",
+  "grade": "-",
+  "sec": 2.5,
+  "group": 51,
+  "why": "",
+  "note": "카트: 쌈 · 맥주 · 보냉백 · 음료 (M6 도착 시)"
+ }
+]

@@ -12,7 +12,7 @@
 아직 없는 것: 사람 · 손동작 연기, 시계 숫자 바꾸기, S0-1 · S0-2 · S1-1의 손으로 만든 움직임(여기서는 기본 움직임)
 """
 import bpy, json, math, os, sys
-from mathutils import Vector, Matrix, Euler
+from mathutils import Vector, Matrix, Euler, Quaternion
 from bpy_extras import anim_utils
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender_previz.py"), encoding="utf-8").read().split("class Stage:")[0])
@@ -82,6 +82,135 @@ class Track:
             self.ev.setdefault(key, []).append((frame, hidden)); self.last[key] = hidden
 
 
+# ---- 12/12 추가 컷 값 (사용자: O-2 화면이 뚝 바뀌고 카메라처럼 흔들림, 차가 움직이는 컷은 바깥이 흘러가야, K3 · K4 동선)
+#   ride      {"prefix", "near", "by", "t": [t0, t1], "nod"}  차(와 카메라)가 by만큼 떨어진 곳에서 굴러와 t1에 섬 (감속, 끝에 살짝 끄덕임)
+#   scroll    {"prefix", "speed", "y0", "y1", "vib"}          달리는 차: 창밖 물체를 -y로 흘려보내고 y0~y1 안에서 되돌림 (전체 시간 기준이라 컷이 이어져도 이어짐)
+#   idle      {"yaw", "pitch", "z"}                           앉아 있을 때 고개가 아주 조금 떠도는 움직임 (도, 도, m). 전체 시간 기준
+#   look_keys [[t, "mix"], [t, x, y, z], ...]                 그 시간 동안 보는 곳을 직접 정함 (구간마다 천천히 출발 · 천천히 멈춤). 끝난 뒤 0.6초에 걸쳐 원래 움직임으로
+#   prop_path [{"obj", "keys": [[t, "body"|"world", x, y, z, rz], ...]}]  몸 기준(오른쪽 x, 앞 y, 위 z, 카메라 높이 기준) 또는 세상 기준 자리로 물건을 옮김
+# ---- 12/13 추가 컷 값 (C0-1: 고기 네 줄이 한 번에 생기고, 집게가 팔이 닿지 않는 곳에 떠 있었음)
+#   vis_keys  [[t, "이름", true|false], ...]                   그 시각부터 그 물체를 숨김(true) · 보임(false). 컷의 hide / show보다 뒤에 적용, 뒤의 줄이 앞의 줄을 덮음
+#   held_keys [{"prop", "keys": [[t, 쥐는 곳, 끝], ..., [t, "end"]]}]  든 물건(HELD_<prop>)의 쥐는 곳 · 끝을 ["body"|"world", x, y, z]로 시각마다 정함.
+#             첫 시각 전에는 안 보임. "end" = 끝 프레임의 held 값(다음 컷 시작과 이어짐). 물건의 길이 방향이 쥐는 곳 → 끝, 납작한 면이 위
+#   swap_t    끝 프레임의 show · hide를 켜는 시각(초). swap_at보다 우선
+def _ease(u):
+    u = max(0.0, min(1.0, u)); return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def _fwd(q):
+    return q @ Vector((0, 0, -1))
+
+
+def _look_q(loc, tgt):
+    return (Vector(tgt) - loc).to_track_quat("-Z", "Y")
+
+
+def look_override(cut, t, loc, q_mix, memo):
+    keys = cut.get("look_keys")
+    if not keys: return q_mix
+    t0 = keys[0][0]
+    if t < t0: return q_mix
+    if "q0" not in memo: memo["q0"] = q_mix.copy()
+    def qk(k):
+        return memo["q0"] if (len(k) == 2) else _look_q(loc, k[1:4])
+    tl = keys[-1][0]
+    if t >= tl:
+        ql = qk(keys[-1]); r = cut.get("look_release", 0.6)
+        if r <= 0 or t >= tl + r: return ql if r < 0 else q_mix
+        return ql.slerp(q_mix, _ease((t - tl) / r))
+    for a, b in zip(keys, keys[1:]):
+        if a[0] <= t <= b[0]:
+            return qk(a).slerp(qk(b), _ease((t - a[0]) / max(1e-6, b[0] - a[0])))
+    return q_mix
+
+
+def idle_add(cut, T, loc, q):
+    d = cut.get("idle")
+    if not d: return loc, q
+    yaw = math.radians(d.get("yaw", 0.8)) * (0.6 * math.sin(2 * math.pi * 0.13 * T + 1.0) + 0.4 * math.sin(2 * math.pi * 0.29 * T + 2.3))
+    pit = math.radians(d.get("pitch", 0.5)) * (0.6 * math.sin(2 * math.pi * 0.17 * T + 0.5) + 0.4 * math.sin(2 * math.pi * 0.41 * T + 1.7))
+    q = Quaternion((0, 0, 1), yaw) @ q @ Quaternion((1, 0, 0), pit)
+    return loc + Vector((0, 0, d.get("z", 0.003) * math.sin(2 * math.pi * 0.24 * T))), q
+
+
+def ride_off(cut, t):
+    r = cut.get("ride")
+    if not r: return Vector((0, 0, 0)), 0.0, 0.0
+    t0, t1 = r["t"]; u = max(0.0, min(1.0, (t - t0) / (t1 - t0)))
+    s_ = 1 - (1 - u) ** 2                      # 일정하게 감속해서 섬
+    v = 2 * (1 - u) if t < t1 else 0.0         # 상대 속도 (진동 크기)
+    nod = 0.0
+    if t1 <= t <= t1 + 0.9: nod = math.radians(r.get("nod", 1.2)) * math.sin(math.pi * (t - t1) / 0.9)
+    return Vector(r["by"]) * (1 - s_), nod, v
+
+
+def _roots(spec):
+    nr = spec.get("near")
+    return [o for o in bpy.data.objects if o.parent is None and (o.name.startswith(tuple(spec["prefix"])) or (nr and o.type == "LIGHT" and (Vector((o.location.x - nr[0], o.location.y - nr[1])).length <= nr[2])))]
+
+
+def body_m(loc, q):
+    f = _fwd(q); f.z = 0
+    f = f.normalized() if f.length > 1e-6 else Vector((0, 1, 0))
+    return loc, math.atan2(-f.x, f.y)            # 앞(+y)에서 왼쪽으로 돈 각도
+
+
+def prop_pose(k, loc, q):
+    if k[1] == "world": return Vector(k[2:5]), math.radians(k[5])
+    o, yaw = body_m(loc, q); x, y, z = k[2:5]
+    c, s_ = math.cos(yaw), math.sin(yaw)
+    return o + Vector((x * c - y * s_, x * s_ + y * c, z)), yaw + math.radians(k[5])
+
+
+def prop_at(keys, t, loc, q):
+    if t <= keys[0][0]: return prop_pose(keys[0], loc, q)
+    if t >= keys[-1][0]: return prop_pose(keys[-1], loc, q)
+    for a, b in zip(keys, keys[1:]):
+        if a[0] <= t <= b[0]:
+            pa, ra = prop_pose(a, loc, q); pb, rb = prop_pose(b, loc, q); e = _ease((t - a[0]) / max(1e-6, b[0] - a[0]))
+            return pa.lerp(pb, e), ra + (rb - ra) * e
+
+
+HELD_GEOM = {"tongs": {"grip": (0.0, 0.0, 0.0), "tip": (0.0, 0.46, 0.0)}}   # HELD_<prop> 기준 쥐는 곳(집게는 손잡이 끝 = 원점) · 끝 (12/13 Blender에서 잼: 길이 0.46)
+
+
+def _pt(sp, loc, q):
+    if sp[0] == "world": return Vector(sp[1:4])
+    o, yaw = body_m(loc, q); x, y, z = sp[1:4]; c, s_ = math.cos(yaw), math.sin(yaw)
+    return o + Vector((x * c - y * s_, x * s_ + y * c, z))
+
+
+def _hk_pts(key, loc, q, B, prop):
+    g = HELD_GEOM[prop]
+    if key[1] == "end":
+        it = next(i for i in B["items"] if i["prop"] == prop)
+        x, y, d = it["xyz"]; rot = [math.radians(v) for v in it.get("rot", [0, 0, 0])]
+        mw = Matrix.Translation(B["loc"]) @ B["quat"].to_matrix().to_4x4() @ Matrix.Translation((x, y, -d)) @ Euler(rot, "XYZ").to_matrix().to_4x4()
+        return mw @ Vector(g["grip"]), mw @ Vector(g["tip"])
+    return _pt(key[1], loc, q), _pt(key[2], loc, q)
+
+
+def held_pose_m(prop, G, T):
+    """쥐는 곳 G · 끝 T(세상 기준)에 물건을 놓는 행렬. 길이 방향(+y) = G → T, 납작한 면(+z) = 위."""
+    g = HELD_GEOM[prop]
+    y = (T - G).normalized(); z = Vector((0, 0, 1)); z = (z - y * z.dot(y)).normalized(); x = y.cross(z)
+    R = Matrix((x, y, z)).transposed()
+    gl, tl = Vector(g["grip"]), Vector(g["tip"])
+    return Matrix.Translation(G - R @ gl) @ R.to_4x4()
+
+
+def held_key_m(h, t, loc, q, B):
+    ks = h["keys"]; G = T = None
+    if t >= ks[-1][0]:
+        G, T = _hk_pts(ks[-1], loc, q, B, h["prop"])
+    else:
+        for a, b in zip(ks, ks[1:]):
+            if a[0] <= t <= b[0]:
+                Ga, Ta = _hk_pts(a, loc, q, B, h["prop"]); Gb, Tb = _hk_pts(b, loc, q, B, h["prop"]); e = _ease((t - a[0]) / max(1e-6, b[0] - a[0]))
+                G, T = Ga.lerp(Gb, e), Ta.lerp(Tb, e); break
+    return held_pose_m(h["prop"], G, T)
+
+
 def main():
     s = bpy.context.scene; root = _root()
     data = json.load(open(os.path.join(root, "Art", "Blender", "layout", f"{s.name}_cuts.json"), encoding="utf-8"))
@@ -115,6 +244,7 @@ def main():
     cartk = {"f": [], "loc": [], "rz": []}
     heldk = {p: {"f": [], "loc": [], "q": [], "sc": []} for p in held_roots}
     movek = {}
+    propk = {}; two_hand = {}
     # 컷 값 actors로 움직이는 물체 (친구 · 친구 손): 모든 프레임에 자리를 넣고, 그 컷 밖에서는 원래 자리 (12/8 밤 2차)
     act_objs = {}
     for cid, _ in seq:
@@ -135,13 +265,44 @@ def main():
         table.append({"cut": cid, "frame": f0, "frames": n, "sec": sec, "section": label, "title": cut.get("title", ""), "note": cut.get("note", ""), "how": cut.get("how", ""),
                       "clock": (cut.get("end") or {}).get("clock") or (cut.get("start") or {}).get("clock")})   # 시계 글자는 키프레임이 안 되어 컷마다 빠른 렌더가 바꿈 (12/9)
         s.timeline_markers.new(cid, frame=f0)
-        phase = 0.0; last_sig = None
+        phase = 0.0; last_sig = None; lmemo = {}
+        ride_objs = _roots(cut["ride"]) if cut.get("ride") else []
+        scroll_objs = _roots(cut["scroll"]) if cut.get("scroll") else []
+        scroll_cy = {}
+        for o in scroll_objs:
+            cs = [o.matrix_world @ Vector(c) for c in o.bound_box]; scroll_cy[o.name] = sum(c.y for c in cs) / 8
         for i in range(n):
             t = i / FPS; fr = f0 + i
             if not still:
                 phase += 2 * math.pi * 0.9 / FPS * step_v(A, B, t, sec)
             st = mix(A, B, 0 if still else t, sec, phase)
-            q = st["quat"]
+            T = fr / FPS
+            ro, nod, rv = ride_off(cut, t)
+            loc_ = Vector(st["loc"]) + ro
+            q = look_override(cut, t, loc_, st["quat"], lmemo)
+            loc_, q = idle_add(cut, T, loc_, q)
+            if nod: q = q @ Quaternion((1, 0, 0), -nod)
+            sc_ = cut.get("scroll")
+            if sc_ and sc_.get("vib"):
+                loc_ = loc_ + Vector((0, 0, sc_["vib"] * (0.6 * math.sin(2 * math.pi * 6.3 * T) + 0.4 * math.sin(2 * math.pi * 9.7 * T + 1.3))))
+            if cut.get("ride") and rv > 0:
+                loc_ = loc_ + Vector((0, 0, 0.0012 * rv * math.sin(2 * math.pi * 7.1 * T)))
+            st["loc"] = loc_
+            if cut.get("ride"):
+                for o in ride_objs:
+                    movek.setdefault(o.name, {})[fr] = tuple(o.location + ro)
+            if sc_:
+                P_ = sc_["y1"] - sc_["y0"]
+                for o in scroll_objs:
+                    cy = scroll_cy[o.name]; ny = sc_["y0"] + ((cy - sc_["y0"] - sc_["speed"] * T) % P_)
+                    movek.setdefault(o.name, {})[fr] = tuple(o.location + Vector((0, ny - cy, 0)))
+            for pp_ in cut.get("prop_path") or []:
+                po = bpy.data.objects.get(pp_["obj"])
+                if po:
+                    pl, prz = prop_at(pp_["keys"], t, loc_, q)
+                    k_ = propk.setdefault(po.name, {"f": [], "loc": [], "rz": []}); k_["f"].append(fr); k_["loc"].append(tuple(pl)); k_["rz"].append(prz)
+                    hd_ = pp_.get("hands")   # 12/12: [t0, t1] 동안 두 손으로 밑을 받쳐 듦 (Tools/blender_fp_arms.py가 씀)
+                    if hd_ and hd_[0] <= t <= hd_[1]: two_hand.setdefault(po.name, []).append(fr)
             if q_prev is not None and q.dot(q_prev) < 0: q = -q
             q_prev = q
             camk["f"].append(fr); camk["loc"].append(tuple(st["loc"])); camk["q"].append(tuple(q)); camk["lens"].append(st["lens"])
@@ -155,9 +316,16 @@ def main():
                     cartk["f"].append(fr); cartk["loc"].append((st["cart"][0].x, st["cart"][0].y, cart_z)); cartk["rz"].append(st["cart"][1])
             cmw = Matrix.Translation(st["loc"]) @ q.to_matrix().to_4x4()
             shown = set()
+            hk_ = {h_["prop"]: h_ for h_ in cut.get("held_keys") or []}
+            for p_, h_ in hk_.items():   # 12/13: 시각마다 정한 든 물건 (그 컷에서는 시작 · 끝 값으로 섞지 않음)
+                r = held_roots.get(p_)
+                if not r or t < h_["keys"][0][0]: continue
+                loc, rq, sc = held_key_m(h_, t, st["loc"], q, B).decompose()
+                k = heldk[p_]; k["f"].append(fr); k["loc"].append(tuple(loc)); k["q"].append(tuple(rq)); k["sc"].append(tuple(sc))
+                shown.add(r.name); shown.update(c.name for c in r.children_recursive)
             for it in st["items"]:
                 r = held_roots.get(it["prop"])
-                if not r: continue
+                if not r or it["prop"] in hk_: continue
                 x, y, d = it["xyz"]; rot = [math.radians(v) for v in it.get("rot", [0, 0, 0])]
                 mw = cmw @ Matrix.Translation((x, y, -d)) @ Euler(rot, "XYZ").to_matrix().to_4x4()
                 loc, rq, sc = mw.decompose()
@@ -165,7 +333,8 @@ def main():
                 shown.add(r.name); shown.update(c.name for c in r.children_recursive)
             for o in held_objs: vis.set(o.name, fr, o.name not in shown)
             # 컷의 show + 프레임의 hide / show (바뀌는 때는 mix가 정함: 가운데, 집기 시작, 다 내려놓은 뒤)
-            sig = (tuple(st["hide"]), tuple(st["show"]), str(st["move"]))
+            vk_ = [(pat, bool(hid)) for tk, pat, hid in sorted(cut.get("vis_keys") or [], key=lambda v: v[0]) if t >= tk]
+            sig = (tuple(st["hide"]), tuple(st["show"]), str(st["move"]), tuple(vk_))
             if i == 0 or i == n - 1 or sig != last_sig:
                 last_sig = sig
                 for o in all_objs:
@@ -175,6 +344,8 @@ def main():
                     if show and _hit(nm, show): h = False
                     if st["hide"] and _hit(nm, st["hide"]): h = True
                     if st["show"] and _hit(nm, st["show"]): h = False
+                    for pat, hid in vk_:
+                        if _hit(nm, [pat]): h = hid
                     if h != base_hidden[nm] or nm in vis.last: vis.set(nm, fr, h)
                 mv = st["move"]
                 if mv:
@@ -204,6 +375,11 @@ def main():
         o = bpy.data.objects[nm]
         for j in range(3): fcurve_set(o, "location", j, k["f"], [v[j] for v in k["v"]])
         for j in range(3): fcurve_set(o, "rotation_euler", j, k["f"], [v[3 + j] for v in k["v"]])
+    s["fp_two_hand"] = json.dumps(two_hand)
+    for nm, k in propk.items():   # prop_path (12/12)
+        o = bpy.data.objects[nm]; o.rotation_mode = "XYZ"
+        for j in range(3): fcurve_set(o, "location", j, k["f"], [v[j] for v in k["loc"]])
+        fcurve_set(o, "rotation_euler", 2, k["f"], k["rz"])
     for nm, ev in vis.ev.items():
         o = bpy.data.objects[nm]
         if ev[0][0] != 0: ev = [(0, base_hidden[nm])] + ev

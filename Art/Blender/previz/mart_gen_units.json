@@ -1,0 +1,1832 @@
+[
+ {
+  "id": "S0-2",
+  "parts": [
+   [
+    "S0-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "S0-2",
+  "cuts": [
+   "S0-2"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "S1-1",
+  "parts": [
+   [
+    "S1-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "S1-1",
+  "cuts": [
+   "S1-1"
+  ],
+  "sec": 8.5,
+  "gen_sec": 9,
+  "model": "sd25",
+  "cost": 27,
+  "status": "기둥 렌더 새로 (12/13 밤) — 12/11 flash 대신 이어 뽑기",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "S1-3",
+  "parts": [
+   [
+    "S1-3",
+    1,
+    1
+   ]
+  ],
+  "unit": "S1-3",
+  "cuts": [
+   "S1-3"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "MA-1",
+  "parts": [
+   [
+    "MA-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-1",
+  "cuts": [
+   "MA-1"
+  ],
+  "sec": 8.5,
+  "gen_sec": 8,
+  "model": "sd25",
+  "cost": 27,
+  "status": "기둥 렌더 새로 (12/13 밤) — 12/11 flash 대신 이어 뽑기",
+  "grades": [
+   "B"
+  ],
+  "note_1214": "렌더 28프레임부터(앞 영상 끝 자리) + 끝 16프레임 멈춤, 걸음 반동 렌더"
+ },
+ {
+  "id": "M1-1",
+  "parts": [
+   [
+    "M1-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-1",
+  "cuts": [
+   "M1-1"
+  ],
+  "sec": 7.5,
+  "gen_sec": 8,
+  "model": "sd25",
+  "cost": 24,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M1-2",
+  "parts": [
+   [
+    "M1-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-2",
+  "cuts": [
+   "M1-2"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0a-1_p1of2",
+  "parts": [
+   [
+    "K0a-1",
+    1,
+    2
+   ]
+  ],
+  "unit": "K0a-1 (1/2)",
+  "cuts": [
+   "K0a-1"
+  ],
+  "sec": 11.8,
+  "gen_sec": 12,
+  "model": "sd25",
+  "cost": 36,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0a-1_p2of2",
+  "parts": [
+   [
+    "K0a-1",
+    2,
+    2
+   ]
+  ],
+  "unit": "K0a-1 (2/2)",
+  "cuts": [
+   "K0a-1"
+  ],
+  "sec": 11.8,
+  "gen_sec": 12,
+  "model": "sd25",
+  "cost": 36,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M1-1mr",
+  "parts": [
+   [
+    "M1-1mr",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-1mr",
+  "cuts": [
+   "M1-1mr"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M1-3+M1-3b",
+  "parts": [
+   [
+    "M1-3",
+    1,
+    1
+   ],
+   [
+    "M1-3b",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-3 + M1-3b",
+  "cuts": [
+   "M1-3",
+   "M1-3b"
+  ],
+  "sec": 13.5,
+  "gen_sec": 14,
+  "model": "sd25",
+  "cost": 42,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "M1-3c",
+  "parts": [
+   [
+    "M1-3c",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-3c",
+  "cuts": [
+   "M1-3c"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M1-3w+K0b-1",
+  "parts": [
+   [
+    "M1-3w",
+    1,
+    1
+   ],
+   [
+    "K0b-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-3w + K0b-1",
+  "cuts": [
+   "M1-3w",
+   "K0b-1"
+  ],
+  "sec": 19.5,
+  "gen_sec": 20,
+  "model": "sd25",
+  "cost": 0,
+  "status": "드리미나 시험 (12/13)",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "K1-1k+K2-1k+K2k-1",
+  "parts": [
+   [
+    "K1-1k",
+    1,
+    1
+   ],
+   [
+    "K2-1k",
+    1,
+    1
+   ],
+   [
+    "K2k-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K1-1k + K2-1k + K2k-1",
+  "cuts": [
+   "K1-1k",
+   "K2-1k",
+   "K2k-1"
+  ],
+  "sec": 16.0,
+  "gen_sec": 16,
+  "model": "sd25",
+  "cost": 0,
+  "status": "드리미나 (12/13)",
+  "grades": [
+   "B",
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "K0b-1",
+  "parts": [
+   [
+    "K0b-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0b-1",
+  "cuts": [
+   "K0b-1"
+  ],
+  "sec": 14.5,
+  "gen_sec": 15,
+  "model": "flash",
+  "cost": 37.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M2-1m",
+  "parts": [
+   [
+    "M2-1m",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-1m",
+  "cuts": [
+   "M2-1m"
+  ],
+  "sec": 8.5,
+  "gen_sec": 9,
+  "model": "flash",
+  "cost": 22.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M2-1+M2-1b+M2-1c",
+  "parts": [
+   [
+    "M2-1",
+    1,
+    1
+   ],
+   [
+    "M2-1b",
+    1,
+    1
+   ],
+   [
+    "M2-1c",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-1 + M2-1b + M2-1c",
+  "cuts": [
+   "M2-1",
+   "M2-1b",
+   "M2-1c"
+  ],
+  "sec": 17.0,
+  "gen_sec": 17,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 허브 → 시식 본 경로 (이어 뽑기)",
+  "grades": []
+ },
+ {
+  "id": "M2-1b+M2-1c",
+  "parts": [
+   [
+    "M2-1b",
+    1,
+    1
+   ],
+   [
+    "M2-1c",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-1b + M2-1c",
+  "cuts": [
+   "M2-1b",
+   "M2-1c"
+  ],
+  "sec": 9.0,
+  "gen_sec": 9,
+  "model": "sd25",
+  "cost": 27,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "M2-2m",
+  "parts": [
+   [
+    "M2-2m",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-2m",
+  "cuts": [
+   "M2-2m"
+  ],
+  "sec": 16.0,
+  "gen_sec": 16,
+  "model": "sd25",
+  "cost": 48,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0d-1",
+  "parts": [
+   [
+    "K0d-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0d-1",
+  "cuts": [
+   "K0d-1"
+  ],
+  "sec": 14.5,
+  "gen_sec": 15,
+  "model": "flash",
+  "cost": 37.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M3-2+K0f-1",
+  "parts": [
+   [
+    "M3-2",
+    1,
+    1
+   ],
+   [
+    "K0f-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M3-2 + K0f-1",
+  "cuts": [
+   "M3-2",
+   "K0f-1"
+  ],
+  "sec": 11.5,
+  "gen_sec": 12,
+  "model": "flash",
+  "cost": 30.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "K1-1",
+  "parts": [
+   [
+    "K1-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K1-1",
+  "cuts": [
+   "K1-1"
+  ],
+  "sec": 10.5,
+  "gen_sec": 11,
+  "model": "flash",
+  "cost": 27.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M2-1s",
+  "parts": [
+   [
+    "M2-1s",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-1s",
+  "cuts": [
+   "M2-1s"
+  ],
+  "sec": 8.5,
+  "gen_sec": 9,
+  "model": "flash",
+  "cost": 22.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M2-2s",
+  "parts": [
+   [
+    "M2-2s",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-2s",
+  "cuts": [
+   "M2-2s"
+  ],
+  "sec": 19.0,
+  "gen_sec": 19,
+  "model": "sd25",
+  "cost": 57,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0e-1",
+  "parts": [
+   [
+    "K0e-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0e-1",
+  "cuts": [
+   "K0e-1"
+  ],
+  "sec": 12.0,
+  "gen_sec": 12,
+  "model": "flash",
+  "cost": 30.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M2-3s+M2-4s",
+  "parts": [
+   [
+    "M2-3s",
+    1,
+    1
+   ],
+   [
+    "M2-4s",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-3s + M2-4s",
+  "cuts": [
+   "M2-3s",
+   "M2-4s"
+  ],
+  "sec": 16.0,
+  "gen_sec": 16,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 이어 붙임 (화면이 이어지는 컷, 드리미나 30초까지)",
+  "grades": []
+ },
+ {
+  "id": "M3-2p+K0g-1",
+  "parts": [
+   [
+    "M3-2p",
+    1,
+    1
+   ],
+   [
+    "K0g-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M3-2p + K0g-1",
+  "cuts": [
+   "M3-2p",
+   "K0g-1"
+  ],
+  "sec": 14.5,
+  "gen_sec": 15,
+  "model": "flash",
+  "cost": 37.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "M2-2+K0c-1",
+  "parts": [
+   [
+    "M2-2",
+    1,
+    1
+   ],
+   [
+    "K0c-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-2 + K0c-1",
+  "cuts": [
+   "M2-2",
+   "K0c-1"
+  ],
+  "sec": 25.0,
+  "gen_sec": 25,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 시식 본 경로 (이어 뽑기)",
+  "grades": []
+ },
+ {
+  "id": "M2-2",
+  "parts": [
+   [
+    "M2-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "M2-2",
+  "cuts": [
+   "M2-2"
+  ],
+  "sec": 17.0,
+  "gen_sec": 17,
+  "model": "sd25",
+  "cost": 51,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0c-1",
+  "parts": [
+   [
+    "K0c-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0c-1",
+  "cuts": [
+   "K0c-1"
+  ],
+  "sec": 8.0,
+  "gen_sec": 8,
+  "model": "flash",
+  "cost": 20.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "MA-5r",
+  "parts": [
+   [
+    "MA-5r",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-5r",
+  "cuts": [
+   "MA-5r"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0h-1",
+  "parts": [
+   [
+    "K0h-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0h-1",
+  "cuts": [
+   "K0h-1"
+  ],
+  "sec": 8.0,
+  "gen_sec": 8,
+  "model": "flash",
+  "cost": 20.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "MA-6r",
+  "parts": [
+   [
+    "MA-6r",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-6r",
+  "cuts": [
+   "MA-6r"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M5-1",
+  "parts": [
+   [
+    "M5-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M5-1",
+  "cuts": [
+   "M5-1"
+  ],
+  "sec": 14.0,
+  "gen_sec": 14,
+  "model": "flash",
+  "cost": 35.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M5-3",
+  "parts": [
+   [
+    "M5-3",
+    1,
+    1
+   ]
+  ],
+  "unit": "M5-3",
+  "cuts": [
+   "M5-3"
+  ],
+  "sec": 9.0,
+  "gen_sec": 9,
+  "model": "sd25",
+  "cost": 27,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0l-1+K0l-2",
+  "parts": [
+   [
+    "K0l-1",
+    1,
+    1
+   ],
+   [
+    "K0l-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0l-1 + K0l-2",
+  "cuts": [
+   "K0l-1",
+   "K0l-2"
+  ],
+  "sec": 13.0,
+  "gen_sec": 13,
+  "model": "sd25",
+  "cost": 39,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "K0k-3_p1of2",
+  "parts": [
+   [
+    "K0k-3",
+    1,
+    2
+   ]
+  ],
+  "unit": "K0k-3 (1/2)",
+  "cuts": [
+   "K0k-3"
+  ],
+  "sec": 10.2,
+  "gen_sec": 11,
+  "model": "sd25",
+  "cost": 33,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0k-3_p2of2",
+  "parts": [
+   [
+    "K0k-3",
+    2,
+    2
+   ]
+  ],
+  "unit": "K0k-3 (2/2)",
+  "cuts": [
+   "K0k-3"
+  ],
+  "sec": 10.2,
+  "gen_sec": 11,
+  "model": "sd25",
+  "cost": 33,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M5-2",
+  "parts": [
+   [
+    "M5-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "M5-2",
+  "cuts": [
+   "M5-2"
+  ],
+  "sec": 9.5,
+  "gen_sec": 10,
+  "model": "sd25",
+  "cost": 30,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0k-1+K0k-2",
+  "parts": [
+   [
+    "K0k-1",
+    1,
+    1
+   ],
+   [
+    "K0k-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0k-1 + K0k-2",
+  "cuts": [
+   "K0k-1",
+   "K0k-2"
+  ],
+  "sec": 14.0,
+  "gen_sec": 14,
+  "model": "sd25",
+  "cost": 42,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "M5-2k+K0k-1k",
+  "parts": [
+   [
+    "M5-2k",
+    1,
+    1
+   ],
+   [
+    "K0k-1k",
+    1,
+    1
+   ]
+  ],
+  "unit": "M5-2k + K0k-1k",
+  "cuts": [
+   "M5-2k",
+   "K0k-1k"
+  ],
+  "sec": 13.0,
+  "gen_sec": 13,
+  "model": "sd25",
+  "cost": 39,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A",
+   "B"
+  ]
+ },
+ {
+  "id": "M4-2t",
+  "parts": [
+   [
+    "M4-2t",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-2t",
+  "cuts": [
+   "M4-2t"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "K0j-1",
+  "parts": [
+   [
+    "K0j-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0j-1",
+  "cuts": [
+   "K0j-1"
+  ],
+  "sec": 19.5,
+  "gen_sec": 20,
+  "model": "flash",
+  "cost": 50.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "MA-8",
+  "parts": [
+   [
+    "MA-8",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-8",
+  "cuts": [
+   "MA-8"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M4-2p+K0i-1",
+  "parts": [
+   [
+    "M4-2p",
+    1,
+    1
+   ],
+   [
+    "K0i-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-2p + K0i-1",
+  "cuts": [
+   "M4-2p",
+   "K0i-1"
+  ],
+  "sec": 13.5,
+  "gen_sec": 14,
+  "model": "flash",
+  "cost": 35.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "MA-8w",
+  "parts": [
+   [
+    "MA-8w",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-8w",
+  "cuts": [
+   "MA-8w"
+  ],
+  "sec": 10.0,
+  "gen_sec": 10,
+  "model": "flash",
+  "cost": 25.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M6-1",
+  "parts": [
+   [
+    "M6-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M6-1",
+  "cuts": [
+   "M6-1"
+  ],
+  "sec": 12.5,
+  "gen_sec": 13,
+  "model": "flash",
+  "cost": 32.5,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M6-2+K0m-1",
+  "parts": [
+   [
+    "M6-2",
+    1,
+    1
+   ],
+   [
+    "K0m-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "M6-2 + K0m-1",
+  "cuts": [
+   "M6-2",
+   "K0m-1"
+  ],
+  "sec": 19.5,
+  "gen_sec": 20,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 이어 붙임 (화면이 이어지는 컷, 드리미나 30초까지)",
+  "grades": []
+ },
+ {
+  "id": "K0m-2",
+  "parts": [
+   [
+    "K0m-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0m-2",
+  "cuts": [
+   "K0m-2"
+  ],
+  "sec": 18.0,
+  "gen_sec": 18,
+  "model": "sd25",
+  "cost": 54,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "B"
+  ]
+ },
+ {
+  "id": "M6-1w",
+  "parts": [
+   [
+    "M6-1w",
+    1,
+    1
+   ]
+  ],
+  "unit": "M6-1w",
+  "cuts": [
+   "M6-1w"
+  ],
+  "sec": 10.0,
+  "gen_sec": 10,
+  "model": "flash",
+  "cost": 25.0,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2-1",
+  "parts": [
+   [
+    "K2-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2-1",
+  "cuts": [
+   "K2-1"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2-1a",
+  "parts": [
+   [
+    "K2-1a",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2-1a",
+  "cuts": [
+   "K2-1a"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2-1k",
+  "parts": [
+   [
+    "K2-1k",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2-1k",
+  "cuts": [
+   "K2-1k"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2-1m",
+  "parts": [
+   [
+    "K2-1m",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2-1m",
+  "cuts": [
+   "K2-1m"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2-1n",
+  "parts": [
+   [
+    "K2-1n",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2-1n",
+  "cuts": [
+   "K2-1n"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2h-1+K2f-1",
+  "parts": [
+   [
+    "K2h-1",
+    1,
+    1
+   ],
+   [
+    "K2f-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2h-1 + K2f-1",
+  "cuts": [
+   "K2h-1",
+   "K2f-1"
+  ],
+  "sec": 18.5,
+  "gen_sec": 19,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 이어 붙임 (화면이 이어지는 컷)",
+  "grades": []
+ },
+ {
+  "id": "K3-1",
+  "parts": [
+   [
+    "K3-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K3-1",
+  "cuts": [
+   "K3-1"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "기둥 렌더 기다림",
+  "grades": [
+   "C"
+  ]
+ },
+ {
+  "id": "K3-1a",
+  "parts": [
+   [
+    "K3-1a",
+    1,
+    1
+   ]
+  ],
+  "unit": "K3-1a",
+  "cuts": [
+   "K3-1a"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K3-1k",
+  "parts": [
+   [
+    "K3-1k",
+    1,
+    1
+   ]
+  ],
+  "unit": "K3-1k",
+  "cuts": [
+   "K3-1k"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K3-1m",
+  "parts": [
+   [
+    "K3-1m",
+    1,
+    1
+   ]
+  ],
+  "unit": "K3-1m",
+  "cuts": [
+   "K3-1m"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "C"
+  ]
+ },
+ {
+  "id": "K3-1n",
+  "parts": [
+   [
+    "K3-1n",
+    1,
+    1
+   ]
+  ],
+  "unit": "K3-1n",
+  "cuts": [
+   "K3-1n"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 12,
+  "status": "폰 다시 찍기 뒤 렌더",
+  "grades": [
+   "C"
+  ]
+ },
+ {
+  "id": "K1-1t+K2-1+K2h-1+K2f-1",
+  "parts": [
+   [
+    "K1-1",
+    4,
+    4
+   ],
+   [
+    "K2-1",
+    1,
+    1
+   ],
+   [
+    "K2h-1",
+    1,
+    1
+   ],
+   [
+    "K2f-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K1-1 끝 2.6초 + K2-1 + K2h-1 + K2f-1",
+  "cuts": [
+   "K1-1",
+   "K2-1",
+   "K2h-1",
+   "K2f-1"
+  ],
+  "sec": 24.1,
+  "gen_sec": 25,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 꾸민 계산대(K1-1 dress v1) 끝에서 다시 이어 뽑음",
+  "grades": []
+ },
+ {
+  "id": "K1-1e+K2-1",
+  "parts": [
+   [
+    "K2-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K1-1 끝 2.5초 + K2-1",
+  "cuts": [
+   "K1-1",
+   "K2-1"
+  ],
+  "sec": 5.5,
+  "gen_sec": 6,
+  "model": "sd25",
+  "cost": 0,
+  "status": "드리미나 (12/14)",
+  "grades": [
+   "B",
+   "B"
+  ]
+ },
+ {
+  "id": "MA-2",
+  "parts": [
+   [
+    "MA-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-2",
+  "cuts": [
+   "MA-2"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (렌더 그대로였던 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "MA-3",
+  "parts": [
+   [
+    "MA-3",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-3",
+  "cuts": [
+   "MA-3"
+  ],
+  "sec": 5.5,
+  "gen_sec": 6,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (렌더 그대로였던 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "MA-5",
+  "parts": [
+   [
+    "MA-5",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-5",
+  "cuts": [
+   "MA-5"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (렌더 그대로였던 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "MA-6",
+  "parts": [
+   [
+    "MA-6",
+    1,
+    1
+   ]
+  ],
+  "unit": "MA-6",
+  "cuts": [
+   "MA-6"
+  ],
+  "sec": 4.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (렌더 그대로였던 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M3-0sp",
+  "parts": [
+   [
+    "M3-0sp",
+    1,
+    1
+   ]
+  ],
+  "unit": "M3-0sp",
+  "cuts": [
+   "M3-0sp"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M4-0p",
+  "parts": [
+   [
+    "M4-0p",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-0p",
+  "cuts": [
+   "M4-0p"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M4-0gp",
+  "parts": [
+   [
+    "M4-0gp",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-0gp",
+  "cuts": [
+   "M4-0gp"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M4-0gt",
+  "parts": [
+   [
+    "M4-0gt",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-0gt",
+  "cuts": [
+   "M4-0gt"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M1-1m",
+  "parts": [
+   [
+    "M1-1m",
+    1,
+    1
+   ]
+  ],
+  "unit": "M1-1m",
+  "cuts": [
+   "M1-1m"
+  ],
+  "sec": 3.5,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "M4-2",
+  "parts": [
+   [
+    "M4-2",
+    1,
+    1
+   ]
+  ],
+  "unit": "M4-2",
+  "cuts": [
+   "M4-2"
+  ],
+  "sec": 3.0,
+  "gen_sec": 4,
+  "model": "flash",
+  "cost": 10.0,
+  "status": "12/14 추가 (폰을 드는 짧은 컷)",
+  "grades": [
+   "A"
+  ]
+ },
+ {
+  "id": "K2h-1m+K2f-1m+K2b-1",
+  "parts": [
+   [
+    "K2h-1m",
+    1,
+    1
+   ],
+   [
+    "K2f-1m",
+    1,
+    1
+   ],
+   [
+    "K2b-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2h-1m + K2f-1m + K2b-1",
+  "cuts": [
+   "K2h-1m",
+   "K2f-1m",
+   "K2b-1"
+  ],
+  "sec": 21.0,
+  "gen_sec": 21,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 팀원 렌더(mart_1214_68)로 추가 — 계산대 친구",
+  "grades": []
+ },
+ {
+  "id": "K2h-1n+K2f-1n+K2d-1",
+  "parts": [
+   [
+    "K2h-1n",
+    1,
+    1
+   ],
+   [
+    "K2f-1n",
+    1,
+    1
+   ],
+   [
+    "K2d-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2h-1n + K2f-1n + K2d-1",
+  "cuts": [
+   "K2h-1n",
+   "K2f-1n",
+   "K2d-1"
+  ],
+  "sec": 21.0,
+  "gen_sec": 21,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 팀원 렌더(mart_1214_68)로 추가 — 계산대 친구",
+  "grades": []
+ },
+ {
+  "id": "K2e-1",
+  "parts": [
+   [
+    "K2e-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2e-1",
+  "cuts": [
+   "K2e-1"
+  ],
+  "sec": 2.5,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 팀원 렌더(mart_1214_68)로 추가 — 계산대 친구 · 최소 4초라 끝을 1.5초 멈춰 늘림",
+  "grades": []
+ },
+ {
+  "id": "K2a-1",
+  "parts": [
+   [
+    "K2a-1",
+    1,
+    1
+   ]
+  ],
+  "unit": "K2a-1",
+  "cuts": [
+   "K2a-1"
+  ],
+  "sec": 2.5,
+  "gen_sec": 4,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 팀원 렌더(mart_1214_68)로 추가 — 계산대 친구 · 최소 4초라 끝을 1.5초 멈춰 늘림",
+  "grades": []
+ },
+ {
+  "id": "K0k-3",
+  "parts": [
+   [
+    "K0k-3",
+    1,
+    1
+   ]
+  ],
+  "unit": "K0k-3",
+  "cuts": [
+   "K0k-3"
+  ],
+  "sec": 21.0,
+  "gen_sec": 21,
+  "model": "sd25",
+  "cost": 0,
+  "status": "12/14 한 번에(30초까지 됨), 기둥 숨긴 렌더",
+  "grades": []
+ }
+]

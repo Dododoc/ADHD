@@ -11,7 +11,7 @@ s = bpy.context.scene
 scene = os.path.basename(bpy.data.filepath).split("_previz")[0]
 root = os.path.abspath(os.path.join(os.path.dirname(bpy.data.filepath), "..", "..", ".."))
 tools = os.path.join(root, "Tools", "handoff")
-name = f"{scene}_render_1209"   # 12/9: 예전 묶음(renders 안의 앞부분 12컷)과 섞이지 않게 새 폴더
+name = f"{scene}_render_{os.environ.get('BUNDLE_TAG', '1211')}"   # 12/12: BUNDLE_TAG로 날짜를 바꿈   # 12/10: 날짜를 붙여 예전 묶음과 섞이지 않게 (예전 것은 지움)
 out = os.path.join(root, "Art", "Handoff", name)
 os.makedirs(out, exist_ok=True)
 
@@ -79,6 +79,8 @@ FRONT = {}   # 12/9: 이번에는 전체를 한 번에. 예전 앞부분 목록:
 names = {c["cut"] for c in cuts}
 front = [c for c in FRONT.get(scene, []) if c in names]
 jobs = [("RENDER.bat", ""), ("TEST.bat", "--test")] + ([("FRONT.bat", " ".join(front))] if front else [])
+fix = [c for c in os.environ.get("BUNDLE_FIX", "").split() if c in names]   # 12/12: 고친 컷만 렌더하는 FIX<날짜>.bat
+if fix: jobs.append((f"FIX{os.environ.get('BUNDLE_TAG', '')}.bat", " ".join(fix)))
 for fn, args in jobs:
     with open(os.path.join(out, fn), "w", encoding="ascii", newline="\r\n") as f:
         f.write(BAT.replace("__BLEND__", os.path.basename(blend)).replace("__ARGS__", args))
@@ -86,5 +88,6 @@ for fn, args in jobs:
 for f in os.listdir(out):   # Blender가 저장할 때 남기는 예전 파일(.blend1)은 넣지 않음
     if f.endswith(".blend1"): os.remove(os.path.join(out, f))
 zp = shutil.make_archive(os.path.join(root, "Art", "Handoff", name), "zip", os.path.join(root, "Art", "Handoff"), name)
+print("FIX", len(fix), "cuts", sum(c["frames"] for c in cuts if c["cut"] in fix), "frames", " ".join(fix), flush=True)
 print("FRONT", len(front), "cuts", sum(c["frames"] for c in cuts if c["cut"] in front), "frames", " ".join(front), flush=True)
 print("BUNDLE_DONE", out, zp, f"{os.path.getsize(zp) / 1e6:.1f}MB", len(cuts), "cuts", sum(c["frames"] for c in cuts), "frames", flush=True)

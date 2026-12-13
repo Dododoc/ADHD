@@ -39,7 +39,7 @@ MART_TAILS = {
  "m_cute": ("아 귀엽다.. 맥주 살 겸 이걸로 하나 살까", "M6", ["M6-1", "M6-2"]),
 }
 # 꼬리 생각에 따라 계산대 카트가 달라지는 경우 (없으면 결과의 cart를 쓴다)
-TAIL_CART = {"m_plenty": ["K2-1k", "K2k-1", "K3-1k"]}   # 12/9: 넉넉히 = 고기 네 팩 (M1-3 · M1-3b · M1-3c), 계산대 카트에도 네 팩
+TAIL_CART = {"m_plenty": ["K2-1k", "K2k-1"]}   # 12/9: 넉넉히 = 고기 네 팩 (M1-3 · M1-3b · M1-3c), 계산대 카트에도 네 팩
 MART_INITIAL = [
  ("일단 고기 담으러 가볼까", ["m_color", "m_howmuch", "m_list", "m_plenty", "m_smell", "m_taste"]),
  ("아까 사려던 게 뭐였더라 (폰 메모)", ["m_howmuch", "m_list", "m_katalk", "m_homework", "m_notice"]),
@@ -103,18 +103,19 @@ for _k in ("c_tomorrow", "c_star", "c_space"):
 # 12/4: 카트에는 화면에서 집은 것만 있다. meat = 내가 직접 고기를 샀는가 (M1만). 나머지는 계산대에서 친구가 가져옴(K2h-1).
 # drink = 음료를 집었는가 (M6의 냉장고에서만). 엔딩 규칙(유형)은 그대로
 MART_RESULTS = {  # 유형: 빠뜨림 = 추가 물건 없음 / 더함 = 추가 물건 있음. cart = 계산대 카트 컷
- "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2-1a", "K2a-1", "K3-1a"]},
- "M2": {"name": "시식 · 라면", "type": "더함", "meat": False, "drink": False, "extra": "라면", "cart": ["K2-1m", "K2h-1m", "K2f-1m", "K2b-1", "K3-1m"]},
- "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1", "K3-1"]},
- "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1", "K3-1"]},
- "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1", "K3-1"]},
- "M6": {"name": "콜라보 맥주", "type": "더함", "meat": False, "drink": True, "extra": "맥주", "cart": ["K2-1n", "K2h-1n", "K2f-1n", "K2d-1", "K3-1n"]},
+ "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2-1a", "K2a-1"]},
+ "M2": {"name": "시식 · 라면", "type": "더함", "meat": False, "drink": False, "extra": "라면", "cart": ["K2-1m", "K2h-1m", "K2f-1m", "K2b-1"]},
+ "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
+ "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
+ "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
+ "M6": {"name": "콜라보 맥주", "type": "더함", "meat": False, "drink": True, "extra": "맥주", "cart": ["K2-1n", "K2h-1n", "K2f-1n", "K2d-1"]},
 }
 # 12/8 밤 2차 (사용자 결정, 메모 K2-1 "친구가 고기 없는 걸"): 카트를 내려다보던 친구가 "어? 고기 어딨어?"(K2-1 대사) →
 # 같은 자리에서 이어서 친구가 "기다려 봐, 내가 가져올게" 하고 정육 코너로 뛰어감, 고개로 따라감(K2h-1, 뛰는 발소리는 Unity) →
 # 친구 손이 고기 팩을 카트에 넣음(K2f-1, 영상) → 결과 카트 정지 그림. 카트 내용별로 m(M2 라면) · n(M6 음료 · 맥주).
 # 가운데의 정지 그림(K2m-1 · K2n-1)은 뺌: 내려다보는 영상에서 그대로 이어지게 (렌즈가 24 → 50으로 확 바뀌지 않게).
 # M3~M5의 끝 그림은 K2e-1(고기 한 팩): K2a-1은 M1의 두 팩이 됨 (K0a-1이 두 팩을 넣음)
+# 12/14 (사용자): 카트를 보다 고개를 드는 K3-1 · a · k · m · n을 흐름에서 뺌 — 계산대에 도착해 카트를 본 뒤 바로 암전 → 매장 밖(K3-1b). 대사 · 생각이 걸려 있지 않았음. 되돌리려면 cart 목록 끝에 다시 넣음
 # 12/8 밤 2차: 카트를 보다 고개를 드는 K3-1은 카트 속이 결과마다 달라 to_camp에서 빼고 카트 목록 끝에 둠 (a = M1 두 팩, m = M2, n = M6)
 # 그림 번호를 지키려고 남기는 옛 순서 (12/4 전의 계산대 카트 순서). 흐름에서 빠진 K2g · K2i · K2j도 번호는 유지
 KEEP_NUMBERS = ["K2a-1", "K2b-1", "K2g-1", "K2h-1", "K2i-1", "K2j-1", "K2-1", "K2f-1", "K2d-1"]
@@ -223,7 +224,7 @@ ENDINGS = {  # 변형: 라면 / 맥주. drink(음료 캔 버전)는 12/4부터 �
 SEQ = {
  "opening": ["O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],
  "to_checkout": ["K1-1"],
- "to_camp": ["K3-1b", "K3-2", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
+ "to_camp": ["K3-1b", "K3-1c", "K3-2", "K3-2s", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
  "burnt": ["T-1", "T-2", "T-3"],
 }
 # 12/8: 결과 장면이 끝난 자리에서 전화가 와 폰을 꺼내며 계산대 쪽으로 출발(K0?-1) → 전화 화면(K0-1) → 계산대 앞 걷기(K1-1).
@@ -241,7 +242,7 @@ CALL_LINE = {"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 �
 # K0a-1은 고기를 카트에 놓은 뒤 폰을 듦 (12/9: 몸을 내밀어 넣느라 item_t 5.4 → 7.4, 21초 중 8.65초 = 0.412). K0k-1 · K0l-1은 일어난 뒤 폰을 듦 (item_t 3.4, 5.5초 중 4.65초 = 0.845). 컷 길이가 바뀌면 다시 계산.
 # 12/9 메모 컷에도 2판 (사용자): K0a · K0c · K0f · K0i · K0l의 at, M5-3 흐르는 생각 0.49 → 0.5 (단계 시간에 맞춰 옮김)
 # 12/9 1인칭 규칙 2판: 메모 없는 K0b · K0d · K0e · K0g · K0h · K0j는 카트 U턴이 초당 32도 이하로 느려져(약 5.5초) item_t · at를 다시 계산
-CALL_AT = {"K0a-1": 0.664, "K0b-1": 0.527, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0f-1": 0.851, "K0g-1": 0.622, "K0h-1": 0.838, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
+CALL_AT = {"K0a-1": 0.833, "K0b-1": 0.597, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0f-1": 0.851, "K0g-1": 0.622, "K0h-1": 0.838, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/13: K0a-1 · K0b-1은 새 기둥 렌더로 다시 잰 값(폰이 다 올라온 뒤 0.4초, mart_phone_track.json도 이 둘만 새 값). 나머지 컷은 아직 예전 렌더라 그대로 — 새로 렌더하면 같이 다시 잼. 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
 for _c, _at in CALL_AT.items():
     LINES[_c] = [dict(CALL_LINE, at=_at)]
 # 12/9 (사용자 승인, 시간 흐름): 폰을 들면 통화 화면에 시계 3:39 · 부재중 전화 2통이 보이고(Unity), 그때 위 화면에 "어? 벌써 / 시간이…".
@@ -304,6 +305,29 @@ def build():
     # 12/9: 전화 컷에서 손에 든 폰 화면의 자리 (Tools/blender_phone_track.py). Unity가 그 위에 통화 화면을 겹침
     _pt = os.path.join(ROOT, "Art", "Blender", "previz", "mart_phone_track.json")
     if os.path.exists(_pt): flow["phone_track"] = json.load(open(_pt, encoding="utf-8"))
+    # 12/14: 생성 영상의 검은 폰을 직접 잰 값(Tools/phone_track_from_video.py)이 있으면 그 컷은 영상 값으로 덮음.
+    # 렌더 값은 영상의 폰보다 오른쪽 아래로 작게 잡혀 통화 화면 위 · 왼쪽에 검은 띠가 보였음. 재생 영상이 바뀌면(수정 시각이 다르면) 렌더 값으로 돌아감
+    _vt = os.path.join(ROOT, "Art", "Video", "A_1211", "check", "phone_track_video")
+    if os.path.exists(os.path.join(_vt, "phone_track_video.json")):
+        import datetime
+        _vv = json.load(open(os.path.join(_vt, "phone_track_video.json"), encoding="utf-8"))
+        _vm = json.load(open(os.path.join(_vt, "phone_track_video_meta.json"), encoding="utf-8"))
+        flow.setdefault("phone_track", {})
+        for _c, _rows in _vv.items():
+            _src = os.path.join(ROOT, _vm.get(_c, {}).get("source", ""))
+            if os.path.exists(_src) and datetime.datetime.fromtimestamp(os.path.getmtime(_src)).strftime("%Y-%m-%d %H:%M") == _vm[_c].get("mtime"):
+                flow["phone_track"][_c] = _rows
+                print("폰 자리: 영상에서 잰 값", _c, len(_rows), "줄")
+            else:
+                print("폰 자리: 재생 영상이 바뀌어 렌더 값 그대로", _c)
+    # 12/11: 화면이 이어지는 컷 쌍 "앞>뒤" (Tools/build_oneshot_groups.py). 따로 뽑은 영상의 이음새라 Unity가 눈 깜빡임으로 넘김
+    seams = []
+    for _sc in ("mart", "camp"):
+        _g = os.path.join(ROOT, "Art", "Blender", "previz", f"{_sc}_oneshot_groups.json")
+        if os.path.exists(_g):
+            for g in json.load(open(_g, encoding="utf-8")):
+                seams += [f"{a}>{b}" for a, b in zip(g["cuts"], g["cuts"][1:])]
+    if seams: flow["seams"] = seams
     return flow
 
 

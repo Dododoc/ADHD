@@ -68,7 +68,7 @@ Higgsfield에서 '영상을 넣어 스타일만 바꾸는' 후보 (12/9 `models_
 
 1. 렌더 영상 (그 컷, 24fps) → **바탕 영상** 칸(`video_references`) 하나만
 2. 참고 그림 칸(`image_references`, 최대 4장), 순서 고정:
-   - 그림 1 = **스타일 카드** `Art/Concept/key_visual_1209/kv_2_style_card.png` (항상). `kv_2`를 그대로 넣으면 구도 · 손 · 상추를 베끼므로(12/10 시험 ①), 빛 · 색 · 질감만 보이게 조각 4개로 자른 판. 사람 · 손 · 전체 구도 없음
+   - 그림 1 = **스타일 카드** `Art/Concept/mart_tone/mart_tone_style_card.png` (항상, 12/10부터. 밝은 형광등 마트 그림 `mart_tone_1210.jpg`에서 사람 · 손 없이 조각 4개, Higgsfield id e35f813d. 예전 어두운 `kv_2_style_card.png`는 안 씀). `kv_2`를 그대로 넣으면 구도 · 손 · 상추를 베끼므로(12/10 시험 ①), 빛 · 색 · 질감만 보이게 조각 4개로 자른 판. 사람 · 손 · 전체 구도 없음
    - 그림 2 = 손 시트 `CHR_hero_hands_sheet.png` (렌더에 손이 보이는 컷만)
    - 그림 3~4 = 그 컷에 나오는 반복 인물 시트, 화면에 크게 나오는 순 (인물 점검 `mart_people.json`의 컷별 max_h). 넘치면 작은 사람은 빼고 렌더 모양 그대로 둠
 3. 고정 문장(아래) + 그 컷의 한 줄. 문장에서 그림마다 역할을 적는다: "image 1 is a style reference only (light, color, texture); do not copy its layout or objects", "image 2/3 show how the hands / this person look

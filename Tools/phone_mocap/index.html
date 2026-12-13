@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>폰 1인칭 촬영</title>
+<style>
+  html, body { margin: 0; background: #111; color: #eee; font: 16px/1.4 system-ui, sans-serif; }
+  #ui { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 100vh; box-sizing: border-box; }
+  label { font-size: 14px; color: #aaa; }
+  input, select { font-size: 18px; padding: 8px; border-radius: 8px; border: 1px solid #444; background: #222; color: #eee; width: 100%; box-sizing: border-box; }
+  button { font-size: 22px; padding: 18px; border-radius: 12px; border: 0; background: #2d6cdf; color: #fff; }
+  button.stop { background: #d33; }
+  button:disabled { opacity: .4; }
+  #big { font-size: 44px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+  #msg { font-size: 15px; color: #ccc; white-space: pre-wrap; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  #overlay { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: flex-end; padding: 24px; gap: 12px; pointer-events: none; }
+  #overlay * { pointer-events: auto; }
+  #overlay #big2 { font-size: 56px; font-weight: 700; text-align: center; color: #fff; text-shadow: 0 0 8px #000; }
+  #overlay #hint { text-align: center; color: #fff; text-shadow: 0 0 6px #000; font-size: 16px; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <div><label>찍을 컷</label><select id="shot"></select><input id="cut" type="hidden"></div>
+  <div id="guide" style="background:#1c1c1c;border-radius:10px;padding:10px;font-size:15px;white-space:pre-wrap"></div>
+  <video id="gv" muted playsinline style="width:100%;border-radius:10px;background:#000" controls></video>
+  <label style="display:flex;gap:8px;align-items:center;font-size:16px;color:#eee"><input id="use3d" type="checkbox" checked style="width:auto"> 3D 화면 보기 (폰을 움직이면 Blender 마트 안에서 보는 쪽이 같이 움직임)</label>
+  <div id="v3wrap" style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden">
+    <canvas id="v3" style="width:100%;height:100%;display:block"></canvas>
+    <div id="v3msg" style="position:absolute;left:8px;top:6px;font-size:13px;color:#fff;text-shadow:0 0 4px #000">3D 장면 불러오는 중…</div>
+  </div>
+  <div class="row">
+    <div><label>폰 드는 자리</label>
+      <select id="hold">
+        <option value="eye">눈 앞 (얼굴에 대고)</option>
+        <option value="chest">가슴 (카트 손잡이 높이)</option>
+      </select></div>
+    <div><label>시작 전 대기 (초)</label><input id="delay" type="number" value="3" min="0" max="10"></div>
+  </div>
+  <button id="start">촬영 시작 (AR · 위치+방향)</button>
+  <button id="ostart">촬영 시작 (방향만 · AR 없는 폰)</button>
+  <button id="ostop" class="stop" style="display:none">촬영 끝 · 저장</button>
+  <div id="big">--</div>
+  <div id="msg">준비 중…</div>
+</div>
+<div id="overlay">
+  <div id="big2">0.0</div>
+  <div id="hint">폰을 눈 앞에 세워 들고 천천히 움직이세요</div>
+  <button id="stop" class="stop">촬영 끝 · 저장</button>
+</div>
+<script>
+// 폰 1인칭 촬영 (12/11). WebXR immersive-ar(ARCore)로 폰의 위치 · 방향(6DoF)을 프레임마다 기록해 PC 서버로 보낸다.
+// 좌표: WebXR 기준(오른손, y 위, -z 앞, 미터). Blender로 옮기는 변환은 Tools/blender_phone_cam.py가 한다.
+const $ = id => document.getElementById(id);
+const msg = t => { $('msg').textContent = t; };
+let session = null, refSpace = null, samples = [], t0 = null, recording = false, countdownEnd = 0;
+
+async function check() {
+  if (!window.isSecureContext) {
+    msg('이 페이지가 "보안 연결"로 열리지 않았어요.\n크롬 주소창에 chrome://flags 를 열고\n"Insecure origins treated as secure"에 ' + location.origin + ' 를 넣고 Enabled → 크롬 다시 시작.');
+    $('start').disabled = true; return;
+  }
+  if (!navigator.xr) { msg('이 브라우저는 AR이 없어요. "방향만" 버튼으로 찍어 주세요.'); $('start').disabled = true; return; }
+  const ok = await navigator.xr.isSessionSupported('immersive-ar').catch(() => false);
+  if (!ok) { msg('이 폰은 AR(위치 추적)을 쓸 수 없어요.\n"방향만" 버튼으로 찍으면 고개 방향(둘러보기 · 흔들림)은 그대로 기록돼요. 걷는 위치는 프리비즈 길을 씀.'); $('start').disabled = true; return; }
+  msg('준비됐어요. 컷 이름을 넣고 "촬영 시작"을 누르세요.\n주위를 비추면 바닥 · 벽을 인식해 추적이 안정돼요.');
+}
+
+$('start').onclick = async () => {
+  const cut = ($('cut').value || 'take').trim();
+  try {
+    session = await navigator.xr.requestSession('immersive-ar', {
+      requiredFeatures: ['local'], optionalFeatures: ['dom-overlay', 'local-floor'], domOverlay: { root: $('overlay') } });
+  } catch (e) { msg('AR 시작 실패: ' + e); return; }
+  $('overlay').style.display = 'flex';
+  const gl = document.createElement('canvas').getContext('webgl', { xrCompatible: true });
+  await gl.makeXRCompatible();
+  session.updateRenderState({ baseLayer: new XRWebGLLayer(session, gl) });
+  try { refSpace = await session.requestReferenceSpace('local-floor'); } catch (e) { refSpace = await session.requestReferenceSpace('local'); }
+  samples = []; t0 = null; recording = false;
+  countdownEnd = performance.now() + 1000 * Math.max(0, +$('delay').value || 0);
+  session.addEventListener('end', () => { $('overlay').style.display = 'none'; session = null; if (samples.length) save(cut); });
+  session.requestAnimationFrame(onFrame);
+};
+
+function onFrame(time, frame) {
+  if (!session) return;
+  session.requestAnimationFrame(onFrame);
+  const pose = frame.getViewerPose(refSpace);
+  const now = performance.now();
+  if (now < countdownEnd) { $('big2').textContent = '시작까지 ' + Math.ceil((countdownEnd - now) / 1000); return; }
+  if (!recording) { recording = true; t0 = time; if (navigator.vibrate) navigator.vibrate(150); }
+  const t = (time - t0) / 1000;
+  if (pose) {
+    const p = pose.transform.position, o = pose.transform.orientation;
+    samples.push([+t.toFixed(4), +p.x.toFixed(5), +p.y.toFixed(5), +p.z.toFixed(5), +o.x.toFixed(6), +o.y.toFixed(6), +o.z.toFixed(6), +o.w.toFixed(6), pose.emulatedPosition ? 1 : 0]);
+    $('big2').textContent = t.toFixed(1) + '초';
+    $('hint').textContent = pose.emulatedPosition ? '추적을 잃었어요 — 천천히 주위를 비춰 주세요' : '기록 중 · ' + samples.length + '프레임';
+  } else {
+    $('hint').textContent = '추적 대기 중 — 주위를 천천히 비춰 주세요';
+  }
+}
+
+$('stop').onclick = () => { if (session) session.end(); };
+
+async function save(cut, frame) {
+  const lost = samples.filter(s => s[8]).length;
+  const body = { cut, frame: frame || 'webxr', hold: $('hold').value, ua: navigator.userAgent, made: new Date().toISOString(),
+                 fields: ['t', 'x', 'y', 'z', 'qx', 'qy', 'qz', 'qw', 'lost'], samples };
+  const dur = samples.length ? samples[samples.length - 1][0] : 0;
+  $('big').textContent = dur.toFixed(1) + '초';
+  msg('보내는 중… (' + samples.length + '프레임, 추적 잃음 ' + lost + ')');
+  try {
+    const r = await fetch('/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    refreshTakes();
+    msg('저장됨: ' + j.file + '\n' + dur.toFixed(1) + '초 · ' + samples.length + '프레임' + (lost ? '\n주의: 추적을 잃은 프레임 ' + lost + '개' : '') + '\n다시 찍으려면 "촬영 시작"');
+  } catch (e) { msg('보내기 실패: ' + e + '\nPC 서버가 켜져 있는지 확인해 주세요.'); }
+}
+// 방향만 (12/11, AR이 안 되는 폰): deviceorientation → 쿼터니언. 기준 좌표는 동 · 북 · 위(z 위)라 Blender와 같음. 폰은 세로로 세워 듦
+let oS = null, oT0 = null, oCut = '';
+function quatFromEuler(a, b, g) {
+  const d = Math.PI / 180, x = b * d / 2, y = g * d / 2, z = a * d / 2;
+  const cX = Math.cos(x), cY = Math.cos(y), cZ = Math.cos(z), sX = Math.sin(x), sY = Math.sin(y), sZ = Math.sin(z);
+  return [sX * cY * cZ - cX * sY * sZ, cX * sY * cZ + sX * cY * sZ, cX * cY * sZ + sX * sY * cZ, cX * cY * cZ - sX * sY * sZ];
+}
+function onOri(e) {
+  if (e.alpha === null) return;
+  const now = performance.now();
+  if (now < countdownEnd) { $('big').textContent = '시작까지 ' + Math.ceil((countdownEnd - now) / 1000); return; }
+  if (oT0 === null) { oT0 = now; if (navigator.vibrate) navigator.vibrate(150); }
+  const t = (now - oT0) / 1000, q = quatFromEuler(e.alpha, e.beta, e.gamma);
+  oS.push([+t.toFixed(4), 0, 0, 0, +q[0].toFixed(6), +q[1].toFixed(6), +q[2].toFixed(6), +q[3].toFixed(6), 0]);
+  $('big').textContent = t.toFixed(1) + '초';
+}
+$('ostart').onclick = async () => {
+  if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { try { await DeviceOrientationEvent.requestPermission(); } catch (e) {} }
+  oCut = ($('cut').value || 'take').trim(); oS = []; oT0 = null;
+  countdownEnd = performance.now() + 1000 * Math.max(0, +$('delay').value || 0);
+  window.addEventListener('deviceorientation', onOri);
+  $('ostart').style.display = 'none'; $('ostop').style.display = ''; $('start').style.display = 'none';
+  msg('폰을 세로로 눈앞에 세워 들고 움직이세요. 화면은 꺼지지 않게 두세요.');
+  setTimeout(() => { if (oS && oS.length === 0 && oT0 === null && performance.now() > countdownEnd + 1500) msg('방향 센서 값이 안 들어와요. 크롬 설정 → 사이트 설정 → 동작 센서를 허용해 주세요.'); }, 1000 * (+$('delay').value || 0) + 2500);
+};
+$('ostop').onclick = async () => {
+  window.removeEventListener('deviceorientation', onOri);
+  $('ostart').style.display = ''; $('ostop').style.display = 'none'; $('start').style.display = '';
+  samples = oS; oS = null;
+  if (samples.length) await save(oCut, 'enu');
+};
+// 찍을 컷 목록과 가이드 (shots.json)
+let SHOTS = [];
+let TAKES = {};
+function fillList() {
+  const keep = $('shot').value;
+  $('shot').innerHTML = SHOTS.map((x, i) => `<option value="${i}">${TAKES[x.cut] ? '✓ ' : '○ '}${x.cut} · ${x.sec}초 · ${x.mode === 'layer' ? '걸으며' : '보기'} · ${x.what}</option>`).join('');
+  if (keep) $('shot').value = keep;
+  const done = SHOTS.filter(x => TAKES[x.cut]).length;
+  $('big').textContent = done + ' / ' + SHOTS.length + '컷 찍음';
+}
+function refreshTakes() { return fetch('/takes').then(r => r.json()).then(j => { TAKES = j; fillList(); }).catch(() => {}); }
+fetch('shots.json?' + Date.now()).then(r => r.json()).then(list => { SHOTS = list; fillList(); pick(); refreshTakes(); });
+function pick() {
+  const x = SHOTS[+$('shot').value]; if (!x) return;
+  $('cut').value = x.cut;
+  $('guide').textContent = '무엇: ' + x.what + (x.scene && x.scene !== x.what ? '\n장면: ' + x.scene : '') + '\n방식: ' + (x.mode === 'layer' ? '걸으며 찍기 (흔들림만 씀)' : '보는 방향 그대로 씀') + '\n어떻게:\n' + x.how + '\n\n먼저 아래 영상을 한 번 보고 같은 타이밍으로 따라 하세요. 촬영 중에도 이 영상이 화면에 나와요.';
+  $('gv').style.display = ''; $('gv').onerror = () => { $('gv').style.display = 'none'; }; $('gv').src = '/guide/' + x.cut + '.mp4';
+}
+$('shot').onchange = pick;
+// 촬영이 실제로 시작되는 순간 가이드 영상도 처음부터 같이 재생
+const _onOri0 = onOri;
+onOri = function (e) { const was = oT0; _onOri0(e); if (was === null && oT0 !== null) { $('gv').currentTime = 0; $('gv').play().catch(() => {}); } };
+check();
+</script>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// 3D 화면 (12/11): 컷의 계획한 길(위치 · 카트)을 따라가며, 고개 방향은 폰 방향. 결과로 나올 화면과 같음 (Blender look 모드)
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const el = id => document.getElementById(id);
+const canvas = el('v3'), info = el('v3msg');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xd8d8d8);
+// 12/11: 조명이 세서 바닥 · 벽(밝은 회색)이 새하얗게 날아갔음 → 약하게 + 톤 매핑, 바닥 · 벽 구분이 보이게 그림자 쪽을 어둡게
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x404048, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 0.9); sun.position.set(3, 10, 4); scene.add(sun);
+const sun2 = new THREE.DirectionalLight(0xffffff, 0.35); sun2.position.set(-4, 6, -3); scene.add(sun2);
+// Blender 24mm(가로 73.7도) → 16:9의 세로 화각
+const cam = new THREE.PerspectiveCamera(2 * Math.atan(Math.tan(73.74 * Math.PI / 360) / (16 / 9)) * 180 / Math.PI, 16 / 9, 0.05, 200);
+const qC = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);   // z 위 → y 위
+const qCi = qC.clone().invert();
+const cartG = new THREE.Group(); scene.add(cartG);
+let tracks = null, phoneQ = null, align = 0, aligned = false, ready = 0;
+const loader = new GLTFLoader();
+loader.load('/viewer/static.glb', g => { scene.add(g.scene); ready++; info.textContent = ready >= 2 ? '' : info.textContent; }, undefined, e => { info.textContent = '3D 장면이 없어요 (PC에서 export_viewer.py 실행 필요)'; });
+loader.load('/viewer/cart.glb', g => { cartG.add(g.scene); ready++; }, undefined, () => {});
+fetch('/viewer/tracks.json').then(r => r.json()).then(j => { tracks = j; ready++; }).catch(() => {});
+function quatFromEuler(a, b, g) {
+  const d = Math.PI / 180, x = b * d / 2, y = g * d / 2, z = a * d / 2;
+  const cX = Math.cos(x), cY = Math.cos(y), cZ = Math.cos(z), sX = Math.sin(x), sY = Math.sin(y), sZ = Math.sin(z);
+  return new THREE.Quaternion(sX * cY * cZ - cX * sY * sZ, cX * sY * cZ + sX * cY * sZ, cX * cY * sZ + sX * sY * cZ, cX * cY * cZ - sX * sY * sZ);
+}
+window.addEventListener('deviceorientation', e => { if (e.alpha !== null) phoneQ = quatFromEuler(e.alpha, e.beta, e.gamma); });
+const heading = q => { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(q); return Math.atan2(-f.x, f.y); };   // Blender(z 위) 기준
+const toY = v => new THREE.Vector3(v[0], v[2], -v[1]);
+const bq = a => new THREE.Quaternion(a[1], a[2], a[3], a[0]);
+function sample(tr, t) {
+  const F = tr.frames; let i = 0;
+  while (i < F.length - 2 && F[i + 1].t <= t) i++;
+  const A = F[i], B = F[Math.min(i + 1, F.length - 1)], u = Math.max(0, Math.min(1, B.t > A.t ? (t - A.t) / (B.t - A.t) : 0));
+  const p = toY(A.p).lerp(toY(B.p), u), q = bq(A.q).slerp(bq(B.q), u);
+  let cp = null, cq = null;
+  if (A.cp && B.cp) { cp = toY(A.cp).lerp(toY(B.cp), u); cq = bq(A.cq).slerp(bq(B.cq), u); }
+  return { p, q, cp, cq };
+}
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.floor(w * renderer.getPixelRatio())) renderer.setSize(w, h, false);
+}
+function loop() {
+  requestAnimationFrame(loop);
+  el('v3wrap').style.display = el('use3d').checked ? '' : 'none';
+  if (!el('use3d').checked || !tracks) return;
+  resize();
+  const tr = tracks[el('cut').value]; if (!tr) { info.textContent = '이 컷의 3D 길이 없어요'; return; }
+  const rec = (typeof oT0 !== 'undefined' && oT0 !== null);
+  const t = rec ? (performance.now() - oT0) / 1000 : 0;
+  const s = sample(tr, t);
+  let qb = s.q;   // 계획한 방향 (Blender 기준)
+  if (phoneQ) {
+    if (!rec) { align = heading(s.q) - heading(phoneQ); }   // 촬영 전에는 계속 맞춤 → 시작 순간의 방향이 컷 시작 방향
+    qb = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), align).multiply(phoneQ);
+  }
+  cam.position.copy(s.p); cam.quaternion.copy(qC.clone().multiply(qb));
+  if (s.cp) { cartG.visible = true; cartG.position.copy(s.cp); cartG.quaternion.copy(qC.clone().multiply(s.cq).multiply(qCi)); } else cartG.visible = false;
+  info.textContent = (rec ? t.toFixed(1) + ' / ' + tr.sec.toFixed(1) + '초' : '촬영 전 · 폰 방향 맞추는 중') + (phoneQ ? '' : ' · 방향 센서 대기');
+  renderer.render(scene, cam);
+}
+loop();
+</script>
+</body>
+</html>

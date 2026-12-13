@@ -70,6 +70,7 @@ def build():
     e.empty_display_size = 0.05
     # 쉬는 오른손: 서 있는 자세의 손(가슴 앞)은 카트에 닿음 → 왼손과 같은 엉덩이 옆 (12/10 자동 점검 CART_PERSON)
     shR = rig.matrix_local @ rig.data.bones["upperarm01.R"].head_local
+    bpy.context.view_layer.update()   # 12/11: 자리를 옮긴 뒤 갱신하지 않으면 matrix_world가 원점이라 쉬는 손이 매장 원점 근처로 감
     rest = root.matrix_world @ Vector((shR.x + (0.06 if shR.x > 0 else -0.06), shR.y + 0.02, 0.86 / root.scale[0]))
     e.location = rest; root["rest_hand_R"] = [round(v, 4) for v in rest]
     b = rig.pose.bones["lowerarm02.R"]

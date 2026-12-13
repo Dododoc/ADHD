@@ -23,10 +23,11 @@ SEATS = {
     # 이름: 의자 원본, 의자 복사 이름, 의자 자리 (x, y), 보는 방향(0 = +y, 90 = -x), 자세, 손 닿을 곳, 컵을 쥔 손
     "VAR_fsit": dict(src="PROP_rchair_1", chair="VAR_fchair1", xy=(-0.35, 2.87), face=-40, cup="R",
                      pose=dict(_SIT, **{"upperarm01.R": (22, 0, 26), "lowerarm01.R": (62, 0, 0), "neck01": (2, 0, 0)})),
-    "VAR_fside": dict(src="PROP_rchair_friend", chair="VAR_fchair2", xy=(0.68, 0.55), face=20,
+    # 12/12: 0.68 → 0.88. 의자 x 0.31~1.06이 내 의자(x -0.3~0.3)에 붙어 팔걸이가 겹쳐 보였음 (E4-0 · E4-3)
+    "VAR_fside": dict(src="PROP_rchair_friend", chair="VAR_fchair2", xy=(0.88, 0.5), face=35,
                       pose=dict(_SIT, **{"upperarm01.L": (28, 0, -24), "lowerarm01.L": (30, 0, 0)})),
-    "VAR_freach": dict(src=None, chair="VAR_fchair2", xy=(0.68, 0.55), face=20, reach={"L": (0.185, 0.5, 0.605)},
-                       pose=dict(_SIT, **{"spine03": (4, 8, 0), "spine01": (2, 6, 0)})),
+    "VAR_freach": dict(src=None, chair="VAR_fchair2", xy=(0.88, 0.5), face=35, reach={"L": (0.17, 0.45, 0.6)},
+                       pose=dict(_SIT, **{"spine03": (16, 10, -14), "spine02": (12, 6, -14), "spine01": (10, 6, 0)})),
 }
 HIP_BACK = 0.10     # 엉덩이 관절은 의자 중심에서 등받이 쪽으로 10cm
 

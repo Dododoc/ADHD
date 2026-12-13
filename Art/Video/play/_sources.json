@@ -149,11 +149,11 @@
  },
  "CA-4r": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4",
+  "file": "Art/Video/A_1211/gen/CA-4r_sd25_v1.mp4",
   "from": 0,
   "frames": 84,
-  "note": "",
-  "mtime": 1797149745
+  "note": "12/14: _rev는 갈림길 → 폰을 듦(거꾸로)이라 바름 판으로 (폰 내림 → 갈림길)",
+  "mtime": 1797149779
  },
  "CA-5": {
   "kind": "gen",
@@ -418,44 +418,44 @@
   "mtime": 1797153671
  },
  "K0a-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/joined/K0a-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0a-1_turnfix_joined.mp4",
   "from": 0,
   "frames": 564,
-  "note": "",
-  "mtime": 1797161662
+  "note": "앞 절반 0~167 + 카트 돌리기 4초(처음·끝 고정, 12/14) + 앞 절반 265~288 + 뒤 절반 v2 288, 끝 13프레임 버림",
+  "mtime": 1797182654
  },
  "K0b-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0b-1.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-3w+K0b-1_dm25draft_v1_24.mp4",
+  "from": 120,
   "frames": 348,
-  "note": "단위 K0b-1 바탕 렌더",
-  "mtime": 1796997300
+  "note": "드리미나 Draft, 구석 AI 표시 흐림 처리 (12/13)",
+  "mtime": 1797171296
  },
  "K0c-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0c-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0c-1_dm25draft_n6_24.mp4",
   "from": 0,
   "frames": 192,
-  "note": "단위 K0c-1 바탕 렌더",
-  "mtime": 1796997467
+  "note": "12/14 시식 뒤 계산대로 가며 전화 (M2-2+K0c-1 단위가 먼저 잡혀 cuts로)",
+  "mtime": 1797187678
  },
  "K0d-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0d-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0d-1_dm25draft_n8_24.mp4",
   "from": 0,
   "frames": 348,
-  "note": "단위 K0d-1 바탕 렌더",
-  "mtime": 1796997380
+  "note": "12/14 고기 쪽 길 전화 받고 계산대로",
+  "mtime": 1797188080
  },
  "K0e-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0e-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0e-1_dm25draft_n12_24.mp4",
   "from": 0,
   "frames": 288,
-  "note": "단위 K0e-1 바탕 렌더",
-  "mtime": 1796997427
+  "note": "12/14 1+1 쪽 길 전화 받고 계산대로",
+  "mtime": 1797190654
  },
  "K0f-1": {
   "kind": "gen",
@@ -466,12 +466,12 @@
   "mtime": 1797064023
  },
  "K0g-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4",
   "from": 84,
   "frames": 264,
-  "note": "단위 M3-2p+K0g-1 바탕 렌더",
-  "mtime": 1796997450
+  "note": "12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄",
+  "mtime": 1797189682
  },
  "K0h-1": {
   "kind": "gen",
@@ -482,238 +482,252 @@
   "mtime": 1797003105
  },
  "K0i-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4",
   "from": 84,
   "frames": 240,
-  "note": "단위 M4-2p+K0i-1 바탕 렌더",
-  "mtime": 1796997564
+  "note": "12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)",
+  "mtime": 1797188035
  },
  "K0j-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0j-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4",
   "from": 0,
   "frames": 468,
-  "note": "단위 K0j-1 바탕 렌더",
-  "mtime": 1796997551
+  "note": "12/14 장난감 섬에서 전화 받고 계산대로 (캠핑 상자 대신 정육 · 시식대 쪽으로 그려짐)",
+  "mtime": 1797190201
  },
  "K0k-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4",
   "from": 0,
   "frames": 132,
-  "note": "단위 K0k-1+K0k-2 바탕 렌더",
-  "mtime": 1796997534
+  "note": "임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남",
+  "mtime": 1797185142
  },
  "K0k-1k": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4",
+  "from": 216,
+  "frames": 96,
+  "note": "드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감",
+  "mtime": 1797185067
  },
  "K0k-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4",
   "from": 132,
   "frames": 204,
-  "note": "단위 K0k-1+K0k-2 바탕 렌더",
-  "mtime": 1796997534
+  "note": "임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남",
+  "mtime": 1797185142
  },
  "K0k-3": {
   "kind": "render",
-  "file": "Art/Video/A_1211/render/joined/K0k-3.mp4",
+  "file": "Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4",
   "from": 0,
   "frames": 492,
-  "note": "",
-  "mtime": 1797161663
+  "note": "새 렌더",
+  "mtime": 1797177455
  },
  "K0l-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4",
   "from": 0,
   "frames": 132,
-  "note": "단위 K0l-1+K0l-2 바탕 렌더",
-  "mtime": 1796997503
+  "note": "임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김",
+  "mtime": 1797185156
  },
  "K0l-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4",
   "from": 132,
   "frames": 180,
-  "note": "단위 K0l-1+K0l-2 바탕 렌더",
-  "mtime": 1796997503
+  "note": "임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김",
+  "mtime": 1797185156
  },
  "K0m-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0m-1.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4",
+  "from": 288,
   "frames": 180,
-  "note": "단위 K0m-1 바탕 렌더",
-  "mtime": 1796997596
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184588
  },
  "K0m-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K0m-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0m-2_dm25draft_b3_24.mp4",
   "from": 0,
   "frames": 432,
-  "note": "단위 K0m-2 바탕 렌더",
-  "mtime": 1796997608
+  "note": "드리미나 Draft (12/14 3차), 흠: 8~13초 통로에 남색 티 남자(친구처럼 보임) · 초록 티 여자가 더해짐 → 새 계정에서 7~14초 처음·끝 고정(약 105)으로 고치기",
+  "mtime": 1797184988
  },
  "K1-1": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1_splice_dress191+k11t62_24.mp4",
+  "from": 0,
+  "frames": 253,
+  "note": "12/14 꾸민 계산대: dress v1 0~190 + 이어 뽑은 영상 1~62 (생성이 2프레임 앞서 시작해 1부터)",
+  "mtime": 1797179109
+ },
+ "K1-1a": {
   "kind": "gen",
   "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
   "from": 192,
   "frames": 252,
-  "note": "12/11 받은 영상(손 합성), 예전 렌더 기준",
+  "note": "K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상",
   "mtime": 1797003105
  },
- "K1-1a": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
  "K1-1k": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4",
+  "from": 0,
+  "frames": 252,
+  "note": "드리미나 Draft (12/13)",
+  "mtime": 1797173394
  },
  "K1-1m": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
+  "from": 192,
+  "frames": 252,
+  "note": "K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상",
+  "mtime": 1797003105
  },
  "K1-1n": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
+  "from": 192,
+  "frames": 252,
+  "note": "K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상",
+  "mtime": 1797003105
  },
  "K2-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2-1.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4",
+  "from": 63,
   "frames": 72,
-  "note": "",
-  "mtime": 1796930230
+  "note": "12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)",
+  "mtime": 1797179050
  },
  "K2-1a": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2-1a.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2-1a_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 72,
-  "note": "",
-  "mtime": 1796930230
+  "note": "드리미나 Draft (12/14 1차 묶음)",
+  "mtime": 1797183866
  },
  "K2-1k": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2-1k.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4",
+  "from": 252,
   "frames": 72,
-  "note": "",
-  "mtime": 1796930230
+  "note": "드리미나 Draft (12/13)",
+  "mtime": 1797173394
  },
  "K2-1m": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2-1m.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2-1m_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 72,
-  "note": "",
-  "mtime": 1796930230
+  "note": "드리미나 Draft (12/14), 흠: 카트 속 라면 묶음이 빨간 그릇 라면으로 바뀜",
+  "mtime": 1797184345
  },
  "K2-1n": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2-1n.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2-1n_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 72,
-  "note": "",
-  "mtime": 1796930230
+  "note": "드리미나 Draft (12/14 1차 묶음)",
+  "mtime": 1797183857
  },
  "K2a-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2a-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2a-1_dm25draft_n9_24.mp4",
   "from": 0,
   "frames": 60,
-  "note": "",
-  "mtime": 1796930230
+  "note": "12/14 고기 길 마지막 카트 컷 (앞 2.5초만 씀)",
+  "mtime": 1797189059
  },
  "K2b-1": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/K2b-1.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4",
+  "from": 444,
   "frames": 60,
-  "note": "",
-  "mtime": 1796663473
+  "note": "12/14 라면 길 계산대 친구 (팀원 렌더)",
+  "mtime": 1797188878
  },
  "K2d-1": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/K2d-1.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4",
+  "from": 444,
   "frames": 60,
-  "note": "",
-  "mtime": 1796663474
+  "note": "12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음",
+  "mtime": 1797188923
  },
  "K2e-1": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K2f-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K2f-1.mp4",
-  "from": 0,
-  "frames": 120,
-  "note": "단위 K2f-1 바탕 렌더",
-  "mtime": 1796997628
- },
- "K2f-1m": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K2f-1n": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K2h-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/K2h-1.mp4",
-  "from": 0,
-  "frames": 324,
-  "note": "단위 K2h-1 바탕 렌더",
-  "mtime": 1796997625
- },
- "K2h-1m": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K2h-1n": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K2k-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K2k-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2e-1_dm25draft_n9d_24.mp4",
   "from": 0,
   "frames": 60,
-  "note": "",
-  "mtime": 1796930230
+  "note": "12/14 임시: 첫 장면이 시작 그림보다 멀리서 시작(친구가 덜 가까움) — 이음새 튐",
+  "mtime": 1797189261
  },
- "K3-1": {
+ "K2f-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/K3-1_sd25b.mp4",
-  "from": 0,
-  "frames": 96,
-  "note": "12/11 받은 영상",
-  "mtime": 1796979128
+  "file": "Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4",
+  "from": 459,
+  "frames": 120,
+  "note": "12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)",
+  "mtime": 1797179050
  },
- "K3-1a": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K3-1a.mp4",
+ "K2f-1m": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4",
+  "from": 324,
+  "frames": 120,
+  "note": "12/14 라면 길 계산대 친구 (팀원 렌더)",
+  "mtime": 1797188878
+ },
+ "K2f-1n": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4",
+  "from": 324,
+  "frames": 120,
+  "note": "12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음",
+  "mtime": 1797188923
+ },
+ "K2h-1": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4",
+  "from": 135,
+  "frames": 324,
+  "note": "12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)",
+  "mtime": 1797179050
+ },
+ "K2h-1m": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4",
   "from": 0,
-  "frames": 96,
-  "note": "",
-  "mtime": 1796930230
+  "frames": 324,
+  "note": "12/14 라면 길 계산대 친구 (팀원 렌더)",
+  "mtime": 1797188878
+ },
+ "K2h-1n": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4",
+  "from": 0,
+  "frames": 324,
+  "note": "12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음",
+  "mtime": 1797188923
+ },
+ "K2k-1": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4",
+  "from": 324,
+  "frames": 60,
+  "note": "드리미나 Draft (12/13)",
+  "mtime": 1797173394
  },
  "K3-1b": {
   "kind": "gen",
@@ -730,24 +744,6 @@
   "frames": 324,
   "note": "임시로 씀 (나중에 다시 뽑음)",
   "mtime": 1797105264
- },
- "K3-1k": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/K3-1k.mp4",
-  "from": 0,
-  "frames": 96,
-  "note": "",
-  "mtime": 1796930230
- },
- "K3-1m": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
- },
- "K3-1n": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
  },
  "K3-2": {
   "kind": "gen",
@@ -790,153 +786,156 @@
   "mtime": 1797116753
  },
  "M1-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/fix1212/mart_rest/M1-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-1_sd25_v1.mp4",
   "from": 0,
   "frames": 180,
-  "note": "새 렌더",
-  "mtime": 1797160324
+  "note": "",
+  "mtime": 1797164131
  },
  "M1-1m": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/M1-1m.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-1m_dm25draft_n3_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "",
-  "mtime": 1796663427
+  "note": "12/14 새 계정, 폰을 드는 짧은 컷",
+  "mtime": 1797186882
  },
  "M1-1mr": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M1-1mr.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-1mr_dm25draft_n5_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "단위 M1-1mr 바탕 렌더",
-  "mtime": 1796997233
+  "note": "12/14 메모 폰 내림",
+  "mtime": 1797187690
  },
  "M1-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/fix1212/mart_rest/M1-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-2_sd25_v1.mp4",
   "from": 0,
   "frames": 84,
-  "note": "새 렌더",
-  "mtime": 1797160508
+  "note": "",
+  "mtime": 1797164449
  },
  "M1-3": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4",
   "from": 0,
   "frames": 96,
-  "note": "단위 M1-3+M1-3b 바탕 렌더",
-  "mtime": 1796997262
+  "note": "",
+  "mtime": 1797166247
  },
  "M1-3b": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4",
   "from": 96,
   "frames": 228,
-  "note": "단위 M1-3+M1-3b 바탕 렌더",
-  "mtime": 1796997262
+  "note": "",
+  "mtime": 1797166247
  },
  "M1-3c": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M1-3c.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-3c_sd25_v1.mp4",
   "from": 0,
   "frames": 96,
-  "note": "단위 M1-3c 바탕 렌더",
-  "mtime": 1796997267
+  "note": "",
+  "mtime": 1797166580
  },
  "M1-3w": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/M1-3w.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M1-3w+K0b-1_dm25draft_v1_24.mp4",
   "from": 0,
   "frames": 120,
-  "note": "",
-  "mtime": 1796930230
+  "note": "드리미나 Draft, 구석 AI 표시 흐림 처리 (12/13)",
+  "mtime": 1797171296
  },
  "M2-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/M2-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4",
   "from": 0,
   "frames": 192,
-  "note": "",
-  "mtime": 1796930230
+  "note": "12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)",
+  "mtime": 1797178886
  },
  "M2-1b": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4",
+  "from": 192,
   "frames": 108,
-  "note": "단위 M2-1b+M2-1c 바탕 렌더",
-  "mtime": 1796997333
+  "note": "12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)",
+  "mtime": 1797178886
  },
  "M2-1c": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4",
-  "from": 108,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4",
+  "from": 300,
   "frames": 108,
-  "note": "단위 M2-1b+M2-1c 바탕 렌더",
-  "mtime": 1796997333
+  "note": "12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)",
+  "mtime": 1797178886
  },
  "M2-1m": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-1m.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-1m_dm25draft_n1_24.mp4",
   "from": 0,
   "frames": 204,
-  "note": "단위 M2-1m 바탕 렌더",
-  "mtime": 1796997319
+  "note": "임시(12/14): 시식대에 직원이 없음 → 뒤 시식 장면에서 직원이 생김, 냄비 은색. 이음새 깜빡임",
+  "mtime": 1797186337
  },
  "M2-1s": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-1s.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4",
   "from": 0,
   "frames": 204,
-  "note": "단위 M2-1s 바탕 렌더",
-  "mtime": 1796997403
+  "note": "12/14 새 계정. 흠: 냄비가 은색(뒤 시식 장면은 검은 냄비) → 이음새 깜빡임",
+  "mtime": 1797186376
  },
  "M2-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-2_queuefix_joined.mp4",
   "from": 0,
   "frames": 408,
-  "note": "단위 M2-2 바탕 렌더",
-  "mtime": 1796997460
+  "note": "12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78)",
+  "mtime": 1797193779
  },
  "M2-2m": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-2m.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-2m_dm25draft_n6_24.mp4",
   "from": 0,
   "frames": 384,
-  "note": "단위 M2-2m 바탕 렌더",
-  "mtime": 1796997364
+  "note": "12/14 고기 쪽 길 시식 뒤 라면 들고 카트로",
+  "mtime": 1797187847
  },
  "M2-2s": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-2s.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-2s_dm25draft_n8_24.mp4",
   "from": 0,
   "frames": 456,
-  "note": "단위 M2-2s 바탕 렌더",
-  "mtime": 1796997415
+  "note": "12/14 1+1 쪽 길 시식 뒤 라면 들고 카트로",
+  "mtime": 1797188249
  },
  "M2-3s": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-3s.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4",
   "from": 0,
   "frames": 228,
-  "note": "단위 M2-3s 바탕 렌더",
-  "mtime": 1796997434
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184495
  },
  "M2-4s": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M2-4s.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4",
+  "from": 228,
   "frames": 156,
-  "note": "단위 M2-4s 바탕 렌더",
-  "mtime": 1796997439
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184495
  },
  "M3-0sp": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M3-0sp_dm25draft_n3_24.mp4",
+  "from": 0,
+  "frames": 84,
+  "note": "12/14 새 계정, 폰을 드는 짧은 컷",
+  "mtime": 1797186886
  },
  "M3-1": {
   "kind": "previz",
@@ -995,27 +994,36 @@
   "mtime": 1797064023
  },
  "M3-2p": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "단위 M3-2p+K0g-1 바탕 렌더",
-  "mtime": 1796997450
+  "note": "12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄",
+  "mtime": 1797189682
  },
  "M4-0gp": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4",
+  "from": 0,
+  "frames": 84,
+  "note": "M4-0p와 같은 렌더(폰 화면만 다름)",
+  "mtime": 1797187232
  },
  "M4-0gt": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-0gt_dm25draft_n3_24.mp4",
+  "from": 0,
+  "frames": 84,
+  "note": "12/14 새 계정, 폰을 드는 짧은 컷",
+  "mtime": 1797187046
  },
  "M4-0p": {
-  "kind": "conti",
-  "file": "",
-  "note": "영상 없음 → 콘티 그림"
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4",
+  "from": 0,
+  "frames": 84,
+  "note": "12/14 새 계정, 캠핑 선반 앞에서 폰을 듦",
+  "mtime": 1797187232
  },
  "M4-1": {
   "kind": "previz",
@@ -1060,164 +1068,164 @@
   "note": "영상 없음 → 콘티 그림"
  },
  "M4-2": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/M4-2.mp4",
-  "from": 0,
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
+  "from": 18,
   "frames": 72,
-  "note": "",
-  "mtime": 1796663445
+  "note": "허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)",
+  "mtime": 1797186600
  },
  "M4-2p": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "단위 M4-2p+K0i-1 바탕 렌더",
-  "mtime": 1796997564
+  "note": "12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)",
+  "mtime": 1797188035
  },
  "M4-2t": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M4-2t.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M4-2t_dm25draft_n5_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "단위 M4-2t 바탕 렌더",
-  "mtime": 1796997537
+  "note": "12/14 장난감 섬 앞 폰 내림 (렌더보다 덜 올려 봄)",
+  "mtime": 1797187354
  },
  "M5-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M5-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M5-1_dm25draft_b2_24.mp4",
   "from": 0,
   "frames": 336,
-  "note": "단위 M5-1 바탕 렌더",
-  "mtime": 1796997490
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184511
  },
  "M5-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M5-2.mp4",
-  "from": 0,
-  "frames": 228,
-  "note": "단위 M5-2 바탕 렌더",
-  "mtime": 1796997525
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M5-2_dm25draft_b3_24.mp4",
+  "from": 107,
+  "frames": 133,
+  "note": "12/14: 처음 4.5초는 1+1 매대 쪽에서 다시 걸어오는 그림이라(시작 그림 무시) 앞 영상 끝과 가장 닮은 107프레임부터(차이 9.8)",
+  "mtime": 1797184861
  },
  "M5-2k": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/M5-2k.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4",
   "from": 0,
   "frames": 216,
-  "note": "",
-  "mtime": 1796930231
+  "note": "드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감",
+  "mtime": 1797185067
  },
  "M5-3": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M5-3.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M5-3_dm25draft_b3_24.mp4",
   "from": 0,
   "frames": 216,
-  "note": "단위 M5-3 바탕 렌더",
-  "mtime": 1796997495
+  "note": "드리미나 Draft (12/14 3차)",
+  "mtime": 1797184868
  },
  "M6-1": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M6-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M6-1_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 300,
-  "note": "단위 M6-1 바탕 렌더",
-  "mtime": 1796997580
+  "note": "드리미나 Draft (12/14 1차 묶음)",
+  "mtime": 1797183898
  },
  "M6-1w": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M6-1w.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M6-1w_dm25draft_b2_24.mp4",
   "from": 0,
   "frames": 240,
-  "note": "단위 M6-1w 바탕 렌더",
-  "mtime": 1796997616
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184562
  },
  "M6-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/M6-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4",
   "from": 0,
   "frames": 288,
-  "note": "단위 M6-2 바탕 렌더",
-  "mtime": 1796997590
+  "note": "드리미나 Draft (12/14 2차 묶음)",
+  "mtime": 1797184588
  },
  "MA-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/MA-1_flash.mp4",
+  "file": "Art/Video/A_1211/gen/MA-1_dm25draft_w1_24.mp4",
   "from": 0,
-  "frames": 204,
-  "note": "12/11 flash, 다시 뽑을 예정",
-  "mtime": 1796938689
+  "frames": 192,
+  "note": "12/14 w1: 렌더 걸음 반동(smooth_cam.py) + 시식대 기둥 숨김, 시작 = S1-3 재생 끝 프레임",
+  "mtime": 1797195396
  },
  "MA-2": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/MA-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 96,
-  "note": "",
-  "mtime": 1796663434
+  "note": "드리미나 Draft (12/14 1차 묶음)",
+  "mtime": 1797184203
  },
  "MA-2r": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/MA-2r.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
   "from": 0,
-  "frames": 84,
-  "note": "",
-  "mtime": 1796663435
+  "frames": 96,
+  "note": "MA-5r 결과를 같이 씀 (12/14)",
+  "mtime": 1797186600
  },
  "MA-3": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/renders/MA-3.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-3_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 132,
-  "note": "",
-  "mtime": 1796930231
+  "note": "드리미나 Draft (12/14 1차 묶음)",
+  "mtime": 1797184022
  },
  "MA-5": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/MA-5.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 96,
-  "note": "",
-  "mtime": 1796663442
+  "note": "MA-2와 렌더가 같고 폰 화면만 다름 → MA-2 결과를 같이 씀 (12/14), 화면은 Unity",
+  "mtime": 1797184203
  },
  "MA-5r": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/MA-5r.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "단위 MA-5r 바탕 렌더",
-  "mtime": 1796997470
+  "note": "12/14 새 계정. MA-2r · MA-6r도 같은 영상(렌더가 폰 화면만 다름)",
+  "mtime": 1797186600
  },
  "MA-6": {
-  "kind": "previz",
-  "file": "Art/Video/previz/cuts/MA-6.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4",
   "from": 0,
   "frames": 96,
-  "note": "",
-  "mtime": 1796663446
+  "note": "MA-2와 렌더가 같고 폰 화면만 다름 → MA-2 결과를 같이 씀 (12/14), 화면은 Unity",
+  "mtime": 1797184203
  },
  "MA-6r": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/MA-6r.mp4",
-  "from": 0,
-  "frames": 84,
-  "note": "단위 MA-6r 바탕 렌더",
-  "mtime": 1796997480
- },
- "MA-8": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/MA-8.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
   "from": 0,
   "frames": 96,
-  "note": "단위 MA-8 바탕 렌더",
-  "mtime": 1796997554
+  "note": "MA-5r 결과를 같이 씀 (12/14)",
+  "mtime": 1797186600
+ },
+ "MA-8": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-8_dm25draft_n2_24.mp4",
+  "from": 0,
+  "frames": 96,
+  "note": "12/14 새 계정 다시: 왼쪽으로 돌아 선반 앞까지 (1차 b1은 덜 돌아 안 씀)",
+  "mtime": 1797186665
  },
  "MA-8w": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/units/idle_mart/MA-8w.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/MA-8w_dm25draft_n10_24.mp4",
   "from": 0,
   "frames": 240,
-  "note": "단위 MA-8w 바탕 렌더",
-  "mtime": 1796997570
+  "note": "12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)",
+  "mtime": 1797189478
  },
  "O-3": {
   "kind": "conti",
@@ -1257,12 +1265,12 @@
   "mtime": 1797162093
  },
  "S1-3": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/fix1212/mart_rest/S1-3.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/S1-3_sd25_v1.mp4",
   "from": 0,
   "frames": 72,
-  "note": "새 렌더",
-  "mtime": 1797159846
+  "note": "카메라 거의 멈춤 (생각 고르는 화면)",
+  "mtime": 1797163551
  },
  "T-1": {
   "kind": "gen",

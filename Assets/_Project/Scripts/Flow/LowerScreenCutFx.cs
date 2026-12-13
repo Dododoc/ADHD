@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,17 +11,22 @@ namespace ADHD.Flow
     /// - 눈 깜빡임: 폰을 보다가 고개를 드는 컷(M3-2 · M4-2 계열) 앞부분에서 위아래 눈꺼풀이 한 번 닫혔다 열림
     /// - 암전: 계산이 끝나고 매장을 나가는 컷(K3-1b) 앞에서 화면이 잠깐 까매졌다가 열림 (계산한 시간을 건너뜀)
     /// - 가격 숫자: 장난감 섬 컷(M5-1) 끝부분에 블록 상자 가격 카드 위로 숫자를 얹음 (영상 · 그림에는 숫자 없음)
+    /// - 이음새 깜빡임 (12/11): 두 컷 사이("앞>뒤")를 따로 뽑은 영상으로 넘길 때, 앞 컷 끝에서 눈을 감고
+    ///   감은 사이에 영상을 바꾼 뒤 새 컷에서 눈을 뜬다 (톤 · 사람이 조금 달라도 깜빡임으로 넘어감)
+    /// 12/14 눈꺼풀 다시 만듦 (12/9 사용자 메모): 끝이 둥글고(가운데가 더 열림) 가장자리가 흐린 눈꺼풀, 감기 직전 · 뜬 직후 화면 흐림,
+    /// 감기는 조금 느리게 · 감은 채는 아주 짧게 · 뜨기는 더 느리게. 이음새 깜빡임은 고른 이음새(화면이 끊기는 곳)에만 건다.
+    /// 깜빡임 전체는 blinkEnabled로 켜고 끈다 (사용자 결정: 지금은 끔).
     public partial class LowerScreen
     {
         [Header("컷 연출 (12/9)")]
-        [Tooltip("눈 깜빡임 켜기. 12/9 사용자 결정: 힉스필드 영상이 나올 때까지 끔 (지금은 깜빡임보다 화면이 끊긴 것처럼 보임). 다시 켤 때 고칠 것: 직선 띠 대신 가장자리가 둥글고 끝이 흐린 눈꺼풀, 감기는 조금 느리게 · 감은 채는 아주 짧게 · 뜨기는 더 느리게, 감기 직전 · 뜬 직후 살짝 흐림이나 어두워짐, 시점은 영상에서 고개를 드는 순간")]
+        [Tooltip("눈 깜빡임 전체(고개 드는 컷 + 이음새) 켜기. 12/9 사용자 결정: 생성 영상이 다 나올 때까지 끔. 12/14: 켤 때의 모양(둥근 눈꺼풀 · 가장자리 흐림 · 흐림 · 천천히 뜨기)은 만들어 둠")]
         [SerializeField] bool blinkEnabled = false;
         [Tooltip("이 이름으로 시작하는 컷에서 눈을 한 번 깜빡인다 (폰을 보다 고개를 드는 컷)")]
         [SerializeField] string[] blinkCuts = { "M3-2", "M4-2" };
-        [Tooltip("컷 길이에 대한 비율: 이 시각에 눈을 감기 시작한다")]
+        [Tooltip("컷 길이에 대한 비율: 이 시각에 눈을 감기 시작한다 (흐려지기는 그보다 조금 먼저)")]
         [Range(0f, 0.9f)] [SerializeField] float blinkAt = 0.08f;
-        [Tooltip("감기 · 감은 채 · 뜨기 (초)")]
-        [SerializeField] Vector3 blinkSeconds = new Vector3(0.09f, 0.07f, 0.14f);
+        [Tooltip("고개 드는 컷의 깜빡임: 감기 · 감은 채 · 뜨기 (초). 12/14: 감기는 조금 느리게 · 감은 채는 아주 짧게 · 뜨기는 더 느리게")]
+        [SerializeField] Vector3 blinkTimes = new Vector3(0.13f, 0.05f, 0.34f);
         [Tooltip("이 컷이 시작되기 전에 잠깐 암전 (계산을 마친 시간을 건너뜀)")]
         [SerializeField] string[] dipBeforeCuts = { "K3-1b" };
         [Tooltip("어두워지기 · 까만 채 · 밝아지기 (초)")]
@@ -33,11 +40,65 @@ namespace ADHD.Flow
         [SerializeField] Rect priceCard = new Rect(0.399f, 0.3314f, 0.085f, 0.0616f);
         [SerializeField] Color priceColor = new Color32(40, 34, 30, 255);
 
+        [Header("이음새 깜빡임 (12/11 · 12/14)")]
+        [Tooltip("이음새 깜빡임 켜기. 눈 깜빡임 전체(blinkEnabled)가 켜져 있을 때만 걸린다")]
+        [SerializeField] bool seamBlinkEnabled = true;
+        [Tooltip("켜면 flow.json seams의 모든 쌍(따로 뽑은 영상의 이음새 전부)에 깜빡임 = 12/11 방식. 끄면 화면이 끊기는 이음새로 고른 쌍(아래 목록 + flow.json blink_seams)에만")]
+        [SerializeField] bool blinkAllSeams = false;
+        [Tooltip("깜빡임을 걸 이음새 \"앞>뒤\" (화면이 끊기는 곳). flow.json에 blink_seams가 있으면 그것도 더함")]
+        [SerializeField] string[] blinkSeams = { };
+        [Tooltip("이음새 깜빡임: 감기 (앞 컷 끝 화면 위) · 감은 채 · 뜨기 (새 컷 위) 초")]
+        [SerializeField] Vector3 seamBlinkSeconds = new Vector3(0.16f, 0.06f, 0.34f);
+
+        [Header("눈꺼풀 모양 (12/14)")]
+        [Tooltip("눈꺼풀 끝이 둥근 정도: 가운데가 양 끝보다 이만큼(화면 높이 비율) 더 열려 있음. 0 = 일자")]
+        [Range(0f, 0.4f)] [SerializeField] float lidArc = 0.16f;
+        [Tooltip("눈꺼풀 끝의 흐린 폭 (화면 높이 비율)")]
+        [Range(0.01f, 0.3f)] [SerializeField] float lidFeather = 0.1f;
+        [Tooltip("눈을 감는 동안 화면을 이만큼 어둡게 (0 = 안 어두움)")]
+        [Range(0f, 1f)] [SerializeField] float blinkDarken = 0.35f;
+        [Tooltip("감기 직전 · 뜬 직후 화면 흐림 세기 (0 = 흐림 없음)")]
+        [Range(0f, 1f)] [SerializeField] float blinkBlur = 0.75f;
+        [Tooltip("흐려지기 시작 (감기 전) · 흐림이 걷히는 시간 (뜬 뒤) 초")]
+        [SerializeField] Vector2 blurSeconds = new Vector2(0.12f, 0.45f);
+
         RectTransform lidTop, lidBottom;
+        Image lidTopImg, lidBottomImg;
+        RawImage blurImg;
+        RenderTexture blurA, blurB;
         Image dipCover;
         Text priceLabel;
         Coroutine fxRoutine;
-        bool dipped;
+        bool dipped, lidsClosed;
+        string prevFxCut;
+        float lidNow, blurNow;          // 지금 눈꺼풀이 닫힌 정도 · 흐림 정도 (0~1, 확인용)
+        const int LidRows = 128;        // 눈꺼풀 끝 띠 그림의 세로 픽셀 (띠만 그리고 나머지는 까만 판을 늘림)
+        readonly HashSet<string> seams = new();
+        readonly HashSet<string> flowBlinkSeams = new();
+
+        /// 화면이 이어지는 컷 쌍 표를 받아 둔다 (flow.json seams: "앞>뒤"). 같은 파일에 blink_seams가 있으면 그것도 읽음
+        public void SetSeams(JArray list)
+        {
+            seams.Clear();
+            if (list != null) foreach (var t in list) seams.Add((string)t);
+            ReadBlinkSeams(list?.Root as JObject);
+        }
+
+        /// flow.json 전체에서 이음새 표를 읽는다. 흐름 코드가 SetSeams를 부르지 않는 씬(FlowFinal)에서도 SetLines로 받은 표의 뿌리에서 읽음
+        void ReadBlinkSeams(JObject root)
+        {
+            if (root == null) return;
+            if (seams.Count == 0 && root["seams"] is JArray all) foreach (var t in all) seams.Add((string)t);
+            flowBlinkSeams.Clear();
+            if (root["blink_seams"] is JArray pick) foreach (var t in pick) flowBlinkSeams.Add((string)t);
+        }
+
+        bool IsSeam(string cutId)
+        {
+            if (!blinkEnabled || !seamBlinkEnabled || prevFxCut == null) return false;
+            string key = prevFxCut + ">" + cutId;
+            return blinkAllSeams ? seams.Contains(key) : flowBlinkSeams.Contains(key) || (blinkSeams != null && blinkSeams.Contains(key));
+        }
 
         void BuildCutFx()
         {
@@ -47,17 +108,49 @@ namespace ADHD.Flow
             priceLabel = UiKit.Label("Price", priceBox, 22, TextAnchor.MiddleCenter, priceColor);
             priceLabel.resizeTextForBestFit = true; priceLabel.resizeTextMinSize = 8; priceLabel.resizeTextMaxSize = 60;
             priceLabel.fontStyle = FontStyle.Bold; priceLabel.text = "";
-            lidTop = Lid("LidTop", root, 1f); lidBottom = Lid("LidBottom", root, 0f);
+            // 흐림: 그림 · 영상 바로 위 (통화 화면 · 자막 아래). 지금 화면을 작게 줄였다 늘린 그림을 겹친다
+            var blurRt = UiKit.Rect("BlinkBlur", frame, Vector2.zero, Vector2.one);
+            blurRt.SetSiblingIndex(imgFade.transform.GetSiblingIndex() + 1);
+            blurImg = blurRt.gameObject.AddComponent<RawImage>(); blurImg.raycastTarget = false; blurImg.color = new Color(1, 1, 1, 0);
+            blurImg.material = look;
+            lidTop = Lid("LidTop", root, true, out lidTopImg); lidBottom = Lid("LidBottom", root, false, out lidBottomImg);
             dipCover = UiKit.Fill("Dip", root, new Color(0, 0, 0, 0));
             dipCover.raycastTarget = false;
         }
 
-        static RectTransform Lid(string n, Transform parent, float pivotY)
+        RectTransform Lid(string n, Transform parent, bool top, out Image img)
         {
-            var rt = UiKit.Rect(n, parent, new Vector2(0, pivotY), new Vector2(1, pivotY));
-            rt.pivot = new Vector2(0.5f, pivotY); rt.sizeDelta = Vector2.zero;
-            var img = rt.gameObject.AddComponent<Image>(); img.color = Color.black; img.raycastTarget = false;
+            float y = top ? 1f : 0f;
+            var rt = UiKit.Rect(n, parent, new Vector2(0, y), new Vector2(1, y));
+            rt.pivot = new Vector2(0.5f, y); rt.sizeDelta = Vector2.zero;
+            img = rt.gameObject.AddComponent<Image>(); img.color = Color.black; img.raycastTarget = false;
+            img.sprite = LidSprite(top); img.type = Image.Type.Sliced; img.fillCenter = true;
             return rt;
+        }
+
+        /// 눈꺼풀 끝 띠 그림 (12/14): 가운데가 더 열린 둥근 끝 + 흐린 가장자리. 위 눈꺼풀은 띠 아래쪽이 화면 가운데 쪽 끝.
+        /// 9칸 늘림(Sliced)으로 띠 높이는 그대로 두고 그 바깥의 까만 부분만 늘린다 (닫히는 정도와 상관없이 끝 모양이 같음)
+        Sprite LidSprite(bool top)
+        {
+            const int W = 256, H = LidRows + 4;
+            var tex = new Texture2D(W, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear, hideFlags = HideFlags.HideAndDontSave };
+            var px = new Color32[W * H];
+            float total = lidArc + lidFeather, arc = lidArc / total, fe = lidFeather / total;   // 띠 높이를 1로 둔 비율
+            for (int y = 0; y < H; y++)
+                for (int x = 0; x < W; x++)
+                {
+                    float v = Mathf.Clamp01((top ? y : H - 1 - y) / (float)LidRows);     // 0 = 안쪽 끝(화면 가운데 쪽), 1 = 띠 바깥
+                    float u = x / (W - 1f) * 2f - 1f;
+                    float edge = arc * (1f - u * u);                                     // 가운데일수록 끝이 바깥으로 물러남 (더 열림)
+                    float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((v - edge) / fe));
+                    px[y * W + x] = new Color32(0, 0, 0, (byte)(255 * a));
+                }
+            tex.SetPixels32(px); tex.Apply();
+            var border = top ? new Vector4(0, LidRows, 0, 0) : new Vector4(0, 0, 0, LidRows);   // 띠(안쪽)는 늘리지 않음
+            var sp = Sprite.Create(tex, new Rect(0, 0, W, H), new Vector2(0.5f, top ? 1f : 0f), 100f, 0, SpriteMeshType.FullRect, border);
+            sp.hideFlags = HideFlags.HideAndDontSave;
+            owned.Add(tex); owned.Add(sp);
+            return sp;
         }
 
         static bool Starts(string[] list, string cutId) => list != null && list.Any(p => !string.IsNullOrEmpty(p) && cutId.StartsWith(p));
@@ -65,7 +158,14 @@ namespace ADHD.Flow
         /// PlayOne 맨 앞: 앞 컷의 연출을 지우고, 이 컷 앞에 암전이 있으면 앞 화면 위로 어두워질 때까지 기다린다
         IEnumerator BeginCutFx(string cutId)
         {
-            StopCutFx();
+            bool seam = IsSeam(cutId);
+            prevFxCut = cutId;
+            StopCutFx(keepLids: seam);
+            if (seam && lidTop != null)     // 앞 컷의 마지막 화면 위에서 흐려지며 눈을 감음 → 감은 사이에 새 영상으로 바뀜
+            {
+                yield return CloseEyes(seamBlinkSeconds.x);
+                lidsClosed = true;
+            }
             if (!Starts(dipBeforeCuts, cutId) || dipCover == null) yield break;
             float sp = Mathf.Max(1f, Speed);
             for (float t = 0; t < dipSeconds.x; t += Time.deltaTime * sp) { SetDip(t / dipSeconds.x); yield return null; }
@@ -86,6 +186,12 @@ namespace ADHD.Flow
             for (float w = 0; shownCut != cutId && w < 6f; w += Time.deltaTime) yield return null;      // 영상을 여는 동안은 기다림
             float dur = CutSeconds(cutId) / (HasVideo(cutId) ? 1f : Mathf.Max(0.1f, photoSpeed));
             float sp = Mathf.Max(1f, Speed);
+            float start = Time.time;
+            if (lidsClosed)     // 이음새: 새 컷이 화면에 붙은 뒤 잠깐 감은 채 있다가 천천히 뜨고 흐림이 걷힘
+            {
+                yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
+                lidsClosed = false;
+            }
             if (dipped)
             {
                 dipped = false;
@@ -93,20 +199,16 @@ namespace ADHD.Flow
                 SetDip(0f);
             }
             bool blink = blinkEnabled && Starts(blinkCuts, cutId), price = cutId == priceCut && !string.IsNullOrEmpty(priceText);
-            float elapsed = 0;
             if (blink)
             {
-                for (; elapsed < dur * blinkAt; elapsed += Time.deltaTime) yield return null;
-                float a = blinkSeconds.x / sp, b = blinkSeconds.y / sp, c = blinkSeconds.z / sp;
-                for (float t = 0; t < a; t += Time.deltaTime) { SetLids(Mathf.SmoothStep(0, 1, t / a)); elapsed += Time.deltaTime; yield return null; }
-                SetLids(1f);
-                for (float t = 0; t < b; t += Time.deltaTime) { elapsed += Time.deltaTime; yield return null; }
-                for (float t = 0; t < c; t += Time.deltaTime) { SetLids(1f - Mathf.SmoothStep(0, 1, t / c)); elapsed += Time.deltaTime; yield return null; }
-                SetLids(0f);
+                float lead = blurSeconds.x / sp;      // 흐려지기는 감기보다 먼저 시작
+                while (Time.time - start < dur * blinkAt - lead) yield return null;
+                yield return CloseEyes(blinkTimes.x);
+                yield return OpenEyes(blinkTimes.y, blinkTimes.z);
             }
             if (price)
             {
-                for (; elapsed < dur * priceFrom; elapsed += Time.deltaTime) yield return null;
+                while (Time.time - start < dur * priceFrom) yield return null;
                 priceLabel.text = priceText;
                 for (float t = 0; t < 0.4f; t += Time.deltaTime) { SetPrice(t / 0.4f); yield return null; }
                 SetPrice(1f);
@@ -114,20 +216,83 @@ namespace ADHD.Flow
             fxRoutine = null;
         }
 
+        /// 눈 감기: 먼저 살짝 흐려지고(blurSeconds.x) → 흐림이 짙어지며 둥근 눈꺼풀이 닫힘(close초)
+        IEnumerator CloseEyes(float close)
+        {
+            float sp = Mathf.Max(1f, Speed), pre = blurSeconds.x / sp;
+            close /= sp;
+            for (float t = 0; t < pre; t += Time.deltaTime) { SetBlur(0.5f * t / pre); yield return null; }
+            for (float t = 0; t < close; t += Time.deltaTime)
+            {
+                float k = t / close;
+                SetLids(Mathf.SmoothStep(0f, 1f, k)); SetBlur(Mathf.Lerp(0.5f, 1f, k));
+                yield return null;
+            }
+            SetLids(1f); SetBlur(1f);
+        }
+
+        /// 눈 뜨기: 감은 채 hold초 → open초에 걸쳐 천천히 뜨고 → 흐림이 blurSeconds.y초에 걸쳐 걷힘
+        IEnumerator OpenEyes(float hold, float open)
+        {
+            float sp = Mathf.Max(1f, Speed), post = blurSeconds.y / sp;
+            hold /= sp; open /= sp;
+            for (float t = 0; t < hold; t += Time.deltaTime) { SetBlur(1f); yield return null; }
+            for (float t = 0; t < open; t += Time.deltaTime)
+            {
+                float k = t / open;
+                SetLids(1f - Mathf.SmoothStep(0f, 1f, k)); SetBlur(Mathf.Lerp(1f, 0.55f, k));
+                yield return null;
+            }
+            SetLids(0f);
+            for (float t = 0; t < post; t += Time.deltaTime) { SetBlur(0.55f * (1f - Mathf.SmoothStep(0f, 1f, t / post))); yield return null; }
+            SetBlur(0f);
+        }
+
         void SetDip(float a) => dipCover.color = new Color(0, 0, 0, Mathf.Clamp01(a));
+
+        /// 눈꺼풀: closed 0 = 다 뜸, 1 = 다 감음. 띠(둥근 끝 + 흐린 폭) 높이는 늘 같고, 띠가 화면 밖에서 들어와 가운데에서 만난다
         void SetLids(float closed)
         {
-            float h = frame.rect.height * 0.5f * Mathf.Clamp01(closed);
-            lidTop.sizeDelta = new Vector2(0, h); lidBottom.sizeDelta = new Vector2(0, h);
+            closed = Mathf.Clamp01(closed); lidNow = closed;
+            float full = frame.rect.height, band = (lidArc + lidFeather) * full;
+            float h = closed <= 0f ? 0f : (full * 0.5f + band) * closed;      // 다 감으면 두 눈꺼풀의 까만 부분이 가운데에서 만남
+            foreach (var (rt, img, dir) in new[] { (lidTop, lidTopImg, 1f), (lidBottom, lidBottomImg, -1f) })
+            {
+                rt.sizeDelta = new Vector2(0, closed <= 0f ? 0f : h + band);
+                rt.anchoredPosition = new Vector2(0, dir * band);               // 띠만큼 화면 밖에서 시작
+                float refPpu = img.canvas != null ? img.canvas.referencePixelsPerUnit : 100f;
+                img.pixelsPerUnitMultiplier = LidRows / Mathf.Max(1f, band * img.sprite.pixelsPerUnit / refPpu);   // 띠 그림 128줄 = band 높이
+            }
+            if (!dipped && dipCover != null) SetDip(blinkDarken * closed);
         }
+
+        /// 흐림: 지금 화면(그림 · 영상)을 1/16로 줄였다가 늘린 그림을 a만큼 겹침
+        void SetBlur(float a)
+        {
+            blurNow = Mathf.Clamp01(a);
+            if (blurImg == null) return;
+            var src = imgStart.texture;
+            if (blurNow * blinkBlur <= 0.001f || src == null || imgStart.color.a <= 0f) { blurImg.color = new Color(1, 1, 1, 0); return; }
+            if (blurA == null)
+            {
+                blurA = new RenderTexture(480, 270, 0) { name = "BlinkBlurA", filterMode = FilterMode.Bilinear };
+                blurB = new RenderTexture(120, 68, 0) { name = "BlinkBlurB", filterMode = FilterMode.Bilinear };
+                owned.Add(blurA); owned.Add(blurB);
+            }
+            Graphics.Blit(src, blurA); Graphics.Blit(blurA, blurB);
+            blurImg.texture = blurB;
+            blurImg.rectTransform.localScale = imgStart.rectTransform.localScale;
+            blurImg.color = new Color(1, 1, 1, blurNow * blinkBlur);
+        }
+
         void SetPrice(float a) { var c = priceColor; c.a *= Mathf.Clamp01(a); priceLabel.color = c; }
 
-        /// 다음 컷 · 지우기 때: 깜빡임 · 가격을 바로 없앰. 암전 중이면 다음 컷이 풀어 주므로 남겨 둠
-        void StopCutFx()
+        /// 다음 컷 · 지우기 때: 깜빡임 · 흐림 · 가격을 바로 없앰. 암전 중이면 다음 컷이 풀어 주므로 남겨 둠
+        void StopCutFx(bool keepLids = false)
         {
             if (fxRoutine != null) { StopCoroutine(fxRoutine); fxRoutine = null; }
             if (lidTop == null) return;
-            SetLids(0f);
+            if (!keepLids) { SetLids(0f); SetBlur(0f); lidsClosed = false; }
             if (priceLabel != null) priceLabel.text = "";
             if (!dipped) SetDip(0f);
         }

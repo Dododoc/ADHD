@@ -300,12 +300,13 @@ def build_lot(p="CARDAY2_", dy=0.0):
     # 입구: 유리문 네 짝(주황 안전 띠) + 상자 모양 차양(주황 앞면, 가운데 남색 판에 상표)
     ex = 30.4
     fascia = toon("LOT_fascia", "#f29a2e"); navy = toon("LOT_navy", "#26324a"); white = toon("LOT_signwhite", "#fbf7ee")
-    _box(p + "door_glass", (ex, Y(MART_Y) + 0.03, 1.7), (6.4, 0.14, 3.0), M["glass"])
+    # 12/12: 유리 앞면(-13.44)이 받침 띠(mart_base) 앞면과 같은 평면이라 프레임마다 번갈아 보였음(O-2 깜빡임) → 유리를 2cm 앞으로
+    _box(p + "door_glass", (ex, Y(MART_Y) + 0.01, 1.7), (6.4, 0.14, 3.0), M["glass"])
     for i in range(5):
         _box(f"{p}door_bar{i}", (ex - 3.2 + 1.6 * i, Y(MART_Y) - 0.03, 1.7), (0.1, 0.1, 3.0), M["frame"])
     _box(p + "door_top", (ex, Y(MART_Y) - 0.03, 3.25), (6.6, 0.12, 0.14), M["frame"])
-    _box(p + "door_stripe", (ex, Y(MART_Y) - 0.06, 1.12), (6.3, 0.04, 0.12), fascia)
-    _box(p + "door_mat", (ex, Y(MART_Y) - 1.0, 0.26), (5.6, 1.6, 0.02), M["frame"])
+    _box(p + "door_stripe", (ex, Y(MART_Y) - 0.07, 1.12), (6.3, 0.04, 0.12), fascia)   # 12/12: 앞면이 문틀(door_bar)과 같은 평면이었음 → 1cm 앞으로
+    _box(p + "door_mat", (ex, Y(MART_Y) - 1.0, 0.285), (5.6, 1.6, 0.02), M["frame"])   # 12/12: 0.26이면 인도 윗면과 겹쳐 깜빡임 (O-2)
     _box(p + "canopy", (ex, Y(MART_Y) - 1.1, 3.78), (7.8, 2.4, 0.9), fascia)
     _box(p + "canopy_under", (ex, Y(MART_Y) - 1.1, 3.31), (7.5, 2.2, 0.04), M["canopy"])
     _box(p + "canopy_panel", (ex, Y(MART_Y) - 2.32, 3.78), (4.6, 0.06, 0.78), navy)

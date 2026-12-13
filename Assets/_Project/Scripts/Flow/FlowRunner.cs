@@ -44,6 +44,7 @@ namespace ADHD.Flow
             F = JObject.Parse(flowJson.text);
             lower.SetLines(F["lines"] as JObject);
             lower.SetPhoneTrack(F["phone_track"] as JObject);   // 12/9: 걸으며 든 폰 위에 통화 화면
+            lower.SetSeams(F["seams"] as JArray);   // 12/11: 이어지는 컷 사이 이음새 깜빡임
             Restart();
         }
 

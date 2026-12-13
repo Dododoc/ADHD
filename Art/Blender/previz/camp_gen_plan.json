@@ -1,0 +1,578 @@
+[
+ {
+  "cut": "O-2",
+  "grade": "A",
+  "sec": 6.0,
+  "group": 0,
+  "why": "",
+  "note": "차를 타고 마트 주차장에 들어와 섬"
+ },
+ {
+  "cut": "O-3",
+  "grade": "P",
+  "sec": 8.0,
+  "group": 1,
+  "why": "",
+  "note": "차 안. 아침 약 알림을 넘기고 메모를 적음"
+ },
+ {
+  "cut": "O-4",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 2,
+  "why": "",
+  "note": "옆 창밖을 내려다보니 옆 칸에 고양이가 앉아 있음"
+ },
+ {
+  "cut": "K3-1b",
+  "grade": "C",
+  "sec": 5.5,
+  "group": 3,
+  "why": "사람 연기(friend_minsu)",
+  "note": "주차장: 장바구니를 들고 조수석으로 걸어감. 지나가는 사이 친구가 트렁크"
+ },
+ {
+  "cut": "K3-1c",
+  "grade": "C",
+  "sec": 13.5,
+  "group": 45,
+  "why": "사람 연기(friend_minsu)",
+  "note": "열린 조수석 문으로 차에 타서 앉고 문을 닫음, 장바구니는 무릎 위"
+ },
+ {
+  "cut": "K3-2",
+  "grade": "C",
+  "sec": 3.0,
+  "group": 4,
+  "why": "사람 연기(friend_minsu)",
+  "note": "무릎 위 장바구니 → 창밖 (하늘이 노을에서 밤으로) / 12/11 밤:"
+ },
+ {
+  "cut": "K3-2s",
+  "grade": "C",
+  "sec": 10.0,
+  "group": 46,
+  "why": "사람 연기(friend_minsu)",
+  "note": "창밖을 보다 정면을 보고, 고개가 무릎 쪽으로 떨어지며 잠듦"
+ },
+ {
+  "cut": "K3-3",
+  "grade": "C",
+  "sec": 17.0,
+  "group": 5,
+  "why": "사람 연기(friend_minsu)",
+  "note": "눈을 뜨면 캠핑장 입구. 차에서 내려 안내판 앞에 섬"
+ },
+ {
+  "cut": "K4-1",
+  "grade": "C",
+  "sec": 7.5,
+  "group": 5,
+  "why": "사람 연기(friend_minsu), 보이는 사람 friend_minsu 28%",
+  "note": "입구 팻말을 지나 사이트로 걸어 들어감 / 12/11 밤: 같이 온 민수"
+ },
+ {
+  "cut": "K4-2",
+  "grade": "A",
+  "sec": 7.5,
+  "group": 5,
+  "why": "보이는 사람 friend_minsu 46%",
+  "note": "앉으며 건너편 친구 자리를 봄. 그릴은 비어 있고 왼손에 고기 팩"
+ },
+ {
+  "cut": "C0-1",
+  "grade": "B",
+  "sec": 6.0,
+  "group": 5,
+  "why": "손에 물건, 보이는 사람 friend_minsu 56%",
+  "note": "빈 그릴에 집게로 고기를 올림 (왼손의 고기 팩 → 그릴)"
+ },
+ {
+  "cut": "C0-2",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 5,
+  "why": "손에 물건, 보이는 사람 friend_minsu 55%",
+  "note": "그릴 → (왼쪽 조리대의 친구들을 봤다가) → 정면 허브"
+ },
+ {
+  "cut": "C1c-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 5,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "그릴 너머 → 옆 사이트 가족 (꼬리 생각: 우리 가족도 나중에)"
+ },
+ {
+  "cut": "C1c-1r",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 5,
+  "why": "손에 물건",
+  "note": "가족을 보다가 정면으로 시선이 돌아옴"
+ },
+ {
+  "cut": "C1-1",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 6,
+  "why": "손에 물건, 보이는 사람 friend_b 62%",
+  "note": "그릴 너머 → 화로대 불꽃 (꼬리 생각: 따뜻하다)"
+ },
+ {
+  "cut": "C3-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 7,
+  "why": "손에 물건, 보이는 사람 friend_c 56%",
+  "note": "불꽃 근접, 아주 느리게 다가감"
+ },
+ {
+  "cut": "C1c-2",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 8,
+  "why": "손에 물건, 보이는 사람 friend_c 28%",
+  "note": "옆 사이트 가족의 자리를 오래 봄"
+ },
+ {
+  "cut": "C2b-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 9,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "허브 → 웃음소리가 나는 조리대 · 텐트 쪽 친구들 ('왜 이리 웃음 소"
+ },
+ {
+  "cut": "C5-1s",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 10,
+  "why": "",
+  "note": "폰: 테이블 검색"
+ },
+ {
+  "cut": "C1b-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 11,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "그릴 너머 → 장작 더미와 도끼 (꼬리 생각: 장작 저거 직접 하신건가)"
+ },
+ {
+  "cut": "C2-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 12,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "허브 → (텐트) → 테이블"
+ },
+ {
+  "cut": "C4-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 13,
+  "why": "손에 물건, 보이는 사람 friend_minsu 56%",
+  "note": "허브 → 연기를 따라 밤하늘"
+ },
+ {
+  "cut": "C4-1r",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 13,
+  "why": "손에 물건",
+  "note": "하늘을 보다가 정면으로 시선이 돌아옴"
+ },
+ {
+  "cut": "C4-2",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 14,
+  "why": "손에 물건",
+  "note": "별을 오래 올려다봄"
+ },
+ {
+  "cut": "CA-4",
+  "grade": "P",
+  "sec": 4.0,
+  "group": 15,
+  "why": "",
+  "note": "폰을 들어 요일을 봄"
+ },
+ {
+  "cut": "CA-4r",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 15,
+  "why": "손에 물건, 보이는 사람 friend_minsu 57%",
+  "note": "폰을 내리고 정면을 봄"
+ },
+ {
+  "cut": "C5-1m",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 15,
+  "why": "",
+  "note": "폰: 음악 앱"
+ },
+ {
+  "cut": "C5-1i",
+  "grade": "P",
+  "sec": 3.5,
+  "group": 16,
+  "why": "",
+  "note": "폰: 인별 저장 목록"
+ },
+ {
+  "cut": "CA-5",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 17,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "테이블 위 폰을 봄"
+ },
+ {
+  "cut": "CA-5r",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 17,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "정면으로 시선이 돌아옴"
+ },
+ {
+  "cut": "C6c-1",
+  "grade": "B",
+  "sec": 6.5,
+  "group": 17,
+  "why": "손에 물건, 보이는 사람 friend_minsu 100%",
+  "note": "테이블을 훑어봄 → 일어나 조리대의 스피커로 감 / 12/9: 의자에서 "
+ },
+ {
+  "cut": "CA-6",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 18,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "테이블을 훑어봄"
+ },
+ {
+  "cut": "CA-6r",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 18,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "정면으로 시선이 돌아옴"
+ },
+ {
+  "cut": "C6a-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 18,
+  "why": "손에 물건, 보이는 사람 friend_minsu 49%",
+  "note": "테이블 → 조리대의 친구들 눈치를 살핌 (꼬리 생각: 애들 화 많이 났을"
+ },
+ {
+  "cut": "C6b-1",
+  "grade": "B",
+  "sec": 6.0,
+  "group": 19,
+  "why": "손에 물건, 보이는 사람 friend_minsu 89%",
+  "note": "테이블의 장 본 봉지 → 일어나 민수가 있는 조리대로 감 / 12/9: "
+ },
+ {
+  "cut": "CA-7",
+  "grade": "B",
+  "sec": 4.0,
+  "group": 20,
+  "why": "손에 물건, 보이는 사람 friend_minsu 54%",
+  "note": "고개를 숙여 그릴을 멍하니 봄"
+ },
+ {
+  "cut": "CA-7r",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 20,
+  "why": "손에 물건, 보이는 사람 friend_minsu 54%",
+  "note": "정면으로 시선이 돌아옴"
+ },
+ {
+  "cut": "T-1",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 21,
+  "why": "손에 물건, 보이는 사람 friend_b 52%",
+  "note": "화로대 쪽 → 그릴"
+ },
+ {
+  "cut": "T-2",
+  "grade": "B",
+  "sec": 2.5,
+  "group": 22,
+  "why": "손에 물건, 보이는 사람 friend_b 53%",
+  "note": "탄 고기 근접"
+ },
+ {
+  "cut": "T-3",
+  "grade": "B+C",
+  "sec": 7.0,
+  "group": 23,
+  "why": "손에 물건, 사람 연기(friend_b, friend_b), 보이는 사람 friend_b 100%",
+  "note": "탄 고기 → 조리대 쪽에서 오는 친구. '키친타월 좀 갖다줘' / 12/"
+ },
+ {
+  "cut": "E1-1",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 24,
+  "why": "보이는 사람 VAR_fsit 68%",
+  "note": "테이블에서 뒤로 빠짐 / 12/11 밤: 일직선 뒤로 빠지기 → 등을 기"
+ },
+ {
+  "cut": "E1-2",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 25,
+  "why": "보이는 사람 VAR_fsit 98%",
+  "note": "빈 접시 근접"
+ },
+ {
+  "cut": "E1-1d",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 26,
+  "why": "보이는 사람 VAR_fsit 68%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E1-2d",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 27,
+  "why": "보이는 사람 VAR_fsit 98%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E2-1",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 28,
+  "why": "보이는 사람 friend_minsu 60%",
+  "note": "그릴 → 왼쪽 텐트"
+ },
+ {
+  "cut": "E2-2",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 28,
+  "why": "보이는 사람 VAR_fsit 50%",
+  "note": "텐트 → (폰 진동) → 텐트 입구"
+ },
+ {
+  "cut": "E2-1b",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 29,
+  "why": "보이는 사람 friend_minsu 60%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E2-2b",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 29,
+  "why": "보이는 사람 VAR_fsit 50%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E3-1",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 30,
+  "why": "손에 물건, 보이는 사람 VAR_fsit 74%",
+  "note": "추가 물건을 들고 이야기를 시작함 → 식탁 건너편에 앉은 친구 (불 쪽으"
+ },
+ {
+  "cut": "E3-2",
+  "grade": "A",
+  "sec": 3.5,
+  "group": 30,
+  "why": "보이는 사람 VAR_fsit 74%",
+  "note": "말이 이어지며 시선이 친구에게서 모닥불 쪽으로 옮겨 감"
+ },
+ {
+  "cut": "E3-1b",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 31,
+  "why": "손에 물건, 보이는 사람 VAR_fsit 74%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E3-2b",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 31,
+  "why": "손에 물건, 보이는 사람 VAR_fsit 74%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E4-0",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 32,
+  "why": "",
+  "note": "앉은 채 내 무릎을 내려다봄: 다리를 떨고 손가락으로 무릎을 두드림"
+ },
+ {
+  "cut": "E4-1",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 33,
+  "why": "보이는 사람 friend_c 44%",
+  "note": "컵 근접"
+ },
+ {
+  "cut": "E4-2",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 34,
+  "why": "보이는 사람 friend_c 43%",
+  "note": "테이블 앞쪽"
+ },
+ {
+  "cut": "E4-3",
+  "grade": "A",
+  "sec": 4.0,
+  "group": 35,
+  "why": "보이는 사람 VAR_freach 100%",
+  "note": "옆자리 친구가 내 무릎에 손을 얹음: '왜 이렇게 바빠?'"
+ },
+ {
+  "cut": "E4-1d",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 36,
+  "why": "보이는 사람 friend_c 44%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E4-2d",
+  "grade": "A",
+  "sec": 2.5,
+  "group": 37,
+  "why": "보이는 사람 friend_c 43%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E5-1",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 38,
+  "why": "보이는 사람 friend_minsu 62%",
+  "note": "새 고기를 올린 그릴 → 테이블 위 추가 물건에 꽂힘"
+ },
+ {
+  "cut": "E5-2",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 38,
+  "why": "손에 물건, 보이는 사람 friend_minsu 65%",
+  "note": "테이블의 라면 봉지를 집어 가슴 앞으로 들고 뜯기 시작함 (동작 도중에 "
+ },
+ {
+  "cut": "E5-2c",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 39,
+  "why": "보이는 사람 VAR_fsit 66%",
+  "note": "코펠이 그릴 위에"
+ },
+ {
+  "cut": "E5-1b",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 40,
+  "why": "보이는 사람 friend_minsu 62%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E5-2b",
+  "grade": "B",
+  "sec": 3.0,
+  "group": 41,
+  "why": "손에 물건, 보이는 사람 VAR_fsit 65%",
+  "note": "맥주 버전"
+ },
+ {
+  "cut": "E6-1",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 42,
+  "why": "보이는 사람 VAR_fsit 63%",
+  "note": "접시 → 왼쪽 아래 가방"
+ },
+ {
+  "cut": "E6-2",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 42,
+  "why": "보이는 사람 VAR_fsit 69%",
+  "note": "가방 → 접시"
+ },
+ {
+  "cut": "E6-3",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 42,
+  "why": "보이는 사람 VAR_fsit 75%",
+  "note": "접시 → 테이블 앞 바닥 얼룩 (테이블 다리가 위에 보임)"
+ },
+ {
+  "cut": "E6-1d",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 43,
+  "why": "보이는 사람 VAR_fsit 63%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E6-2d",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 43,
+  "why": "보이는 사람 VAR_fsit 69%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "E6-3d",
+  "grade": "A",
+  "sec": 3.0,
+  "group": 43,
+  "why": "보이는 사람 VAR_fsit 75%",
+  "note": "음료 캔 버전"
+ },
+ {
+  "cut": "C5-1",
+  "grade": "B",
+  "sec": 3.5,
+  "group": 44,
+  "why": "손에 물건, 보이는 사람 friend_minsu 57%",
+  "note": "테이블 → 폰"
+ },
+ {
+  "cut": "T-1b",
+  "grade": "A",
+  "sec": 5.5,
+  "group": 47,
+  "why": "보이는 사람 friend_minsu 100%",
+  "note": "조리대에서 돌아보니 그릴에서 연기가"
+ },
+ {
+  "cut": "T-1c",
+  "grade": "A",
+  "sec": 5.0,
+  "group": 48,
+  "why": "보이는 사람 friend_minsu 100%",
+  "note": "조리대에서 돌아보니 그릴에서 연기가 (스피커 쪽에서)"
+ }
+]

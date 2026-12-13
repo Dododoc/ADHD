@@ -11,7 +11,7 @@ import bpy, bmesh, sys
 from mathutils import Vector
 
 STAFF = {   # 앞치마 색 = 매장 유니폼 (남색), 정육 점원만 흰 위생모
-    "CHR_staff_butcher": {"apron": "#27314A", "cap": "#EEEDE8", "badge": None},
+    "CHR_staff_butcher": {"apron": "#27314A", "cap": "#EEEDE8", "badge": None, "bib_top": 0.80},   # 12/11: 쇼케이스 뒷벽(1.2m)에 가슴판이 다 가려져 흰 옷만 보였음 → 겨드랑이 높이까지
     "CHR_staff_cashier": {"apron": "#27314A", "cap": None, "badge": "#EEEDE8"},
     "CHR_staff_sample": {"apron": "#27314A", "cap": None, "badge": "#EEEDE8"},
 }
@@ -77,7 +77,7 @@ def add_uniform(root_name, spec=None):
         return max(c) if c else 0.15
 
     # 앞치마: 허리 아래는 앞으로 평평하게 내려오는 치마 판, 허리 위는 가슴을 따라가는 턱받이
-    z_lo, z_waist, z_top = 0.30 * H, 0.57 * H, 0.735 * H
+    z_lo, z_waist, z_top = 0.30 * H, 0.57 * H, spec.get("bib_top", 0.735) * H
     hip = half_width(0.52 * H) * 0.92; bib = half_width(0.68 * H) * 0.55
     rows = []; NC = 9; zs = []
     z = z_lo

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -51,6 +51,10 @@ namespace ADHD.Flow
         [Header("생각 모드")]
         [Range(0f, 1f)] [SerializeField] float dimAlpha = 0.3f;   // 12/7: 0.55 → 0.3 (흑백 톤의 대비가 너무 죽지 않게)
         [SerializeField] float dimFadeSeconds = 0.6f;
+
+        [Header("대사 자막")]
+        [Tooltip("12/14 사용자: 1인칭이라 대사는 목소리로 듣고 자막은 뺌. 끄면 자막 상자는 안 보이고, 대사 시각(통화 중으로 바뀌는 때)은 그대로 쓴다")]
+        [SerializeField] bool showSubtitles = false;
 
         [Header("친구 전화 화면")]
         [Tooltip("이 컷이 나오는 동안 그림 속 폰 화면(비어 있음) 위에 통화 화면을 그린다. 수신 화면으로 시작해 그 컷의 대사 자막이 뜰 때 통화 중으로 바뀐다")]
@@ -388,7 +392,7 @@ namespace ADHD.Flow
         }
 
         /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
-        public void SetLines(JObject table) => lines = table;
+        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
 
         void StartLines(string cutId)
         {
@@ -418,6 +422,7 @@ namespace ADHD.Flow
             subWho.text = who ?? ""; subWho.gameObject.SetActive(!string.IsNullOrEmpty(who));
             subText.text = (text ?? "").Replace(" / ", "\n");
             if (callOn && !callTalking) { callTalking = true; callTalkStart = Time.time; }   // 전화 컷: 상대 목소리가 들리면 받은 것
+            if (!showSubtitles) { subtitle.alpha = 0; return; }
             subRoutine = StartCoroutine(ShowSubtitle(seconds));
         }
 

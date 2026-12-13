@@ -1,4 +1,4 @@
-컷 174개: conti 30, gen 65, keep 1, previz 18, render 60
+컷 169개: conti 14, gen 142, keep 1, previz 10, render 2
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C5-1i	conti				영상 없음 → 콘티 그림
@@ -11,22 +11,6 @@ E4-1	conti				영상 없음 → 콘티 그림
 E4-1d	conti				영상 없음 → 콘티 그림
 E4-2	conti				영상 없음 → 콘티 그림
 E4-2d	conti				영상 없음 → 콘티 그림
-K0k-1k	conti				영상 없음 → 콘티 그림
-K1-1a	conti				영상 없음 → 콘티 그림
-K1-1k	conti				영상 없음 → 콘티 그림
-K1-1m	conti				영상 없음 → 콘티 그림
-K1-1n	conti				영상 없음 → 콘티 그림
-K2e-1	conti				영상 없음 → 콘티 그림
-K2f-1m	conti				영상 없음 → 콘티 그림
-K2f-1n	conti				영상 없음 → 콘티 그림
-K2h-1m	conti				영상 없음 → 콘티 그림
-K2h-1n	conti				영상 없음 → 콘티 그림
-K3-1m	conti				영상 없음 → 콘티 그림
-K3-1n	conti				영상 없음 → 콘티 그림
-M3-0sp	conti				영상 없음 → 콘티 그림
-M4-0gp	conti				영상 없음 → 콘티 그림
-M4-0gt	conti				영상 없음 → 콘티 그림
-M4-0p	conti				영상 없음 → 콘티 그림
 M4-1gt	conti				영상 없음 → 콘티 그림
 M4-1t	conti				영상 없음 → 콘티 그림
 O-3	conti				영상 없음 → 콘티 그림
@@ -46,7 +30,7 @@ C4-2	gen	Art/Video/A_1211/gen/C4-2_sd25_v1.mp4	0	96
 C6a-1	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	168	72	
 C6b-1	gen	Art/Video/A_1211/gen/C6b-1_sd25_v1.mp4	0	144	
 C6c-1	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	168	156	
-CA-4r	gen	Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4	0	84	
+CA-4r	gen	Art/Video/A_1211/gen/CA-4r_sd25_v1.mp4	0	84	12/14: _rev는 갈림길 → 폰을 듦(거꾸로)이라 바름 판으로 (폰 내림 → 갈림길)
 CA-5	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	0	96	
 CA-5r	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	96	72	
 CA-6	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	0	96	
@@ -76,10 +60,44 @@ E6-2	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72
 E6-2d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
 E6-3	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	
 E6-3d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+K0a-1	gen	Art/Video/A_1211/gen/K0a-1_turnfix_joined.mp4	0	564	앞 절반 0~167 + 카트 돌리기 4초(처음·끝 고정, 12/14) + 앞 절반 265~288 + 뒤 절반 v2 288, 끝 13프레임 버림
+K0b-1	gen	Art/Video/A_1211/gen/M1-3w+K0b-1_dm25draft_v1_24.mp4	120	348	드리미나 Draft, 구석 AI 표시 흐림 처리 (12/13)
+K0c-1	gen	Art/Video/A_1211/gen/K0c-1_dm25draft_n6_24.mp4	0	192	12/14 시식 뒤 계산대로 가며 전화 (M2-2+K0c-1 단위가 먼저 잡혀 cuts로)
+K0d-1	gen	Art/Video/A_1211/gen/K0d-1_dm25draft_n8_24.mp4	0	348	12/14 고기 쪽 길 전화 받고 계산대로
+K0e-1	gen	Art/Video/A_1211/gen/K0e-1_dm25draft_n12_24.mp4	0	288	12/14 1+1 쪽 길 전화 받고 계산대로
 K0f-1	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	84	192	12/12 받은 영상(손 합성)
+K0g-1	gen	Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4	84	264	12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄
 K0h-1	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	0	192	12/11 받은 영상(손 합성), 예전 렌더 기준
-K1-1	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	12/11 받은 영상(손 합성), 예전 렌더 기준
-K3-1	gen	Art/Video/A_1211/gen/K3-1_sd25b.mp4	0	96	12/11 받은 영상
+K0i-1	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	84	240	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
+K0j-1	gen	Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4	0	468	12/14 장난감 섬에서 전화 받고 계산대로 (캠핑 상자 대신 정육 · 시식대 쪽으로 그려짐)
+K0k-1	gen	Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4	0	132	임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남
+K0k-1k	gen	Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4	216	96	드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감
+K0k-2	gen	Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4	132	204	임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남
+K0l-1	gen	Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4	0	132	임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김
+K0l-2	gen	Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4	132	180	임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김
+K0m-1	gen	Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4	288	180	드리미나 Draft (12/14 2차 묶음)
+K0m-2	gen	Art/Video/A_1211/gen/K0m-2_dm25draft_b3_24.mp4	0	432	드리미나 Draft (12/14 3차), 흠: 8~13초 통로에 남색 티 남자(친구처럼 보임) · 초록 티 여자가 더해짐 → 새 계정에서 7~14초 처음·끝 고정(약 105)으로 고치기
+K1-1	gen	Art/Video/A_1211/gen/K1-1_splice_dress191+k11t62_24.mp4	0	253	12/14 꾸민 계산대: dress v1 0~190 + 이어 뽑은 영상 1~62 (생성이 2프레임 앞서 시작해 1부터)
+K1-1a	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
+K1-1k	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	0	252	드리미나 Draft (12/13)
+K1-1m	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
+K1-1n	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
+K2-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	63	72	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
+K2-1a	gen	Art/Video/A_1211/gen/K2-1a_dm25draft_b1_24.mp4	0	72	드리미나 Draft (12/14 1차 묶음)
+K2-1k	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	252	72	드리미나 Draft (12/13)
+K2-1m	gen	Art/Video/A_1211/gen/K2-1m_dm25draft_b1_24.mp4	0	72	드리미나 Draft (12/14), 흠: 카트 속 라면 묶음이 빨간 그릇 라면으로 바뀜
+K2-1n	gen	Art/Video/A_1211/gen/K2-1n_dm25draft_b1_24.mp4	0	72	드리미나 Draft (12/14 1차 묶음)
+K2a-1	gen	Art/Video/A_1211/gen/K2a-1_dm25draft_n9_24.mp4	0	60	12/14 고기 길 마지막 카트 컷 (앞 2.5초만 씀)
+K2b-1	gen	Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4	444	60	12/14 라면 길 계산대 친구 (팀원 렌더)
+K2d-1	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	444	60	12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음
+K2e-1	gen	Art/Video/A_1211/gen/K2e-1_dm25draft_n9d_24.mp4	0	60	12/14 임시: 첫 장면이 시작 그림보다 멀리서 시작(친구가 덜 가까움) — 이음새 튐
+K2f-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	459	120	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
+K2f-1m	gen	Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4	324	120	12/14 라면 길 계산대 친구 (팀원 렌더)
+K2f-1n	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	324	120	12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음
+K2h-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	135	324	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
+K2h-1m	gen	Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4	0	324	12/14 라면 길 계산대 친구 (팀원 렌더)
+K2h-1n	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	0	324	12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음
+K2k-1	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	324	60	드리미나 Draft (12/13)
 K3-1b	gen	Art/Video/A_1211/gen/K3-1b_sd25_v2.mp4	0	132	
 K3-1c	gen	Art/Video/A_1211/gen/K3-1c_sd25_v1.mp4	0	324	임시로 씀 (나중에 다시 뽑음)
 K3-2	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	0	72	사용자 확인 대기
@@ -87,19 +105,59 @@ K3-2s	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	72	240	사용자 확인 대기
 K3-3	gen	Art/Video/A_1211/gen/K3-3_sd25_v1.mp4	0	409	
 K4-1	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	65	115	앞 2.7초(65프레임) 잘라 씀
 K4-2	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	180	180	앞 2.7초(65프레임) 잘라 씀
+M1-1	gen	Art/Video/A_1211/gen/M1-1_sd25_v1.mp4	0	180	
+M1-1m	gen	Art/Video/A_1211/gen/M1-1m_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
+M1-1mr	gen	Art/Video/A_1211/gen/M1-1mr_dm25draft_n5_24.mp4	0	84	12/14 메모 폰 내림
+M1-2	gen	Art/Video/A_1211/gen/M1-2_sd25_v1.mp4	0	84	
+M1-3	gen	Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4	0	96	
+M1-3b	gen	Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4	96	228	
+M1-3c	gen	Art/Video/A_1211/gen/M1-3c_sd25_v1.mp4	0	96	
+M1-3w	gen	Art/Video/A_1211/gen/M1-3w+K0b-1_dm25draft_v1_24.mp4	0	120	드리미나 Draft, 구석 AI 표시 흐림 처리 (12/13)
+M2-1	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	0	192	12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)
+M2-1b	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	192	108	12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)
+M2-1c	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	300	108	12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)
+M2-1m	gen	Art/Video/A_1211/gen/M2-1m_dm25draft_n1_24.mp4	0	204	임시(12/14): 시식대에 직원이 없음 → 뒤 시식 장면에서 직원이 생김, 냄비 은색. 이음새 깜빡임
+M2-1s	gen	Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4	0	204	12/14 새 계정. 흠: 냄비가 은색(뒤 시식 장면은 검은 냄비) → 이음새 깜빡임
+M2-2	gen	Art/Video/A_1211/gen/M2-2_queuefix_joined.mp4	0	408	12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78)
+M2-2m	gen	Art/Video/A_1211/gen/M2-2m_dm25draft_n6_24.mp4	0	384	12/14 고기 쪽 길 시식 뒤 라면 들고 카트로
+M2-2s	gen	Art/Video/A_1211/gen/M2-2s_dm25draft_n8_24.mp4	0	456	12/14 1+1 쪽 길 시식 뒤 라면 들고 카트로
+M2-3s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	0	228	드리미나 Draft (12/14 2차 묶음)
+M2-4s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	228	156	드리미나 Draft (12/14 2차 묶음)
+M3-0sp	gen	Art/Video/A_1211/gen/M3-0sp_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
 M3-2	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	0	84	12/12 받은 영상(손 합성)
-MA-1	gen	Art/Video/A_1211/gen/MA-1_flash.mp4	0	204	12/11 flash, 다시 뽑을 예정
+M3-2p	gen	Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4	0	84	12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄
+M4-0gp	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	M4-0p와 같은 렌더(폰 화면만 다름)
+M4-0gt	gen	Art/Video/A_1211/gen/M4-0gt_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
+M4-0p	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	12/14 새 계정, 캠핑 선반 앞에서 폰을 듦
+M4-2	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	18	72	허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)
+M4-2p	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	0	84	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
+M4-2t	gen	Art/Video/A_1211/gen/M4-2t_dm25draft_n5_24.mp4	0	84	12/14 장난감 섬 앞 폰 내림 (렌더보다 덜 올려 봄)
+M5-1	gen	Art/Video/A_1211/gen/M5-1_dm25draft_b2_24.mp4	0	336	드리미나 Draft (12/14 2차 묶음)
+M5-2	gen	Art/Video/A_1211/gen/M5-2_dm25draft_b3_24.mp4	107	133	12/14: 처음 4.5초는 1+1 매대 쪽에서 다시 걸어오는 그림이라(시작 그림 무시) 앞 영상 끝과 가장 닮은 107프레임부터(차이 9.8)
+M5-2k	gen	Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4	0	216	드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감
+M5-3	gen	Art/Video/A_1211/gen/M5-3_dm25draft_b3_24.mp4	0	216	드리미나 Draft (12/14 3차)
+M6-1	gen	Art/Video/A_1211/gen/M6-1_dm25draft_b1_24.mp4	0	300	드리미나 Draft (12/14 1차 묶음)
+M6-1w	gen	Art/Video/A_1211/gen/M6-1w_dm25draft_b2_24.mp4	0	240	드리미나 Draft (12/14 2차 묶음)
+M6-2	gen	Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4	0	288	드리미나 Draft (12/14 2차 묶음)
+MA-1	gen	Art/Video/A_1211/gen/MA-1_dm25draft_w1_24.mp4	0	192	12/14 w1: 렌더 걸음 반동(smooth_cam.py) + 시식대 기둥 숨김, 시작 = S1-3 재생 끝 프레임
+MA-2	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	드리미나 Draft (12/14 1차 묶음)
+MA-2r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	96	MA-5r 결과를 같이 씀 (12/14)
+MA-3	gen	Art/Video/A_1211/gen/MA-3_dm25draft_b1_24.mp4	0	132	드리미나 Draft (12/14 1차 묶음)
+MA-5	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	MA-2와 렌더가 같고 폰 화면만 다름 → MA-2 결과를 같이 씀 (12/14), 화면은 Unity
+MA-5r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	84	12/14 새 계정. MA-2r · MA-6r도 같은 영상(렌더가 폰 화면만 다름)
+MA-6	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	MA-2와 렌더가 같고 폰 화면만 다름 → MA-2 결과를 같이 씀 (12/14), 화면은 Unity
+MA-6r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	96	MA-5r 결과를 같이 씀 (12/14)
+MA-8	gen	Art/Video/A_1211/gen/MA-8_dm25draft_n2_24.mp4	0	96	12/14 새 계정 다시: 왼쪽으로 돌아 선반 앞까지 (1차 b1은 덜 돌아 안 씀)
+MA-8w	gen	Art/Video/A_1211/gen/MA-8w_dm25draft_n10_24.mp4	0	240	12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)
 O-4	gen	Art/Video/A_1211/gen/O-4_sd25_v2.mp4	0	96	
 S0-2	gen	Art/Video/A_1211/gen/S0-2_sd25_v4.mp4	0	84	
 S1-1	gen	Art/Video/A_1211/gen/S1-1_sd25_v1.mp4	0	204	12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴
+S1-3	gen	Art/Video/A_1211/gen/S1-3_sd25_v1.mp4	0	72	카메라 거의 멈춤 (생각 고르는 화면)
 T-1	gen	Art/Video/A_1211/gen/T-1_sd25_v2.mp4	0	84	
 T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
 T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
 T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
 S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
-K2b-1	previz	Art/Video/previz/cuts/K2b-1.mp4	0	60	
-K2d-1	previz	Art/Video/previz/cuts/K2d-1.mp4	0	60	
-M1-1m	previz	Art/Video/previz/cuts/M1-1m.mp4	0	84	
 M3-1	previz	Art/Video/previz/cuts/M3-1.mp4	0	72	
 M3-1c	previz	Art/Video/previz/cuts/M3-1c.mp4	0	72	
 M3-1g	previz	Art/Video/previz/cuts/M3-1g.mp4	0	72	
@@ -110,68 +168,5 @@ M4-1	previz	Art/Video/previz/cuts/M4-1.mp4	0	72
 M4-1g	previz	Art/Video/previz/cuts/M4-1g.mp4	0	72	
 M4-1gp	previz	Art/Video/previz/cuts/M4-1gp.mp4	0	60	
 M4-1p	previz	Art/Video/previz/cuts/M4-1p.mp4	0	60	
-M4-2	previz	Art/Video/previz/cuts/M4-2.mp4	0	72	
-MA-2	previz	Art/Video/previz/cuts/MA-2.mp4	0	96	
-MA-2r	previz	Art/Video/previz/cuts/MA-2r.mp4	0	84	
-MA-5	previz	Art/Video/previz/cuts/MA-5.mp4	0	96	
-MA-6	previz	Art/Video/previz/cuts/MA-6.mp4	0	96	
 C1c-2	render	Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4	0	96	새 렌더
-K0a-1	render	Art/Video/A_1211/render/joined/K0a-1.mp4	0	564	
-K0b-1	render	Art/Video/A_1211/units/idle_mart/K0b-1.mp4	0	348	단위 K0b-1 바탕 렌더
-K0c-1	render	Art/Video/A_1211/units/idle_mart/K0c-1.mp4	0	192	단위 K0c-1 바탕 렌더
-K0d-1	render	Art/Video/A_1211/units/idle_mart/K0d-1.mp4	0	348	단위 K0d-1 바탕 렌더
-K0e-1	render	Art/Video/A_1211/units/idle_mart/K0e-1.mp4	0	288	단위 K0e-1 바탕 렌더
-K0g-1	render	Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4	84	264	단위 M3-2p+K0g-1 바탕 렌더
-K0i-1	render	Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4	84	240	단위 M4-2p+K0i-1 바탕 렌더
-K0j-1	render	Art/Video/A_1211/units/idle_mart/K0j-1.mp4	0	468	단위 K0j-1 바탕 렌더
-K0k-1	render	Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4	0	132	단위 K0k-1+K0k-2 바탕 렌더
-K0k-2	render	Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4	132	204	단위 K0k-1+K0k-2 바탕 렌더
-K0k-3	render	Art/Video/A_1211/render/joined/K0k-3.mp4	0	492	
-K0l-1	render	Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4	0	132	단위 K0l-1+K0l-2 바탕 렌더
-K0l-2	render	Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4	132	180	단위 K0l-1+K0l-2 바탕 렌더
-K0m-1	render	Art/Video/A_1211/units/idle_mart/K0m-1.mp4	0	180	단위 K0m-1 바탕 렌더
-K0m-2	render	Art/Video/A_1211/units/idle_mart/K0m-2.mp4	0	432	단위 K0m-2 바탕 렌더
-K2-1	render	Art/Video/A_1211/render/renders/K2-1.mp4	0	72	
-K2-1a	render	Art/Video/A_1211/render/renders/K2-1a.mp4	0	72	
-K2-1k	render	Art/Video/A_1211/render/renders/K2-1k.mp4	0	72	
-K2-1m	render	Art/Video/A_1211/render/renders/K2-1m.mp4	0	72	
-K2-1n	render	Art/Video/A_1211/render/renders/K2-1n.mp4	0	72	
-K2a-1	render	Art/Video/A_1211/render/renders/K2a-1.mp4	0	60	
-K2f-1	render	Art/Video/A_1211/units/idle_mart/K2f-1.mp4	0	120	단위 K2f-1 바탕 렌더
-K2h-1	render	Art/Video/A_1211/units/idle_mart/K2h-1.mp4	0	324	단위 K2h-1 바탕 렌더
-K2k-1	render	Art/Video/A_1211/render/renders/K2k-1.mp4	0	60	
-K3-1a	render	Art/Video/A_1211/render/renders/K3-1a.mp4	0	96	
-K3-1k	render	Art/Video/A_1211/render/renders/K3-1k.mp4	0	96	
-M1-1	render	Art/Video/A_1211/render/fix1212/mart_rest/M1-1.mp4	0	180	새 렌더
-M1-1mr	render	Art/Video/A_1211/units/idle_mart/M1-1mr.mp4	0	84	단위 M1-1mr 바탕 렌더
-M1-2	render	Art/Video/A_1211/render/fix1212/mart_rest/M1-2.mp4	0	84	새 렌더
-M1-3	render	Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4	0	96	단위 M1-3+M1-3b 바탕 렌더
-M1-3b	render	Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4	96	228	단위 M1-3+M1-3b 바탕 렌더
-M1-3c	render	Art/Video/A_1211/units/idle_mart/M1-3c.mp4	0	96	단위 M1-3c 바탕 렌더
-M1-3w	render	Art/Video/A_1211/render/renders/M1-3w.mp4	0	120	
-M2-1	render	Art/Video/A_1211/render/renders/M2-1.mp4	0	192	
-M2-1b	render	Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4	0	108	단위 M2-1b+M2-1c 바탕 렌더
-M2-1c	render	Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4	108	108	단위 M2-1b+M2-1c 바탕 렌더
-M2-1m	render	Art/Video/A_1211/units/idle_mart/M2-1m.mp4	0	204	단위 M2-1m 바탕 렌더
-M2-1s	render	Art/Video/A_1211/units/idle_mart/M2-1s.mp4	0	204	단위 M2-1s 바탕 렌더
-M2-2	render	Art/Video/A_1211/units/idle_mart/M2-2.mp4	0	408	단위 M2-2 바탕 렌더
-M2-2m	render	Art/Video/A_1211/units/idle_mart/M2-2m.mp4	0	384	단위 M2-2m 바탕 렌더
-M2-2s	render	Art/Video/A_1211/units/idle_mart/M2-2s.mp4	0	456	단위 M2-2s 바탕 렌더
-M2-3s	render	Art/Video/A_1211/units/idle_mart/M2-3s.mp4	0	228	단위 M2-3s 바탕 렌더
-M2-4s	render	Art/Video/A_1211/units/idle_mart/M2-4s.mp4	0	156	단위 M2-4s 바탕 렌더
-M3-2p	render	Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4	0	84	단위 M3-2p+K0g-1 바탕 렌더
-M4-2p	render	Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4	0	84	단위 M4-2p+K0i-1 바탕 렌더
-M4-2t	render	Art/Video/A_1211/units/idle_mart/M4-2t.mp4	0	84	단위 M4-2t 바탕 렌더
-M5-1	render	Art/Video/A_1211/units/idle_mart/M5-1.mp4	0	336	단위 M5-1 바탕 렌더
-M5-2	render	Art/Video/A_1211/units/idle_mart/M5-2.mp4	0	228	단위 M5-2 바탕 렌더
-M5-2k	render	Art/Video/A_1211/render/renders/M5-2k.mp4	0	216	
-M5-3	render	Art/Video/A_1211/units/idle_mart/M5-3.mp4	0	216	단위 M5-3 바탕 렌더
-M6-1	render	Art/Video/A_1211/units/idle_mart/M6-1.mp4	0	300	단위 M6-1 바탕 렌더
-M6-1w	render	Art/Video/A_1211/units/idle_mart/M6-1w.mp4	0	240	단위 M6-1w 바탕 렌더
-M6-2	render	Art/Video/A_1211/units/idle_mart/M6-2.mp4	0	288	단위 M6-2 바탕 렌더
-MA-3	render	Art/Video/A_1211/render/renders/MA-3.mp4	0	132	
-MA-5r	render	Art/Video/A_1211/units/idle_mart/MA-5r.mp4	0	84	단위 MA-5r 바탕 렌더
-MA-6r	render	Art/Video/A_1211/units/idle_mart/MA-6r.mp4	0	84	단위 MA-6r 바탕 렌더
-MA-8	render	Art/Video/A_1211/units/idle_mart/MA-8.mp4	0	96	단위 MA-8 바탕 렌더
-MA-8w	render	Art/Video/A_1211/units/idle_mart/MA-8w.mp4	0	240	단위 MA-8w 바탕 렌더
-S1-3	render	Art/Video/A_1211/render/fix1212/mart_rest/S1-3.mp4	0	72	새 렌더
+K0k-3	render	Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4	0	492	새 렌더

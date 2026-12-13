@@ -24,13 +24,20 @@ BACK = 0.02             # 몸을 눈 자리보다 이만큼 뒤로 (머리는 �
 BLEND_S = 0.35          # 손이 옮겨 가는 시간
 EYE_Z = 1.6             # 서 있을 때 카메라 높이 = 사람 눈 높이
 LEAN_MAX = 0.30         # 카트 손잡이에 손이 안 닿으면 상체를 앞으로 기울임 (몸 기준 앞으로 최대 m)
+LEAN_TONGS = 0.40       # 집게를 쥔 손이 안 닿을 때 상체를 내미는 최대 (m). 그릴이 앉은 자리에서 1.15m 앞이라 카트보다 더 숙임 (12/13)
 REACH = 0.62            # 어깨에서 손목까지 닿는 최대 거리 (m)
 HANDLE_LOCAL = [(-0.20, -0.174, 1.083), (0.20, -0.174, 1.083)]   # 카트 원점 기준 손잡이 쥐는 곳 (왼손, 오른손). 12/9 잼: 프리비즈 철망 카트의 빨간 손잡이 PROP_cart_handle = x ±0.364, y -0.204~-0.144, z 1.058~1.108
 # (예전 값 (-0.06, -0.02, 1.0) · (0.30, -0.02, 1.0)은 바구니 테두리라 손이 바구니 안 고기 위에 놓였음)
 ARM_PAT = re.compile(r"^(clavicle|shoulder01|upperarm0[12]|lowerarm0[12]|wrist|metacarpal\d|finger\d-\d|thumb\d?-?\d?)\.(L|R)$")
 CURL = {"finger2-1": 10, "finger2-2": 16, "finger2-3": 10, "finger3-1": 12, "finger3-2": 18, "finger3-3": 10,
         "finger4-1": 14, "finger4-2": 20, "finger4-3": 10, "finger5-1": 16, "finger5-2": 22, "finger5-3": 12}   # 살짝 굽힘 (12/9 시험: 많이 굽히면 손끝이 폰 앞으로 넘어옴)
-CURL_K = {"phone": 2.5, "item": 1.0, "grip": 2.4, "cart": 2.4, "rest": 1.0}   # 하는 일별 굽힘 배수. 손잡이 · 작은 물건 = 감싸 쥠. 폰 = 반대쪽 옆면을 감쌈 (12/10, 예전 0.0 = 편 손가락)
+PHONE_OUT = float(os.environ.get("FP_PHONE_OUT", "0.01"))    # 폰 쥔 손목을 폰 옆면 밖으로 (m). 12/10 시험 D: 0 · 0.03 · 2.5는 손가락이 폰을 뚫음
+PHONE_BACK = float(os.environ.get("FP_PHONE_BACK", "0.05"))  # 폰 쥔 손목을 폰 뒤로 (m)
+PHONE_DROP = float(os.environ.get("FP_PHONE_DROP", "0.8"))   # 손목을 폰 밑에서 얼마나 내릴지 (폰 높이 배수)
+PHONE_UP = float(os.environ.get("FP_PHONE_UP", "0.8"))   # 손가락 방향의 위쪽 성분 (12/11 시험: 0.5 · 0.3은 엄지가 화면 위에 떠 보이고 검지가 옆으로 막대처럼 나옴 → 0.8 유지)
+PHONE_INDEX = float(os.environ.get("FP_PHONE_INDEX", "0.4"))   # 폰 쥘 때 검지만 덜 굽힘 (12/10 재기: 검지 끝이 폰 앞면 왼쪽 위로 넘어와 화면 위에 떠 보였음)
+CURL_K = {"phone": float(os.environ.get("FP_PHONE_CURL", "2.1")), "item": 1.0, "grip": 2.4, "cart": 2.4, "rest": 1.0,
+          "cup": float(os.environ.get("FP_CUP_CURL", "3.6"))}   # 12/11 컵 · 캔: 2.4배로는 손가락이 컵 앞을 못 감고 검지가 앞으로 뻗어 가리키는 손처럼 보였음 (M2-1b · c)   # 하는 일별 굽힘 배수. 손잡이 · 작은 물건 = 감싸 쥠. 폰 = 반대쪽 옆면을 감쌈 (12/10, 예전 0.0 = 편 손가락)
 SLEEVE_CUT = 0.6        # 소매 마스크 기준: 겨드랑이 쪽 섞인 무게의 천이 톱니 자락으로 남던 것 (0.35 → 0.6, 12/9)
 
 
@@ -123,6 +130,20 @@ def _hidden(o, frames):
     return [bool(fc.evaluate(f) > 0.5) if fc else o.hide_render for f in frames]
 
 
+def _bbox_basis(r):
+    """숨긴 물체는 matrix_world가 갱신되지 않아 _bbox_local이 틀림 (12/12 장바구니: 손이 바구니 25cm 아래) → 부모 기준 행렬로 직접 계산. 메시만 (곡선 손잡이는 bound_box가 이상함)"""
+    pts = []
+    def walk(o, m):
+        for c in o.children:
+            mc = m @ c.matrix_parent_inverse @ c.matrix_basis
+            if c.type == "MESH": pts.extend(mc @ Vector(b) for b in c.bound_box)
+            walk(c, mc)
+    walk(r, Matrix.Identity(4))
+    if not pts: return Vector(), Vector(), Vector()
+    mn = Vector([min(p[i] for p in pts) for i in range(3)]); mx = Vector([max(p[i] for p in pts) for i in range(3)])
+    return (mn + mx) / 2, mn, mx
+
+
 def _bbox_local(r):
     pts = []
     inv = r.matrix_world.inverted()
@@ -165,6 +186,13 @@ def plan(frames, cuts):
         if all(hid): continue
         H[r.name] = {"hid": hid, "loc": _series(r, "location", 3, frames), "q": _series(r, "rotation_quaternion", 4, frames),
                      "sc": _series(r, "scale", 3, frames), "box": _bbox_local(r), "phone": r.name.startswith("HELD_phone")}
+    # 12/12: 두 손으로 밑을 받쳐 드는 물건 (장바구니 등). 프리비즈 빌더가 prop_path의 "hands" 구간을 프레임 목록으로 적어 둠
+    TWO = {}
+    for nm, frs in json.loads(s.get("fp_two_hand", "{}") or "{}").items():
+        o = bpy.data.objects.get(nm)
+        if o:
+            TWO[nm] = {"f": set(frs), "loc": _series(o, "location", 3, frames), "e": _series(o, "rotation_euler", 3, frames),
+                       "sc": _series(o, "scale", 3, frames), "box": _bbox_basis(o)}
     out = []
     for k, f in enumerate(frames):
         cl = Vector(C_loc[k]); cq = Quaternion(C_q[k]); cm = cq.to_matrix()
@@ -202,20 +230,34 @@ def plan(frames, cuts):
             size = max((c - wc).length for c in corners) * 2
             if h["phone"]:   # 폰 (12/10 다시): 손바닥이 폰 뒷면에 닿고, 손목은 폰 아래 바깥 모서리, 손가락은 위 · 안쪽으로 비스듬히 가서 반대쪽 옆면을 감쌈
                 # 12/9 판(편 손가락이 폰 뒤로 곧게)은 손가락 두 개가 막대처럼 위로 삐져나와 영상 모델이 그대로 그렸음 (S0-2)
-                p = wc - up * (drop * 0.8) + rt * (sx * half_w) + fwd * 0.03
-                rot = _rot(up * 0.8 - rt * (sx * 0.6), -fwd, side)
+                p = wc - up * (drop * PHONE_DROP) + rt * (sx * (half_w + PHONE_OUT)) + fwd * PHONE_BACK
+                rot = _rot(up * PHONE_UP - rt * (sx * 0.6), -fwd, side)
             elif nm.startswith("HELD_tongs"):   # 집게 (12/10): 손잡이를 주먹으로 쥠. 손가락이 집게 방향, 손바닥이 아래에서 받쳐 감아 쥠 (예전: 편 손바닥 위에 놓임)
                 m3 = mw.to_3x3(); ax = (m3 @ Vector((0, 1, 0))).normalized(); nz = (m3 @ Vector((0, 0, 1))).normalized()
                 if nz.z < 0: nz = -nz
-                p = mw @ Vector((0, -0.05, 0)) - nz * 0.035
-                rot = _rot(ax, nz, side)
+                # 12/13: 위에서 덮어 쥠 (손등이 위, 손가락이 손잡이를 아래로 감음). 예전(손바닥이 아래에서 받침)은 1인칭에서 펼친 손바닥 위에 집게를 올려 둔 것처럼 보였음
+                p = mw @ Vector((0, -0.05, 0)) + nz * 0.03
+                rot = _rot(ax, -nz, side)
+                # 12/13: 손이 안 닿으면 상체를 앞으로 기울임 (C0-1: 집게는 그릴 위에 있는데 손은 30cm 못 미쳐 떠 있었음)
+                lean = max(lean, min(LEAN_TONGS, max(0.0, (p - bm @ SH[side]).length - 0.95 * REACH)))
             elif size < 0.2:  # 작은 물건 (캔 · 시식 컵): 옆에서 감싸 쥠. 손바닥이 물건 옆면, 손가락은 앞으로 감음 (12/10: 손바닥 위에 세워 둔 것처럼 보였음)
                 p = wc + rt * (sx * (half_w + 0.02)) - up * 0.02 - fwd * 0.05
                 rot = _rot(fwd * 0.8 + up * 0.3, -rt * sx, side)
             else:            # 받쳐 듦: 손바닥이 위, 손가락은 앞으로, 손목은 물건 밑면에서 몸 쪽
                 p = wc - up * (drop + 0.025) - fwd * 0.05
                 rot = _rot(fwd, up, side)
-            tg[side] = (("grip:" if ((size < 0.2 and not h["phone"]) or nm.startswith("HELD_tongs")) else "item:") + nm, p, rot)
+            kind = "cup:" if (size < 0.16 and not h["phone"] and not nm.startswith("HELD_tongs")) else \
+                   "grip:" if ((size < 0.2 and not h["phone"]) or nm.startswith("HELD_tongs")) else "item:"
+            tg[side] = (kind + nm, p, rot)
+        for nm, h in TWO.items():   # 두 손 받침: 손바닥이 위, 손가락은 앞으로. 밑면의 왼쪽 · 오른쪽 끝 안쪽을 받침
+            if f not in h["f"]: continue
+            mw = Matrix.LocRotScale(Vector(h["loc"][k]), Euler(h["e"][k]).to_quaternion(), Vector(h["sc"][k]))
+            ctr, mn, mx = h["box"]
+            corners = [mw @ Vector((x, y, z)) for x in (mn.x, mx.x) for y in (mn.y, mx.y) for z in (mn.z, mx.z)]
+            wc = mw @ ctr; low = min((c - cl).dot(up) for c in corners); half = max(abs((c - wc).dot(rt)) for c in corners)
+            base = wc + up * (low - (wc - cl).dot(up) - 0.03) - fwd * 0.04
+            for side, sx in (("L", -1), ("R", 1)):
+                tg[side] = ("item:" + nm, base + rt * (sx * half * 0.62), _rot(fwd - rt * (sx * 0.25), up, side))
         # 카트 손잡이
         if cart and not K_hid[k]:
             km = Matrix.Translation(Vector(K_loc[k])) @ Matrix.Rotation(K_rz[k], 4, "Z")
@@ -233,7 +275,8 @@ def plan(frames, cuts):
         for side in ("L", "R"):
             if side in tg: continue
             sx = -1 if side == "L" else 1
-            loc = Vector((sx * 0.17, 0.30, -0.62)) if sitting else Vector((sx * 0.24, -0.02, -0.80))
+            # 12/12: 앉으면 손바닥을 허벅지 위에 얹음 (예전 (±0.17, 0.30, -0.62)은 허벅지 옆 아래에 묻혀 손가락 끝만 삐죽 보였음: E4-0 · K3-2)
+            loc = Vector((sx * 0.10, 0.28, -0.49)) if sitting else Vector((sx * 0.24, -0.02, -0.80))
             dn = Vector((0, 0.3, -1)).normalized() if not sitting else Vector((0, 1, -0.2)).normalized()
             tg[side] = ("rest", bm @ loc, _rot(bm.to_3x3() @ dn, bm.to_3x3() @ (Vector((-sx, 0, 0)) if not sitting else Vector((0, 0, -1))), side))
         out.append({"body_loc": tuple(cl), "yaw": yaw, "tg": tg, "lean": lean, "hfwd": hfwd})
@@ -281,6 +324,12 @@ def smooth(plan_, frames, cut_starts):
             want = CURL_K["phone"] if "HELD_phone" in mode else CURL_K.get(mode.split(":")[0], 1.0)
             c = want if (c is None or f in cut_starts) else c + max(-1.0 / n * 2.4, min(1.0 / n * 2.4, want - c))
             plan_[k].setdefault("curl", {})[side] = c
+    for side in ("L", "R"):   # 폰을 쥔 정도 0..1 (검지 굽힘을 줄이는 데 씀)
+        w = None
+        for k, f in enumerate(frames):
+            want = 1.0 if "HELD_phone" in plan_[k]["tg"][side][0] else 0.0
+            w = want if (w is None or f in cut_starts) else w + max(-1.0 / n, min(1.0 / n, want - w))
+            plan_[k].setdefault("pw", {})[side] = w
     return plan_
 
 
@@ -310,7 +359,8 @@ def key_all(rig, bodyE, plan_, frames):
         for j in range(4): fset(t, "rotation_quaternion", j, [q[j] for q in qs])
         for bn, a in CURL.items():
             if rig.pose.bones.get(f"{bn}.{side}"):
-                fset(rig, f'pose.bones["{bn}.{side}"].rotation_euler', 0, [math.radians(a) * p["curl"][side] for p in plan_])
+                idx = bn.startswith("finger2")
+                fset(rig, f'pose.bones["{bn}.{side}"].rotation_euler', 0, [math.radians(a) * p["curl"][side] * ((1 - (1 - PHONE_INDEX) * p["pw"][side]) if idx else 1.0) for p in plan_])
 
 
 def add_fp_arms(night=None, only_frames=None):
