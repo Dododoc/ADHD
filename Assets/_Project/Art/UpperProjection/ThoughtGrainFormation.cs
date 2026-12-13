@@ -8,6 +8,14 @@ internal enum ThoughtPlate { Meat, Memo, Sale, Phone, Bricks, Tent, Beer, Family
 internal sealed class ThoughtGrainFormation : IDisposable
 {
     internal const int Width = 1920, Height = 1080;
+    internal const float WallFlightSeconds = 15f;
+    // Both chapters use the same flight clock. The first moving cut overlaps
+    // the particle stream as its core crosses into the lower picture.
+    // Keep the cut on its original cue. Let the last flakes drift over the new shot.
+    internal const float DropSeconds = 4.6f;
+    internal const float FilmDelay = 2.04f;
+    internal const float FilmContact = FilmDelay / DropSeconds;
+    internal const float FilmAt = WallFlightSeconds + FilmDelay;
     // The authored coordinates (including all animation and pointer forces)
     // remain in the original 1920-wide picture. Only the viewing window widens.
     int surfaceWidth;
@@ -72,8 +80,10 @@ internal sealed class ThoughtGrainFormation : IDisposable
         sources.SetData(glyph);
         material = new Material(shader) { hideFlags = HideFlags.DontSave };
         material.SetFloat("_SheetScale",Width/(float)surfaceWidth);
+        material.SetFloat("_WallFlightSeconds", WallFlightSeconds);
+        material.SetFloat("_DropSeconds", DropSeconds);
         // Beer has an animated 2D rig rather than a GRN3 depth channel. Let the
-        // exhibition shader place it in depth without changing its hold duration.
+        // exhibition shader place it in depth for the full spatial hold.
         layeredStill = surfaceWidth > Width && !composition && plate == ThoughtPlate.Beer;
         if (layeredStill)
         {
@@ -142,6 +152,9 @@ internal sealed class ThoughtGrainFormation : IDisposable
             material.SetInt("_ThoughtSplintersPerGrain",splinters);
             count += trailCount + ((baseGrains + splinterSpacing - 1) / splinterSpacing) * splinters;
         }
+        // This last group is procedural, outside the packed image and its trails.
+        material.SetInt("_HorizonStart", count);
+        if (surfaceWidth > Width && (spatial || layeredStill)) count += 8400;
         SetSurface(false);
     }
 
@@ -188,7 +201,14 @@ internal sealed class ThoughtGrainFormation : IDisposable
         Graphics.ExecuteCommandBuffer(commands);
     }
 
-    internal bool UsesSpatialFlight => spatial;
+    internal void RenderDescent(float progress, float dt)
+    {
+        float elapsed = Mathf.Clamp01(progress) * DropSeconds;
+        float coast = .44f * (1f - Mathf.Exp(-elapsed/.44f));
+        Render(WallFlightSeconds + elapsed, dt, Vector2.zero, false, progress, WallFlightSeconds + coast);
+    }
+
+    internal bool UsesSpatialFlight => spatial || layeredStill;
 
     public void Dispose()
     {
@@ -244,8 +264,11 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
         Vector2 uv = new(.5f + point.x / ThoughtGrainFormation.Width, .5f + point.y / ThoughtGrainFormation.Height);
         view.color = new Color(1,1,1,falling ? 1 : 1-release);
         if (edge) edge.strength = falling ? 1-Mathf.SmoothStep(0,1,Mathf.Clamp01(release*3)) : 1;
-        // Ease the dolly out as gravity takes over, rather than holding an
-        // identical frame for the staggered delay before each grain falls.
+        if (falling && formation.Surface.width > ThoughtGrainFormation.Width && formation.UsesSpatialFlight)
+        {
+            formation.RenderDescent(release,dt);
+            return;
+        }
         if (!falling) lastFlightAge = age;
         float coast = falling && formation.Surface.width > ThoughtGrainFormation.Width
             ? .72f * (1 - Mathf.Exp(-Mathf.Max(0,age-lastFlightAge)/.72f)) : 0f;

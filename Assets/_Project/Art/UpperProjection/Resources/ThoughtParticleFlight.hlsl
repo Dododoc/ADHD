@@ -1,6 +1,8 @@
 // Reconstruct positions at an arbitrary sample time, including earlier trail samples.
 float4 _ThoughtFlight, _ThoughtFlightAnchor, _ThoughtRelease;
 float _ThoughtLifetime, _ThoughtFlightAge, _ThoughtBurst;
+float _WallFlightSeconds;
+int _HorizonStart;
 int _ThoughtTrailSpacing, _ThoughtTrailSamples, _ThoughtTrailCount;
 int _ThoughtSplinterSpacing, _ThoughtSplintersPerGrain;
 
@@ -26,32 +28,76 @@ float releasedTravel(float depth,float edge,float seed,float travel)
     return max(0,travel-max(depth-start,flightTravel(gate)));
 }
 
-// The full exhibition wall has a much longer handoff than the original sheet.
-// Advance along the optical axis *before* the grains come loose. Integrating
-// a fractional depth velocity keeps distant scenery moving and avoids a
-// camera-plane cut through near props as their individual gestures finish.
-float wallCameraRun(float depth, float travel, float loose)
+// Project fixed world points from a camera travelling in +Z. Remap the
+// authored depths to a corridor long enough to clear the foreground first.
+float wallCameraRun(float depth, float travel)
 {
-    float away = max(0,travel-3.25);
-    float brake = away-1.6*(1-exp(-away/1.6));
-    float logDepth = (.023+.40/(depth+6))*travel + .043*brake;
-    float approach = depth*(1-exp(-logDepth));
-    // Blend in the grain's forward momentum, never switch coordinate systems.
-    return approach + loose - .72*(1-exp(-loose/.72));
+    float forward=travel+2.15*smoothstep(9.3,17.4,travel);
+    return depth*forward/(7.8+.35*depth+3.6*smoothstep(30,37,depth));
 }
 
-float wallRelease(float depth, float edge, float seed, float travel)
+// Successive exposures for the new reliefs, including the older foam rig.
+float passingRelief(float rest,float time,float seed,float travel,inout float light)
 {
-    float layer = saturate((depth-8)/34);
-    float deadline = 6.0+7.75*layer+1.48*smoothstep(.58,1,layer)+1.36*seed+.57*(1-edge);
+    float layer=saturate((rest*48-17)/27);
+    light*=smoothstep(1.9+layer*6.8,4.2+layer*6.8,time);
+    float last=smoothstep(35,37,rest*48);
+    float release=lerp(6.95+layer*5.05,12.32+.52*layer,last);
+    return max(0,travel-flightTravel(release+seed*1.12));
+}
+
+float wallRelease(float depth,float edge,float seed,float travel)
+{
+    float layer=saturate((depth-8)/36);
+    float deadline=5.82+6.25*layer+1.7*seed+.52*(1-edge);
     return max(releasedTravel(depth,edge,seed,travel),travel-flightTravel(deadline));
 }
 
-float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,bool wall,
+// Windblown grains behind the silhouettes. They pass the viewer at different
+// depths, retaining their individual XY positions when gravity takes over.
+float2 horizonGrain(float3 seed, float clock, out float brightness)
+{
+    float angle=seed.x*6.283185;
+    float radius=sqrt(-log(max(.0001,1-seed.y)));
+    float z=18.5+16*seed.z;
+    float travel=flightTravel(clock);
+    float relative=max(.02,1-travel/z);
+    float2 ray=radius*float2(cos(angle)*.275,sin(angle)*.14);
+    ray.y+=.066*sin(ray.x*10+seed.z*6+.14*clock)+.058*cos(10*seed.z);
+    ray.x+=.04*sin(seed.z*11+.22*clock);
+    brightness=(.24+.38*seed.y+.22*seed.z)*smoothstep(.055,.25,relative)
+               *(.20+.80*smoothstep(6.5,14,clock));
+    if (_Moment.z<.5) brightness*=1-smoothstep(_WallFlightSeconds,_WallFlightSeconds+.65,clock);
+    return _ThoughtFlightAnchor.xy+ray/(aspect*relative);
+}
+
+float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,bool wall,float carry,
                 out float age,out float visible)
 {
     float speed=max(.25,1.38*_ThoughtFlight.x);
     age=released/speed;
+    if(wall)
+    {
+        float2 axis = (_ThoughtFlightAnchor.xy-.5)*aspect/1.96;
+        float2 ray = (home-_ThoughtFlightAnchor.xy)*aspect/1.96;
+        float remaining=depth-travel;
+        float loose=age*age/(age+.32);
+        float run=loose*lerp(.84,1.16,seed.y)*(_ThoughtRelease.x/.48);
+        // Release adds a small lateral drift, never a retreat down the ray.
+        float z=max(.03*depth,remaining-.025*depth*run*seed.z);
+        float2 xy=ray*depth;
+        float turn=.022*sin(.72*travel)+.034*run;
+        float s,c;
+        sincos(turn,s,c);
+        xy=float2(c*xy.x-s*xy.y,s*xy.x+c*xy.y);
+        float2 d=float2(cos(6.283*seed.x),sin(6.283*seed.x));
+        float flutter=loose/(loose+.44);
+        xy+=flutter*_ThoughtBurst*lerp(.14,.71,seed.z)*d;
+        xy+=float2(-d.y,d.x)*sin(1.7*run+6.28*seed.z)*flutter*.23*_ThoughtFlight.z;
+        float life=_ThoughtLifetime*lerp(.9,1.34,seed.z);
+        visible=(1-(1-carry)*smoothstep(life*(1-_ThoughtRelease.z),life,age))*smoothstep(.065,.28,z/depth);
+        return float3(axis*z+xy,z);
+    }
     // Continuous at release: decelerate into a separate, slower forward drift.
     float ratio=_ThoughtRelease.x*lerp(.88,1.12,seed.y);
     float slip=(1-ratio)*(released-.32*(1-exp(-released/.32)));
@@ -63,8 +109,8 @@ float3 flyGrain(float2 home,float depth,float3 seed,float travel,float released,
     sincos(angle,s,c);
     xy=float2(c*xy.x-s*xy.y,s*xy.x+c*xy.y);
     float2 sway=float2(.25*sin(.29*advected)-.016*advected,.12*sin(.435*advected));
-    xy-=(wall ? 1.0 : .70)*advected*(_ThoughtFlightAnchor.xy-.5)*aspect/1.96;
-    xy+=path*sway*(wall ? .36 : 1.0);
+    xy-=.70*advected*(_ThoughtFlightAnchor.xy-.5)*aspect/1.96;
+    xy+=path*sway;
     float2 tangent=float2(cos(6.283*seed.x),sin(6.283*seed.x));
     float2 side=float2(-tangent.y,tangent.x);
     float spread=(1-exp(-.92*age))*_ThoughtBurst;

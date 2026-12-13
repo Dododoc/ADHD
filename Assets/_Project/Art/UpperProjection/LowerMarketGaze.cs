@@ -45,8 +45,12 @@ namespace ADHD.Flow
                 var area = UiKit.Rect("상단에서 내려오는 입자", frame, Vector2.zero, Vector2.one);
                 fallingInk = area.gameObject.AddComponent<RawImage>();
                 fallingInk.raycastTarget = false;
-                fallingInk.uvRect = new Rect(0,0,1,.5f);
             }
+            // The lower 1920 pixels occupy the centre of a 2496-wide wall.
+            // Crop the shared render target instead of squeezing it at the seam.
+            float width = Mathf.Min(1f, ADHD.Output.ExhibitionOutput.FilmWidth/(float)ink.width);
+            fallingInk.uvRect = new Rect(.5f-.5f*width,0,width,.5f);
+            fallingInk.transform.SetAsLastSibling();
             fallingInk.texture = ink;
             fallingInk.enabled = true;
         }

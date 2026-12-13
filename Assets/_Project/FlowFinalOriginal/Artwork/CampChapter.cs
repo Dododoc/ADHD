@@ -35,7 +35,6 @@ internal sealed partial class CampChapter : MonoBehaviour
     internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
     private const float DecisionSeconds = 60f;
     private const float InterruptAt = 14f;
-    private const int PassingEm = 43;
     private const float GatherSeconds = ThoughtFringe.OverlapSeconds;
     // Each initial thought and each peripheral phrase gets its own ignition.
     private static readonly int PhraseCount = CampThoughts.Main.Length + CampThoughts.Ambient.Length + 1;
@@ -44,7 +43,12 @@ internal sealed partial class CampChapter : MonoBehaviour
     private float paperScale;
     private readonly ThoughtFringe.Preview preview = new();
     private float GatheringAge(float now) => (now-phaseStarted)/(PictureAt+GatherSeconds);
-    private const float ShapeSeconds = 6.35f;
+    internal bool WaitForFullFlight { get; set; }
+    internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
+    private bool fallingToFilm;
+    private bool HasWallFlight => WaitForFullFlight && colourFormation != null && colourFormation.UsesSpatialFlight;
+    private float ShapeSeconds => HasWallFlight
+        ? (FilmScreen ? ThoughtGrainFormation.FilmAt : ThoughtGrainFormation.WallFlightSeconds) : 6.35f;
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
 
     private readonly float[] thoughtTime = new float[CampThoughts.Main.Length];
@@ -59,7 +63,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     internal int NavigationMain => mainIndex;
     internal int NavigationTail => selectedTail;
     internal bool NavigationResultReady => phase == Phase.Result;
-    internal float ResultFormationAge => phase == Phase.Result ? PlaybackTime - formationStarted : 0f;
+    internal float ResultFormationAge => phase == Phase.Result || phase == Phase.Forming
+        ? PlaybackTime - formationStarted : 0f;
     private float began, phaseStarted, selectionStarted, focusAge, formationStarted;
     private int mainIndex = -1, selectedTail = -1, focus = -1, interruption;
     private float focusSince, lastSeen;
@@ -157,7 +162,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         BuildCampAssociations();
         campWeave = new ThoughtWeave(campAssociations,lettering,true);
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
-        dots.Get(CampThoughts.Interruptions[interruption],PassingEm,1000);
+        dots.Get(PassingThoughts.CampCaption(interruption),42,466);
         tailMaterial = ThoughtFringe.CreateMaterial();
         formationShader = Resources.Load<Shader>("CampFormation");
         Shader environment = Resources.Load<Shader>("CampDusk");
@@ -200,7 +205,7 @@ internal sealed partial class CampChapter : MonoBehaviour
                 phaseStarted = now - SurveyFlightPath.VistaTime - DisperseSeconds - .002f;
                 break;
             case Phase.Interrupted:
-                phaseStarted = now - 2.202f;
+                phaseStarted = now - PassingThoughts.CampDuration - .002f;
                 break;
             case Phase.Gathering:
                 formationStarted = now - GatherSeconds - .002f;
@@ -218,6 +223,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     internal bool RewindToPreviousBeat()
     {
         if (beatIndex <= 0) return false;
+        EndDescent();
         var previous = beats[--beatIndex];
         preview.Clear();
         float now = PlaybackTime;
@@ -292,6 +298,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         bool sculpture = (phase == Phase.Forming || phase == Phase.Result) && now - formationStarted > 2;
         gazeFlow.Update(CampUV(cursor),inside,Time.unscaledDeltaTime,sculpture);
         if (upperScene != null) gazeFlow.Bind(upperScene);
+        if (HasWallFlight && FilmScreen && (phase == Phase.Forming || phase == Phase.Result))
+            UpdateDescent(now - formationStarted);
         if (phase == Phase.Looking)
             MoveCampThoughts(now);
         switch (phase)
@@ -318,7 +326,7 @@ internal sealed partial class CampChapter : MonoBehaviour
                     preview.Start(focus,MakeFringe(focus,now),now);
                 break;
             case Phase.Interrupted:
-                if (age >= 2.2f)
+                if (age >= PassingThoughts.CampDuration)
                 {
                     mainIndex = -1;
                     RequireNewFocus();
@@ -535,6 +543,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void ChangePhase(Phase next, float now, bool remember = true)
     {
+        if(next==Phase.Interrupted) ArrangeInterruption(now);
         phase = next;
         phaseStarted = now;
         focus = -1;
@@ -542,8 +551,35 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (remember) RememberBeat();
     }
 
+    private void UpdateDescent(float age)
+    {
+        float progress = (age - ThoughtGrainFormation.WallFlightSeconds)/ThoughtGrainFormation.DropSeconds;
+        if (progress < 0f) return;
+        if (progress >= 1f)
+        {
+            EndDescent();
+            return;
+        }
+        if (!fallingToFilm)
+        {
+            colourFormation.SetSurface(true);
+            FilmScreen.ShowFallingInk(colourFormation.Surface);
+            fallingToFilm = true;
+        }
+        // Render once before either display draws, so the two halves share a frame.
+        colourFormation.RenderDescent(progress,Time.unscaledDeltaTime);
+    }
+
+    private void EndDescent()
+    {
+        if (!fallingToFilm) return;
+        if (FilmScreen) FilmScreen.ShowFallingInk(null);
+        fallingToFilm = false;
+    }
+
     private void ReleaseFormation()
     {
+        EndDescent();
         colourFormation?.Dispose();
         colourFormation = null;
         formation?.Dispose();
@@ -661,12 +697,20 @@ internal sealed partial class CampChapter : MonoBehaviour
             Rect viewport = projectionCamera.pixelRect;
             Vector2 uv = ThoughtGrainFormation.PageUV(CampUV(cursor), viewport.width / Mathf.Max(1,viewport.height));
             bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
-            colourFormation.Render(now - formationStarted, Time.unscaledDeltaTime, uv, inside);
+            if (!fallingToFilm)
+            {
+                if (HasWallFlight && FilmScreen && now - formationStarted >= ThoughtGrainFormation.WallFlightSeconds)
+                    return;
+                colourFormation.SetSurface(false);
+                colourFormation.Render(now - formationStarted, Time.unscaledDeltaTime, uv, inside);
+            }
             Rect area = new(viewport.x, Screen.height - viewport.yMax, viewport.width, viewport.height);
             Matrix4x4 layout = GUI.matrix;
             GUI.matrix = Matrix4x4.identity;
             GUI.color = new Color(1,1,1,coverage);
-            GUI.DrawTexture(area, colourFormation.Surface, ScaleMode.ScaleToFit, true);
+            if (fallingToFilm)
+                GUI.DrawTextureWithTexCoords(area,colourFormation.Surface,new Rect(0,.5f,1,.5f),true);
+            else GUI.DrawTexture(area, colourFormation.Surface, ScaleMode.ScaleToFit, true);
             GUI.color = Color.white;
             GUI.matrix = layout;
         }
@@ -695,19 +739,28 @@ internal sealed partial class CampChapter : MonoBehaviour
                 float background = 1-.39f*burst;
                 DrawAmbient(now,background);
                 DrawChoices(background);
-                passingThoughts.Paint(true,interruption,age);
-                Vector2 caption=interruption switch {
-                    0 => new(.498f,.612f), 1 => new(.402f,.604f),
-                    2 => new(.451f,.575f), _ => new(.413f,.615f)
-                };
-                Write(CampThoughts.Interruptions[interruption],caption,PassingEm,1000,burst,
-                    burst * (.045f + .44f * (1-burst)));
+                passingThoughts.Paint(age);
                 break;
             case Phase.Gathering:
                 DrawAmbient(phaseStarted);
                 DrawChoices();
                 break;
         }
+    }
+
+    private void ArrangeInterruption(float now)
+    {
+        var occupied = new Rect[PhraseCount];
+        int slot=0;
+        for(int i=0;i<CampThoughts.Main.Length;i++)
+            occupied[slot++]=ThoughtFringe.Centered(MainPosition(i),
+                dots.Get(CampThoughts.Main[i].Words,mainEm[i],mainWidth).Size/Reference);
+        for(int i=0;i<CampThoughts.Ambient.Length;i++)
+            occupied[slot++]=ThoughtFringe.Centered(AmbientPosition(i,now),
+                dots.Get(CampThoughts.Ambient[i],33,468).Size/Reference);
+        occupied[slot]=ThoughtFringe.Centered(new Vector2(.343f,.763f),
+            dots.Get(personalThought,32,560).Size/Reference);
+        passingThoughts.Arrange(true,interruption,dots,occupied);
     }
 
     private void DrawAmbient(float now, float brightness = 1)

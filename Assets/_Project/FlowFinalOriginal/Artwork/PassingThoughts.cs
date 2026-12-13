@@ -25,16 +25,209 @@ internal sealed class PassingThoughts : System.IDisposable
     float sampleScale = 1;
     enum Form { Tin, Run, Glass, Heat, Wool, Basket, Mosquito, Tissue, Fire, Quilt, Bolt, Soap }
 
-    internal static float MarketAge(float clock) => Repeat(clock-3.8f,12.3f);
-    internal void Market(float clock)
+    internal const float MarketDuration=3.55f, CampDuration=2.2f;
+    // Advance on an actual appearance, never on a repaint or a visit that skips the event.
+    // Keep this sequence independent of the random state of the art and the gaze solver.
+    static readonly System.Random rotation=new();
+    static int nextMarket=rotation.Next(MarketLettering.Interruptions.Length);
+    // Keep the last few actual footprints across different motifs and Play sessions.
+    // Only positions on the wall are saved, never text, gaze samples or choices.
+    [System.Serializable]
+    struct Spot
     {
-        if (clock>=3.8f) Paint(false,FloorToInt((clock-3.8f)/12.3f)%6,MarketAge(clock));
+        public Vector2 picture, words;
+        public Spot(Vector2 picture,Vector2 words){this.picture=picture;this.words=words;}
+        public Vector2 Center => (picture+words)*.5f;
+    }
+    [System.Serializable]
+    sealed class Trail
+    {
+        const string Key="FlowFinal.PassingThoughts.Layout.1";
+        public Spot[] market=new Spot[5], camp=new Spot[5];
+        public bool wasCamp;
+        public static Trail Load()
+        {
+            if(!Application.isBatchMode && PlayerPrefs.HasKey(Key)){
+                try{
+                    var saved=JsonUtility.FromJson<Trail>(PlayerPrefs.GetString(Key));
+                    if(saved?.market?.Length==5 && saved.camp?.Length==5)return saved;
+                }catch(System.ArgumentException){ /* Start fresh with invalid settings. */ }
+            }
+            return new Trail();
+        }
+        public void Record(bool camping,Spot spot)
+        {
+            var recent=camping?camp:market;
+            System.Array.Copy(recent,0,recent,1,recent.Length-1);
+            recent[0]=spot;
+            wasCamp=camping;
+            if(Application.isBatchMode)return;
+            try{PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));}
+            catch(PlayerPrefsException){ /* Keep the in-memory trail even if storage is full. */ }
+        }
+    }
+    static Trail history;
+    static System.Random scatter=new();
+    internal static int TakeMarket()
+    {
+        int index=nextMarket;
+        nextMarket=(index+1)%MarketLettering.Interruptions.Length;
+        return index;
     }
 
-    internal void Paint(bool camp,int row,float age)
+    // The local bounds include the excursion of the figure, not just the first pose.
+    // Sparse dust is allowed beyond these bounds, but stays inside the upper render target.
+    static readonly Rect[] paths={
+        new(-951,-393,1030,755), new(-836,-198,1640,598),
+        new(-849,-454,622,758), new(306,-334,654,678),
+        new(-972,-320,716,664), new(-944,-401,622,767),
+        new(-958,-308,854,649), new(223,-383,778,786),
+        new(-702,-346,1414,739), new(249,-307,620,623)
+    };
+    static readonly Spot[] previousPlace=new Spot[paths.Length];
+    // Distances use the art grid so a vertical step has the same weight as
+    // a horizontal one. Moving just the caption must not count as a new spot.
+    static float Near(Vector2 a, Vector2 b,float radius)
     {
-        float duration=camp?2.2f:3.55f;
-        if(age<=0 || age>=duration)return;
+        float d=Max(0,1-(a-b).sqrMagnitude/(radius*radius));
+        return d*d;
+    }
+    static float Reuse(Spot p,Spot old,float radius,bool avoidRepeat=true)
+    {
+        if(old.picture.x==0)return 0;
+        const float separation=220; // about one tenth of the upper wall width
+        float nearest=Min((p.picture-old.picture).sqrMagnitude,(p.words-old.words).sqrMagnitude);
+        float repeat=avoidRepeat && nearest<separation*separation ? 8 : 0;
+        return repeat+1.4f*Near(p.picture,old.picture,radius)+Near(p.words,old.words,radius*.9f)
+             + .8f*Near(p.Center,old.Center,radius)
+             + .32f*(Near(p.picture,old.words,radius*.66f)+Near(p.words,old.picture,radius*.66f));
+    }
+    CampDotType.Label caption;
+    Vector2 origin, captionCenter, approach;
+    float scale;
+    int cue;
+    internal static string CampCaption(int row) => row==0
+        ? CampThoughts.Interruptions[row].Replace("왜 ","왜\n")
+        : CampThoughts.Interruptions[row];
+
+    internal void Arrange(bool camp,int row,CampDotType font,Rect[] occupied)
+    {
+        cue=row+(camp?6:0);
+        string phrase=camp?CampCaption(row):MarketLettering.Interruptions[row];
+        caption=font.Get(phrase,42,466);
+        Vector2 sheetSize=ThoughtFringe.CanvasSize;
+        history??=Trail.Load();
+        Spot[] recent=camp?history.camp:history.market;
+        Spot last=(history.wasCamp?history.camp:history.market)[0];
+        Vector2 target=new((float)scatter.NextDouble(),(float)scatter.NextDouble());
+        // All tests are in the same 2080 x 900 type grid. Freeze the winning pair for
+        // the entire gesture so a breathing line of type cannot make the picture jump.
+        for(int i=0;i<occupied.Length;i++)
+        {
+            Rect r=occupied[i];
+            occupied[i]=new Rect(Vector2.Scale(r.position,sheetSize),Vector2.Scale(r.size,sheetSize));
+        }
+        Rect travel=paths[cue];
+        float natural=camp ? .36f : (cue==2||cue==3||cue==4) ? .34f : .31f;
+        float best=float.PositiveInfinity;
+        Vector2 label=caption.Size;
+        Spot chosen=default;
+        for(int pass=0;pass<3;pass++)
+        {
+            float zoom=natural*(1-.115f*pass);
+            Vector2 body=travel.size*zoom;
+            Vector2 margin=new(54,35);
+            Vector2 edge=.5f*body+margin;
+            Vector2 wordEdge=.5f*label+margin;
+            int columns=Max(1,CeilToInt((sheetSize.x-2*edge.x)/36));
+            int rows=Max(1,CeilToInt((sheetSize.y-2*edge.y)/24));
+            for(int j=0;j<=rows;j++)
+            for(int i=0;i<=columns;i++)
+            {
+                Vector2 picture=new(Lerp(edge.x,sheetSize.x-edge.x,i/(float)columns),
+                                    Lerp(edge.y,sheetSize.y-edge.y,j/(float)rows));
+                float baseCost=(picture/sheetSize-target).sqrMagnitude*.18f+pass*.036f;
+                Rect image=new(picture-.5f*body,body);
+                foreach(Rect phraseBox in occupied)
+                {
+                    baseCost+=Clearance(image,phraseBox,24);
+                    if(baseCost>=best)break;
+                }
+                if(baseCost>=best)continue;
+                // Slide along the side of the drawing to fit an irregular gap.
+                // The caption remains attached even for long horizontal gestures.
+                for(int layout=0;layout<4;layout++)
+                {
+                    bool stacked=layout>=2;
+                    Vector2 direction=stacked?Vector2.up:Vector2.right;
+                    if((layout&1)!=0)direction=-direction;
+                    Vector2 offset=Vector2.Scale(direction,.5f*(label+body)+Vector2.one*(stacked?23:31));
+                    Vector2 slide=stacked ? new Vector2(.35f*body.x,0) : new Vector2(0,.35f*body.y);
+                    for(int step=0;step<3;step++)
+                    {
+                        Vector2 word=picture+offset+(step==0?0:step==1?1:-1)*slide;
+                        if(word.x<wordEdge.x || word.y<wordEdge.y ||
+                           word.x>sheetSize.x-wordEdge.x || word.y>sheetSize.y-wordEdge.y)continue;
+                        float cost=baseCost+(step==0?0:.012f);
+                        Rect letters=new(word-.5f*label,label);
+                        foreach(Rect phraseBox in occupied)
+                        {
+                            cost+=Clearance(letters,phraseBox,38)*2;
+                            if(cost>=best)break;
+                        }
+                        if(cost>=best)continue;
+                        Spot place=new(picture,word);
+                        // Keep clear of the last three, then taper off for older spots.
+                        // Covering existing text costs more than reusing a position.
+                        cost+=Reuse(place,recent[0],655)+Reuse(place,recent[1],465)
+                             +Reuse(place,recent[2],385)+.42f*Reuse(place,recent[3],305,false)
+                             +.25f*Reuse(place,recent[4],285,false)+Reuse(place,previousPlace[cue],490);
+                        if(history.wasCamp!=camp)cost+=Reuse(place,last,540);
+                        if(cost>=best)continue;
+                        best=cost;
+                        chosen=place;
+                        origin=picture-sheetSize*.5f-travel.center*zoom;
+                        captionCenter=word;
+                        approach=-direction*(camp?10:14);
+                        scale=zoom;
+                    }
+                }
+            }
+        }
+        previousPlace[cue]=chosen;
+        history.Record(camp,chosen);
+    }
+
+    static float Clearance(Rect a,Rect b,float gap)
+    {
+        float dx=Max(a.xMin-b.xMax,b.xMin-a.xMax);
+        float dy=Max(a.yMin-b.yMax,b.yMin-a.yMax);
+        float space=Max(dx,dy);
+        if(space>=gap)return 0;
+        if(space<0)return 100+(-space)*.07f;
+        float near=1-space/gap;
+        return near*near*.12f;
+    }
+
+    internal void Paint(float age)
+    {
+        bool camp=cue>=6;
+        float duration=camp?CampDuration:MarketDuration;
+        if(caption==null||age<=0||age>=duration)return;
+        PaintImage(age,camp,duration);
+        float onset=cue==0?.73f:camp?.12f:.08f;
+        float fade=S((age-onset)/.45f)*S((duration-age)/(camp?.67f:1.04f));
+        if(fade<=.001f)return;
+        Rect image=new(captionCenter+approach*(1-fade)-caption.Size*.5f,caption.Size);
+        if(caption.PaintFloating(image,.73f+.27f*fade,fade,0,0,camp?.60f:.92f))return;
+        Color saved=GUI.color;
+        GUI.color=new Color(1,1,1,fade);
+        GUI.DrawTexture(image,caption.Texture);
+        GUI.color=saved;
+    }
+
+    void PaintImage(float age,bool camp,float duration)
+    {
         if(command==null)
         {
             var shader=Resources.Load<Shader>("FlowFinalPassingThoughts");
@@ -54,22 +247,6 @@ internal sealed class PassingThoughts : System.IDisposable
         count=0; t=age;
         opacity=S(t/(camp?.40f:.45f))*S((duration-t)/(camp?.55f:.86f));
         dust=1-opacity;
-        int cue=row+(camp?6:0);
-        // Place the actions in the open space between thoughts. Positions, throws
-        // and wakes shrink together; grain diameter stays readable on the wall.
-        (float x,float y,float scale) = cue switch {
-            0 => (.46f,.478f,.32f),
-            1 => (.505f,.517f,.32f),
-            2 => (.458f,.503f,.36f),
-            3 => (.545f,.542f,.34f),
-            4 => (.487f,.501f,.34f),
-            5 => (.444f,.468f,.31f),
-            6 => (.45f,.604f,.36f),
-            7 => (.448f,.612f,.36f),
-            8 => (.451f,.59f,.37f),
-            _ => (.446f,.617f,.37f)
-        };
-        Vector2 origin=Vector2.Scale(new Vector2(x-.5f,y-.5f),ThoughtFringe.CanvasSize);
         sampleScale=Sqrt(scale);
         material.SetVector(Footprint,new Vector4(origin.x,origin.y,scale,sampleScale));
         command.Clear();
@@ -125,6 +302,7 @@ internal sealed class PassingThoughts : System.IDisposable
     }
     public void Dispose()
     {
+        caption=null;
         command?.Release(); command=null;
         points?.Release(); points=null;
         if(ink){ink.Release();Object.Destroy(ink);}
@@ -181,7 +359,7 @@ internal sealed class PassingThoughts : System.IDisposable
         for(int j=0;j<6;j++){
             float age=t-.12f-.292f*j;
             float run=j/5f;
-            float x=Lerp(-791,561,run)+91*Clamp01(age*1.3f);
+            float x=Lerp(-682,412,run)+82*Clamp01(age*1.3f);
             float y=55+88*run*run+(j==3||j==5?-12:0);
             float fray=S((age-(j==5?.52f:.21f))/(j==5?1.14f:.93f));
             float light=S(age/.16f)*(1-Sqrt(fray)*.97f);
@@ -221,7 +399,7 @@ internal sealed class PassingThoughts : System.IDisposable
         for(int j=0;j<1270;j++){
             float u=j/1270f,k=u*(.23f+.77f*pull);
             float theta=17*k+.88f*Sin(3*t+k);
-            float x=k*1210+Sin(theta)*111*Sin(PI*u);
+            float x=k*307+Sin(theta)*76*Sin(PI*u);
             float y=Sin(k*9+3*t)*42*u+(Cos(theta)-1)*63*Sin(PI*u)+45*u;
             float fibre=Sin(176*u)*1.2f+(H(j)-.5f)*(4+53*Pow(H(j+3),7));
             Dot(start+new Vector2(x,y+fibre),1.88f,(1-.48f*u)*(.64f+.35f*Sin(71*u)));
@@ -244,7 +422,7 @@ internal sealed class PassingThoughts : System.IDisposable
         for(int i=0;i<4;i++){
             Vector2 Path(float a){
                 if(i==0)return new(-543+103*Cos(3.7f*a)-90*Max(0,a-1.15f),-4+61*Sin(5*a)-121*S((a-1.5f)*2));
-                return new(277+388*Cos(i*4+3*a), (i==2?1:-1)*(262+49*Sin(a*5+i*2)));
+                return new(-535+303*Cos(i*4+3*a), (i==2?1:-1)*(202+32*Sin(a*5+i*2)));
             }
             for(int j=0;j<620;j++){
                 float u=j/620f;
@@ -260,7 +438,7 @@ internal sealed class PassingThoughts : System.IDisposable
         for(int i=0;i<5;i++)for(int j=0;j<423;j++){
             float u=j/423f;
             Vector2 p=Wind(t-.79f*u);
-            p.x-=u*1620;
+            p.x-=u*502;
             p.y=Lerp(p.y,241+78*Sin(7*u+3*t),S(3.2f*u))+(i-2)*(11+19*Sin(6*u+t))+(H(j+i)-.5f)*32;
             Dot(p,1.35f,(1-u)*(.25f+.53f*H(i+j)));
         }
@@ -268,18 +446,18 @@ internal sealed class PassingThoughts : System.IDisposable
     }
     void Embers()
     {
-        Vector2 sleeve=new(649,48);
+        Vector2 sleeve=new(420,48);
         Vector2 target=sleeve+new Vector2(20,-31);
-        Body(Form.Fire,new(-644,91),523,0,1,t);
+        Body(Form.Fire,new(-420,91),523,0,1,t);
         Body(Form.Quilt,sleeve,558,0,.9f,S((t-.89f)/.2f));
         for(int i=0;i<225;i++){
             float side=H(i+91)*2-1;
             for(int j=0;j<11;j++){
                 float u=(t-.10f-.61f*H(i+11)-j*.0058f)/.91f;
-                Vector2 start=new(-640+87*side,74);
+                Vector2 start=new(-416+87*side,74);
                 Vector2 p=Vector2.Lerp(start,target,Clamp01(u));
                 p.y+=Sin(PI*u)*(153+82*side)+27*Sin(11*u+side*7)*Sin(PI*u);
-                if(i%4==0)p=new(-647+side*176*u,146-u*624+100*u*u);
+                if(i%4==0)p=new(-423+side*176*u,146-u*624+100*u*u);
                 else if(i%3!=0)p+=new Vector2(-329*H(i)*u*u,81*side*u*u);
                 Dot(p,2.7f-j*.14f,(1-j/11f)*S(u*6)*S((1-u)*8));
             }

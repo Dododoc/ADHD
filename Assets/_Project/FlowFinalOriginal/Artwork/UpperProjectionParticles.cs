@@ -67,7 +67,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private readonly ThoughtFringe.Preview marketPreview = new();
     private CampDotType marketType;
     private Material marketTailInk;
-    private float marketInterruption;
+    private int marketEvent = -1;
     private const float MarketWashAt = 6.72f;
     private const int MarketStarCount = 1000;
     private const int MarketDistantStarCount = 5200;
@@ -78,7 +78,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float SculptureHold => WordGatheringEnabled
         ? (picture is ProjectedGrainPicture grains && grains.UsesSpatialFlight ? 6.8f : 4.8f)
         : Mathf.Max(15f, 4f * displaySeconds);
-    private const float DescentSeconds = 4.6f;
+    private const float DescentSeconds = ThoughtGrainFormation.DropSeconds;
+    private float descentStarted;
     internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
     private MarketWordGathering branchFilm;
     private readonly List<MarketMemory> filmReadings = new();
@@ -239,8 +240,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         pointerWake.Clear();
         cursorVisibility = 0f;
         cursorVelocity = Vector2.zero;
-        marketInterruption = 0;
-        marketEventAge = -2.7f;
+        ResetPassingThought();
         phoneCueStart = -1f;
     }
 
@@ -380,9 +380,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             properties.SetTexture("_WordMasks",lettering.WordMasks);
         properties.SetTexture(MaskProperty, textMask);
         properties.SetTexture(RuneProperty, runeAtlas);
-        Texture2D intrusions = Resources.Load<Texture2D>("UpperProjectionIntrusions");
-        if (lettering != null) intrusions = lettering.Events;
-        if (intrusions != null) properties.SetTexture("_IntrusionAtlas", intrusions);
         properties.SetVector(MaskSizeProperty, new Vector4(width * GlyphPixelSize, height * GlyphPixelSize, 0f, 0f));
         properties.SetFloat(InkProperty, 0f);
         properties.SetFloat("_TraceSources", 0f);
@@ -569,12 +566,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         nearby[0]=ThoughtViewportBounds(DriftingBounds(word));
         for (int i=0,j=1;i<thoughtOffsets.Length;i++)
             if (i!=word) nearby[j++]=ThoughtViewportBounds(DriftingBounds(i));
-        if (marketType==null)
-        {
-            // MarketLettering already cached the entire alphabet, including visitor answers.
-            marketType=new CampDotType(lettering,null);
-            marketTailInk=ThoughtFringe.CreateMaterial();
-        }
+        EnsureMarketType();
         var lines=lettering.Tails[BranchForWord(word)];
         var fringe=new ThoughtFringe(marketType,lines,nearby[0].center,nearby,marketTailInk,gazeFlow,DwellDuration);
         marketPreview.Start(word,fringe,now);
@@ -1042,6 +1034,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void BeginWordGathering(float now)
     {
+        ResetPassingThought();
         ResetMarketReads();
         meshFilter.sharedMesh = null;
         properties.SetTexture("_OpeningThreads", Texture2D.blackTexture);
@@ -1302,8 +1295,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         dwellStart = starBurstStart = phoneCueStart = -1;
         dwellWord = starGazeGroup = -1;
         starCharge = 0;
-        marketInterruption = 0;
-        marketEventAge = -2.7f;
+        properties.SetFloat("_PassingShade",0);
+        properties.SetFloat("_PassingSettle",0);
         pointerWake.Clear();
         meshFilter.sharedMesh = mainMesh;
         properties.SetFloat("_RelatedBuild", 0);
@@ -1411,6 +1404,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 ShowBranch(BranchForWord(lastWord), now);
                 break;
             case NavigationBeat.MarketDescent:
+                CloseBranchFilm();
                 RestoreMarketObject(now);
                 break;
             case NavigationBeat.MarketFilm:
@@ -1461,19 +1455,27 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         UpdateMarketPointer();
         if (stage == Stage.FallingToFilm)
         {
-            float progress = Mathf.Clamp01((now-stageStart)/DescentSeconds);
+            float progress = Mathf.Clamp01((now-descentStarted)/DescentSeconds);
+            branchFilm?.Paint(0f, System.Array.Empty<MarketMemory>(), currentAge: now-descentStarted);
             if (picture != null) DrawPicture(now,progress);
             else Apply(1f,1f-progress,RelatedColor,branchPointCount);
-            if (progress >= 1) BeginBranchFilm(now);
+            if (progress >= (picture != null ? ThoughtGrainFormation.FilmContact : 1f))
+                BeginBranchFilm(now, picture != null && progress < 1f);
             return;
         }
         if (stage == Stage.BranchFilm)
         {
+            if (picture != null)
+            {
+                float progress = (now-descentStarted)/DescentSeconds;
+                if (progress >= 1f) ClosePicture();
+                else DrawPicture(now,progress);
+            }
             FillVisitMemories(filmReadings);
             if (CompanionCampAllowed && filmClosingAt < 0)
                 filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
             float close = filmClosingAt < 0 ? 0 : Mathf.Clamp01((now-filmClosingAt)/branchFilm.ClosingSeconds);
-            branchFilm.Paint(now-stageStart,filmReadings,close);
+            branchFilm.Paint(now-stageStart,filmReadings,close,now-descentStarted);
             if (close >= 1)
             {
                 CloseBranchFilm();
@@ -1527,14 +1529,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool showWords = thoughtField || stage == Stage.Bursting;
         properties.SetFloat("_ThoughtAge", showWords ? thoughtAge : -1f);
         if (thoughtField) MoveMarketThoughts(thoughtAge);
-        bool reading = dwellWord >= 0;
-        bool allowIntrusion = stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1;
-        // Do not launch a new intrusion over a reading. Let one that has already
-        // arrived finish leaving, even if a word gains focus during its fade.
-        bool leaving = marketEventAge >= 3.8f && PassingThoughts.MarketAge(marketEventAge) < 4.2f;
-        if (allowIntrusion && (!reading || leaving)) marketEventAge += Time.unscaledDeltaTime;
-        properties.SetFloat("_IntrusionAge",allowIntrusion ? marketEventAge : -1);
-        marketInterruption = allowIntrusion ? MarketInterruption(marketEventAge) : 0;
+        bool interruption = UpdatePassingThought(stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1,
+            dwellWord >= 0 || marketPreview.Active != null,Time.unscaledDeltaTime);
         meshRenderer.SetPropertyBlock(properties);
         float age = now - stageStart;
         switch (stage)
@@ -1545,7 +1541,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                     if (thoughtAge >= MarketWashAt) BeginInkSpread(now);
                     break;
                 }
-                if (marketInterruption > 0)
+                if (interruption)
                 {
                     dwellStart = -1;
                     dwellWord = -1;
@@ -1652,16 +1648,27 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void BeginDescent(float now)
     {
-        // The falling picture exits at the bottom of the upper panel. The film stays clean.
-        if (picture is ProjectedGrainPicture grains && FilmScreen) grains.StartDescent();
+        descentStarted = now;
+        if (picture is ProjectedGrainPicture grains && FilmScreen)
+        {
+            FilmScreen.ShowFallingInk(grains.StartDescent());
+            // Open the current behind the falling picture without collecting
+            // anything from the frozen frame or starting the film early.
+            branchFilm = new MarketWordGathering(projectionCamera,gameObject.layer,lettering,FilmScreen,withObjects:true);
+            DrawPicture(now,0);
+        }
         Advance(Stage.FallingToFilm,now);
     }
 
-    private void BeginBranchFilm(float now)
+    private void BeginBranchFilm(float now, bool finishDescent = false)
     {
-        ClosePicture();
+        if (!finishDescent) ClosePicture();
         meshFilter.sharedMesh = null;
-        branchFilm = new MarketWordGathering(projectionCamera,gameObject.layer,lettering,FilmScreen,withObjects:true);
+        if (branchFilm == null)
+        {
+            descentStarted = now;
+            branchFilm = new MarketWordGathering(projectionCamera,gameObject.layer,lettering,FilmScreen,withObjects:true);
+        }
         filmClosingAt = -1;
         CompanionCampAllowed = false;
         Advance(Stage.BranchFilm,now);
@@ -1697,7 +1704,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 GUI.depth = -15;
                 GUI.matrix = Matrix4x4.TRS(new Vector3(view.x, Screen.height-view.yMax,0),
                     Quaternion.identity,new Vector3(view.width/ThoughtFringe.CanvasSize.x,view.height/ThoughtFringe.CanvasSize.y,1));
-                if (CompanionMarketChoiceReady) passingThoughts.Market(marketEventAge);
+                if (CompanionMarketChoiceReady && marketEvent>=0) passingThoughts.Paint(marketEventAge);
                 marketPreview.Paint(PlaybackNow,DwellDuration*(1-ReadingProgress(PlaybackNow)));
             }
             finally { GUI.matrix = oldMatrix; GUI.depth = depth; }
@@ -1729,6 +1736,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         campChapter = gameObject.AddComponent<CampChapter>();
         if (WordGatheringEnabled)
         {
+            campChapter.FilmScreen = FilmScreen;
             campChapter.ChoiceDwellSeconds = ThoughtFringe.ExhibitionDwell;
             campChapter.ShowChoiceWave = false;
         }
@@ -1827,17 +1835,48 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetVector("_MarketBurst", new Vector4(starBurstCenter.x, starBurstCenter.y, burst, lastWord));
     }
 
-    // Keep the interaction in step with the interruption envelope in the market shader.
-    private static float MarketInterruption(float thoughtAge)
+    private void EnsureMarketType()
     {
-        float elapsed = thoughtAge - 3.8f;
-        if (elapsed <= 0) return 0;
-        int pulse = Mathf.FloorToInt(elapsed / 12.3f);
-        float start = pulse % 6 == 0 ? .82f : .18f;
-        float age = elapsed - pulse * 12.3f - start;
-        if (age <= -.16f || age >= 1.48f) return 0;
-        return Mathf.SmoothStep(0, 1, (age + .16f) / .43f) *
-            (1 - Mathf.SmoothStep(0, 1, (age - .94f) / .54f));
+        if(marketType!=null)return;
+        marketType=new CampDotType(lettering,null);
+        marketTailInk=ThoughtFringe.CreateMaterial();
+    }
+
+    private void ResetPassingThought()
+    {
+        marketEvent=-1;
+        marketEventAge=-6.5f;
+    }
+
+    private void ArrangeMarketEvent(int row)
+    {
+        EnsureMarketType();
+        var occupied=new Rect[thoughtOffsets.Length];
+        for(int i=0;i<occupied.Length;i++)
+            occupied[i]=ThoughtViewportBounds(DriftingBounds(i));
+        passingThoughts.Arrange(false,row,marketType,occupied);
+    }
+
+    private bool UpdatePassingThought(bool allowed,bool reading,float delta)
+    {
+        // The clock stops at the end of one appearance, including on a long idle.
+        // Never start over a visitor reading a word or following its side thoughts.
+        if(allowed && (!reading || marketEvent>=0) && marketEventAge<PassingThoughts.MarketDuration)
+        {
+            marketEventAge=Mathf.Min(PassingThoughts.MarketDuration,marketEventAge+delta);
+            if(marketEvent<0 && marketEventAge>=0 && lettering!=null)
+            {
+                marketEvent=PassingThoughts.TakeMarket();
+                ArrangeMarketEvent(marketEvent);
+            }
+        }
+        float t=marketEventAge;
+        bool active=allowed && marketEvent>=0 && t<PassingThoughts.MarketDuration;
+        float shade=active ? Mathf.SmoothStep(0,1,t/.47f)*Mathf.SmoothStep(0,1,(PassingThoughts.MarketDuration-t)/1.06f) : 0;
+        properties.SetFloat("_PassingShade",shade);
+        properties.SetFloat("_PassingSettle",allowed ? Mathf.SmoothStep(0,1,(t+.57f)/1.31f) : 0);
+        float hit=t-(marketEvent==0 ? .82f : .18f);
+        return active && hit>-.16f && hit<1.48f;
     }
 
     private float DwellDuration => WordGatheringEnabled ? ThoughtFringe.ExhibitionDwell : Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);

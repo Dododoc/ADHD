@@ -29,6 +29,33 @@ LAYOUT = {
     'Family': ((.63,.56,.50,10.8), [(0,.16,.71,.32,7.3),(1,.37,.67,.20,16)]),
 }
 
+def hanwoo_grains(source):
+    """Sample the open lines of the Hanwoo drawing into the exhibition's XYZ space."""
+    rng = np.random.default_rng(91017)
+    luminance = np.asarray(source, dtype=np.float32)[:, :, :3] @ [.27, .62, .11] / 255.
+    y, x = np.nonzero(luminance > .11)
+    light = luminance[y, x]
+    # Retain one sample per small cell on the actual wall. Dense contours should
+    # read as broken lines rather than a continuous, brightly lit surface.
+    w = x.max() - x.min()
+    u = (x - (x.min() + x.max()) * .5) / w
+    v = (y - (y.min() + y.max()) * .5) / w
+    cells = np.floor(u * 452) + 1024 * np.floor(v * 452)
+    order = np.argsort(-light * rng.uniform(.6, 1, len(x)))
+    chosen = order[np.unique(cells[order], return_index=True)[1]]
+    u, v, light = u[chosen], v[chosen], light[chosen]
+    n = len(u)
+    # Shoulder, flank, cheek and the far pair of legs sit on different planes.
+    flank = np.maximum(0, 1-((u+.085)/.295)**2-((v+.074)/.151)**2)
+    cheek = np.maximum(0, 1-((u-.377)/.094)**2-((v+.102)/.118)**2)
+    far = (v>.047) & (((u>-.30)&(u<-.21)) | ((u>.044)&(u<.10)))
+    z = 15.5 - .86*np.sqrt(flank) - .42*np.sqrt(cheek) + .62*far + rng.normal(0,.10,n)
+    scatter = rng.normal(0, .0015, (2, n)) * (1 + 5*rng.random(n)**7)
+    strength = (.24 + .53*light) * rng.uniform(.58, 1.06, n)
+    return (.284 + .294*u + scatter[0], .362 + (.294*v + scatter[1])*16/9, z,
+            strength[:,None]*[1.,.84,.68], .35+.34*light, .58+.37*light, 128, 15.5)
+
+
 def compose(name, reference, hero, guides, origin):
     if name in ('Ramen','Sale'):
         return supplied_scene(name,hero.with_name(name+'Reference.png'),hero.parent)
@@ -110,23 +137,23 @@ def compose(name, reference, hero, guides, origin):
         emit(cx+u*width,cy+v*height,z,rgb*exposure,r,contour,tag,depth)
 
     img=Image.open(reference).convert('RGB').resize((1400,788),Image.Resampling.LANCZOS)
-    hero_img=Image.open(hero).convert('RGB')
-    if name=='Phone':
-        hero_img.thumbnail((960,960),Image.Resampling.LANCZOS)
-    else:
-        hero_img=hero_img.resize((840,840),Image.Resampling.LANCZOS)
     primary,props=LAYOUT[name]
     if name=='Solitude':
         hero_img=bowed_figure(img)
+    else:
+        with Image.open(hero) as source:
+            hero_img=source.convert('RGB')
+        if name=='Phone':
+            hero_img.thumbnail((960,960),Image.Resampling.LANCZOS)
+        else:
+            hero_img=hero_img.resize((840,840),Image.Resampling.LANCZOS)
     sample(hero_img,1,primary,57000,True)
     if name=='Calendar':
         for part in calendar(rng,hero.with_name('DeskCalendar.png'),hero.with_name('DeskCalendarNext.png')):
             emit(*part)
     if name=='Meat':
         with Image.open(hero.with_name('Hanwoo.png')) as cow_image:
-            cow_image=cow_image.convert('RGB')
-            cow_image.thumbnail((1100,800),Image.Resampling.LANCZOS)
-            sample(cow_image,1,(.285,.37,.292,15.5),43500)
+            emit(*hanwoo_grains(cow_image))
     inserts={('Tent',4):'CampChair',('Bricks',0):'BrickCastle',('Bricks',3):'BrickPlane'}
     for guide,cx,cy,width,z in props:
         if (name in ('Memo','Calendar') and guide==0) or (name=='Meat' and guide==2):

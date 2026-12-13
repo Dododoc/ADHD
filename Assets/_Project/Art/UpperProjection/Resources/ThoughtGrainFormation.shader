@@ -22,6 +22,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             int _BaseGrains;
             float4 _Moment, _Pointer, _Wake[6], _Travel[6];
             float _SheetScale;
+            float _DropSeconds;
             static const float2 size = float2(1920,1080);
             static const float2 aspect = float2(1.7777778,1);
             static const float tau = 6.2831853;
@@ -313,10 +314,11 @@ float2 actOnGrain(float2 home, uint rig, float t)
             {
                 float lag = 0;
                 bool trail = false;
+                bool horizon = id >= (uint)_HorizonStart;
                 #if defined(EXHIBITION_COMPOSITION)
                 uint splinterStart = (uint)(_BaseGrains+_ThoughtTrailCount);
-                bool splinter = id >= splinterStart;
-                trail = id >= (uint)_BaseGrains && !splinter;
+                bool splinter = !horizon && id >= splinterStart;
+                trail = !horizon && id >= (uint)_BaseGrains && !splinter;
                 float splinterSeed = 0;
                 if (trail)
                 {
@@ -343,7 +345,18 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 uint objectRole=256u; // moving ribbon, outside the packed object buffer
                 float2 home,offset=0;
                 float light=1, pointerWeight=1, flightVisibility=1, flightSize=1;
+                float carry=0;
                 float4 colour,mask=0;
+                if (horizon)
+                {
+                    home=horizonGrain(seed,_ThoughtFlightAge,light);
+                    colour=float4(1,.81,.61,.22+.28*seed.x);
+                    pointerWeight=0;
+                    #if defined(EXHIBITION_COMPOSITION)
+                    light/=max(.5,_ThoughtGradeGain);
+                    #endif
+                }
+                else
                 #if !defined(TRACED_THOUGHT) && !defined(EXHIBITION_COMPOSITION)
                 if(id>=(uint)_BaseGrains){
                     incomingFibre(id-(uint)_BaseGrains,seed,t,home,colour,light);
@@ -362,11 +375,27 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     if(_GrainStride==4)rig=_Grains[word+3];
                     uint role=rig&255u;
                     objectRole=role;
+                    // A portion of the farthest relief crosses both displays.
+                    // Short-lived fragments and historical echoes never drop twice.
+                    if (wide && role==156u && mask.x>.75 && !trail)
+                        carry=smoothstep(.38,.95,seed.y);
                     #if defined(EXHIBITION_COMPOSITION)
+                    if (splinter) carry=0;
                     if (_ThoughtFlight.x > 0)
                     {
                         float depthSpan = (rig & 128u) != 0u ? 48.0 : 22.0;
                         float depth = 4 + depthSpan*((_Grains[word+2] >> 8) & 65535u)/65535.0;
+                        // GRN3 encodes the cropped horizon as a rigid shell at
+                        // rest depth 38/48. Its highlights are now free grains.
+                        if(wide && role==128u && (_Grains[word+2]&255u)==202u)
+                        {
+                            Dot hidden=(Dot)0; hidden.pos=float4(3,3,0,1); return hidden;
+                        }
+                        // The two traced scenes use a shallower authored backdrop.
+                        // Extend only their distant layer, preserving the original
+                        // projection and leaving the foreground rigs untouched.
+                        if(wide && (_Plate==2 || _Plate==15) && role==128u)
+                            depth+=7.4*smoothstep(20,35,depth);
                         float separated, visible;
                         float stampTime = _ThoughtFlightAge-lag;
                         float travel = flightTravel(stampTime);
@@ -376,6 +405,14 @@ float2 actOnGrain(float2 home, uint rig, float t)
                         light*=solidInk;
                         float released = wide ? wallRelease(depth,mask.w,seed.z,travel)
                                               : releasedTravel(depth,mask.w,seed.z,travel);
+                        if (role==156u)
+                        {
+                            if (!wide) { Dot hidden=(Dot)0; hidden.pos=float4(3,3,0,1); return hidden; }
+                            // Reveal distant reliefs behind the passing foreground,
+                            // never all at once or as a rectangular source image.
+                            light/=max(.6,_ThoughtGradeGain);
+                            released=passingRelief(mask.x,stampTime,seed.z,travel,light);
+                        }
                         if (splinter && released <= 0)
                         {
                             Dot hidden = (Dot)0;
@@ -383,6 +420,14 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             return hidden;
                         }
                         if (role >= 129u && role <= 145u) light /= max(.5,_ThoughtGradeGain);
+                        if(wide && mask.x>.18 && mask.x<.24 &&
+                           (_Plate==7 || _Plate==13 || _Plate==14))
+                        {
+                            // Open up shaded surfaces on the figure studies. Keep
+                            // contour grain and limb poses, not dense photographic fill.
+                            float contourWeight=smoothstep(.045,.59,mask.w);
+                            light*=lerp(.42,1.37,contourWeight)*(.68+.59*seed.y);
+                        }
 
                         if (_Plate == 14 && (role == 129u || role == 130u))
                         {
@@ -393,16 +438,20 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             else
                                 posed += weight*pow(saturate(.5-.5*cos(beat-.48)),3)*float2(.022,.005);
                         }
-                        else if (role >= 132u && !solid)
+                        else if (role >= 132u && role!=156u && !solid)
                             posed=actOnGrain(home,rig,stampTime);
                         // Move gently while each layer is legible. Passing through a
                         // still-intact prop used to cut it off before it could separate.
-                        float cameraRun=wide ? wallCameraRun(depth,travel,released) : travel;
-                        float3 position=flyGrain(posed,depth,seed,cameraRun,released,wide,separated,visible);
+                        float cameraRun=wide ? wallCameraRun(depth,travel) : travel;
+                        float3 position=flyGrain(posed,depth,seed,cameraRun,released,wide,carry,separated,visible);
                         // A slight change of viewing angle reveals the two sides of relief props.
                         float shellOrigin=mask.x*48;
                         if ((rig & 128u) != 0u && shellOrigin>.1)
                             position.x+=(depth-shellOrigin)*.21*sin(.47*travel)*smoothstep(0,1.5,travel);
+                        if (wide && position.z <= .066*depth)
+                        {
+                            Dot hidden=(Dot)0; hidden.pos=float4(3,3,0,1); return hidden;
+                        }
                         if (trail)
                         {
                             // Only a sparse set of released grains leaves individual snapshots.
@@ -420,9 +469,10 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             float angle = splinterSeed*tau;
                             float2 direction = float2(cos(angle),sin(angle));
                             float fling = _ThoughtBurst*(1-exp(-.85*separated))*lerp(.33,.79,seed.y);
-                            position.xy += fling*direction;
+                            position.xy += (wide ? .48 : 1)*fling*direction;
                             position.z += .12*fling*(splinterSeed-.5);
-                            visible = pulse*lerp(.46,.86,seed.x)*smoothstep(.43,.97,position.z);
+                            visible = pulse*lerp(.46,.86,seed.x)*smoothstep(.43,.97,position.z)
+                                    *(wide ? .52*sqrt(saturate(depth/position.z)) : 1);
                         }
                         if (visible < .013)
                         {
@@ -439,16 +489,23 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     else if (_Plate==14) softFeline(home,rig,mask,seed,t,offset,light);
                     else softRamen(home,rig,mask,seed,t,offset,light);
                     #else
-                    if(role<40u || role>=80u)animate(home,mask,seed,t,offset,light);
-                    if(_GrainStride==4){
-                        objectPerformance(home,rig,mask,seed,t,offset,light);
-                        if(_Plate==13 && role==3u)pointerWeight-=((rig>>8)&255u)/255.0;
+                    if (role==156u)
+                    {
+                        if (!wide) { Dot hidden=(Dot)0; hidden.pos=float4(3,3,0,1); return hidden; }
                     }
-                    carryRibbon(home,mask,rig,t,light);
+                    else
+                    {
+                        if(role<40u || role>=80u)animate(home,mask,seed,t,offset,light);
+                        if(_GrainStride==4){
+                            objectPerformance(home,rig,mask,seed,t,offset,light);
+                            if(_Plate==13 && role==3u)pointerWeight-=((rig>>8)&255u)/255.0;
+                        }
+                        carryRibbon(home,mask,rig,t,light);
+                    }
                     #endif
                 }
                 float2 destination=home+offset;
-                if (wide)
+                if (wide && !horizon)
                 {
                     featherContour(home,seed,_Moment.w,destination,light);
                     #if !defined(EXHIBITION_COMPOSITION)
@@ -456,7 +513,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     {
                         // Retain the authored foam, lamp and moving ribbons. Assign
                         // depth in rest coordinates, so bubbles stay in their glass.
-                        float z = 40-16*saturate(length((home-.5)*aspect));
+                        float z = 45-12*saturate(length((home-.5)*aspect));
                         float table = 1-smoothstep(.20,.43,home.y);
                         z = lerp(z,8+12*home.y,table);
                         float bottle = (1-smoothstep(.050,.074,abs(home.x-.616))) *
@@ -464,18 +521,30 @@ float2 actOnGrain(float2 home, uint rig, float t)
                         z = lerp(z,13.4,bottle);
                         if (objectRole==1u || objectRole==8u || objectRole==9u) z=10.6;
                         if (objectRole==10u || objectRole==11u) z=14.4;
-                        if (objectRole==256u) z=15+22*home.y;
+                        if (objectRole==256u) z=16+26*home.y;
                         float travel=flightTravel(_ThoughtFlightAge);
                         // This still has no secondary splinter buffer. Keep a
                         // sprinkling of the far tent visible through the handoff.
                         float loose=wallRelease(z,.5,seed.z,travel);
+                        if (objectRole==156u)
+                        {
+                            z=4+48*(mask.y+256*mask.z)/257;
+                            loose=passingRelief(mask.x,_ThoughtFlightAge,seed.z,travel,light);
+                        }
                         float separated;
-                        float3 p=flyGrain(destination,z,seed,wallCameraRun(z,travel,loose),loose,
-                                          true,separated,flightVisibility);
+                        float3 p=flyGrain(destination,z,seed,wallCameraRun(z,travel),loose,
+                                          true,carry,separated,flightVisibility);
                         destination=flightProjection(p);
                         flightSize=clamp(pow(z/max(.61,p.z),.24),.84,1.65);
                     }
                     #endif
+                    if (_ThoughtFlight.x > 0)
+                    {
+                        // Fade each passing layer in place. Keep the perspective
+                        // motion intact until the last visible point clears frame.
+                        float remaining=_WallFlightSeconds-(_ThoughtFlightAge-lag);
+                        flightVisibility*=lerp(smoothstep(.03,1.02+.96*seed.z,remaining),1,carry);
+                    }
                 }
                 float2 origin=_Sources[bits % (uint)_SourceCount];
                 float start=.46*seed.y+.28*length((destination-origin)*aspect);
@@ -488,32 +557,67 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 uv+=arc*.033*(seed.xy-.5);
                 uv+=perturb(uv,seed)*smoothstep(.12,.83,f)*pointerWeight;
                 float exit=smoothstep(0,1,_Moment.y);
-                uv+=exit*exit*float2((seed.y-.5)*.028,.022+.025*seed.z);
+                if (!horizon && _Moment.z<.5) uv+=exit*exit*float2((seed.y-.5)*.028,.022+.025*seed.z);
                 float reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-exit)*flightVisibility;
+                float fallingLight=0;
+                float flake=0;
                 if (_Moment.z>.5)
                 {
-                    // Let the lowest particles leave first. The same coordinates continue
-                    // across the seam onto the lower picture before its first moving frame.
-                    float delay=.15*uv.y+.16*seed.z+.045*sin(7*uv.x);
-                    float fall=saturate((_Moment.y-delay)/(.81-delay*.45));
-                    float swing=sin(fall*3.14159);
-                    uv.x+=swing*(.033*sin(8*uv.y+seed.x*4)+.017*(seed.z-.5));
-                    uv.y-=fall*fall*(1.22+.27*seed.y);
-                    reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-smoothstep(.70,.99,fall))*flightVisibility;
+                    // Drag replaces the flight with a fall in wall units.
+                    // Use fresh seeds: screen position must not dictate speed.
+                    float3 wind=float3(random01(mixBits(bits+197u)),random01(mixBits(bits+311u)),
+                                       random01(mixBits(bits+389u)));
+                    float clock=_Moment.y*_DropSeconds;
+                    float2 startUV=uv;
+                    float lane=sin(8.7*uv.x+1.8*uv.y+.8*sin(6*uv.y));
+                    float release=.06+.52*wind.y+.22*saturate(uv.y)+.12*lane;
+                    float elapsed=max(0,clock-max(0,release));
+                    float column=16.7*uv.x+1.8*uv.y+1.14*sin(4.5*uv.y+3.2*uv.x);
+                    float speed=lerp(.32,.61,wind.x)+.056*sin(column+.8);
+                    float drag=lerp(.40,.78,wind.z);
+                    float fall=elapsed-drag*(1-exp(-elapsed/drag));
+                    float depth=speed*fall;
+                    float drift=1-exp(-1.12*fall);
+                    float arcPhase=wind.y*tau;
+                    float side=.031*sin(4.9*startUV.y+3.8*uv.x+.94*elapsed)
+                              +.019*sin(8.4*uv.x-1.34*elapsed+lane)
+                              +.013*sin(arcPhase+elapsed*2.4);
+                    // Neighbours ride a shared curved draft. Unequal drag opens
+                    // gaps in the folds again as they settle onto the picture.
+                    float fold=.051*sin(column+.74*sin(1.23*clock)+.32*wind.y);
+                    uv.x+=drift*(side+.028*lane+fold)+.012*fall*(wind.z-.5);
+                    uv.y-=depth+drift*(.011*sin(arcPhase+1.4*elapsed)+.046*cos(column));
+                    // A few deeper grains linger, but the film clears as they settle.
+                    float edge=min(startUV.y,1-startUV.y);
+                    float alive=smoothstep(0,.057,edge);
+                    float dissolve=lerp(.37,.85,wind.z);
+                    alive*=1-smoothstep(.01,dissolve,-uv.y);
+                    alive*=1-smoothstep(.66+.15*wind.x,1,_Moment.y);
+                    fallingLight=smoothstep(0,.96,elapsed);
+                    float shimmer=.89+.11*sin(arcPhase+elapsed*(1.15+wind.z));
+                    float glimmer=lerp(.61,.91,wind.x)*shimmer;
+                    flake=fallingLight*smoothstep(.77,.995,wind.z)*shimmer;
+                    float sheen=fallingLight*(1-smoothstep(.02,.48,-uv.y));
+                    light=lerp(light,glimmer,sheen*.80*smoothstep(.07,.32,light));
+                    reveal=smoothstep(.06,.62,f+.05*seed.z)*flightVisibility*alive;
                 }
                 if (wide)
                 {
                     // Keep the top and bottom of fast foreground objects from cutting
                     // off as a single line when the camera moves through them.
-                    float2 safe=(float2(.5/_SheetScale,.5)-abs(uv-.5))*aspect;
+                    // A joined texture spans y=-1..1. The film seam is interior.
+                    float2 centre=float2(.5,_Moment.z>.5 ? 0 : .5);
+                    float2 halfPage=float2(.5/_SheetScale,_Moment.z>.5 ? 1 : .5);
+                    float2 safe=(halfPage-abs(uv-centre))*aspect;
                     float border=min(safe.x,safe.y);
                     float edge=1-smoothstep(0,.055+.033*seed.y,border);
                     uv+=edge*.045*(seed.xy-.5)/aspect;
-                    safe=(float2(.5/_SheetScale,.5)-abs(uv-.5))*aspect;
+                    safe=(halfPage-abs(uv-centre))*aspect;
                     reveal*=smoothstep(0,.040+.025*seed.z,min(safe.x,safe.y));
                 }
                 float2 quad=float2(corner==1 || corner==2 || corner==4 ? 1 : -1,
                                     corner==2 || corner==4 || corner==5 ? 1 : -1);
+                float2 disk=quad;
                 float radius=lerp(.91,2.45,colour.w)*(.92+.12*mask.w);
                 #if defined(TRACED_THOUGHT)
                 radius *= 2.15;
@@ -522,6 +626,24 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 #else
                 radius *= flightSize;
                 #endif
+                if(wide && _ThoughtFlight.x>0){
+                    // Leave some black paper between the light grains, including
+                    // on very dense silhouettes and lit glass.
+                    radius*=.90+.105*seed.y;
+                    light*=.77+.39*seed.z;
+                    radius*=1+fallingLight*(.16+.22*seed.z*seed.z)+.48*flake;
+                    // A few passing motes catch the light. Their short exposure
+                    // follows the outward ray, turning downward only over the film.
+                    float glint=smoothstep(.91,.998,seed.x);
+                    float rush=horizon ? smoothstep(8,15,_ThoughtFlightAge) : smoothstep(1.22,1.64,flightSize);
+                    float2 ray=(uv-_ThoughtFlightAnchor.xy)*aspect;
+                    float2 axis=lerp(ray,float2(.06*sin(13*seed.z),-.61),fallingLight);
+                    float streak=glint*lerp(rush,.14,fallingLight);
+                    float elongation=streak*min(1.8,2.5*length(axis));
+                    quad+=axis*(elongation*dot(axis,quad)/max(.0001,dot(axis,axis)));
+                    light*=1+streak*(horizon ? 1.14 : .53)+.58*flake;
+                    radius*=1+.34*streak;
+                }
                 uv+=quad*radius/size;
                 if (_Moment.z>.5) uv.y=.5+.5*uv.y;
                 Dot o;
@@ -530,27 +652,25 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 #if UNITY_UV_STARTS_AT_TOP
                     o.pos.y = -o.pos.y;
                 #endif
-                o.disk=quad;
+                o.disk=disk;
                 o.ink=saturate(colour.rgb*(.91+.18*seed.x)*light)*reveal;
                 return o;
             }
 
-            #if defined(EXHIBITION_COMPOSITION)
-            float3 gradeThought(float3 colour)
+            float3 gradeThought(float3 colour, float gain)
             {
                 const float3 luma = float3(.2126,.7152,.0722);
                 float luminance = dot(colour,luma);
-                float exposed = luminance*_ThoughtGradeGain;
+                float exposed = luminance*gain;
                 // Soft highlight shoulder preserves contrast in the brighter reference plates.
                 const float knee = .73;
                 const float shoulder = .23;
                 float mapped = min(exposed,knee) + shoulder*(1-exp(-max(0,exposed-knee)/shoulder));
                 float3 warm = lerp(float3(1,.85,.70),float3(1,.91,.80),smoothstep(.32,.88,exposed));
-                float3 chroma = lerp(colour/max(luminance,.001),warm/dot(warm,luma),.76);
+                float3 chroma = lerp(colour/max(luminance,.001),warm/dot(warm,luma),
+                                     _SheetScale>0 && _SheetScale<.999 ? .94 : .76);
                 return saturate(mapped*chroma);
             }
-            #endif
-
             float4 frag(Dot i) : SV_Target
             {
                 float r=length(i.disk);
@@ -565,12 +685,18 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 #endif
                 #if defined(EXHIBITION_COMPOSITION)
                     // The prior composition format can still render without a grade.
-                    if (_ThoughtGradeGain > 0) c=gradeThought(c);
+                    if (_ThoughtGradeGain > 0) c=gradeThought(c,_ThoughtGradeGain);
+                #else
+                    if (_Plate==6 && _SheetScale>0 && _SheetScale<.999)
+                        c=gradeThought(c,.78);
                 #endif
                 #ifndef UNITY_COLORSPACE_GAMMA
                     c=GammaToLinearSpace(c);
                 #endif
-                return float4(c, _Moment.z>.5 ? saturate(max(c.r,max(c.g,c.b))*2.4) : 1);
+                // The former sky was drawn on black. Match its radiance when
+                // opening the transparent two-panel surface, including dim dust.
+                float alpha=saturate(max(c.r,max(c.g,c.b))*2.6);
+                return float4(c, _Moment.z>.5 ? lerp(1,alpha,smoothstep(0,.20,_Moment.y)) : 1);
             }
             ENDHLSL
         }
