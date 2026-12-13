@@ -1082,6 +1082,19 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float openingHold, openingActivatedAt = -1f;
     private bool openingWaiting;
 
+#if UNITY_EDITOR
+    internal bool RehearsalCampChoice => campChapter && campChapter.IsChoosing;
+    private void RehearsalQuestion(float now, float elapsed)
+    {
+        if(now<nextOpeningPageAt) return;
+        bool locked=FlowRehearsal.Current.ReadQuestion(openingSurvey.Page,OpeningHoldSeconds,out openingOption,out openingHold);
+        if(openingOption>=0 && openingSurvey.ChoosingDestination && openingHold>=.16f)
+            openingLandscape.PreviewFamily(openingSurvey.Preview(openingOption),GetComponent<MarketThoughtChat>(),elapsed);
+        if(locked) ChooseOpeningAnswer(openingOption,openingSurvey.Center(openingOption),now);
+        openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
+    }
+
+#endif
     private float UpdateOpening(float now, float duration)
     {
         float elapsed = now-inkStart;
@@ -1091,6 +1104,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         Vector2 eye = cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
             transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
         openingWaiting = ready;
+#if UNITY_EDITOR
+        if (ready && openingLandscape != null && FlowRehearsal.UsingEyes)
+            RehearsalQuestion(now,elapsed);
+        else
+#endif
         if (ready && openingLandscape != null)
         {
             int option = cursorWasInside ? openingSurvey.Hit(eye, openingOption) : -1;
@@ -1898,6 +1916,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if (properties.GetFloat("_ThoughtAge") < arrival+(WordGatheringEnabled ? 2.85f : 2.28f)) continue;
                 float distance = DriftingBounds(i).SqrDistance(position);
                 float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
+#if UNITY_EDITOR
+                if (FlowRehearsal.UsingEyes && distance<=margin*margin && word>=0)
+                {
+                    word=-1; // Overlapping targets never resolve to the nearest thought in a rehearsal.
+                    break;
+                }
+#endif
                 if (distance > margin * margin || distance >= nearest)
                     continue;
                 word = i;

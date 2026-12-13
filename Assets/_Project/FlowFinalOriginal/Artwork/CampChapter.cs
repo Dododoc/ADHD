@@ -386,6 +386,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         float elapsed = now - selectionStarted;
         bool reading = focus >= 0;
+#if UNITY_EDITOR
+        if (!FlowRehearsal.Enabled)
+#endif
         if (elapsed >= DecisionSeconds && !reading)
         {
             ChooseMostWatched(now);
@@ -462,6 +465,15 @@ internal sealed partial class CampChapter : MonoBehaviour
         for (int i = 0; i < CampThoughts.Main.Length; i++)
         {
             if (i == mainIndex || ChoiceArrival(i) <= .55f || !MainBounds(i).Contains(pointer)) continue;
+#if UNITY_EDITOR
+            if (FlowRehearsal.UsingEyes)
+            {
+                if (i!=focus && preview.Active!=null && preview.Active.Covers(MainBounds(i))) continue;
+                if (nearest>=0) return -1;
+                nearest=i;
+                continue;
+            }
+#endif
             if (i == focus) return i;
             if (preview.Active != null && preview.Active.Covers(MainBounds(i))) continue;
             float distance = (pointer-MainPosition(i)).sqrMagnitude;

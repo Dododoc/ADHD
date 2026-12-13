@@ -123,6 +123,9 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         else Tracker.StopCamera();
         Tracker.TrackingHeightFraction = 1f;
         Tracker.PointTransitionSeconds = ExhibitionParticleTarget.FlightDuration;
+#if UNITY_EDITOR
+        if (FlowFinalOriginal.FlowRehearsal.Enabled) Tracker.SurveyFrameChecked+=RecordBeforeHandoff;
+#endif
         Tracker.CalibrationPointAccepted += PointAccepted;
 #if UNITY_EDITOR
         if (UniGazeTracker.FriendTrial)
@@ -138,6 +141,13 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             WarmInvitation();
     }
 
+#if UNITY_EDITOR
+    void RecordBeforeHandoff(UniGazeReply reply)
+    {
+        if (beforeTransition != null)
+            FlowFinalOriginal.FlowRehearsal.Note("TR_FRAME "+FlowSurveyValidation.FrameState(reply));
+    }
+#endif
     void WarmInvitation()
     {
         if (Tracker.Phase == UniGazeTracker.Stage.Error) Tracker.StopCamera();
@@ -156,6 +166,9 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (Tracker)
         {
             if (passage != Passage.Complete) EndTrial("cancelled");
+#if UNITY_EDITOR
+            Tracker.SurveyFrameChecked-=RecordBeforeHandoff;
+#endif
             Tracker.CalibrationPointAccepted -= PointAccepted;
             if (passage != Passage.Complete) Tracker.StopCamera();
         }
@@ -664,6 +677,13 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             resume(input);
             Destroy(gameObject);
         }
+#if UNITY_EDITOR
+        else if (FlowFinalOriginal.FlowRehearsal.Enabled && nextScene==FinalScene)
+        {
+            FlowFinalOriginal.FlowRehearsal.Note($"HANDOFF mode={input} coverage={Tracker.GazeCoverage}");
+            SceneManager.LoadSceneAsync("Assets/_Project/Scenes/FlowFinal.unity",LoadSceneMode.Single);
+        }
+#endif
         else if (CanLoadNextScene()) SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Single);
     }
 

@@ -159,6 +159,9 @@ public sealed partial class OriginalMediaArtFlow
 
     void UpdateBranchIdle()
     {
+#if UNITY_EDITOR
+        if (FlowRehearsal.Enabled) { ResetBranchIdle(); return; }
+#endif
         if (!art || AutoPilot || branchIdleSeconds <= 0f) { ResetBranchIdle(); return; }
         bool market = Phase == "mart/choose" && art.CurrentNavigationBeat == UpperProjectionParticles.NavigationBeat.MarketChoice
             && art.CompanionMarketChoiceReady;

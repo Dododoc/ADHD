@@ -57,6 +57,9 @@ internal sealed class MindSpaceSurvey
         internal Vector2 Center(int i)
         {
             if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
+#if UNITY_EDITOR
+            if (FlowRehearsal.UsingEyes && Options.Length==6) return new Vector2(.105f+.158f*i,.42f);
+#endif
             float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : .42f;
             return new Vector2(.19f + .31f * (i % 3), y);
         }

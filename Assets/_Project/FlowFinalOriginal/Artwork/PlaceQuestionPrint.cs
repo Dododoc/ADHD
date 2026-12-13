@@ -27,6 +27,9 @@ internal sealed class PlaceQuestionPrint : IDisposable
             alphabet.Append(page.Prompt);
             foreach (string option in page.Options) alphabet.Append(option);
         }
+#if UNITY_EDITOR
+        if (FlowRehearsal.Enabled) alphabet.Append("마음이 가는 답을 잠시 바라보세요");
+#endif
         face.Cache(alphabet.ToString());
     }
 
@@ -101,6 +104,9 @@ internal sealed class PlaceQuestionPrint : IDisposable
                     focused ? 1f : .86f, i + 1, focused, Mathf.Clamp01(dwell));
             }
             string instruction = previewingAnswer ? MindSpaceSurvey.PreviewInstruction : MindSpaceSurvey.Instruction;
+#if UNITY_EDITOR
+            if (FlowRehearsal.UsingEyes) instruction="마음이 가는 답을 잠시 바라보세요";
+#endif
             DrawLine(view, instruction, new Vector2(.5f, .14f), .026f, .76f,
                 1f, .72f, 0, false, 0f);
         }

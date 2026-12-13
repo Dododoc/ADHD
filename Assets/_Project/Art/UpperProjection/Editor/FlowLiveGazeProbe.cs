@@ -4,7 +4,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
-// Comparison mode records numeric predictions during the timed trials only. No camera images.
+// Local JPEG capture is scoped to explicit test sessions in the editor.
 [InitializeOnLoad]
 internal static class FlowLiveGazeProbe
 {
@@ -160,10 +160,84 @@ internal static class FlowLiveGazeProbe
         }
     }
 
+// This entry point belongs only to the editor. Do not start the numbered test driver.
+    const string RunOnce = "Eye Tracking Development/FlowFinal 전체 시선 리허설 (9점 + 전환 3점 + 자세 보정)";
+    [MenuItem(RunOnce, true)]
+    static bool ReadyForArt() => CanStartComparison() && !EditorApplication.isUpdating;
+    [MenuItem(RunOnce, false, 5)]
+    static void RunArtwork()
+    {
+        if (!ReadyForArt()) return;
+        if (!Array.Exists(EditorBuildSettings.scenes,s => s.enabled && s.path == "Assets/_Project/Scenes/FlowFinal.unity"))
+            throw new InvalidOperationException("FlowFinal 씬을 찾을 수 없습니다.");
+        string path = "Library/FlowLiveGazeHistory/full-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff") + "Z.status";
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        File.WriteAllText(path, "FlowFinal | rehearsal | original 9pt | transition pre/post | upper pose + face height | rolling 1s | no numeric answers\n");
+        SessionState.SetString(FlowFinalOriginal.FlowRehearsal.Key,path);
+        try
+        {
+            SessionState.SetBool(BaselineSession,true);
+            ExhibitionCalibrationEditor.SelectExhibitionResolution();
+            TestTransition();
+        }
+        catch { Disarm(); throw; }
+    }
+
+    static void Disarm()
+    {
+        SessionState.EraseString(FlowFinalOriginal.FlowRehearsal.Key);
+        SessionState.EraseBool(BaselineSession);
+        SessionState.EraseBool(UniGazeTracker.WordComparisonSessionKey);
+        SessionState.EraseBool(UniGazeTracker.FriendTrialKey);
+        SessionState.EraseBool(UniGazeUnityClient.FriendPlusKey);
+        SessionState.EraseBool(FlowSurveyValidation.TransitionKey);
+        SessionState.EraseBool(UniGazeUnityClient.EyePairKey);
+        SessionState.EraseString(FlowSurveyValidation.HeadSession);
+        SessionState.EraseBool(UniGazeUnityClient.AnchorSession);
+        SessionState.EraseBool(UniGazeTracker.VisitorTrialKey);
+        SessionState.EraseBool(FlowSurveyValidation.ParticleSession);
+        SessionState.EraseBool(NativeSession);
+        SessionState.EraseBool(PeakSession);
+        Application.logMessageReceived -= RehearsalLog;
+    }
+    static void RehearsalLog(string message,string stack,LogType type)
+    {
+        if (message.StartsWith("[FlowCalibrationTrial] ")) FlowFinalOriginal.FlowRehearsal.Note(message);
+    }
+
+    const string FramesMenu = "Eye Tracking Development/테스트 카메라 입력 저장 (이 PC)";
+    [MenuItem(FramesMenu, false, 7)]
+    static void SwitchFrames()
+    {
+        SessionState.SetBool(FlowTestFrames.OptOut,!SessionState.GetBool(FlowTestFrames.OptOut,false));
+    }
+    [MenuItem(FramesMenu, true)]
+    static bool FramesEnabled()
+    {
+        Menu.SetChecked(FramesMenu,!SessionState.GetBool(FlowTestFrames.OptOut,false));
+        return CanStartComparison();
+    }
     static FlowLiveGazeProbe()
     {
         EditorApplication.playModeStateChanged += state =>
         {
+            if (state==PlayModeStateChange.ExitingPlayMode || state==PlayModeStateChange.EnteredEditMode)
+                FlowTestFrames.End();
+            if (FlowFinalOriginal.FlowRehearsal.Enabled)
+            {
+                if (state==PlayModeStateChange.EnteredPlayMode)
+                    FlowTestFrames.Begin(FlowFinalOriginal.FlowRehearsal.Report);
+                if (state==PlayModeStateChange.EnteredPlayMode)
+                    Application.logMessageReceived += RehearsalLog;
+                if (state==PlayModeStateChange.EnteredEditMode)
+                {
+                    FlowFinalOriginal.FlowRehearsal.Note("END");
+                    Disarm();
+                    if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="EyeTrackingDevelopment")
+                        ExhibitionCalibrationEditor.SelectDevelopmentResolution();
+                }
+                return;
+            }
             bool requestedInMenu = SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false);
             if (state == PlayModeStateChange.ExitingEditMode)
                 SessionState.SetBool(BaselineSession, UniGazeTracker.FriendTrial || !requestedInMenu && FreshRequest() &&
@@ -209,6 +283,7 @@ internal static class FlowLiveGazeProbe
                 archivePath = SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false)
                     ? Path.Combine("Library", "FlowLiveGazeHistory", $"{prefix}-{DateTime.UtcNow:yyyyMMdd-HHmmss-fffffff}Z.status")
                     : null;
+                if (requestedInMenu) FlowTestFrames.Begin(archivePath);
                 next = emit = findAt = start = EditorApplication.timeSinceStartup;
                 active = true;
                 checkedOnce = false;
@@ -306,6 +381,7 @@ internal static class FlowLiveGazeProbe
     static void Stop(string comparisonOutcome = "interrupted")
     {
         if (!active) return;
+        FlowTestFrames.End();
         EditorApplication.update -= Tick;
         ExhibitionParticleTarget.FlightPainted -= RecordTravel;
         UniGazeTracker.ComparisonCalibrationRead -= RecordAngle;

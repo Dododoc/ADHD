@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 public sealed class FlowSurveyValidation : MonoBehaviour
 {
     const string Report = "Library/FlowLiveGaze.status";
-    const float Settle = 1.8f, Measure = 4f;
+    internal const float Settle = 1.8f, Measure = 4f;
     const int FirstTrials = 8;
     public const string ParticleSession = "FlowFinal.LiveGaze.ParticlePreviewForPlay";
     bool particlePreview, paired;
@@ -76,6 +76,74 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         });
     }
 
+    // Measurement only. Use the three post-intro targets, never word positions or responses.
+    internal sealed class PoseBias
+    {
+        readonly List<float> rotations = new(), heights = new();
+        readonly List<(double t,float rotation,float height)> recent = new();
+        readonly List<float> xs = new(), ys = new();
+        float rotation, height, rotationScale, heightScale, bias;
+        int previous;
+        public bool Ready { get; private set; }
+        public int Applied { get; private set; }
+        public void Add(float[] r,float[] face)
+        {
+            if (!Complete(r,face)) return;
+            rotations.Add(r[0]);
+            heights.Add(face[1]);
+        }
+        static bool Complete(float[] r,float[] face) =>
+            r!=null && r.Length>0 && face!=null && face.Length>1 &&
+            float.IsFinite(r[0]) && float.IsFinite(face[1]);
+        static float Scale(List<float> values,float centre)
+        {
+            var differences = new List<float>(values.Count);
+            foreach(float v in values) differences.Add(Mathf.Abs(v-centre));
+            return 1.4826f*Mid(differences);
+        }
+        public void Fit(float? y)
+        {
+            Ready=false;
+            Clear();
+            if (!y.HasValue || !float.IsFinite(y.Value) || rotations.Count<15) return;
+            bias=y.Value;
+            rotation=Mid(rotations);
+            height=Mid(heights);
+            rotationScale=Scale(rotations,rotation);
+            heightScale=Scale(heights,height);
+            Ready=rotationScale>1e-6f && heightScale>1e-6f;
+        }
+        public void Clear()
+        {
+            previous=0;
+            recent.Clear();
+            Applied=0;
+        }
+        public float Offset(int id,double t,bool usable,float[] r,float[] face)
+        {
+            if (!Ready || !usable || !double.IsFinite(t) || !Complete(r,face))
+            {
+                recent.Clear();
+                return 0;
+            }
+            if (recent.Count>0)
+            {
+                double dt=t-recent[recent.Count-1].t;
+                if (id!=previous+1 || dt<=0 || dt>.25) recent.Clear();
+            }
+            previous=id;
+            while (recent.Count>0 && recent[0].t<t-.5) recent.RemoveAt(0);
+            recent.Add((t,r[0],face[1]));
+            if (recent.Count<3) return 0;
+            xs.Clear();
+            ys.Clear();
+            foreach (var v in recent) { xs.Add(v.rotation); ys.Add(v.height); }
+            float a=(Mid(xs)-rotation)/rotationScale, b=(Mid(ys)-height)/heightScale;
+            Applied++;
+            return bias/(1+a*a+b*b);
+        }
+    }
+
     // Identical independent targets on both sides of the handoff. Only the editor
     // logger sees the numerical samples. Nothing here can fit or select an answer.
     internal sealed class TransitionCheck
@@ -85,6 +153,36 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         const float Y = .71f; // bottom origin on the whole display
         readonly int width = Screen.width, height = Screen.height;
         readonly string phase;
+        readonly double[] starts={-1,-1,-1};
+        readonly List<float>[] residuals={new(),new(),new()};
+        internal readonly PoseBias pose = new();
+        readonly double[] first={-1,-1,-1}, last={-1,-1,-1};
+        internal void ReadProbe(UniGazeReply r)
+        {
+            if(!r.valid || !r.calibrated || !r.probeAvailable || r.measuredFaces!=1 ||
+               !(r.ageAtRead>=0 && r.ageAtRead<=.25) || !float.IsFinite(r.probeY))return;
+            for(int i=0;i<3;i++) if(starts[i]>=0 && r.sampleTime>=starts[i]+.45 && r.sampleTime<starts[i]+Dwell)
+            {
+                if(first[i]<0)first[i]=r.sampleTime;
+                last[i]=r.sampleTime;
+                pose.Add(r.probeRotation,r.probeFace);
+                residuals[i].Add(.5f-r.probeY-Y);
+            }
+        }
+        internal float? BiasY()
+        {
+            if(ended<0 || width!=Screen.width || height!=Screen.height)return null;
+            List<float> centres=new();
+            for(int i=0;i<3;i++)
+            {
+                var xs=residuals[i];
+                if(xs.Count<5 || last[i]-first[i]<.45)return null;
+                xs.Sort();
+                centres.Add((xs[(xs.Count-1)/2]+xs[xs.Count/2])*.5f);
+            }
+            centres.Sort();
+            return centres[1];
+        }
         readonly double created;
         double intro = -1, shown = -1, ended = -1;
         int index = -1;
@@ -92,6 +190,11 @@ public sealed class FlowSurveyValidation : MonoBehaviour
 
         public static void Log(System.FormattableString line)
         {
+            if (FlowFinalOriginal.FlowRehearsal.Enabled)
+            {
+                FlowFinalOriginal.FlowRehearsal.Note(System.FormattableString.Invariant(line));
+                return;
+            }
             try { File.AppendAllText(Report, System.FormattableString.Invariant(line) + "\n"); }
             catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
             { Debug.LogWarning("[Transition] " + e.Message); }
@@ -149,7 +252,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
                         Log($"TR_END {phase} {now:F6}");
                         return;
                     }
-                    shown = now;
+                    shown = starts[index] = now;
                     Log($"TR_POINT {phase} {index+1} {shown:F6} {X[index]:F4} {Y:F4}");
                 }
                 float cx = width*X[index];
@@ -310,6 +413,10 @@ public sealed class FlowSurveyValidation : MonoBehaviour
     double started;
     bool asking;
     readonly WordFixationProbe probe = new();
+    // All candidates freeze before the answer prompt and never trigger a visible choice.
+    readonly FlowFinalOriginal.FlowRehearsal.Stream blinkProbe=new(), verticalProbe=new(), spatialProbe=new();
+    PoseBias pose;
+    float? verticalBias;
     public event System.Action OnComparisonFinished;
     public bool CompletedComparison { get; private set; }
     double showFinalUntil;
@@ -347,6 +454,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         trial++;
         paintBurst = default;
         probe.Clear(paired);
+        blinkProbe.Clear(); verticalProbe.Clear(); spatialProbe.Clear(); pose?.Clear();
         predicted = strongest = -1;
         best = 0;
         renderedFrames = 0;
@@ -477,7 +585,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
     }
     void Observe(UniGazeReply r)
     {
-        if (afterTransition != null) return;
+        if (afterTransition != null) { afterTransition.ReadProbe(r); return; }
         if (head != null) { head.Observe(r); return; }
         if (asking || showFinalUntil > 0 || !art || !art.CompanionCamera ||
             r.sampleTime >= started + Settle + Measure) return;
@@ -488,7 +596,27 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         {
             Vector2 upper = r.probeAvailable ? (Vector2)art.CompanionCamera.ScreenToViewportPoint(
                 new Vector3((r.probeX+.5f)*Screen.width,(.5f-r.probeY)*Screen.height,0)) : default;
-            probe.Observe(r, upper, started + Settle, survey, art.ProbeSettings, art.ProbeSeconds, Now);
+            double readAt=Now;
+            probe.Observe(r, upper, started + Settle, survey, art.ProbeSettings, art.ProbeSeconds, readAt);
+            if(TransitionTrial)
+            {
+                bool ok=r.probeAvailable && r.valid && r.calibrated;
+                blinkProbe.Feed(readAt,r.id,r.sampleTime,r.ageAtRead,upper,ok,survey.Page,art.ProbeSeconds,
+                    !ok && r.reason=="eyes-closed" && r.measuredFaces==1);
+                Vector2 shifted=upper;
+                if(verticalBias.HasValue) shifted.y-=verticalBias.Value*Screen.height/art.CompanionCamera.pixelRect.height;
+                verticalProbe.Feed(readAt,r.id,r.sampleTime,r.ageAtRead,shifted,ok && upper.x>=0 &&
+                    upper.x<=1 && upper.y>=0 && upper.y<=1,survey.Page,art.ProbeSeconds);
+                if(pose!=null && pose.Ready)
+                {
+                    bool usable=ok && r.measuredFaces==1 && r.ageAtRead>=0 && r.ageAtRead<=.25 &&
+                        upper.x>=0 && upper.x<=1 && upper.y>=0 && upper.y<=1;
+                    var adjusted=upper;
+                    float offset=pose.Offset(r.id,r.sampleTime,usable,r.probeRotation,r.probeFace);
+                    adjusted.y-=offset*Screen.height/art.CompanionCamera.pixelRect.height;
+                    spatialProbe.Feed(readAt,r.id,r.sampleTime,r.ageAtRead,adjusted,usable,survey.Page,art.ProbeSeconds);
+                }
+            }
         }
         if (r.ageAtRead > .25) { stale++; return; }
         if (r.meteredEyes)
@@ -520,6 +648,9 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         if (afterTransition != null)
         {
             if (!afterTransition.Finished(Now,tracker && tracker.CalibrationFinished && art && art.SurveyWaiting)) return;
+            verticalBias=afterTransition.BiasY();
+            pose=afterTransition.pose;
+            pose.Fit(verticalBias);
             afterTransition = null;
             if (!tracker || !tracker.CalibrationFinished || !art || !art.SurveyWaiting)
             {
@@ -566,6 +697,12 @@ public sealed class FlowSurveyValidation : MonoBehaviour
                     if (anchorTrial)
                         File.AppendAllText(Report, $"ANCHOR {trial} {JsonUtility.ToJson(reference)}\n");
                     probe.Finish(Report, trial, survey, started + Settle + Measure);
+                    if(TransitionTrial)
+                    {
+                        string bias=verticalBias?.ToString("F7",System.Globalization.CultureInfo.InvariantCulture)??"unavailable";
+                        File.AppendAllText(Report,$"POSE_SHADOW {trial} available={pose?.Ready==true} spatial={spatialProbe.Locked} frames={pose?.Applied??0}\n");
+                        File.AppendAllText(Report,System.FormattableString.Invariant($"SHADOW {trial} blink={blinkProbe.Locked} vertical={verticalProbe.Locked} y={bias} start={started+Settle:F7} seconds={art.ProbeSeconds:F3}\n"));
+                    }
                     string levels = eyeReadings > 0 ? $"{leftSum / (float)eyeReadings:F1}/{rightSum / (float)eyeReadings:F1}" : "n/a";
                     File.AppendAllText(Report, $"LIGHT {trial} eyeLightLR={levels} metered={eyeReadings} exposureRejects={darkFrames} faceCountRejected={faceMisses} fresh={ages.Count - stale}\n");
                 }
@@ -700,7 +837,7 @@ internal sealed class WordFixationProbe
         previous = lastTime = double.NegativeInfinity;
         Break();
     }
-    void Break()
+    internal void Break()
     {
         rawWindow.Clear();
         rawTimes.Clear();
@@ -806,7 +943,7 @@ internal sealed class WordFixationProbe
 
     // Causal, target-independent median. Two consecutive observations displaced
     // in the same direction end the old fixation. Invalid samples clear both lists.
-    Vector2 RollingPosition(double t, Vector2 uv, GazeChoiceSettings settings)
+    internal Vector2 RollingPosition(double t, Vector2 uv, GazeChoiceSettings settings)
     {
         while (rawTimes.Count > 0 && t - rawTimes[0] > 1.0)
         {

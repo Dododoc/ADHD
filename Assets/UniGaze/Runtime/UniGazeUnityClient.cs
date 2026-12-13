@@ -315,6 +315,7 @@ public sealed class UniGazeUnityClient : IDisposable
                 }
             }
 #if UNITY_EDITOR
+            FlowTestFrames.Store(sent.jpeg,sent.target,result);
             if (!string.IsNullOrEmpty(sent.visitorPhase) && result.ok)
             {
                 if (string.IsNullOrEmpty(result.visitorState))
@@ -466,3 +467,119 @@ public sealed class UniGazeReply
     [NonSerialized] public double sampleTime, ageAtRead, ageAtJpeg;
     [NonSerialized] public bool workerValid;
 }
+
+#if UNITY_EDITOR
+// Only the explicit development trials arm the recorder. Ordinary play and builds never do.
+public static class FlowTestFrames
+{
+    public const string OptOut="EyeTrackingDevelopment.SkipLocalFrames";
+    public static bool Recording=>sink!=null;
+    static Writer sink;
+    public static void Begin(string archive)
+    {
+        End();
+        if (Application.isBatchMode || !Application.isPlaying || string.IsNullOrEmpty(archive) ||
+            UnityEditor.SessionState.GetBool(OptOut,false) ||
+            !UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey,false)) return;
+        try
+        {
+            string root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"ADHD","GazeTests");
+            var path=Path.Combine(root,Path.GetFileNameWithoutExtension(archive));
+            sink=new Writer(path,Screen.width,Screen.height,UniGazeTracker.FriendTrial);
+            UnityEngine.Debug.Log("[GazeTests] 추적용 카메라 입력을 이 PC에 저장합니다. "+path);
+        }
+        catch(Exception e){UnityEngine.Debug.LogWarning("[GazeTests] 저장 시작 실패 "+e.Message);}
+    }
+    internal static void Store(string jpeg,float[] target,UniGazeReply r)
+    {
+        if(sink==null || (r.op!="frame" && r.op!="reset" && r.op!="fit"))return;
+        try { sink.Add(jpeg,target,r); }
+        catch(Exception e) { UnityEngine.Debug.LogWarning("[GazeTests] "+e.Message);End(); }
+    }
+    public static void End()
+    {
+        var last=sink; sink=null;
+        if(last==null)return;
+        try
+        {
+            last.Close();
+            if(last.Dropped>0 || last.Error!=null) UnityEngine.Debug.LogWarning($"[GazeTests] 저장 누락 {last.Dropped} {last.Error}");
+            else UnityEngine.Debug.Log($"[GazeTests] 카메라 입력 {last.Saved}개 저장 완료");
+        }
+        catch(Exception e){UnityEngine.Debug.LogWarning("[GazeTests] "+e.Message);}
+    }
+    [Serializable] sealed class Row
+    {
+        public string op,file,reason;
+        public int id,point,epoch,faces;
+        public double t,delay;
+        public bool ok,valid,calibrated,workerValid;
+        public float[] target,angles,uv,ear,face,head;
+        public int[] light;
+    }
+    internal sealed class Writer
+    {
+        readonly System.Collections.Concurrent.BlockingCollection<(string row,string file,string encoded)> queue=new(16);
+        readonly string dir;
+        readonly Task saving;
+        readonly DriveInfo device;
+        int sequence;
+        public int Dropped {get;private set;}
+        public int Saved {get;private set;}
+        public volatile string Error;
+        public Writer(string path,int width,int height,bool friend)
+        {
+            dir=Path.GetFullPath(path);
+            device=new DriveInfo(Path.GetPathRoot(dir));
+            if(Directory.Exists(dir))throw new IOException("중복된 회차입니다.");
+            if(device.AvailableFreeSpace<2L*1024*1024*1024)throw new IOException("저장 공간이 부족합니다.");
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir,"session.json"),
+                "{\"schema\":1,\"width\":"+width+",\"height\":"+height+",\"worker\":\""+(friend?"FriendOriginal":"development")+"\"}");
+            saving=Task.Run(Consume);
+        }
+        internal void Add(string jpeg,float[] target,UniGazeReply r)
+        {
+            if(Error!=null)throw new IOException(Error);
+            string file=r.op=="frame" ? (++sequence).ToString("D6")+".jpg" : "";
+            string row=JsonUtility.ToJson(new Row {
+                file=file,id=r.id,epoch=r.cameraSession,op=r.op,ok=r.ok,point=r.point,target=target,
+                t=r.sampleTime,delay=r.ageAtRead,workerValid=r.workerValid,valid=r.valid,reason=r.reason,
+                calibrated=r.calibrated,faces=r.measuredFaces,ear=r.measuredEar,face=r.probeFace,
+                head=r.probeRotation,angles=r.inputPitchYaw,light=r.meteredEyes?new[]{r.leftLuma,r.rightLuma}:null,
+                uv=r.probeAvailable?new[]{.5f+r.probeX,.5f-r.probeY}:null});
+            if(!queue.TryAdd((row,file,jpeg)))
+            {
+                Dropped++;
+                throw new IOException("저장 대기열 한도 초과");
+            }
+        }
+        void Consume()
+        {
+            try
+            {
+                using var manifest=new StreamWriter(Path.Combine(dir,"frames.jsonl"),false,new UTF8Encoding(false)){AutoFlush=true};
+                foreach(var item in queue.GetConsumingEnumerable())
+                {
+                    if(item.file.Length>0)
+                    {
+                        if(Saved%32==0 && device.AvailableFreeSpace<2L*1024*1024*1024)
+                            throw new IOException("저장 공간이 부족합니다.");
+                        File.WriteAllBytes(Path.Combine(dir,item.file),Convert.FromBase64String(item.encoded));
+                        Saved++;
+                    }
+                    manifest.WriteLine(item.row);
+                }
+            }
+            catch(Exception e){Error=e.Message;}
+        }
+        internal void Close()
+        {
+            queue.CompleteAdding();
+            saving.GetAwaiter().GetResult();
+            queue.Dispose();
+            if(Error==null && Dropped==0) File.WriteAllText(Path.Combine(dir,"saved.count"),Saved.ToString());
+        }
+    }
+}
+#endif
