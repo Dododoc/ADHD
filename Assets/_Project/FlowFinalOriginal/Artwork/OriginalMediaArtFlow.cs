@@ -87,6 +87,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         art.CompanionCampStarted+=value=>
         {
             camp=value;camp.CompanionMode=true;
+            camp.WaitForFullFlight = gatherWordsAfterLandscape;
             camp.CompanionMainSelected+=index=>
             {
                 if(camp != value) return;
@@ -118,7 +119,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         if(keyboard!=null)
         {
             if(keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
-            if(keyboard.lKey.wasPressedThisFrame) showLowerLink = !showLowerLink;
+            if(!gatherWordsAfterLandscape && keyboard.lKey.wasPressedThisFrame) showLowerLink = !showLowerLink;
             if(keyboard.rKey.wasPressedThisFrame){Restart();return;}
             // The text-entry chat owns the arrows and Space while the artwork is disabled.
             if (art != null && art.isActiveAndEnabled)
@@ -321,6 +322,15 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     {
         Phase="camp/choose";lower.ClearLand();
         WaitScreen((string)data["camp"]["hub"]);
+        if (gatherWordsAfterLandscape)
+        {
+            // Commit preloads the approach. Keep the hub still until the upper
+            // artwork signals completion, including after a rewind or skip.
+            while (!campReady) yield return null;
+            Phase = "camp/approach";
+            yield return Play(Items(data["camp"]["initial"][campMain]["approach"]));
+            yield break;
+        }
         int seenVersion=-1;
         Coroutine preview=null;
         bool previewDone=true;

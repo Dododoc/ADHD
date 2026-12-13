@@ -104,6 +104,16 @@ namespace ADHD.Flow
 
         [Header("개발용")]
         [SerializeField] bool showCutLabel = true;
+        bool hideDevelopmentLabels;
+
+        internal void HideDevelopmentLabels()
+        {
+            hideDevelopmentLabels = true;
+            showCutLabel = markPhotoCuts = false;
+            if (label) label.text = "";
+            if (photoBadge) photoBadge.text = "";
+            if (modeToast) modeToast.text = "";
+        }
         [Tooltip("시험: 컷 그림 대신 이 영상을 계속 반복해서 보여 준다 (저장소 기준 경로). F6으로 켜고 끔")]
         [SerializeField] string testVideo = "Art/Video/play/S1-1.mp4";
         [SerializeField] bool testVideoLoop = false;
@@ -480,10 +490,10 @@ namespace ADHD.Flow
                 if (k.f5Key.wasPressedThisFrame)
                 {
                     lookMode = lookMode == LookMode.Color ? LookMode.Mono : lookMode == LookMode.Mono ? LookMode.Pixel : lookMode == LookMode.Pixel ? LookMode.Off : LookMode.Color;
-                    if (modeToast != null) { modeToast.text = "디자인: " + LookName(lookMode) + "  (F5)"; toastUntil = Time.unscaledTime + 1.6f; }
+                    if (!hideDevelopmentLabels && modeToast != null) { modeToast.text = "디자인: " + LookName(lookMode) + "  (F5)"; toastUntil = Time.unscaledTime + 1.6f; }
                 }
                 if (k.f6Key.wasPressedThisFrame) SetTestLoop(!testVideoLoop);
-                if (k.hKey.wasPressedThisFrame) { showCutLabel = !showCutLabel; if (!showCutLabel) label.text = ""; }   // H: 아래쪽 개발용 글자(컷 이름 · F키 값) 숨기기 / 보이기 (시연용)
+                if (!hideDevelopmentLabels && k.hKey.wasPressedThisFrame) { showCutLabel = !showCutLabel; if (!showCutLabel) label.text = ""; }
                 if (k.f12Key.wasPressedThisFrame) crossFrames = crossFrames > 0 ? 0 : 5;
                 if (k.f10Key.wasPressedThisFrame) dimAlpha = dimAlpha > 0.4f ? 0.3f : dimAlpha > 0.2f ? 0.15f : dimAlpha > 0.05f ? 0f : 0.55f;
                 if (lookMode == LookMode.Mono || lookMode == LookMode.Color)

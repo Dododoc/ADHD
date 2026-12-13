@@ -256,7 +256,9 @@ def main():
         if args.only and name not in args.only:
             continue
         from thought_space_layout import compose
+        from bake_passing_layers import add_layers
         data = compose(name, args.images / (label + ".png"), args.elements / (name + ".png"), DEPTH_GUIDES[name], origin)
+        data = add_layers(name, data, args.elements)
         (args.output / (name + ".bytes")).write_bytes(data)
 
 

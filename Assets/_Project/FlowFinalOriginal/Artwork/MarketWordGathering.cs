@@ -149,11 +149,13 @@ internal sealed class MarketWordGathering : IDisposable
 
     // Shared by the collection and the closing inner monologue. Both render
     // the same moving folds, independent of the interactive word layer.
+    internal const float UnfoldSeconds = 5.8f;
     internal static void DrawCurrent(CommandBuffer draw, RenderTexture target, Texture2D dust,
-        Material light, float elapsed, float brightness)
+        Material light, float elapsed, float brightness, bool afterFlight = false)
     {
         if (!light) { draw.Blit(dust, target); return; }
         float frame = (float)target.width / target.height;
+        light.SetFloat("_Unfold", afterFlight ? Mathf.Clamp01(elapsed / UnfoldSeconds) : 1f);
         light.SetVector("_Dust", new Vector4(elapsed, brightness, frame, frame*dust.height/dust.width));
         draw.Blit(dust, target, light, 0);
         draw.SetRenderTarget(target);
@@ -161,7 +163,7 @@ internal sealed class MarketWordGathering : IDisposable
         draw.DrawProcedural(Matrix4x4.identity, light, 1, MeshTopology.Triangles, 6*5*grainsPerFold);
     }
 
-    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f)
+    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f, float currentAge = 0f)
     {
         if (previousAge > elapsed || observed > readings.Count)
         {
@@ -194,7 +196,9 @@ internal sealed class MarketWordGathering : IDisposable
         draw.ClearRenderTarget(true, true, Color.black);
         if (dust)
         {
-            DrawCurrent(draw, depthPlate, dust, light, elapsed, Ease(elapsed/1.25f)*(1-.60f*closing));
+            float gain = withObjects ? 1f : Ease(elapsed/1.25f);
+            DrawCurrent(draw, depthPlate, dust, light, withObjects ? currentAge : elapsed,
+                gain*(1-.60f*closing),withObjects);
             draw.SetRenderTarget(depthPlate);
             draw.ClearRenderTarget(true, false, Color.black);
         }
@@ -246,7 +250,7 @@ internal sealed class MarketWordGathering : IDisposable
                 10f*Mathf.Sin(.12f*run+phase), .18f*bend);
             var frame = Place(local,tilt,scale);
             float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
-            float visibility = Ease(age/.75f)*(1f-Ease((progress-.84f)/.16f));
+            float visibility = Ease(age/(withObjects ? 1.40f : .75f))*(1f-Ease((progress-.84f)/.16f));
             visibility *= Mathf.Lerp(.63f,1f,Ease(progress/.45f));
             // The launch and the last radial bloom each stay in this word's own pocket.
             word.glyph.properties.SetVector("_PocketBloom",new Vector4(open, bloom, phase, 1));
@@ -258,7 +262,7 @@ internal sealed class MarketWordGathering : IDisposable
                 var spin = Quaternion.Euler(-2f + 6f*Mathf.Sin(elapsed*.29f+phase),
                     3f + 21f*Mathf.Sin(elapsed*.29f+phase), 4f*Mathf.Cos(elapsed*.20f-phase));
                 var objectFrame = Place(at, tilt * spin, formScale);
-                Show(word.form, objectFrame, frame, .64f * visibility * Ease((age-.16f)/1.25f),
+                Show(word.form, objectFrame, frame, .64f * visibility * Ease((age-.86f)/1.63f),
                     0, word.sourceRelief ? -2 : -1, 0);
             }
         }

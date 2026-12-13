@@ -18,14 +18,13 @@ internal sealed class MarketLettering : IDisposable
     // Eight main thoughts, six peripheral thoughts and the three-line opening phrase.
     public readonly Rect[] WordAreas = new Rect[15];
     readonly Font font;
-    public Texture2D Events { get; private set; }
     public readonly List<(Vector3 home, Vector2 travel)> Opening = new();
     public readonly string[] Main, Ambient;
     public readonly string[][] Tails;
-    static readonly string[] Interruptions = {
-        "와르르!  뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
-        "아, 집에 보일러 안 끄고 나왔다!", "옷에 실밥이…",
-        "어제 다이소에서 뭐 사려고 했는데 뭐지…", "뭐지?"
+    internal static readonly string[] Interruptions = {
+        "와르르! 뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
+        "아, 집에 보일러\n안 끄고 나왔다!", "옷에 실밥이…",
+        "어제 다이소에서\n뭐 사려고 했더라…"
     };
     static readonly Vector2[] MainCenters = {
         new(-4.78f,2.35f),new(-1.13f,2.05f),new(1.04f,.96f),new(4.53f,2.80f),
@@ -79,7 +78,6 @@ internal sealed class MarketLettering : IDisposable
         Cache(alphabet,field:true);
         BuildOpeningGrains();
         BuildWordMasks();
-        BuildEventAtlas();
     }
     private void BuildOpeningGrains()
     {
@@ -391,34 +389,6 @@ internal sealed class MarketLettering : IDisposable
         }
         return r;
     }
-    void BuildEventAtlas()
-    {
-        const int w=1280,h=96;
-        Color32[] px=new Color32[w*h*7];
-        var silhouette = new byte[w*h];
-        var distance = new float[(w+2)*(h+2)];
-        Array.Fill(distance,float.PositiveInfinity);
-        var area = new Rect(-6.9f,-.55f,13.8f,1.10f);
-        for(int row=0;row<7;row++)
-        {
-            Array.Clear(silhouette,0,silhouette.Length);
-            int start = (6-row)*h*w;
-            var points=new List<Vector3>();
-            Typeset(points,Interruptions[row],Vector2.zero,.70f,12.6f);
-            foreach(var p in points)
-            {
-                int x=Mathf.RoundToInt((p.x/13.8f+.5f)*w), y=Mathf.RoundToInt((p.y/1.10f+.5f)*h);
-                for(int dy=-1;dy<=1;dy++)for(int dx=-1;dx<=1;dx++)
-                    if(x+dx>=0 && x+dx<w && y+dy>=0 && y+dy<h)
-                        silhouette[(y+dy)*w+x+dx]=255;
-            }
-            for (int i=0; i<silhouette.Length; i++) px[start+i].g = silhouette[i];
-            ExpandStroke(silhouette,0,w,w,h,area,.09f,distance);
-            for (int i=0; i<silhouette.Length; i++) px[start+i].r = silhouette[i];
-        }
-        Events=new Texture2D(w,7*h,TextureFormat.RGBA32,true,true);
-        Events.wrapMode=TextureWrapMode.Clamp;Events.SetPixels32(px);Events.Apply(true,true);
-    }
-    public void Dispose(){if(WordMasks!=null) UnityEngine.Object.Destroy(WordMasks);if(Events!=null) UnityEngine.Object.Destroy(Events);}
+    public void Dispose(){if(WordMasks!=null) UnityEngine.Object.Destroy(WordMasks);}
 }
 }

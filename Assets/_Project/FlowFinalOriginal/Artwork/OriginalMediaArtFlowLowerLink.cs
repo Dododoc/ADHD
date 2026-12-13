@@ -109,6 +109,7 @@ public sealed partial class OriginalMediaArtFlow
         if (!lower) return;
         if (gatherWordsAfterLandscape)
         {
+            lower.HideDevelopmentLabels();
             marketGlass = Resources.Load<AudioClip>("FlowFinalMarketGlass");
             campEmbers = Resources.Load<AudioClip>("FlowFinalCampEmbers");
             wordSound = gameObject.AddComponent<AudioSource>();
@@ -190,16 +191,18 @@ public sealed partial class OriginalMediaArtFlow
 
     void UpdateEndingCurrent()
     {
-        // The result film starts while the sculpture is still on screen.
-        // Crossfade only its last drifting fragments into the moving field.
-        bool dissolving = Phase == "camp/result" && camp && camp.ResultFormationAge >= 12.5f;
+        // Keep the same quiet current across the change from held hub to film.
+        bool dissolving = camp && (Phase == "camp/choose" || Phase == "camp/approach" || Phase == "camp/result")
+            && camp.ResultFormationAge >= ThoughtGrainFormation.WallFlightSeconds;
         if (!dissolving && Phase != "ending" && Phase != "diary")
         {
             if (endingField) ReleaseEndingField();
             currentAge = currentLight = 0f;
             return;
         }
-        currentAge += Time.deltaTime;
+        // One animation clock across the paused shot, contact, film and diary.
+        currentAge = dissolving ? camp.ResultFormationAge - ThoughtGrainFormation.WallFlightSeconds
+                                : currentAge + Time.deltaTime;
         float light = Phase == "diary" ? .09f : .43f;
         currentLight = Mathf.MoveTowards(currentLight, light, Time.deltaTime * .4f);
     }
@@ -229,7 +232,7 @@ public sealed partial class OriginalMediaArtFlow
             endingField.Create();
         }
         endingDraw.Clear();
-        MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight);
+        MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight, true);
         var previousTarget = RenderTexture.active;
         bool previousGamma = GL.sRGBWrite;
         GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
@@ -237,8 +240,21 @@ public sealed partial class OriginalMediaArtFlow
         RenderTexture.active = previousTarget;
         GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
         var previous = GUI.color;
-        GUI.color = new Color(1,1,1,Mathf.SmoothStep(0,1,currentAge/2.4f));
-        GUI.DrawTexture(new Rect(0,0,width,height), endingField);
+        // Keep the air transparent over the falling grains. After contact
+        // ease back to the original GUI exposure used by the ending and diary.
+        float blend = Mathf.SmoothStep(0,1,Mathf.InverseLerp(ThoughtGrainFormation.FilmDelay,
+            MarketWordGathering.UnfoldSeconds,currentAge));
+        var area = new Rect(0,0,width,height);
+        if (blend < 1f)
+        {
+            GUI.color = Color.white;
+            Graphics.DrawTexture(area,endingField,wall,3);
+        }
+        if (blend > 0f)
+        {
+            GUI.color = new Color(1,1,1,blend);
+            GUI.DrawTexture(area,endingField);
+        }
         GL.sRGBWrite = previousGamma;
         GUI.color = previous;
     }

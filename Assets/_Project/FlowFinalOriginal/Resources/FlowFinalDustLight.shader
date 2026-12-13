@@ -13,6 +13,7 @@ Shader "Hidden/FlowFinal/DustLight"
             #include "UnityCG.cginc"
             sampler2D _MainTex;
             float4 _MainTex_TexelSize, _Dust;
+            float _Unfold;
             half4 Fragment(v2f_img i) : SV_Target
             {
                 float k = _Dust.z * _MainTex_TexelSize.w / _MainTex_TexelSize.z;
@@ -26,7 +27,11 @@ Shader "Hidden/FlowFinal/DustLight"
                 float veil = .5+.5*cos(2*a + 4.8*log(1+6*u) - .42*_Dust.x);
                 float core = .53+.025*sin(.54*_Dust.x);
                 float light = lerp(core,.105+.15*veil*veil,smoothstep(.025,.34,u));
-                return half4(col * light * _Dust.y,1);
+                // Glow travels in along the folds; the luminous centre is last.
+                float late=1-smoothstep(.025,.46,u);
+                float arrival=.02+.17*late+.054*veil;
+                float seen=smoothstep(arrival,.72+.26*late,_Unfold);
+                return half4(col * light * _Dust.y * seen*seen,1);
             }
             ENDHLSL
         }
@@ -41,6 +46,7 @@ Shader "Hidden/FlowFinal/DustLight"
             #pragma fragment Frag
             #include "UnityCG.cginc"
             float4 _Dust;
+            float _Unfold;
             struct Dust { float4 pos : SV_POSITION; float2 corner : TEXCOORD0; float3 ink : TEXCOORD1; };
 
             // Integer seeds stay stable across frames and avoid stripes on long strands.
@@ -121,6 +127,9 @@ Shader "Hidden/FlowFinal/DustLight"
                 float glow=(.018+.103*glint*glint+.25*pow(glint,24))*(.52+.68*tide);
                 glow*=lerp(1,.25,nearLayer)*lerp(.30,1,smoothstep(.025,.29,radius));
                 glow*=lane>=3u ? .55 : 1;
+                float delay=.08*(1-envelope)+.14*x+.074*sin(phase+4*u)+.078;
+                float seen=smoothstep(delay,delay+.64,_Unfold);
+                glow*=seen*seen;
                 Dust o;
                 o.pos=float4(page*2,0,1);
                 #if UNITY_UV_STARTS_AT_TOP
@@ -169,6 +178,22 @@ Shader "Hidden/FlowFinal/DustLight"
                 // Fade the upper corners into the same quiet ground above the wings.
                 float cover=uv.y>=.5 ? 1-film : top*(1-smoothstep(-.07,.05,inset/_Wall.y));
                 return float4(ink,cover);
+            }
+            ENDHLSL
+        }
+        // The closing current lies over the black sky and the last flying motes.
+        Pass
+        {
+            Blend One One
+            ColorMask RGB
+            HLSLPROGRAM
+            #pragma vertex vert_img
+            #pragma fragment ClosingField
+            #include "UnityCG.cginc"
+            sampler2D _MainTex;
+            half4 ClosingField(v2f_img i) : SV_Target
+            {
+                return half4(tex2D(_MainTex,i.uv).rgb,1);
             }
             ENDHLSL
         }
