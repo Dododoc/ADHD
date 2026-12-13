@@ -88,15 +88,52 @@ internal static partial class MarketVideoLandmarks
         _ => (null,null)
     };
 
-    internal static MarketMemory Hit(string cut,bool end,Vector2 imageUv,bool includeArrival = false)
+    // Authored foreground props occupy part of another object's rectangle (a memo fills
+    // the phone screen). The enclosing object's effective area excludes its foreground.
+    // Unrelated, partially overlapping boxes have no unique gaze target.
+    struct VisiblePatch
+    {
+        internal MarketMemory Memory;
+        Rect bounds;
+
+        internal bool Include(MarketMemory incoming, Rect rect)
+        {
+            if (Memory.Text == null)
+            {
+                Memory = incoming;
+                bounds = rect;
+                return true;
+            }
+            if (Memory.Text == incoming.Text && Memory.Kind == incoming.Kind) return true;
+            bool oldEnclosesNew = Encloses(bounds, rect);
+            bool newEnclosesOld = Encloses(rect, bounds);
+            if (oldEnclosesNew == newEnclosesOld) return false;
+            if (oldEnclosesNew)
+            {
+                Memory = incoming;
+                bounds = rect;
+            }
+            return true;
+        }
+
+        static bool Encloses(Rect outer, Rect inner) => outer.xMin <= inner.xMin &&
+            outer.xMax >= inner.xMax && outer.yMin <= inner.yMin && outer.yMax >= inner.yMax;
+    }
+
+    internal static MarketMemory Hit(string cut,bool end,Vector2 imageUv,bool includeArrival = false, bool unique = false)
     {
         var views=Views(cut,includeArrival);
         var patches=end ? views.end : views.start;
         if (patches==null) return default;
         var topOrigin=new Vector2(imageUv.x,1-imageUv.y);
+        var visible = new VisiblePatch();
         foreach (var patch in patches)
-            if (patch.bounds.Contains(topOrigin)) return patch.memory;
-        return default;
+        {
+            if (!patch.bounds.Contains(topOrigin)) continue;
+            if (!unique) return patch.memory;
+            if (!visible.Include(patch.memory, patch.bounds)) return default;
+        }
+        return visible.Memory;
     }
 }
 

@@ -14,5 +14,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/FlowPrototype.unity
     guid: 3d06e4982e32c88428e755cf3e967b02
+  - enabled: 1
+    path: Assets/_Project/Scenes/EyeTrackingCalibration.unity
+    guid: 1c225a24caabb59542ffe2130f9239c0
+  - enabled: 1
+    path: Assets/_Project/Scenes/EyeTrackingDevelopment.unity
+    guid: 5d14ccba32d9c830bb935cf6f64f0a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

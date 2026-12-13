@@ -9,15 +9,45 @@ public static class ExhibitionCalibrationEditor
     public const string ScenePath = "Assets/_Project/Scenes/ExhibitionCalibration.unity";
     const string PreviousStartKey = "ParticlePrelude.PreviousPlayStart";
 
-    [MenuItem("Exhibition/입자 프롤로그 미리보기")]
-    public static void PlayCalibration()
+    const string Artwork = "Assets/_Project/Scenes/FlowFinal.unity";
+    const string Development = "Assets/_Project/Scenes/EyeTrackingDevelopment.unity";
+    const string DevelopmentPrelude = "Assets/_Project/Scenes/EyeTrackingCalibration.unity";
+
+    [MenuItem("FlowFinal/통합 작품 씬 열기", false, 1)]
+    public static void OpenOriginal() => OpenScene(Artwork);
+
+    [MenuItem("FlowFinal/처음부터 전체 재생", false, 2)]
+    public static void PlayOriginal() => PlayCalibration(true);
+
+    [MenuItem("Eye Tracking Development/개발 씬 열기", false, 1)]
+    public static void OpenDevelopment() => OpenScene(Development);
+
+    [MenuItem("Eye Tracking Development/개발판 전체 재생", false, 2)]
+    public static void PlayDevelopment() => PlayDevelopment(true);
+
+    [MenuItem("FlowFinal/통합 작품 씬 열기", true)]
+    [MenuItem("FlowFinal/처음부터 전체 재생", true)]
+    [MenuItem("Eye Tracking Development/개발 씬 열기", true)]
+    [MenuItem("Eye Tracking Development/개발판 전체 재생", true)]
+    static bool Ready() => !EditorApplication.isPlayingOrWillChangePlaymode && !EditorApplication.isCompiling;
+
+    static void OpenScene(string path)
     {
-        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
-        // Preserve importers' existing paths when Unity merges an older package by GUID.
-        var path = AssetDatabase.GUIDToAssetPath("9864e63e068557b3aa7bb6a9ffa5e27b");
+        if (!Ready() || !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EditorSceneManager.OpenScene(path);
+    }
+
+    [MenuItem("Exhibition/입자 프롤로그 미리보기")]
+    public static void PlayCalibration() => PlayCalibration(true);
+    public static void PlayCalibration(bool useExhibitionResolution) => Play(ScenePath, useExhibitionResolution);
+    public static void PlayDevelopment(bool useExhibitionResolution) => Play(DevelopmentPrelude, useExhibitionResolution);
+
+    static void Play(string path, bool useExhibitionResolution)
+    {
+        if (!Ready()) return;
         var scene = AssetDatabase.LoadAssetAtPath<SceneAsset>(path);
         if (!scene) throw new InvalidOperationException("프롤로그 씬을 찾을 수 없습니다.");
-        SelectExhibitionResolution();
+        if (useExhibitionResolution) SelectForScene(path);
         var previous = EditorSceneManager.playModeStartScene;
         string previousGuid = previous ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(previous)) : "";
         SessionState.SetString(PreviousStartKey, previousGuid);
@@ -28,6 +58,17 @@ public static class ExhibitionCalibrationEditor
     [InitializeOnLoadMethod]
     static void WatchPreview()
     {
+        if (!Application.isBatchMode)
+        {
+            EditorSceneManager.sceneOpened += (scene, mode) =>
+            {
+                if (mode == OpenSceneMode.Single && Ready()) SelectForScene(scene.path);
+            };
+            EditorApplication.delayCall += () =>
+            {
+                if (Ready()) SelectForScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path);
+            };
+        }
         EditorApplication.playModeStateChanged += state =>
         {
             if (state != PlayModeStateChange.EnteredPlayMode && state != PlayModeStateChange.EnteredEditMode) return;
@@ -39,9 +80,20 @@ public static class ExhibitionCalibrationEditor
         };
     }
 
-    // Unity 6 exposes fixed-size Game view presets through its editor assembly.
-    [MenuItem("Exhibition/Game 뷰를 1920×2160으로 맞추기")]
-    public static void SelectExhibitionResolution()
+    static void SelectForScene(string path)
+    {
+        if (path == Artwork || path == ScenePath) SelectExhibitionResolution();
+        else if (path == Development || path == DevelopmentPrelude) SelectDevelopmentResolution();
+    }
+
+    [MenuItem("FlowFinal/프로젝터 화면 2496×2160", false, 3)]
+    [MenuItem("Exhibition/Game 뷰를 2496×2160으로 맞추기")]
+    public static void SelectExhibitionResolution() => SelectSize(ADHD.Output.ExhibitionOutput.WallWidth, "FlowFinal");
+
+    [MenuItem("Eye Tracking Development/개발 화면 1920×2160", false, 3)]
+    public static void SelectDevelopmentResolution() => SelectSize(1920, "Eye Tracking");
+
+    static void SelectSize(int pixels, string label)
     {
         const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
         var assembly = typeof(EditorWindow).Assembly;
@@ -62,12 +114,12 @@ public static class ExhibitionCalibrationEditor
         for (; index < total; index++)
         {
             object preset = get.Invoke(group, new object[] { index });
-            if (Equals(kind.GetValue(preset), fixedKind) && (int)width.GetValue(preset) == 1920 && (int)height.GetValue(preset) == 2160) break;
+            if (Equals(kind.GetValue(preset), fixedKind) && (int)width.GetValue(preset) == pixels && (int)height.GetValue(preset) == ADHD.Output.ExhibitionOutput.WallHeight) break;
         }
         if (index == total)
         {
             object preset = Activator.CreateInstance(sizeType, flags, null,
-                new object[] { fixedKind, 1920, 2160, "Particle Prelude" }, null);
+                new object[] { fixedKind, pixels, ADHD.Output.ExhibitionOutput.WallHeight, label }, null);
             groupClass.GetMethod("AddCustomSize", flags).Invoke(group, new[] { preset });
         }
         Type viewType = assembly.GetType("UnityEditor.GameView", true);

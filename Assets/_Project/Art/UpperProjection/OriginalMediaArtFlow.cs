@@ -400,6 +400,14 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     public void Restart()
     {
+        if (TryGetComponent<ExhibitionGazeRouting>(out var exhibition) && exhibition.OpenCalibration())
+            return;
+
+        RestartArtwork();
+    }
+
+    void RestartArtwork()
+    {
         StopAllCoroutines();
         playingCuts = false;
         if(rig!=null){rig.SetActive(false);Destroy(rig);}

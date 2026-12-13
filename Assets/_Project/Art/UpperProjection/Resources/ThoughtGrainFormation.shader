@@ -21,6 +21,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             sampler2D _RibbonChannels;
             int _BaseGrains;
             float4 _Moment, _Pointer, _Wake[6], _Travel[6];
+            float _SheetScale;
             static const float2 size = float2(1920,1080);
             static const float2 aspect = float2(1.7777778,1);
             static const float tau = 6.2831853;
@@ -458,6 +459,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 if (_Moment.z>.5) uv.y=.5+.5*uv.y;
                 Dot o;
                 o.pos=float4(uv*2-1,0,1);
+                o.pos.x *= _SheetScale > 0 ? _SheetScale : 1;
                 #if UNITY_UV_STARTS_AT_TOP
                     o.pos.y = -o.pos.y;
                 #endif

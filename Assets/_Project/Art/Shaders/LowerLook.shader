@@ -32,17 +32,20 @@ Shader "ADHD/LowerLook"
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #include "UnityCG.cginc"
+            #include "UnityUI.cginc"
 
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
-            struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; };
+            struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; float2 local : TEXCOORD1; };
+            float4 _ClipRect;
 
             sampler2D _MainTex; float4 _MainTex_TexelSize;
             float _Mode, _Contrast, _Brightness, _Steps, _Grain, _Line, _LineWidth, _Accent, _ColorAmt, _RefWidth, _PixelCols, _PixelSteps, _PixelChroma, _PixelLine;
 
             v2f vert(appdata v)
             {
-                v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; o.color = v.color; return o;
+                v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; o.color = v.color; o.local = v.vertex.xy; return o;
             }
 
             // 밝기 기준은 화면에 보이는 값(감마) 기준이라, 선형 색 공간에서는 감마로 바꿔 계산하고 끝에 되돌린다
@@ -106,6 +109,9 @@ Shader "ADHD/LowerLook"
 
             fixed4 frag(v2f i) : SV_Target
             {
+                #ifdef UNITY_UI_CLIP_RECT
+                clip(UnityGet2DClipping(i.local,_ClipRect)-.5);
+                #endif
                 float3 raw = toDisplay(tex2D(_MainTex, i.uv).rgb);
                 float aspect = _MainTex_TexelSize.z / max(1, _MainTex_TexelSize.w);
                 float2 ref = float2(_RefWidth, _RefWidth / aspect);

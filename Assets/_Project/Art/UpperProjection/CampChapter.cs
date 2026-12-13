@@ -365,7 +365,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         float elapsed = now - selectionStarted;
         bool reading = focus >= 0 || (fringe != null && fringe.FocusedRow >= 0);
-        if (elapsed >= DecisionSeconds && !reading)
+        if (!RequireExplicitChoice && elapsed >= DecisionSeconds && !reading)
         {
             ChooseMostWatched(now);
             return;
@@ -380,6 +380,11 @@ internal sealed partial class CampChapter : MonoBehaviour
             return;
         }
 
+        if (RequireExplicitChoice)
+        {
+            ReadCampChoice(now);
+            return;
+        }
         if (waitForMovement)
         {
             if (!clicked && Vector2.SqrMagnitude(cursor - previousFocus) < .0016f)
@@ -535,6 +540,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void ChangePhase(Phase next, float now, bool remember = true)
     {
+        visitorChoice.Reset();
         phase = next;
         phaseStarted = now;
         focus = -1;
@@ -617,6 +623,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         GUI.matrix = previousMatrix;
         GUI.color = previousColor;
         GUI.depth = previousDepth;
+        PaintVisitorChoice();
     }
 
     private void Paint()
@@ -813,6 +820,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void OnDisable()
     {
+        choiceOverlay.Grains.Dispose();
         ArrivingMemories?.Dispose(); ArrivingMemories=null;
         arrivalLandscape?.Dispose();
         arrivalLandscape = null;

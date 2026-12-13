@@ -102,6 +102,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private readonly Vector4[] thoughtOffsets = new Vector4[BranchCount + 6];
     private readonly Vector2[] thoughtTravel = new Vector2[BranchCount + 6];
     private Vector2 externalViewport;
+    private double surveySampleTime = double.NaN;
     private bool externalValid;
     private float dwellLastSeen;
     private float playbackOffset;
@@ -110,7 +111,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     internal void SetCalibrationPaused(bool paused)
     {
-        if (paused && calibrationPauseAt < 0f) calibrationPauseAt = Time.unscaledTime;
+        if (paused && calibrationPauseAt < 0f)
+        {
+            calibrationPauseAt = Time.unscaledTime;
+            ResetGazeChoice();
+        }
         else if (!paused && calibrationPauseAt >= 0f)
         {
             playbackOffset -= Time.unscaledTime - calibrationPauseAt;
@@ -132,9 +137,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         if (suppressMouseForGaze == suppress) return;
         suppressMouseForGaze = suppress;
+        ResetGazeChoice();
         dwellWord = -1;
         dwellStart = -1f;
         openingOption = -1;
+        surveyDwell.Reset();
         openingHold = 0f;
         cursorWasInside = false;
         lowerBeforeChoice.BreakFixation();
@@ -142,8 +149,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (campChapter != null) campChapter.SuppressMouseForGaze = suppress;
     }
 
-    public void SetExternalPointer(Vector2 lowerViewport, bool valid)
+    public void SetExternalPointer(Vector2 lowerViewport, bool valid, double sampleTime = double.NaN)
     {
+#if UNITY_EDITOR
+        // Demo pointers have no camera timestamp. Keep them out of a participant's trial.
+        if (CheckSurvey && valid && double.IsNaN(sampleTime)) return;
+#endif
+        surveySampleTime = sampleTime;
         externalViewport = lowerViewport;
         externalValid = valid;
         if (campChapter != null) campChapter.SetExternalPointer(lowerViewport, valid);
@@ -175,6 +187,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void OnDisable()
     {
+        choiceOverlay.Grains.Dispose();
         campPuzzle?.Dispose();
         campPuzzle = null;
         if (campChapter != null)
@@ -197,12 +210,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void ResetSequence()
     {
+        ResetGazeChoice();
         stage = Stage.Main;
         playbackOffset = 0;
         inkStart = -1f;
+        surveyDwell.Reset();
         openingHold = 0f;
         openingRoute = -1;
-        openingSurvey = new MindSpaceSurvey();
+        openingSurvey = new MindSpaceSurvey { ReviewRequired = RequireExplicitChoice };
         openingOption = blockedOpeningOption = -1;
         nextOpeningPageAt = -1;
         openingActivatedAt = -1f;
@@ -1019,6 +1034,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float nextOpeningPageAt = -1;
     private float openingHold, openingActivatedAt = -1f;
     private bool openingWaiting;
+    internal bool SurveyWaiting => openingWaiting;
+    private readonly SurveyGazeDwell surveyDwell = new SurveyGazeDwell();
+    private SurveyWordBurst surveyBurst;
 
     private float UpdateOpening(float now, float duration)
     {
@@ -1029,26 +1047,70 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         Vector2 eye = cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
             transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
         openingWaiting = ready;
-        if (ready && openingLandscape != null)
+        if (ready && openingLandscape != null && surveyBurst.Active)
         {
-            int option = cursorWasInside ? openingSurvey.Hit(eye, openingOption) : -1;
-            if (option != blockedOpeningOption) blockedOpeningOption = -1;
-            bool clicked = useMouse && !suppressMouseForGaze && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-            if (now < nextOpeningPageAt || (!clicked && option == blockedOpeningOption)) option = -1;
-            if (option != openingOption || option < 0)
+            // Only the already confirmed answer can advance. Never read another
+            // choice (including a held mouse click) during its visual release.
+            if (surveyBurst.Finished(now))
+                ChooseOpeningAnswer(surveyBurst.Option,surveyBurst.Center,now);
+        }
+        else if (ready && openingLandscape != null)
+        {
+            bool clicked = false;
+            bool confirmed;
+#if UNITY_EDITOR
+            if ((!CheckSurvey && FlowSurveyValidation.TransitionTrial) ||
+                (CheckSurvey && (!CheckObserver.CanMeasureGaze || !UsesGazePointer)))
             {
-                focusSince = option < 0 ? -1 : now;
+                openingOption = -1;
                 openingHold = 0;
+                confirmed = false;
             }
-            openingOption = option;
-            if (option >= 0)
+            else
+#endif
+            if (RequireExplicitChoice)
             {
-                openingHold = now - focusSince;
+                int picked = ReadSurveyChoice(now);
+                clicked = picked >= 0;
+                confirmed = openingOption >= 0;
+            }
+            else if (UsesGazePointer)
+            {
+                int hit = cursorWasInside ? openingSurvey.GazeHit(eye, surveyDwell.Option) : -1;
+                // Missing tracking cannot release the previous page's answer.
+                if (cursorWasInside && hit != blockedOpeningOption) blockedOpeningOption = -1;
+                if (now < nextOpeningPageAt || hit == blockedOpeningOption) hit = -1;
+                confirmed = surveyDwell.Step(hit, now, surveySampleTime);
+                openingOption = surveyDwell.Option;
+                openingHold = surveyDwell.Seconds;
+            }
+            else
+            {
+                int hit = cursorWasInside ? openingSurvey.Hit(eye, openingOption) : -1;
+                if (hit != blockedOpeningOption) blockedOpeningOption = -1;
+                clicked = useMouse && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+                if (now < nextOpeningPageAt || (!clicked && hit == blockedOpeningOption)) hit = -1;
+                if (hit != openingOption || hit < 0) focusSince = hit < 0 ? -1 : now;
+                openingOption = hit;
+                openingHold = hit < 0 ? 0 : now - focusSince;
+                confirmed = hit >= 0;
+            }
+            if (confirmed)
+            {
+                int option = openingOption;
                 if (openingSurvey.Stage == 3 && (clicked || openingHold >= .16f))
                     openingLandscape.PreviewFamily(openingSurvey.Preview(option), GetComponent<MarketThoughtChat>(), elapsed);
-                if (clicked || openingHold >= OpeningHoldSeconds)
+                if (clicked || (!RequireExplicitChoice && openingHold >= OpeningHoldSeconds))
                 {
-                    ChooseOpeningAnswer(option, eye, now);
+#if UNITY_EDITOR
+                    if (!CheckSurvey)
+#endif
+                    {
+                        if (RequireExplicitChoice || UsesGazePointer)
+                            surveyBurst = new SurveyWordBurst(option,openingSurvey.Page.Center(option,UsesGazePointer),now);
+                        else
+                            ChooseOpeningAnswer(option,eye,now);
+                    }
                 }
             }
             openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
@@ -1084,6 +1146,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void ChooseOpeningAnswer(int option, Vector2 eye, float now)
     {
+        surveyBurst = default;
+        visitorChoice.Reset();
         if (openingSurvey.SavedAnswer != option)
         {
             savedMarketWord = -1;
@@ -1092,6 +1156,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool finished = openingSurvey.Choose(option);
         openingOption = -1;
         focusSince = -1;
+        surveyDwell.Reset();
         openingHold = 0;
         if (finished)
         {
@@ -1104,7 +1169,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         else
         {
-            blockedOpeningOption = openingSurvey.Hit(eye, -1);
+            blockedOpeningOption = UsesGazePointer ? openingSurvey.GazeHit(eye, -1) : openingSurvey.Hit(eye, -1);
             nextOpeningPageAt = now + .32f;
             openingLandscape.PreviewFamily(openingSurvey.Profile, GetComponent<MarketThoughtChat>(), now - inkStart);
         }
@@ -1128,6 +1193,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private bool AdvanceNavigation(bool replayChoice)
     {
+        if (surveyBurst.Active) return false;
+#if UNITY_EDITOR
+        if (CheckSurvey) return false;
+#endif
         if (!isActiveAndEnabled || mainMesh == null || projectionCamera == null) return false;
         if (campChapter != null) return campChapter.SkipToNextBeat(replayChoice, WordGatheringEnabled);
         float now = PlaybackNow;
@@ -1226,6 +1295,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreMainMesh(float now)
     {
+        visitorChoice.Reset();
         ClosePicture();
         if (marketResult != null) Destroy(marketResult.gameObject);
         marketResult = null;
@@ -1248,6 +1318,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreOpening(NavigationBeat beat, float now, bool rebuild = false)
     {
+        surveyBurst = default;
         CloseWordGathering();
         ResetMarketReads();
         RestoreMainMesh(now);
@@ -1269,8 +1340,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         lowerStarted = lowerComplete = dissolving;
         fieldReleaseAt = dissolving ? now : -1;
         openingOption = -1;
-        blockedOpeningOption = openingSurvey.Hit(CurrentOpeningEye(), -1);
+        blockedOpeningOption = UsesGazePointer ? openingSurvey.GazeHit(CurrentOpeningEye(), -1) : openingSurvey.Hit(CurrentOpeningEye(), -1);
         focusSince = -1;
+        surveyDwell.Reset();
         openingHold = 0;
         nextOpeningPageAt = now + .32f;
         properties.SetFloat("_WashPhase", 0);
@@ -1300,6 +1372,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     internal bool GoToPreviousBeat()
     {
+#if UNITY_EDITOR
+        if (CheckSurvey) return false;
+#endif
         if (!isActiveAndEnabled || mainMesh == null || projectionCamera == null) return false;
         float now = PlaybackNow;
         switch (CurrentNavigationBeat)
@@ -1474,6 +1549,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 if (marketInterruption > 0)
                 {
+                    visitorChoice.Reset();
                     dwellStart = -1;
                     dwellWord = -1;
                     break;
@@ -1559,6 +1635,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void Advance(Stage next, float now)
     {
+        visitorChoice.Reset();
         stage = next;
         if (next == Stage.RestoringMain)
         {
@@ -1615,10 +1692,28 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             float exit=stage==Stage.Bursting ? Mathf.SmoothStep(0,1,(now-stageStart)/MarketBurstSeconds) : 0;
             marketEntrance.Paint(projectionCamera,clock,exit,overThoughts:clock>=OpeningTransitionSeconds);
         }
-        if(openingWaiting && projectionCamera!=null){
-            openingLandscape?.PaintQuestion(projectionCamera,openingSurvey,openingOption,Mathf.Clamp01(openingHold/OpeningHoldSeconds));
-            return;
+        if(openingWaiting && projectionCamera!=null && openingLandscape!=null){
+#if UNITY_EDITOR
+            // The editor may attach the observer one repaint after the question becomes ready.
+            if (FlowSurveyValidation.TransitionTrial && (!CheckSurvey || CheckObserver.ShowingTargets)) return;
+#endif
+            float assembly = Mathf.Clamp01(openingHold / OpeningHoldSeconds);
+            int painted = openingOption;
+            float release = surveyBurst.Progress(PlaybackNow);
+            if (surveyBurst.Active) { painted = surveyBurst.Option; assembly = 1f; }
+#if UNITY_EDITOR
+            if (CheckSurvey)
+            {
+                if (RequireExplicitChoice && visitorChoice.Locked < 0) assembly = Mathf.Min(.99f,assembly);
+                CheckObserver.DisplayChoice(ref painted,ref assembly,ref release);
+            }
+#endif
+            openingLandscape.PaintQuestion(projectionCamera,openingSurvey,painted,assembly,UsesGazePointer,release);
+#if UNITY_EDITOR
+            if (CheckSurvey) CheckObserver.WordPainted(painted,assembly);
+#endif
         }
+        PaintVisitorChoice();
 
     }
 
@@ -1639,6 +1734,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
             projectionCamera, lettering, useMouse, gazeFlow, openingRoute, openingSurvey.Profile, enterFromSorting:true);
         campChapter.SuppressMouseForGaze = suppressMouseForGaze;
+        campChapter.RequireExplicitChoice = RequireExplicitChoice;
+        campChapter.ChoiceSettings = gazeChoiceSettings;
+        campChapter.ChoiceObservation = choiceObservation;
         campChapter.ArrivingMemories=arriving;
         savedCampHistory?.RestoreInto(campChapter);
         savedCampHistory = null;
@@ -1745,10 +1843,16 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     }
 
     private float DwellDuration => WordGatheringEnabled ? 5f : Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);
-    private float ReadingProgress(float now) => dwellStart < 0 ? 0 : Mathf.Clamp01((now-dwellStart)/DwellDuration);
+    private float ReadingProgress(float now) => RequireExplicitChoice ? Mathf.Clamp01(visitorChoice.Seconds / DwellDuration) :
+        dwellStart < 0 ? 0 : Mathf.Clamp01((now-dwellStart)/DwellDuration);
 
     private void UpdateDwell(float now)
     {
+        if (RequireExplicitChoice)
+        {
+            ReadMarketChoice(now);
+            return;
+        }
         int word = -1;
         if (ReadPointer(out Vector3 position))
         {
@@ -1757,9 +1861,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             {
                 if (FieldBounds(i).size.x <= 0) continue;
                 // Match MarketWordAge in the shader and wait for the stroke to become readable.
-                float arrival = i < BranchCount ? .18f+3.95f*Mathf.Repeat(i*.618034f,1) : .22f+.79f*(i-BranchCount);
-                if (WordGatheringEnabled) arrival = .2f + (i*5 % 14)*.42f;
-                if (properties.GetFloat("_ThoughtAge") < arrival+(WordGatheringEnabled ? 2.85f : 2.28f)) continue;
+                if (properties.GetFloat("_ThoughtAge") < MarketReadableAt(i)) continue;
                 float distance = DriftingBounds(i).SqrDistance(position);
                 float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
                 if (distance > margin * margin || distance >= nearest)

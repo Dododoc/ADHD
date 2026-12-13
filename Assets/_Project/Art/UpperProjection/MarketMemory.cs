@@ -27,33 +27,74 @@ internal sealed class MarketMemoryTrail
     string candidate;
     MarketMemoryKind candidateKind;
     float held;
+    int observations;
+    double lastCapture = double.NaN;
+    internal const double MaxCaptureGap = .22;
 
     internal bool Observe(MarketMemory hit, float dt)
     {
+        lastCapture = double.NaN;
         if (hit.Text != candidate || hit.Kind != candidateKind)
         {
             candidate = hit.Text;
             candidateKind = hit.Kind;
             held = 0;
         }
+        return Credit(hit, Mathf.Clamp(dt,0,.085f));
+    }
+
+    internal bool ObserveGaze(MarketMemory hit, double capturedAt)
+    {
+        if (hit.Text == null || !double.IsFinite(capturedAt))
+        {
+            BreakFixation();
+            return false;
+        }
+        if (capturedAt <= lastCapture) return false;
+        double interval = capturedAt - lastCapture;
+        lastCapture = capturedAt;
+        if (hit.Text != candidate || hit.Kind != candidateKind || !double.IsFinite(interval) || interval > MaxCaptureGap)
+        {
+            candidate = hit.Text;
+            candidateKind = hit.Kind;
+            observations = 1;
+            held = 0;
+            return false;
+        }
+        observations++;
+        return Credit(hit, (float)interval, observations >= 4);
+    }
+
+    bool credited;
+    bool Credit(MarketMemory hit, float interval, bool enoughSamples = true)
+    {
+        if (held == 0f) credited = false;
         if (candidate == null) return false;
         float before = held;
-        held += Mathf.Clamp(dt,0,.085f);
-        if (held < ReadSeconds) return false;
-        // Count the first fixation only after it has actually crossed the dwell threshold.
-        float increment = before < ReadSeconds ? held : held-before;
+        held += interval;
+        if (held < ReadSeconds || !enoughSamples) return false;
+        bool first = !credited;
+        credited = true;
+        float increment = first ? held : held-before;
         for (int i = 0; i < readings.Count; i++)
         {
             var old = readings[i];
             if (old.Kind != hit.Kind || old.Text != hit.Text) continue;
             readings[i] = new MarketMemory(hit.Text,hit.Kind,hit.Word,old.Attention+increment);
-            return before < ReadSeconds;
+            return first;
         }
         readings.Add(new MarketMemory(hit.Text,hit.Kind,hit.Word,increment));
         return true;
     }
 
-    internal void BreakFixation() { candidate = null; held = 0; }
+    internal void BreakFixation()
+    {
+        candidate = null;
+        held = 0;
+        observations = 0;
+        lastCapture = double.NaN;
+        credited = false;
+    }
     internal void Clear() { readings.Clear(); BreakFixation(); }
     internal IReadOnlyList<MarketMemory> Readings => readings;
 }
@@ -93,6 +134,18 @@ public sealed partial class UpperProjectionParticles
         var current = afterChoice ? lowerAfterChoice : lowerBeforeChoice;
         (afterChoice ? lowerBeforeChoice : lowerAfterChoice).BreakFixation();
         return current.Observe(hit,Time.unscaledDeltaTime);
+    }
+
+    internal bool ObserveLowerGaze(MarketMemory hit, bool afterChoice, double capturedAt)
+    {
+        (afterChoice ? lowerBeforeChoice : lowerAfterChoice).BreakFixation();
+        return (afterChoice ? lowerAfterChoice : lowerBeforeChoice).ObserveGaze(hit, capturedAt);
+    }
+
+    internal void BreakLowerReadings()
+    {
+        lowerBeforeChoice.BreakFixation();
+        lowerAfterChoice.BreakFixation();
     }
 
     internal void ResetMarketReads()

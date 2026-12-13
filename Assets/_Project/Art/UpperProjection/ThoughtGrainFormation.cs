@@ -8,6 +8,9 @@ internal enum ThoughtPlate { Meat, Memo, Sale, Phone, Bricks, Tent, Beer, Family
 internal sealed class ThoughtGrainFormation : IDisposable
 {
     internal const int Width = 1920, Height = 1080;
+    // The authored coordinates (including all animation and pointer forces)
+    // remain in the original 1920-wide picture. Only the viewing window widens.
+    int surfaceWidth;
     internal RenderTexture Surface { get; private set; }
     readonly ProjectionPointerWake wake = new();
     ComputeBuffer grains, sources;
@@ -27,7 +30,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         return Vector2.Scale(viewportUV - Vector2.one * .5f, scale) + Vector2.one * .5f;
     }
 
-    internal static ThoughtGrainFormation Create(ThoughtPlate plate, Vector2[] glyph)
+    internal static ThoughtGrainFormation Create(ThoughtPlate plate, Vector2[] glyph, int surfaceWidth = Width)
     {
         var composition = Resources.Load<TextAsset>("ThoughtGrains/Compositions/" + plate);
         var data = composition ? composition : Resources.Load<TextAsset>("ThoughtGrains/" + plate);
@@ -41,7 +44,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         if (bytes.Length < header + stride * sizeof(uint) ||
             (bytes.Length - header) % (stride * sizeof(uint)) != 0 ||
             bytes[0] != 'G' || bytes[1] != 'R' || bytes[2] != 'N' || (bytes[3] != '1' && bytes[3] != '2' && !spatial)) return null;
-        var result = new ThoughtGrainFormation();
+        var result = new ThoughtGrainFormation { surfaceWidth = Mathf.Max(Width,surfaceWidth) };
         try
         {
             result.spatial = spatial;
@@ -67,6 +70,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         sources = new ComputeBuffer(glyph.Length, 2 * sizeof(float));
         sources.SetData(glyph);
         material = new Material(shader) { hideFlags = HideFlags.DontSave };
+        material.SetFloat("_SheetScale",Width/(float)surfaceWidth);
         bool traced = !composition && (plate == ThoughtPlate.Feline || plate == ThoughtPlate.Ramen);
         if (composition) material.EnableKeyword("EXHIBITION_COMPOSITION");
         else if (traced)
@@ -138,7 +142,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         twoScreens = joined;
         var previous = Surface;
         commands?.Release();
-        Surface = new RenderTexture(Width, joined ? Height*2 : Height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+        Surface = new RenderTexture(surfaceWidth, joined ? Height*2 : Height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
         { name = joined ? "두 화면을 잇는 입자" : "생각의 빛 입자", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
         if (!Surface.Create()) throw new InvalidOperationException("RenderTexture");
         commands = new CommandBuffer { name = Surface.name };
@@ -150,7 +154,8 @@ internal sealed class ThoughtGrainFormation : IDisposable
 
     internal void Render(float age, float dt, Vector2 uv, bool inside, float release = 0, float flightAge = -1)
     {
-        inside &= uv.x >= 0 && uv.x <= 1 && uv.y >= 0 && uv.y <= 1;
+        float half = .5f*surfaceWidth/Width;
+        inside &= Mathf.Abs(uv.x-.5f)<=half && uv.y >= 0 && uv.y <= 1;
         // Let a fading stroke stay where the viewer actually left it.
         if (inside) pointer = uv;
         attention = Mathf.Lerp(attention, inside ? 1 : 0, 1 - Mathf.Exp(-12 * dt));
@@ -192,15 +197,16 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
     readonly ThoughtGrainFormation formation;
     readonly RawImage view;
 
-    internal ProjectedGrainPicture(Camera camera, Transform owner, float now, ThoughtPlate motif, Vector2[] source)
+    internal ProjectedGrainPicture(Camera camera, Transform owner, float now, ThoughtPlate motif, Vector2[] source,
+        int surfaceWidth = ThoughtGrainFormation.Width)
         : base(camera, owner, now, "생각의 입자 · " + motif)
     {
-        formation = ThoughtGrainFormation.Create(motif, source);
+        formation = ThoughtGrainFormation.Create(motif, source, surfaceWidth);
         if (formation == null) return;
         view = Page.gameObject.AddComponent<RawImage>();
         view.texture = formation.Surface;
         view.raycastTarget = false;
-        FitArtwork(new Vector2(ThoughtGrainFormation.Width, ThoughtGrainFormation.Height));
+        FitArtwork(new Vector2(formation.Surface.width, ThoughtGrainFormation.Height));
     }
 
     internal bool UsesSpatialFlight => formation != null && formation.UsesSpatialFlight;

@@ -10,7 +10,7 @@ public sealed class UniGazeCameraSampler : IDisposable
     WebCamTexture lastCamera;
     int lastFrame = -1;
 
-    public bool TryCapture(WebCamTexture camera, out byte[] jpeg)
+    public bool TryCapture(WebCamTexture camera, out byte[] jpeg, bool preserveShadowDetail = false)
     {
         jpeg = null;
         if (camera == null || !camera.isPlaying || !camera.didUpdateThisFrame ||
@@ -55,8 +55,27 @@ public sealed class UniGazeCameraSampler : IDisposable
         }
         image.SetPixels32(source);
         // Encode the CPU copy, with Unity's conventional bottom-left texture coordinates.
-        jpeg = image.EncodeToJPG(88);
+        int quality = preserveShadowDetail && IsDim(source, outputWidth, outputHeight) ? 96 : 88;
+        jpeg = image.EncodeToJPG(quality);
         return jpeg != null && jpeg.Length > 0;
+    }
+
+    // Sample the middle half, where a seated visitor is expected. This controls
+    // transfer compression only; visibility and eye openness are checked downstream.
+    static bool IsDim(Color32[] source, int width, int height)
+    {
+        int dark = 0;
+        for (int row = 0; row < 7; row++)
+        {
+            int y = height * (15 + 2 * row) / 42;
+            for (int col = 0; col < 9; col++)
+            {
+                int x = width * (10 + 2 * col) / 36;
+                Color32 pixel = source[y * width + x];
+                if (77 * pixel.r + 150 * pixel.g + 29 * pixel.b < 32 * 256) dark++;
+            }
+        }
+        return dark > (7 * 9) / 2;
     }
 
     // Each destination pixel covers a 2x2 block of the upright, bottom-left-origin image.

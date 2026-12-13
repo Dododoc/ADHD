@@ -3,6 +3,25 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
+// The decision happens before the visual transition. Default is always inactive.
+internal readonly struct SurveyWordBurst
+{
+    internal const float Duration = .58f;
+    readonly int token;
+    readonly float started;
+    internal readonly Vector2 Center;
+    internal bool Active => token > 0;
+    internal int Option => token - 1;
+    internal SurveyWordBurst(int option,Vector2 center,float now)
+    {
+        token = option + 1;
+        Center = center;
+        started = now;
+    }
+    internal bool Finished(float now) => Active && now >= started + Duration;
+    internal float Progress(float now) => Active ? Mathf.Clamp01((now - started) / Duration) : -1f;
+}
+
 internal sealed class PlaceQuestionPrint : IDisposable
 {
     const float LeaveSeconds = .14f;
@@ -11,20 +30,31 @@ internal sealed class PlaceQuestionPrint : IDisposable
     readonly Dictionary<string, Texture2D[]> prints = new Dictionary<string, Texture2D[]>();
     readonly List<Vector3> marks = new List<Vector3>();
     readonly MarketLettering face;
+    readonly string alphabet;
+    CampDotType branchType;
+    GUIStyle hint;
+    bool legacyCached;
     MindSpaceSurvey.Question current, previous;
     float changedAt;
+    readonly float[] gathered = new float[6];
+    bool releasedPage;
 
     public PlaceQuestionPrint(MarketLettering face)
     {
         this.face = face;
-        var alphabet = new StringBuilder(MindSpaceSurvey.Instruction);
-        alphabet.Append(MindSpaceSurvey.PreviewInstruction);
+        var alphabet = new StringBuilder();
+        alphabet.Append(MindSpaceSurvey.Instruction(true, false));
+        alphabet.Append(MindSpaceSurvey.Instruction(true, true));
+        alphabet.Append(MindSpaceSurvey.Instruction(false, false));
+        alphabet.Append(MindSpaceSurvey.Instruction(false, true));
+        alphabet.Append(MindSpaceSurvey.ReviewInstruction(true));
+        alphabet.Append(MindSpaceSurvey.ReviewInstruction(false));
         foreach (var page in MindSpaceSurvey.Questions)
         {
             alphabet.Append(page.Prompt);
             foreach (string option in page.Options) alphabet.Append(option);
         }
-        face.Cache(alphabet.ToString());
+        this.alphabet = alphabet.ToString();
     }
 
     Texture2D[] Print(string text)
@@ -64,17 +94,25 @@ internal sealed class PlaceQuestionPrint : IDisposable
         return sheets;
     }
 
-    internal void Draw(Camera camera, MindSpaceSurvey survey, int hover, float dwell)
+    internal void Draw(Camera camera, MindSpaceSurvey survey, int hover, float dwell, bool gaze, float release)
     {
         if (!camera || survey == null || Event.current.type != EventType.Repaint) return;
-        if (current != survey.Page)
+        if (survey.ReviewRequired || gaze)
+            branchType ??= new CampDotType(face, alphabet, surveyInk: true);
+        else if (!legacyCached)
         {
-            previous = current;
+            face.Cache(alphabet);
+            legacyCached = true;
+        }
+        if (current != survey.Page || (releasedPage && release < 0))
+        {
+            // A released page is already gone. Do not flash the old words back in.
+            previous = releasedPage ? null : current;
+            Array.Clear(gathered,0,gathered.Length);
             current = survey.Page;
             changedAt = Time.unscaledTime;
-            Print(current.Prompt);
-            foreach (string option in current.Options) Print(option);
         }
+        releasedPage = release >= 0;
         float age = Time.unscaledTime - changedAt;
         bool leaving = previous != null && age < LeaveSeconds;
         var visible = leaving ? previous : current;
@@ -84,6 +122,12 @@ internal sealed class PlaceQuestionPrint : IDisposable
         Rect view = camera.pixelRect;
         view.y = Screen.height - view.yMax;
         Color previousColor = GUI.color;
+        if (survey.ReviewRequired || gaze)
+        {
+            try { DrawBranchQuestion(view, visible, survey.Stage, leaving ? -1 : hover, dwell, gaze, fade, survey.ReviewRequired,release); }
+            finally { GUI.color = previousColor; }
+            return;
+        }
         GUI.BeginGroup(view);
         try
         {
@@ -94,10 +138,10 @@ internal sealed class PlaceQuestionPrint : IDisposable
             for (int i = 0; i < visible.Options.Length; i++)
             {
                 bool focused = !leaving && i == hover;
-                DrawLine(view, visible.Options[i], visible.Center(i), .041f, .256f, fade,
+                DrawLine(view, visible.Options[i], visible.Center(i, gaze), gaze ? .048f : .041f, gaze && visible.Options.Length == 6 ? .136f : .256f, fade,
                     focused ? 1f : .86f, i + 1, focused, Mathf.Clamp01(dwell));
             }
-            string instruction = previewingAnswer ? MindSpaceSurvey.PreviewInstruction : MindSpaceSurvey.Instruction;
+            string instruction = MindSpaceSurvey.Instruction(gaze, previewingAnswer);
             DrawLine(view, instruction, new Vector2(.5f, .14f), .026f, .76f,
                 1f, .72f, 0, false, 0f);
         }
@@ -106,6 +150,80 @@ internal sealed class PlaceQuestionPrint : IDisposable
             GUI.EndGroup();
             GUI.color = previousColor;
         }
+    }
+
+    void DrawBranchQuestion(Rect view, MindSpaceSurvey.Question page, int stage, int hover,
+        float dwell, bool gaze, float fade, bool reviewed, float release)
+    {
+        float rest = 1f - Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.08f,.79f,release));
+        GUI.color = new Color(0, 0, 0, stage == 1 || stage == 2 ? .28f : .54f);
+        GUI.DrawTexture(view, Texture2D.whiteTexture);
+        DrawBranchLine(page.Prompt, Anchor(view, new Vector2(.5f, .74f)), view.height * .056f,
+            view.width * .86f, 1f, .91f * fade * rest, 0f, 0f);
+
+        bool six = page.Options.Length == 6;
+        for (int i = 0; i < page.Options.Length; i++)
+        {
+            bool focused = i == hover;
+            bool releasing = focused && release >= 0;
+            // Smooth the drawing only, never the dwell clock or the chosen answer.
+            float target = focused ? Mathf.Lerp(.14f,1f,dwell) : 0f;
+            float rate = target > gathered[i] ? 18f : 8f;
+            gathered[i] = releasing ? 1f : Mathf.Lerp(gathered[i],target,1f-Mathf.Exp(-rate*Time.unscaledDeltaTime));
+            float settle = gathered[i];
+            float em = view.height * (six ? .074f : .060f);
+            float width = view.width * (six && gaze ? .138f : .268f);
+            // Most grains already define the word. The same outer grains settle as dwell accrues.
+            float assembly = Mathf.Lerp(.47f, 1f, settle);
+            float opacity = Mathf.Lerp(.86f,1f,settle) * (releasing ? 1f : rest);
+            Rect area = page.EntryRegion(i,gaze,reviewed);
+            Rect field = new Rect(Anchor(view,new Vector2(area.xMin,area.yMax)),Vector2.Scale(area.size,view.size));
+            Vector2 center = Anchor(view,page.Center(i,gaze));
+            width = Mathf.Min(width,field.width * .95f);
+            float scatter = Mathf.Min(view.height*.21f,.94f*Mathf.Min(center.x-view.xMin,view.xMax-center.x));
+            DrawBranchLine(page.Options[i],center,em,width,assembly,opacity*fade,settle,
+                Mathf.Lerp(.30f,.05f,settle),field,releasing ? release : -1f,scatter);
+        }
+        hint ??= new GUIStyle(GUI.skin.label) { font = MarketLettering.GetFont(),
+            alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip, wordWrap = true };
+        hint.fontSize = Mathf.Max(11, Mathf.RoundToInt(view.height * .027f));
+        hint.normal.textColor = new Color(.81f, .79f, .74f, .88f * rest * fade);
+        GUI.color = Color.white;
+        GUI.Label(new Rect(view.x + view.width * .08f, view.y + view.height * .81f,
+            view.width * .84f, view.height * .10f), reviewed ? MindSpaceSurvey.ReviewInstruction(gaze) :
+            MindSpaceSurvey.Instruction(gaze, stage == 1 || stage == 2), hint);
+    }
+
+    static Vector2 Anchor(Rect view, Vector2 uv) =>
+        view.position + Vector2.Scale(new Vector2(uv.x, 1f - uv.y), view.size);
+
+    internal void DrawReviewedWord(Rect rect, string word)
+    {
+        Color previousColor = GUI.color;
+        try { DrawBranchLine(word, rect.center, rect.height * .245f, rect.width * .94f, 1f, 1f, 1f, .04f); }
+        finally { GUI.color = previousColor; }
+    }
+
+    void DrawBranchLine(string text, Vector2 center, float emPixels, float maxWidth,
+        float assembly, float alpha, float focus, float motion, Rect? field = null, float burst=-1f, float scatter=0f)
+    {
+        if (alpha <= 0f) return;
+        // Both the in-place word and its confirmation reuse one cached, resolution-independent mesh.
+        const int em = 44;
+        var label = branchType.Get(text, em, 1500);
+        float scale = Mathf.Min(emPixels / em, maxWidth / label.Size.x);
+        Vector2 size = label.Size * scale;
+        var rect = new Rect(center - size * .5f, size);
+        if (label.PaintFloating(rect,assembly,alpha,focus,0f,motion,field,burst,scatter)) return;
+        if (burst >= 0f)
+        {
+            float u=Mathf.SmoothStep(0,1,burst);
+            rect.size *= 1f + .45f*u;
+            rect.center = center;
+            alpha *= 1f-u;
+        }
+        GUI.color = new Color(.96f, .90f, .80f, alpha);
+        GUI.DrawTexture(rect, label.Texture);
     }
 
     void DrawLine(Rect view, string text, Vector2 anchor, float fontHeight, float maxWidth, float fade,
@@ -141,5 +259,6 @@ internal sealed class PlaceQuestionPrint : IDisposable
             foreach (Texture2D texture in sheet)
                 if (texture) UnityEngine.Object.Destroy(texture);
         prints.Clear();
+        branchType?.Dispose();
     }
 }

@@ -3,6 +3,7 @@ Shader "Hidden/Capstone/CampDusk"
     Properties
     {
         _MainTex ("Texture", 2D) = "white" {}
+        _UpperAspect ("Upper camera aspect", Float) = 0
         _CampScene ("Time, depth, interruption, scattering", Vector) = (0,0,0,0)
     }
     SubShader
@@ -22,6 +23,8 @@ Shader "Hidden/Capstone/CampDusk"
             #include "../UpperProjectionHorizon.hlsl"
 
             float4 _CampScene;
+            float _UpperAspect;
+            float PageAspect() { return _UpperAspect>0 ? _UpperAspect : 1.77778; }
             sampler2D _WeaveMap, _SculptureMap;
             float _SculptureInk;
             float4 _SculptureState;
@@ -63,7 +66,7 @@ Shader "Hidden/Capstone/CampDusk"
             float ThoughtStream(float2 uv, float4 source, float4 target, float4 flow, float time)
             {
                 if (source.z < .007) return 0;
-                float2 metric = float2(1.77778,1);
+                float2 metric = float2(PageAspect(),1);
                 float2 chord = (target.xy-source.xy)*metric;
                 float span = length(chord);
                 float2 tangent = chord/max(.001,span);
@@ -129,7 +132,7 @@ Shader "Hidden/Capstone/CampDusk"
                     if (_SculptureInk>=.999) return float4(exhibition.xxx,1);
                 }
                 float2 plane = uv-flow.xy*.33;
-                float2 p = (plane-float2(.369,.47))*float2(1.77778,1);
+                float2 p = (plane-float2(.369,.47))*float2(PageAspect(),1);
                 float floorY = p.y + .15 + .012*sin(uv.x*9.2+time*.42);
                 float density = exp(-abs(floorY)*8.2)*(1-smoothstep(.03,.40,floorY));
                 float groundInk = Wisps(float2(uv.x,floorY),time)*density;
@@ -138,7 +141,7 @@ Shader "Hidden/Capstone/CampDusk"
                 float field = 0;
                 if (depth > .005 || scatter > .005)
                 {
-                    float aspect = _ScreenParams.x/max(1,_ScreenParams.y);
+                    float aspect = _UpperAspect>0 ? _UpperAspect : _ScreenParams.x/max(1,_ScreenParams.y);
                     float2 sky = uv*float2(aspect,1);
                     float outer = smoothstep(.13,.47,length((uv-float2(.50,.47))*float2(aspect,1)));
                     float nearby = Stars(sky*76,time,.920,.104);
@@ -148,7 +151,7 @@ Shader "Hidden/Capstone/CampDusk"
 
                 float ring = abs(length(p) - fmod(time*.166,.69));
                 float ripple = (1-smoothstep(.018,.058,ring))*Dot(uv*450,.23)*scatter;
-                float disturbed = abs(length((uv-.50)*float2(1.77778,1)) - .67*shock);
+                float disturbed = abs(length((uv-.50)*float2(PageAspect(),1)) - .67*shock);
                 float disruption = Dot(uv*478,.24)*exp(-disturbed*45)*shock*.44;
                 float arrival = smoothstep(.15,3.4,time);
                 // An oblique back current and a broken near bank have different parallax.

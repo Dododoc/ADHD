@@ -31,12 +31,15 @@ internal sealed class MarketLettering : IDisposable
     static readonly float[] MainEm = {.52f,.33f,.48f,.34f,.37f,.46f,.53f,.41f};
     static readonly Vector2[] SideCenters = {new(-4.1f,3.81f),new(1.18f,3.77f),
         new(-2.83f,-3.85f),new(2.57f,-3.83f),new(-.32f,-3.13f)};
-    // Each caller owns its runtime font and may release it independently.
-    public static Font NewFont()
+    static Font sharedFont;
+
+    // Unity owns the imported font. Callers share it and release only their own glyph textures.
+    public static Font GetFont()
     {
-        var face = Resources.Load<Font>("DancingPeoples");
-        return face != null ? UnityEngine.Object.Instantiate(face) :
-            Font.CreateDynamicFontFromOSFont(new[] { "Gulim", "Malgun Gothic", "Apple SD Gothic Neo" }, Em);
+        if (!sharedFont)
+            sharedFont = Resources.Load<Font>("DancingPeoples") ??
+                Font.CreateDynamicFontFromOSFont(new[] { "Gulim", "Malgun Gothic", "Apple SD Gothic Neo" }, Em);
+        return sharedFont;
     }
     // Keyed by the original stroke sample, also used when building a branch transfer mesh.
     internal readonly Dictionary<Vector2,(Vector4 landing, Vector4 ports)> Routes = new();
@@ -61,7 +64,7 @@ internal sealed class MarketLettering : IDisposable
         var alphabet = string.Concat(Main)+string.Concat(Ambient)
                       + string.Concat(Interruptions);
         foreach(var lines in Tails) alphabet += string.Concat(lines);
-        font = NewFont();
+        font = GetFont();
         Cache(alphabet,field:true);
         BuildOpeningGrains();
         BuildWordMasks();
@@ -154,7 +157,8 @@ internal sealed class MarketLettering : IDisposable
     }
     float Advance(char c) => advances.TryGetValue(c,out float advance) ? advance : .5f;
     internal void Typeset(List<Vector3> output,string text,Vector2 center,float em,float maxWidth,int group=0,
-        Action<char,float,float,float> stamp = null,bool tagWords=false,bool linkWords=false,List<Vector4> frames=null)
+        Action<char,float,float,float> stamp = null,bool tagWords=false,bool linkWords=false,List<Vector4> frames=null,
+        bool fineGrains=false)
     {
         int glyphIndex=0;
         var rows=text.Split('\n');
@@ -177,7 +181,7 @@ internal sealed class MarketLettering : IDisposable
                     current = null;
                 }
                 stamp?.Invoke(c,x,y,em);
-                if(output != null && (linkWords ? fieldStrokes : strokes).TryGetValue(c,out var dots))
+                if(output != null && ((linkWords || fineGrains) ? fieldStrokes : strokes).TryGetValue(c,out var dots))
                 {
                     if (linkWords && current == null && dots.Count > 0)
                     {
@@ -376,5 +380,5 @@ internal sealed class MarketLettering : IDisposable
         Events=new Texture2D(w,7*h,TextureFormat.RGBA32,true,true);
         Events.wrapMode=TextureWrapMode.Clamp;Events.SetPixels32(px);Events.Apply(true,true);
     }
-    public void Dispose(){if(WordMasks!=null) UnityEngine.Object.Destroy(WordMasks);if(Events!=null) UnityEngine.Object.Destroy(Events);if(font!=null) UnityEngine.Object.Destroy(font);}
+    public void Dispose(){if(WordMasks!=null) UnityEngine.Object.Destroy(WordMasks);if(Events!=null) UnityEngine.Object.Destroy(Events);}
 }

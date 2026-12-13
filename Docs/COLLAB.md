@@ -35,3 +35,9 @@
 | 12/10 | `Art/UpperProjection/OriginalMediaArtFlow.cs` | `Start()`에 한 줄 더함: `lower.SetPhoneTrack(data["phone_track"] as JObject)`. 전화 컷(K0a-1 등)에서 손에 든 폰 위에 통화 화면(시계 3:39 · 부재중 전화 2통 · 민수)이 따라 붙게. K0-1(폰 클로즈업)을 12/8에 뺀 뒤로 통화 화면이 한 번도 안 나오고 있었음 | 그 줄 삭제 |
 | 12/9 | `Art/UpperProjection/MarketLettering.cs` | M6 꼬리 문구 (사용자 결정, screen_text.json과 맞춤): "아 귀엽다… 맥주 살 겸 이걸로 하나 살까" → "귀엽다… 캠핑 가서 마시면 딱이겠다". m_dmart("한정판이래… 오늘 아니면 못 사겠지?")는 이 파일의 M6 목록에 없어서(그 자리는 "아 이거 담을까 말까") 안 고침 | 그 문구 되돌리기 |
 | 12/10 | (팀원 파일은 안 고침) 알림 | ① `Packages/manifest.json`에 KlakSpout(`jp.keijiro.klak.spout` 2.0.6)와 Keijiro scoped registry 추가, `ProjectSettings/PackageManagerSettings.asset`도 같이 바뀜. 전시 출력 Spout `ADHD_Main` (`Scripts/Output/`, G 격자 · M 커서) ② 팀원 `LowerLink.cs`와 겹치던 이쪽 `Scripts/Flow/LowerScreenLink.cs`를 줄여 `LowerLink.cs`를 공개 창구 본체로 씀 (`LowerLink.cs` 머리 주석의 "지울 것"은 하지 않아도 됨) | ① manifest에서 두 항목 삭제 ② `LowerScreenLink.cs` 되돌리기 |
+| 12/11 | `UpperProjection`의 설문·마트·캠핑 판정과 시선 입력 | FlowFinal의 관객 확인 후 분기를 실행하고 하단 수집에는 촬영 시각의 영상 위치를 사용한다. 시선 상태는 Insert로 확인한다. | FlowFinal의 시선 확인·보정 변경을 한 단위로 되돌린다. |
+| 12/11 | `UpperProjection` 시선 피드백 | 관객·실측의 9점 절차를 유지하고 후보 단어 획에 진행도를 표현한다. | 글자 파티클 표시 변경을 되돌린다. |
+| 12/11 | `UpperProjection`의 첫 설문 글자와 확인 화면 | 분기 단어의 도트 표현을 참고하여 응시한 답과 확인할 답을 같은 획으로 표시한다. | 설문 글자 및 확인 라벨 렌더러 변경을 되돌린다. |
+| 12/11 | UpperProjection 실측 도구 FlowSurveyValidation | 매회 본 단어를 답한 뒤, 화면에서 점이 끝까지 모인 단어나 부분 반응을 함께 표시한다. | 실측 피드백 표시 변경을 되돌린다. |
+| 12/11 | FlowFinal 시선 입력과 편집기 실측 시작 | 원본의 9점 종료와 작품에서 쓸 수 있는 시선 신호를 구분한다. 입장 후에도 검증된 입력만 단어 선택에 쓴다. | 보정 완료와 입력 유효성 분리 변경을 되돌린다. |
+| 12/11 | UpperProjection/GazeChoice.cs | 시선이 옆 단어로 한 번 튈 때 입자 표시와 누적 응시 시간을 유지한다. 새 후보는 같은 단어 안에서 두 번 연속 측정해야 표시한다. | 연속 두 표본을 검사하는 후보 전환 변경을 되돌린다. |

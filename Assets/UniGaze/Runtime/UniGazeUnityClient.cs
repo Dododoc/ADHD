@@ -14,12 +14,29 @@ public sealed class UniGazeUnityClient : IDisposable
         public int id;
         public string op;
         public string jpeg;
+#if UNITY_EDITOR
+        public double pairCaptureTime;
+#endif
         public int point = -1;
         public float[] target;
+        public bool naturalEyeCalibration;
+        public bool ambientLandmarks;
+        public UniGazeEyeSample[] eyes;
+        public int[] acceptedFrameIds;
+        public bool onePass;
+        public bool fixationValidation;
+        public bool compareFixations;
+        public bool meterTrackingLight;
+#if UNITY_EDITOR
+        public string visitorPhase;
+        public double visitorTime;
+        public bool keepVisitor, confirmVisitor;
+#endif
     }
 
     const double MaxFrameAgeSeconds = 0.25;
     Process worker;
+    bool meterTrackingLight;
     Task<string> pending;
     Request sent;
     double sampleTime, submittedAt, ageAtJpeg;
@@ -33,8 +50,22 @@ public sealed class UniGazeUnityClient : IDisposable
     public string Error { get; private set; }
     public string ModelRoot { get; private set; }
     public bool LaptopMode { get; private set; }
+    public bool AmbientLandmarks { get; set; }
+    public bool PreserveDarkFrameDetail { get; set; }
+#if UNITY_EDITOR
+    public string VisitorPhase { get; set; }
+    public double VisitorStarted { get; set; }
+    public bool ConfirmVisitor { get; set; }
+    public static event Action<UniGazeReply> VisitorObserved;
+    public const string AnchorSession = "FlowFinal.LiveGaze.AnchorForPlay";
+    public const string FriendPlusKey = "FlowFinal.LiveGaze.FriendPlus";
+    public const string EyePairKey = "FlowFinal.LiveGaze.EyePair";
+    public static bool EyePair => FriendPlus && UnityEditor.SessionState.GetBool(EyePairKey, false);
+    public static bool FriendPlus => UniGazeTracker.FriendTrial &&
+        UnityEditor.SessionState.GetBool(FriendPlusKey, false);
+#endif
 
-    public void Start(string explicitModelRoot = null)
+    public void Start(string explicitModelRoot = null, int captureWidth = 0, int captureHeight = 0)
     {
         if (disposed || worker != null || Error != null) return;
         try
@@ -65,6 +96,34 @@ public sealed class UniGazeUnityClient : IDisposable
             options.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
             options.EnvironmentVariables["PYTHONNOUSERSITE"] = "1";
             options.EnvironmentVariables["UNIGAZE_LAPTOP_MODE"] = LaptopMode ? "1" : "0";
+            options.EnvironmentVariables["UNIGAZE_COMPARE_NATIVE_FACE"] = "0";
+            options.EnvironmentVariables["UNIGAZE_COMPARE_PEAKS"] = "0";
+            options.EnvironmentVariables["UNIGAZE_ANCHOR_METRICS"] = "0";
+#if UNITY_EDITOR
+            // Fail explicitly if the comparison archive is missing. Never mix the two workers.
+            if (UniGazeTracker.FriendTrial)
+            {
+                if (!File.Exists(Path.Combine(ModelRoot, "FriendOriginal", "unity_worker.py")))
+                    throw new FileNotFoundException("친구 원본 비교용 시선 모듈이 없습니다.");
+                options.Arguments = "-B -u FriendOriginal/unity_worker.py";
+                options.EnvironmentVariables["UNIGAZE_FRIEND_METRICS"] = FriendPlus ? "1" : "0";
+                options.EnvironmentVariables["UNIGAZE_EYE_PAIR"] = EyePair ? "1" : "0";
+            }
+            if (UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+                UnityEditor.SessionState.GetBool(AnchorSession, false))
+                options.EnvironmentVariables["UNIGAZE_ANCHOR_METRICS"] = "1";
+            if (!LaptopMode && UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+                UnityEditor.SessionState.GetBool("FlowFinal.LiveGaze.NativeFaceForPlay", false))
+                options.EnvironmentVariables["UNIGAZE_COMPARE_NATIVE_FACE"] = "1";
+            if (!LaptopMode && UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+                UnityEditor.SessionState.GetBool("FlowFinal.LiveGaze.PeakForPlay", false))
+                options.EnvironmentVariables["UNIGAZE_COMPARE_PEAKS"] = "1";
+#endif
+            if (captureWidth > 0 && captureHeight > 0)
+            {
+                options.EnvironmentVariables["UNIGAZE_CAPTURE_WIDTH"] = captureWidth.ToString();
+                options.EnvironmentVariables["UNIGAZE_CAPTURE_HEIGHT"] = captureHeight.ToString();
+            }
             worker = new Process { StartInfo = options };
             worker.ErrorDataReceived += OnStderr;
             worker.Start();
@@ -134,22 +193,43 @@ public sealed class UniGazeUnityClient : IDisposable
 
     bool Available => !disposed && worker != null && pending == null && Error == null;
 
-    public bool TryReset() => Available && Submit(new Request { op = "reset" });
-    public bool TryFit() => Available && Submit(new Request { op = "fit" });
+    public bool TryReset()
+    {
+        var request = new Request { op = "reset" };
+#if UNITY_EDITOR
+        request.keepVisitor = !string.IsNullOrEmpty(VisitorPhase);
+#endif
+        return Available && Submit(request);
+    }
+    public bool TryFit(int[] acceptedFrameIds = null, bool onePass = false, bool fixationValidation = false)
+    {
+        if (!Available) return false;
+        var request = new Request { op = "fit", acceptedFrameIds = acceptedFrameIds,
+            onePass = onePass, fixationValidation = fixationValidation };
+#if UNITY_EDITOR
+        request.compareFixations = fixationValidation &&
+            UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false);
+#endif
+        return Submit(request);
+    }
+    public bool TryFitEyes(UniGazeEyeSample[] eyes) =>
+        Available && Submit(new Request { op = "fit-eyes", eyes = eyes });
 
-    public bool TryFrame(WebCamTexture camera, int cameraSession, int point = -1, Vector2 centeredTarget = default)
+    public bool TryFrame(WebCamTexture camera, int cameraSession, int point = -1, Vector2 centeredTarget = default,
+        bool naturalEyeCalibration = false)
     {
         if (!Available) return false;
         try
         {
             double capturedAt = Time.realtimeSinceStartupAsDouble;
-            if (!sampler.TryCapture(camera, out byte[] uprightJpeg)) return false;
-            return TryJpeg(uprightJpeg, capturedAt, cameraSession, point, centeredTarget);
+            if (!sampler.TryCapture(camera, out byte[] uprightJpeg, PreserveDarkFrameDetail)) return false;
+            return TryJpeg(uprightJpeg, capturedAt, cameraSession, point, centeredTarget, naturalEyeCalibration);
         }
         catch (Exception e) { Fail("카메라 입력 오류: " + e.Message); return false; }
     }
 
-    public bool TryJpeg(byte[] uprightJpeg, double capturedAt, int cameraSession, int point = -1, Vector2 centeredTarget = default)
+    public bool TryJpeg(byte[] uprightJpeg, double capturedAt, int cameraSession, int point = -1, Vector2 centeredTarget = default,
+        bool naturalEyeCalibration = false)
     {
         if (!Available || uprightJpeg == null || uprightJpeg.Length == 0) return false;
         double jpegReadyAt = Time.realtimeSinceStartupAsDouble;
@@ -161,6 +241,15 @@ public sealed class UniGazeUnityClient : IDisposable
             op = "frame",
             jpeg = Convert.ToBase64String(uprightJpeg),
             point = point,
+            naturalEyeCalibration = point >= 0 && naturalEyeCalibration,
+#if UNITY_EDITOR
+            pairCaptureTime = capturedAt,
+            visitorPhase = VisitorPhase,
+            visitorTime = VisitorPhase == null ? 0 : capturedAt - VisitorStarted,
+            confirmVisitor = ConfirmVisitor,
+#endif
+            ambientLandmarks = AmbientLandmarks,
+            meterTrackingLight = point < 0 && meterTrackingLight,
             target = point < 0 ? null : new[] { centeredTarget.x, centeredTarget.y }
         }, capturedAt, cameraSession);
     }
@@ -208,6 +297,8 @@ public sealed class UniGazeUnityClient : IDisposable
             if (result == null || result.id != sent.id)
                 throw new InvalidDataException("UniGaze 응답 번호가 일치하지 않습니다.");
             result.op = sent.op;
+            if (sent.op == "reset") meterTrackingLight = false;
+            if (sent.op == "fit") meterTrackingLight = sent.compareFixations && result.ok;
             result.point = sent.point;
             result.sampleTime = sampleTime;
             result.cameraSession = session;
@@ -223,6 +314,23 @@ public sealed class UniGazeUnityClient : IDisposable
                     result.reason = "stale";
                 }
             }
+#if UNITY_EDITOR
+            if (!string.IsNullOrEmpty(sent.visitorPhase) && result.ok)
+            {
+                if (string.IsNullOrEmpty(result.visitorState))
+                    throw new InvalidDataException("시선 모듈에서 관람자 고정 상태를 받지 못했습니다.");
+                VisitorObserved?.Invoke(result);
+            }
+            if (sent.compareFixations)
+            {
+                if (!string.IsNullOrEmpty(result.comparisonVisit))
+                    UnityEngine.Debug.Log($"[UniGaze paired fit] visit={result.comparisonVisit}");
+                if (result.fixationComparison?.current != null && result.fixationComparison.candidate != null)
+                    UnityEngine.Debug.Log($"[UniGaze paired fit] current={result.fixationComparison.current} candidate={result.fixationComparison.candidate} robust={result.robustVerdict} points={result.robustPoints}/9 hits={result.robustHits}/{result.robustTotal}");
+                else
+                    UnityEngine.Debug.LogWarning("[UniGaze paired fit] unavailable " + result.fixationComparisonError);
+            }
+#endif
             reply = result;
             return true;
         }
@@ -262,13 +370,95 @@ public sealed class UniGazeUnityClient : IDisposable
 }
 
 [Serializable]
+public sealed class UniGazeEyeSample
+{
+    public string label;
+    public float[] ear;
+}
+
+[Serializable]
+public sealed class UniGazeEyeMeter
+{
+    public int count;
+    public float meanLuma, meanContrast;
+}
+
+[Serializable]
+public sealed class UniGazeExposureDetail
+{
+    public int frame, left, right, both, region;
+    public UniGazeEyeMeter leftRejected, rightRejected;
+}
+
+[Serializable]
+public sealed class UniGazeTargetCheck
+{
+    public int attempts, exposureFrames, noFaceFrames, multipleFaceFrames, blinkFrames, otherFrames;
+    public int accepted, trainingOpen, trainingUsed, heldOut, @checked, hits, insideTolerance;
+    public int eyeMetered;
+    public float medianDx, medianDy, meanLeftLuma, meanRightLuma;
+    public float spreadX, spreadY;
+    public float meanLeftContrast, meanRightContrast;
+    public int tailMisses, contrastMetered;
+    public bool fixationStable;
+    public UniGazeExposureDetail exposureDetail;
+}
+
+#if UNITY_EDITOR
+[Serializable]
+public sealed class UniGazeFitSummary
+{
+    public string coverage, issue;
+    public int validated, cells, hits, total, inTolerance, evaluated;
+    public int[] recovered;
+
+    public override string ToString() =>
+        $"{coverage}({issue}, points={validated}/9, cells={cells}, qualified={hits}/{total}, " +
+        $"inTolerance={inTolerance}/{evaluated}, recovered=[{string.Join(",", recovered ?? Array.Empty<int>())}])";
+}
+
+[Serializable]
+public sealed class UniGazeFitComparison
+{
+    public UniGazeFitSummary current, candidate;
+}
+#endif
+
+[Serializable]
 public sealed class UniGazeReply
 {
     public int id, count;
-    public bool ok, valid, calibrated, hasHead;
+    public bool ok, valid, calibrated, hasHead, hasEyes, calibrationCandidate;
     public float x, y;
     public float[] headRotation;
+    public float leftEar, rightEar;
     public string reason, error;
+    public string inputReason;
+    public bool meteredEyes;
+    public int leftLuma, rightLuma;
+    public string gazeCoverage, fitIssue, mappingMethod;
+    public UniGazeTargetCheck[] targetChecks;
+#if UNITY_EDITOR
+    // Editor comparison only. Never feed probe fields into a decision or renderer.
+    public bool probeAvailable;
+    public float[] probeOrigin, probeRotation, probeHead, probeFace;
+    public int measuredFaces;
+#if UNITY_EDITOR
+    public string pairReason;
+    public float[] pairAngles, pairHead, pairEar;
+    public float pairMs;
+#endif
+    public float[] measuredEar;
+    public float[] inputPitchYaw;
+    public float[] probeTimes;
+    public int probeFlags;
+    public float probeX, probeY, probePitch, probeYaw;
+    public string probeReason, robustVerdict, comparisonVisit;
+    public string visitorState, visitorTrace;
+    public int robustPoints, robustHits, robustTotal;
+    public UniGazeFitComparison fixationComparison;
+    public string fixationComparisonError;
+#endif
 
     // Local request metadata. The worker cannot supply its own capture clock.
     [NonSerialized] public string op;

@@ -51,11 +51,27 @@ internal sealed class MindSpaceSurvey
         }
 
         // All positions, including the hit regions, are local to the upper camera's viewport.
-        internal Vector2 Center(int i)
+        internal Vector2 Center(int i, bool gaze = false)
         {
             if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
+            // In webcam mode each landscape has its own horizontal lane.
+            // Keep the 2 x 3 mouse layout independent from eye-tracking.
+            if (gaze && Options.Length == 6) return new Vector2(.105f + .158f * i, .42f);
             float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : .42f;
             return new Vector2(.19f + .31f * (i % 3), y);
+        }
+
+        internal Rect EntryRegion(int i, bool gaze, bool reviewed)
+        {
+            Vector2 center = Center(i, gaze);
+            if (gaze && !reviewed)
+            {
+                float radius = Options.Length == 6 ? .076f : .15f;
+                return new Rect(center.x - radius, 0f, radius * 2f, 1f);
+            }
+            float spacing = gaze && Options.Length == 6 ? .158f : .31f;
+            float height = !gaze && Options.Length == 6 ? .12f : .22f;
+            return ThoughtFringe.Centered(center, new Vector2(spacing * .60f, height));
         }
     }
 
@@ -85,8 +101,16 @@ internal sealed class MindSpaceSurvey
         new Question("들판을 걷다가 어디에서 쉬고 싶나요?", "바람 부는 풀밭", "갈대밭", "들꽃 언덕")
     };
 
-    internal const string Instruction = "마음이 가는 답 위에 커서를 잠시 두세요";
-    internal const string PreviewInstruction = "답 위에 커서를 올려 풍경을 살펴보세요. 그대로 머물면 선택돼요";
+    internal static string Instruction(bool gaze, bool preview) => (gaze, preview) switch
+    {
+        (true, false) => "마음이 가는 답을 잠시 바라보세요",
+        (true, true) => "답을 바라보며 풍경을 살펴보세요. 시선을 그대로 두면 선택돼요",
+        (false, false) => "마음이 가는 답 위에 커서를 잠시 두세요",
+        _ => "답 위에 커서를 올려 풍경을 살펴보세요. 그대로 머물면 선택돼요"
+    };
+    internal bool ReviewRequired { get; set; }
+    internal static string ReviewInstruction(bool gaze) => gaze ? "마음이 가는 답에 머문 뒤 선택을 확인하세요" :
+        "마음이 가는 답을 누른 뒤 선택을 확인하세요";
     internal static IEnumerable<Question> Questions
     {
         get
@@ -148,6 +172,35 @@ internal sealed class MindSpaceSurvey
         return Completed;
     }
 
+    // Vertical drift can exceed the distance between the two original rows.
+    // Only a fresh sample on the upper projection can drive the dwell timer.
+    internal int GazeHit(Vector2 eye, int current)
+    {
+        if (Completed || eye.y < 0f || eye.y > 1f) return -1;
+        float stay = Count == 6 ? .094f : .175f;
+        if (current >= 0 && current < Count && Mathf.Abs(eye.x - Page.Center(current, true).x) <= stay)
+            return current;
+        for (int i = 0; i < Count; i++)
+        {
+            Rect region = Page.EntryRegion(i, true, false);
+            if (eye.x >= region.xMin && eye.x <= region.xMax) return i;
+        }
+        return -1;
+    }
+
+    internal GazeChoiceHit ChoiceAt(Vector2 point, int current, bool gaze)
+    {
+        var hit = default(GazeChoiceHit);
+        if (Completed) return hit;
+        float spacing = gaze && Count == 6 ? .158f : .31f;
+        for (int i = 0; i < Count; i++)
+        {
+            Rect core = Page.EntryRegion(i, gaze, true);
+            hit.Include(i,point,core,new Vector2(spacing*.10f,.027f),current);
+        }
+        return hit;
+    }
+
     internal int Hit(Vector2 cursor, int previous)
     {
         if (Completed) return -1;
@@ -159,5 +212,56 @@ internal sealed class MindSpaceSurvey
                 return i;
         }
         return -1;
+    }
+}
+
+// Evidence is accumulated once per camera observation, independently of
+// rendering speed. Brief dropouts keep the preview, but cannot finish a choice.
+internal sealed class SurveyGazeDwell
+{
+    const float Grace = .72f;
+    int candidate = -1;
+    float lastSeen, lastTick, candidateSince;
+    double lastSample = double.NegativeInfinity;
+    internal int Option { get; private set; } = -1;
+    internal float Seconds { get; private set; }
+
+    internal void Reset()
+    {
+        Option = candidate = -1;
+        lastSample = double.NegativeInfinity;
+        Seconds = 0f;
+    }
+
+    internal bool Step(int hit, float now, double sampleTime)
+    {
+        if (now < lastTick || now - lastTick > Grace ||
+            (Option >= 0 && now - lastSeen > Grace)) Reset();
+        lastTick = now;
+        if (hit < 0 || !double.IsFinite(sampleTime) || sampleTime <= lastSample) return false;
+        lastSample = sampleTime;
+        if (hit == Option)
+        {
+            // Credit at most a short interval bracketed by matching samples.
+            // Looking at another answer must not contribute to this choice.
+            if (candidate < 0) Seconds += Mathf.Clamp(now - lastSeen, 0f, .24f);
+            lastSeen = now;
+            candidate = -1;
+            return true;
+        }
+
+        if (candidate != hit || now - candidateSince > .52f)
+        {
+            candidate = hit;
+            candidateSince = now;
+            return false;
+        }
+        float span = now - candidateSince;
+        if (span < (Option < 0 ? .09f : .18f)) return false;
+        Option = hit;
+        Seconds = Mathf.Min(span, .24f);
+        lastSeen = now;
+        candidate = -1;
+        return true;
     }
 }

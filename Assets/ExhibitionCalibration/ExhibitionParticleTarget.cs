@@ -2,13 +2,16 @@ using System;
 using UnityEngine;
 
 // Centres and radii are in screen pixels, measured from the top left.
-public sealed class ExhibitionParticleTarget : IDisposable
+public sealed class ExhibitionParticleTarget : ICalibrationParticles
 {
     public const float BurstDuration = .72f;
     public const float FlightDuration = 1.44f;
+#if UNITY_EDITOR
+    // Fraction of the path travelled by the cloud, weighted by each grain's light.
+    public static event Action<double, double, float, Vector2, Vector2> FlightPainted;
+#endif
     const float IdlePeriod = 3.2f, IdleExtent = 1.12f;
-    const int IdleFrames = 80, BurstFrames = 32, Columns = 8, Tile = 128, GrainCount = 240;
-    const int AtlasWidth = Columns * Tile, AtlasHeight = IdleFrames / Columns * Tile;
+    const int BurstFrames = 44, Tile = 128, GrainCount = 240;
     const int FlightWidth = 704, FlightHeight = 288;
 
     struct Grain
@@ -25,7 +28,7 @@ public sealed class ExhibitionParticleTarget : IDisposable
     readonly Grain[] grains = MakeGrains();
     readonly ReleasePose[] release = new ReleasePose[GrainCount];
     readonly Color32[] blank = new Color32[Tile * Tile], burstPixels = new Color32[Tile * Tile];
-    readonly Texture2D idleAtlas, burstTile, firstPointHalo;
+    readonly Texture2D idleTile, burstTile, firstPointHalo;
     readonly Texture2D horizontalFlight, verticalFlight;
     readonly Color32[] flightBlank = new Color32[FlightWidth * FlightHeight], flightPixels = new Color32[FlightWidth * FlightHeight];
     readonly System.Random flightRandom = new System.Random(7369);
@@ -38,34 +41,18 @@ public sealed class ExhibitionParticleTarget : IDisposable
     float burstRadius;
     double burstStarted = double.NegativeInfinity;
     int lastIdleFrame = -1, lastBurstFrame = -1;
+    float lastIdlePhase;
 
     public ExhibitionParticleTarget()
     {
-        idleAtlas = Texture(AtlasWidth, AtlasHeight, "Calibration flowing grains");
+        idleTile = Texture(Tile, Tile, "Calibration flowing grains");
         burstTile = Texture(Tile, Tile, "Calibration released grains");
         horizontalFlight = Texture(FlightWidth, FlightHeight, "Horizontal particle flight");
         verticalFlight = Texture(FlightHeight, FlightWidth, "Vertical particle flight");
         var white = new Color32(255, 255, 255, 0);
-        var atlasPixels = new Color32[AtlasWidth * AtlasHeight];
-        for (int i = 0; i < atlasPixels.Length; i++) atlasPixels[i] = white;
         for (int i = 0; i < blank.Length; i++) blank[i] = white;
         for (int i = 0; i < flightBlank.Length; i++) flightBlank[i] = white;
 
-        // Reuse the whole motion loop across all nine locations. Holding gaze costs one quad.
-        float scale = (Tile - 2f) / (2f * IdleExtent);
-        for (int frame = 0; frame < IdleFrames; frame++)
-        {
-            float cycle = Phase(frame);
-            int offset = frame % Columns * Tile + frame / Columns * Tile * AtlasWidth;
-            foreach (var grain in grains)
-            {
-                var position = Pose(grain, cycle, out float light);
-                Stamp(atlasPixels, AtlasWidth, offset, position * scale, Mathf.Max(.56f, grain.size * scale), light);
-            }
-            Stamp(atlasPixels, AtlasWidth, offset, Vector2.zero, .084f * scale, 1f);
-        }
-        idleAtlas.SetPixels32(atlasPixels);
-        idleAtlas.Apply(false, true);
         firstPointHalo = Texture(Tile, Tile, "First point gathering grains");
         Array.Copy(blank, burstPixels, blank.Length);
         for (int arc = 0; arc < 3; arc++)
@@ -92,8 +79,7 @@ public sealed class ExhibitionParticleTarget : IDisposable
         };
     }
 
-    static int IdleFrame(double now) => (int)(now % IdlePeriod / IdlePeriod * IdleFrames);
-    static float Phase(int frame) => 2f * Mathf.PI * frame / IdleFrames;
+    static float IdlePhase(double now) => (float)(now % IdlePeriod / IdlePeriod) * (2f * Mathf.PI);
 
     // The latitude bands shear past each other. Depth softly modulates their light,
     // while a separate grain at the exact calibration coordinate stays still.
@@ -112,10 +98,24 @@ public sealed class ExhibitionParticleTarget : IDisposable
     public void DrawTarget(Vector2 center, float radius, float progress, float opacity = 1f)
     {
         if (Event.current.type != EventType.Repaint) return;
-        lastIdleFrame = IdleFrame(Time.realtimeSinceStartupAsDouble);
-        var uv = new Rect((float)(lastIdleFrame % Columns) / Columns,
-            (float)(lastIdleFrame / Columns * Tile) / AtlasHeight, 1f / Columns, (float)Tile / AtlasHeight);
-        Draw(idleAtlas, uv, center, radius * IdleExtent, Mathf.Clamp01(opacity) * Mathf.Lerp(.91f, 1f, Mathf.Clamp01(progress)));
+        // Sample the original orbit continuously. A single reusable tile avoids
+        // baking a fixed-rate atlas on the frame that opens calibration.
+        if (lastIdleFrame != Time.frameCount)
+        {
+            lastIdleFrame = Time.frameCount;
+            lastIdlePhase = IdlePhase(Time.realtimeSinceStartupAsDouble);
+            float scale = (Tile - 2f) / (2f * IdleExtent);
+            Array.Copy(blank, burstPixels, blank.Length);
+            foreach (var grain in grains)
+            {
+                var position = Pose(grain, lastIdlePhase, out float light);
+                Stamp(burstPixels, Tile, 0, position * scale, Mathf.Max(.56f, grain.size * scale), light);
+            }
+            Stamp(burstPixels, Tile, 0, Vector2.zero, .084f * scale, 1f);
+            idleTile.SetPixels32(burstPixels);
+            idleTile.Apply(false, false);
+        }
+        Draw(idleTile, new Rect(0, 0, 1, 1), center, radius * IdleExtent, Mathf.Clamp01(opacity) * Mathf.Lerp(.91f, 1f, Mathf.Clamp01(progress)));
     }
 
     // Preview the first location with three strands folding in around its fixed centre.
@@ -144,7 +144,7 @@ public sealed class ExhibitionParticleTarget : IDisposable
         burstStarted = Time.realtimeSinceStartupAsDouble;
         lastBurstFrame = -1;
         // Release each grain from the position the visitor actually saw before acceptance.
-        float cycle = Phase(lastIdleFrame >= 0 ? lastIdleFrame : IdleFrame(burstStarted));
+        float cycle = lastIdleFrame >= 0 ? lastIdlePhase : IdlePhase(burstStarted);
         if (nextCenter.HasValue) LayoutFlight(center, nextCenter.Value, radius);
         for (int i = 0; i < grains.Length; i++)
         {
@@ -232,9 +232,12 @@ public sealed class ExhibitionParticleTarget : IDisposable
         int frame = Time.frameCount;
         if (frame != lastBurstFrame)
         {
-            float cycle = Phase(IdleFrame(burstStarted + elapsed * FlightDuration));
+            float cycle = IdlePhase(burstStarted + elapsed * FlightDuration);
             int width = flightTexture.width, height = flightTexture.height;
             Array.Copy(flightBlank, flightPixels, flightBlank.Length);
+#if UNITY_EDITOR
+            float weighted = 0, weight = 0;
+#endif
             for (int i = 0; i < grains.Length; i++)
             {
                 var p = release[i];
@@ -250,6 +253,9 @@ public sealed class ExhibitionParticleTarget : IDisposable
                 offset -= flightNormal * (Vector2.Dot(offset, flightNormal) * .56f * speed * speed);
                 var head = flightSourceTexel + (flightDelta * travel + offset + p.lift * lift) * flightScale;
                 float light = Mathf.Lerp(p.light, .91f * arrivalLight, travel);
+#if UNITY_EDITOR
+                if (FlightPainted != null) { weighted += light * travel; weight += light; }
+#endif
                 float size = Mathf.Max(.54f, grains[i].size * flightScale);
 
                 // A short exposure softens fast grains and disappears as they settle.
@@ -264,6 +270,11 @@ public sealed class ExhibitionParticleTarget : IDisposable
             }
             flightTexture.SetPixels32(flightPixels);
             flightTexture.Apply(false, false);
+#if UNITY_EDITOR
+            if (weight > 0 && burstDestination.HasValue)
+                FlightPainted?.Invoke(burstStarted, Time.realtimeSinceStartupAsDouble,
+                    weighted / weight, burstCenter, burstDestination.Value);
+#endif
             lastBurstFrame = frame;
         }
 
@@ -337,7 +348,7 @@ public sealed class ExhibitionParticleTarget : IDisposable
     {
         if (Application.isPlaying)
         {
-            UnityEngine.Object.Destroy(idleAtlas);
+            UnityEngine.Object.Destroy(idleTile);
             UnityEngine.Object.Destroy(burstTile);
             UnityEngine.Object.Destroy(firstPointHalo);
             UnityEngine.Object.Destroy(horizontalFlight);
@@ -345,7 +356,7 @@ public sealed class ExhibitionParticleTarget : IDisposable
         }
         else
         {
-            UnityEngine.Object.DestroyImmediate(idleAtlas);
+            UnityEngine.Object.DestroyImmediate(idleTile);
             UnityEngine.Object.DestroyImmediate(burstTile);
             UnityEngine.Object.DestroyImmediate(firstPointHalo);
             UnityEngine.Object.DestroyImmediate(horizontalFlight);

@@ -96,21 +96,21 @@ internal static partial class MarketVideoLandmarks
     }
 
     internal static MarketMemory Hit(string cut, float t01, Vector2 videoUv, bool includeArrival = false,
-        bool storyboardOverlap = false)
+        bool storyboardOverlap = false, bool unique = false)
     {
         if (string.IsNullOrEmpty(cut) || videoUv.x < 0 || videoUv.x > 1 || videoUv.y < 0 || videoUv.y > 1)
             return default;
         if (Tracks().TryGetValue(cut, out var track))
-            return HitTrack(track, Mathf.Clamp01(t01), videoUv);
+            return HitTrack(track, Mathf.Clamp01(t01), videoUv, unique);
 
         bool useEnd = t01 >= .5f;
-        var hit = Hit(cut, useEnd, videoUv, includeArrival);
+        var hit = Hit(cut, useEnd, videoUv, includeArrival, unique);
         if (storyboardOverlap && t01 > .36f && t01 < .64f &&
-            Hit(cut, !useEnd, videoUv, includeArrival).Text != hit.Text) return default;
+            Hit(cut, !useEnd, videoUv, includeArrival, unique).Text != hit.Text) return default;
         return hit;
     }
 
-    static MarketMemory HitTrack(Key[] track, float time, Vector2 uv)
+    static MarketMemory HitTrack(Key[] track, float time, Vector2 uv, bool unique)
     {
         int right = 0;
         while (right < track.Length && track[right].Time < time) right++;
@@ -122,6 +122,7 @@ internal static partial class MarketVideoLandmarks
         var visible = t < .5f ? a.Boxes : b.Boxes;
         var other = t < .5f ? b.Boxes : a.Boxes;
         float blend = t < .5f ? t : 1f - t;
+        var selected = new VisiblePatch();
         for (int i = 0; i < visible.Length; i++)
         {
             var patch = visible[i];
@@ -141,9 +142,11 @@ internal static partial class MarketVideoLandmarks
                     Mathf.Lerp(bounds.yMax, candidate.bounds.yMax, blend));
                 break;
             }
-            if (bounds.Contains(uv)) return patch.memory;
+            if (!bounds.Contains(uv)) continue;
+            if (!unique) return patch.memory;
+            if (!selected.Include(patch.memory, bounds)) return default;
         }
-        return default;
+        return selected.Memory;
     }
 
     static bool SameMemory(Patch a, Patch b) => a.memory.Kind == b.memory.Kind && a.memory.Text == b.memory.Text;

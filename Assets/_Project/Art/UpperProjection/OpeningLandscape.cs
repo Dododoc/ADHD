@@ -16,6 +16,7 @@ internal sealed class OpeningLandscape : IDisposable
     readonly Mesh mesh;
     readonly MarketLettering face;
     PlaceQuestionPrint question;
+    internal PlaceQuestionPrint QuestionPrint => question;
     RenderTexture plate;
     float lastDraw = -1;
     bool frozen;
@@ -34,9 +35,9 @@ internal sealed class OpeningLandscape : IDisposable
         SurfaceGrains.Sort((a,b)=>a.x.CompareTo(b.x));
     }
 
-    internal void PaintQuestion(Camera camera,MindSpaceSurvey survey,int option,float progress){
+    internal void PaintQuestion(Camera camera,MindSpaceSurvey survey,int option,float progress,bool gaze,float release){
         question??=new PlaceQuestionPrint(face);
-        question.Draw(camera,survey,option,progress);
+        question.Draw(camera,survey,option,progress,gaze,release);
     }
 
     internal static Vector2 FocusPoint(int route) => ThoughtHabitat.Center(route);

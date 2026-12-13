@@ -8,8 +8,9 @@ public sealed partial class OriginalMediaArtFlow
     bool showLowerLink, trackingBranchIdle, hadBranchPointer;
     Vector3 lastBranchPointer;
     float branchIdleAge;
-    Font lowerLinkFont;
     GUIStyle lowerLinkStyle;
+    double showHelpUntil;
+    GUIStyle choiceHelpStyle;
 
     partial void NotifyLowerCutComplete(string cutId);
 
@@ -43,7 +44,7 @@ public sealed partial class OriginalMediaArtFlow
             && art.CompanionMarketChoiceReady;
         bool camping = (Phase == "camp/choose" || Phase == "camp/approach") &&
             !playingCuts && camp && camp.IsChoosing;
-        if (!market && !camping) { ResetBranchIdle(); return; }
+        if (!market && !camping) { ResetBranchIdle(); showHelpUntil = 0; return; }
 
         bool onUpper = art.ReadPointer(out Vector3 pointer);
         bool repeated = trackingBranchIdle && onUpper == hadBranchPointer;
@@ -59,12 +60,27 @@ public sealed partial class OriginalMediaArtFlow
         hadBranchPointer = onUpper;
         if (branchIdleAge < branchIdleSeconds) return;
         ResetBranchIdle();
+        if (art.RequireExplicitChoice)
+        {
+            showHelpUntil = Time.realtimeSinceStartupAsDouble + 4;
+            return;
+        }
         if (market) art.CompanionChooseIdleMarket();
         else camp.CompanionChooseIdleCamp();
     }
 
     void OnGUI()
     {
+        if (!CalibrationPaused && showHelpUntil > Time.realtimeSinceStartupAsDouble && art && art.RequireExplicitChoice)
+        {
+            choiceHelpStyle ??= new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.MiddleCenter, font = MarketLettering.GetFont(), wordWrap = true
+            };
+            choiceHelpStyle.fontSize = Mathf.Clamp(Screen.width / 95, 14, 32);
+            GUI.Box(new Rect(Screen.width * .12f, Screen.height * .52f, Screen.width * .76f, choiceHelpStyle.fontSize * 2.7f),
+                "원하는 생각을 골라 주세요. 선택한 단어를 확인한 뒤 들어갈 수 있어요.", choiceHelpStyle);
+        }
         if (!showLowerLink || !lower || CalibrationPaused) return;
         string landmark = lower.TryMouseInFrame(out var uv) ? LandmarkAt(uv).Text : null;
         var block = new Rect(8, Screen.height - 48, Mathf.Min(550, Screen.width - 16), 40);
@@ -73,8 +89,7 @@ public sealed partial class OriginalMediaArtFlow
         string state = lower.IsHolding ? "  HOLD" : "";
         if (lowerLinkStyle == null)
         {
-            lowerLinkFont = MarketLettering.NewFont();
-            lowerLinkStyle = new GUIStyle(GUI.skin.box) { font = lowerLinkFont, alignment = TextAnchor.MiddleCenter };
+            lowerLinkStyle = new GUIStyle(GUI.skin.box) { font = MarketLettering.GetFont(), alignment = TextAnchor.MiddleCenter };
         }
         GUI.Box(block, $"{cut}    {lower.CutTime01:P0}    {lower.CutLengthSeconds:F1}s    {source}{state}    {landmark ?? "—"}", lowerLinkStyle);
     }
@@ -82,6 +97,5 @@ public sealed partial class OriginalMediaArtFlow
     void OnDestroy()
     {
         if (lower) lower.CutStarted -= BreakLowerFixation;
-        if (lowerLinkFont) Destroy(lowerLinkFont);
     }
 }

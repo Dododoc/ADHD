@@ -1,0 +1,280 @@
+// FlowFinal – 2abedf91. Kept separate from the eye-tracking experiments.
+namespace FlowFinalOriginal
+{
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.UI;
+using Grain = FlowFinalOriginal.CampThoughtPuzzle.Grain;
+
+// The lower film contributes live fixations to this passage. Only the subsequent,
+// post-sculpture passage has keepsakes. Both use the same perspective grain ink.
+internal sealed class MarketWordGathering : IDisposable
+{
+    const float PassageSeconds = 5.6f;
+    const float RestSeconds = .45f;
+    readonly Camera camera;
+    readonly MarketLettering lettering;
+    readonly CommandBuffer draw;
+    readonly Material ink;
+    readonly GameObject canvasObject;
+    readonly RawImage surface;
+    readonly Texture2D dust;
+    readonly Material light;
+    readonly bool withObjects;
+    float lastRise = float.NegativeInfinity;
+    internal float ReadyAt => captions.Count == 0 ? 0f : lastRise + PassageSeconds;
+    internal float ClosingSeconds => .9f;
+    readonly List<Caption> captions = new();
+    RenderTexture depthPlate;
+    float previousAge = -1f;
+    int observed;
+
+    sealed class Batch : IDisposable
+    {
+        internal readonly ComputeBuffer particles;
+        internal readonly MaterialPropertyBlock properties = new();
+        internal Batch(List<Grain> points)
+        {
+            if (points.Count == 0) return;
+            particles = new ComputeBuffer(points.Count, 32);
+            particles.SetData(points);
+            properties.SetBuffer("_Grains", particles);
+        }
+        public void Dispose() => particles?.Release();
+    }
+
+    sealed class Caption
+    {
+        internal Batch glyph, form;
+        internal bool sourceRelief;
+        internal Vector2 anchor;
+        internal float born;
+        internal int reading;
+    }
+
+    // Successive passages take different paths past the viewer.
+    static readonly Vector2[] Pockets = {
+        new(.30f,.62f), new(.68f,.49f), new(.54f,.77f), new(.32f,.34f),
+        new(.72f,.28f), new(.21f,.80f), new(.79f,.73f), new(.48f,.18f)
+    };
+
+    static readonly Vector2[] GalleryPockets = {
+        new(.235f,.68f), new(.755f,.56f), new(.55f,.83f), new(.30f,.35f)
+    };
+
+    internal MarketWordGathering(Camera upper, int layer, MarketLettering lettering, ADHD.Flow.LowerScreen film, bool withObjects = false)
+    {
+        this.withObjects = withObjects;
+        camera = upper;
+        this.lettering = lettering;
+        Shader shader = Resources.Load<Shader>("CampThoughtPuzzle");
+        if (!shader || !shader.isSupported)
+            throw new InvalidOperationException("The thought particle shader is unavailable.");
+        ink = new Material(shader) { hideFlags = HideFlags.DontSave, enableInstancing = true };
+        ink.SetFloat("_GatherDepth", 1f);
+        draw = new CommandBuffer { name = "Collect words from lower film" };
+        canvasObject = new GameObject("시선이 모은 생각", typeof(RectTransform), typeof(Canvas));
+        try
+        {
+            canvasObject.layer = layer;
+            Canvas canvas = canvasObject.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = upper;
+            canvas.targetDisplay = upper.targetDisplay;
+            canvas.planeDistance = upper.nearClipPlane + .4f;
+            canvas.sortingOrder = 2;
+            var paper = new GameObject("단어가 머무는 공간", typeof(RectTransform), typeof(RawImage));
+            paper.layer = layer;
+            var rect = (RectTransform)paper.transform;
+            rect.SetParent(canvasObject.transform, false);
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            surface = paper.GetComponent<RawImage>();
+            surface.raycastTarget = false;
+            surface.color = Color.black;
+            dust = Resources.Load<Texture2D>("FlowFinalDust");
+            var lighting = Resources.Load<Shader>("FlowFinalDustLight");
+            if (lighting && lighting.isSupported)
+                light = new Material(lighting) { hideFlags = HideFlags.DontSave };
+
+        }
+        catch { Dispose(); throw; }
+    }
+
+    static float Ease(float x) => Mathf.SmoothStep(0, 1, Mathf.Clamp01(x));
+
+    void Collect(MarketMemory memory, int index, float age)
+    {
+        if (string.IsNullOrWhiteSpace(memory.Text)) return;
+        string text = memory.Text;
+        if (text.Length > 13 && !text.Contains("\n"))
+        {
+            int space = text.LastIndexOf(' ', text.Length / 2 + 2);
+            if (space > 2) text = text.Substring(0, space) + "\n" + text.Substring(space + 1);
+        }
+        lettering.Cache(text);
+        var dots = new List<Vector3>();
+        lettering.Typeset(dots, text, Vector2.zero, 1f, 8f);
+        var random = new System.Random(613 + index * 113);
+        float U() => (float)random.NextDouble();
+        var grains = new List<Grain>(dots.Count);
+        foreach (Vector3 dot in dots)
+        {
+            float angle = U() * 2f * Mathf.PI, radius = .30f + Mathf.Sqrt(U()) * 2.35f;
+            var g = new Grain(new Vector3(dot.x, dot.y, .02f * (U() - .5f)),
+                .022f + .008f * U(), .67f + .3f * U());
+            // At the deep end each actual glyph opens into a loose spiral of seeds.
+            g.destination = new Vector3(radius * Mathf.Cos(angle), radius * .65f * Mathf.Sin(angle), 2f * U());
+            grains.Add(g);
+        }
+        lastRise = Mathf.Max(age, lastRise + PassageSeconds + RestSeconds);
+        List<Grain> sculpture = null;
+        bool sourceRelief = withObjects && GalleryReliefs.TryGet(memory.Kind, out sculpture);
+        if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(memory.Kind);
+        captions.Add(new Caption { glyph = new Batch(grains), born = lastRise, reading = index,
+            sourceRelief = sourceRelief, form = withObjects ? new Batch(sculpture) : null,
+            anchor = Pocket(captions.Count) });
+    }
+
+    Vector2 Pocket(int index)
+    {
+        if (withObjects) return GalleryPockets[index % GalleryPockets.Length];
+        if (index < Pockets.Length) return Pockets[index];
+        // Additional fixations get their own depth pocket. Earlier words keep their bearings.
+        float turn = (index - Pockets.Length) * 2.39996f + .4f;
+        return new Vector2(.5f + .25f*Mathf.Sin(turn), .49f + .25f*Mathf.Cos(turn));
+    }
+
+    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f)
+    {
+        if (previousAge > elapsed || observed > readings.Count)
+        {
+            ClearCaptions();
+            lastRise = float.NegativeInfinity;
+            observed = 0;
+            previousAge = -1f;
+        }
+        while (observed < readings.Count)
+        {
+            Collect(readings[observed], observed, elapsed);
+            observed++;
+        }
+        previousAge = elapsed;
+        int width = Mathf.Clamp(camera.pixelWidth, 32, 2560);
+        int height = Mathf.Max(1, Mathf.RoundToInt((float)width * camera.pixelHeight / Mathf.Max(1, camera.pixelWidth)));
+        if (!depthPlate || depthPlate.width != width || depthPlate.height != height)
+        {
+            if (depthPlate) { depthPlate.Release(); UnityEngine.Object.Destroy(depthPlate); }
+            depthPlate = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+            { name = "Live thought depth", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            depthPlate.Create();
+            surface.texture = depthPlate;
+        }
+
+        closing = Mathf.Clamp01(closing);
+        surface.color = new Color(1, 1, 1, 1 - Ease((closing - .72f) / .28f));
+        draw.Clear();
+        draw.SetRenderTarget(depthPlate);
+        draw.ClearRenderTarget(true, true, Color.black);
+        if (dust)
+        {
+            float frame = (float)width/height;
+            if (light)
+            {
+                light.SetVector("_Dust", new Vector4(elapsed, Ease(elapsed/1.25f)*(1-.60f*closing),
+                    frame, frame*dust.height/dust.width));
+                draw.Blit(dust, depthPlate, light, 0);
+                draw.SetRenderTarget(depthPlate);
+                const int grainsPerFold = 6800;
+                draw.DrawProcedural(Matrix4x4.identity, light, 1, MeshTopology.Triangles, 6*5*grainsPerFold);
+            }
+            else draw.Blit(dust,depthPlate);
+            draw.SetRenderTarget(depthPlate);
+            draw.ClearRenderTarget(true, false, Color.black);
+        }
+        var cameraFrame = Matrix4x4.TRS(camera.transform.position, camera.transform.rotation, Vector3.one);
+        var view = camera.worldToCameraMatrix;
+        var projection = GL.GetGPUProjectionMatrix(camera.projectionMatrix, true);
+        Matrix4x4 Place(Vector3 p, Quaternion q, float scale = 1f)
+            => cameraFrame * Matrix4x4.TRS(p, q, Vector3.one * scale);
+        void Show(Batch batch, Matrix4x4 frame, Matrix4x4 landing, float alpha, float morph, float role, float travelZ)
+        {
+            if (batch.particles == null || alpha < .001f) return;
+            var props = batch.properties;
+            props.SetMatrix("_Frame", frame);
+            props.SetMatrix("_Landing", landing);
+            props.SetMatrix("_MemoryView", view);
+            props.SetMatrix("_MemoryProjection", projection);
+            props.SetVector("_Playback", new Vector4(elapsed, alpha, 0, morph));
+            props.SetVector("_Lens", new Vector4(height, role, travelZ, 3.5f));
+            draw.DrawProcedural(Matrix4x4.identity, ink, 0, MeshTopology.Triangles, 6, batch.particles.count, props);
+        }
+
+        float fieldHeight = 2f / Mathf.Abs(camera.projectionMatrix.m11);
+        for (int i = 0; i < captions.Count; i++)
+        {
+            Caption word = captions[i];
+            float age = elapsed - word.born;
+            if (age < 0f || age >= PassageSeconds) continue;
+            float progress = age / PassageSeconds;
+            float rise = Ease(age / 1.95f);
+            float open = Ease(age / 1.65f);
+            float bloom = .30f * Ease((progress-.82f)/.18f);
+            float phase = i * 2.13f;
+            // Every reading crosses the same depth landmarks exactly once, in reading order.
+            float run = 13f*Ease(progress);
+            float z = 29f-run;
+            float referenceDepth = 19f;
+            float metreHeight = fieldHeight*referenceDepth;
+            Vector2 lane = word.anchor-new Vector2(.5f,.5f);
+            Vector3 local = new Vector3(lane.x*camera.aspect, lane.y,0)*metreHeight;
+            local.y -= (1-rise)*(.12f*fieldHeight*z);
+            float bend = 3f*Mathf.Sin(.065f*run+phase);
+            local = Quaternion.Euler(0,0,bend)*local;
+            local.x += .18f*Mathf.Sin(run*.12f+phase);
+            local.y += .12f*Mathf.Sin(run*.17f-phase);
+            local.z = z;
+            float em = withObjects ? .053f : .044f;
+            float scale = em*metreHeight;
+            var tilt = Quaternion.Euler(3f*Mathf.Sin(phase+.12f*run),
+                10f*Mathf.Sin(.12f*run+phase), .18f*bend);
+            var frame = Place(local,tilt,scale);
+            float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
+            float visibility = Ease(age/.75f)*(1f-Ease((progress-.84f)/.16f));
+            visibility *= Mathf.Lerp(.63f,1f,Ease(progress/.45f));
+            // The launch and the last radial bloom each stay in this word's own pocket.
+            word.glyph.properties.SetVector("_PocketBloom",new Vector4(open, bloom, phase, 1));
+            Show(word.glyph, frame, frame, (.53f + .13f * attention) * visibility, 0, 0, 0);
+            if (word.form != null)
+            {
+                Vector3 at = local + tilt*new Vector3(0,-.153f*metreHeight,.61f);
+                float formScale = scale*(word.sourceRelief ? 1.53f : 1.31f);
+                var spin = Quaternion.Euler(-2f + 6f*Mathf.Sin(elapsed*.29f+phase),
+                    3f + 21f*Mathf.Sin(elapsed*.29f+phase), 4f*Mathf.Cos(elapsed*.20f-phase));
+                var objectFrame = Place(at, tilt * spin, formScale);
+                Show(word.form, objectFrame, frame, .64f * visibility * Ease((age-.16f)/1.25f),
+                    0, word.sourceRelief ? -2 : -1, 0);
+            }
+        }
+        Graphics.ExecuteCommandBuffer(draw);
+    }
+
+    void ClearCaptions()
+    {
+        foreach (Caption word in captions) { word.glyph.Dispose(); word.form?.Dispose(); }
+        captions.Clear();
+    }
+
+    public void Dispose()
+    {
+        ClearCaptions();
+        if (light) UnityEngine.Object.Destroy(light);
+        draw?.Release();
+        if (canvasObject) { canvasObject.SetActive(false); UnityEngine.Object.Destroy(canvasObject); }
+        if (depthPlate) { depthPlate.Release(); UnityEngine.Object.Destroy(depthPlate); }
+        if (ink) UnityEngine.Object.Destroy(ink);
+    }
+}
+}

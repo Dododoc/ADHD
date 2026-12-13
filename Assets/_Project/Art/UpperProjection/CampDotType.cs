@@ -12,13 +12,23 @@ internal sealed class CampDotType
         internal Material Ink;
         internal float Phase;
 
-        internal bool PaintFloating(Rect image,float assembly,float opacity,float focus,float signal,float motion=1)
+        internal bool PaintFloating(Rect image,float assembly,float opacity,float focus,float signal,float motion=1,
+            Rect? field=null, float burst=-1f, float scatterPixels=0f)
         {
             if (Grains==null || Ink==null) return false;
             Vector2 scale=image.size/Size;
             var transform=GUI.matrix*Matrix4x4.TRS(image.center,Quaternion.identity,new Vector3(scale.x,-scale.y,1));
             Ink.SetVector("_Ink",new Vector4(assembly,opacity,focus,signal));
-            Ink.SetVector("_Rhythm",new Vector4(Time.unscaledTime,Phase,motion,0));
+            Ink.SetVector("_Rhythm",new Vector4(Time.unscaledTime,Phase,motion,burst));
+            Ink.SetFloat("_ScatterRadius",scatterPixels / Mathf.Max(.001f,scale.x));
+            Vector4 bounds = Vector4.zero;
+            if (field.HasValue && scale.x > 0 && scale.y > 0)
+            {
+                Rect area = field.Value;
+                bounds = new Vector4((area.xMin-image.center.x)/scale.x, (image.center.y-area.yMax)/scale.y,
+                                     (area.xMax-image.center.x)/scale.x, (image.center.y-area.yMin)/scale.y);
+            }
+            Ink.SetVector("_ChoiceBounds", bounds);
             GL.PushMatrix();
             try
             {
@@ -35,19 +45,24 @@ internal sealed class CampDotType
     private readonly Dictionary<(string, int, int), Label> labels = new();
     private const float SampleScale = 2f;
     private readonly bool paper;
+    private readonly bool surveyInk;
     private readonly Material floatingInk;
     private static readonly Vector2[] Corners={ new(-1,-1),new(1,-1),new(1,1),new(-1,1) };
 
-    internal CampDotType(MarketLettering lettering, string alphabet, bool paper = false)
+    internal CampDotType(MarketLettering lettering, string alphabet, bool paper = false, bool surveyInk = false)
     {
         this.lettering = lettering;
         this.paper = paper;
-        lettering.Cache(alphabet);
+        this.surveyInk = surveyInk;
+        lettering.Cache(alphabet, field: surveyInk);
         if (!paper)
         {
             var shader=Resources.Load<Shader>("CampBuoyantType");
             if (shader!=null && shader.isSupported)
+            {
                 floatingInk=new Material(shader){hideFlags=HideFlags.DontSave};
+                floatingInk.SetFloat("_SurveyInk", surveyInk ? 1f : 0f);
+            }
         }
     }
 
@@ -58,7 +73,8 @@ internal sealed class CampDotType
 
         var points = new List<Vector3>();
         var frames = floatingInk!=null ? new List<Vector4>() : null;
-        lettering.Typeset(points,words,Vector2.zero,em,maxWidth-8,tagWords:frames!=null,frames:frames);
+        lettering.Typeset(points,words,Vector2.zero,em,maxWidth-8,tagWords:frames!=null,frames:frames,
+            fineGrains:surveyInk);
         Vector2 extent = Vector2.one * 4;
         foreach (Vector3 p in points)
         {
@@ -70,7 +86,7 @@ internal sealed class CampDotType
         Color32[] pixels = new Color32[width * height];
         var random = new System.Random(words.Length * 83 + em * 49 + maxWidth);
         float dotRadius = Mathf.Clamp(em * .033f,.78f,1.94f) * SampleScale;
-        if (paper) dotRadius = em*.021f*SampleScale;
+        if (paper || surveyInk) dotRadius = em*.021f*SampleScale;
 
         foreach (Vector3 p in points)
         {

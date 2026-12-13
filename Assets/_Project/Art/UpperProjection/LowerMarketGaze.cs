@@ -81,6 +81,28 @@ namespace ADHD.Flow
             return new Rect(landRect.rect.center-size*.5f,size).Contains(local);
         }
 
+        internal LowerFilmPresentation CapturePresentation(double now, MarketMemory caption)
+        {
+            if (!frame || !imgStart || !imgEnd || !frame.gameObject.activeInHierarchy ||
+                frame.rect.width <= 0f || frame.rect.height <= 0f || (pictureCover && pictureCover.isActiveAndEnabled))
+                return new LowerFilmPresentation(now, null, 0f, false, false, 1f, false, default, default);
+            bool movie = IsVideo;
+            Rect captionBounds = default;
+            if (landRect && landed && caption.Text != null && landed.text == caption.Text && landed.color.a > .35f)
+            {
+                var area = landRect.rect;
+                var size = new Vector2(Mathf.Min(landed.preferredWidth, area.width), landed.preferredHeight);
+                var min = frame.InverseTransformPoint(landRect.TransformPoint(area.center - size * .5f));
+                var max = frame.InverseTransformPoint(landRect.TransformPoint(area.center + size * .5f));
+                captionBounds = Rect.MinMaxRect((min.x - frame.rect.xMin) / frame.rect.width,
+                    (min.y - frame.rect.yMin) / frame.rect.height, (max.x - frame.rect.xMin) / frame.rect.width,
+                    (max.y - frame.rect.yMin) / frame.rect.height);
+            }
+            bool visible = imgStart && imgStart.texture && imgStart.color.a >= .35f;
+            return new LowerFilmPresentation(now, CurrentCut, CutTime01, movie, !movie && !IsHolding,
+                movie ? 1f : Mathf.Max(.001f, FrameScale), visible, captionBounds, caption);
+        }
+
         partial void PublishLinkedCutState();
 
         internal void ShowMemoryCue(string text,Vector2 uv)
@@ -116,39 +138,62 @@ public sealed partial class OriginalMediaArtFlow
     MarketMemory liveMarketCaption;
     bool lowerTracker;
     Vector2 lowerPoint;
-    float lowerSampleAt;
+    double lowerSampleAt;
     bool lowerSampleValid;
+    double lastLowerSample = double.NaN;
+    readonly LowerFilmHistory lowerHistory = new();
 
     /// A tracker can submit lower-display samples independently of the upper-display pointer.
     /// Coordinates are in the lower video rectangle, with (0,0) at the bottom left.
     public void SetLowerGaze(Vector2 viewport,bool valid)
+        => SetLowerGaze(viewport, valid, Time.realtimeSinceStartupAsDouble);
+
+    public void SetLowerGaze(Vector2 viewport, bool valid, double captureTime)
     {
+        if (!lowerTracker) ClearLowerGaze();
         lowerTracker=true;
         lowerPoint=viewport;
         lowerSampleValid=valid && viewport.x>=0 && viewport.x<=1 && viewport.y>=0 && viewport.y<=1;
-        lowerSampleAt=Time.realtimeSinceStartup;
+        lowerSampleAt=captureTime;
     }
 
     public void UseMouseForLowerGaze()
     {
+        if (lowerTracker) ClearLowerGaze();
         lowerTracker=false;
         lowerSampleValid=false;
     }
 
+    void ClearLowerGaze()
+    {
+        if (art) art.BreakLowerReadings();
+        lastLowerSample = double.NaN;
+        lowerHistory.Clear();
+    }
+
     void LateUpdate()
     {
-        if (CalibrationPaused || !art || !lower) return;
+        if (!art || !lower) return;
         bool afterChoice=Phase=="mart/approach" || Phase=="mart/result";
         bool recording = Phase=="opening" || (!gatherWordsAfterLandscape && Phase=="mart/choose");
-        if (!afterChoice && !recording) return;
-        if (afterChoice && gatherWordsAfterLandscape && art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
+        if (CalibrationPaused || (!afterChoice && !recording) ||
+            (afterChoice && gatherWordsAfterLandscape && art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm))
+        {
+            if (lowerTracker && lowerHistory.HasFrames) ClearLowerGaze();
             return;
-        if (!TryReadLowerPointer(out var viewport, out var videoUv))
+        }
+        var caption = afterChoice ? liveMarketCaption : default;
+        if (lowerTracker)
+        {
+            ObserveLowerCamera(afterChoice, caption);
+            return;
+        }
+        if (!lower.TryMouseInFrame(out var videoUv) || Mouse.current == null ||
+            !lower.TryScreenPointInFrame(Mouse.current.position.ReadValue(), out var viewport))
         {
             art.ObserveLower(default,afterChoice);
             return;
         }
-        var caption = afterChoice ? liveMarketCaption : default;
         bool onCaption = lower.IsOverMemoryCaption(viewport, caption.Text);
         var hit = onCaption ? caption : LandmarkAt(videoUv);
         if (art.ObserveLower(hit,afterChoice) && !onCaption) lower.ShowMemoryCue(hit.Text,viewport);
@@ -157,23 +202,98 @@ public sealed partial class OriginalMediaArtFlow
     MarketMemory LandmarkAt(Vector2 videoUv) => MarketVideoLandmarks.Hit(lower.CurrentCut, lower.CutTime01, videoUv,
         gatherWordsAfterLandscape, !lower.IsVideo && !lower.IsHolding);
 
-    bool TryReadLowerPointer(out Vector2 viewport, out Vector2 videoUv)
+    void ObserveLowerCamera(bool afterChoice, MarketMemory caption)
     {
-        viewport = videoUv = default;
-        if (!lowerTracker)
+        double now = Time.realtimeSinceStartupAsDouble;
+        var presentation = lower.CapturePresentation(now, caption);
+        if (lowerHistory.Record(presentation, afterChoice, Screen.width, Screen.height))
+            art.BreakLowerReadings();
+        double age = now - lowerSampleAt;
+        if (!lowerSampleValid || !double.IsFinite(age) || age < 0 || age > .25)
         {
-            if (!lower.TryMouseInFrame(out videoUv)) return false;
-            return Mouse.current != null && lower.TryScreenPointInFrame(Mouse.current.position.ReadValue(), out viewport);
+            art.BreakLowerReadings();
+            return;
         }
-        if (!lowerSampleValid || Time.realtimeSinceStartup - lowerSampleAt >= .20f || !lower.LandTarget)
-            return false;
-        viewport = lowerPoint;
-        var frame = (RectTransform)lower.LandTarget.parent;
-        var canvas = frame.GetComponentInParent<Canvas>().rootCanvas;
-        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        var pixel = RectTransformUtility.WorldToScreenPoint(camera,
-            frame.TransformPoint(Rect.NormalizedToPoint(frame.rect, viewport)));
-        videoUv = lower.ScreenToVideoUv(pixel);
-        return videoUv.x >= 0 && videoUv.x <= 1 && videoUv.y >= 0 && videoUv.y <= 1;
+        if (lowerSampleAt <= lastLowerSample) return;
+        lastLowerSample = lowerSampleAt;
+        if (!lowerHistory.AtCapture(lowerSampleAt, out var shown))
+        {
+            art.BreakLowerReadings();
+            return;
+        }
+        bool onCaption = shown.Caption.Text != null && shown.CaptionBounds.Contains(lowerPoint);
+        Vector2 uv = (lowerPoint - Vector2.one * .5f) / shown.Scale + Vector2.one * .5f;
+        var hit = onCaption ? shown.Caption : MarketVideoLandmarks.Hit(shown.Cut, shown.Time01, uv,
+            gatherWordsAfterLandscape, shown.StoryboardOverlap, unique: true);
+        if (art.ObserveLowerGaze(hit, afterChoice, lowerSampleAt) && !onCaption)
+            lower.ShowMemoryCue(hit.Text, lowerPoint);
+    }
+}
+
+internal readonly struct LowerFilmPresentation
+{
+    internal readonly double Timestamp;
+    internal readonly string Cut;
+    internal readonly float Time01, Scale;
+    internal readonly bool Video, StoryboardOverlap, Visible;
+    internal readonly Rect CaptionBounds;
+    internal readonly MarketMemory Caption;
+
+    internal LowerFilmPresentation(double timestamp, string cut, float time, bool video, bool storyboard,
+        float scale, bool visible, Rect captionBounds, MarketMemory caption)
+    {
+        Timestamp = timestamp;
+        Cut = cut;
+        Time01 = time;
+        Video = video;
+        StoryboardOverlap = storyboard;
+        Scale = scale;
+        Visible = visible;
+        CaptionBounds = captionBounds;
+        Caption = caption;
+    }
+}
+
+// The webcam reply describes an earlier frame. Keep only presentations from the current
+// cut so that a reply for the previous film can never collect a word in the next film.
+internal sealed class LowerFilmHistory
+{
+    readonly LowerFilmPresentation[] frames = new LowerFilmPresentation[128];
+    int count, next, width, height;
+    bool postChoice;
+    internal bool HasFrames => count != 0;
+
+    internal void Clear() { count = 0; next = 0; }
+
+    internal bool Record(LowerFilmPresentation frame, bool afterChoice, int screenWidth, int screenHeight)
+    {
+        bool changed = false;
+        if (count > 0)
+        {
+            var previous = frames[(next - 1 + frames.Length) % frames.Length];
+            changed = frame.Cut != previous.Cut || frame.Video != previous.Video ||
+                frame.Time01 < previous.Time01 - .01f || frame.Timestamp < previous.Timestamp ||
+                afterChoice != postChoice || screenWidth != width || screenHeight != height;
+            if (changed) Clear();
+        }
+        frames[next] = frame;
+        next = (next + 1) % frames.Length;
+        count = Mathf.Min(count + 1, frames.Length);
+        postChoice = afterChoice;
+        width = screenWidth;
+        height = screenHeight;
+        return changed;
+    }
+
+    internal bool AtCapture(double timestamp, out LowerFilmPresentation found)
+    {
+        for (int i = 1; i <= count; i++)
+        {
+            found = frames[(next - i + frames.Length) % frames.Length];
+            if (found.Timestamp > timestamp) continue;
+            return found.Visible && found.Cut != null && timestamp - found.Timestamp <= .25;
+        }
+        found = default;
+        return false;
     }
 }

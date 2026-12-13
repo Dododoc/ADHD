@@ -38,7 +38,7 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
         if (!surveyEnabled) { done = true; return; }
         art = GetComponent<UpperProjectionParticles>();
         if (art != null) art.enabled = false;
-        font = MarketLettering.NewFont();
+        font = MarketLettering.GetFont();
         var ui = new GameObject("마트 설문");
         ui.transform.SetParent(transform, false);
         settings = ScriptableObject.CreateInstance<PanelSettings>();
@@ -264,6 +264,5 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
         Unbind();
         if (document != null) Destroy(document.gameObject);
         if (settings != null) Destroy(settings);
-        if (font != null) Destroy(font);
     }
 }

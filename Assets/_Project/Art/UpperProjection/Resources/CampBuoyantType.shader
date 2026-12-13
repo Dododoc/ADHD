@@ -13,7 +13,10 @@ Shader "Hidden/Capstone/CampBuoyantType"
 
             // Assembly, opacity, reading progress and attention from a nearby thought.
             float4 _Ink;
-            float4 _Rhythm; // time, phrase phase, motion weight, reserved
+            float4 _Rhythm; // time, phrase phase, motion weight, release phase (-1 at rest)
+            float _ScatterRadius;
+            float _SurveyInk;
+            float4 _ChoiceBounds; // entry rectangle in the label mesh's coordinates
 
             struct Grain
             {
@@ -27,6 +30,7 @@ Shader "Hidden/Capstone/CampBuoyantType"
                 float4 pos : SV_POSITION;
                 float2 corner : TEXCOORD0;
                 float opacity : TEXCOORD1;
+                half3 color : COLOR;
             };
 
             Varyings Vert(Grain grain)
@@ -54,16 +58,80 @@ Shader "Hidden/Capstone/CampBuoyantType"
                 float2 xy=grain.position.xy+em*((wordLift+drift)*_Rhythm.z+plume*(1-landed)*(.24+.78*seed));
                 float radius=clamp(em*.031,.65,1.85)*(.86+.29*seed);
                 Varyings o;
+                o.color=1;
+                float fieldOpacity=1;
+                if (_SurveyInk > .5)
+                {
+                    // A stable stroke remains legible while its outer grains follow short curved paths.
+                    float fringe=smoothstep(.69,.90,seed);
+                    float arc=(1-landed)*fringe;
+                    float bend=turn+.72*arc;
+                    float2 offset=float2(cos(bend),.76*sin(bend))*(.19+.30*seed)*arc;
+                    float2 jitter=float2(cos(angle),sin(angle))*seed*.009;
+                    xy=grain.position.xy+em*(jitter+offset+_Rhythm.z*(wordLift+drift));
+                    radius=em*lerp(.014,.025,grain.noise.y);
+                    o.color=lerp(half3(1,.98,.94),half3(.83,.65,.50),.12*seed+.76*arc);
+                    if (_ChoiceBounds.z > _ChoiceBounds.x && _ChoiceBounds.w > _ChoiceBounds.y)
+                    {
+                        // Keep a readable spine. The other grains drift in nested eddies,
+                        // arriving in small waves rather than shrinking a rectangular grid.
+                        float scatter=frac(37.73*seed+.17*grain.noise.y);
+                        float entropy=frac(17.37*grain.noise.y+9.83*seed);
+                        float pull=smoothstep(.14*entropy,.76+.23*scatter,_Ink.z);
+                        float free=1-pull;
+                        float halo=smoothstep(.69,.75,seed);
+                        float breeze=t*(.28+.38*entropy)+key;
+                        float phase=angle+.39*sin(breeze+angle)+.17*cos(breeze*.59-angle);
+                        float2 ray=float2(cos(phase),sin(phase));
+                        float2 tangent=float2(-ray.y,ray.x);
+                        // Decouple size from polar angle, so larger dots do not all sit below the word.
+                        float sizeKey=frac(53.14*scatter+19.87*entropy);
+                        radius=em*lerp(.017,.028,sizeKey)*(1+.11*pull+halo*free*(.22+.38*entropy));
+                        float2 lo=_ChoiceBounds.xy+radius;
+                        float2 hi=_ChoiceBounds.zw-radius;
+                        float2 cloud=ray*(.23+.72*scatter)*(.91+.09*sin(1.73*breeze+angle));
+                        cloud.x+=.135*sin(cloud.y*4.6+key+t*.45)*(1-abs(cloud.x));
+                        cloud.y+=.085*cos(cloud.x*3.1-key+t*.32)*(1-abs(cloud.y));
+                        cloud+=tangent*(.07*cos(breeze*1.17+angle)+.64*pull*free);
+                        float2 home=lerp(lo,hi,.5+.5*cloud);
+                        xy=lerp(xy,home,halo*free);
+                        float mist=.51+.33*entropy+.14*sin(breeze*2+angle);
+                        mist*=.57+.43*smoothstep(.09,.46,abs(cloud.y));
+                        fieldOpacity=lerp(1,mist,halo*free);
+                        o.color=lerp(o.color,half3(1,.89,.68),pull*(.18+.35*halo));
+                        xy=clamp(xy,lo,hi);
+
+                        // After confirmation only. Compress the actual glyph, then release
+                        // fast sparks and a slower core. The drawing never changes a hit test.
+                        if (_Rhythm.w >= 0)
+                        {
+                            float u=saturate(_Rhythm.w);
+                            float charge=smoothstep(.015,.19,u);
+                            float flight=saturate((u-.17-.09*entropy)/.74);
+                            float travel=1-pow(1-flight,3.4);
+                            float glow=charge*(1-smoothstep(.21,.45,u));
+                            float speed=.14+.81*scatter*scatter;
+                            float heading=angle+.08*sin(angle*11+key);
+                            float2 path=float2(cos(heading),sin(heading))*(speed*travel);
+                            path+=tangent*(.12*travel*flight*(entropy-.5));
+                            path.y-=.17*flight*flight;
+                            xy=xy*(1-.84*charge)+path*_ScatterRadius;
+                            radius*=1+.66*glow+.46*entropy-.63*flight;
+                            fieldOpacity=(1-smoothstep(.23+.24*entropy,.80+.19*entropy,flight));
+                            o.color=lerp(half3(1,.97,.88),half3(1,.62,.27),saturate(flight*1.35+.25*entropy));
+                        }
+                    }
+                }
                 o.pos=UnityObjectToClipPos(float4(xy+grain.corner*radius,0,1));
                 o.corner=grain.corner;
-                o.opacity=_Ink.y*smoothstep(0,.36,_Ink.x)*(.82+.18*seed);
+                o.opacity=_Ink.y*smoothstep(0,.36,_Ink.x)*(.82+.18*seed)*fieldOpacity;
                 return o;
             }
             half4 Frag(Varyings input) : SV_Target
             {
                 float r=length(input.corner);
                 float aa=clamp(fwidth(r)*.5,.07,.48);
-                return half4(1,1,1,(1-smoothstep(.88-aa,.88+aa,r))*input.opacity);
+                return half4(input.color,(1-smoothstep(.88-aa,.88+aa,r))*input.opacity);
             }
             ENDHLSL
         }

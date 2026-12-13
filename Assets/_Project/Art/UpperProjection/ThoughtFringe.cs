@@ -7,7 +7,7 @@ internal sealed class ThoughtFringe
 {
     internal static readonly Vector2 CanvasSize = new(1600, 900);
     internal const float ReadSeconds = 7.2f;
-    private const int TypeSize = 29;
+    internal const int TypeSize = 29;
     private const int TypeWidth = 318;
     private const float Margin = .036f;
     private static readonly float[] ArcSpans = { 1, .79f, .63f, .50f };
@@ -155,16 +155,10 @@ internal sealed class ThoughtFringe
 
     internal int Track(Vector2 pointer, float age, float dt)
     {
+        MoveUnfocused(dt);
         int next = -1;
         for (int i = 0; i < bounds.Length; i++)
         {
-            if (i != focus && field != null)
-            {
-                Vector2 rest = bounds[i].center;
-                Vector4 flow = field.Sample(new Vector2(rest.x,1-rest.y));
-                Vector2 offset = Vector2.ClampMagnitude(new Vector2(flow.x,-flow.y)*.13f,.010f);
-                drift[i] = Vector2.Lerp(drift[i],offset,1-Mathf.Exp(-dt*1.3f));
-            }
             if (age < starts[i] + durations[i]*.68f || !Padded(BoundsAt(i), .012f, .012f).Contains(pointer)) continue;
             next = i;
             break;
@@ -173,6 +167,25 @@ internal sealed class ThoughtFringe
         focus = next;
         if (focus >= 0) held += Mathf.Min(dt, .10f);
         return focus;
+    }
+
+    internal void MoveUnfocused(float dt)
+    {
+        if (field == null) return;
+        for (int i = 0; i < bounds.Length; i++)
+        {
+            if (i == focus) continue;
+            Vector2 rest = bounds[i].center;
+            Vector4 flow = field.Sample(new Vector2(rest.x,1-rest.y));
+            Vector2 offset = Vector2.ClampMagnitude(new Vector2(flow.x,-flow.y)*.13f,.010f);
+            drift[i] = Vector2.Lerp(drift[i],offset,1-Mathf.Exp(-dt*1.3f));
+        }
+    }
+
+    internal void SetVisitorFocus(int row, float seconds)
+    {
+        focus = row;
+        held = row < 0 ? 0f : seconds;
     }
 
     internal bool Confirmed => focus >= 0 && held >= readSeconds;
