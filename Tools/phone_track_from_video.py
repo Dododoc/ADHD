@@ -394,13 +394,16 @@ def curves(cut, vid, ren, out_png):
 
 
 def main():
+    global GLOSS_GAP
     ap = argparse.ArgumentParser()
     ap.add_argument("videos", nargs="+")
     ap.add_argument("--out", default=DEF_OUT)
     ap.add_argument("--step", type=int, default=2)
     ap.add_argument("--aspect", type=float, default=None)
     ap.add_argument("--no-compare", action="store_true")
+    ap.add_argument("--gloss-gap", type=int, default=None, help="반사 띠가 두꺼운 영상용 (720 기준 줄 수, 기본 70). 12/14 M4-0p · M4-0gp는 140")
     a = ap.parse_args()
+    if a.gloss_gap: GLOSS_GAP = a.gloss_gap
     os.makedirs(a.out, exist_ok=True)
     flow_pt = {}
     if os.path.exists(FLOW):

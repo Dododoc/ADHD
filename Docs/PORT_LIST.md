@@ -10,6 +10,7 @@
 
 | 무엇 | 어디에 | 상태 | 옮길 때 볼 것 |
 |---|---|---|---|
+| 아이폰 폰 화면 (잠금 · 메모 · 메신저 · 사진 · 전화 등 13가지) + 폰 소리 (12/14) | `Scripts/Flow/LowerScreenPhone.cs`, `Art/Phone/Resources/` (글꼴 · 셰이더 · 사진 · 소리) | 옮김 | LowerScreen 부분 클래스라 LowerScreen을 쓰면 같이 옴. 렌더 텍스처 카메라(레이어 5, y −5000)를 씬에 따로 둘 필요 없음 |
 | 후처리 셰이더 (컬러 톤(기본) · 흑백 톤 · 픽셀화 · 원본, F5) | `Art/Shaders/LowerLook.shader` | 확인 (스타일 결정 대기) | 셰이더 파일과 머티리얼 값(대비 · 밝기 · 칸 수 등). 선형 색 공간 기준 |
 | 컷 이음새 겹쳐 넘기기 (5프레임) | `Scripts/Flow/LowerScreen.cs` `KeepScreen` · `ReleaseScreen` | 옮김 | 영상 텍스처를 복사해 붙잡아 두는 방식. 허브 이음매 문제(12/7 ADHD 세션)와 같이 볼 것 |
 | 생각 고르는 동안 어둡게 (0.3) | `LowerScreen.cs` `dimAlpha` | 옮김 | 값만 |

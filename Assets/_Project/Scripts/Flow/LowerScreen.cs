@@ -185,6 +185,7 @@ namespace ADHD.Flow
             if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
             imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End"); imgFade = MakeRaw("Fade");
             BuildCall();
+            BuildPhone();      // 12/14: 아이폰처럼 그린 폰 화면 (LowerScreenPhone.cs)
             video = gameObject.AddComponent<VideoPlayer>();
             video.playOnAwake = false; video.isLooping = false; video.waitForFirstFrame = true; video.skipOnDrop = true;
             video.audioOutputMode = VideoAudioOutputMode.None; video.renderMode = VideoRenderMode.RenderTexture;
@@ -354,12 +355,13 @@ namespace ADHD.Flow
         {
             float rate = crossFrames > 0 ? Time.deltaTime * Mathf.Max(0.05f, Speed) * 24f / crossFrames : 1f;   // 컷 이음새와 같은 빠르기로 나타나고 사라짐
             callGroup.alpha = Mathf.MoveTowards(callGroup.alpha, callOn ? 1f : 0f, rate);
-            if (callGroup.alpha <= 0f) return;
+            if (callGroup.alpha <= 0f) { if (phCam != null) phCam.enabled = false; if (phLoop != null && phLoop.isPlaying) phLoop.Stop(); return; }
             callRoot.localScale = imgStart.rectTransform.localScale;
             bool ring = !callTalking;
             if (callRing.activeSelf != ring) { callRing.SetActive(ring); callTalk.SetActive(!ring); }
             callClockBig.gameObject.SetActive(ring); callMissedText.gameObject.SetActive(ring); callClockSmall.gameObject.SetActive(!ring);
             PlacePhone();
+            UpdatePhone();
             bool mono = lookMode == LookMode.Mono;      // 흑백 톤일 때는 바탕과 버튼도 색 없이
             callBack.sprite = mono ? gradMono : gradColor;
             callGreen.color = mono ? new Color32(226, 228, 234, 255) : new Color32(62, 140, 66, 255);
@@ -541,6 +543,7 @@ namespace ADHD.Flow
             if (look != null) Destroy(look);
             if (videoTex != null) { video.targetTexture = null; videoTex.Release(); Destroy(videoTex); }
             if (fadeTex != null) { fadeTex.Release(); Destroy(fadeTex); }
+            OnDestroyPhone();
             foreach (var o in owned) if (o != null) Destroy(o);
         }
 
