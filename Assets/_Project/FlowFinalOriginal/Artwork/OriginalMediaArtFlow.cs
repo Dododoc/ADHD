@@ -110,8 +110,10 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 
     void Update()
     {
+        UpdateWordSound();
         if (CalibrationPaused) return;
         lower.Speed=speed;
+        UpdateEndingCurrent();
         var keyboard=Keyboard.current;
         if(keyboard!=null)
         {
@@ -403,6 +405,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     public void Restart()
     {
+        StopWordSound();
         StopAllCoroutines();
         playingCuts = false;
         if(rig!=null){rig.SetActive(false);Destroy(rig);}

@@ -58,6 +58,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     internal int NavigationMain => mainIndex;
     internal int NavigationTail => selectedTail;
     internal bool NavigationResultReady => phase == Phase.Result;
+    internal float ResultFormationAge => phase == Phase.Result ? PlaybackTime - formationStarted : 0f;
     private float began, phaseStarted, selectionStarted, focusAge, formationStarted;
     private int mainIndex = -1, selectedTail = -1, focus = -1, interruption;
     private float focusSince, lastSeen;
@@ -395,8 +396,12 @@ internal sealed partial class CampChapter : MonoBehaviour
                 return;
             waitForMovement = false;
         }
-        // Only the parent takes input. Brief losses pause selection just as in the market.
         int target = ThoughtAt(cursor);
+        if (preview.PauseForReading(focus,target,cursor,now,lastSeen,ref focusSince))
+        {
+            focusAge = Mathf.Max(0,now-focusSince);
+            return;
+        }
         if (target < 0 && focus >= 0 && now-lastSeen < .18f) return;
         if (target != focus)
         {

@@ -2,9 +2,98 @@
 namespace FlowFinalOriginal
 {
 using UnityEngine;
+using UnityEngine.Rendering;
+
+public sealed partial class UpperProjectionParticles
+{
+    internal int ReadingWord => dwellWord;
+    internal float ReadingSeconds => ReadingProgress(PlaybackNow) * DwellDuration;
+}
+
+internal sealed partial class CampChapter
+{
+    internal int ReadingWord => focus;
+    internal float ReadingSeconds => focusAge;
+}
 
 public sealed partial class OriginalMediaArtFlow
 {
+    // Only the two upper thought fields have a score. Reading a side thought
+    // can pause the dwell clock without committing the word.
+    internal int SoundFocus(out float age)
+    {
+        age = 0;
+        if (!gatherWordsAfterLandscape || CalibrationPaused || !art || !lower || !lower.IsHolding || playingCuts)
+            return 0;
+        if (Phase == "mart/choose" && art.CompanionMarketChoiceReady && art.HasMarketChoiceFocus)
+        {
+            age = art.ReadingSeconds;
+            return art.ReadingWord + 1;
+        }
+        if (Phase == "camp/choose" && camp && camp.IsChoosing && camp.HasChoiceFocus)
+        {
+            age = camp.ReadingSeconds;
+            return -(camp.ReadingWord + 1);
+        }
+        return 0;
+    }
+
+    // Positive keys belong to the market, negative keys to camp. Both clips
+    // are five seconds long, with their release inside the original dwell.
+    AudioClip marketGlass, campEmbers;
+    AudioSource wordSound;
+    int soundingWord;
+    float previousAge;
+    bool readingPaused;
+
+    void StopWordSound()
+    {
+        if (soundingWord != 0 && wordSound) wordSound.Stop();
+        soundingWord = 0;
+        readingPaused = false;
+    }
+
+    void UpdateWordSound()
+    {
+        int word = SoundFocus(out float age);
+        if (word == 0 || !wordSound) { StopWordSound(); return; }
+        if (word != soundingWord || age < previousAge - .08f)
+        {
+            StopWordSound();
+            wordSound.clip = word > 0 ? marketGlass : campEmbers;
+            if (!wordSound.clip) return;
+            soundingWord = word;
+            previousAge = age;
+            wordSound.time = Mathf.Min(age, wordSound.clip.length - .01f);
+            wordSound.volume = 1f;
+            wordSound.Play();
+            return;
+        }
+
+        // Don't play the closing accent while the visitor explores a tail.
+        bool reading = age <= previousAge;
+        previousAge = age;
+        if (reading)
+        {
+            wordSound.volume = Mathf.MoveTowards(wordSound.volume, 0f, Time.unscaledDeltaTime * 24f);
+            if (wordSound.volume == 0 && !readingPaused)
+            {
+                wordSound.Pause();
+                readingPaused = true;
+            }
+            return;
+        }
+        if (readingPaused)
+        {
+            wordSound.time = Mathf.Min(age, wordSound.clip.length - .01f);
+            wordSound.UnPause();
+            readingPaused = false;
+        }
+        wordSound.volume = Mathf.MoveTowards(wordSound.volume, 1f, Time.unscaledDeltaTime * 18f);
+    }
+
+    void OnDisable() => StopWordSound();
+
     [Min(0f)]
     [SerializeField] float branchIdleSeconds = 25f;
 
@@ -18,6 +107,15 @@ public sealed partial class OriginalMediaArtFlow
     void Awake()
     {
         if (!lower) return;
+        if (gatherWordsAfterLandscape)
+        {
+            marketGlass = Resources.Load<AudioClip>("FlowFinalMarketGlass");
+            campEmbers = Resources.Load<AudioClip>("FlowFinalCampEmbers");
+            wordSound = gameObject.AddComponent<AudioSource>();
+            wordSound.playOnAwake = false;
+            wordSound.loop = false;
+            wordSound.spatialBlend = 0f;
+        }
         if (!lower.TryGetComponent<UnityEngine.UI.RectMask2D>(out _))
             lower.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
         var shader = Resources.Load<Shader>("FlowFinalDustLight");
@@ -47,6 +145,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void BreakLowerFixation(string cutId)
     {
+        StopWordSound();
         if (!art) return;
         art.ObserveLower(default, Phase == "mart/approach" || Phase == "mart/result");
     }
@@ -84,11 +183,75 @@ public sealed partial class OriginalMediaArtFlow
         else camp.CompanionChooseIdleCamp();
     }
 
+    Texture2D endingDust;
+    RenderTexture endingField;
+    CommandBuffer endingDraw;
+    float currentAge, currentLight;
+
+    void UpdateEndingCurrent()
+    {
+        // The result film starts while the sculpture is still on screen.
+        // Crossfade only its last drifting fragments into the moving field.
+        bool dissolving = Phase == "camp/result" && camp && camp.ResultFormationAge >= 12.5f;
+        if (!dissolving && Phase != "ending" && Phase != "diary")
+        {
+            if (endingField) ReleaseEndingField();
+            currentAge = currentLight = 0f;
+            return;
+        }
+        currentAge += Time.deltaTime;
+        float light = Phase == "diary" ? .09f : .43f;
+        currentLight = Mathf.MoveTowards(currentLight, light, Time.deltaTime * .4f);
+    }
+
+    void ReleaseEndingField()
+    {
+        endingDraw?.Release();
+        endingDraw = null;
+        if (!endingField) return;
+        endingField.Release();
+        Destroy(endingField);
+        endingField = null;
+    }
+
+    void DrawEndingCurrent()
+    {
+        if (!wall || currentAge <= 0f) return;
+        int width = Screen.width, height = Screen.height/2;
+        if (!endingField || endingField.width != width || endingField.height != height)
+        {
+            ReleaseEndingField();
+            if (!endingDust) endingDust = Resources.Load<Texture2D>("FlowFinalDust");
+            if (!endingDust) return;
+            endingDraw = new CommandBuffer { name = "Closing thought" };
+            endingField = new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+                { name = "Closing thought", wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave };
+            endingField.Create();
+        }
+        endingDraw.Clear();
+        MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight);
+        var previousTarget = RenderTexture.active;
+        bool previousGamma = GL.sRGBWrite;
+        GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+        Graphics.ExecuteCommandBuffer(endingDraw);
+        RenderTexture.active = previousTarget;
+        GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+        var previous = GUI.color;
+        GUI.color = new Color(1,1,1,Mathf.SmoothStep(0,1,currentAge/2.4f));
+        GUI.DrawTexture(new Rect(0,0,width,height), endingField);
+        GL.sRGBWrite = previousGamma;
+        GUI.color = previous;
+    }
+
     void OnGUI()
     {
         if (!lower || CalibrationPaused) return;
         GUI.depth = -60;
-        if (wall && Event.current.type == EventType.Repaint) PaintWall(wall,Screen.width,Screen.height);
+        if (Event.current.type == EventType.Repaint)
+        {
+            DrawEndingCurrent();
+            if (wall) PaintWall(wall,Screen.width,Screen.height);
+        }
         if (!showLowerLink) return;
         string landmark = lower.TryMouseInFrame(out var uv) ? LandmarkAt(uv).Text : null;
         float pad = Screen.width * ADHD.Output.ExhibitionOutput.FilmInset;
@@ -105,6 +268,8 @@ public sealed partial class OriginalMediaArtFlow
 
     void OnDestroy()
     {
+        if (wordSound) Destroy(wordSound);
+        ReleaseEndingField();
         if (wall) Destroy(wall);
         if (lower) lower.CutStarted -= BreakLowerFixation;
     }

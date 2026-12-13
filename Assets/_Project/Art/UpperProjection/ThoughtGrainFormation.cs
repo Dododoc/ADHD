@@ -159,14 +159,14 @@ internal sealed class ThoughtGrainFormation : IDisposable
         // Let a fading stroke stay where the viewer actually left it.
         if (inside) pointer = uv;
         attention = Mathf.Lerp(attention, inside ? 1 : 0, 1 - Mathf.Exp(-12 * dt));
-        var moment = new Vector4(Mathf.Max(0, age), Mathf.Clamp01(release), twoScreens ? 1 : 0, 0);
+        float clock = flightAge < 0 ? age : flightAge;
+        var moment = new Vector4(Mathf.Max(0, age), Mathf.Clamp01(release), twoScreens ? 1 : 0, clock);
         material.SetVector("_Moment",moment);
         if (spatial)
         {
             Vector4 motion = flightSettings ? flightSettings.Motion : ThoughtFlightSettings.DefaultMotion;
             float lifetime = flightSettings ? flightSettings.Lifetime : ThoughtFlightSettings.DefaultLifetime;
             float burst = flightSettings ? flightSettings.Burst : ThoughtFlightSettings.DefaultBurst;
-            float clock = flightAge < 0 ? age : flightAge;
             material.SetVector("_ThoughtFlight",motion);
             material.SetVector("_ThoughtRelease", flightSettings ? flightSettings.Release : ThoughtFlightSettings.DefaultRelease);
             material.SetFloat("_ThoughtLifetime",lifetime);

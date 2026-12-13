@@ -181,7 +181,8 @@ internal sealed class ThoughtFringe
                 Vector2 offset = Vector2.ClampMagnitude(new Vector2(flow.x,-flow.y)*.13f,.010f);
                 drift[i] = Vector2.Lerp(drift[i],offset,1-Mathf.Exp(-dt*1.3f));
             }
-            if (age < starts[i] + durations[i]*.68f || !Padded(BoundsAt(i), .012f, .012f).Contains(pointer)) continue;
+            // Follow the ink as it becomes visible. This margin retains a preview only.
+            if (age < starts[i] + durations[i]*.18f || !Padded(BoundsAt(i), .012f, .018f).Contains(pointer)) continue;
             next = i;
             break;
         }
@@ -218,6 +219,30 @@ internal sealed class ThoughtFringe
         internal float Since { get; private set; }
         private ThoughtFringe fading;
         private float stopped, ageAtStop;
+        private float pausedAt = -1, lastTail = -1;
+
+        // A glance from a sentence to its satellites suspends only the parent clock.
+        // The preview's own timeline keeps running so later lines can still arrive.
+        internal bool PauseForReading(int owner, int hit, Vector2 pointer, float now,
+            float lastParent, ref float started)
+        {
+            if (Active == null || owner != Word) return false;
+            bool onTail = Active.Track(pointer,now-Since,Time.unscaledDeltaTime) >= 0;
+            if (onTail) lastTail = now;
+            float away = now - Mathf.Max(lastParent,lastTail);
+            bool crossing = hit != owner && away <= (hit < 0 ? .46f : .22f);
+            if (onTail || crossing)
+            {
+                started += Mathf.Max(0,now-(pausedAt >= 0 ? pausedAt : lastParent));
+                // A late glance can reopen the dots. Leave time for the return animation.
+                if (onTail) started = Mathf.Max(started,now-Active.readSeconds+ReturnSeconds);
+                pausedAt = now;
+                return true;
+            }
+            if (pausedAt >= 0 && hit == owner) started += Mathf.Max(0,now-pausedAt);
+            pausedAt = -1;
+            return false;
+        }
 
         internal bool Needs(int word, float heldFor, float now)
         {
@@ -233,6 +258,7 @@ internal sealed class ThoughtFringe
         }
         internal void Start(int word, ThoughtFringe value, float now)
         {
+            pausedAt = lastTail = -1;
             Word = word;
             Active = value;
             Since = now;
@@ -249,6 +275,7 @@ internal sealed class ThoughtFringe
         }
         internal void Clear()
         {
+            pausedAt = lastTail = -1;
             Word = -1;
             Active = fading = null;
         }

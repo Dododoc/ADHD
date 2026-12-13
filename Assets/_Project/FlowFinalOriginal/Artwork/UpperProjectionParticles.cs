@@ -140,6 +140,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         if (suppressMouseForGaze == suppress) return;
         suppressMouseForGaze = suppress;
+        marketPreview.Clear();
         dwellWord = -1;
         dwellStart = -1f;
         openingOption = -1;
@@ -1839,7 +1840,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void UpdateDwell(float now)
     {
         int word = -1;
-        if (ReadPointer(out Vector3 position))
+        bool inside = ReadPointer(out Vector3 position);
+        if (inside)
         {
             float nearest = float.PositiveInfinity;
             for (int i = 0; i < thoughtOffsets.Length; i++)
@@ -1858,6 +1860,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
         }
 
+        if (marketPreview.PauseForReading(dwellWord,word,
+            inside ? ThoughtViewport(position) : new Vector2(-1,-1),now,dwellLastSeen,ref dwellStart)) return;
         if (word < 0 || word == lastWord)
         {
             if (word < 0 && dwellStart >= 0f && now - dwellLastSeen < .18f)

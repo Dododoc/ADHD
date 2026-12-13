@@ -147,6 +147,20 @@ internal sealed class MarketWordGathering : IDisposable
         return new Vector2(.5f + .25f*Mathf.Sin(turn), .49f + .25f*Mathf.Cos(turn));
     }
 
+    // Shared by the collection and the closing inner monologue. Both render
+    // the same moving folds, independent of the interactive word layer.
+    internal static void DrawCurrent(CommandBuffer draw, RenderTexture target, Texture2D dust,
+        Material light, float elapsed, float brightness)
+    {
+        if (!light) { draw.Blit(dust, target); return; }
+        float frame = (float)target.width / target.height;
+        light.SetVector("_Dust", new Vector4(elapsed, brightness, frame, frame*dust.height/dust.width));
+        draw.Blit(dust, target, light, 0);
+        draw.SetRenderTarget(target);
+        const int grainsPerFold = 6800;
+        draw.DrawProcedural(Matrix4x4.identity, light, 1, MeshTopology.Triangles, 6*5*grainsPerFold);
+    }
+
     internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f)
     {
         if (previousAge > elapsed || observed > readings.Count)
@@ -180,17 +194,7 @@ internal sealed class MarketWordGathering : IDisposable
         draw.ClearRenderTarget(true, true, Color.black);
         if (dust)
         {
-            float frame = (float)width/height;
-            if (light)
-            {
-                light.SetVector("_Dust", new Vector4(elapsed, Ease(elapsed/1.25f)*(1-.60f*closing),
-                    frame, frame*dust.height/dust.width));
-                draw.Blit(dust, depthPlate, light, 0);
-                draw.SetRenderTarget(depthPlate);
-                const int grainsPerFold = 6800;
-                draw.DrawProcedural(Matrix4x4.identity, light, 1, MeshTopology.Triangles, 6*5*grainsPerFold);
-            }
-            else draw.Blit(dust,depthPlate);
+            DrawCurrent(draw, depthPlate, dust, light, elapsed, Ease(elapsed/1.25f)*(1-.60f*closing));
             draw.SetRenderTarget(depthPlate);
             draw.ClearRenderTarget(true, false, Color.black);
         }

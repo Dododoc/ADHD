@@ -154,21 +154,21 @@ Shader "Hidden/FlowFinal/DustLight"
                 #if !UNITY_UV_STARTS_AT_TOP
                     uv.y=1-uv.y;
                 #endif
-                bool filmRow=uv.y>=.5;
-                if (filmRow && abs(uv.x-.5)<.5-_Wall.z) discard;
+                // One continuous ground. Feather only *inside* the movie, keeping its
+                // UVs and the two clear wings independent of the picture content.
+                float inset=(.5-_Wall.z-abs(uv.x-.5))*_Wall.x;
+                if (inset>_Wall.y*.09) discard;
                 float2 p=(uv-.5)*float2(_Wall.x/_Wall.y,1);
-                float side=smoothstep(.21,.54,abs(p.x));
-                float falloff=1-smoothstep(.26,.56,abs(p.y));
-                float h=abs(p.x+.047*sin(6*p.y+.4)+.018*cos(13*p.y))-.493;
-                float veil=exp2(-63*h*h);
-                float fiber=.5+.5*cos(115*h+7*p.y+1.7*sin(19*h-4*p.y));
-                float rim=exp2(-675*h*h)*(.26+.74*fiber*fiber);
-                float wash=side*falloff*(.13+.45*veil+.42*rim);
-                // IMGUI composites to the final display target in display values.
-                float3 ink=wash*float3(.085,.058,.045);
-                float wing=smoothstep(.5-_Wall.z,.5-_Wall.z+.01,abs(uv.x-.5));
-                float close=wing*smoothstep(.484,.50,uv.y);
-                return float4(ink,filmRow ? 1 : close);
+                float extent=.061+.008*sin(15*p.y+4*p.x)+.003*cos(36*p.y-12*p.x);
+                float film=smoothstep(0,extent,inset/_Wall.y);
+                float top=smoothstep(.38,.5,uv.y);
+                float turn=abs(p.x+.027*sin(8*p.y+1.4)+.018*cos(13*p.y))-.445;
+                float cloud=exp2(-85*turn*turn)*(.65+.20*cos(23*turn-7*p.y)+.15*sin(53*turn+5*p.y));
+                float wash=cloud*(1-smoothstep(.27,.53,abs(p.y)))*smoothstep(.36,.46,abs(p.x));
+                float3 ink=wash*float3(.047,.032,.025);
+                // Fade the upper corners into the same quiet ground above the wings.
+                float cover=uv.y>=.5 ? 1-film : top*(1-smoothstep(-.07,.05,inset/_Wall.y));
+                return float4(ink,cover);
             }
             ENDHLSL
         }

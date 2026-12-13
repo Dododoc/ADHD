@@ -292,6 +292,23 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 return push/aspect;
             }
 
+            // The source files stop at their 16:9 borders. Let those last rows
+            // of points come loose on separate paths, in the added side space.
+            void featherContour(float2 home, float3 seed, float clock,
+                                inout float2 target, inout float brightness)
+            {
+                float2 margin=(.5-abs(home-.5))*aspect;
+                float edge=min(margin.x,margin.y);
+                float width=.064+.024*seed.z+.013*sin(dot(home,float2(16,19)));
+                float loose=1-smoothstep(0,width,edge);
+                if (loose<=0) return;
+                float angle=seed.x*tau+.26*sin(clock*.81+seed.y*5);
+                float2 direction=float2(cos(angle),sin(angle));
+                float2 normal=margin.x<margin.y ? float2(sign(home.x-.5),0) : float2(0,sign(home.y-.5));
+                target+=loose*(direction*(.007+.084*seed.y*seed.y)+normal*.048*seed.z)/aspect;
+                brightness*=1-loose*(.38+.43*seed.x);
+            }
+
             Dot vert(uint corner : SV_VertexID, uint id : SV_InstanceID)
             {
                 float lag = 0;
@@ -322,6 +339,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 uint bits=mixBits(id+17u);
                 float3 seed=float3(random01(bits),random01(mixBits(bits+71u)),random01(mixBits(bits+131u)));
                 float t=_Moment.x;
+                bool wide=_SheetScale>0 && _SheetScale<.999;
                 float2 home,offset=0;
                 float light=1, pointerWeight=1, flightVisibility=1, flightSize=1;
                 float4 colour,mask=0;
@@ -355,6 +373,14 @@ float2 actOnGrain(float2 home, uint rig, float t)
                         float2 posed=solid ? poseSolid(rig,stampTime,seed,home,depth,solidInk) : home;
                         light*=solidInk;
                         float released = releasedTravel(depth,mask.w,seed.z,travel);
+                        if (wide)
+                        {
+                            // Even the far scenery must detach before the hand-off.
+                            // Use the original near-plane simulation, including its trails.
+                            float farLayer=saturate((depth-8)/34);
+                            float partAt=6.0+5.8*farLayer+1.36*seed.z+.57*(1-mask.w);
+                            released=max(released,travel-flightTravel(partAt));
+                        }
                         if (splinter && released <= 0)
                         {
                             Dot hidden = (Dot)0;
@@ -374,7 +400,15 @@ float2 actOnGrain(float2 home, uint rig, float t)
                         }
                         else if (role >= 132u && !solid)
                             posed=actOnGrain(home,rig,stampTime);
-                        float3 position=flyGrain(posed,depth,seed,travel,released,separated,visible);
+                        // Move gently while each layer is legible. Passing through a
+                        // still-intact prop used to cut it off before it could separate.
+                        float cameraRun=travel;
+                        if (wide)
+                        {
+                            float approach=.11*depth*(1-exp(-3.0*(travel-released)/depth));
+                            cameraRun=lerp(approach+released,travel,smoothstep(.26,2.75,released));
+                        }
+                        float3 position=flyGrain(posed,depth,seed,cameraRun,released,separated,visible);
                         // A slight change of viewing angle reveals the two sides of relief props.
                         float shellOrigin=mask.x*48;
                         if ((rig & 128u) != 0u && shellOrigin>.1)
@@ -424,8 +458,25 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     #endif
                 }
                 float2 destination=home+offset;
+                if (wide)
+                {
+                    featherContour(home,seed,_Moment.w,destination,light);
+                    #if !defined(EXHIBITION_COMPOSITION)
+                    // The older beer plate and its moving ribbons have no stored depth.
+                    // Free the warm cores first and keep dim grains adrift until descent.
+                    float band=saturate(length((home-.5)*aspect));
+                    float partAt=5.55+3.8*band+2.4*seed.z+.36*sin(11*home.y+8*home.x);
+                    float elapsed=max(0,_Moment.w-partAt);
+                    float angle=seed.x*tau+.20*elapsed;
+                    float2 flight=float2(cos(angle),sin(angle));
+                    float spread=elapsed-.52*(1-exp(-elapsed/.52));
+                    destination+=spread*(flight*lerp(.022,.091,seed.y)+float2(.008,.012))/aspect;
+                    light*=lerp(1,.18+.29*seed.x,smoothstep(0,3,elapsed));
+                    #endif
+                }
                 float2 origin=_Sources[bits % (uint)_SourceCount];
                 float start=.46*seed.y+.28*length((destination-origin)*aspect);
+                if (wide) start=min(start,1.1);
                 float f=smoothstep(start,start+1.65+1.18*seed.x,t);
                 float2 uv=lerp(origin,destination,f);
                 float arc=4*f*(1-f);
@@ -446,6 +497,17 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     uv.x+=swing*(.033*sin(8*uv.y+seed.x*4)+.017*(seed.z-.5));
                     uv.y-=fall*fall*(1.22+.27*seed.y);
                     reveal=smoothstep(.06,.62,f+.05*seed.z)*(1-smoothstep(.70,.99,fall))*flightVisibility;
+                }
+                if (wide)
+                {
+                    // Keep the top and bottom of fast foreground objects from cutting
+                    // off as a single line when the camera moves through them.
+                    float2 safe=(float2(.5/_SheetScale,.5)-abs(uv-.5))*aspect;
+                    float border=min(safe.x,safe.y);
+                    float edge=1-smoothstep(0,.055+.033*seed.y,border);
+                    uv+=edge*.045*(seed.xy-.5)/aspect;
+                    safe=(float2(.5/_SheetScale,.5)-abs(uv-.5))*aspect;
+                    reveal*=smoothstep(0,.040+.025*seed.z,min(safe.x,safe.y));
                 }
                 float2 quad=float2(corner==1 || corner==2 || corner==4 ? 1 : -1,
                                     corner==2 || corner==4 || corner==5 ? 1 : -1);
