@@ -1,0 +1,177 @@
+컷 174개: conti 30, gen 65, keep 1, previz 18, render 60
+
+컷	종류	출처	시작 프레임	프레임 수	메모
+C5-1i	conti				영상 없음 → 콘티 그림
+C5-1m	conti				영상 없음 → 콘티 그림
+C5-1s	conti				영상 없음 → 콘티 그림
+CA-4	conti				영상 없음 → 콘티 그림
+E1-2	conti				영상 없음 → 콘티 그림
+E1-2d	conti				영상 없음 → 콘티 그림
+E4-1	conti				영상 없음 → 콘티 그림
+E4-1d	conti				영상 없음 → 콘티 그림
+E4-2	conti				영상 없음 → 콘티 그림
+E4-2d	conti				영상 없음 → 콘티 그림
+K0k-1k	conti				영상 없음 → 콘티 그림
+K1-1a	conti				영상 없음 → 콘티 그림
+K1-1k	conti				영상 없음 → 콘티 그림
+K1-1m	conti				영상 없음 → 콘티 그림
+K1-1n	conti				영상 없음 → 콘티 그림
+K2e-1	conti				영상 없음 → 콘티 그림
+K2f-1m	conti				영상 없음 → 콘티 그림
+K2f-1n	conti				영상 없음 → 콘티 그림
+K2h-1m	conti				영상 없음 → 콘티 그림
+K2h-1n	conti				영상 없음 → 콘티 그림
+K3-1m	conti				영상 없음 → 콘티 그림
+K3-1n	conti				영상 없음 → 콘티 그림
+M3-0sp	conti				영상 없음 → 콘티 그림
+M4-0gp	conti				영상 없음 → 콘티 그림
+M4-0gt	conti				영상 없음 → 콘티 그림
+M4-0p	conti				영상 없음 → 콘티 그림
+M4-1gt	conti				영상 없음 → 콘티 그림
+M4-1t	conti				영상 없음 → 콘티 그림
+O-3	conti				영상 없음 → 콘티 그림
+T-2	conti				영상 없음 → 콘티 그림
+C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
+C0-2	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	266	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
+C1-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	0	72	
+C1b-1	gen	Art/Video/A_1211/gen/C1b-1_sd25_v1.mp4	0	72	
+C1c-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	338	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
+C1c-1r	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	410	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
+C2-1	gen	Art/Video/A_1211/gen/C2-1_sd25_v1.mp4	0	72	
+C2b-1	gen	Art/Video/A_1211/gen/C2b-1_sd25_v1.mp4	0	72	
+C3-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	72	72	
+C4-1	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	0	72	
+C4-1r	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	72	72	
+C4-2	gen	Art/Video/A_1211/gen/C4-2_sd25_v1.mp4	0	96	
+C6a-1	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	168	72	
+C6b-1	gen	Art/Video/A_1211/gen/C6b-1_sd25_v1.mp4	0	144	
+C6c-1	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	168	156	
+CA-4r	gen	Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4	0	84	
+CA-5	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	0	96	
+CA-5r	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	96	72	
+CA-6	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	0	96	
+CA-6r	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	96	72	
+CA-7	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	0	96	
+CA-7r	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	96	72	
+E1-1	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	
+E1-1d	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	술 캔 없는 판도 기대기 영상 그대로 (사용자 결정)
+E2-1	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	0	72	
+E2-1b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	0	72	
+E2-2	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	72	72	
+E2-2b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	72	72	
+E3-1	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	0	72	
+E3-1b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	0	72	
+E3-2	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	72	84	
+E3-2b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	72	84	
+E4-0	gen	Art/Video/A_1211/gen/E4-0_sd25_v1.mp4	0	96	
+E4-3	gen	Art/Video/A_1211/gen/E4-3_sd25_v1.mp4	0	96	
+E5-1	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	0	72	
+E5-1b	gen	Art/Video/A_1211/gen/E5-1b_sd25_v1.mp4	0	72	
+E5-2	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	72	84	
+E5-2b	gen	Art/Video/A_1211/gen/E5-2b_sd25_v1.mp4	0	72	
+E5-2c	gen	Art/Video/A_1211/gen/E5-2c_sd25_v1.mp4	0	72	
+E6-1	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	0	72	
+E6-1d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	0	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+E6-2	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72	
+E6-2d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+E6-3	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	
+E6-3d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+K0f-1	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	84	192	12/12 받은 영상(손 합성)
+K0h-1	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	0	192	12/11 받은 영상(손 합성), 예전 렌더 기준
+K1-1	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	12/11 받은 영상(손 합성), 예전 렌더 기준
+K3-1	gen	Art/Video/A_1211/gen/K3-1_sd25b.mp4	0	96	12/11 받은 영상
+K3-1b	gen	Art/Video/A_1211/gen/K3-1b_sd25_v2.mp4	0	132	
+K3-1c	gen	Art/Video/A_1211/gen/K3-1c_sd25_v1.mp4	0	324	임시로 씀 (나중에 다시 뽑음)
+K3-2	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	0	72	사용자 확인 대기
+K3-2s	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	72	240	사용자 확인 대기
+K3-3	gen	Art/Video/A_1211/gen/K3-3_sd25_v1.mp4	0	409	
+K4-1	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	65	115	앞 2.7초(65프레임) 잘라 씀
+K4-2	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	180	180	앞 2.7초(65프레임) 잘라 씀
+M3-2	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	0	84	12/12 받은 영상(손 합성)
+MA-1	gen	Art/Video/A_1211/gen/MA-1_flash.mp4	0	204	12/11 flash, 다시 뽑을 예정
+O-4	gen	Art/Video/A_1211/gen/O-4_sd25_v2.mp4	0	96	
+S0-2	gen	Art/Video/A_1211/gen/S0-2_sd25_v4.mp4	0	84	
+S1-1	gen	Art/Video/A_1211/gen/S1-1_sd25_v1.mp4	0	204	12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴
+T-1	gen	Art/Video/A_1211/gen/T-1_sd25_v2.mp4	0	84	
+T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
+T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
+T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
+S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
+K2b-1	previz	Art/Video/previz/cuts/K2b-1.mp4	0	60	
+K2d-1	previz	Art/Video/previz/cuts/K2d-1.mp4	0	60	
+M1-1m	previz	Art/Video/previz/cuts/M1-1m.mp4	0	84	
+M3-1	previz	Art/Video/previz/cuts/M3-1.mp4	0	72	
+M3-1c	previz	Art/Video/previz/cuts/M3-1c.mp4	0	72	
+M3-1g	previz	Art/Video/previz/cuts/M3-1g.mp4	0	72	
+M3-1n	previz	Art/Video/previz/cuts/M3-1n.mp4	0	72	
+M3-1s	previz	Art/Video/previz/cuts/M3-1s.mp4	0	72	
+M3-1sp	previz	Art/Video/previz/cuts/M3-1sp.mp4	0	60	
+M4-1	previz	Art/Video/previz/cuts/M4-1.mp4	0	72	
+M4-1g	previz	Art/Video/previz/cuts/M4-1g.mp4	0	72	
+M4-1gp	previz	Art/Video/previz/cuts/M4-1gp.mp4	0	60	
+M4-1p	previz	Art/Video/previz/cuts/M4-1p.mp4	0	60	
+M4-2	previz	Art/Video/previz/cuts/M4-2.mp4	0	72	
+MA-2	previz	Art/Video/previz/cuts/MA-2.mp4	0	96	
+MA-2r	previz	Art/Video/previz/cuts/MA-2r.mp4	0	84	
+MA-5	previz	Art/Video/previz/cuts/MA-5.mp4	0	96	
+MA-6	previz	Art/Video/previz/cuts/MA-6.mp4	0	96	
+C1c-2	render	Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4	0	96	새 렌더
+K0a-1	render	Art/Video/A_1211/render/joined/K0a-1.mp4	0	564	
+K0b-1	render	Art/Video/A_1211/units/idle_mart/K0b-1.mp4	0	348	단위 K0b-1 바탕 렌더
+K0c-1	render	Art/Video/A_1211/units/idle_mart/K0c-1.mp4	0	192	단위 K0c-1 바탕 렌더
+K0d-1	render	Art/Video/A_1211/units/idle_mart/K0d-1.mp4	0	348	단위 K0d-1 바탕 렌더
+K0e-1	render	Art/Video/A_1211/units/idle_mart/K0e-1.mp4	0	288	단위 K0e-1 바탕 렌더
+K0g-1	render	Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4	84	264	단위 M3-2p+K0g-1 바탕 렌더
+K0i-1	render	Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4	84	240	단위 M4-2p+K0i-1 바탕 렌더
+K0j-1	render	Art/Video/A_1211/units/idle_mart/K0j-1.mp4	0	468	단위 K0j-1 바탕 렌더
+K0k-1	render	Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4	0	132	단위 K0k-1+K0k-2 바탕 렌더
+K0k-2	render	Art/Video/A_1211/units/idle_mart/K0k-1+K0k-2.mp4	132	204	단위 K0k-1+K0k-2 바탕 렌더
+K0k-3	render	Art/Video/A_1211/render/joined/K0k-3.mp4	0	492	
+K0l-1	render	Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4	0	132	단위 K0l-1+K0l-2 바탕 렌더
+K0l-2	render	Art/Video/A_1211/units/idle_mart/K0l-1+K0l-2.mp4	132	180	단위 K0l-1+K0l-2 바탕 렌더
+K0m-1	render	Art/Video/A_1211/units/idle_mart/K0m-1.mp4	0	180	단위 K0m-1 바탕 렌더
+K0m-2	render	Art/Video/A_1211/units/idle_mart/K0m-2.mp4	0	432	단위 K0m-2 바탕 렌더
+K2-1	render	Art/Video/A_1211/render/renders/K2-1.mp4	0	72	
+K2-1a	render	Art/Video/A_1211/render/renders/K2-1a.mp4	0	72	
+K2-1k	render	Art/Video/A_1211/render/renders/K2-1k.mp4	0	72	
+K2-1m	render	Art/Video/A_1211/render/renders/K2-1m.mp4	0	72	
+K2-1n	render	Art/Video/A_1211/render/renders/K2-1n.mp4	0	72	
+K2a-1	render	Art/Video/A_1211/render/renders/K2a-1.mp4	0	60	
+K2f-1	render	Art/Video/A_1211/units/idle_mart/K2f-1.mp4	0	120	단위 K2f-1 바탕 렌더
+K2h-1	render	Art/Video/A_1211/units/idle_mart/K2h-1.mp4	0	324	단위 K2h-1 바탕 렌더
+K2k-1	render	Art/Video/A_1211/render/renders/K2k-1.mp4	0	60	
+K3-1a	render	Art/Video/A_1211/render/renders/K3-1a.mp4	0	96	
+K3-1k	render	Art/Video/A_1211/render/renders/K3-1k.mp4	0	96	
+M1-1	render	Art/Video/A_1211/render/fix1212/mart_rest/M1-1.mp4	0	180	새 렌더
+M1-1mr	render	Art/Video/A_1211/units/idle_mart/M1-1mr.mp4	0	84	단위 M1-1mr 바탕 렌더
+M1-2	render	Art/Video/A_1211/render/fix1212/mart_rest/M1-2.mp4	0	84	새 렌더
+M1-3	render	Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4	0	96	단위 M1-3+M1-3b 바탕 렌더
+M1-3b	render	Art/Video/A_1211/units/idle_mart/M1-3+M1-3b.mp4	96	228	단위 M1-3+M1-3b 바탕 렌더
+M1-3c	render	Art/Video/A_1211/units/idle_mart/M1-3c.mp4	0	96	단위 M1-3c 바탕 렌더
+M1-3w	render	Art/Video/A_1211/render/renders/M1-3w.mp4	0	120	
+M2-1	render	Art/Video/A_1211/render/renders/M2-1.mp4	0	192	
+M2-1b	render	Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4	0	108	단위 M2-1b+M2-1c 바탕 렌더
+M2-1c	render	Art/Video/A_1211/units/idle_mart/M2-1b+M2-1c.mp4	108	108	단위 M2-1b+M2-1c 바탕 렌더
+M2-1m	render	Art/Video/A_1211/units/idle_mart/M2-1m.mp4	0	204	단위 M2-1m 바탕 렌더
+M2-1s	render	Art/Video/A_1211/units/idle_mart/M2-1s.mp4	0	204	단위 M2-1s 바탕 렌더
+M2-2	render	Art/Video/A_1211/units/idle_mart/M2-2.mp4	0	408	단위 M2-2 바탕 렌더
+M2-2m	render	Art/Video/A_1211/units/idle_mart/M2-2m.mp4	0	384	단위 M2-2m 바탕 렌더
+M2-2s	render	Art/Video/A_1211/units/idle_mart/M2-2s.mp4	0	456	단위 M2-2s 바탕 렌더
+M2-3s	render	Art/Video/A_1211/units/idle_mart/M2-3s.mp4	0	228	단위 M2-3s 바탕 렌더
+M2-4s	render	Art/Video/A_1211/units/idle_mart/M2-4s.mp4	0	156	단위 M2-4s 바탕 렌더
+M3-2p	render	Art/Video/A_1211/units/idle_mart/M3-2p+K0g-1.mp4	0	84	단위 M3-2p+K0g-1 바탕 렌더
+M4-2p	render	Art/Video/A_1211/units/idle_mart/M4-2p+K0i-1.mp4	0	84	단위 M4-2p+K0i-1 바탕 렌더
+M4-2t	render	Art/Video/A_1211/units/idle_mart/M4-2t.mp4	0	84	단위 M4-2t 바탕 렌더
+M5-1	render	Art/Video/A_1211/units/idle_mart/M5-1.mp4	0	336	단위 M5-1 바탕 렌더
+M5-2	render	Art/Video/A_1211/units/idle_mart/M5-2.mp4	0	228	단위 M5-2 바탕 렌더
+M5-2k	render	Art/Video/A_1211/render/renders/M5-2k.mp4	0	216	
+M5-3	render	Art/Video/A_1211/units/idle_mart/M5-3.mp4	0	216	단위 M5-3 바탕 렌더
+M6-1	render	Art/Video/A_1211/units/idle_mart/M6-1.mp4	0	300	단위 M6-1 바탕 렌더
+M6-1w	render	Art/Video/A_1211/units/idle_mart/M6-1w.mp4	0	240	단위 M6-1w 바탕 렌더
+M6-2	render	Art/Video/A_1211/units/idle_mart/M6-2.mp4	0	288	단위 M6-2 바탕 렌더
+MA-3	render	Art/Video/A_1211/render/renders/MA-3.mp4	0	132	
+MA-5r	render	Art/Video/A_1211/units/idle_mart/MA-5r.mp4	0	84	단위 MA-5r 바탕 렌더
+MA-6r	render	Art/Video/A_1211/units/idle_mart/MA-6r.mp4	0	84	단위 MA-6r 바탕 렌더
+MA-8	render	Art/Video/A_1211/units/idle_mart/MA-8.mp4	0	96	단위 MA-8 바탕 렌더
+MA-8w	render	Art/Video/A_1211/units/idle_mart/MA-8w.mp4	0	240	단위 MA-8w 바탕 렌더
+S1-3	render	Art/Video/A_1211/render/fix1212/mart_rest/S1-3.mp4	0	72	새 렌더

@@ -1,0 +1,174 @@
+{
+ "_설명": "컷마다 아래 화면에 넣을 영상. units: 생성 단위 id → 받은 생성 영상(trim=앞에서 버릴 프레임, first_extra=첫 컷에만 더 들어간 프레임). cuts: 컷 하나를 직접 지정(from · frames 프레임). 적지 않은 컷은 바탕 렌더 → 컷 렌더 → 콘티 그림 순. 고친 뒤 python Tools/build_play.py",
+ "units": {
+  "O-2": {
+   "file": "Art/Video/A_1211/gen/O-2_sd25_v2.mp4",
+   "note": "아래 가운데 손은 나중에 처리"
+  },
+  "O-4": {
+   "file": "Art/Video/A_1211/gen/O-4_sd25_v2.mp4"
+  },
+  "K3-1b": {
+   "file": "Art/Video/A_1211/gen/K3-1b_sd25_v2.mp4"
+  },
+  "K3-1c": {
+   "file": "Art/Video/A_1211/gen/K3-1c_sd25_v1.mp4",
+   "note": "임시로 씀 (나중에 다시 뽑음)"
+  },
+  "K3-2+K3-2s": {
+   "file": "Art/Video/A_1211/gen/K3-2_sd25_v1.mp4",
+   "note": "사용자 확인 대기"
+  },
+  "K3-3": {
+   "file": "Art/Video/A_1211/gen/K3-3_sd25_v1.mp4"
+  },
+  "C1-1+C3-1": {
+   "file": "Art/Video/A_1211/gen/C1-1_sd25_v3.mp4"
+  },
+  "C2b-1": {
+   "file": "Art/Video/A_1211/gen/C2b-1_sd25_v1.mp4"
+  },
+  "C1b-1": {
+   "file": "Art/Video/A_1211/gen/C1b-1_sd25_v1.mp4"
+  },
+  "C2-1": {
+   "file": "Art/Video/A_1211/gen/C2-1_sd25_v1.mp4"
+  },
+  "C4-1+C4-1r": {
+   "file": "Art/Video/A_1211/gen/C4-1_sd25_v2.mp4"
+  },
+  "C4-2": {
+   "file": "Art/Video/A_1211/gen/C4-2_sd25_v1.mp4"
+  },
+  "CA-4r": {
+   "file": "Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4"
+  },
+  "CA-5+CA-5r+C6c-1": {
+   "file": "Art/Video/A_1211/gen/CA-5_sd25_v1.mp4"
+  },
+  "CA-6+CA-6r+C6a-1": {
+   "file": "Art/Video/A_1211/gen/CA-6_sd25_v2.mp4"
+  },
+  "C6b-1": {
+   "file": "Art/Video/A_1211/gen/C6b-1_sd25_v1.mp4"
+  },
+  "CA-7+CA-7r": {
+   "file": "Art/Video/A_1211/gen/CA-7_sd25_v1.mp4"
+  },
+  "T-1": {
+   "file": "Art/Video/A_1211/gen/T-1_sd25_v2.mp4"
+  },
+  "T-3": {
+   "file": "Art/Video/A_1211/gen/T-3_sd25_v1.mp4"
+  },
+  "T-1b": {
+   "file": "Art/Video/A_1211/gen/T-1b_sd25_v1.mp4"
+  },
+  "T-1c": {
+   "file": "Art/Video/A_1211/gen/T-1c_sd25_v1.mp4"
+  },
+  "E1-1": {
+   "file": "Art/Video/A_1211/gen/E1-1_sd25_v3.mp4"
+  },
+  "E1-1d": {
+   "file": "Art/Video/A_1211/gen/E1-1_sd25_v3.mp4",
+   "note": "술 캔 없는 판도 기대기 영상 그대로 (사용자 결정)"
+  },
+  "E2-1+E2-2": {
+   "file": "Art/Video/A_1211/gen/E2-1_sd25_v3.mp4"
+  },
+  "E2-1b+E2-2b": {
+   "file": "Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4"
+  },
+  "E3-1+E3-2": {
+   "file": "Art/Video/A_1211/gen/E3-1_sd25_v1.mp4"
+  },
+  "E3-1b+E3-2b": {
+   "file": "Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4"
+  },
+  "E4-0": {
+   "file": "Art/Video/A_1211/gen/E4-0_sd25_v1.mp4"
+  },
+  "E4-3": {
+   "file": "Art/Video/A_1211/gen/E4-3_sd25_v1.mp4"
+  },
+  "E5-1+E5-2": {
+   "file": "Art/Video/A_1211/gen/E5-1_sd25_v1.mp4"
+  },
+  "E5-2c": {
+   "file": "Art/Video/A_1211/gen/E5-2c_sd25_v1.mp4"
+  },
+  "E5-1b": {
+   "file": "Art/Video/A_1211/gen/E5-1b_sd25_v1.mp4"
+  },
+  "E5-2b": {
+   "file": "Art/Video/A_1211/gen/E5-2b_sd25_v1.mp4"
+  },
+  "E6-1+E6-2+E6-3": {
+   "file": "Art/Video/A_1211/gen/E6-1_sd25_v1.mp4"
+  },
+  "E6-1d+E6-2d+E6-3d": {
+   "file": "Art/Video/A_1211/gen/E6-1_sd25_v1.mp4",
+   "note": "술 캔 없는 판도 접시 영상 그대로 (사용자 결정)"
+  },
+  "S0-2": {
+   "file": "Art/Video/A_1211/gen/S0-2_sd25_v4.mp4"
+  },
+  "K4-1+K4-2": {
+   "file": "Art/Video/A_1211/gen/K4-1_sd25_v2.mp4",
+   "trim": 65,
+   "note": "앞 2.7초(65프레임) 잘라 씀"
+  },
+  "C0-1+C0-2+C1c-1+C1c-1r": {
+   "file": "Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4",
+   "first_extra": 50,
+   "note": "고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판"
+  },
+  "S1-1": {
+   "file": "Art/Video/A_1211/gen/S1-1_sd25_v1.mp4",
+   "note": "12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴"
+  }
+ },
+ "cuts": {
+  "MA-1": {
+   "file": "Art/Video/A_1211/gen/MA-1_flash.mp4",
+   "note": "12/11 flash, 다시 뽑을 예정"
+  },
+  "S0-1": {
+   "file": "Art/Video/A_1211/keep_play/S0-1.mp4",
+   "kind": "keep",
+   "note": "폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)",
+   "frames": 99999
+  },
+  "K0h-1": {
+   "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
+   "from": 0,
+   "frames": 192,
+   "note": "12/11 받은 영상(손 합성), 예전 렌더 기준"
+  },
+  "K1-1": {
+   "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
+   "from": 192,
+   "frames": 252,
+   "note": "12/11 받은 영상(손 합성), 예전 렌더 기준"
+  },
+  "M3-2": {
+   "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
+   "from": 0,
+   "frames": 84,
+   "note": "12/12 받은 영상(손 합성)"
+  },
+  "K0f-1": {
+   "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
+   "from": 84,
+   "frames": 192,
+   "note": "12/12 받은 영상(손 합성)"
+  },
+  "K3-1": {
+   "file": "Art/Video/A_1211/gen/K3-1_sd25b.mp4",
+   "from": 0,
+   "frames": 96,
+   "note": "12/11 받은 영상"
+  }
+ }
+}
