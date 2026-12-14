@@ -58,7 +58,7 @@ namespace ADHD.Flow
         void Update()
         {
             var k = Keyboard.current;
-            if (k == null) return;
+            if (k == null || LowerScreen.MemoOpen) return;
             if (k.rightArrowKey.wasPressedThisFrame) lower.SkipRequested = true;
             if (k.rKey.wasPressedThisFrame) Restart();
             if (k.aKey.wasPressedThisFrame) autoPilot = !autoPilot;

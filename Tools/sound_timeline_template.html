@@ -46,14 +46,14 @@ button:hover{border-color:var(--acc);cursor:pointer}button.on{background:#3a2f22
   <label>캠핑 생각</label><select id="ci"></select><label>꼬리</label><select id="ck"></select>
   <span id="ending"></span>
   <button id="help2" style="font-size:15px">❓ 쓰는 법</button><button id="play">▶ 재생 (스페이스)</button><button id="home">⏮ 처음</button>
-  <button id="exp">내보내기 (sound_cues.json)</button><button id="imp">불러오기</button><input type="file" id="impf" accept=".json" hidden>
+  <button id="exp">내보내기 (sound_cues.json)</button><button id="mine" title="내 PC에서 끌어 온 소리를 지금 이름 그대로 내려받기">내 소리 파일 받기</button><button id="imp">불러오기</button><input type="file" id="impf" accept=".json" hidden>
   <button id="repo" title="브라우저에 저장된 작업 대신 저장소의 sound_cues.json으로">저장소 것으로</button>
   <span id="saved"></span>
 </div>
-<div id="guide" style="display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center"><div style="background:#1c2029;border:1px solid #3d465e;border-radius:10px;max-width:980px;width:92%;max-height:88vh;overflow:auto;padding:28px 34px;font-size:19px;line-height:1.7"><div style="display:flex;align-items:center;margin-bottom:10px"><b style="font-size:24px">소리 타임라인 쓰는 법</b><button id="gclose" style="margin-left:auto;font-size:17px;padding:6px 16px">닫기 (Esc)</button></div><ol style="padding-left:26px;margin:0"><li style="margin:10px 0">위에서 경로를 고르면 그 경로의 영상이 아래 타임라인에 이어 붙어요. 엔딩은 자동으로 정해져요.</li><li style="margin:10px 0">오른쪽 소리 목록에서 파일을 끌어 <b>사건</b> 줄에 놓으면 그 자리의 <b>컷 + 초</b>로 저장돼요. 같은 컷은 다른 경로에서도 같은 순간에 나요.</li><li style="margin:10px 0">바탕음은 파일을 <b>바탕음</b> 줄에 놓은 뒤, 그 줄에서 컷 칸을 끌어 칠하면(다시 끌면 지움) 그 컷들 동안 반복돼요.</li><li style="margin:10px 0">소리 칸을 누르면 왼쪽 영상 아래 칸에서 초 · 음량 · 페이드를 고쳐요. 칸을 옆으로 끌면 옮겨져요.</li><li style="margin:10px 0">빗금 = 영상이 끝난 화면에서 멈춘 시간(생각 고르기 · 대사 · 일기 글씨). 여기 놓은 소리도 그대로 나요.</li><li style="margin:10px 0">목록에 없는 내 PC의 소리는 탐색기에서 소리 목록이나 타임라인으로 바로 끌어 오면 돼요(노란 글씨). 이 파일들은 내보낸 json과 <b>같이 보내 주세요</b>.</li><li style="margin:10px 0">작업은 이 브라우저에 자동 저장돼요. 다 되면 <b>내보내기</b> → 받은 sound_cues.json을 보내 주세요.</li></ol><p style="color:#8a93a6;font-size:16px;margin-top:18px">이 창은 위의 ❓ 쓰는 법 버튼으로 언제든 다시 열 수 있어요.</p></div></div>
+<div id="guide" style="display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center"><div style="background:#1c2029;border:1px solid #3d465e;border-radius:10px;max-width:980px;width:92%;max-height:88vh;overflow:auto;padding:28px 34px;font-size:19px;line-height:1.7"><div style="display:flex;align-items:center;margin-bottom:10px"><b style="font-size:24px">소리 타임라인 쓰는 법</b><button id="gclose" style="margin-left:auto;font-size:17px;padding:6px 16px">닫기 (Esc)</button></div><ol style="padding-left:26px;margin:0"><li style="margin:10px 0">위에서 경로를 고르면 그 경로의 영상이 아래 타임라인에 이어 붙어요. 엔딩은 자동으로 정해져요.</li><li style="margin:10px 0">오른쪽 소리 목록에서 파일을 끌어 <b>사건</b> 줄에 놓으면 그 자리의 <b>컷 + 초</b>로 저장돼요. 같은 컷은 다른 경로에서도 같은 순간에 나요.</li><li style="margin:10px 0">바탕음은 파일을 <b>바탕음</b> 줄에 놓은 뒤, 그 줄에서 컷 칸을 끌어 칠하면(다시 끌면 지움) 그 컷들 동안 반복돼요.</li><li style="margin:10px 0">소리 칸을 누르면 왼쪽 영상 아래 칸에서 초 · 음량 · 페이드를 고쳐요. 칸을 옆으로 끌면 옮겨져요.</li><li style="margin:10px 0">빗금 = 영상이 끝난 화면에서 멈춘 시간(생각 고르기 · 대사 · 일기 글씨). 여기 놓은 소리도 그대로 나요.</li><li style="margin:10px 0">목록에 없는 내 PC의 소리는 탐색기에서 소리 목록이나 타임라인으로 바로 끌어 오면 돼요(노란 글씨). 노란 글씨 옆 ✎로 이름을 바꿀 수 있어요(놓은 소리에도 같이 바뀌어요). 다 되면 위의 <b>내 소리 파일 받기</b>로 바뀐 이름 그대로 내려받아 json과 <b>같이 보내 주세요</b>.</li><li style="margin:10px 0">작업은 이 브라우저에 자동 저장돼요. 다 되면 <b>내보내기</b> → 받은 sound_cues.json을 보내 주세요.</li></ol><p style="color:#8a93a6;font-size:16px;margin-top:18px">이 창은 위의 ❓ 쓰는 법 버튼으로 언제든 다시 열 수 있어요.</p></div></div>
 <div id="mid">
   <div id="left">
-    <div id="vwrap"><video id="vid" muted playsinline preload="auto"></video><div id="vsub"></div><div id="vnote"></div><div id="vwarn" style="display:none;position:absolute;inset:0;background:#000c;padding:30px;font-size:15px;line-height:1.6">영상을 못 찾았어요.<br>이 페이지는 <b>저장소 안의 파일</b>을 열어야 영상 · 소리가 나와요.<br>저장소를 pull 한 뒤 <code>Art/Audio/timeline/sound_timeline.html</code>을 열어 주세요.</div></div>
+    <div id="vwrap"><video id="vid" muted playsinline preload="auto"></video><div id="vsub"></div><div id="vnote"></div><div id="vwarn" style="display:none;position:absolute;inset:0;background:#000c;padding:30px;font-size:15px;line-height:1.6">영상을 못 찾았어요.<br>받은 zip을 <b>압축을 다 푼 뒤</b>, 풀린 폴더 안의 <code>sound_timeline.html</code>을 열어 주세요.<br>(html만 따로 옮기면 옆의 video · audio 폴더를 못 찾아요)</div></div>
     <div id="now"></div>
     <div id="insp"><div id="help" style="font-size:14px">소리 칸을 누르면 여기서 고쳐요. 쓰는 법은 위의 <b>❓ 쓰는 법</b> 버튼.</div></div>
   </div>
@@ -68,11 +68,11 @@ button:hover{border-color:var(--acc);cursor:pointer}button.on{background:#3a2f22
 </div>
 <script>
 const FLOW = __FLOW__, DUR = __DUR__, FILES = __FILES__, REPO_CUES = __CUES__;
-const ROOT = '../../../', LS = 'adhd_sound_cues_v1', WAIT = 3, DIARY_HOLD = 14, BLINK = 0.35, DEF_DUR = 4;
+const ROOT = '__ABASE__', VBASE = '__VBASE__', LS = 'adhd_sound_cues_v1', WAIT = 3, DIARY_HOLD = 14, BLINK = 0.35, DEF_DUR = 4;
 const $ = id => document.getElementById(id);
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
 const BLOBS = {};      // 내 PC에서 끌어 온 소리: 경로 → blob 주소 (저장소에 아직 없음)
-const src = p => BLOBS[p] || ROOT + enc(p);
+const src = p => BLOBS[p] || (FILES.find(f => f.p === p) || {}).u || ROOT + enc(p);
 const fdur = p => (FILES.find(f => f.p === p) || {}).d || 1;
 const short = p => p.split('/').pop();
 let CUES = load(), pps = 40, segs = [], total = 0, sel = null, selAmb = null;
@@ -153,7 +153,7 @@ function render(){
     let e0 = s.vdur; s.ext.forEach(e => { if (e.cue && e.label !== '눈 깜빡임') h += `<div class="mk cue" style="left:${X(s.start + e0)}px"><span>${e.label}</span></div>`; e0 += e.len; }); });
   h += `</div>`;
   h += `<div class="lane" id="ambLane" style="min-height:26px"><div class="lab"><span>바탕음 (파일을 여기 놓기 · 줄에서 끌어 컷 칠하기)</span></div><div style="height:18px"></div>`;
-  CUES.amb.forEach((a, ai) => { h += `<div class="ambrow${selAmb === a ? ' sel' : ''}" data-amb="${ai}" style="position:relative"><div class="lab"><span style="color:#bfe9cf">${short(a.file)} · ${(+a.vol).toFixed(2)}</span></div>`;
+  CUES.amb.forEach((a, ai) => { h += `<div class="ambrow${selAmb === a ? ' sel' : ''}" data-amb="${ai}" style="position:relative"><div class="lab"><span style="color:#bfe9cf;pointer-events:auto"><button data-ambdel="${ai}" title="이 바탕음 지우기" style="padding:0 5px;margin-right:4px;border-color:#e0533d">✕</button>${short(a.file)} · ${(+a.vol).toFixed(2)}</span></div>`;
     segs.forEach(s => { if (a.cuts.includes(s.cut)) h += `<div class="amb" style="left:${X(s.start)}px;width:${X(s.dur)}px"></div>`; }); h += `</div>`; });
   h += `</div>`;
   const O = occ(), rows = []; O.sort((a, b) => a.t - b.t).forEach(o => { const w = Math.max(fdur(o.c.file), 0.3); let r = 0; while (rows[r] !== undefined && rows[r] > o.t) r++; rows[r] = o.t + w; o.row = r; o.w = w; });
@@ -186,6 +186,8 @@ function addAt(path, t, lane){
 }
 let drag = null;
 sc.addEventListener('mousedown', e => {
+  const del = e.target.closest('[data-ambdel]');
+  if (del) { const a = CUES.amb[+del.dataset.ambdel]; if (confirm('바탕음 ' + short(a.file) + '을(를) 지울까요?')) { CUES.amb = CUES.amb.filter(x => x !== a); if (selAmb === a) selAmb = null; save(); render(); } e.preventDefault(); e.stopPropagation(); return; }
   const sx = e.target.closest('.sx'), ar = e.target.closest('.ambrow'), cut = e.target.closest('.cut');
   if (sx) { const c = CUES.sfx[+sx.dataset.sfx]; sel = c; selAmb = null; drag = { kind: 'sfx', c, x0: e.clientX, t0: segAt(tFromEvent(e)).start + (+c.at), moved: false }; inspector(); markSel(); e.preventDefault(); return; }
   if (ar) { const a = CUES.amb[+ar.dataset.amb]; selAmb = a; sel = null; const s = segAt(tFromEvent(e)); const on = !a.cuts.includes(s.cut); drag = { kind: 'amb', a, on, done: new Set() }; paint(s); e.preventDefault(); return; }
@@ -233,17 +235,18 @@ function inspector(){
 }
 
 // ---------- 내 PC 소리 (목록에 끌어 놓거나 타임라인에 바로) ----------
+const toBlob = r => r instanceof Blob ? r : (r && r.b ? new Blob([r.b], { type: r.t || '' }) : null);
 function idb(){ return new Promise((ok, no) => { const r = indexedDB.open('adhd_sound', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
 async function addLocal(list){
   const db = await idb(), out = [];
-  for (const f of list) { if (!/\.(wav|mp3|ogg)$/i.test(f.name)) continue; const p = 'Art/Audio/team/' + f.name;
-    await new Promise(ok => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(f, p); tx.oncomplete = ok; });
+  for (const f of list) { if (!/\.(wav|mp3|ogg)$/i.test(f.name)) continue; const buf = await f.arrayBuffer(); const p = 'Art/Audio/team/' + f.name;
+    await new Promise(ok => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put({ t: f.type, b: buf }, p); tx.oncomplete = ok; });
     await regLocal(p, f); out.push(p); }
   listFiles(); return out;
 }
 function regLocal(p, blob){ return new Promise(ok => { BLOBS[p] = URL.createObjectURL(blob); const a = new Audio(BLOBS[p]); a.onloadedmetadata = () => { put(a.duration); }; a.onerror = () => put(0); function put(d){ const ex = FILES.find(x => x.p === p); if (ex) { ex.d = d; ex.local = true; } else FILES.unshift({ p, d: +(+d).toFixed(2), local: true }); ok(); } }); }
 async function loadLocal(){ try { const db = await idb(); const tx = db.transaction('files'); const st = tx.objectStore('files'); const keys = await new Promise(ok => { const r = st.getAllKeys(); r.onsuccess = () => ok(r.result); });
-  for (const k of keys) { const b = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get(k); r.onsuccess = () => ok(r.result); }); if (b) await regLocal(k, b); } listFiles(); render(); } catch (e) {} }
+  for (const k of keys) { const b = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get(k); r.onsuccess = () => ok(r.result); }); if (b) await regLocal(k, toBlob(b)); } listFiles(); render(); } catch (e) {} }
 $('files').addEventListener('dragover', e => e.preventDefault());
 $('files').addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files && e.dataTransfer.files.length) addLocal(e.dataTransfer.files); });
 
@@ -253,10 +256,31 @@ function preview(p){ if (prevAudio) { prevAudio.pause(); const same = prevAudio.
 function listFiles(){
   const q = $('q').value.trim().toLowerCase(); const fs = FILES.filter(f => !q || f.p.toLowerCase().includes(q));
   $('fcount').textContent = fs.length + ' / ' + FILES.length;
-  $('files').innerHTML = fs.map(f => { const parts = f.p.split('/'); return `<div class="f" draggable="true" data-p="${f.p}" title="${f.p}"><button data-pre="${f.p}">▶</button><span class="n">${parts.pop()}</span><span class="g"${f.local ? ' style="color:#ffd166"' : ''}>${f.local ? '내 PC → 같이 보내기' : parts.slice(-2).join('/')}</span><span class="d">${f.d ? f.d.toFixed(1) + '초' : ''}</span></div>`; }).join('');
+  $('files').innerHTML = fs.map(f => { const parts = f.p.split('/'); return `<div class="f" draggable="true" data-p="${f.p}" title="${f.p}"><button data-pre="${f.p}">▶</button><span class="n">${parts.pop()}</span><span class="g"${f.local ? ' style="color:#ffd166"' : ''}>${f.local ? '내 PC → 같이 보내기' : parts.slice(-2).join('/')}</span><span class="d">${f.d ? f.d.toFixed(1) + '초' : ''}</span>${f.local ? `<button data-ren="${f.p}" title="이름 바꾸기">✎</button><button data-rm="${f.p}" title="목록에서 빼기">✕</button>` : ''}</div>`; }).join('');
 }
 $('files').addEventListener('dragstart', e => { const f = e.target.closest('.f'); if (f) e.dataTransfer.setData('text/plain', f.dataset.p); });
-$('files').addEventListener('click', e => { const b = e.target.closest('button[data-pre]'); if (b) preview(b.dataset.pre); });
+$('files').addEventListener('click', e => { const b = e.target.closest('button[data-pre]'); if (b) preview(b.dataset.pre);
+  const r = e.target.closest('button[data-ren]'); if (r) renameLocal(r.dataset.ren);
+  const m = e.target.closest('button[data-rm]'); if (m) removeLocal(m.dataset.rm); });
+async function renameLocal(p){
+  const old = short(p), ext = old.slice(old.lastIndexOf('.'));
+  let n = prompt('새 이름 (확장자 ' + ext + '는 그대로 붙어요)', old.slice(0, old.lastIndexOf('.'))); if (n === null) return;
+  n = n.trim().replace(/[\\/:*?"<>|]/g, '_'); if (!n) return; if (!n.toLowerCase().endsWith(ext.toLowerCase())) n += ext;
+  const np = 'Art/Audio/team/' + n; if (np === p) return;
+  if (FILES.some(f => f.p === np)) { alert('같은 이름이 이미 있어요: ' + n); return; }
+  const db = await idb(); const blob = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get(p); r.onsuccess = () => ok(r.result); });
+  await new Promise(ok => { const tx = db.transaction('files', 'readwrite'); const st = tx.objectStore('files'); if (blob) st.put(blob, np); st.delete(p); tx.oncomplete = ok; });
+  BLOBS[np] = BLOBS[p]; delete BLOBS[p]; FILES.find(f => f.p === p).p = np;
+  CUES.sfx.forEach(c => { if (c.file === p) c.file = np; }); CUES.amb.forEach(a => { if (a.file === p) a.file = np; });
+  ambEl.forEach(el => el.pause()); ambEl.clear(); save(); listFiles(); render();
+}
+async function removeLocal(p){
+  const used = CUES.sfx.filter(c => c.file === p).length + CUES.amb.filter(a => a.file === p).length;
+  if (!confirm(short(p) + '을(를) 목록에서 뺄까요?' + (used ? ' (타임라인에 놓인 ' + used + '개도 같이 지워져요)' : ''))) return;
+  const db = await idb(); await new Promise(ok => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').delete(p); tx.oncomplete = ok; });
+  delete BLOBS[p]; FILES.splice(FILES.findIndex(f => f.p === p), 1);
+  CUES.sfx = CUES.sfx.filter(c => c.file !== p); CUES.amb = CUES.amb.filter(a => a.file !== p); save(); listFiles(); render();
+}
 $('q').oninput = listFiles;
 
 // ---------- 재생 ----------
@@ -269,7 +293,7 @@ function stopSfx(){ live.forEach(l => l.el.pause()); live = []; }
 function stopAll(){ stopSfx(); ambEl.forEach(el => el.pause()); }
 function syncVideo(force){
   const s = segAt(T); if (!s) return; const local = T - s.start;
-  if (loaded !== s.cut) { loaded = s.cut; if (s.miss) { vid.removeAttribute('src'); vid.load(); } else { vid.src = '../../Video/play/' + enc(s.cut) + '.mp4'; vid.onloadedmetadata = () => { vid.currentTime = Math.min(T - segAt(T).start, vid.duration - 0.05); if (playing && T - segAt(T).start < segAt(T).vdur) vid.play(); }; } return; }
+  if (loaded !== s.cut) { loaded = s.cut; if (s.miss) { vid.removeAttribute('src'); vid.load(); } else { vid.src = VBASE + enc(s.cut) + '.mp4'; vid.onloadedmetadata = () => { vid.currentTime = Math.min(T - segAt(T).start, vid.duration - 0.05); if (playing && T - segAt(T).start < segAt(T).vdur) vid.play(); }; } return; }
   if (s.miss || !vid.duration) return;
   if (local < s.vdur) { if (force || Math.abs(vid.currentTime - local) > 0.25) vid.currentTime = local; if (playing && vid.paused) vid.play(); }
   else { if (!vid.paused) vid.pause(); if (force || vid.currentTime < vid.duration - 0.1) vid.currentTime = Math.max(0, vid.duration - 0.04); }
@@ -308,8 +332,12 @@ $('help2').onclick = () => guide(true); $('gclose').onclick = () => guide(false)
 document.addEventListener('keydown', e => { if (e.key === 'Escape') guide(false); });
 if (!localStorage.getItem(LS + '_guided') && location.hash !== '#selftest') guide(true);
 $('play').onclick = toggle; $('home').onclick = () => seek(0);
-document.addEventListener('keydown', e => { if (e.target.matches('input,select')) return; if (e.code === 'Space') { e.preventDefault(); toggle(); } if (e.key === 'ArrowRight') seek(T + 1); if (e.key === 'ArrowLeft') seek(T - 1); if (e.key === 'Delete' && sel) { CUES.sfx = CUES.sfx.filter(x => x !== sel); sel = null; save(); render(); } });
-$('exp').onclick = exportJSON; $('imp').onclick = () => $('impf').click();
+document.addEventListener('keydown', e => { if (e.target.matches('input,select')) return; if (e.code === 'Space') { e.preventDefault(); toggle(); } if (e.key === 'ArrowRight') seek(T + 1); if (e.key === 'ArrowLeft') seek(T - 1); if (e.key === 'Delete' && sel) { CUES.sfx = CUES.sfx.filter(x => x !== sel); sel = null; save(); render(); }
+  else if (e.key === 'Delete' && selAmb) { CUES.amb = CUES.amb.filter(x => x !== selAmb); selAmb = null; save(); render(); } });
+$('exp').onclick = exportJSON;
+$('mine').onclick = async () => { const ps = FILES.filter(f => f.local).map(f => f.p); if (!ps.length) { alert('내 PC에서 끌어 온 소리가 없어요.'); return; }
+  const db = await idb(); for (const p of ps) { const b = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get(p); r.onsuccess = () => ok(toBlob(r.result)); }); if (!b) continue;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = short(p); a.click(); await new Promise(r => setTimeout(r, 400)); } }; $('imp').onclick = () => $('impf').click();
 $('impf').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const c = JSON.parse(t); if (!confirm('지금 작업을 이 파일로 바꿀까요? (사건 ' + (c.sfx || []).length + ' · 바탕 ' + (c.amb || []).length + ')')) return; CUES = { version: 1, amb: c.amb || [], sfx: c.sfx || [] }; sel = selAmb = null; save(); render(); } catch (err) { alert('JSON을 못 읽었어요: ' + err.message); } }); };
 $('repo').onclick = () => { if (!confirm('브라우저 작업을 지우고 저장소의 sound_cues.json(사건 ' + REPO_CUES.sfx.length + ' · 바탕 ' + REPO_CUES.amb.length + ')으로 바꿀까요?')) return; CUES = JSON.parse(JSON.stringify(REPO_CUES)); sel = selAmb = null; save(); render(); };
 
@@ -322,5 +350,13 @@ if (location.hash === '#selftest') {     // 점검용: 끌어 놓기와 같은 �
   const s4 = segs[4]; addAt(FILES[0].p, s4.start + 1.25, 'sfx'); addAt(FILES[0].p, segs[3].start + 0.5, 'amb');
   CUES.amb[0].cuts.push(segs[5].cut); selAmb = null; sel = CUES.sfx[0]; render();
   document.title = 'SELFTEST ' + JSON.stringify(exportObj()) + ' ROUTEPREV ' + s4.prev;
+  window.confirm = () => true; addAt(FILES[1].p, segs[2].start + 0.2, 'amb'); const n0 = CUES.amb.length;
+  document.querySelector('[data-ambdel="1"]').dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  selAmb = CUES.amb[0]; document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+  document.title += ' AMBDEL ' + n0 + '>' + CUES.amb.length;
+  document.title += ' STEP0'; Promise.race([regLocal('Art/Audio/team/old.wav', new Blob(['x'])), new Promise(r => setTimeout(r, 1500))]).then(async () => { document.title += ' STEP1'; CUES.sfx.push({ id: 'x', file: 'Art/Audio/team/old.wav', cut: segs[1].cut, at: 0.5, vol: 1, fin: 0, fout: 0, prev: null });
+    const db = await idb(); document.title += ' S2'; await new Promise((ok, no) => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put({ t: 'audio/wav', b: new ArrayBuffer(4) }, 'Art/Audio/team/old.wav'); tx.oncomplete = ok; tx.onerror = () => no(tx.error); tx.onabort = () => no(tx.error); });
+    document.title += ' S3'; window.prompt = () => '새이름'; await renameLocal('Art/Audio/team/old.wav');
+    document.title += ' REN ' + CUES.sfx.filter(c => c.file === 'Art/Audio/team/새이름.wav').length + ' ' + FILES.some(f => f.p === 'Art/Audio/team/새이름.wav') + ' END'; }).catch(err => document.title += ' ERR ' + err);
 }
 </script></body></html>

@@ -490,6 +490,8 @@ namespace ADHD.Flow
             UpdateLook();
             UpdateEdge();
             UpdateSound();
+            UpdateMemo();      // 12/15 플레이 중 메모 (LowerScreenMemo.cs)
+            if (MemoOpen) return;
             var kb = Keyboard.current;
             if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
             if (nextCutKey && kb != null && (kb.bKey.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame)) { StopRequested = true; backPending = true; }
@@ -499,7 +501,7 @@ namespace ADHD.Flow
         {
             if (look == null) return;
             var k = Keyboard.current;
-            if (lookKeys && k != null)
+            if (lookKeys && k != null && !MemoOpen)
             {
                 if (k.f5Key.wasPressedThisFrame)
                 {

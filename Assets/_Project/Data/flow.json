@@ -1924,6 +1924,10 @@
    "text": "야, 고기 타!",
    "blink": true
   },
+  "T-1>T-3": {
+   "hold": 0,
+   "blink": true
+  },
   "T-1b>T-3": {
    "hold": 0,
    "blink": true

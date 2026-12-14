@@ -44,6 +44,7 @@ namespace ADHD.Flow
         float[] inkClear = new float[0], inkBlur = new float[0];
         float inkBlurR = 1f;
         string inkTail = "";
+        int inkLastSplit;   // 12/15: 마지막 줄 앞부분(이 글자 수까지)을 번진 채로. 시작 일기장만 — "애들한테 너무 미안했다."만 읽힘
         string inkFor;      // 12/15: 이 글씨가 붙은 컷(D-0 · D-0r). 화면에 그 컷이 실제로 보일 때만 그림 — 앞 컷 끝 화면(멈춤 · 눈 감기) 위에 미리 뜨던 것을 막음
 
         void BuildDiaryInk()
@@ -92,7 +93,10 @@ namespace ADHD.Flow
                 // 가운데 줄은 아직 모름 → 아무 경로의 문장을 번진 채로 (못 읽음)
                 var ls = DiaryLines(diaryData, "M1", null, "E1");
                 ResetQuestion();
+                string last = ls[ls.Length - 1];
+                int cut = last.LastIndexOf("...");
                 SetInk(ls, new[] { 1f, 0f, 0f, 0f, 1f }, new[] { 0f, 1f, 1f, 1f, 0f }, 1f, "");
+                inkLastSplit = cut > 0 ? cut + 3 : 0; RenderInk();
                 diaryInkGroup.alpha = 1; inkFor = diaryIntroClip;
                 return;
             }
@@ -101,7 +105,7 @@ namespace ADHD.Flow
 
         void SetInk(string[] ls, float[] clear, float[] blur, float r, string tail)
         {
-            inkLines = ls; inkClear = clear; inkBlur = blur; inkBlurR = r; inkTail = tail;
+            inkLines = ls; inkClear = clear; inkBlur = blur; inkBlurR = r; inkTail = tail; inkLastSplit = 0;
             RenderInk();
         }
 
@@ -110,23 +114,30 @@ namespace ADHD.Flow
         {
             if (diaryInkText == null) return;
             string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
-            string Layer(float[] a, string tail)
+            string Tag(float a) => "<color=#" + rgb + Mathf.Clamp((int)(Mathf.Clamp01(a) * 255f), 0, 255).ToString("X2") + ">";
+            string Layer(float[] a, string tail, float headA)
             {
                 var sb = new StringBuilder();
                 for (int i = 0; i < inkLines.Length; i++)
                 {
                     if (i > 0) sb.Append('\n');
                     int al = Mathf.Clamp((int)(Mathf.Clamp01(i < a.Length ? a[i] : 0f) * 255f), 0, 255);
-                    sb.Append("<color=#").Append(rgb).Append(al.ToString("X2")).Append('>').Append(inkLines[i]).Append("</color>");
+                    string ln = inkLines[i];
+                    if (i == inkLines.Length - 1 && inkLastSplit > 0 && inkLastSplit < ln.Length)
+                    {
+                        sb.Append(Tag(headA)).Append(ln, 0, inkLastSplit).Append("</color>");
+                        ln = ln.Substring(inkLastSplit);
+                    }
+                    sb.Append("<color=#").Append(rgb).Append(al.ToString("X2")).Append('>').Append(ln).Append("</color>");
                 }
                 return sb.Append(tail).ToString();
             }
-            diaryInkText.text = Layer(inkClear, inkTail);
+            diaryInkText.text = Layer(inkClear, inkTail, 0f);
             int n = diaryBlurTexts.Count;
             // 번진 장: 한 장마다 옅게(겹치면 진해짐), 반경 안에 고르게 흩어 놓음
             var ba = new float[inkBlur.Length];
             for (int i = 0; i < ba.Length; i++) ba[i] = Mathf.Clamp01(inkBlur[i] * 2.4f / n);
-            string blurText = Layer(ba, "");
+            string blurText = Layer(ba, "", Mathf.Clamp01(2.4f / n));
             for (int k = 0; k < n; k++)
             {
                 float ang = k * 2.39996f, rad = diaryBlurRadius * inkBlurR * Mathf.Sqrt((k + 0.5f) / n);   // 해바라기 배치
