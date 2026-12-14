@@ -20,6 +20,14 @@ STILLS = {
     "M4-1": ("MA-6", 72), "M4-1g": ("MA-6", 72),
     "C5-1i": ("CA-4", 72), "C5-1m": ("CA-4", 72), "C5-1s": ("CA-4", 72),   # 캠핑: 인별 저장 · 팝송 · 테이블 검색 (CA-4 = 폰을 드는 컷)
     "O-3": ("Art/Concept/phone_photos_1214/E_car_phone.png", 192),   # 차 안 약 알림: 앞 영상에 폰이 없어 ChatGPT 그림 (카드 E), 렌더와 같은 8초
+    # 12/11 밤 결정: 캠핑 근접 컷(엔딩 · 탄 고기)은 영상으로 뽑지 않고 정지 그림 + 흔들림 → 12/14에야 만듦 (렌더와 같은 2.5초)
+    "E1-2": ("Art/Renders/keyframes/camp/styled/C35_E1-2_end.png", 60),
+    "E1-2d": ("Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png", 60),
+    "T-2": ("Art/Renders/keyframes/camp/styled/C30_T-2_end.png", 60),
+    "E4-1": ("Art/Renders/keyframes/camp/styled/C49_E4-1_end.png", 60),
+    "E4-1d": ("Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png", 60),
+    "E4-2": ("Art/Renders/keyframes/camp/styled/C50_E4-2_end.png", 60),
+    "E4-2d": ("Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png", 60),
     "M4-1p": ("M4-0p", 60), "M4-1gp": ("M4-0gp", 60), "M4-1gt": ("M4-0gt", 72), "M4-1t": ("M4-0gt", 72),
 }
 UP = 4   # 손떨림을 1/4픽셀 단위로 (zoompan은 정수 픽셀로 움직여 떨림이 계단처럼 보임)

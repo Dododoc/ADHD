@@ -578,6 +578,48 @@
    "from": 0,
    "frames": 192,
    "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E1-2": {
+   "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C35_E1-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E1-2d": {
+   "file": "Art/Video/A_1211/still_phone/E1-2d.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "T-2": {
+   "file": "Art/Video/A_1211/still_phone/T-2.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C30_T-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E4-1": {
+   "file": "Art/Video/A_1211/still_phone/E4-1.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C49_E4-1_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E4-1d": {
+   "file": "Art/Video/A_1211/still_phone/E4-1d.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E4-2": {
+   "file": "Art/Video/A_1211/still_phone/E4-2.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C50_E4-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "E4-2d": {
+   "file": "Art/Video/A_1211/still_phone/E4-2d.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
   }
  }
 }

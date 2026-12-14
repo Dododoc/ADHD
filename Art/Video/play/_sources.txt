@@ -1,13 +1,6 @@
-컷 169개: conti 7, gen 159, keep 1, render 2
+컷 169개: gen 166, keep 1, render 2
 
 컷	종류	출처	시작 프레임	프레임 수	메모
-E1-2	conti				영상 없음 → 콘티 그림
-E1-2d	conti				영상 없음 → 콘티 그림
-E4-1	conti				영상 없음 → 콘티 그림
-E4-1d	conti				영상 없음 → 콘티 그림
-E4-2	conti				영상 없음 → 콘티 그림
-E4-2d	conti				영상 없음 → 콘티 그림
-T-2	conti				영상 없음 → 콘티 그림
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
 C0-2	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	266	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
 C1-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	0	72	
@@ -36,6 +29,8 @@ CA-7	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	0	96
 CA-7r	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	96	72	
 E1-1	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	
 E1-1d	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	술 캔 없는 판도 기대기 영상 그대로 (사용자 결정)
+E1-2	gen	Art/Video/A_1211/still_phone/E1-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C35_E1-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+E1-2d	gen	Art/Video/A_1211/still_phone/E1-2d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 E2-1	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	0	72	
 E2-1b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	0	72	
 E2-2	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	72	72	
@@ -45,6 +40,10 @@ E3-1b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	0	72
 E3-2	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	72	84	
 E3-2b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	72	84	
 E4-0	gen	Art/Video/A_1211/gen/E4-0_sd25_v1.mp4	0	96	
+E4-1	gen	Art/Video/A_1211/still_phone/E4-1.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C49_E4-1_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+E4-1d	gen	Art/Video/A_1211/still_phone/E4-1d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+E4-2	gen	Art/Video/A_1211/still_phone/E4-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C50_E4-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+E4-2d	gen	Art/Video/A_1211/still_phone/E4-2d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 E4-3	gen	Art/Video/A_1211/gen/E4-3_sd25_v1.mp4	0	96	
 E5-1	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	0	72	
 E5-1b	gen	Art/Video/A_1211/gen/E5-1b_sd25_v1.mp4	0	72	
@@ -166,6 +165,7 @@ S1-3	gen	Art/Video/A_1211/gen/S1-3_sd25_v1.mp4	0	72	카메라 거의 멈춤 (생
 T-1	gen	Art/Video/A_1211/gen/T-1_sd25_v2.mp4	0	84	
 T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
 T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
+T-2	gen	Art/Video/A_1211/still_phone/T-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C30_T-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
 S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
 C1c-2	render	Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4	0	96	새 렌더
