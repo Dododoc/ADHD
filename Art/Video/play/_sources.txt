@@ -1,4 +1,4 @@
-컷 169개: conti 8, gen 158, keep 1, render 2
+컷 169개: conti 7, gen 159, keep 1, render 2
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 E1-2	conti				영상 없음 → 콘티 그림
@@ -7,7 +7,6 @@ E4-1	conti				영상 없음 → 콘티 그림
 E4-1d	conti				영상 없음 → 콘티 그림
 E4-2	conti				영상 없음 → 콘티 그림
 E4-2d	conti				영상 없음 → 콘티 그림
-O-3	conti				영상 없음 → 콘티 그림
 T-2	conti				영상 없음 → 콘티 그림
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
 C0-2	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	266	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
@@ -159,6 +158,7 @@ MA-6	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	MA-2와 렌더가 �
 MA-6r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	96	MA-5r 결과를 같이 씀 (12/14)
 MA-8	gen	Art/Video/A_1211/gen/MA-8_dm25draft_n2_24.mp4	0	96	12/14 새 계정 다시: 왼쪽으로 돌아 선반 앞까지 (1차 b1은 덜 돌아 안 씀)
 MA-8w	gen	Art/Video/A_1211/gen/MA-8w_dm25draft_n10_24.mp4	0	240	12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)
+O-3	gen	Art/Video/A_1211/still_phone/O-3.mp4	0	192	12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 O-4	gen	Art/Video/A_1211/gen/O-4_sd25_v2.mp4	0	96	
 S0-2	gen	Art/Video/A_1211/gen/S0-2_sd25_v4.mp4	0	84	
 S1-1	gen	Art/Video/A_1211/gen/S1-1_sd25_v1.mp4	0	204	12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴

@@ -32,7 +32,7 @@ namespace ADHD.Flow
         Sprite phRound;
         readonly Dictionary<string, PhScreen> phScreens = new();
         readonly List<Text> phClocks = new();
-        PhScreen phCur; float phLocal; string phPlanCut; int phStep = -1; string phTime = "2:47";
+        PhScreen phCur; float phLocal; string phPlanCut; int phStep = -1; float phLastT; bool phFresh; string phTime = "2:47";
 
         class PhScreen { public RectTransform root; public System.Action<float> tick; public System.Action enter; }
 
@@ -163,9 +163,11 @@ namespace ADHD.Flow
             }
             string cut = shownCut;
             if (cut == null) return;
-            if (cut != phPlanCut)
+            bool restart = cut == phPlanCut && CutTime01 < phLastT - 0.2f;   // 같은 컷을 처음부터 다시 틂
+            phLastT = CutTime01;
+            if (cut != phPlanCut || restart)
             {
-                phPlanCut = cut; phStep = -1;
+                phPlanCut = cut; phStep = -1; phFresh = restart;   // 다음 컷이 같은 화면이면 이어서 (통화 · 쇼핑 · 테이블 알림)
                 var tm = TimeFor(cut); if (tm != null) phTime = tm;
             }
             if ((cut.StartsWith("M3-2") || cut.StartsWith("M4-2")) && CutTime01 > 0.3f) phTime = phoneTimeLate;   // 고개를 드는 사이 한 시간이 지남
@@ -176,7 +178,9 @@ namespace ADHD.Flow
             {
                 phStep = step;
                 var name = plan[step].scr;
-                if (name != "keep" && phScreens.TryGetValue(name, out var s) && s != phCur) ShowPhone(s);
+                // 같은 컷을 다시 틀면 같은 화면이어도 처음부터 (12/14: O-3을 다시 틀면 약 알림이 이미 밀려 있었음)
+                if (name != "keep" && phScreens.TryGetValue(name, out var s) && (s != phCur || phFresh)) ShowPhone(s);
+                phFresh = false;
                 if (phCur == null && phScreens.TryGetValue("lock_table", out var lk)) ShowPhone(lk);
             }
             phLocal += Time.deltaTime * Mathf.Max(0.05f, Speed);
@@ -425,7 +429,7 @@ namespace ADHD.Flow
             // 주머니 속 진동 + 알림음 (MA-5: 폰은 컷 62%쯤 올라옴 = 2.5초). E2-2 · CA-5는 테이블 위 폰이 한 번 울림
             float[] buzzAt = name == "lock_buzz" ? new[] { 0.15f, 1.2f } : name == "lock_table" ? new[] { 0.5f } : new float[0];
             var buzzed = new bool[buzzAt.Length];
-            float swipeAt = name == "lock_pill" ? 1.3f : -1f;
+            float swipeAt = name == "lock_pill" ? 2.5f : -1f;   // 12/14 O-3이 8초 그림 컷이 되어 약 알림을 읽을 시간을 늘림 (메모는 3.4초)
             s.enter = () => { for (int i = 0; i < fired.Length; i++) fired[i] = cards[i].n.at < 0f; for (int i = 0; i < buzzed.Length; i++) buzzed[i] = false; };
             s.tick = sec =>
             {

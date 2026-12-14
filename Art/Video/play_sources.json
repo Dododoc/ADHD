@@ -572,6 +572,12 @@
    "from": 0,
    "frames": 72,
    "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "O-3": {
+   "file": "Art/Video/A_1211/still_phone/O-3.mp4",
+   "from": 0,
+   "frames": 192,
+   "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
   }
  }
 }

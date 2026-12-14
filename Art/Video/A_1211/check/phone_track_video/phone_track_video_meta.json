@@ -667,5 +667,21 @@
   "first_t": null,
   "last_t": null,
   "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1"
+ },
+ "O-3": {
+  "source": "Art/Video/play/O-3.mp4",
+  "width": 1280,
+  "height": 720,
+  "frames": 192,
+  "fps": 24.0,
+  "mtime": "2026-12-14 16:45",
+  "step": 2,
+  "aspect": 2.2,
+  "samples": 49,
+  "tried": 96,
+  "clipped_bottom": 1.0,
+  "first_t": null,
+  "last_t": null,
+  "note_1214": "ChatGPT 그림 + 손떨림. 검은 화면을 직접 잼(도구는 차 안 어두운 면과 섞여 못 찾음)"
  }
 }
