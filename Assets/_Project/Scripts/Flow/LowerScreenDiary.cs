@@ -44,6 +44,7 @@ namespace ADHD.Flow
         float[] inkClear = new float[0], inkBlur = new float[0];
         float inkBlurR = 1f;
         string inkTail = "";
+        string inkFor;      // 12/15: 이 글씨가 붙은 컷(D-0 · D-0r). 화면에 그 컷이 실제로 보일 때만 그림 — 앞 컷 끝 화면(멈춤 · 눈 감기) 위에 미리 뜨던 것을 막음
 
         void BuildDiaryInk()
         {
@@ -71,7 +72,7 @@ namespace ADHD.Flow
         void HideDiaryInk()
         {
             if (diaryInkGroup == null) return;
-            diaryInkGroup.alpha = 0; inkLines = new string[0]; inkTail = "";
+            diaryInkGroup.alpha = 0; inkLines = new string[0]; inkTail = ""; inkFor = null;
             diaryInkText.text = ""; foreach (var t in diaryBlurTexts) t.text = "";
             ResetQuestion();
         }
@@ -90,8 +91,9 @@ namespace ADHD.Flow
             {
                 // 가운데 줄은 아직 모름 → 아무 경로의 문장을 번진 채로 (못 읽음)
                 var ls = DiaryLines(diaryData, "M1", null, "E1");
+                ResetQuestion();
                 SetInk(ls, new[] { 1f, 0f, 0f, 0f, 1f }, new[] { 0f, 1f, 1f, 1f, 0f }, 1f, "");
-                diaryInkGroup.alpha = 1;
+                diaryInkGroup.alpha = 1; inkFor = diaryIntroClip;
                 return;
             }
             if (cutId != diaryClip && diaryInkGroup != null && diaryInkGroup.alpha > 0f) HideDiaryInk();
@@ -137,7 +139,10 @@ namespace ADHD.Flow
         /// D-0 · D-0r 동안 글씨가 종이에 붙어 같이 커짐 (flow.json diary.zoom: 프레임마다 e, 화면 = 첫 그림의 box(e))
         void UpdateDiaryZoom()
         {
-            if (diaryInkGroup == null || diaryInkGroup.alpha <= 0f) return;
+            if (diaryInkGroup == null) return;
+            bool show = inkFor != null && shownCut == inkFor;
+            if (diaryScaleRt.gameObject.activeSelf != show) diaryScaleRt.gameObject.SetActive(show);
+            if (!show || diaryInkGroup.alpha <= 0f) return;
             diaryScaleRt.localScale = imgStart.rectTransform.localScale;
             float e = 0f;
             if ((shownCut == diaryIntroClip || shownCut == diaryClip) && diaryData?["zoom"] is JObject z && z[shownCut] is JArray es && es.Count > 0)
@@ -157,8 +162,9 @@ namespace ADHD.Flow
             ClearSubtitle(); SetCall(false); SetPhotoMark(false);
             var clear = new float[lines.Length]; var blur = new float[lines.Length];
             for (int i = 0; i < lines.Length; i++) { bool mid = i > 0 && i < lines.Length - 1; clear[i] = mid ? 0f : 1f; blur[i] = mid ? 1f : 0f; }
+            ResetQuestion();
             SetInk(lines, clear, blur, 1f, "");
-            diaryInkGroup.alpha = 1;
+            diaryInkGroup.alpha = 1; inkFor = diaryClip;
             yield return PlayCut(diaryClip);     // 마지막 장면(펼친 일기장)이 화면에 남음
             labelText = "일기장"; label.text = showCutLabel ? labelText : "";
             float sp = Mathf.Max(1f, Speed);

@@ -164,4 +164,4 @@ S1-3	gen	Art/Video/A_1211/gen/S1-3_sd25_v1.mp4	0	72	카메라 거의 멈춤 (생
 T-1	gen	Art/Video/A_1211/gen/T-1_dm25draft_v1_24.mp4	0	84	12/14 새로 뽑음: 앉은 채 고개만 돌려 탄 고기를 봄, 옆 가족 기둥 뺀 렌더(camp_nofam_1214), 드리미나 m2v 4초 104
 T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
 T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
-T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
+T-3	gen	Art/Video/A_1211/gen/T-3_dm25draft_v2_24c.mp4	0	168	

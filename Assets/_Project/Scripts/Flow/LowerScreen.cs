@@ -356,6 +356,8 @@ namespace ADHD.Flow
         void UpdateCall()
         {
             float rate = crossFrames > 0 ? Time.deltaTime * Mathf.Max(0.05f, Speed) * 24f / crossFrames : 1f;   // 컷 이음새와 같은 빠르기로 나타나고 사라짐
+            // 12/15: 폰 컷 다음에 폰 없는 컷이 화면에 나오면 바로 끔. 천천히 사라지는 동안 새 컷에는 폰 자리 표가 없어 화면 가운데 기본 자리에 폰 화면이 떴음
+            if (!callOn && shownCut != null && !IsCallCut(shownCut)) callGroup.alpha = 0f;
             callGroup.alpha = Mathf.MoveTowards(callGroup.alpha, callOn ? 1f : 0f, rate);
             if (callGroup.alpha <= 0f) { if (phCam != null) phCam.enabled = false; if (phLoop != null && phLoop.isPlaying) phLoop.Stop(); return; }
             callRoot.localScale = imgStart.rectTransform.localScale;
@@ -487,6 +489,7 @@ namespace ADHD.Flow
             UpdateDiaryZoom();
             UpdateLook();
             UpdateEdge();
+            UpdateSound();
             var kb = Keyboard.current;
             if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
             if (nextCutKey && kb != null && (kb.bKey.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame)) { StopRequested = true; backPending = true; }
@@ -655,7 +658,7 @@ namespace ADHD.Flow
             float dur = (info.sec > 0 ? info.sec : defaultCutSeconds) / Mathf.Max(0.05f, Speed);
             if (loopShown)      // 시험 영상이 도는 동안: 그림은 바꾸지 않고 컷 길이만큼만 기다림 (흐름은 그대로 진행)
             {
-                SetLabel(cutId, info.title != "" ? info.title : info.note);
+                SetLabel(cutId, info.title != "" ? info.title : info.note); SoundCutStart(cutId);
                 LinkBegin(cutId);
                 SkipRequested = StopRequested = false;
                 for (float t = 0; t < dur && !SkipRequested && !StopRequested && loopShown; t += Time.deltaTime) { linkPhoto01 = t / dur; yield return null; }
@@ -681,7 +684,7 @@ namespace ADHD.Flow
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
             SetCall(IsCallCut(cutId));
             ReleaseScreen();
-            SetLabel(cutId, info.title != "" ? info.title : info.note);
+            SetLabel(cutId, info.title != "" ? info.title : info.note); SoundCutStart(cutId);
             LinkBegin(cutId);
             SkipRequested = StopRequested = false;
             bool stoppedPhoto = false;
@@ -758,7 +761,7 @@ namespace ADHD.Flow
             ReleaseScreen();
             videoCut = cutId;
             SetPhotoMark(false);
-            SetLabel(cutId, "영상 · " + (info.title != "" ? info.title : info.note));
+            SetLabel(cutId, "영상 · " + (info.title != "" ? info.title : info.note)); SoundCutStart(cutId);
             LinkBegin(cutId);
             SkipRequested = StopRequested = false;
             bool skipped = false, stoppedVideo = false;
@@ -849,6 +852,7 @@ namespace ADHD.Flow
             SetPhotoMark(false);
             diary.alpha = 0;
             HideDiaryInk();
+            SoundStop();
             shownCut = null;
             if (memoryCue) memoryCue.enabled = false;
             ClearSubtitle(); callOn = false; callGroup.alpha = 0;
@@ -862,6 +866,10 @@ namespace ADHD.Flow
             labelText = ""; label.text = "";
         }
 
-        void SetLabel(string id, string note) { shownCut = id; labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : ""; }
+        void SetLabel(string id, string note)
+        {
+            shownCut = id; labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : "";
+            if (!callOn && callGroup != null && !IsCallCut(id)) callGroup.alpha = 0f;     // 12/15: 폰 없는 컷이 뜨는 그 프레임부터 폰 화면 끔 (한 프레임 남던 것)
+        }
     }
 }
