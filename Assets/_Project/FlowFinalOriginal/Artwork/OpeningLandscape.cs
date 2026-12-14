@@ -32,6 +32,7 @@ internal sealed class OpeningLandscape : IDisposable
         material=new Material(Resources.Load<Shader>("OpeningLandscape")) { hideFlags=HideFlags.DontSave };
         material.SetFloat("_RadialArbor",liveArbor ? 1 : 0);
         material.SetFloat("_UpperMind", liveArbor && lettering != null ? 1 : 0);
+        material.SetFloat("_FlowArbor", liveArbor && lettering != null ? 1 : 0);
         if(liveArbor) radialFront=new float[RadialCount];
         mesh=Build();face=lettering;
         SurfaceGrains.Sort((a,b)=>a.x.CompareTo(b.x));
@@ -119,6 +120,8 @@ internal sealed class OpeningLandscape : IDisposable
     Vector2 heading = new(.32f,.18f);
 
     const int RadialCount=24;
+    const float FrontSpeed=.86f;
+    const float MaxGrowthStep=1f/15f;
     readonly float[] radialFront;
 
     static float Bearing(int sector) =>
@@ -128,7 +131,9 @@ internal sealed class OpeningLandscape : IDisposable
     // open another part of the crown without transporting any deposited fibre.
     void GrowRadially(float time,Vector2 pointer,bool inside,float aspect)
     {
-        float dt=Mathf.Max(0,time-Mathf.Max(0,lastDraw));
+        // A camera reopen or a late frame must not deposit a whole limb at once.
+        // Keep the survey and the camera move on the original presentation clock.
+        float dt=Mathf.Clamp(time-Mathf.Max(0,lastDraw),0,MaxGrowthStep)*FrontSpeed;
         Vector2 aim=Vector2.Scale(pointer-new Vector2(.5f,.5f),new Vector2(aspect,1));
         float weight=inside ? Ease(.035f,.17f,aim.magnitude) : 0;
         aim.Normalize();
@@ -304,7 +309,9 @@ internal sealed class OpeningLandscape : IDisposable
         float aspect=plateAspect>0 ? plateAspect : Mathf.Max(.25f,camera.pixelRect.width/Mathf.Max(1,camera.pixelRect.height));
         bool resized=PreparePlate(camera,aspect);
         int height=plate.height;
-        if(!resized && elapsed>=lastDraw && elapsed-lastDraw<1f/45f) return;
+        // A 45 Hz interval skips every other frame on a 60 Hz output.
+        float step=liveArbor && elapsed<RevealTime ? 1f/90f : 1f/45f;
+        if(!resized && elapsed>=lastDraw && elapsed-lastDraw<step) return;
         float previousPace=response.x;
         if(liveArbor){
             ink.SetFloat("_RadialPixel",1f/height);
@@ -336,7 +343,13 @@ internal sealed class OpeningLandscape : IDisposable
         draw.ClearRenderTarget(true,true,Color.black);
         float previewReveal = familyPreview != null || carriedAge > 0 ? Ease(0,.65f,elapsed-previewStart) : 0;
         ink.SetFloat("_HabitatReveal",Mathf.Max(previewReveal,Ease(0,2.8f,release)));
-        if(release<2.8f) draw.DrawMesh(mesh,Matrix4x4.identity,material,0,0,ink);
+        if(release<2.8f && previewReveal<1f)
+        {
+            draw.DrawMesh(mesh,Matrix4x4.identity,material,0,0,ink);
+            // Fibre, fold and air cannot wake before 3.75+.68*.3-.42-.55 s.
+            if(liveArbor && (elapsed>=2.95f || release>=0))
+                draw.DrawMesh(mesh,Matrix4x4.identity,material,1,0,ink);
+        }
         if(!liveArbor && inside && release<0 && elapsed<6f) Sprout(eye,aspect,elapsed);
         if(release<2.8f) foreach(var shoot in shoots)
         {
@@ -379,12 +392,15 @@ internal sealed class OpeningLandscape : IDisposable
 
     Mesh Build()
     {
-        var vertices=new List<Vector3>();
-        var corners=new List<Vector2>();
-        var records=new List<Vector4>();
-        var samples=new List<Vector4>();
-        var tangents=new List<Vector3>();
-        var indices=new List<int>();
+        // One allocation per channel instead of recopying ~900k vertices at scene entry.
+        int capacity=liveArbor ? 230000 : 0;
+        var vertices=new List<Vector3>(4*capacity);
+        var corners=new List<Vector2>(4*capacity);
+        var records=new List<Vector4>(4*capacity);
+        var samples=new List<Vector4>(4*capacity);
+        var tangents=new List<Vector3>(4*capacity);
+        var indices=new List<int>(6*capacity);
+        if(liveArbor) SurfaceGrains.Capacity=capacity/14+1;
         var random=new System.Random(19471);
         float R()=>(float)random.NextDouble();
         float S()=>2*R()-1;
@@ -417,11 +433,27 @@ internal sealed class OpeningLandscape : IDisposable
             }
         }
 
-        Grain(Vector3.zero,Vector3.up,Layer.Kernel,0,1,3.2f,1);
+        Grain(Vector3.zero,Vector3.up,Layer.Kernel,0,liveArbor ? .72f : 1,liveArbor ? 1.45f : 3.2f,1);
         for(int i=0;i<250;i++)
         {
-            var p=new Vector3(S(),S(),S())*.026f;
-            Grain(p,p.normalized,Layer.Kernel,.1f+2.1f*R(),.55f+.45f*R(),.8f+.7f*R(),i%3);
+            // Preserve the random sequence used by the rest of the landscape.
+            float u=R(),v=S(),w=S();
+            if(liveArbor)
+            {
+                // Root filaments curl outward into the 24 bearings. Vary the reach
+                // and taper the loose edge so there is no square or ring boundary.
+                float a=Bearing(i%RadialCount);
+                float r=(.003f+.048f*u)*(.78f+.21f*Mathf.Sin(5*a)+.12f*w);
+                a+=.6f*(1-u)*(1-u)+v*(.04f+.20f*(1-u));
+                var root=new Vector3(Mathf.Cos(a)*r,Mathf.Sin(a)*r,w*.016f);
+                Grain(root,root.normalized,Layer.Kernel,.05f+u*.74f+.28f*R(),
+                    (.18f+.40f*R())*(1-.67f*u),.51f+.46f*R(),i%3);
+            }
+            else
+            {
+                var p=new Vector3(2*u-1,v,w)*.026f;
+                Grain(p,p.normalized,Layer.Kernel,.1f+2.1f*R(),.55f+.45f*R(),.8f+.7f*R(),i%3);
+            }
         }
         // A tapering trunk and recursively forked tips share the live centreline.
         void Twig(float foot,float span,Vector2 offset,Vector2 slope,int order)
@@ -511,6 +543,7 @@ internal sealed class OpeningLandscape : IDisposable
             Strand(u=>new Vector3(side.x*.007f*Mathf.Sin(u*4),side.y*.007f*Mathf.Sin(u*4),GuidedDepth*u),
                 660,Layer.GrowingBranch,RootTime,GrowthTime,.002f,.80f,0);
         }
+        int arborIndices=indices.Count;
         // Each primary fibre leaves the same nucleus and rejoins the far cluster.
         for(int bundle=0;bundle<12;bundle++)
         {
@@ -593,7 +626,9 @@ internal sealed class OpeningLandscape : IDisposable
                 Collateral(Spine(z),axis,side,3,12.4f+i*.245f);
             }
         }
-        int landscapeIndices=indices.Count;
+        // Submesh 1 holds the delayed volume for the live intro, or the cursor
+        // shoot in the separate non-radial version.
+        int landscapeIndices=liveArbor ? arborIndices : indices.Count;
         // An instanced shoot has a firm midrib, staggered hairline forks and loose periferal grains.
         // x runs root to tip; the axis and width are supplied by each recorded cursor hit.
         Vector3 Rib(float u)=>new(u,.026f*Mathf.Sin(6.283f*u)*Mathf.Sin(12.566f*u),0);

@@ -43,6 +43,16 @@ internal sealed class MarketLettering : IDisposable
     }
     // Keyed by the original stroke sample, also used when building a branch transfer mesh.
     internal readonly Dictionary<Vector2,(Vector4 landing, Vector4 ports)> Routes = new();
+#if UNITY_EDITOR
+    // The integrated rehearsal already has a market. Its opening needs glyphs
+    // only, not a second copy of the film, opening masks and event atlases.
+    internal MarketLettering()
+    {
+        font = GetFont();
+        Main = Ambient = System.Array.Empty<string>();
+        Tails = System.Array.Empty<string[]>();
+    }
+#endif
     public MarketLettering(MarketThoughtChat chat)
     {
         string A(int i) => chat != null ? chat.Answer(i) : new[]{"치약","파워레인저","푸앙이","별 보기"}[i];

@@ -21,6 +21,9 @@ Shader "Hidden/FlowFinal/DustLight"
                 float2 p = (i.uv-.5)*float2(k,1);
                 half3 col = tex2D(_MainTex,saturate(p+.5)).rgb
                     *(1-smoothstep(.465,.5,abs(p.x)))*(1-smoothstep(.46,.50,abs(p.y)));
+                // On the wider wall the plate has two transparent wings. Skip
+                // the angular lighting there, after the derivative-based lookup.
+                UNITY_BRANCH if (abs(p.x)>=.5 || abs(p.y)>=.5) return half4(0,0,0,1);
                 float2 d = (p-float2(.003,-.009))*float2(1.775,1);
                 float u = length(d);
                 float a = atan2(d.y+.00001,d.x);
@@ -159,25 +162,29 @@ Shader "Hidden/FlowFinal/DustLight"
             float4 _Wall;
             float4 WallGround(v2f_img input) : SV_Target
             {
-                float2 uv=input.pos.xy/_Wall.xy;
+                float2 pixel=input.pos.xy;
                 #if !UNITY_UV_STARTS_AT_TOP
-                    uv.y=1-uv.y;
+                    pixel.y=_Wall.y-pixel.y;
                 #endif
-                // One continuous ground. Feather only *inside* the movie, keeping its
-                // UVs and the two clear wings independent of the picture content.
-                float inset=(.5-_Wall.z-abs(uv.x-.5))*_Wall.x;
-                if (inset>_Wall.y*.09) discard;
-                float2 p=(uv-.5)*float2(_Wall.x/_Wall.y,1);
-                float extent=.061+.008*sin(15*p.y+4*p.x)+.003*cos(36*p.y-12*p.x);
-                float film=smoothstep(0,extent,inset/_Wall.y);
-                float top=smoothstep(.38,.5,uv.y);
-                float turn=abs(p.x+.027*sin(8*p.y+1.4)+.018*cos(13*p.y))-.445;
-                float cloud=exp2(-85*turn*turn)*(.65+.20*cos(23*turn-7*p.y)+.15*sin(53*turn+5*p.y));
-                float wash=cloud*(1-smoothstep(.27,.53,abs(p.y)))*smoothstep(.36,.46,abs(p.x));
-                float3 ink=wash*float3(.047,.032,.025);
-                // Fade the upper corners into the same quiet ground above the wings.
-                float cover=uv.y>=.5 ? 1-film : top*(1-smoothstep(-.07,.05,inset/_Wall.y));
-                return float4(ink,cover);
+                float y=pixel.y/_Wall.y;
+                float wing=_Wall.z*_Wall.x;
+                float inset=min(pixel.x,_Wall.x-pixel.x)-wing;
+                // Keep the lower film untouched while retaining the wall in both margins.
+                if (y >= .5 && inset >= 0) return float4(0,0,0,0);
+                float rim=1-smoothstep(0,.16,abs(y-.5))+smoothstep(.84,1,y);
+                float t=saturate(inset/max(1,_Wall.w*(.75+.25*rim)));
+                float edge=1-t*t*t*(t*(6*t-15)+10);
+                float cover=edge*smoothstep(.452,.5,y);
+
+                // Broad staggered pools of warm light in one wall coordinate
+                // system. Static sub-code-value noise softens dark projector bands.
+                float side=sign(pixel.x-.5*_Wall.x);
+                float v=y-.5-.08*side;
+                float u=inset/max(1,wing)+.36+.34*side*v-.72*v*v;
+                float air=saturate(1-1.15*u*u-2.95*v*v);
+                float grain=frac(52.982*frac(dot(pixel,float2(.06711056,.00583715))))-.5;
+                float3 ink=float3(.030,.020,.015)+grain*(1.0/255.0);
+                return float4(ink*(air*air*edge),cover);
             }
             ENDHLSL
         }

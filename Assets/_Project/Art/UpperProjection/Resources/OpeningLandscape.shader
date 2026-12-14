@@ -11,7 +11,7 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
         #include "UnityCG.cginc"
 
         float4 _Passage, _Voices, _Eye;
-        float _UpperMind;
+        float _UpperMind, _FlowArbor;
         float4 _MindResponse; // pace, spread, number of completed answers, continuous pulse clock
         float3 _TravelEye, _TravelRight, _TravelUp, _TravelForward;
         float4 _RootTrail[25], _Growth, _ShootRoot;
@@ -137,6 +137,14 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
             if(layer>=1 && layer<=3) age=t-(3.75+.68*birth)+nearby*attention*.42;
             if(layer>=4) age=t-birth;
             if(radialLimb) age=(_RadialFront[clamp(route,0,23)]-birth)*3.2;
+            // Unborn grains are invisible until wake starts. Once released they
+            // can join the waterfall regardless of age, so keep that path intact.
+            [branch] if(_FlowArbor>.5 && release<0 && layer!=4 && age<=(radialLimb ? -.035 : -.55))
+            {
+                Ink hidden=(Ink)0;
+                hidden.pos=float4(2,2,0,1);
+                return hidden;
+            }
             float settle=smoothstep(-.2,.85,age);
             float wake=smoothstep(-.55,.28,age);
             if(layer==6 || radialLimb) { wake=smoothstep(-.035,.085,age); settle=smoothstep(-.05,.16,age); }
@@ -202,6 +210,38 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
             if(layer==5) light*=1+.6*exp(-7*abs(age));
             if(layer==0) light*=1-smoothstep(1.3,3.2,release);
             if(layer==4) light=.90*smoothstep(0,.38,age)*(birth>14 ? 1 : 1-smoothstep(3.18,3.78,age));
+            float radius=clamp(.00131*g.grain.x*lens,.00066,.0055);
+            if(layer==4) radius=.043*g.travel.z;
+            if(layer==2) radius*=1+.38*smoothstep(10,15,t);
+            if(layer==5 || layer==6 || layer==1)
+                radius=clamp(.00126*g.grain.x*lens,.00043,.00275);
+            if(radialLimb){
+                float rootDistance=length(g.p.xy);
+                float taper=1+.31*(1-smoothstep(.08,.7,rootDistance));
+                radius=max(.72*_RadialPixel,clamp(.00195*g.grain.x*lens*taper,.00058,.0032));
+                light*=1.12;
+                if(_FlowArbor>.5)
+                {
+                    float stem=smoothstep(.002,.042,rootDistance);
+                    radius*=lerp(.52,1,stem);
+                    light*=lerp(.38,1,stem);
+                }
+            }
+            float softness=1-smoothstep(.18,.63,z);
+            // During the survey there is no flow into the lower plate yet.
+            [branch] if(release<0 && _FlowArbor>.5 && layer!=4)
+            {
+                uv=clamp(uv,-.4,1.4)+g.corner*radius/metric;
+                Ink early;
+                early.pos=float4(uv*2-1,0,1);
+                #if UNITY_UV_STARTS_AT_TOP
+                    early.pos.y=-early.pos.y;
+                #endif
+                early.corner=g.corner;
+                early.light=MindPigment(layer,route,grain)*saturate(light)*(1-_HabitatReveal);
+                early.softness=softness;
+                return early;
+            }
             // Only material approaching the far knot survives the dive; its grains carry the flow onward.
             float distanceToKnot=distance(g.p,float3(.19,.08,2.72));
             float carry=smoothstep(2.0+.28*grain,4.55+.38*grain,release);
@@ -239,17 +279,6 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
             float surfaceLight=(.18+.53*grain)*lerp(1,.46+.67*depth,spill);
             float cycleEdge=smoothstep(0,.06,drop)*(1-smoothstep(.95,1,drop));
             surfaceLight*=lerp(1,(.13+.87*cycleEdge)*(.89+.52*sin(splash*3.14159)),spill);
-            float radius=clamp(.00131*g.grain.x*lens,.00066,.0055);
-            if(layer==4) radius=.043*g.travel.z;
-            if(layer==2) radius*=1+.38*smoothstep(10,15,t);
-            if(layer==5 || layer==6 || layer==1)
-                radius=clamp(.00126*g.grain.x*lens,.00043,.00275);
-            if(radialLimb){
-                float taper=1+.31*(1-smoothstep(.08,.7,length(g.p.xy)));
-                radius=max(.72*_RadialPixel,clamp(.00195*g.grain.x*lens*taper,.00058,.0032));
-                light*=1.12;
-            }
-            float softness=(1-smoothstep(.18,.63,z));
             if(layer==4)
             {
                 light*=1-smoothstep(1.6,3.4,release);

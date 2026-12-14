@@ -60,6 +60,12 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int beatIndex = -1, arrivalRoute;
     private MindSpaceProfile arrivalProfile;
     private bool enterFromSorting;
+    // The integrated projection uses the same stagger and reading gate as MarketWordAge.
+    private bool MarketEntrance => enterFromSorting && !ShowChoiceWave;
+    private const float PuzzleHandoff = CampThoughtPuzzle.ArrivalBlend + 1f;
+    private const float BloomSeconds = 3.30f;
+    private static float BloomDelay(int phrase) => .20f + (phrase*5 % 14)*.42f;
+    private float BackdropAge(float now) => Mathf.Max(0,now-selectionStarted-(MarketEntrance ? PuzzleHandoff : 0));
     internal int NavigationMain => mainIndex;
     internal int NavigationTail => selectedTail;
     internal bool NavigationResultReady => phase == Phase.Result;
@@ -250,7 +256,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         else
         {
             // Restored words are immediately readable, with a fresh dwell and decision interval.
-            selectionStarted = now - DisperseSeconds;
+            selectionStarted = now - (MarketEntrance ? Mathf.Max(DisperseSeconds, .20f+13*.42f+BloomSeconds) : DisperseSeconds);
         }
         ChangePhase(previous.phase, now, remember:false);
         return true;
@@ -307,7 +313,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             case Phase.Arrival:
                 if (enterFromSorting)
                 {
-                    if (age >= CampThoughtPuzzle.ArrivalBlend + 1f) ChangePhase(Phase.Looking, now);
+                if (age >= PuzzleHandoff) ChangePhase(Phase.Looking, now);
                     break;
                 }
                 float release=age-SurveyFlightPath.VistaTime;
@@ -352,7 +358,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             float release = phase == Phase.Gathering ? Ease((now-phaseStarted)/PictureAt) :
                 phase == Phase.Forming || phase == Phase.Result ? 1 : 0;
-            float ink = phase == Phase.Arrival ? 0 : (1-release)*Ease((now-selectionStarted)/2f);
+            float ink = phase == Phase.Arrival ? 0 : (1-release)*Ease(BackdropAge(now)/2f);
             upperScene.SetFloat("_WeaveInk",ink);
             if (ink > .001f)
             {
@@ -405,11 +411,28 @@ internal sealed partial class CampChapter : MonoBehaviour
 
         if (waitForMovement)
         {
+#if UNITY_EDITOR
+            // Wait for a new observation after a passing thought, not an artificial eye movement.
+            if (FlowRehearsal.UsingEyes)
+            {
+                if(!FlowRehearsal.Current.FreshAfter(resumeCameraAfter))return;
+            }
+            else
+#endif
             if (!clicked && Vector2.SqrMagnitude(cursor - previousFocus) < .0016f)
                 return;
             waitForMovement = false;
         }
         int target = ThoughtAt(cursor);
+#if UNITY_EDITOR
+        if(FlowRehearsal.UsingEyes)
+        {
+            bool commit=FlowRehearsal.Current.ReadThought(target,preview,cursor,
+                now,ChoiceDwellSeconds,out focus,out focusAge);
+            if(commit && focus>=0)Commit(focus,now);
+            return;
+        }
+#endif
         if (preview.PauseForReading(focus,target,cursor,now,lastSeen,ref focusSince))
         {
             focusAge = Mathf.Max(0,now-focusSince);
@@ -447,8 +470,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         return new ThoughtFringe(dots,words,MainPosition(target),nearby,tailMaterial,gazeFlow,ChoiceDwellSeconds);
     }
 
+#if UNITY_EDITOR
+    private double resumeCameraAfter;
+#endif
     private void RequireNewFocus()
     {
+#if UNITY_EDITOR
+        resumeCameraAfter=Time.realtimeSinceStartupAsDouble;
+#endif
         previousFocus = cursor;
         waitForMovement = true;
     }
@@ -464,7 +493,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         float best = float.PositiveInfinity;
         for (int i = 0; i < CampThoughts.Main.Length; i++)
         {
-            if (i == mainIndex || ChoiceArrival(i) <= .55f || !MainBounds(i).Contains(pointer)) continue;
+            bool readable=MarketEntrance ? PlaybackTime-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
+            if (i == mainIndex || !readable || !MainBounds(i).Contains(pointer)) continue;
 #if UNITY_EDITOR
             if (FlowRehearsal.UsingEyes)
             {
@@ -636,7 +666,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             phase == Phase.Forming ? Ease((now - formationStarted - 2f) / 3.9f) :
             phase == Phase.Arrival ? .22f * (1 - Ease((age - 2) / 3.5f)) : 0;
         if (upperScene != null)
-            SetMaterial(upperScene,Mathf.Max(0,now-selectionStarted),power);
+            SetMaterial(upperScene,BackdropAge(now),power);
     }
 
     private void SetMaterial(Material material, float time, float power)
@@ -784,11 +814,11 @@ internal sealed partial class CampChapter : MonoBehaviour
             Vector2 place = AmbientPosition(i,now);
             float flicker = Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.71f+i*2.1f)),11);
             float backing = AmbientVisibility(place, .27f)*brightness;
-            float arrival = Ease((now-selectionStarted-i*.42f)/1.20f);
+            float arrival = MarketEntrance ? 1 : Ease((now-selectionStarted-i*.42f)/1.20f);
             Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival,phrase:CampThoughts.Main.Length+i);
         }
         Vector2 personal = new(.343f,.763f);
-        float visibility = AmbientVisibility(personal, .33f)*Ease((now-selectionStarted)/1.2f)*brightness;
+        float visibility = AmbientVisibility(personal, .33f)*(MarketEntrance ? 1 : Ease((now-selectionStarted)/1.2f))*brightness;
         Write(personalThought,personal,32,560,.92f * visibility,
             .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility,phrase:PhraseCount-1);
     }
@@ -813,7 +843,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         for (int i = 0; i < CampThoughts.MainPositions.Length; i++)
         {
-            float visible = ChoiceArrival(i);
+            float visible = MarketEntrance ? 1 : ChoiceArrival(i);
             float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
             float shade = 1;
             var shown=preview.Active;
@@ -838,7 +868,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             float age=PlaybackTime-phaseStarted-ignitionAt[phrase];
             if (age>=ThoughtFringe.SparkLife) return;
-            flight=new Vector4(paperScale,phrase,2,age);
+            if(age>=0) flight=new Vector4(paperScale,phrase,2,age);
+        }
+        // A late phrase may still be arriving when an early selection ignites.
+        if (flight.z==0 && MarketEntrance && phrase>=0)
+        {
+            float localAge=PlaybackTime-selectionStarted-BloomDelay(phrase);
+            if (localAge<=0) return;
+            if (localAge<BloomSeconds) flight=new Vector4(paperScale,phrase,3,localAge);
         }
         if (alpha <= .002f && motion <= .002f) return;
         CampDotType.Label art = dots.Get(words,size,maxWidth);
@@ -848,7 +885,13 @@ internal sealed partial class CampChapter : MonoBehaviour
         float buoyancy = phase==Phase.Arrival ? Ease((PlaybackTime-phaseStarted-1.15f)/.85f) :
             phase==Phase.Gathering ? 1-Ease(GatheringAge(PlaybackTime)) : 1;
         if (art.PaintFloating(new Rect(start,art.Size),settle,alpha,reading,transmitted,buoyancy,flight)) return;
-        if (flight.z>0) alpha*=1-Ease(flight.w/.62f);
+        if (flight.z==2) alpha*=1-Ease(flight.w/.62f);
+        if (flight.z==3)
+        {
+            // The texture fallback follows the same entrance clock as the grain mesh.
+            alpha*=Ease((flight.w-.7f)/1.5f);
+            motion=Mathf.Max(motion,1-Ease(flight.w/BloomSeconds));
+        }
         GUI.color = new Color(1,1,1,alpha);
         if ((motion > .04f || reading > 0 || transmitted > .025f) && tailMaterial != null)
         {

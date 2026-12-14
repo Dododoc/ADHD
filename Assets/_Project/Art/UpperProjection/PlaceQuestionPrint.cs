@@ -39,7 +39,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
     readonly float[] gathered = new float[6];
     bool releasedPage;
 
-    public PlaceQuestionPrint(MarketLettering face)
+    public PlaceQuestionPrint(MarketLettering face, bool rehearsal = false)
     {
         this.face = face;
         var alphabet = new StringBuilder();
@@ -54,6 +54,15 @@ internal sealed class PlaceQuestionPrint : IDisposable
             alphabet.Append(page.Prompt);
             foreach (string option in page.Options) alphabet.Append(option);
         }
+#if UNITY_EDITOR
+        // The exhibition and comparison scenes have different follow-up text.
+        if (rehearsal)
+            foreach (var page in FlowFinalOriginal.MindSpaceSurvey.Questions)
+            {
+                alphabet.Append(page.Prompt);
+                foreach (string option in page.Options) alphabet.Append(option);
+            }
+#endif
         this.alphabet = alphabet.ToString();
     }
 
@@ -152,8 +161,31 @@ internal sealed class PlaceQuestionPrint : IDisposable
         }
     }
 
+#if UNITY_EDITOR
+    internal void DrawRehearsal(Camera camera, MindSpaceSurvey.Question page, int stage,
+        int hover, float dwell, float release)
+    {
+        if (!camera || page == null || Event.current.type != EventType.Repaint) return;
+        branchType ??= new CampDotType(face, alphabet, surveyInk: true);
+        if (current != page)
+        {
+            current = page;
+            changedAt = Time.unscaledTime;
+            Array.Clear(gathered,0,gathered.Length);
+        }
+        Rect view = camera.pixelRect;
+        view.y = Screen.height - view.yMax;
+        Color saved = GUI.color;
+        float fade = Mathf.SmoothStep(0,1,(Time.unscaledTime-changedAt)/EnterSeconds);
+        // Use exactly the same bounded two-axis regions as Stream.Feed. The
+        // decision is made there, so the page never requests a second action.
+        try { DrawBranchQuestion(view,page,stage,hover,dwell,true,fade,true,release,true); }
+        finally { GUI.color = saved; }
+    }
+#endif
+
     void DrawBranchQuestion(Rect view, MindSpaceSurvey.Question page, int stage, int hover,
-        float dwell, bool gaze, float fade, bool reviewed, float release)
+        float dwell, bool gaze, float fade, bool reviewed, float release, bool rehearsal=false)
     {
         float rest = 1f - Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.08f,.79f,release));
         GUI.color = new Color(0, 0, 0, stage == 1 || stage == 2 ? .28f : .54f);
@@ -190,7 +222,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
         hint.normal.textColor = new Color(.81f, .79f, .74f, .88f * rest * fade);
         GUI.color = Color.white;
         GUI.Label(new Rect(view.x + view.width * .08f, view.y + view.height * .81f,
-            view.width * .84f, view.height * .10f), reviewed ? MindSpaceSurvey.ReviewInstruction(gaze) :
+            view.width * .84f, view.height * .10f), reviewed && !rehearsal ? MindSpaceSurvey.ReviewInstruction(gaze) :
             MindSpaceSurvey.Instruction(gaze, stage == 1 || stage == 2), hint);
     }
 

@@ -86,6 +86,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         int previous;
         public bool Ready { get; private set; }
         public int Applied { get; private set; }
+        internal float Support { get; private set; }
         public void Add(float[] r,float[] face)
         {
             if (!Complete(r,face)) return;
@@ -118,9 +119,11 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             previous=0;
             recent.Clear();
             Applied=0;
+            Support=0;
         }
         public float Offset(int id,double t,bool usable,float[] r,float[] face)
         {
+            Support=0;
             if (!Ready || !usable || !double.IsFinite(t) || !Complete(r,face))
             {
                 recent.Clear();
@@ -140,12 +143,61 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             foreach (var v in recent) { xs.Add(v.rotation); ys.Add(v.height); }
             float a=(Mid(xs)-rotation)/rotationScale, b=(Mid(ys)-height)/heightScale;
             Applied++;
+            Support=1f/(1+a*a+b*b);
             return bias/(1+a*a+b*b);
         }
     }
 
-    // Identical independent targets on both sides of the handoff. Only the editor
-    // logger sees the numerical samples. Nothing here can fit or select an answer.
+    // The rehearsal uses three lights once. The diagnostic comparison keeps its original discs.
+    static Texture2D currentLight, stardust;
+    public static void ReleaseLights()
+    {
+        if (currentLight) DestroyImmediate(currentLight);
+        if (stardust) DestroyImmediate(stardust);
+        currentLight=stardust=null;
+    }
+    internal static Texture2D LightTexture(bool ribbon)
+    {
+        int w=ribbon?1280:256,h=256;
+        var ink=new Color32[w*h];
+        var random=new System.Random(ribbon?721:834);
+        float Rand()=>(float)random.NextDouble();
+        void Dot(float x,float y,float radius,float alpha)
+        {
+            int l=Mathf.Max(0,Mathf.FloorToInt(x-radius)), r=Mathf.Min(w-1,Mathf.CeilToInt(x+radius));
+            int b=Mathf.Max(0,Mathf.FloorToInt(y-radius)), t=Mathf.Min(h-1,Mathf.CeilToInt(y+radius));
+            for(int j=b;j<=t;j++)for(int i=l;i<=r;i++)
+            {
+                float a=Mathf.Max(0,1-((i-x)*(i-x)+(j-y)*(j-y))/(radius*radius));
+                int k=j*w+i;
+                ink[k]=new Color32(255,211,162,(byte)Mathf.Min(255,ink[k].a+255*alpha*a*a));
+            }
+        }
+        if(!ribbon)Dot(128,128,94,.084f);
+        for(int i=0;i<(ribbon?8800:560);i++)
+        {
+            float u=Rand(), v=Rand()+Rand()+Rand()-1.5f;
+            if(ribbon)
+            {
+                float lane=i%3-1;
+                float y=128+Mathf.Sin(6.283f*u+lane*.3f)*(31+lane*14)+
+                    Mathf.Sin(14*u+lane*.5f)*14 + v*(6+23*Mathf.Abs(Mathf.Sin(9*u)));
+                Dot(u*w,y,.85f+Rand(),(.10f+.37f*Rand())*Mathf.Sin(Mathf.PI*u));
+            }
+            else
+            {
+                float angle=u*5.6f+(i%3)*2.094f;
+                float radius=18+u*79+v*12;
+                Dot(128+Mathf.Cos(angle)*radius,128+Mathf.Sin(angle)*radius,
+                    1.1f+Rand()*1.5f,(1-u)*.72f+.12f);
+            }
+        }
+        var tex=new Texture2D(w,h,TextureFormat.RGBA32,true) {hideFlags=HideFlags.HideAndDontSave,
+            filterMode=FilterMode.Trilinear,wrapMode=TextureWrapMode.Clamp};
+        tex.SetPixels32(ink);
+        tex.Apply(true,true);
+        return tex;
+    }
     internal sealed class TransitionCheck
     {
         const double Intro = 1.15, Dwell = 1.8, Drain = .30;
@@ -156,15 +208,35 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         readonly double[] starts={-1,-1,-1};
         readonly List<float>[] residuals={new(),new(),new()};
         internal readonly PoseBias pose = new();
+        readonly List<Vector2>[] errors={new(),new(),new()};
+        bool aborted;
+        // Additional references require complete, stable measurements of all three known points.
+        internal float? CheckedBias()
+        {
+            var bias=BiasY();
+            if(aborted || !bias.HasValue || Mathf.Abs(bias.Value)>.085f)return null;
+            for(int i=0;i<3;i++)
+            {
+                if(errors[i].Count!=residuals[i].Count ||
+                   Mathf.Abs(Mid(residuals[i])-bias.Value)>.055f)return null;
+                int steady=0;
+                // Both coordinates must be supported by the same observations.
+                foreach(var e in errors[i])
+                    if(Mathf.Abs(e.x)<=.093f && Mathf.Abs(e.y-bias.Value)<=.055f)steady++;
+                if(steady*2<=errors[i].Count)return null;
+            }
+            return bias;
+        }
         readonly double[] first={-1,-1,-1}, last={-1,-1,-1};
         internal void ReadProbe(UniGazeReply r)
         {
-            if(!r.valid || !r.calibrated || !r.probeAvailable || r.measuredFaces!=1 ||
+            if(!r.valid || !r.calibrated || !r.probeAvailable || !r.HasViewer ||
                !(r.ageAtRead>=0 && r.ageAtRead<=.25) || !float.IsFinite(r.probeY))return;
             for(int i=0;i<3;i++) if(starts[i]>=0 && r.sampleTime>=starts[i]+.45 && r.sampleTime<starts[i]+Dwell)
             {
                 if(first[i]<0)first[i]=r.sampleTime;
                 last[i]=r.sampleTime;
+                if(float.IsFinite(r.probeX))errors[i].Add(new Vector2(.5f+r.probeX-X[i],.5f-r.probeY-Y));
                 pose.Add(r.probeRotation,r.probeFace);
                 residuals[i].Add(.5f-r.probeY-Y);
             }
@@ -199,9 +271,14 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
             { Debug.LogWarning("[Transition] " + e.Message); }
         }
-        public TransitionCheck(bool before, double now)
+        public TransitionCheck(bool before, double now,bool refresh=false)
         {
-            phase = before ? "pre" : "post";
+            if (FlowFinalOriginal.FlowRehearsal.Enabled)
+            {
+                if(!currentLight)currentLight=LightTexture(false);
+                if(!stardust)stardust=LightTexture(true);
+            }
+            phase = refresh ? "refresh" : before ? "pre" : "post";
             created = now;
             Log($"TR_START {phase} {now:F6} {width} {height} full-bottom");
         }
@@ -212,10 +289,55 @@ public sealed class FlowSurveyValidation : MonoBehaviour
                 now-created > 11 ? "timeout" : null;
             if (reason != null)
             {
+                aborted=true;
                 Log($"TR_ABORT {phase} {now:F6} {reason}");
                 return true;
             }
             return ended >= 0 && now-ended >= Drain;
+        }
+        internal static float LightX(int slot,float age)
+        {
+            // Finish travel before ReadProbe opens at 0.45s.
+            if(age>=.36f)return X[slot];
+            return Mathf.SmoothStep(slot==0?.50f:X[slot-1],X[slot],age/.36f);
+        }
+        void DrawLights(double now,float cy,float unit)
+        {
+            float age=(float)(now-intro);
+            float opacity=ended<0?1:1-Mathf.SmoothStep(0,1,(float)(now-ended)/.29f);
+            for(int i=0;i<2;i++)
+            {
+                float y=cy+unit*(.04f*Mathf.Sin(age*.63f+i*2.2f));
+                GUI.color=new Color(1,.88f,.79f,opacity*(i==0?.28f:.13f)*Mathf.SmoothStep(0,1,age/.6f));
+                GUI.DrawTexture(new Rect(0,y-unit*.23f,width,unit*.46f),stardust);
+            }
+            GUI.color=Color.white;
+            if(index<0)return;
+            int slot=Mathf.Min(2,index);
+            float elapsed=(float)(now-shown);
+            var center=new Vector2(width*LightX(slot,elapsed),cy);
+            var matrix=GUI.matrix;
+            try
+            {
+                for(int i=0;i<2;i++)
+                {
+                    float size=unit*(.17f+i*.07f+.23f*(1-Mathf.SmoothStep(0,1,elapsed/.4f))+
+                        .012f*Mathf.Sin(age*2.6f+i));
+                    GUI.matrix=matrix;
+                    GUIUtility.RotateAroundPivot(age*(i==0?24:-18)+i*110,center);
+                    GUI.color=new Color(1,1,1,opacity*(i==0?.88f:.48f));
+                    GUI.DrawTexture(new Rect(center.x-size*.5f,center.y-size*.5f,size,size),currentLight);
+                }
+            }
+            finally {GUI.matrix=matrix;GUI.color=Color.white;}
+            void Light(float r,float a)
+            {
+                GUI.DrawTexture(new Rect(center.x-r,cy-r,2*r,2*r),Texture2D.whiteTexture,
+                    ScaleMode.StretchToFill,true,0,new Color(1,.94f,.82f,a*opacity),0f,r);
+            }
+            Light(unit*.027f,.07f);
+            Light(unit*.015f,.19f);
+            Light(unit*.008f,1);
         }
         public void Draw(double now)
         {
@@ -231,30 +353,36 @@ public sealed class FlowSurveyValidation : MonoBehaviour
                 GUI.color = Color.white;
                 float unit = Mathf.Min(width,height*.5f);
                 float cy = height*(1-Y);
+                bool artwork=FlowFinalOriginal.FlowRehearsal.Enabled && currentLight && stardust;
                 if (now-intro < Intro)
                 {
+                    if(artwork)DrawLights(now,cy,unit);
                     label ??= new GUIStyle(GUI.skin.label) {
                         alignment = TextAnchor.MiddleCenter, font = MarketLettering.GetFont(),
                         fontSize = Mathf.Max(13,Mathf.RoundToInt(unit*.034f))
                     };
                     label.normal.textColor = new Color(1,.94f,.81f);
-                    string title = phase == "pre" ? "전환 전" : "전환 후";
+                    string title = phase=="refresh"?"자세 보정":phase == "pre" ? "전환 전" : "전환 후";
+                    if(artwork)GUI.color=new Color(1,1,1,Mathf.SmoothStep(0,1,(float)(now-intro)/.16f)*
+                        Mathf.SmoothStep(0,1,(float)(Intro-(now-intro))/.20f));
                     GUI.Label(new Rect(0,cy-unit*.07f,width,unit*.14f),
-                        title + "   ·   빛 세 곳을 차례로 바라보세요",label);
+                        artwork?"빛을 따라 시선을 옮겨 주세요":title + "   ·   빛 세 곳을 차례로 바라보세요",label);
                     return;
                 }
-                if (ended >= 0) return;
+                if (ended >= 0) { if(artwork)DrawLights(now,cy,unit);return; }
                 if (index < 0 || now-shown >= Dwell)
                 {
                     if (++index == X.Length)
                     {
                         ended = now;
+                        if(artwork)DrawLights(now,cy,unit);
                         Log($"TR_END {phase} {now:F6}");
                         return;
                     }
                     shown = starts[index] = now;
                     Log($"TR_POINT {phase} {index+1} {shown:F6} {X[index]:F4} {Y:F4}");
                 }
+                if(artwork){ DrawLights(now,cy,unit);return; }
                 float cx = width*X[index];
                 void Disc(float radius,float alpha)
                 {

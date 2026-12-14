@@ -211,7 +211,7 @@ internal sealed class ThoughtFringe
             .61f*Mathf.Cos(.79f*t+1.17f*a) + .30f*Mathf.Sin(.39f*t-a) + .09f*Mathf.Cos(1.48f*t+a));
     }
 
-    // In both chapters the preview is visual only. It never submits a choice.
+    // Both chapters share the positions used for drawing and reading a preview.
     internal sealed class Preview
     {
         internal int Word { get; private set; } = -1;
@@ -220,6 +220,26 @@ internal sealed class ThoughtFringe
         private ThoughtFringe fading;
         private float stopped, ageAtStop;
         private float pausedAt = -1, lastTail = -1;
+
+#if UNITY_EDITOR
+        internal const int NearTail = -2;
+        // The padded hover region can hold the layout open, never earn dwell.
+        internal int GazeRow(Vector2 pointer, float now)
+        {
+            if (Active == null || Word < 0) return -1;
+            float age = now - Since;
+            int hover = Active.Track(pointer, age, Time.unscaledDeltaTime);
+            if (hover < 0) return -1;
+            int row = -1;
+            for (int i=0; i<Active.Count; i++)
+            {
+                if (!Active.BoundsAt(i).Contains(pointer)) continue;
+                if (row >= 0 || Active.Arrival(i,age) < 1) return NearTail;
+                row = i;
+            }
+            return row < 0 ? NearTail : row;
+        }
+#endif
 
         // A glance from a sentence to its satellites suspends only the parent clock.
         // The preview's own timeline keeps running so later lines can still arrive.

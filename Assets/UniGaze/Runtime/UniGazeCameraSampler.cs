@@ -13,6 +13,53 @@ public sealed class UniGazeCameraSampler : IDisposable
     public bool TryCapture(WebCamTexture camera, out byte[] jpeg, bool preserveShadowDetail = false)
     {
         jpeg = null;
+        if (!TryPixels(camera, out var source, out int outputWidth, out int outputHeight)) return false;
+        if (image == null || image.width != outputWidth || image.height != outputHeight)
+        {
+            if (image != null) UnityEngine.Object.Destroy(image);
+            image = new Texture2D(outputWidth, outputHeight, TextureFormat.RGBA32, false);
+        }
+        image.SetPixels32(source);
+        jpeg = image.EncodeToJPG(Quality(source, outputWidth, outputHeight, preserveShadowDetail));
+        return jpeg != null && jpeg.Length > 0;
+    }
+
+    static int Quality(Color32[] source, int width, int height, bool preserve) =>
+        preserve && IsDim(source, width, height) ? 96 : 88;
+
+#if UNITY_EDITOR
+    // Borrowed until the client's only outstanding request completes. The task
+    // keeps the array alive even when the sampler is disposed during shutdown.
+    internal readonly struct Frame
+    {
+        readonly Color32[] rgba;
+        readonly int width, height, quality;
+        internal Frame(Color32[] source, int w, int h, bool preserve)
+        {
+            rgba = source;
+            width = w;
+            height = h;
+            quality = Quality(source, w, h, preserve);
+        }
+        internal bool Present => rgba != null;
+        internal byte[] Encode() => ImageConversion.EncodeArrayToJPG(rgba,
+            UnityEngine.Experimental.Rendering.GraphicsFormat.R8G8B8A8_UNorm,
+            (uint)width, (uint)height, (uint)width * 4u, quality);
+    }
+    internal bool TryBorrow(WebCamTexture camera, out Frame frame, bool preserve)
+    {
+        frame = default;
+        if (!TryPixels(camera, out var source, out int w, out int h)) return false;
+        frame = new Frame(source, w, h, preserve);
+        return true;
+    }
+#endif
+
+    // Texture access and orientation stay on the Unity thread for every mode.
+    bool TryPixels(WebCamTexture camera, out Color32[] source, out int outputWidth, out int outputHeight)
+    {
+        source = null;
+        outputWidth = outputHeight = 0;
         if (camera == null || !camera.isPlaying || !camera.didUpdateThisFrame ||
             camera.width <= 16 || camera.height <= 16) return false;
         if (camera == lastCamera && Time.frameCount == lastFrame) return false;
@@ -25,13 +72,8 @@ public sealed class UniGazeCameraSampler : IDisposable
         int uprightWidth = sideways ? height : width;
         int uprightHeight = sideways ? width : height;
         bool halfSize = LaptopMode && Math.Max(width, height) >= 960 && width % 2 == 0 && height % 2 == 0;
-        int outputWidth = halfSize ? uprightWidth / 2 : uprightWidth;
-        int outputHeight = halfSize ? uprightHeight / 2 : uprightHeight;
-        if (image == null || image.width != outputWidth || image.height != outputHeight)
-        {
-            if (image != null) UnityEngine.Object.Destroy(image);
-            image = new Texture2D(outputWidth, outputHeight, TextureFormat.RGBA32, false);
-        }
+        outputWidth = halfSize ? uprightWidth / 2 : uprightWidth;
+        outputHeight = halfSize ? uprightHeight / 2 : uprightHeight;
         // The capture and encoded image can change sizes independently.
         if (pixels == null || pixels.Length != width * height)
         {
@@ -40,7 +82,7 @@ public sealed class UniGazeCameraSampler : IDisposable
         }
 
         camera.GetPixels32(pixels);
-        var source = pixels;
+        source = pixels;
         if (rotation != 0 || camera.videoVerticallyMirrored)
         {
             OrientPixels(pixels, oriented, width, height, rotation, camera.videoVerticallyMirrored);
@@ -53,11 +95,7 @@ public sealed class UniGazeCameraSampler : IDisposable
             DownsampleByTwo(source, halfSizePixels, uprightWidth, uprightHeight);
             source = halfSizePixels;
         }
-        image.SetPixels32(source);
-        // Encode the CPU copy, with Unity's conventional bottom-left texture coordinates.
-        int quality = preserveShadowDetail && IsDim(source, outputWidth, outputHeight) ? 96 : 88;
-        jpeg = image.EncodeToJPG(quality);
-        return jpeg != null && jpeg.Length > 0;
+        return true;
     }
 
     // Sample the middle half, where a seated visitor is expected. This controls

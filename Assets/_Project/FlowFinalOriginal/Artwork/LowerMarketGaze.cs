@@ -12,6 +12,15 @@ public sealed partial class OriginalMediaArtFlow
     Vector2 lowerPoint;
     float lowerSampleAt;
     bool lowerSampleValid;
+    MarketWordGathering campFilmWords;
+    float campWordAge, campFade;
+
+    void CloseCampWords()
+    {
+        campFilmWords?.Dispose();
+        campFilmWords=null;
+        campWordAge=campFade=0;
+    }
 
     /// A tracker can submit lower-display samples independently of the upper-display pointer.
     /// Coordinates are in the lower video rectangle, with (0,0) at the bottom left.
@@ -32,6 +41,41 @@ public sealed partial class OriginalMediaArtFlow
     void LateUpdate()
     {
         if (CalibrationPaused || !art || !lower) return;
+        bool campMovie = gatherWordsAfterLandscape && (Phase=="camp/approach" || Phase=="camp/result");
+        if(campFilmWords!=null && !campMovie)
+        {
+            if(Phase=="ending" && campFade<1f)
+            {
+                campFade+=Time.deltaTime/.8f;
+                campWordAge+=Time.deltaTime;
+            }
+            else CloseCampWords();
+        }
+        bool arrival = gatherWordsAfterLandscape && Phase=="mart/result" &&
+            (lower.CurrentCut=="C0-1" || lower.CurrentCut=="C0-2");
+        if(campMovie || arrival)
+        {
+            // C0 is still in the mart/result coroutine. Never fall through to
+            // its landed thought, including in the gap before a new cut opens.
+            if(campMovie)campWordAge+=Time.deltaTime;
+            var film = arrival ? art.CampArrivalFilm : campFilmWords;
+            if(!playingCuts || lower.IsHolding || !TryReadLowerPointer(out var at,out var uv) ||
+                lower.CampCaptionCovers(at) || lower.IsOverMemoryCaption(at,liveMarketCaption.Text))
+            {
+                film?.CampTrail.BreakFixation();
+                return;
+            }
+            var item=MarketVideoLandmarks.CampHit(lower.CurrentCut,lower.CutTime01,uv,lower.IsVideo);
+            if(item.Kind!=MarketMemoryKind.CampItem)
+            {
+                film?.CampTrail.BreakFixation();
+                return;
+            }
+            if(campMovie && film==null)film=campFilmWords=art.StartCampReadings();
+            if(film!=null && film.CampTrail.Observe(item,Time.unscaledDeltaTime))
+                lower.ShowMemoryCue(item.Text,at);
+            return;
+        }
         bool afterChoice=Phase=="mart/approach" || Phase=="mart/result";
         bool recording = Phase=="opening" || (!gatherWordsAfterLandscape && Phase=="mart/choose");
         if (!afterChoice && !recording) return;
@@ -71,4 +115,18 @@ public sealed partial class OriginalMediaArtFlow
         return videoUv.x >= 0 && videoUv.x <= 1 && videoUv.y >= 0 && videoUv.y <= 1;
     }
 }
+}
+
+namespace ADHD.Flow
+{
+    public partial class LowerScreen
+    {
+        internal bool CampCaptionCovers(UnityEngine.Vector2 viewport)
+        {
+            if(!subtitle || subtitle.alpha<=.001f || !frame)return false;
+            var box=(UnityEngine.RectTransform)subtitle.transform;
+            var world=frame.TransformPoint(UnityEngine.Rect.NormalizedToPoint(frame.rect,viewport));
+            return box.rect.Contains(box.InverseTransformPoint(world));
+        }
+    }
 }

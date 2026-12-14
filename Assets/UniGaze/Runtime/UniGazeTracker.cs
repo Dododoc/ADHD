@@ -2,6 +2,35 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+// One in-place reconnect per interruption. A single late frame must not
+// trigger an endless reopen loop. Rearm after two seconds of flowing video.
+public sealed class GazeCaptureGuard
+{
+    bool recovering;
+    double first, previous, lastPoll=-1, missingSince=-1;
+    public void Reset() { recovering=false; first=previous=lastPoll=missingSince=-1; }
+    public void Observe(double now)
+    {
+        lastPoll=missingSince=-1;
+        if (!recovering) return;
+        if (previous<0 || now-previous>.5 || now<previous) first=now;
+        previous=now;
+        if (now-first>=2) Reset();
+    }
+    public bool TryReconnect(double now,double lastFrame)
+    {
+        if (recovering || now<=lastFrame) return false;
+        // A slow scene load may block Update itself. Give the camera a few
+        // live ticks to deliver a frame before cycling an otherwise healthy device.
+        if (lastPoll<0 || now<lastPoll || now-lastPoll>.5) missingSince=now;
+        lastPoll=now;
+        if (now-lastFrame<=2 || now-missingSince<.20) return false;
+        recovering=true;
+        first=previous=-1;
+        return true;
+    }
+}
+
 /// <summary>Owns one webcam and one UniGaze worker. Gaze coordinates use Unity viewport space.</summary>
 [DefaultExecutionOrder(-100)]
 public sealed class UniGazeTracker : MonoBehaviour
@@ -200,7 +229,12 @@ public sealed class UniGazeTracker : MonoBehaviour
     UniGazeUnityClient client;
     double modelStartedAt, pointStarted, lastFaceTime = -1, lastCameraUpdate;
     string cameraName;
-    bool modelReady, triedAlternateSize, retriedTrackingCapture;
+    bool modelReady, triedAlternateSize;
+    readonly GazeCaptureGuard captureGuard = new();
+#if UNITY_EDITOR
+    public bool FullVisit { get; set; }
+    public bool WaitingOnPoint => FullVisit && FriendTrial && Phase==Stage.Collecting && Now-pointStarted>=8;
+#endif
     int firstCaptureWidth;
     int captureWidth, captureHeight, captureRotation, viewportWidth, viewportHeight, trackingHeight;
     bool captureMirrored;
@@ -370,7 +404,8 @@ public sealed class UniGazeTracker : MonoBehaviour
         client = null;
         CloseCapture();
         cameraName = null;
-        modelReady = triedAlternateSize = retriedTrackingCapture = false;
+        modelReady = triedAlternateSize = false;
+        captureGuard.Reset();
         TimedCalibration = false;
         eyeSamples.Clear();
         acceptedFrameIds.Clear();
@@ -399,7 +434,7 @@ public sealed class UniGazeTracker : MonoBehaviour
 
     void Fail(string message)
     {
-        Debug.LogWarning("[UniGaze] " + message);
+        Debug.LogWarning($"[UniGaze] phase={Phase} accepted={PointIndex} samples={PointSampleCount} frameAge={Now-lastCameraUpdate:F2} {message}");
         StopCamera();
         Status = message;
         Phase = Stage.Error;
@@ -427,6 +462,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                 if (!HasCameraFrame && Phase == Stage.Tracking) Status = "9점 측정 완료";
                 HasCameraFrame = true;
                 lastCameraUpdate = Now;
+                captureGuard.Observe(lastCameraUpdate);
 #if UNITY_EDITOR
                 if (VisitorTrial && firstVisitorFrame < 0)
                 {
@@ -436,11 +472,10 @@ public sealed class UniGazeTracker : MonoBehaviour
 #endif
             }
             // A long scene activation can leave the webcam open but stop delivery.
-            // Reopen this same device once per visit, without reusing stale samples
+            // Reopen this same device once per interruption, without reusing stale samples
             // or resetting the worker's fitted map. Validate geometry on its first frame.
-            if (Phase == Stage.Tracking && HasCameraFrame && !retriedTrackingCapture && Now - lastCameraUpdate > 2)
+            if (Phase == Stage.Tracking && HasCameraFrame && captureGuard.TryReconnect(Now,lastCameraUpdate))
             {
-                retriedTrackingCapture = true;
                 InvalidateInput();
                 HasCameraFrame = false;
                 Debug.LogWarning("[UniGaze] 카메라 프레임 정지 감지 · 같은 장치로 한 번 다시 연결합니다.");
@@ -505,6 +540,14 @@ public sealed class UniGazeTracker : MonoBehaviour
             client.AmbientLandmarks = TimedCalibration && refineDimFaces;
             client.PreserveDarkFrameDetail = TimedCalibration && highQualityDarkFrames;
 #if UNITY_EDITOR
+            // Unlabelled observations keep the locked viewer through the
+            // flight. Stop early enough to leave the first real sample free.
+            if (FullVisit && FriendTrial && Phase==Stage.Collecting && Now<pointStarted+.85)
+            {
+                if (Now>=nextFlightCheck && Now<pointStarted+.64 && client.TryFrame(webcam,Epoch))
+                    nextFlightCheck=Now+.12;
+                return;
+            }
             if (meterFlights && Phase == Stage.Collecting && Now < pointStarted)
             {
                 // Unlabelled diagnostic only. Leave one inference budget free before landing.
@@ -546,7 +589,11 @@ public sealed class UniGazeTracker : MonoBehaviour
                     if (Now - pointStarted >= .65) client.TryFrame(webcam, Epoch);
                     break;
                 case Stage.Collecting:
-                    if (!UseNaturalEyeCalibration && Now - pointStarted >= 8) { Fail("해당 점에서 눈을 충분히 추적하지 못했습니다. 조명과 카메라 위치를 확인하고 다시 시작해 주세요."); return; }
+                    double limit=8;
+#if UNITY_EDITOR
+                    if (FullVisit && FriendTrial) limit=30;
+#endif
+                    if (!UseNaturalEyeCalibration && Now - pointStarted >= limit) { Fail("해당 점에서 눈을 충분히 추적하지 못했습니다. 조명과 카메라 위치를 확인하고 다시 시작해 주세요."); return; }
                     if (Now - pointStarted >= (TimedCalibration ? 0 : .85))
                         client.TryFrame(webcam, Epoch, PointIndex, CalibrationTarget - Vector2.one * .5f, UseNaturalEyeCalibration);
                     break;
@@ -597,6 +644,7 @@ public sealed class UniGazeTracker : MonoBehaviour
 
     void Handle(UniGazeReply reply)
     {
+        if (reply.op=="frame" && reply.cameraSession!=Epoch) return;
         if (!reply.ok)
         {
             if (Phase == Stage.FittingEyes)
@@ -653,8 +701,20 @@ public sealed class UniGazeTracker : MonoBehaviour
                 else { Phase = Stage.Tracking; Status = "9점 측정 완료"; }
                 break;
             case "frame":
-                if (reply.cameraSession != Epoch) return;
 #if UNITY_EDITOR
+                if (FullVisit && FriendTrial)
+                {
+                    if (!reply.seatTracking || !reply.HasViewer)
+                    {
+                        reply.valid=reply.hasHead=reply.probeAvailable=false;
+                        lastFaceTime=-1;
+                    }
+                    if (reply.visitorState!=VisitorState)
+                    {
+                        VisitorState=reply.visitorState;
+                        Debug.Log($"[FlowCalibrationTrial] seat={VisitorState} faces={reply.measuredFaces} selected={reply.visitorSelected}");
+                    }
+                }
                 if ((meterFlights || FriendTrial) && Phase == Stage.Collecting)
                 {
                     ComparisonCalibrationRead?.Invoke(reply);

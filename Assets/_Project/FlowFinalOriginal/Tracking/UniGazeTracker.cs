@@ -27,6 +27,8 @@ public sealed class UniGazeTracker : MonoBehaviour
     public int Epoch { get; private set; }
     public int PointIndex { get; private set; }
     public int PointSampleCount { get; private set; }
+    public bool WaitingOnPoint => Phase == Stage.Collecting && Now - pointStarted >= 8;
+    internal float PointHintAge => (float)(Now - pointStarted - 8);
     /// <summary>Accepted point index and normalized top-left position in the calibrated region.</summary>
     public event Action<int, Vector2> CalibrationPointAccepted;
     public bool HasCameraFrame { get; private set; }
@@ -56,8 +58,11 @@ public sealed class UniGazeTracker : MonoBehaviour
     };
     static double Now => Time.realtimeSinceStartupAsDouble;
     WebCamTexture webcam;
+    readonly global::GazeCaptureGuard guard = new();
     UniGazeUnityClient client;
     double started, pointStarted, lastFaceTime = -1, lastCameraUpdate;
+    double nextObservation;
+    string seatState;
     int captureWidth, captureHeight, captureRotation, viewportWidth, viewportHeight, trackingHeight;
     bool captureMirrored;
     Vector2? smoothedGaze, rawGaze;
@@ -139,6 +144,11 @@ public sealed class UniGazeTracker : MonoBehaviour
 
     public void StopCamera()
     {
+        if (webcam != null)
+            Debug.Log($"[FlowFinalGaze] camera-stop phase={Phase} accepted={PointIndex}/{PointCount}");
+        guard.Reset();
+        nextObservation=0;
+        seatState=null;
         HasCameraFrame = false;
         frameTimings?.Flush();
         frameTimings = null;
@@ -168,8 +178,9 @@ public sealed class UniGazeTracker : MonoBehaviour
         cursorFilter.Reset();
     }
 
-    void Fail(string message)
+    void Fail(string message, string reason = "worker")
     {
+        Debug.LogWarning($"[FlowFinalGaze] failure={reason} phase={Phase} accepted={PointIndex}/{PointCount} samples={PointSampleCount}");
         StopCamera();
         Status = message;
         Phase = Stage.Error;
@@ -183,29 +194,57 @@ public sealed class UniGazeTracker : MonoBehaviour
         try
         {
             if (!string.IsNullOrEmpty(client.Error)) { Fail(client.Error); return; }
-            if (webcam.didUpdateThisFrame && webcam.width > 16 && webcam.height > 16)
+            bool freshFrame = webcam.didUpdateThisFrame && webcam.width > 16 && webcam.height > 16;
+            if (freshFrame)
             {
                 HasCameraFrame = true;
                 lastCameraUpdate = Now;
+                guard.Observe(lastCameraUpdate);
             }
-            if (Now - lastCameraUpdate > 12) { Fail("카메라 영상이 중단됐습니다. 카메라 사용 앱을 닫고 다시 연결해 주세요."); return; }
+            if (Now - lastCameraUpdate >= 12) { Fail("카메라 영상이 중단됐습니다. 카메라 사용 앱을 닫고 다시 연결해 주세요.", "camera-timeout"); return; }
+            if (Phase == Stage.Tracking && HasCameraFrame && guard.TryReconnect(Now, lastCameraUpdate))
+            {
+                // Retain the calibrated worker. Do not reset the 12-second limit
+                // or allow a reply from the old texture to become a new fixation.
+                InvalidateInput();
+                HasCameraFrame = false;
+                string device = webcam.deviceName;
+                webcam.Stop();
+                Destroy(webcam);
+                webcam = new WebCamTexture(device, captureWidth, captureHeight, 30);
+                webcam.Play();
+                Debug.LogWarning("[FlowFinalGaze] camera-reconnect");
+                return;
+            }
+            if (Phase == Stage.Tracking && !HasCameraFrame) return;
+            if ((Phase == Stage.Collecting || Phase == Stage.Tracking || Phase == Stage.Fitting) &&
+                (Screen.width != viewportWidth || Screen.height != viewportHeight || TrackingHeightPixels != trackingHeight ||
+                 (freshFrame && (webcam.width != captureWidth || webcam.height != captureHeight ||
+                  webcam.videoRotationAngle != captureRotation || webcam.videoVerticallyMirrored != captureMirrored))))
+            {
+                Fail("화면 또는 카메라 방향이 바뀌었습니다. 새 크기에서 다시 보정해 주세요.", "geometry"); return;
+            }
+            if (Phase == Stage.Collecting && Now - pointStarted >= 30)
+            {
+                Fail("해당 점에서 눈을 충분히 추적하지 못했습니다. 조명과 카메라 위치를 확인하고 다시 시작해 주세요.", "point-timeout");
+                return;
+            }
             if (client.TryRead(out var response)) Handle(response);
             if (client == null) return;
-            if ((Phase == Stage.Collecting || Phase == Stage.Tracking || Phase == Stage.Fitting) &&
-                (Screen.width != viewportWidth || Screen.height != viewportHeight || TrackingHeightPixels != trackingHeight || webcam.width != captureWidth ||
-                 webcam.height != captureHeight || webcam.videoRotationAngle != captureRotation || webcam.videoVerticallyMirrored != captureMirrored))
-            {
-                Fail("화면 또는 카메라 방향이 바뀌었습니다. 새 크기에서 다시 보정해 주세요."); return;
-            }
             if (client.Busy) return;
             switch (Phase)
             {
                 case Stage.Resetting: client.TryReset(); break;
                 case Stage.Fitting: client.TryFit(); break;
                 case Stage.Collecting:
-                    if (Now - pointStarted >= 8) { Fail("해당 점에서 눈을 충분히 추적하지 못했습니다. 조명과 카메라 위치를 확인하고 다시 시작해 주세요."); return; }
-                    if (Now - pointStarted >= .85)
-                        client.TryFrame(webcam, Epoch, PointIndex, CalibrationTarget - Vector2.one * .5f);
+                    // Keep observing the same seat during flights, never use a moving target as a label.
+                    if (Now < pointStarted + .85)
+                    {
+                        if (Now >= nextObservation && Now < pointStarted + .64 && client.TryFrame(webcam, Epoch))
+                            nextObservation=Now+.12;
+                        break;
+                    }
+                    client.TryFrame(webcam, Epoch, PointIndex, CalibrationTarget - Vector2.one * .5f);
                     break;
                 case Stage.Preview:
                 case Stage.Tracking:
@@ -217,6 +256,7 @@ public sealed class UniGazeTracker : MonoBehaviour
 
     void Handle(UniGazeReply reply)
     {
+        if (reply.op == "frame" && reply.cameraSession != Epoch) return;
         if (!reply.ok) { Fail(reply.error); return; }
         switch (reply.op)
         {
@@ -231,11 +271,18 @@ public sealed class UniGazeTracker : MonoBehaviour
                 PointIndex = PointSampleCount = 0; pointStarted = Now; Phase = Stage.Collecting;
                 break;
             case "fit":
-                if (!reply.calibrated) { Fail("보정 모델을 만들 수 없습니다."); return; }
+                if (!reply.calibrated) { Fail("보정 모델을 만들 수 없습니다.", "fit"); return; }
                 Phase = Stage.Tracking; Status = "시선 보정 완료";
+                Debug.Log($"[FlowFinalGaze] fit=ok accepted={PointIndex}/{PointCount}");
                 break;
             case "frame":
-                if (reply.cameraSession != Epoch) return;
+                if (!reply.HasViewer) lastFaceTime=-1;
+                if (seatState!=reply.visitorState)
+                {
+                    seatState=reply.visitorState;
+                    Debug.Log($"[FlowFinalGaze] seat={seatState} faces={reply.measuredFaces} selected={reply.visitorSelected}");
+                }
+                if (Phase==Stage.Collecting && reply.point<0) return;
                 ObserveFrame(reply);
                 frameTimings?.Observe(reply);
                 if (Phase == Stage.Preview)
@@ -250,6 +297,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                 int acceptedIndex = PointIndex;
                 Vector2 acceptedTarget = CalibrationTarget;
                 PointIndex++;
+                Debug.Log($"[FlowFinalGaze] point-accepted={PointIndex}/{PointCount} samples={PointSampleCount}");
                 PointSampleCount = 0;
                 pointStarted = Now + Mathf.Max(0f, PointTransitionSeconds);
                 if (PointIndex >= targets.Length) { Phase = Stage.Fitting; Status = "시선 보정 계산 중…"; }

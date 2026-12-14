@@ -44,10 +44,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private const float GlyphPixelSize = 8.4f / 1280f;
     private const float PaperHalfExtent = 80f;
     private const int BranchCount = 8;
-    // Music opens the phone, crowds and queues recall the shopping list,
-    // an outing recalls camping, and the child and character recall the toy aisle.
+    // Only semantic links for the background weave. The personalised 14th
+    // phrase has its own story; the five common captions never trigger one.
     private static readonly int[] PeripheralBranches = { 5, 1, 7, 1, 2, 2 };
     private static int BranchForWord(int word) => word < BranchCount ? word : PeripheralBranches[word-BranchCount];
+    internal static bool IsMarketChoice(int word) => (uint)word < BranchCount || word == 13;
 
     private static readonly int MaskProperty = Shader.PropertyToID("_ThoughtMask");
     private static readonly int MaskSizeProperty = Shader.PropertyToID("_MaskSize");
@@ -130,7 +131,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float inkStart = -1f;
     private float stageStart;
     private float dwellStart = -1f;
-    private float marketEventAge;
+    // Last local bloom completes at 8.96s. Leave the field readable until
+    // the same 14s mark as the camp chapter, then wait for a gap in reading.
+    private const float MarketInterruptAt = 14f;
+    private const float MarketQuietSeconds = .7f;
+    private float marketEventAge = -MarketInterruptAt;
     private readonly PassingThoughts passingThoughts = new();
     private int savedMarketWord = -1;
     private float releaseWorldAge;
@@ -216,6 +221,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void ResetSequence()
     {
+#if UNITY_EDITOR
+        rehearsalBurst=default;
+#endif
         marketPreview.Clear();
         stage = Stage.Main;
         playbackOffset = 0;
@@ -574,6 +582,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void BeginWordBurst(int word, Vector2 anchor, float now, bool notify = true)
     {
+        if (!IsMarketChoice(word)) return;
         marketPreview.Clear();
         if (savedMarketWord != word) savedCampHistory = null;
         lastWord = savedMarketWord = word;
@@ -1034,7 +1043,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void BeginWordGathering(float now)
     {
-        ResetPassingThought();
+        // Rewinding to the film does not grant a second interruption.
+        if (marketEvent < 0) ResetPassingThought();
+        else marketEventAge = PassingThoughts.MarketDuration;
         ResetMarketReads();
         meshFilter.sharedMesh = null;
         properties.SetTexture("_OpeningThreads", Texture2D.blackTexture);
@@ -1083,14 +1094,35 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private bool openingWaiting;
 
 #if UNITY_EDITOR
+    global::SurveyWordBurst rehearsalBurst;
+    internal bool RehearsalReleasing => rehearsalBurst.Active;
+    internal bool RehearsalOpeningChoice => openingWaiting && openingLandscape!=null;
     internal bool RehearsalCampChoice => campChapter && campChapter.IsChoosing;
     private void RehearsalQuestion(float now, float elapsed)
     {
+        // Hold the selected page until the visible burst has finished. Gaze
+        // during that time must neither move the selection nor seed the next.
+        if(rehearsalBurst.Active)
+        {
+            openingOption=rehearsalBurst.Option;
+            openingHold=OpeningHoldSeconds;
+            if(!rehearsalBurst.Finished(now))return;
+            var completed=rehearsalBurst;
+            rehearsalBurst=default;
+            ChooseOpeningAnswer(completed.Option,completed.Center,now);
+            openingLandscape.SetAnswers(openingSurvey.Preview(openingOption),openingSurvey.Stage);
+            FlowRehearsal.Note($"INTRO_BURST end option={completed.Option}");
+            return;
+        }
         if(now<nextOpeningPageAt) return;
         bool locked=FlowRehearsal.Current.ReadQuestion(openingSurvey.Page,OpeningHoldSeconds,out openingOption,out openingHold);
         if(openingOption>=0 && openingSurvey.ChoosingDestination && openingHold>=.16f)
             openingLandscape.PreviewFamily(openingSurvey.Preview(openingOption),GetComponent<MarketThoughtChat>(),elapsed);
-        if(locked) ChooseOpeningAnswer(openingOption,openingSurvey.Center(openingOption),now);
+        if(locked)
+        {
+            rehearsalBurst=new global::SurveyWordBurst(openingOption,openingSurvey.Center(openingOption),now);
+            FlowRehearsal.Note($"INTRO_BURST start stage={openingSurvey.Stage} option={openingOption}");
+        }
         openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
     }
 
@@ -1105,7 +1137,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
         openingWaiting = ready;
 #if UNITY_EDITOR
-        if (ready && openingLandscape != null && FlowRehearsal.UsingEyes)
+        if (ready && openingLandscape != null && (FlowRehearsal.UsingEyes || rehearsalBurst.Active))
             RehearsalQuestion(now,elapsed);
         else
 #endif
@@ -1249,6 +1281,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                         if (!WordGatheringEnabled) return false;
                         word = Mathf.Max(0, dwellWord);
                     }
+                    if (!IsMarketChoice(word)) return false;
                     BeginWordBurst(word, DriftingBounds(word).center, now);
                     return true;
                 }
@@ -1306,6 +1339,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreMainMesh(float now)
     {
+#if UNITY_EDITOR
+        rehearsalBurst=default;
+#endif
         marketPreview.Clear();
         ClosePicture();
         if (marketResult != null) Destroy(marketResult.gameObject);
@@ -1547,8 +1583,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool showWords = thoughtField || stage == Stage.Bursting;
         properties.SetFloat("_ThoughtAge", showWords ? thoughtAge : -1f);
         if (thoughtField) MoveMarketThoughts(thoughtAge);
-        bool interruption = UpdatePassingThought(stage == Stage.Main && properties.GetFloat("_WashPhase") >= 1,
-            dwellWord >= 0 || marketPreview.Active != null,Time.unscaledDeltaTime);
+        bool interruption = UpdatePassingThought(CompanionMarketChoiceReady,Time.unscaledDeltaTime);
         meshRenderer.SetPropertyBlock(properties);
         float age = now - stageStart;
         switch (stage)
@@ -1737,6 +1772,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             marketEntrance.Paint(projectionCamera,clock,exit,overThoughts:clock>=OpeningTransitionSeconds);
         }
         if(openingWaiting && projectionCamera!=null){
+#if UNITY_EDITOR
+            if(FlowRehearsal.UsingEyes || rehearsalBurst.Active)
+            {
+                FlowRehearsal.Current?.PaintQuestion(projectionCamera,openingSurvey,openingOption,
+                    Mathf.Clamp01(openingHold/OpeningHoldSeconds),rehearsalBurst.Progress(PlaybackNow));
+                return;
+            }
+#endif
             openingLandscape?.PaintQuestion(projectionCamera,openingSurvey,openingOption,Mathf.Clamp01(openingHold/OpeningHoldSeconds));
             return;
         }
@@ -1863,7 +1906,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void ResetPassingThought()
     {
         marketEvent=-1;
-        marketEventAge=-6.5f;
+        marketEventAge=-MarketInterruptAt;
     }
 
     private void ArrangeMarketEvent(int row)
@@ -1875,15 +1918,32 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         passingThoughts.Arrange(false,row,marketType,occupied);
     }
 
-    private bool UpdatePassingThought(bool allowed,bool reading,float delta)
+    private bool ReadingMarketThought()
     {
-        // The clock stops at the end of one appearance, including on a long idle.
-        // Never start over a visitor reading a word or following its side thoughts.
-        if(allowed && (!reading || marketEvent>=0) && marketEventAge<PassingThoughts.MarketDuration)
+        if (dwellWord >= 0 || marketPreview.Active != null) return true;
+        // The event clock runs before UpdateDwell. Protect a new gaze landing
+        // this frame too, including the five non-selectable captions.
+        if (!cursorWasInside) return false;
+        float margin = dwellRadius + .10f;
+        for (int i = 0; i < thoughtOffsets.Length; i++)
         {
-            marketEventAge=Mathf.Min(PassingThoughts.MarketDuration,marketEventAge+delta);
+            Bounds bounds = DriftingBounds(i);
+            if (bounds.size.x > 0 && bounds.SqrDistance(cursorPosition) <= margin * margin) return true;
+        }
+        return false;
+    }
+
+    private bool UpdatePassingThought(bool allowed,float delta)
+    {
+        if(allowed && marketEventAge<PassingThoughts.MarketDuration)
+        {
+            // A stall or application resume must not skip the opening or the quiet gap.
+            marketEventAge=Mathf.Min(PassingThoughts.MarketDuration,marketEventAge+Mathf.Clamp(delta,0f,.1f));
+            if(marketEvent<0 && marketEventAge > -MarketQuietSeconds && ReadingMarketThought())
+                marketEventAge=-MarketQuietSeconds;
             if(marketEvent<0 && marketEventAge>=0 && lettering!=null)
             {
+                marketEventAge=0f;
                 marketEvent=PassingThoughts.TakeMarket();
                 ArrangeMarketEvent(marketEvent);
             }
@@ -1894,7 +1954,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat("_PassingShade",shade);
         properties.SetFloat("_PassingSettle",allowed ? Mathf.SmoothStep(0,1,(t+.57f)/1.31f) : 0);
         float hit=t-(marketEvent==0 ? .82f : .18f);
-        return active && hit>-.16f && hit<1.48f;
+        // Do not begin a new dwell in the few frames before the impact.
+        return active && hit<1.48f;
     }
 
     private float DwellDuration => WordGatheringEnabled ? ThoughtFringe.ExhibitionDwell : Mathf.Max(ThoughtFringe.ReadSeconds,dwellSeconds);
@@ -1904,19 +1965,18 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         int word = -1;
         bool inside = ReadPointer(out Vector3 position);
-        if (inside)
+        // A readable caption takes priority over a nearby choice's padded hit area.
+        if (inside && AmbientAt(position) < 0)
         {
             float nearest = float.PositiveInfinity;
             for (int i = 0; i < thoughtOffsets.Length; i++)
             {
-                if (FieldBounds(i).size.x <= 0) continue;
-                // Match MarketWordAge in the shader and wait for the stroke to become readable.
-                float arrival = i < BranchCount ? .18f+3.95f*Mathf.Repeat(i*.618034f,1) : .22f+.79f*(i-BranchCount);
-                if (WordGatheringEnabled) arrival = .2f + (i*5 % 14)*.42f;
-                if (properties.GetFloat("_ThoughtAge") < arrival+(WordGatheringEnabled ? 2.85f : 2.28f)) continue;
+                if (!IsMarketChoice(i) || FieldBounds(i).size.x <= 0 || !MarketReadable(i)) continue;
                 float distance = DriftingBounds(i).SqrDistance(position);
                 float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
 #if UNITY_EDITOR
+                if (FlowRehearsal.UsingEyes && i!=dwellWord && marketPreview.Active!=null &&
+                    marketPreview.Active.Covers(ThoughtViewportBounds(DriftingBounds(i)))) continue;
                 if (FlowRehearsal.UsingEyes && distance<=margin*margin && word>=0)
                 {
                     word=-1; // Overlapping targets never resolve to the nearest thought in a rehearsal.
@@ -1930,6 +1990,21 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
         }
 
+#if UNITY_EDITOR
+        if(FlowRehearsal.UsingEyes)
+        {
+            Vector2 pointer=inside ? ThoughtViewport(position) : new Vector2(-1,-1);
+            int old=dwellWord;
+            bool commit=FlowRehearsal.Current.ReadThought(word==lastWord?-1:word,marketPreview,pointer,
+                now,DwellDuration,out dwellWord,out float held);
+            dwellStart=dwellWord<0?-1:now-held;
+            if(word<0 && dwellWord<0 && stage==Stage.Main)lastWord=-1;
+            if(dwellWord>=0 && dwellWord!=old) CompanionMartHover?.Invoke(dwellWord,BranchForWord(dwellWord));
+            if(commit && dwellWord>=0)
+                BeginWordBurst(dwellWord,DriftingBounds(dwellWord).center,now);
+            return;
+        }
+#endif
         if (marketPreview.PauseForReading(dwellWord,word,
             inside ? ThoughtViewport(position) : new Vector2(-1,-1),now,dwellLastSeen,ref dwellStart)) return;
         if (word < 0 || word == lastWord)
@@ -1954,17 +2029,44 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             BeginWordBurst(word, MarketGazePoint(ThoughtViewportBounds(DriftingBounds(word)), position), now);
     }
 
-    internal int HoveredMarketCaption()
+    private bool MarketReadable(int index)
     {
-        if (lettering == null || !ReadPointer(out Vector3 point)) return -1;
+        float arrival = index < BranchCount ? .18f+3.95f*Mathf.Repeat(index*.618034f,1) : .22f+.79f*(index-BranchCount);
+        if (WordGatheringEnabled) arrival = .2f + (index*5 % 14)*.42f;
+        return properties.GetFloat("_ThoughtAge") >= arrival + (WordGatheringEnabled ? 2.85f : 2.28f);
+    }
+
+    private int AmbientAt(Vector3 point)
+    {
+        if (lettering == null) return -1;
         // Both inputs follow the same five captions as they drift on the wider page.
         for (int i = 0; i < lettering.Ambient.Length; i++)
         {
             var box = DriftingBounds(BranchCount + i);
-            if (box.size.x > 0 && Mathf.Abs(point.x-box.center.x) <= box.extents.x &&
-                Mathf.Abs(point.y-box.center.y) <= box.extents.y) return i;
+            if (box.size.x > 0 && Mathf.Abs(point.x-box.center.x) <= box.extents.x + .035f &&
+                Mathf.Abs(point.y-box.center.y) <= box.extents.y + .075f && MarketReadable(BranchCount+i)) return i;
         }
         return -1;
+    }
+
+    internal bool CanShowMarketMemory => CompanionMarketChoiceReady && lettering != null &&
+        calibrationPauseAt < 0 && marketPreview.Active == null && dwellWord < 0 &&
+        (marketEvent < 0 || marketEventAge >= PassingThoughts.MarketDuration);
+
+    internal int HoveredMarketCaption() =>
+        CanShowMarketMemory && ReadPointer(out Vector3 point) ? AmbientAt(point) : -1;
+
+    internal Vector4 MemoryLayout(Vector4[] text)
+    {
+        for (int i = 0; i < thoughtOffsets.Length; i++)
+        {
+            Bounds b = DriftingBounds(i);
+            text[i] = new Vector4(b.center.x,b.center.y,b.extents.x,b.extents.y);
+        }
+        // Derive the stage from the active camera even when entering by chapter skip.
+        if (!ViewportOnPaper(Vector2.zero,out var bl) || !ViewportOnPaper(Vector2.one,out var tr))
+            return properties.GetVector("_OpeningFrame");
+        return new Vector4(bl.x,bl.y,tr.x,tr.y);
     }
 
     internal bool ReadPointer(out Vector3 position)
