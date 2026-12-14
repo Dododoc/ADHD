@@ -136,16 +136,32 @@ ROUTES = {
 }
 # 12/15 (사용자 결정): 위 화면이 고른 꼬리를 알려 주지 않는 초기 생각(캔맥주)에서 아래가 고를 꼬리. 예전엔 코드에 m_kids(장난감)
 PICK = {_S3: "m_cute"}
+# 12/15 사용자 메모(MA-2 "여기서 메모를 확인하는데 뒤에서 또 메모를 확인해"): 전시 흐름(OriginalMediaArtFlow)은 routes를 안 쓰고
+# 꼬리 clips - approach를 재생 → 폰 메모 초기 생각에선 m_list의 메모 장면(M1-1m 폰 메모 · M1-1mr 폰 내림)도 뺌
+SKIP = {_MEMO: ["M1-1m", "M1-1mr"]}
 # 꼬리 생각에 따라 탄 고기 장면이 달라지는 경우: 조리대에 가 있는 채로 고기가 탐
 # 12/14: 예전 그림의 탄 고기 근접(T-2)은 뺌. T-1 끝에서 이미 탄 고기가 가깝게 보임 (사용자: 이야기가 안 이어짐)
 TAIL_BURNT = {"c_minsu": ["T-1b", "T-3"], "c_speaker": ["T-1c", "T-3"]}
 # 12/14: 탄 고기로 넘어가는 계기. 꼬리 장면 끝 화면에서 멈춘 채 친구 외침 자막 → 눈 깜빡임 → 그릴로 (사용자 승인)
 # 키 = "컷" 또는 "앞 컷>컷". hold = 멈춘 화면에서 기다리는 초 (자막은 그동안), blink = 그다음 눈을 감았다 새 컷에서 뜸
+# 12/15 (사용자 승인): 위 화면이 정해진 꼬리(Tools/review_rec.py MART_TAIL · CAMP_TAIL[FILM_TAIL]) 말고 아무 꼬리나 고르게 되면 처음 나오는 이음새.
+# 점검하지 못한 이음새라 기본은 눈 깜빡임. 초기 생각 × 꼬리 생각 전부의 (approach + 꼬리 clips - approach - skip, return 포함 · 계산대 · 탄 고기 앞까지)에서
+# 정해진 경로 이음새와 이미 cue가 있는 것을 뺀 것: 마트 29 · 캠핑 20 (계산: 12/15 이 파일 빌드 기준)
+TAIL_ONLY_SEAMS = [
+    "M1-1m>M1-1mr", "M1-1mr>M1-1", "M3-1>M3-2", "M3-1c>M3-2", "M3-1n>M3-2", "M3-1s>M3-2", "M5-1>M4-1g", "M5-1>M5-2k",
+    "M5-1>M5-3", "M5-2k>K0k-1k", "M5-3>K0l-1", "MA-1>M1-1m", "MA-1>M2-1", "MA-2>M3-1", "MA-2>M3-1c", "MA-2>M3-1n",
+    "MA-3>M2-1", "MA-3>M3-1s", "MA-5>M3-1", "MA-5>M3-1c", "MA-5>M3-1n", "MA-5>M4-1", "MA-6>M3-1c", "MA-6>M3-1n",
+    "MA-6>M4-1", "MA-6>MA-6r", "MA-6r>M5-1", "MA-8>M1-1", "MA-8>M4-1g",
+    "C1-1>C3-1", "C1c-1>C1c-1r", "C1c-1>C5-1s", "C1c-1r>C1-1", "C1c-1r>C2b-1", "C4-1>C4-1r", "C4-1r>C2-1", "CA-4>C5-1i",
+    "CA-4>C5-1m", "CA-4>CA-4r", "CA-4r>C2-1", "CA-4r>C4-1", "CA-5r>C5-1i", "CA-5r>C5-1s", "CA-6r>C5-1m", "CA-6r>C6a-1",
+    "CA-6r>C6b-1", "CA-6r>C6c-1", "CA-7r>C4-1", "CA-7r>C6a-1",
+]
+ANY_TAIL_BLINK = {k: {"hold": 0, "blink": True} for k in TAIL_ONLY_SEAMS}
 CUE_BEFORE = {
     "D-0>O-3": {"hold": 0, "blink": True}, "D-0r": {"hold": 0, "blink": True},   # 12/14 일기장 들어가고 나오기
     "K0f-1>K1-1f": {"hold": 0, "blink": True}, "K0h-1>K1-1f": {"hold": 0, "blink": True},   # 12/14: 폰이 갑자기 올라와 있는 이음새
     "M2-1s>M2-1b": {"hold": 0, "blink": True},   # 12/14 (사용자 승인): M2-1s 끝 2초(은색 냄비 근접)를 잘랐음
-    "T-1": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
+    "T-3": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},   # 12/15: T-1을 빼서 외침이 T-3 앞으로 (T-1b · T-1c 경로는 아래 "T-1b>T-3"이 먼저 걸림)
     "T-1b": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
     "T-1c": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
     "T-1>T-3": {"hold": 0, "blink": True},      # 12/15 집게가 그릴 위(T-1 끝) → 없음(T-3, 사용자: 거슬림)
@@ -166,6 +182,13 @@ CUE_BEFORE = {
     "MA-2>M1-1m": {"hold": 0, "blink": True},     # 통로에서 폰 메모 → 정육 코너 앞
     "E5-2>E5-2c": {"hold": 0, "blink": True},     # 라면 봉지를 든 손 → 그릴 위 냄비 (시간이 지남)
     **{f"C1-1>{c}": {"hold": 0, "blink": True} for c in ("C1b-1", "C2-1", "CA-4", "CA-5", "CA-6", "CA-7", "C1c-1", "C4-1")},   # 불 쪽으로 돈 채 끝남 → 허브 시작 (돌아오는 컷 없음)
+    # 12/15 사용자 메모(Art/Review/memos/memos.md): "이음새 · 눈깜빡임" 넣자고 한 곳 (앞 컷 = 메모의 경로(최근) 바로 앞)
+    **{k: {"hold": 0, "blink": True} for k in (
+        "O-3>O-4", "S0-2>S1-1", "S1-1>S1-3", "M3-2>K0f-1", "K1-1f>K2-1", "K2h-1>K2f-1", "K3-1b>K3-1c", "K3-1c>K3-2",
+        "K3-3>K4-1", "K4-2>C0-1", "MA-1>M1-1", "M1-2>M1-3", "M1-3b>M1-3c", "K1-1k>K2-1k", "K0a-1>K1-1a", "K1-1a>K2-1a",
+        "K2-1a>K2a-1", "K2a-1>K3-1b", "M5-2>K0k-1", "K1-1>K2-1", "M6-1>M6-2", "K0m-2>K1-1n", "MA-2>M1-1")},
+    "K3-2s>K3-3": {"hold": 0, "blink": True, "shut": 1.4},   # 12/15 메모: 잠들었다 깸 → 천천히 감고 1.4초 더 감은 채, 천천히 뜸 (LowerScreenCutFx shut)
+    **ANY_TAIL_BLINK,   # 12/15: 위 화면이 아무 꼬리나 고를 때만 나오는 이음새 (아래 표)
     **{f"T-3>{e}": {"hold": 0, "blink": True} for e in ("E1-1", "E2-1", "E2-1b", "E3-1", "E3-1b", "E4-0", "E5-1", "E5-1b", "E6-1")},   # 탄 고기 → 시간이 지나 엔딩
 }
 # 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
@@ -237,7 +260,7 @@ DIARY = {
             "E5": "고기를 굽다 말고, 그만하라는데도 라면부터 끓였다.", "E6": "접시를 갖다 달라는데 딴 것부터 했다."},
  # 12/7: 마트에서 더 산 물건(results의 extra)에 따라 문장이 달라지는 엔딩. 없으면 위의 ending 문장. 키는 ENDINGS의 변형 이름과 같음
  "ending_alt": {"E5": {"맥주": "고기를 굽다 말고, 그만하라는데도 맥주부터 땄다."}},
- "last": "시간도 제대로 못 지키고... 고기도 태우고... 애들한테 너무 미안했다.",   # 12/14 사용자: 위 줄은 흐리게 두고 나중에 하나씩 공개
+ "last": "시간도 제대로 못 지키고...\n고기도 태우고...\n애들한테 너무 미안했다.",   # 12/15 사용자 메모(D-0r): 세 토막을 각각 아랫줄로   # 12/14 사용자: 위 줄은 흐리게 두고 나중에 하나씩 공개
  "question": "타인의 행동은 보지만, 그 속의 과정을 생각해 본 적이 있나요?",
  "clip": "D-0r",   # 12/14: 엔딩 뒤 사진에서 빠져나와 일기장으로 (D-0 거꾸로), 오른쪽 빈 면에 Unity 손글씨
 }
@@ -259,7 +282,7 @@ SEQ = {
  "opening": ["D-0", "O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],   # 12/14: 맨 앞 일기장 → 사진 속으로(D-0) → 깜빡임 → 차 안
  "to_checkout": ["K1-1"],
  "to_camp": ["K3-1b", "K3-1c", "K3-2", "K3-2s", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
- "burnt": ["T-1", "T-3"],
+ "burnt": ["T-3"],   # 12/15 사용자 메모(T-1 "뒤 장면이랑 중복"): T-1(그릴로 돌아봄)을 빼고 꼬리 끝 화면에서 외침 → 깜빡임 → T-3
 }
 # 12/8: 결과 장면이 끝난 자리에서 전화가 와 폰을 꺼내며 계산대 쪽으로 출발(K0?-1) → 전화 화면(K0-1) → 계산대 앞 걷기(K1-1).
 # 출발 컷은 결과가 끝난 자리마다 다르므로 계산대로 가는 컷을 결과 컷 뒤에 붙이고, sequences.to_checkout은 비운다 (사용자 선택 '전화 받으며 출발')
@@ -343,7 +366,7 @@ def build():
         "tutorial": {"approach": ["O-2"]},
         "diary": dict(DIARY, **({"zoom": DIARY_ZOOM} if DIARY_ZOOM else {})),
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {}), **({"pick": PICK[t]} if t in PICK else {})) for t, ts in MART_INITIAL],
+        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {}), **({"pick": PICK[t]} if t in PICK else {}), **({"skip": SKIP[t]} if t in SKIP else {})) for t, ts in MART_INITIAL],
                  "keep_numbers": KEEP_NUMBERS,
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],

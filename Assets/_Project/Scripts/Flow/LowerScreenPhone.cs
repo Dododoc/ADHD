@@ -33,10 +33,15 @@ namespace ADHD.Flow
         [Tooltip("지금부터 이만큼 앞뒤(초)까지 멈춰 있어야 켬. 뒤쪽을 미리 봐서 내리기 직전에 먼저 꺼짐")]
         [SerializeField] Vector2 phoneSteadyWindow = new Vector2(0.1f, 0.3f);
         [Tooltip("켜지는 시간 · 꺼지는 시간 (초)")]
-        [SerializeField] Vector2 phoneWakeSeconds = new Vector2(0.35f, 0.12f);
+        [SerializeField] Vector2 phoneWakeSeconds = new Vector2(0.3f, 0.28f);   // 12/15: 꺼질 때 = 진짜 폰처럼 빛이 빠르게 빠지며 까매짐 (편집 컷처럼 툭 사라지지 않게)
         [Tooltip("통화: 받은 뒤(상대 목소리가 시작된 뒤) 이만큼만 통화 화면을 보이고 끔. 걸으며 통화하는 동안 화면이 흔들려 따로 놀아서")]
         [SerializeField] float callScreenAfterAnswer = 1.5f;
+        [Tooltip("12/15: 켜기 전에 이만큼(초) 계속 멈춰 있어야 하고, 켜진 뒤엔 이만큼 계속 움직여야 끔 (깜빡임 막기)")]
+        [SerializeField] Vector2 phoneSteadyHold = new Vector2(0.2f, 0.3f);
+        [Tooltip("12/15 사용자: 영상에서 잰 폰 자리는 테두리까지 포함 → 화면만 덮게 폭의 이 비율만큼 한쪽씩 안으로 줄임")]
+        [Range(0f, 0.15f)] [SerializeField] float phoneBezel = 0.05f;
         float phWake;       // 0 = 꺼진 화면, 1 = 켜진 화면
+        float phSteadyFor, phMovingFor; RectTransform phOut; float phOutT;
 
         const float PW = 393f, PH = 852f;
         Camera phCam; RenderTexture phRT; RawImage phView; Material phMat; AudioSource phAudio, phLoop;
@@ -66,7 +71,7 @@ namespace ADHD.Flow
         /// 컷 → (컷 안 위치 0~1, 화면). "keep" = 앞 화면 그대로. 표에 없는 전화 컷(K0 · K1)은 통화 화면
         static readonly Dictionary<string, (float at, string scr)[]> PhonePlan = new()
         {
-            ["O-3"] = new[] { (0f, "lock_pill"), (0.42f, "memo") },     // 12/14 사용자: 메모는 타이핑 말고 이미 써 둔 것을 봄
+            ["O-3"] = new[] { (0f, "lock_pill"), (0.55f, "memo") },     // 12/15: 알림을 가운데에서 4.4초 읽고 → 잠금 풀기(위로 밀림) → 메모     // 12/14 사용자: 메모는 타이핑 말고 이미 써 둔 것을 봄
             ["S0-1"] = new[] { (0f, "memo") }, ["S0-2"] = new[] { (0f, "memo") },
             ["MA-2"] = new[] { (0f, "memo") }, ["MA-2r"] = new[] { (0f, "memo") },
             ["M1-1m"] = new[] { (0f, "memo") }, ["M1-1mr"] = new[] { (0f, "memo") },
@@ -189,8 +194,10 @@ namespace ADHD.Flow
             }
             string cut = shownCut;
             if (cut == null) return;
-            bool restart = cut == phPlanCut && CutTime01 < phLastT - 0.2f;   // 같은 컷을 처음부터 다시 틂
-            phLastT = CutTime01;
+            // 같은 컷을 처음부터 다시 틂. 12/15: 컷이 넘어가는 순간 위치가 잠깐 0으로 읽혀 O-3 끝에 잠금 화면이 다시 번쩍였음 → 0은 무시
+            float ct = CutTime01;
+            bool restart = cut == phPlanCut && ct > 0.001f && ct < phLastT - 0.2f;
+            if (ct > 0.001f || cut != phPlanCut) phLastT = ct;
             if (cut != phPlanCut || restart)
             {
                 phPlanCut = cut; phStep = -1; phFresh = restart;   // 다음 컷이 같은 화면이면 이어서 (통화 · 쇼핑 · 테이블 알림)
@@ -213,13 +220,26 @@ namespace ADHD.Flow
             foreach (var c in phClocks) if (c.text != phTime) c.text = phTime;
             if (callGroup.alpha > 0f) phCur?.tick?.Invoke(phLocal);   // 폰이 주머니에 있는 동안에도 소리(진동 · 알림)는 남
             // 12/14: 폰이 움직이는 동안은 꺼진 화면(영상 속 검은 폰 그대로), 멈추면 아이폰처럼 켜짐. 통화는 받은 순간만
-            bool want = plan[0].scr == "lock_table" || PhoneSteady(cut);   // 12/14: 테이블 위에 놓인 폰은 카메라가 움직여도 늘 켜짐(알림이 와서 켜진 화면)
+            bool steadyNow = PhoneSteady(cut);
+            if (steadyNow) { phSteadyFor += Time.deltaTime; phMovingFor = 0f; } else { phMovingFor += Time.deltaTime; phSteadyFor = 0f; }
+            // 12/15 S0-1: 자리 표의 작은 흔들림에 켜졌다 꺼졌다 깜빡이고, 다 올라오기 전에 켜져 흰 화면이 삐져나옴 → 켜기 · 끄기에 머무름
+            bool steady = phWake > 0.5f ? phMovingFor < phoneSteadyHold.y : phSteadyFor >= phoneSteadyHold.x;
+            bool want = plan[0].scr == "lock_table" || steady;   // 12/14: 테이블 위에 놓인 폰은 카메라가 움직여도 늘 켜짐(알림이 와서 켜진 화면)
             if (plan[step].scr == "call" && callTalking && Time.time - callTalkStart > callScreenAfterAnswer) want = false;
             if (cut.StartsWith("K1") && cut != "K1-1f") want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤 (K1-1f는 여기서 울리고 받음, 12/14)
             float wk = want ? phoneWakeSeconds.x : phoneWakeSeconds.y;
             phWake = Mathf.MoveTowards(phWake, want ? 1f : 0f, Time.deltaTime * Mathf.Max(1f, Speed) / Mathf.Max(0.01f, wk));
-            float lit = Mathf.SmoothStep(0f, 1f, phWake);
-            phView.color = new Color(lit, lit, lit, Mathf.Clamp01(phWake * 4f));
+            // 12/15: 꺼질 땐 화면은 그대로 덮은 채 빛만 빨리 빠져 까매지고(검은 판), 다 까매진 뒤에 판을 치움 → 영상 속 꺼진 폰과 이어짐
+            float lit = want ? Mathf.SmoothStep(0f, 1f, phWake) : phWake * phWake * phWake;
+            phView.color = new Color(lit, lit, lit, Mathf.Clamp01(phWake * 12f));
+            if (phOut != null)
+            {
+                // 12/15 O-3: 잠금 화면이 아래에서 위로 밀려 올라가며 메모가 드러남 (잠금 풀기)
+                phOutT += Time.deltaTime * Mathf.Max(1f, Speed);
+                float k = Mathf.SmoothStep(0f, 1f, phOutT / 0.55f);
+                phOut.anchoredPosition = new Vector2(0f, k * PH * 1.05f);
+                if (phOutT >= 0.55f) { phOut.gameObject.SetActive(false); phOut.anchoredPosition = Vector2.zero; phOut = null; }
+            }
             if (!on && phLoop.isPlaying) phLoop.Stop();
         }
 
@@ -253,8 +273,12 @@ namespace ADHD.Flow
 
         void ShowPhone(PhScreen s)
         {
-            if (phCur != null) phCur.root.gameObject.SetActive(false);
-            phCur = s; phLocal = 0f; s.root.gameObject.SetActive(true); s.enter?.Invoke();
+            if (phOut != null) { phOut.gameObject.SetActive(false); phOut.anchoredPosition = Vector2.zero; phOut = null; }
+            bool unlock = phCur != null && phScreens.TryGetValue("lock_pill", out var lp) && phCur == lp && phScreens.TryGetValue("memo", out var mm) && s == mm;
+            if (unlock) { phOut = phCur.root; phOutT = 0f; }   // 12/15: 잠금 화면은 위로 밀려 나가는 동안 메모 위에 남음
+            else if (phCur != null) phCur.root.gameObject.SetActive(false);
+            phCur = s; phLocal = 0f; s.root.gameObject.SetActive(true); s.root.anchoredPosition = Vector2.zero; s.enter?.Invoke();
+            if (phOut != null) phOut.SetAsLastSibling();
             if (phLoop != null && phLoop.isPlaying) phLoop.Stop();
         }
 
@@ -491,7 +515,7 @@ namespace ADHD.Flow
             // 주머니 속 진동 + 알림음 (MA-5: 폰은 컷 62%쯤 올라옴 = 2.5초). E2-2 · CA-5는 테이블 위 폰이 한 번 울림
             float[] buzzAt = name == "lock_buzz" ? new[] { 0.15f, 1.2f } : name == "lock_table" ? new[] { 0.5f } : new float[0];
             var buzzed = new bool[buzzAt.Length];
-            float swipeAt = name == "lock_pill" ? 2.5f : -1f;   // 12/14 O-3이 8초 그림 컷이 되어 약 알림을 읽을 시간을 늘림 (메모는 3.4초)
+            float swipeAt = -1f;   // 12/15 사용자: O-3 약 알림은 옆으로 밀려 사라지지 않고 가운데 남았다가 잠금 풀기로 넘어감   // 12/14 O-3이 8초 그림 컷이 되어 약 알림을 읽을 시간을 늘림 (메모는 3.4초)
             s.enter = () => { for (int i = 0; i < fired.Length; i++) fired[i] = cards[i].n.at < 0f; for (int i = 0; i < buzzed.Length; i++) buzzed[i] = false; };
             s.tick = sec =>
             {
@@ -503,7 +527,7 @@ namespace ADHD.Flow
                     var (rt, g, n) = cards[i];
                     float p = n.at < 0f ? 1f : Smooth(n.at, n.at + 0.42f, sec);
                     if (!fired[i] && sec >= n.at) { fired[i] = true; PhSfx(n.app == "톡" ? "message" : "notify"); }
-                    float y = bottom - H - below + (1f - p) * 26f;
+                    float y = (name == "lock_pill" ? PH * 0.5f + H / 2f : bottom) - H - below + (1f - p) * 26f;   // 12/15: 약 알림은 화면 가운데
                     float sx = swipeAt > 0f ? -Smooth(swipeAt, swipeAt + 0.35f, sec) * 420f : 0f;
                     rt.anchoredPosition = new Vector2(PW / 2f + sx, -(y + H / 2f));
                     rt.localScale = Vector3.one * Mathf.Lerp(0.9f, 1f, p);

@@ -57,7 +57,7 @@ def ff_route(F, m, c):
     if MR.get("extra") == "맥주" and E.get("맥주"): ec = E["맥주"]
     elif MR["type"] == "빠뜨림" and MR.get("drink") and E.get("drink"): ec = E["drink"]
     S = F["sequences"]
-    return (S["opening"] + MX["approach"] + wr([x for x in MT["clips"] if x not in MX["approach"]], MX.get("return"))
+    return (S["opening"] + MX["approach"] + wr([x for x in MT["clips"] if x not in MX["approach"] and x not in MX.get("skip", [])], MX.get("return"))
             + S["to_checkout"] + (MT.get("cart") or MR.get("cart") or []) + S["to_camp"] + CX["approach"]
             + wr([x for x in CT["clips"] if x not in CX["approach"]], CX.get("return")) + S["burnt"] + ec + [F["diary"]["clip"]])
 

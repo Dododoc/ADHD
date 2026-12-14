@@ -406,9 +406,11 @@ namespace ADHD.Flow
             float V(int i) => Mathf.Lerp((float)a[i], (float)(b ?? a)[i], k);
             var c = new Vector2(V(1), V(2));
             callPhone.anchorMin = callPhone.anchorMax = c; callPhone.anchoredPosition = Vector2.zero;
-            var size = frame.rect.size;
+            var size = frame.rect.size; var fr0 = size;
             callPhone.sizeDelta = new Vector2(size.x * callScreen.width, size.y * callScreen.height);          // 꾸민 화면 크기 그대로 두고 비율로 줄임 (글자 크기가 같이 줄도록)
-            callPhone.localScale = new Vector3(V(3) / callScreen.width, V(4) / callScreen.height, 1f);
+            // 12/15: 잰 자리는 테두리 포함 → 한쪽씩 폭의 phoneBezel만큼 안으로 (세로는 같은 픽셀 수 = 화면 비율로 바꿈)
+            float bw = V(3) * phoneBezel, bh = bw * (fr0.x / Mathf.Max(1f, fr0.y));
+            callPhone.localScale = new Vector3(Mathf.Max(0.001f, V(3) - 2f * bw) / callScreen.width, Mathf.Max(0.001f, V(4) - 2f * bh) / callScreen.height, 1f);
             callPhone.localRotation = Quaternion.Euler(0f, 0f, V(5));
         }
 

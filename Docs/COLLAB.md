@@ -69,3 +69,5 @@
 
 Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아래 화면, 내 담당)가 그대로 읽어 틀어요. 플레이 중에 파일을 바꿔도 2초 안에 다시 읽어요. 위 화면(미디어아트) 소리는 지금처럼 팀원 코드가 틀고, 이 타임라인에는 없어요.
 
+
+- 12/15 OriginalMediaArtFlow.cs (FlowFinalOriginal · UpperProjection 두 곳): 꼬리 컷 `.Except(...)`에 `.Concat(Items(MarketInitialNode["skip"]))` 한 줄 — 폰 메모 생각에서 메모 장면(M1-1m · M1-1mr)을 두 번 보지 않게 flow.json `skip`을 읽음

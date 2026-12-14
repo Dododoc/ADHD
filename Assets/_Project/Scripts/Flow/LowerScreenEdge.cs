@@ -9,14 +9,15 @@ namespace ADHD.Flow
     {
         [Header("가장자리 (12/14)")]
         [SerializeField] bool edgeOn = true;
-        [Range(0f, 1f)] [SerializeField] float edgeVignette = 0.7f;
+        [Range(0f, 1f)] [SerializeField] float edgeVignette = 1f;
         [Tooltip("어두워지기 시작하는 거리 · 가장 어두운 거리 (가운데 0, 화면 모서리 약 1.3)")]
-        [SerializeField] Vector2 edgeRange = new Vector2(0.55f, 1.45f);
+        [SerializeField] Vector2 edgeRange = new Vector2(0.62f, 1.12f);   // 12/15 2차: 가장자리에서 완전히 검게
         [Tooltip("세로 비율: 작을수록 위아래보다 양옆이 더 어두움")]
-        [Range(0.3f, 1.5f)] [SerializeField] float edgeYScale = 0.8f;
+        [Range(0.3f, 1.5f)] [SerializeField] float edgeYScale = 1.05f;
         [Tooltip("위쪽 흐림 띠 높이 (화면 높이 비율)")]
-        [Range(0f, 0.5f)] [SerializeField] float edgeTopBand = 0.16f;
-        [Range(0f, 1f)] [SerializeField] float edgeTopDark = 0.95f;
+        [Range(0f, 0.5f)] [SerializeField] float edgeTopBand = 0.22f;
+        [Range(0f, 1f)] [SerializeField] float edgeTopDark = 1f;
+        [Tooltip("가장자리 색 = 위 화면 바탕색 (경계선이 안 보이게)")] [SerializeField] Color edgeColor = new Color(0.02f, 0.012f, 0.01f, 1f);
 
         RawImage edgeImg; Material edgeMat; RenderTexture edgeA, edgeB;
 
@@ -41,10 +42,8 @@ namespace ADHD.Flow
             edgeMat.SetFloat("_Vig", edgeVignette); edgeMat.SetFloat("_Inner", edgeRange.x); edgeMat.SetFloat("_Outer", edgeRange.y);
             var fr = frame.rect; edgeMat.SetFloat("_Aspect", fr.height > 1f ? fr.width / fr.height : 16f / 9f);
             edgeMat.SetFloat("_YScale", edgeYScale); edgeMat.SetFloat("_TopBand", edgeTopBand); edgeMat.SetFloat("_TopDark", edgeTopDark);
-            var src = imgStart.texture;
-            bool has = src != null && imgStart.color.a > 0f;
-            edgeMat.SetFloat("_BlurOn", has ? 1f : 0f);
-            if (has) { Graphics.Blit(src, edgeA); Graphics.Blit(edgeA, edgeB); }
+            edgeMat.SetColor("_EdgeCol", edgeColor);
+            edgeMat.SetFloat("_BlurOn", 0f);   // 12/15 2차: 흐린 띠를 없앰 (S1-3 11.7초 위쪽 하얀 흐림 — 어둡게 한 화면 위에 밝은 흐림이 얹혔음)
         }
     }
 }

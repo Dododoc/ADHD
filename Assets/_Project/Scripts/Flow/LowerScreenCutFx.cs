@@ -33,7 +33,7 @@ namespace ADHD.Flow
         [SerializeField] Vector3 dipSeconds = new Vector3(0.25f, 0.35f, 0.4f);
         [Tooltip("가격 숫자를 얹는 컷")]
         [SerializeField] string priceCut = "M5-1";
-        [SerializeField] string priceText = "129,000원";
+        [SerializeField] string priceText = "";   // 12/15 사용자: M5-2 시작에 아래로 보이던 "129,000원" 없앰 (새 영상에선 카드 자리가 안 맞음). 다시 쓰려면 "129,000원"
         [Tooltip("컷 길이에 대한 비율: 이 시각부터 숫자가 나타난다. 카드는 걷는 동안 움직이다 98%쯤 멈추므로 멈춘 뒤에 띄움 (13.5초 컷 기준)")]
         [Range(0f, 1f)] [SerializeField] float priceFrom = 0.97f;
         [Tooltip("그림 안에서 숫자 자리 (왼쪽 아래 0,0 · 오른쪽 위 1,1 기준의 x, y, 너비, 높이). 끝 프레임의 카드(0.399, 0.305, 0.085×0.088, Blender 카메라 투영 12/9) 중 주황 띠(아래 30%)를 뺀 흰 부분. 영상이 들어오면 다시 맞춤")]
@@ -70,6 +70,7 @@ namespace ADHD.Flow
         Text priceLabel;
         Coroutine fxRoutine;
         bool dipped, lidsClosed;
+        float shutExtra;        // 12/15 cue_before의 shut: 감은 채 더 있는 초 (잠드는 이음새 K3-2s>K3-3)
         string prevFxCut;
         float lidNow, blurNow;          // 지금 눈꺼풀이 닫힌 정도 · 흐림 정도 (0~1, 확인용)
         const int LidRows = 128;        // 눈꺼풀 끝 띠 그림의 세로 픽셀 (띠만 그리고 나머지는 까만 판을 늘림)
@@ -179,7 +180,8 @@ namespace ADHD.Flow
                 for (float t = 0; t < hold && !SkipRequested; t += Time.deltaTime) yield return null;
                 if ((bool?)cue["blink"] ?? false)
                 {
-                    if (!lidsClosed) yield return CloseEyes(seamBlinkSeconds.x * 1.3f);
+                    shutExtra = ((float?)cue["shut"] ?? 0f) / csp;
+                    if (!lidsClosed) yield return CloseEyes(seamBlinkSeconds.x * (shutExtra > 0 ? 3f : 1.3f));
                     lidsClosed = true;
                 }
                 yield break;
@@ -212,7 +214,8 @@ namespace ADHD.Flow
             float start = Time.time;
             if (lidsClosed)     // 이음새: 새 컷이 화면에 붙은 뒤 잠깐 감은 채 있다가 천천히 뜨고 흐림이 걷힘
             {
-                yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
+                float shut = shutExtra; shutExtra = 0f;
+                yield return OpenEyes(seamBlinkSeconds.y + shut, seamBlinkSeconds.z * (shut > 0 ? 1.8f : 1f));
                 lidsClosed = false;
             }
             if (dipped)

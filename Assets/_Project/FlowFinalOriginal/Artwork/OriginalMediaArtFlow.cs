@@ -294,7 +294,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     Say("마트 결과: "+MarketTailNode["result"]+" / 원본 연상: "+art.CompanionStory(martBranch));
                     liveMarketCaption=art.MarketStoryMemory(martWord,martBranch);
                     lower.Land(liveMarketCaption.Text);
-                    yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"])).ToList(),
+                    yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"]).Concat(Items(MarketInitialNode["skip"]))).ToList(),   // 12/15 skip: 초기 생각에서 이미 본 장면 (폰 메모)
                         (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketTailNode["cart"] ?? MarketResultNode["cart"]))   // 꼬리에 cart가 있으면 그것 (m_plenty 고기 두 팩)
                         .Concat(Sequence("to_camp")).ToList());
                     break;
