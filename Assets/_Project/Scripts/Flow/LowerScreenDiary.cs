@@ -26,7 +26,16 @@ namespace ADHD.Flow
         [Tooltip("끝: 가운데 한 줄이 또렷해지는 초 · 줄 사이 쉼")]
         [SerializeField] Vector2 diaryFocusSeconds = new Vector2(1.5f, 0.35f);
 
+        [Tooltip("질문: 다 적힌 뒤 머무는 초 · 위로 떠올라 사라지는 초")]
+        [SerializeField] Vector2 diaryQuestionRise = new Vector2(1.6f, 2.2f);
+
+        /// 12/14: 질문이 일기장에서 떠올라 아래 화면 위쪽으로 빠져나가기 시작할 때 (글 한 줄). 위 화면(팀원 미디어아트)이 받아서
+        /// 이어 떠오르게 함 — Docs/COLLAB.md "질문 넘겨받기". 위 화면이 안 받아도 아래 화면은 그대로 끝남
+        public event System.Action<string> DiaryQuestionRise;
+
         JObject diaryData;
+        Text diaryQuestionInk;
+        CanvasGroup diaryQuestionGroup;
         RectTransform diaryScaleRt, diaryZoomRt;
         CanvasGroup diaryInkGroup;
         Text diaryInkText;
@@ -55,6 +64,8 @@ namespace ADHD.Flow
             }
             for (int i = 0; i < Mathf.Max(1, diaryBlurCopies); i++) diaryBlurTexts.Add(Make("DiaryBlur" + i));
             diaryInkText = Make("DiaryInkText");
+            diaryQuestionInk = Make("DiaryQuestion");     // 줄 자리를 맞추려고 앞 줄들을 투명하게 담고, 상자째 위로 띄움
+            diaryQuestionGroup = diaryQuestionInk.transform.parent.gameObject.AddComponent<CanvasGroup>();
         }
 
         void HideDiaryInk()
@@ -62,6 +73,14 @@ namespace ADHD.Flow
             if (diaryInkGroup == null) return;
             diaryInkGroup.alpha = 0; inkLines = new string[0]; inkTail = "";
             diaryInkText.text = ""; foreach (var t in diaryBlurTexts) t.text = "";
+            ResetQuestion();
+        }
+
+        void ResetQuestion()
+        {
+            if (diaryQuestionInk == null) return;
+            diaryQuestionInk.text = ""; diaryQuestionGroup.alpha = 1f;
+            var rt = (RectTransform)diaryQuestionInk.transform.parent; rt.anchoredPosition = Vector2.zero; rt.localScale = Vector3.one;
         }
 
         /// 컷이 시작될 때: 시작 일기장이면 미리 보기, 끝 일기장이면 그대로(DiaryInk가 다룸), 그 밖에는 지움
@@ -159,24 +178,42 @@ namespace ADHD.Flow
             }
             if (string.IsNullOrEmpty(question)) yield break;
             for (float t = 0; t < lineSeconds * 0.4f; t += Time.deltaTime) yield return null;
-            // 질문: 한 줄 띄우고, 글자가 앞에서부터 잉크처럼 번지며 나타남
+            // 질문: 한 줄 띄우고 글자가 앞에서부터 잉크처럼 번지며 나타남 → 잠깐 머물고 → 종이에서 떠올라 위로 빠져나감 (위 화면이 이어받음)
             string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
+            var pre = new StringBuilder();
+            foreach (var l in lines) pre.Append("<color=#").Append(rgb).Append("00>").Append(l).Append("</color>\n");
+            pre.Append('\n');
+            ResetQuestion();
             float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(question.Length / 18f, 0.6f, 1.6f);
             const float spread = 4f;
             for (float t = 0; t < 1f; t += Time.deltaTime / sec)
             {
                 float head = t * (question.Length + spread);
-                var sb = new StringBuilder("\n\n");
+                var sb = new StringBuilder(pre.ToString());
                 for (int i = 0; i < question.Length; i++)
                 {
                     float a = Mathf.Clamp01((head - i) / spread);
                     if (a <= 0f) break;
                     sb.Append("<color=#").Append(rgb).Append(((int)(a * 255)).ToString("X2")).Append('>').Append(question[i]).Append("</color>");
                 }
-                inkTail = sb.ToString(); RenderInk();
+                diaryQuestionInk.text = sb.ToString();
                 yield return null;
             }
-            inkTail = "\n\n" + question; RenderInk();
+            diaryQuestionInk.text = pre + "<color=#" + rgb + ">" + question + "</color>";
+            for (float t = 0; t < diaryQuestionRise.x / sp; t += Time.deltaTime) yield return null;
+            DiaryQuestionRise?.Invoke(question);
+            CutMarker?.Invoke(diaryClip, "question_rise");      // 소리 시점 (Docs/SOUND_LIST.md)
+            var box = (RectTransform)diaryQuestionInk.transform.parent;
+            float up = frame.rect.height * 0.05f;  // 멀리 날지 않음 — 위 일기 줄과 겹치면 지저분함. 제자리에서 살짝 떠오르며 흩어지고, 위 화면이 이어받음
+            for (float t = 0; t < 1f; t += Time.deltaTime * sp / Mathf.Max(0.1f, diaryQuestionRise.y))
+            {
+                float k = Mathf.SmoothStep(0f, 1f, t);
+                box.anchoredPosition = new Vector2(0f, up * k);
+                box.localScale = Vector3.one * (1f + 0.06f * k);
+                diaryQuestionGroup.alpha = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.8f));
+                yield return null;
+            }
+            diaryQuestionGroup.alpha = 0f;
         }
     }
 }
