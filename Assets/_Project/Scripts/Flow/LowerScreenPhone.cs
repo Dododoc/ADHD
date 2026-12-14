@@ -788,7 +788,9 @@ namespace ADHD.Flow
                 if (v < 0.3f) c = Color.Lerp(c, new Color(0.15f, 0.1f, 0.25f), 0.85f + 0.1f * Mathf.Sin(u * 30f));
                 return c;
             });
-            Tx(art.transform, 20f, PW - 60f - 50f, 300f, 30f, "SUNDAY DRIVE", 18f, fBold, new Color(1, 1, 1, 0.85f));
+            var album = Resources.Load<Texture2D>("PhonePhotos/album");   // ChatGPT 앨범 표지가 있으면 그것 (12/14 카드 D)
+            if (album != null) artImg.texture = album;
+            else Tx(art.transform, 20f, PW - 60f - 50f, 300f, 30f, "SUNDAY DRIVE", 18f, fBold, new Color(1, 1, 1, 0.85f));
             Tx(s.root, 30f, 470f, 280f, 30f, "Golden Hour Drive", 23f, fSemi, PhWhite);
             Tx(s.root, 30f, 500f, 280f, 28f, "Mellow Bay", 21f, fReg, new Color(1, 1, 1, 0.6f));
             Circle(s.root, PW - 50f, 498f, 32f, new Color(1, 1, 1, 0.15f)); Ico(s.root, PW - 50f, 498f, 18f, IcMore, PhWhite);
@@ -815,7 +817,7 @@ namespace ADHD.Flow
             s.enter = () => s.tick(0f);
         }
 
-        static readonly string[] SavedPhotos = { "s_food", "fire", "s_lamp", "tent", "s_coffee", "mallow", "s_tent", "table", "s_grill", "sky", "s_chair", "lake" };
+        static readonly string[] SavedPhotos = { "s_lamp", "s_food", "s_chair", "s_coffee", "s_cake", "s_tent", "s_ramen", "s_trail", "s_table", "s_grill", "s_coffee", "s_tent" };   // 12/14 ChatGPT 인별 저장 9장 (카드 C) + 예전 것
 
         void BuildSaved()
         {

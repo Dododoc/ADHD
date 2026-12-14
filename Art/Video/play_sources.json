@@ -548,6 +548,30 @@
    "from": 0,
    "frames": 72,
    "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "CA-4": {
+   "file": "Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4",
+   "from": 0,
+   "frames": 97,
+   "note": "12/14 폰을 드는 컷: CA-4r을 뒤집기 전 원본(갈림길 화면 → 폰을 듦)이 그대로 CA-4"
+  },
+  "C5-1i": {
+   "file": "Art/Video/A_1211/still_phone/C5-1i.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "C5-1m": {
+   "file": "Art/Video/A_1211/still_phone/C5-1m.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "C5-1s": {
+   "file": "Art/Video/A_1211/still_phone/C5-1s.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
   }
  }
 }

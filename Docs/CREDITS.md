@@ -5,3 +5,5 @@
 - Phosphor Icons 2.1.1 (MIT) — 폰 화면 아이콘 글꼴 (Assets/_Project/Art/Phone/Resources/PhoneFonts)
 - 폰 소리 (벨소리 · 메시지 · 알림 · 진동 · 자판 · 잠금) — 직접 합성 (`Tools/make_phone_sounds.py`, Apple 소리 · 선율 쓰지 않음)
 - 폰 속 사진 — 우리 영상 프레임 (`Tools/make_phone_photos.py`)
+
+- 폰 속 사진 (마시멜로 · 지난번 캠핑 · 인별 저장 · 앨범 표지 'Golden Hour Drive'): ChatGPT로 만든 그림 (12/14, `Art/Concept/phone_photos_1214/`)

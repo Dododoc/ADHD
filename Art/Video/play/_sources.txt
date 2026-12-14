@@ -1,10 +1,6 @@
-컷 169개: conti 12, gen 154, keep 1, render 2
+컷 169개: conti 8, gen 158, keep 1, render 2
 
 컷	종류	출처	시작 프레임	프레임 수	메모
-C5-1i	conti				영상 없음 → 콘티 그림
-C5-1m	conti				영상 없음 → 콘티 그림
-C5-1s	conti				영상 없음 → 콘티 그림
-CA-4	conti				영상 없음 → 콘티 그림
 E1-2	conti				영상 없음 → 콘티 그림
 E1-2d	conti				영상 없음 → 콘티 그림
 E4-1	conti				영상 없음 → 콘티 그림
@@ -25,9 +21,13 @@ C3-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	72	72
 C4-1	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	0	72	
 C4-1r	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	72	72	
 C4-2	gen	Art/Video/A_1211/gen/C4-2_sd25_v1.mp4	0	96	
+C5-1i	gen	Art/Video/A_1211/still_phone/C5-1i.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+C5-1m	gen	Art/Video/A_1211/still_phone/C5-1m.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+C5-1s	gen	Art/Video/A_1211/still_phone/C5-1s.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 C6a-1	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	168	72	
 C6b-1	gen	Art/Video/A_1211/gen/C6b-1_sd25_v1.mp4	0	144	
 C6c-1	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	168	156	
+CA-4	gen	Art/Video/A_1211/gen/CA-4r_sd25_v1_rev.mp4	0	97	12/14 폰을 드는 컷: CA-4r을 뒤집기 전 원본(갈림길 화면 → 폰을 듦)이 그대로 CA-4
 CA-4r	gen	Art/Video/A_1211/gen/CA-4r_sd25_v1.mp4	0	84	12/14: _rev는 갈림길 → 폰을 듦(거꾸로)이라 바름 판으로 (폰 내림 → 갈림길)
 CA-5	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	0	96	
 CA-5r	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	96	72	

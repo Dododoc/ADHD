@@ -40,3 +40,4 @@
 - 아직 안 붙는 컷: 재생 영상이 콘티 · 프리비즈인 M3-1 계열 · M4-1 계열 · O-3 · CA-4 · C5-1 계열, 폰이 남색이라 못 잰 M4-0gt
 - 08시 반: 폰 화면 컷 12개를 '앞 영상 마지막 장면 + 손떨림' 영상으로 바꿈(`Tools/make_phone_stills.py`) → 위치 40컷. 남은 것: 캠핑 폰 컷(O-3 · CA-4 · C5-1 계열)은 아직 영상이 없음(콘티), M4-0gt(폰을 꺼내는 움직임)
 - 사진 다시: ChatGPT 카드 `Art/Concept/phone_photos_1214/cards.html` (A 마시멜로 · B 지난번 캠핑 9장 · C 인별 저장 9장 · D 앨범 표지). 오늘 캠핑장 장면을 '지난번 캠핑' 사진으로 쓰는 것이 이야기상 어색해서
+- 09시: 캠핑 폰 컷(CA-4 · C5-1i · m · s) 재생 반영 + 위치. 폰 속 사진은 ChatGPT 그림으로 (`python Tools/make_phone_photos.py --gpt-only`, 인별 저장은 s_lamp · s_food · s_chair · s_coffee · s_cake · s_tent · s_ramen · s_trail · s_table). O-3은 카드 E 그림 대기

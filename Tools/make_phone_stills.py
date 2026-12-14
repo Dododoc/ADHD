@@ -1,4 +1,4 @@
-"""짧은 폰 화면 컷 12개를 '앞 영상 마지막 장면 + 손떨림' 영상으로 만든다 (12/14).
+"""짧은 폰 화면 컷(마트 12 + 캠핑 3)을 '앞 영상 마지막 장면 + 손떨림' 영상으로 만든다 (12/14).
 
 왜: 12/14 사용자 결정(DESIGN_LOG '마트 남은 영상 진행 방식' ①) — 폰 화면 컷(M3-1 · c · g · n · s · sp, M4-1 · g · gp · gt · p · t)은
 영상을 뽑지 않고, 바로 앞 '폰을 드는' 생성 영상의 마지막 프레임(검은 폰 화면)에 미세한 손떨림만 준다. 화면은 Unity가 덮는다.
@@ -18,6 +18,8 @@ STILLS = {
     "M3-1": ("MA-5", 72), "M3-1c": ("MA-5", 72), "M3-1g": ("MA-5", 72), "M3-1n": ("MA-5", 72), "M3-1s": ("MA-5", 72),
     "M3-1sp": ("M3-0sp", 60),
     "M4-1": ("MA-6", 72), "M4-1g": ("MA-6", 72),
+    "C5-1i": ("CA-4", 72), "C5-1m": ("CA-4", 72), "C5-1s": ("CA-4", 72),   # 캠핑: 인별 저장 · 팝송 · 테이블 검색 (CA-4 = 폰을 드는 컷)
+    "O-3": ("Art/Concept/phone_photos_1214/E_car_phone.png", 192),   # 차 안 약 알림: 앞 영상에 폰이 없어 ChatGPT 그림 (카드 E), 렌더와 같은 8초
     "M4-1p": ("M4-0p", 60), "M4-1gp": ("M4-0gp", 60), "M4-1gt": ("M4-0gt", 72), "M4-1t": ("M4-0gt", 72),
 }
 UP = 4   # 손떨림을 1/4픽셀 단위로 (zoompan은 정수 픽셀로 움직여 떨림이 계단처럼 보임)
@@ -33,11 +35,18 @@ def size(path):
 def main():
     os.makedirs(OUT, exist_ok=True)
     src = json.load(open(SOURCES, encoding="utf-8"))
+    only = sys.argv[1:]   # 컷 이름을 주면 그 컷만
     for cut, (prev, n) in STILLS.items():
-        pv = os.path.join(PLAY, prev + ".mp4")
-        w, h = size(pv)
+        if only and cut not in only: continue
         png = os.path.join(OUT, f"_{cut}_last.png")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.05", "-i", pv, "-frames:v", "1", "-update", "1", png], check=True)
+        if prev.endswith(".png"):   # 그림 한 장에서
+            w, h = 1280, 720
+            if not os.path.exists(os.path.join(ROOT, prev)): print(cut, "그림 없음", prev); continue
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(ROOT, prev), "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}", png], check=True)
+        else:
+            pv = os.path.join(PLAY, prev + ".mp4")
+            w, h = size(pv)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.05", "-i", pv, "-frames:v", "1", "-update", "1", png], check=True)
         # 첫 프레임은 앞 영상 끝과 똑같고(배율 1, 움직임 0), 0.5초에 걸쳐 손떨림이 들어옴 (가로 약 3px · 세로 약 2.5px, 느린 두 겹 흔들림)
         r = "min(on/12,1)"
         z = f"1+0.012*{r}"
