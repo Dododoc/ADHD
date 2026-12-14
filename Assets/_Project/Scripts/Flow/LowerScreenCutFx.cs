@@ -301,6 +301,7 @@ namespace ADHD.Flow
         void SetBlur(float a)
         {
             blurNow = Mathf.Clamp01(a);
+            if (phRT != null) phRT.mipMapBias = blurNow * blinkBlur * 5.5f;   // 12/14: 폰 화면 판은 흐림 위에 있어 혼자 또렷했음 → 폰 화면 그림의 밉맵을 흐리게 읽음
             if (blurImg == null) return;
             var src = imgStart.texture;
             if (blurNow * blinkBlur <= 0.001f || src == null || imgStart.color.a <= 0f) { blurImg.color = blurHeavyImg.color = new Color(1, 1, 1, 0); return; }

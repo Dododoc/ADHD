@@ -151,6 +151,19 @@ CUE_BEFORE = {
     # 12/14 사용자 승인(마트 점검): 장난감 섬 → 통로 걷기(K0k-3 = K0j-1 뒷부분)는 자리가 바뀜, 라면 경로는 계산대 걷기 → 친구가 뛰어가는 컷
     "K0k-3": {"hold": 0, "blink": True},
     "K1-1m>K2h-1m": {"hold": 0, "blink": True},
+    # 12/14 전시 흐름 점검(OriginalMediaArtFlow 그대로 261경로): 덮개 없이 자리가 튀는 이음새 → 눈 깜빡임 (영상은 그대로)
+    "O-4>S0-1": {"hold": 0, "blink": True},       # 주차장 차 안 → 마트 안
+    "MA-3>M6-1": {"hold": 0, "blink": True},      # 1+1 매대 앞 → 허브에서 맥주 쪽 (위 화면 이야기: 1+1 → 고양이 보냉백)
+    "M6-1>M5-1": {"hold": 0, "blink": True},      # 맥주 냉장고 앞 → 허브에서 장난감 섬 (캔맥주 → 캐릭터 → 장난감)
+    "MA-8>M4-1": {"hold": 0, "blink": True},      # 선반 앞 → 통로에서 폰 사진첩 (지난 캠핑 → 마시멜로 사진)
+    "K0k-3>K1-1": {"hold": 0, "blink": True},     # 장난감 경로 통화하며 걷기 → 계산대 걷기 (통로 자리가 뒤로 감)
+    "CA-4r>C3-1": {"hold": 0, "blink": True}, "CA-5r>C3-1": {"hold": 0, "blink": True}, "C1c-1>C3-1": {"hold": 0, "blink": True},   # 허브 → 왼쪽 가족 쪽 (구도가 다름)
+    "CA-5r>C5-1m": {"hold": 0, "blink": True}, "CA-7r>C5-1m": {"hold": 0, "blink": True}, "CA-6r>C5-1s": {"hold": 0, "blink": True},   # 허브 → 폰을 든 채 시작
+    "CA-4>C3-1": {"hold": 0, "blink": True}, "CA-6r>C3-1": {"hold": 0, "blink": True},   # 폰 든 채 / 허브 → 왼쪽 가족 쪽
+    "MA-2>M1-1m": {"hold": 0, "blink": True},     # 통로에서 폰 메모 → 정육 코너 앞
+    "E5-2>E5-2c": {"hold": 0, "blink": True},     # 라면 봉지를 든 손 → 그릴 위 냄비 (시간이 지남)
+    **{f"C1-1>{c}": {"hold": 0, "blink": True} for c in ("C1b-1", "C2-1", "CA-4", "CA-5", "CA-6", "CA-7", "C1c-1", "C4-1")},   # 불 쪽으로 돈 채 끝남 → 허브 시작 (돌아오는 컷 없음)
+    **{f"T-3>{e}": {"hold": 0, "blink": True} for e in ("E1-1", "E2-1", "E2-1b", "E3-1", "E3-1b", "E4-0", "E5-1", "E5-1b", "E6-1")},   # 탄 고기 → 시간이 지나 엔딩
 }
 # 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
 # 문구 출처: Tools/build_thought_review.py의 FLOWING (Figma 메모 "맛있네→ 흐생"). M4-2 계열은 12/4에 같은 문구로 추가
@@ -314,7 +327,8 @@ def hub_start():
             st = c["start"]
             if st.get("pos") == hub[0] and st.get("target") == hub[1] and not st.get("chest"):
                 out.append(c["id"])
-    return out
+    # 12/14: 폰을 든 채로 시작하는 컷(생성 영상 첫 장면 확인)은 허브 시작이 아님 → 앞의 '폰 든 다가가기'(CA-4) 끝에서 바로 이어짐
+    return [c for c in out if c not in ("C5-1i", "C5-1m", "C5-1s")]
 
 
 def build():

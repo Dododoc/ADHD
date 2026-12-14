@@ -1939,6 +1939,134 @@
   "K1-1m>K2h-1m": {
    "hold": 0,
    "blink": true
+  },
+  "O-4>S0-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "MA-3>M6-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "M6-1>M5-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "MA-8>M4-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "K0k-3>K1-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-4r>C3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-5r>C3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1c-1>C3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-5r>C5-1m": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-7r>C5-1m": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-6r>C5-1s": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-4>C3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "CA-6r>C3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "MA-2>M1-1m": {
+   "hold": 0,
+   "blink": true
+  },
+  "E5-2>E5-2c": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>C1b-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>C2-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>CA-4": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>CA-5": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>CA-6": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>CA-7": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>C1c-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "C1-1>C4-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E1-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E2-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E2-1b": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E3-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E3-1b": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E4-0": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E5-1": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E5-1b": {
+   "hold": 0,
+   "blink": true
+  },
+  "T-3>E6-1": {
+   "hold": 0,
+   "blink": true
   }
  },
  "hub_start": [
@@ -1963,9 +2091,6 @@
   "C6b-1",
   "C6c-1",
   "C2b-1",
-  "C5-1m",
-  "C5-1i",
-  "C5-1s",
   "CA-4",
   "CA-5",
   "CA-6",
