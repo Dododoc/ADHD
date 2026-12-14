@@ -75,6 +75,7 @@ namespace ADHD.Flow
         const int LidRows = 128;        // 눈꺼풀 끝 띠 그림의 세로 픽셀 (띠만 그리고 나머지는 까만 판을 늘림)
         readonly HashSet<string> seams = new();
         readonly HashSet<string> flowBlinkSeams = new();
+        JObject cueBefore;      // 12/14 flow.json cue_before: 컷 앞에서 앞 화면을 멈춘 채 자막 · 눈 깜빡임 (탄 고기 앞 "야, 고기 타!")
 
         /// 화면이 이어지는 컷 쌍 표를 받아 둔다 (flow.json seams: "앞>뒤"). 같은 파일에 blink_seams가 있으면 그것도 읽음
         public void SetSeams(JArray list)
@@ -91,6 +92,7 @@ namespace ADHD.Flow
             if (seams.Count == 0 && root["seams"] is JArray all) foreach (var t in all) seams.Add((string)t);
             flowBlinkSeams.Clear();
             if (root["blink_seams"] is JArray pick) foreach (var t in pick) flowBlinkSeams.Add((string)t);
+            cueBefore = root["cue_before"] as JObject;
         }
 
         bool IsSeam(string cutId)
@@ -158,9 +160,26 @@ namespace ADHD.Flow
         /// PlayOne 맨 앞: 앞 컷의 연출을 지우고, 이 컷 앞에 암전이 있으면 앞 화면 위로 어두워질 때까지 기다린다
         IEnumerator BeginCutFx(string cutId)
         {
+            var cue = (prevFxCut != null ? cueBefore?[prevFxCut + ">" + cutId] : null) as JObject ?? cueBefore?[cutId] as JObject;
             bool seam = IsSeam(cutId);
             prevFxCut = cutId;
-            StopCutFx(keepLids: seam);
+            StopCutFx(keepLids: seam || cue != null);
+            if (cue != null && lidTop != null)      // 12/14: 앞 컷 끝 화면에서 멈춘 채 자막 → (눈 감기) → 감은 사이에 이 컷으로. blinkEnabled와 상관없는 이야기 연출
+            {
+                float csp = Mathf.Max(1f, Speed), hold = ((float?)cue["hold"] ?? 0f) / csp;
+                if (cue["text"] != null)
+                {
+                    Subtitle((string)cue["who"], (string)cue["text"], Mathf.Max(0.6f, hold + 0.4f / csp));     // 자막은 꺼져 있음(showSubtitles) — 목소리는 아래 알림으로
+                    CutMarker?.Invoke(cutId, "cue");      // 대사 목소리 시점: 컷 ID = 곧 나올 컷 (Docs/SOUND_LIST.md)
+                }
+                for (float t = 0; t < hold && !SkipRequested; t += Time.deltaTime) yield return null;
+                if ((bool?)cue["blink"] ?? false)
+                {
+                    if (!lidsClosed) yield return CloseEyes(seamBlinkSeconds.x * 1.3f);
+                    lidsClosed = true;
+                }
+                yield break;
+            }
             if (seam && lidTop != null)     // 앞 컷의 마지막 화면 위에서 흐려지며 눈을 감음 → 감은 사이에 새 영상으로 바뀜
             {
                 yield return CloseEyes(seamBlinkSeconds.x);

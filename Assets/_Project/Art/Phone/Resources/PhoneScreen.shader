@@ -48,7 +48,7 @@ Shader "ADHD/PhoneScreen"
                 c = c * (_White - _Lift) + _Lift;
                 float2 sp = i.scr.xy / max(i.scr.w, 1e-5) * _ScreenParams.xy;
                 c += (hash(floor(sp) + frac(_Time.y * 24.0) * 91.7) - 0.5) * _Grain;
-                return fixed4(c, a * i.color.a);
+                return fixed4(c * i.color.rgb, a * i.color.a);     // 12/14: 화면 켜짐 정도(검게 → 밝게)를 색으로 받음
             }
             ENDCG
         }

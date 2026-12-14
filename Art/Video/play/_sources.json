@@ -108,24 +108,24 @@
   "file": "Art/Video/A_1211/still_phone/C5-1i.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797233142
+  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243614
  },
  "C5-1m": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/C5-1m.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797233145
+  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243616
  },
  "C5-1s": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/C5-1s.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797233149
+  "note": "12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243617
  },
  "C6a-1": {
   "kind": "gen",
@@ -236,16 +236,16 @@
   "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
   "from": 0,
   "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C35_E1-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237592
+  "note": "12/14 폰 화면 컷: E1-1 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797244744
  },
  "E1-2d": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/E1-2d.mp4",
   "from": 0,
   "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237596
+  "note": "12/14 폰 화면 컷: E1-1d 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797244746
  },
  "E2-1": {
   "kind": "gen",
@@ -318,38 +318,6 @@
   "frames": 96,
   "note": "",
   "mtime": 1797152917
- },
- "E4-1": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/still_phone/E4-1.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C49_E4-1_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237604
- },
- "E4-1d": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/still_phone/E4-1d.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237607
- },
- "E4-2": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/still_phone/E4-2.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C50_E4-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237611
- },
- "E4-2d": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/still_phone/E4-2d.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237615
  },
  "E4-3": {
   "kind": "gen",
@@ -972,48 +940,48 @@
   "file": "Art/Video/A_1211/still_phone/M3-1.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231764
+  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243599
  },
  "M3-1c": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M3-1c.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231769
+  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243601
  },
  "M3-1g": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M3-1g.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231773
+  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243603
  },
  "M3-1n": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M3-1n.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231778
+  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243605
  },
  "M3-1s": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M3-1s.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231783
+  "note": "12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243607
  },
  "M3-1sp": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M3-1sp.mp4",
   "from": 0,
   "frames": 60,
-  "note": "12/14 폰 화면 컷: M3-0sp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231787
+  "note": "12/14 폰 화면 컷: M3-0sp 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243608
  },
  "M3-2": {
   "kind": "gen",
@@ -1060,48 +1028,48 @@
   "file": "Art/Video/A_1211/still_phone/M4-1.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231792
+  "note": "12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243610
  },
  "M4-1g": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M4-1g.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231797
+  "note": "12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243612
  },
  "M4-1gp": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M4-1gp.mp4",
   "from": 0,
   "frames": 60,
-  "note": "12/14 폰 화면 컷: M4-0gp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231805
+  "note": "12/14 폰 화면 컷: M4-0gp 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243624
  },
  "M4-1gt": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M4-1gt.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231809
+  "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243626
  },
  "M4-1p": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M4-1p.mp4",
   "from": 0,
   "frames": 60,
-  "note": "12/14 폰 화면 컷: M4-0p 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231801
+  "note": "12/14 폰 화면 컷: M4-0p 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243622
  },
  "M4-1t": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/M4-1t.mp4",
   "from": 0,
   "frames": 72,
-  "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797231812
+  "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243628
  },
  "M4-2": {
   "kind": "gen",
@@ -1263,13 +1231,21 @@
   "note": "12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)",
   "mtime": 1797189478
  },
+ "O-2": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/O-2_sd25_v2.mp4",
+  "from": 0,
+  "frames": 144,
+  "note": "아래 가운데 손은 나중에 처리",
+  "mtime": 1797091701
+ },
  "O-3": {
   "kind": "gen",
   "file": "Art/Video/A_1211/still_phone/O-3.mp4",
   "from": 0,
   "frames": 192,
-  "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797234289
+  "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)",
+  "mtime": 1797243621
  },
  "O-4": {
   "kind": "gen",
@@ -1280,12 +1256,12 @@
   "mtime": 1797100487
  },
  "S0-1": {
-  "kind": "keep",
-  "file": "Art/Video/A_1211/keep_play/S0-1.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4",
   "from": 0,
-  "frames": 145,
-  "note": "폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)",
-  "mtime": 1797161566
+  "frames": 97,
+  "note": "12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104",
+  "mtime": 1797244646
  },
  "S0-2": {
   "kind": "gen",
@@ -1334,14 +1310,6 @@
   "frames": 120,
   "note": "",
   "mtime": 1797154611
- },
- "T-2": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/still_phone/T-2.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C30_T-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)",
-  "mtime": 1797237600
  },
  "T-3": {
   "kind": "gen",

@@ -3,16 +3,16 @@
   "source": "Art/Video/play/S0-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 145,
+  "frames": 97,
   "fps": 24.0,
-  "mtime": "2026-12-13 20:48",
+  "mtime": "2026-12-14 19:38",
   "step": 2,
   "aspect": 2.2,
-  "samples": 29,
-  "tried": 73,
+  "samples": 22,
+  "tried": 49,
   "clipped_bottom": 1.0,
-  "first_t": 0.6069,
-  "last_t": 0.9931
+  "first_t": 0.5567,
+  "last_t": 0.9897
  },
  "S0-2": {
   "source": "Art/Video/play/S0-2.mp4",
@@ -427,14 +427,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M3-1c": {
   "source": "Art/Video/play/M3-1c.mp4",
@@ -442,14 +443,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M3-1g": {
   "source": "Art/Video/play/M3-1g.mp4",
@@ -457,14 +459,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M3-1n": {
   "source": "Art/Video/play/M3-1n.mp4",
@@ -472,14 +475,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M3-1s": {
   "source": "Art/Video/play/M3-1s.mp4",
@@ -487,14 +491,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M3-1sp": {
   "source": "Art/Video/play/M3-1sp.mp4",
@@ -502,7 +507,7 @@
   "height": 720,
   "frames": 60,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 30,
@@ -510,7 +515,8 @@
   "clipped_bottom": 1.0,
   "first_t": 0.0,
   "last_t": 0.9667,
-  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)"
+  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1": {
   "source": "Art/Video/play/M4-1.mp4",
@@ -518,14 +524,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1g": {
   "source": "Art/Video/play/M4-1g.mp4",
@@ -533,14 +540,15 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
   "tried": 36,
   "clipped_bottom": 1.0,
   "first_t": 0.0,
-  "last_t": 0.9722
+  "last_t": 0.9722,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1p": {
   "source": "Art/Video/play/M4-1p.mp4",
@@ -548,14 +556,15 @@
   "height": 720,
   "frames": 60,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 28,
   "tried": 30,
   "clipped_bottom": 1.0,
   "first_t": 0.0667,
-  "last_t": 0.9667
+  "last_t": 0.9667,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1gp": {
   "source": "Art/Video/play/M4-1gp.mp4",
@@ -563,14 +572,15 @@
   "height": 720,
   "frames": 60,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 28,
   "tried": 30,
   "clipped_bottom": 1.0,
   "first_t": 0.0667,
-  "last_t": 0.9667
+  "last_t": 0.9667,
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1gt": {
   "source": "Art/Video/play/M4-1gt.mp4",
@@ -578,7 +588,7 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
@@ -586,7 +596,8 @@
   "clipped_bottom": 1.0,
   "first_t": 0.0,
   "last_t": 0.9722,
-  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)"
+  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "M4-1t": {
   "source": "Art/Video/play/M4-1t.mp4",
@@ -594,7 +605,7 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:04",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 36,
@@ -602,7 +613,8 @@
   "clipped_bottom": 1.0,
   "first_t": 0.0,
   "last_t": 0.9722,
-  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)"
+  "note_1214": "남색 폰이라 도구가 테두리 · 그림자까지 잡음 → 첫 프레임의 검은 화면을 직접 재서 고정 (손떨림 ±3px는 무시)",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "CA-4": {
   "source": "Art/Video/play/CA-4.mp4",
@@ -626,7 +638,7 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:26",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 32,
@@ -634,7 +646,8 @@
   "clipped_bottom": 0.0,
   "first_t": null,
   "last_t": null,
-  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1"
+  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "C5-1m": {
   "source": "Art/Video/play/C5-1m.mp4",
@@ -642,7 +655,7 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:26",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 32,
@@ -650,7 +663,8 @@
   "clipped_bottom": 0.0,
   "first_t": null,
   "last_t": null,
-  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1"
+  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "C5-1s": {
   "source": "Art/Video/play/C5-1s.mp4",
@@ -658,7 +672,7 @@
   "height": 720,
   "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:26",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 32,
@@ -666,7 +680,8 @@
   "clipped_bottom": 0.0,
   "first_t": null,
   "last_t": null,
-  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1"
+  "note_1214": "캠핑 폰 화면은 진회색(약 40)이라 도구가 못 찾음 → 화면색으로 줄마다 왼 · 오른 끝 중앙값을 재서 넣음, 높이 = 폭 × 2.1",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  },
  "O-3": {
   "source": "Art/Video/play/O-3.mp4",
@@ -674,7 +689,7 @@
   "height": 720,
   "frames": 192,
   "fps": 24.0,
-  "mtime": "2026-12-14 16:45",
+  "mtime": "2026-12-14 19:21",
   "step": 2,
   "aspect": 2.2,
   "samples": 49,
@@ -682,6 +697,7 @@
   "clipped_bottom": 1.0,
   "first_t": null,
   "last_t": null,
-  "note_1214": "ChatGPT 그림 + 손떨림. 검은 화면을 직접 잼(도구는 차 안 어두운 면과 섞여 못 찾음)"
+  "note_1214": "ChatGPT 그림 + 손떨림. 검은 화면을 직접 잼(도구는 차 안 어두운 면과 섞여 못 찾음)",
+  "note": "12/14 멈춘 그림: 첫 줄 값 고정"
  }
 }

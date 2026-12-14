@@ -21,8 +21,9 @@ STILLS = {
     "C5-1i": ("CA-4", 72), "C5-1m": ("CA-4", 72), "C5-1s": ("CA-4", 72),   # 캠핑: 인별 저장 · 팝송 · 테이블 검색 (CA-4 = 폰을 드는 컷)
     "O-3": ("Art/Concept/phone_photos_1214/E_car_phone.png", 192),   # 차 안 약 알림: 앞 영상에 폰이 없어 ChatGPT 그림 (카드 E), 렌더와 같은 8초
     # 12/11 밤 결정: 캠핑 근접 컷(엔딩 · 탄 고기)은 영상으로 뽑지 않고 정지 그림 + 흔들림 → 12/14에야 만듦 (렌더와 같은 2.5초)
-    "E1-2": ("Art/Renders/keyframes/camp/styled/C35_E1-2_end.png", 60),
-    "E1-2d": ("Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png", 60),
+    # 12/14 사용자: 엔딩의 예전 근접 그림은 뺌 → E1-2 = 앞 테이블 장면(E1-1) 마지막 화면이 멈춘 그림 ("뭐였더라?" 생각 · 대사 자리)
+    "E1-2": ("E1-1", 60),
+    "E1-2d": ("E1-1d", 60),
     "T-2": ("Art/Renders/keyframes/camp/styled/C30_T-2_end.png", 60),
     "E4-1": ("Art/Renders/keyframes/camp/styled/C49_E4-1_end.png", 60),
     "E4-1d": ("Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png", 60),
@@ -30,6 +31,8 @@ STILLS = {
     "E4-2d": ("Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png", 60),
     "M4-1p": ("M4-0p", 60), "M4-1gp": ("M4-0gp", 60), "M4-1gt": ("M4-0gt", 72), "M4-1t": ("M4-0gt", 72),
 }
+# 흔들림을 주는 컷 = 폰이 없는 캠핑 근접 컷만. 폰 화면 컷은 멈춘 그림 (12/14 사용자)
+SHAKE = {"T-2", "E4-1", "E4-1d", "E4-2", "E4-2d"}
 UP = 4   # 손떨림을 1/4픽셀 단위로 (zoompan은 정수 픽셀로 움직여 떨림이 계단처럼 보임)
 
 
@@ -61,12 +64,14 @@ def main():
         x = f"iw/2-iw/zoom/2+{UP}*{r}*(3*sin(2*PI*on/24*0.37)+1.4*sin(2*PI*on/24*0.83+1))"
         y = f"ih/2-ih/zoom/2+{UP}*{r}*(2.4*sin(2*PI*on/24*0.29+2)+1.1*sin(2*PI*on/24*0.71))"
         vf = f"scale=iw*{UP}:ih*{UP}:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}':d=1:s={w}x{h}:fps=24,format=yuv420p"
+        if cut not in SHAKE:    # 12/14 사용자: 폰을 보는 동안 화면이 흔들리면 폰 화면이 따로 놂 → 폰 컷은 완전히 멈춘 그림
+            vf = f"scale={w}:{h},fps=24,format=yuv420p"
         dst = os.path.join(OUT, cut + ".mp4")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", png, "-vf", vf, "-frames:v", str(n), "-r", "24",
                         "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-an", dst], check=True)
         os.remove(png)
         src["cuts"][cut] = {"file": os.path.relpath(dst, ROOT).replace("\\", "/"), "from": 0, "frames": n,
-                            "note": f"12/14 폰 화면 컷: {prev} 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"}
+                            "note": f"12/14 폰 화면 컷: {prev} 마지막 장면{' + 손떨림' if cut in SHAKE else ' 멈춘 그림'} (Tools/make_phone_stills.py, 화면은 Unity)"}
         print(cut, "←", prev, n, "프레임")
     json.dump(src, open(SOURCES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 

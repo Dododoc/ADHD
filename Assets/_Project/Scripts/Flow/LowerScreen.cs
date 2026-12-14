@@ -190,6 +190,7 @@ namespace ADHD.Flow
             video.playOnAwake = false; video.isLooping = false; video.waitForFirstFrame = true; video.skipOnDrop = true;
             video.audioOutputMode = VideoAudioOutputMode.None; video.renderMode = VideoRenderMode.RenderTexture;
             dim = UiKit.Fill("Dim", frame, new Color(0.02f, 0.03f, 0.06f, 0f));
+            BuildEdge();       // 12/14: 사람 시야 비네팅 + 위쪽 흐림 (LowerScreenEdge.cs)
             // 일기장 (끝 장면). 지금은 자리 표시: 어두운 책상 위 종이 한 장. 일기장 그림이 나오면 배경을 그 그림으로 바꾼다
             var desk = UiKit.Fill("Diary", frame, new Color32(24, 20, 18, 255));
             diary = desk.gameObject.AddComponent<CanvasGroup>(); diary.alpha = 0; diary.blocksRaycasts = false;
@@ -483,6 +484,7 @@ namespace ADHD.Flow
             }
             UpdateCall();
             UpdateLook();
+            UpdateEdge();
             var kb = Keyboard.current;
             if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
             if (nextCutKey && kb != null && (kb.bKey.wasPressedThisFrame || kb.pageUpKey.wasPressedThisFrame)) { StopRequested = true; backPending = true; }

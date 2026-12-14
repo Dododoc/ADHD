@@ -28,6 +28,7 @@ DRY, ALL = "--dry" in sys.argv, "--all" in sys.argv
 def flow_cuts():
     flow = json.load(open(P("Assets", "_Project", "Data", "flow.json"), encoding="utf-8"))
     used = set(sum(flow["sequences"].values(), []))
+    used.update(flow.get("tutorial", {}).get("approach", []))   # 12/14: 맨 앞 차 안(O-2)이 빠져 있었음
     for sc in ("mart", "camp"):
         for t in flow[sc]["tails"].values():
             used.update(t["clips"]); used.update(t.get("burnt", [])); used.update(t.get("cart", []))

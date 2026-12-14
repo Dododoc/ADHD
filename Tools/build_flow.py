@@ -134,7 +134,17 @@ ROUTES = {
  _S3: {"m_kids": ["M6-1w", "M5-2k"]},                                                                    # 안내판 앞 → 장난감 섬까지 걸어감
 }
 # 꼬리 생각에 따라 탄 고기 장면이 달라지는 경우: 조리대에 가 있는 채로 고기가 탐
-TAIL_BURNT = {"c_minsu": ["T-1b", "T-2", "T-3"], "c_speaker": ["T-1c", "T-2", "T-3"]}
+# 12/14: 예전 그림의 탄 고기 근접(T-2)은 뺌. T-1 끝에서 이미 탄 고기가 가깝게 보임 (사용자: 이야기가 안 이어짐)
+TAIL_BURNT = {"c_minsu": ["T-1b", "T-3"], "c_speaker": ["T-1c", "T-3"]}
+# 12/14: 탄 고기로 넘어가는 계기. 꼬리 장면 끝 화면에서 멈춘 채 친구 외침 자막 → 눈 깜빡임 → 그릴로 (사용자 승인)
+# 키 = "컷" 또는 "앞 컷>컷". hold = 멈춘 화면에서 기다리는 초 (자막은 그동안), blink = 그다음 눈을 감았다 새 컷에서 뜸
+CUE_BEFORE = {
+    "T-1": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
+    "T-1b": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
+    "T-1c": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
+    "T-1b>T-3": {"hold": 0, "blink": True},     # 돌아보니 멀리 연기 → 그릴 앞 (자리가 바뀜)
+    "T-1c>T-3": {"hold": 0, "blink": True},
+}
 # 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
 # 문구 출처: Tools/build_thought_review.py의 FLOWING (Figma 메모 "맛있네→ 흐생"). M4-2 계열은 12/4에 같은 문구로 추가
 FLOWING = {
@@ -217,7 +227,7 @@ ENDINGS = {  # 변형: 라면 / 맥주. drink(음료 캔 버전)는 12/4부터 �
  "E1": {"name": "뭐였더라?", "clips": ["E1-1", "E1-2"], "drink": ["E1-1d", "E1-2d"]},
  "E2": {"name": "놓치지 않을 거예요", "clips": ["E2-1", "E2-2"], "맥주": ["E2-1b", "E2-2b"]},
  "E3": {"name": "다음, 다음!", "clips": ["E3-1", "E3-2"], "맥주": ["E3-1b", "E3-2b"]},
- "E4": {"name": "가만히 있는데도 바빠", "clips": ["E4-0", "E4-1", "E4-2", "E4-3"], "drink": ["E4-0", "E4-1d", "E4-2d", "E4-3"]},
+ "E4": {"name": "가만히 있는데도 바빠", "clips": ["E4-0", "E4-3"], "drink": ["E4-0", "E4-3"]},   # 12/14 사용자: 예전 근접 그림(컵 · 테이블) 뺌, 무릎 → 무릎
  "E5": {"name": "브레이크 고장", "clips": ["E5-1", "E5-2", "E5-2c"], "맥주": ["E5-1b", "E5-2b"]},
  "E6": {"name": "더 중요한 것 같았어", "clips": ["E6-1", "E6-2", "E6-3"], "drink": ["E6-1d", "E6-2d", "E6-3d"]},
 }
@@ -225,7 +235,7 @@ SEQ = {
  "opening": ["O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],
  "to_checkout": ["K1-1"],
  "to_camp": ["K3-1b", "K3-1c", "K3-2", "K3-2s", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
- "burnt": ["T-1", "T-2", "T-3"],
+ "burnt": ["T-1", "T-3"],
 }
 # 12/8: 결과 장면이 끝난 자리에서 전화가 와 폰을 꺼내며 계산대 쪽으로 출발(K0?-1) → 전화 화면(K0-1) → 계산대 앞 걷기(K1-1).
 # 출발 컷은 결과가 끝난 자리마다 다르므로 계산대로 가는 컷을 결과 컷 뒤에 붙이고, sequences.to_checkout은 비운다 (사용자 선택 '전화 받으며 출발')
@@ -299,7 +309,7 @@ def build():
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"burnt": TAIL_BURNT[k]} if k in TAIL_BURNT else {})) for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
-        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "lines": LINES,
+        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "lines": LINES, "cue_before": CUE_BEFORE,
         "hub_start": hub_start(),
     }
     # 12/9: 전화 컷에서 손에 든 폰 화면의 자리 (Tools/blender_phone_track.py). Unity가 그 위에 통화 화면을 겹침

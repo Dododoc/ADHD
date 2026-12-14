@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,6 +26,17 @@ namespace ADHD.Flow
         [Tooltip("폰 화면 모서리 반지름 (화면 폭 비율). 아이폰 55pt / 393pt ≈ 0.14")]
         [SerializeField] float phoneCorner = 0.12f;
         [Range(0f, 1f)] [SerializeField] float phoneVolume = 0.8f;
+
+        [Header("폰 화면 켜고 끄기 (12/14 사용자)")]
+        [Tooltip("폰을 올리고 내리는 동안은 화면이 못 따라가므로 꺼 둠(검은 폰). 폰 자리가 1초에 화면의 이 비율보다 덜 움직일 때만 켬")]
+        [SerializeField] float phoneSteadySpeed = 0.12f;
+        [Tooltip("지금부터 이만큼 앞뒤(초)까지 멈춰 있어야 켬. 뒤쪽을 미리 봐서 내리기 직전에 먼저 꺼짐")]
+        [SerializeField] Vector2 phoneSteadyWindow = new Vector2(0.1f, 0.3f);
+        [Tooltip("켜지는 시간 · 꺼지는 시간 (초)")]
+        [SerializeField] Vector2 phoneWakeSeconds = new Vector2(0.35f, 0.12f);
+        [Tooltip("통화: 받은 뒤(상대 목소리가 시작된 뒤) 이만큼만 통화 화면을 보이고 끔. 걸으며 통화하는 동안 화면이 흔들려 따로 놀아서")]
+        [SerializeField] float callScreenAfterAnswer = 1.5f;
+        float phWake;       // 0 = 꺼진 화면, 1 = 켜진 화면
 
         const float PW = 393f, PH = 852f;
         Camera phCam; RenderTexture phRT; RawImage phView; Material phMat; AudioSource phAudio, phLoop;
@@ -53,7 +66,7 @@ namespace ADHD.Flow
         /// 컷 → (컷 안 위치 0~1, 화면). "keep" = 앞 화면 그대로. 표에 없는 전화 컷(K0 · K1)은 통화 화면
         static readonly Dictionary<string, (float at, string scr)[]> PhonePlan = new()
         {
-            ["O-3"] = new[] { (0f, "lock_pill"), (0.42f, "memo_write") },
+            ["O-3"] = new[] { (0f, "lock_pill"), (0.42f, "memo") },     // 12/14 사용자: 메모는 타이핑 말고 이미 써 둔 것을 봄
             ["S0-1"] = new[] { (0f, "memo") }, ["S0-2"] = new[] { (0f, "memo") },
             ["MA-2"] = new[] { (0f, "memo") }, ["MA-2r"] = new[] { (0f, "memo") },
             ["M1-1m"] = new[] { (0f, "memo") }, ["M1-1mr"] = new[] { (0f, "memo") },
@@ -186,7 +199,43 @@ namespace ADHD.Flow
             phLocal += Time.deltaTime * Mathf.Max(0.05f, Speed);
             foreach (var c in phClocks) if (c.text != phTime) c.text = phTime;
             if (callGroup.alpha > 0f) phCur?.tick?.Invoke(phLocal);   // 폰이 주머니에 있는 동안에도 소리(진동 · 알림)는 남
+            // 12/14: 폰이 움직이는 동안은 꺼진 화면(영상 속 검은 폰 그대로), 멈추면 아이폰처럼 켜짐. 통화는 받은 순간만
+            bool want = PhoneSteady(cut);
+            if (plan[step].scr == "call" && callTalking && Time.time - callTalkStart > callScreenAfterAnswer) want = false;
+            if (cut.StartsWith("K1")) want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤
+            float wk = want ? phoneWakeSeconds.x : phoneWakeSeconds.y;
+            phWake = Mathf.MoveTowards(phWake, want ? 1f : 0f, Time.deltaTime * Mathf.Max(1f, Speed) / Mathf.Max(0.01f, wk));
+            float lit = Mathf.SmoothStep(0f, 1f, phWake);
+            phView.color = new Color(lit, lit, lit, Mathf.Clamp01(phWake * 4f));
             if (!on && phLoop.isPlaying) phLoop.Stop();
+        }
+
+        /// 폰 자리 표에서 지금 앞뒤(phoneSteadyWindow초) 동안 폰이 거의 안 움직이는지. 표가 없는 컷은 늘 멈춤으로 봄
+        bool PhoneSteady(string cut)
+        {
+            if (phoneTrack?[cut] is not JArray tr || tr.Count < 2) return true;
+            float len = Mathf.Max(0.1f, CutLengthSeconds), t = CutTime01;
+            float from = t - phoneSteadyWindow.x / len, to = t + phoneSteadyWindow.y / len;
+            float first = (float)tr[0][0], last = (float)tr[tr.Count - 1][0];
+            if (first > 0.05f && from < first) return false;     // 폰이 막 화면에 들어오는 중 (아래에서 올라옴)
+            if (last < 0.95f && to > last) return false;         // 곧 화면 밖으로 내림
+            JArray prev = null;
+            foreach (var row in tr.OfType<JArray>())
+            {
+                float rt = (float)row[0];
+                if (prev != null && rt >= from && (float)prev[0] <= to)
+                {
+                    float dt = (rt - (float)prev[0]) * len;
+                    if (dt > 0.005f)
+                    {
+                        float d = Mathf.Abs((float)row[1] - (float)prev[1]) + Mathf.Abs((float)row[2] - (float)prev[2]) + Mathf.Abs((float)row[4] - (float)prev[4]);
+                        if (d / dt > phoneSteadySpeed) return false;
+                    }
+                }
+                if (rt > to) break;
+                prev = row;
+            }
+            return true;
         }
 
         void ShowPhone(PhScreen s)

@@ -1,4 +1,4 @@
-컷 169개: gen 167, keep 1, render 1
+컷 165개: gen 164, render 1
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
@@ -14,9 +14,9 @@ C3-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	72	72
 C4-1	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	0	72	
 C4-1r	gen	Art/Video/A_1211/gen/C4-1_sd25_v2.mp4	72	72	
 C4-2	gen	Art/Video/A_1211/gen/C4-2_sd25_v1.mp4	0	96	
-C5-1i	gen	Art/Video/A_1211/still_phone/C5-1i.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-C5-1m	gen	Art/Video/A_1211/still_phone/C5-1m.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-C5-1s	gen	Art/Video/A_1211/still_phone/C5-1s.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+C5-1i	gen	Art/Video/A_1211/still_phone/C5-1i.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+C5-1m	gen	Art/Video/A_1211/still_phone/C5-1m.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+C5-1s	gen	Art/Video/A_1211/still_phone/C5-1s.mp4	0	72	12/14 폰 화면 컷: CA-4 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 C6a-1	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	168	72	
 C6b-1	gen	Art/Video/A_1211/gen/C6b-1_sd25_v1.mp4	0	144	
 C6c-1	gen	Art/Video/A_1211/gen/CA-5_sd25_v1.mp4	168	156	
@@ -30,8 +30,8 @@ CA-7	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	0	96
 CA-7r	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	96	72	
 E1-1	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	
 E1-1d	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	술 캔 없는 판도 기대기 영상 그대로 (사용자 결정)
-E1-2	gen	Art/Video/A_1211/still_phone/E1-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C35_E1-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-E1-2d	gen	Art/Video/A_1211/still_phone/E1-2d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C65_E1-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+E1-2	gen	Art/Video/A_1211/still_phone/E1-2.mp4	0	60	12/14 폰 화면 컷: E1-1 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+E1-2d	gen	Art/Video/A_1211/still_phone/E1-2d.mp4	0	60	12/14 폰 화면 컷: E1-1d 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 E2-1	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	0	72	
 E2-1b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	0	72	
 E2-2	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	72	72	
@@ -41,10 +41,6 @@ E3-1b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	0	72
 E3-2	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	72	84	
 E3-2b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	72	84	
 E4-0	gen	Art/Video/A_1211/gen/E4-0_sd25_v1.mp4	0	96	
-E4-1	gen	Art/Video/A_1211/still_phone/E4-1.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C49_E4-1_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-E4-1d	gen	Art/Video/A_1211/still_phone/E4-1d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C66_E4-1d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-E4-2	gen	Art/Video/A_1211/still_phone/E4-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C50_E4-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-E4-2d	gen	Art/Video/A_1211/still_phone/E4-2d.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 E4-3	gen	Art/Video/A_1211/gen/E4-3_sd25_v1.mp4	0	96	
 E5-1	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	0	72	
 E5-1b	gen	Art/Video/A_1211/gen/E5-1b_sd25_v1.mp4	0	72	
@@ -121,23 +117,23 @@ M2-2s	gen	Art/Video/A_1211/gen/M2-2s_dm25draft_n8_24.mp4	0	456	12/14 1+1 쪽 길
 M2-3s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	0	228	드리미나 Draft (12/14 2차 묶음)
 M2-4s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	228	156	드리미나 Draft (12/14 2차 묶음)
 M3-0sp	gen	Art/Video/A_1211/gen/M3-0sp_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
-M3-1	gen	Art/Video/A_1211/still_phone/M3-1.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M3-1c	gen	Art/Video/A_1211/still_phone/M3-1c.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M3-1g	gen	Art/Video/A_1211/still_phone/M3-1g.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M3-1n	gen	Art/Video/A_1211/still_phone/M3-1n.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M3-1s	gen	Art/Video/A_1211/still_phone/M3-1s.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M3-1sp	gen	Art/Video/A_1211/still_phone/M3-1sp.mp4	0	60	12/14 폰 화면 컷: M3-0sp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1	gen	Art/Video/A_1211/still_phone/M3-1.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1c	gen	Art/Video/A_1211/still_phone/M3-1c.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1g	gen	Art/Video/A_1211/still_phone/M3-1g.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1n	gen	Art/Video/A_1211/still_phone/M3-1n.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1s	gen	Art/Video/A_1211/still_phone/M3-1s.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1sp	gen	Art/Video/A_1211/still_phone/M3-1sp.mp4	0	60	12/14 폰 화면 컷: M3-0sp 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M3-2	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	0	84	12/12 받은 영상(손 합성)
 M3-2p	gen	Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4	0	84	12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄
 M4-0gp	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	M4-0p와 같은 렌더(폰 화면만 다름)
 M4-0gt	gen	Art/Video/A_1211/gen/M4-0gt_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
 M4-0p	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	12/14 새 계정, 캠핑 선반 앞에서 폰을 듦
-M4-1	gen	Art/Video/A_1211/still_phone/M4-1.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1g	gen	Art/Video/A_1211/still_phone/M4-1g.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1gp	gen	Art/Video/A_1211/still_phone/M4-1gp.mp4	0	60	12/14 폰 화면 컷: M4-0gp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1gt	gen	Art/Video/A_1211/still_phone/M4-1gt.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1p	gen	Art/Video/A_1211/still_phone/M4-1p.mp4	0	60	12/14 폰 화면 컷: M4-0p 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1t	gen	Art/Video/A_1211/still_phone/M4-1t.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1	gen	Art/Video/A_1211/still_phone/M4-1.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1g	gen	Art/Video/A_1211/still_phone/M4-1g.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1gp	gen	Art/Video/A_1211/still_phone/M4-1gp.mp4	0	60	12/14 폰 화면 컷: M4-0gp 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1gt	gen	Art/Video/A_1211/still_phone/M4-1gt.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1p	gen	Art/Video/A_1211/still_phone/M4-1p.mp4	0	60	12/14 폰 화면 컷: M4-0p 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1t	gen	Art/Video/A_1211/still_phone/M4-1t.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-2	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	18	72	허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)
 M4-2p	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	0	84	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
 M4-2t	gen	Art/Video/A_1211/gen/M4-2t_dm25draft_n5_24.mp4	0	84	12/14 장난감 섬 앞 폰 내림 (렌더보다 덜 올려 봄)
@@ -158,15 +154,15 @@ MA-6	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	MA-2와 렌더가 �
 MA-6r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	96	MA-5r 결과를 같이 씀 (12/14)
 MA-8	gen	Art/Video/A_1211/gen/MA-8_dm25draft_n2_24.mp4	0	96	12/14 새 계정 다시: 왼쪽으로 돌아 선반 앞까지 (1차 b1은 덜 돌아 안 씀)
 MA-8w	gen	Art/Video/A_1211/gen/MA-8w_dm25draft_n10_24.mp4	0	240	12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)
-O-3	gen	Art/Video/A_1211/still_phone/O-3.mp4	0	192	12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+O-2	gen	Art/Video/A_1211/gen/O-2_sd25_v2.mp4	0	144	아래 가운데 손은 나중에 처리
+O-3	gen	Art/Video/A_1211/still_phone/O-3.mp4	0	192	12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 O-4	gen	Art/Video/A_1211/gen/O-4_sd25_v2.mp4	0	96	
+S0-1	gen	Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4	0	97	12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104
 S0-2	gen	Art/Video/A_1211/gen/S0-2_sd25_v4.mp4	0	84	
 S1-1	gen	Art/Video/A_1211/gen/S1-1_sd25_v1.mp4	0	204	12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴
 S1-3	gen	Art/Video/A_1211/gen/S1-3_sd25_v1.mp4	0	72	카메라 거의 멈춤 (생각 고르는 화면)
 T-1	gen	Art/Video/A_1211/gen/T-1_sd25_v2.mp4	0	84	
 T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
 T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
-T-2	gen	Art/Video/A_1211/still_phone/T-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C30_T-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
-S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
 K0k-3	render	Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4	0	492	새 렌더
