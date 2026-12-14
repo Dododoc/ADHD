@@ -1,4 +1,4 @@
-컷 169개: gen 166, keep 1, render 2
+컷 169개: gen 167, keep 1, render 1
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
@@ -7,6 +7,7 @@ C1-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	0	72
 C1b-1	gen	Art/Video/A_1211/gen/C1b-1_sd25_v1.mp4	0	72	
 C1c-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	338	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
 C1c-1r	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	410	72	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
+C1c-2	gen	Art/Video/A_1211/gen/C1c-2_pf_v1_24.mp4	0	97	12/14 처음·끝 = C1c-1 마지막 장면, 옆 가족이 함께 놂 (렌더 없음: 렌더엔 빼기로 한 사람 기둥이 남아 있었음)
 C2-1	gen	Art/Video/A_1211/gen/C2-1_sd25_v1.mp4	0	72	
 C2b-1	gen	Art/Video/A_1211/gen/C2b-1_sd25_v1.mp4	0	72	
 C3-1	gen	Art/Video/A_1211/gen/C1-1_sd25_v3.mp4	72	72	
@@ -168,5 +169,4 @@ T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120
 T-2	gen	Art/Video/A_1211/still_phone/T-2.mp4	0	60	12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C30_T-2_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
 S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
-C1c-2	render	Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4	0	96	새 렌더
 K0k-3	render	Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4	0	492	새 렌더

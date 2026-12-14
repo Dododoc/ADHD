@@ -48,12 +48,12 @@
   "mtime": 1797148463
  },
  "C1c-2": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4",
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/C1c-2_pf_v1_24.mp4",
   "from": 0,
-  "frames": 96,
-  "note": "새 렌더",
-  "mtime": 1797158338
+  "frames": 97,
+  "note": "12/14 처음·끝 = C1c-1 마지막 장면, 옆 가족이 함께 놂 (렌더 없음: 렌더엔 빼기로 한 사람 기둥이 남아 있었음)",
+  "mtime": 1797238636
  },
  "C2-1": {
   "kind": "gen",

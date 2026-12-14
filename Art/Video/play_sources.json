@@ -620,6 +620,12 @@
    "from": 0,
    "frames": 60,
    "note": "12/14 폰 화면 컷: Art/Renders/keyframes/camp/styled/C67_E4-2d_end.png 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "C1c-2": {
+   "file": "Art/Video/A_1211/gen/C1c-2_pf_v1_24.mp4",
+   "from": 0,
+   "frames": 97,
+   "note": "12/14 처음·끝 = C1c-1 마지막 장면, 옆 가족이 함께 놂 (렌더 없음: 렌더엔 빼기로 한 사람 기둥이 남아 있었음)"
   }
  }
 }
