@@ -24,7 +24,7 @@ namespace ADHD.Flow
         [Tooltip("폰 화면 흐림 (밉 바이어스). 영상의 부드러움과 맞춤")]
         [Range(0f, 2f)] [SerializeField] float phoneSoft = 0.5f;
         [Tooltip("폰 화면 모서리 반지름 (화면 폭 비율). 아이폰 55pt / 393pt ≈ 0.14")]
-        [SerializeField] float phoneCorner = 0.12f;
+        [SerializeField] float phoneCorner = 0.06f;   // 12/14 점검: 영상 속 폰 모서리는 폭의 0.03~0.09 → 0.12는 위 두 모서리에 검은 삼각형이 남음
         [Range(0f, 1f)] [SerializeField] float phoneVolume = 0.8f;
 
         [Header("폰 화면 켜고 끄기 (12/14 사용자)")]
@@ -202,7 +202,7 @@ namespace ADHD.Flow
             // 12/14: 폰이 움직이는 동안은 꺼진 화면(영상 속 검은 폰 그대로), 멈추면 아이폰처럼 켜짐. 통화는 받은 순간만
             bool want = PhoneSteady(cut);
             if (plan[step].scr == "call" && callTalking && Time.time - callTalkStart > callScreenAfterAnswer) want = false;
-            if (cut.StartsWith("K1")) want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤
+            if (cut.StartsWith("K1") && cut != "K1-1f") want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤 (K1-1f는 여기서 울리고 받음, 12/14)
             float wk = want ? phoneWakeSeconds.x : phoneWakeSeconds.y;
             phWake = Mathf.MoveTowards(phWake, want ? 1f : 0f, Time.deltaTime * Mathf.Max(1f, Speed) / Mathf.Max(0.01f, wk));
             float lit = Mathf.SmoothStep(0f, 1f, phWake);

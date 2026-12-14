@@ -2,6 +2,7 @@
 - 사람 모델: MPFB 애드온 + MakeHuman system assets (CC0) — 마트 직원 · 손님(`CHR_staff_*`, `CHR_shopper_*`), 캠핑 친구(`CHR_friend_*`). 몸 · 옷 · 머리 형태만 쓰고 색은 평면 3단으로 바꿈. https://static.makehumancommunity.org/
 - 소리 "Supermarket" by Soundkrampf (Freesound #237331, CC0) — 마트 배경음 `Assets/_Project/Audio/Ambience/amb_mart_room_loop.wav` (60초 루프로 자름). https://freesound.org/people/Soundkrampf/sounds/237331/
 - Pretendard 1.3.9 (SIL OFL 1.1, Kil Hyung-jin / orioncactus) — 폰 화면 글꼴 (Assets/_Project/Art/Phone/Resources/PhoneFonts)
+- Gaegu (SIL OFL 1.1, The Gaegu Project Authors) — 끝 일기장 손글씨 (Assets/_Project/Art/Diary/Resources/DiaryFonts, 12/14)
 - Phosphor Icons 2.1.1 (MIT) — 폰 화면 아이콘 글꼴 (Assets/_Project/Art/Phone/Resources/PhoneFonts)
 - 폰 소리 (벨소리 · 메시지 · 알림 · 진동 · 자판 · 잠금) — 직접 합성 (`Tools/make_phone_sounds.py`, Apple 소리 · 선율 쓰지 않음)
 - 폰 속 사진 — 우리 영상 프레임 (`Tools/make_phone_photos.py`)

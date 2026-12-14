@@ -215,6 +215,22 @@
   "note": "",
   "mtime": 1797150917
  },
+ "D-0": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/D-0_pf_v1_24.mp4",
+  "from": 0,
+  "frames": 97,
+  "note": "12/14 일기장 → 사진 속으로 (처음·끝 그림 4초, 52크레딧). 그림 Art/Concept/diary_1214/diary_open.png",
+  "mtime": 1797252479
+ },
+ "D-0r": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4",
+  "from": 0,
+  "frames": 97,
+  "note": "12/14 D-0을 거꾸로: 사진에서 빠져나와 펼친 일기장으로 (끝). Unity가 오른쪽 면에 손글씨",
+  "mtime": 1797252517
+ },
  "E1-1": {
   "kind": "gen",
   "file": "Art/Video/A_1211/gen/E1-1_sd25_v3.mp4",
@@ -457,27 +473,27 @@
  },
  "K0f-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
-  "from": 84,
+  "file": "Art/Video/A_1211/clock_fix/K0f-1.mp4",
+  "from": 0,
   "frames": 192,
-  "note": "12/12 받은 영상(손 합성)",
-  "mtime": 1797064023
+  "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0f-1.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4\", \"from\": 84, \"frames\": 192, \"note\": \"12/12 받은 영상(손 합성)\"}",
+  "mtime": 1797248596
  },
  "K0g-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4",
-  "from": 84,
+  "file": "Art/Video/A_1211/clock_fix/K0g-1.mp4",
+  "from": 0,
   "frames": 264,
-  "note": "12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄",
-  "mtime": 1797189682
+  "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0g-1.mp4)",
+  "mtime": 1797249612
  },
  "K0h-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
-  "from": 0,
-  "frames": 192,
-  "note": "12/11 받은 영상(손 합성), 예전 렌더 기준",
-  "mtime": 1797003105
+  "file": "Art/Video/A_1211/clock_fix/K0h-1.mp4",
+  "from": 24,
+  "frames": 168,
+  "note": "12/14 앞 1초(하얀 화면 폰을 든 장면) 자름 (사용자 승인) / 12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0h-1.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4\", \"from\": 0, \"frames\": 192, \"note\": \"12/11 받은 영상(손 합성), 예전 렌더 기준\"}",
+  "mtime": 1797248755
  },
  "K0i-1": {
   "kind": "gen",
@@ -511,35 +527,19 @@
   "note": "드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감",
   "mtime": 1797185067
  },
- "K0k-2": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4",
-  "from": 132,
-  "frames": 204,
-  "note": "임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남",
-  "mtime": 1797185142
- },
  "K0k-3": {
-  "kind": "render",
-  "file": "Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4",
-  "from": 0,
-  "frames": 492,
-  "note": "새 렌더",
-  "mtime": 1797177455
+  "kind": "gen",
+  "file": "Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4",
+  "from": 240,
+  "frames": 228,
+  "note": "12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임",
+  "mtime": 1797190201
  },
  "K0l-1": {
   "kind": "gen",
   "file": "Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4",
   "from": 0,
   "frames": 132,
-  "note": "임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김",
-  "mtime": 1797185156
- },
- "K0l-2": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4",
-  "from": 132,
-  "frames": 180,
   "note": "임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김",
   "mtime": 1797185156
  },
@@ -574,6 +574,14 @@
   "frames": 252,
   "note": "K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상",
   "mtime": 1797003105
+ },
+ "K1-1f": {
+  "kind": "gen",
+  "file": "Art/Video/A_1211/call_hold/K1-1f.mp4",
+  "from": 0,
+  "frames": 344,
+  "note": "12/14 K1-1 첫 장면(폰을 두 손으로 든 장면)을 3.8초(91프레임) 멈춘 뒤 K1-1. K0f-1 · K0h-1 뒤에서 이 멈춘 동안 울리고 받음 (K1-1은 0.6초 만에 폰을 내림)",
+  "mtime": 1797249929
  },
  "K1-1k": {
   "kind": "gen",
@@ -623,14 +631,6 @@
   "note": "드리미나 Draft (12/13)",
   "mtime": 1797173394
  },
- "K2-1m": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/gen/K2-1m_dm25draft_b1_24.mp4",
-  "from": 0,
-  "frames": 72,
-  "note": "드리미나 Draft (12/14), 흠: 카트 속 라면 묶음이 빨간 그릇 라면으로 바뀜",
-  "mtime": 1797184345
- },
  "K2-1n": {
   "kind": "gen",
   "file": "Art/Video/A_1211/gen/K2-1n_dm25draft_b1_24.mp4",
@@ -662,14 +662,6 @@
   "frames": 60,
   "note": "12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음",
   "mtime": 1797188923
- },
- "K2e-1": {
-  "kind": "gen",
-  "file": "Art/Video/A_1211/gen/K2e-1_dm25draft_n9d_24.mp4",
-  "from": 0,
-  "frames": 60,
-  "note": "12/14 임시: 첫 장면이 시작 그림보다 멀리서 시작(친구가 덜 가까움) — 이음새 튐",
-  "mtime": 1797189261
  },
  "K2f-1": {
   "kind": "gen",
@@ -883,8 +875,8 @@
   "kind": "gen",
   "file": "Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4",
   "from": 0,
-  "frames": 204,
-  "note": "12/14 새 계정. 흠: 냄비가 은색(뒤 시식 장면은 검은 냄비) → 이음새 깜빡임",
+  "frames": 156,
+  "note": "12/14 (사용자 승인) 끝 2초(은색 냄비 근접) 자르고 M2-1b 앞 깜빡임",
   "mtime": 1797186376
  },
  "M2-2": {
@@ -985,19 +977,19 @@
  },
  "M3-2": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
+  "file": "Art/Video/A_1211/clock_fix/M4-2.mp4",
   "from": 0,
-  "frames": 84,
-  "note": "12/12 받은 영상(손 합성)",
-  "mtime": 1797064023
+  "frames": 72,
+  "note": "12/14 (사용자 승인) 첫 1.5초 손이 셋 → 같은 자리 · 같은 움직임의 M4-2 영상(시계 고친 것)을 씀. 예전: {\"file\": \"Art/Video/A_1211/clock_fix/M3-2.mp4\", \"from\": 0, \"frames\": 84, \"note\": \"12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2.mp4) / 예전: {\\\"file\\\": \\\"Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4\\\", \\\"from\\\": 0, \\\"frames\\\": 84, \\\"note\\\": \\\"12/12 받은 영상(손 합성)\\\"}\"}",
+  "mtime": 1797248480
  },
  "M3-2p": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4",
+  "file": "Art/Video/A_1211/clock_fix/M3-2p.mp4",
   "from": 0,
   "frames": 84,
-  "note": "12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄",
-  "mtime": 1797189682
+  "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2p.mp4)",
+  "mtime": 1797248390
  },
  "M4-0gp": {
   "kind": "gen",
@@ -1073,11 +1065,11 @@
  },
  "M4-2": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
-  "from": 18,
+  "file": "Art/Video/A_1211/clock_fix/M4-2.mp4",
+  "from": 0,
   "frames": 72,
-  "note": "허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)",
-  "mtime": 1797186600
+  "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M4-2.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4\", \"from\": 18, \"frames\": 72, \"note\": \"허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)\"}",
+  "mtime": 1797248480
  },
  "M4-2p": {
   "kind": "gen",
@@ -1289,11 +1281,11 @@
  },
  "T-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/T-1_sd25_v2.mp4",
+  "file": "Art/Video/A_1211/gen/T-1_dm25draft_v1_24.mp4",
   "from": 0,
   "frames": 84,
-  "note": "",
-  "mtime": 1797151689
+  "note": "12/14 새로 뽑음: 앉은 채 고개만 돌려 탄 고기를 봄, 옆 가족 기둥 뺀 렌더(camp_nofam_1214), 드리미나 m2v 4초 104",
+  "mtime": 1797246883
  },
  "T-1b": {
   "kind": "gen",

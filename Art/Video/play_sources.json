@@ -328,10 +328,10 @@
    "note": "12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
   },
   "K0h-1": {
-   "file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4",
-   "from": 0,
-   "frames": 192,
-   "note": "12/11 받은 영상(손 합성), 예전 렌더 기준"
+   "file": "Art/Video/A_1211/clock_fix/K0h-1.mp4",
+   "from": 24,
+   "frames": 168,
+   "note": "12/14 앞 1초(하얀 화면 폰을 든 장면) 자름 (사용자 승인) / 12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0h-1.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4\", \"from\": 0, \"frames\": 192, \"note\": \"12/11 받은 영상(손 합성), 예전 렌더 기준\"}"
   },
   "K1-1": {
    "file": "Art/Video/A_1211/gen/K1-1_splice_dress191+k11t62_24.mp4",
@@ -340,16 +340,16 @@
    "note": "12/14 꾸민 계산대: dress v1 0~190 + 이어 뽑은 영상 1~62 (생성이 2프레임 앞서 시작해 1부터)"
   },
   "M3-2": {
-   "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
+   "file": "Art/Video/A_1211/clock_fix/M4-2.mp4",
    "from": 0,
-   "frames": 84,
-   "note": "12/12 받은 영상(손 합성)"
+   "frames": 72,
+   "note": "12/14 (사용자 승인) 첫 1.5초 손이 셋 → 같은 자리 · 같은 움직임의 M4-2 영상(시계 고친 것)을 씀. 예전: {\"file\": \"Art/Video/A_1211/clock_fix/M3-2.mp4\", \"from\": 0, \"frames\": 84, \"note\": \"12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2.mp4) / 예전: {\\\"file\\\": \\\"Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4\\\", \\\"from\\\": 0, \\\"frames\\\": 84, \\\"note\\\": \\\"12/12 받은 영상(손 합성)\\\"}\"}"
   },
   "K0f-1": {
-   "file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4",
-   "from": 84,
+   "file": "Art/Video/A_1211/clock_fix/K0f-1.mp4",
+   "from": 0,
    "frames": 192,
-   "note": "12/12 받은 영상(손 합성)"
+   "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0f-1.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4\", \"from\": 84, \"frames\": 192, \"note\": \"12/12 받은 영상(손 합성)\"}"
   },
   "K3-1": {
    "file": "Art/Video/A_1211/gen/K3-1_sd25b.mp4",
@@ -448,10 +448,10 @@
    "note": "MA-5r 결과를 같이 씀 (12/14)"
   },
   "M4-2": {
-   "file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4",
-   "from": 18,
+   "file": "Art/Video/A_1211/clock_fix/M4-2.mp4",
+   "from": 0,
    "frames": 72,
-   "note": "허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)"
+   "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M4-2.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4\", \"from\": 18, \"frames\": 72, \"note\": \"허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)\"}"
   },
   "M2-2": {
    "file": "Art/Video/A_1211/gen/M2-2_queuefix_bob.mp4",
@@ -626,6 +626,54 @@
    "from": 0,
    "frames": 97,
    "note": "12/14 처음·끝 = C1c-1 마지막 장면, 옆 가족이 함께 놂 (렌더 없음: 렌더엔 빼기로 한 사람 기둥이 남아 있었음)"
+  },
+  "T-1": {
+   "file": "Art/Video/A_1211/gen/T-1_dm25draft_v1_24.mp4",
+   "from": 0,
+   "frames": 84,
+   "note": "12/14 새로 뽑음: 앉은 채 고개만 돌려 탄 고기를 봄, 옆 가족 기둥 뺀 렌더(camp_nofam_1214), 드리미나 m2v 4초 104"
+  },
+  "K0k-3": {
+   "file": "Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4",
+   "from": 240,
+   "frames": 228,
+   "note": "12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임"
+  },
+  "M3-2p": {
+   "file": "Art/Video/A_1211/clock_fix/M3-2p.mp4",
+   "from": 0,
+   "frames": 84,
+   "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2p.mp4)"
+  },
+  "K0g-1": {
+   "file": "Art/Video/A_1211/clock_fix/K0g-1.mp4",
+   "from": 0,
+   "frames": 264,
+   "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0g-1.mp4)"
+  },
+  "M2-1s": {
+   "file": "Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4",
+   "from": 0,
+   "frames": 156,
+   "note": "12/14 (사용자 승인) 끝 2초(은색 냄비 근접) 자르고 M2-1b 앞 깜빡임"
+  },
+  "K1-1f": {
+   "file": "Art/Video/A_1211/call_hold/K1-1f.mp4",
+   "from": 0,
+   "frames": 344,
+   "note": "12/14 K1-1 첫 장면(폰을 두 손으로 든 장면)을 3.8초(91프레임) 멈춘 뒤 K1-1. K0f-1 · K0h-1 뒤에서 이 멈춘 동안 울리고 받음 (K1-1은 0.6초 만에 폰을 내림)"
+  },
+  "D-0": {
+   "file": "Art/Video/A_1211/gen/D-0_pf_v1_24.mp4",
+   "from": 0,
+   "frames": 97,
+   "note": "12/14 일기장 → 사진 속으로 (처음·끝 그림 4초, 52크레딧). 그림 Art/Concept/diary_1214/diary_open.png"
+  },
+  "D-0r": {
+   "file": "Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4",
+   "from": 0,
+   "frames": 97,
+   "note": "12/14 D-0을 거꾸로: 사진에서 빠져나와 펼친 일기장으로 (끝). Unity가 오른쪽 면에 손글씨"
   }
  }
 }

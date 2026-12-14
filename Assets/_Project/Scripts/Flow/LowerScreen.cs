@@ -70,7 +70,7 @@ namespace ADHD.Flow
         [Header("후처리: 흑백 톤 (위 화면과 맞추기)")]
         [SerializeField] Shader lookShader;
         [Tooltip("F5로 컬러 톤 → 흑백 톤 → 픽셀화 → 끔(원본) 순서로 바꿈. 바꿀 때 왼쪽 위에 이름이 잠깐 뜬다")]
-        [SerializeField] LookMode lookMode = LookMode.Color;
+        [SerializeField] LookMode lookMode = LookMode.Off;   // 12/14 사용자: 기본은 원본(톤 처리 없음), 전체 영상. F5로 바꿔 볼 수는 있음
         [Range(0.5f, 2.5f)] [SerializeField] float contrast = 1.3f;   // v07 한 프레임으로 맞춤: 대비 1.3 · 밝기 1.1이면 평균 밝기 0.51 (코믹 시안 그림 0.49)
         [Range(0.3f, 1.5f)] [SerializeField] float brightness = 1.1f;
         [Tooltip("밝기를 몇 단계로 끊는지 (3~4가 만화 풍)")]
@@ -130,6 +130,13 @@ namespace ADHD.Flow
         Image dim, curtain;
         CanvasGroup diary;
         Text diaryText, diaryQuestion;
+        // 12/14: 일기장 영상(사진에서 빠져나와 펼친 일기장으로)이 있으면 그 마지막 장면의 빈 오른쪽 면에 손글씨로 적음
+        [SerializeField] string diaryClip = "D-0r";
+        [SerializeField] Vector2 diaryPageMin = new Vector2(0.522f, 0.08f), diaryPageMax = new Vector2(0.832f, 0.668f);   // 오른쪽 면 안쪽 (화면 비율, 아래가 0)
+        [SerializeField] int diaryInkSize = 40;
+        [SerializeField] Color32 diaryInk = new Color32(52, 44, 60, 255);
+        CanvasGroup diaryInkGroup;
+        Text diaryInkText;
         Coroutine curtainRoutine;
         Text landed, label;
         RectTransform landRect;
@@ -201,6 +208,13 @@ namespace ADHD.Flow
             diaryText.lineSpacing = 1.5f; diaryText.supportRichText = true;
             // 일기 아래, 책상 위에 뜨는 질문 한 줄 (일기가 다 적힌 뒤)
             diaryQuestion = UiKit.Label("DiaryQuestion", UiKit.Rect("QuestionBox", desk.transform, new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.14f)), 38, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
+            // 일기장 영상 위 손글씨 (오른쪽 면). 글꼴 Gaegu (OFL, Assets/_Project/Art/Diary/Resources/DiaryFonts)
+            var ink = UiKit.Rect("DiaryInk", frame, diaryPageMin, diaryPageMax);
+            diaryInkGroup = ink.gameObject.AddComponent<CanvasGroup>(); diaryInkGroup.alpha = 0; diaryInkGroup.blocksRaycasts = false;
+            diaryInkText = UiKit.Label("DiaryInkText", ink, diaryInkSize, TextAnchor.UpperLeft, diaryInk);
+            var hand = Resources.Load<Font>("DiaryFonts/Gaegu-Regular"); if (hand != null) diaryInkText.font = hand;
+            diaryInkText.lineSpacing = 1.08f; diaryInkText.supportRichText = true;
+            diaryInkText.horizontalOverflow = HorizontalWrapMode.Wrap; diaryInkText.verticalOverflow = VerticalWrapMode.Overflow;
             curtain = UiKit.Fill("Curtain", frame, new Color(0, 0, 0, 0f));
             landRect = UiKit.Rect("Land", frame, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.98f));
             landed = UiKit.Label("LandText", landRect, 44, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
@@ -644,6 +658,7 @@ namespace ADHD.Flow
 
         IEnumerator PlayOne(string cutId)
         {
+            if (cutId != diaryClip && diaryInkGroup.alpha > 0f) { diaryInkGroup.alpha = 0f; diaryInkText.text = ""; }   // 일기 손글씨는 일기장 영상에서만
             yield return BeginCutFx(cutId);     // 이 컷 앞의 암전 (K3-1b)
             StartLines(cutId);      // 이 컷의 대사 자막
             StartCutFx(cutId);      // 깜빡임 · 가격 숫자 · 암전 풀기 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
@@ -814,6 +829,7 @@ namespace ADHD.Flow
         /// 끝 장면: 일기장이 나타나고 문장이 한 줄씩 적힌다 (lineSeconds = 한 줄에 걸리는 시간). question이 있으면 다 적힌 뒤 아래에 뜬다
         public IEnumerator Diary(string[] lines, float lineSeconds, string question = null)
         {
+            if (!string.IsNullOrEmpty(diaryClip) && HasVideo(diaryClip)) { yield return DiaryInk(lines, lineSeconds, question); yield break; }
             labelText = "일기장 (자리 표시)"; label.text = showCutLabel ? labelText : "";
             ClearSubtitle(); SetCall(false); SetPhotoMark(false);
             diaryText.text = ""; diaryQuestion.text = question ?? "";
@@ -838,12 +854,49 @@ namespace ADHD.Flow
             qc.a = 1; diaryQuestion.color = qc;
         }
 
+        /// 12/14: 일기장 영상(D-0r: 사진에서 빠져나와 펼친 일기장으로)을 틀고, 멈춘 마지막 장면의 빈 오른쪽 면에 손글씨로 한 줄씩.
+        /// 타이핑이 아니라 글자가 잉크처럼 번지며 나타남 (앞 글자부터 차례로 투명 → 진하게). 질문은 일기 아래 한 줄 띄워 같은 손글씨로
+        IEnumerator DiaryInk(string[] lines, float lineSeconds, string question)
+        {
+            ClearSubtitle(); SetCall(false); SetPhotoMark(false);
+            diaryInkText.text = ""; diaryInkGroup.alpha = 1;
+            yield return PlayCut(diaryClip);     // 마지막 장면(펼친 일기장)이 화면에 남음
+            labelText = "일기장"; label.text = showCutLabel ? labelText : "";
+            var all = new List<string>(lines);
+            if (!string.IsNullOrEmpty(question)) { all.Add(""); all.Add(question); }
+            string ink = ColorUtility.ToHtmlStringRGB(diaryInk);
+            var done = new System.Text.StringBuilder();
+            foreach (var line in all)
+            {
+                if (line.Length == 0) { done.Append('\n'); continue; }
+                float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(line.Length / 18f, 0.6f, 1.4f);
+                const float spread = 4f;      // 동시에 번지고 있는 글자 수
+                for (float t = 0; t < 1f; t += Time.deltaTime / sec)
+                {
+                    float head = t * (line.Length + spread);
+                    var sb = new System.Text.StringBuilder(done.ToString());
+                    for (int i = 0; i < line.Length; i++)
+                    {
+                        float a = Mathf.Clamp01((head - i) / spread);
+                        if (a <= 0f) break;
+                        sb.Append("<color=#").Append(ink).Append(((int)(a * 255)).ToString("X2")).Append('>').Append(line[i]).Append("</color>");
+                    }
+                    diaryInkText.text = sb.ToString();
+                    yield return null;
+                }
+                done.Append(line).Append('\n');
+                diaryInkText.text = done.ToString();
+                yield return new WaitForSeconds(lineSeconds * 0.25f);
+            }
+        }
+
         public void Clear()
         {
             seenCuts.Clear(); backPending = false;
             StopCutFx(); dipped = false; if (dipCover != null) SetDip(0f);
             SetPhotoMark(false);
             diary.alpha = 0;
+            diaryInkGroup.alpha = 0; diaryInkText.text = "";
             shownCut = null;
             if (memoryCue) memoryCue.enabled = false;
             ClearSubtitle(); callOn = false; callGroup.alpha = 0;

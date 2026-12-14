@@ -29,6 +29,7 @@ def flow_cuts():
     flow = json.load(open(P("Assets", "_Project", "Data", "flow.json"), encoding="utf-8"))
     used = set(sum(flow["sequences"].values(), []))
     used.update(flow.get("tutorial", {}).get("approach", []))   # 12/14: 맨 앞 차 안(O-2)이 빠져 있었음
+    if flow.get("diary", {}).get("clip"): used.add(flow["diary"]["clip"])   # 12/14: 끝 일기장 영상(D-0r)
     for sc in ("mart", "camp"):
         for t in flow[sc]["tails"].values():
             used.update(t["clips"]); used.update(t.get("burnt", [])); used.update(t.get("cart", []))

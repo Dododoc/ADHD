@@ -104,17 +104,18 @@ for _k in ("c_tomorrow", "c_star", "c_space"):
 # drink = 음료를 집었는가 (M6의 냉장고에서만). 엔딩 규칙(유형)은 그대로
 MART_RESULTS = {  # 유형: 빠뜨림 = 추가 물건 없음 / 더함 = 추가 물건 있음. cart = 계산대 카트 컷
  "M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": True, "drink": False, "extra": None, "cart": ["K2-1a", "K2a-1"]},
- "M2": {"name": "시식 · 라면", "type": "더함", "meat": False, "drink": False, "extra": "라면", "cart": ["K2-1m", "K2h-1m", "K2f-1m", "K2b-1"]},
- "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
- "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
- "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1", "K2e-1"]},
+ "M2": {"name": "시식 · 라면", "type": "더함", "meat": False, "drink": False, "extra": "라면", "cart": ["K2h-1m", "K2f-1m", "K2b-1"]},
+ "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1"]},
+ "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1"]},
+ "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": False, "drink": False, "extra": None, "cart": ["K2-1", "K2h-1", "K2f-1"]},
  "M6": {"name": "콜라보 맥주", "type": "더함", "meat": False, "drink": True, "extra": "맥주", "cart": ["K2-1n", "K2h-1n", "K2f-1n", "K2d-1"]},
 }
 # 12/8 밤 2차 (사용자 결정, 메모 K2-1 "친구가 고기 없는 걸"): 카트를 내려다보던 친구가 "어? 고기 어딨어?"(K2-1 대사) →
 # 같은 자리에서 이어서 친구가 "기다려 봐, 내가 가져올게" 하고 정육 코너로 뛰어감, 고개로 따라감(K2h-1, 뛰는 발소리는 Unity) →
 # 친구 손이 고기 팩을 카트에 넣음(K2f-1, 영상) → 결과 카트 정지 그림. 카트 내용별로 m(M2 라면) · n(M6 음료 · 맥주).
 # 가운데의 정지 그림(K2m-1 · K2n-1)은 뺌: 내려다보는 영상에서 그대로 이어지게 (렌즈가 24 → 50으로 확 바뀌지 않게).
-# M3~M5의 끝 그림은 K2e-1(고기 한 팩): K2a-1은 M1의 두 팩이 됨 (K0a-1이 두 팩을 넣음)
+# 12/14 (사용자 승인): K2e-1(친구가 한 걸음 뒤에서 폰을 봄, 이음새 튐)을 빼고 K2f-1 끝에서 바로 매장 밖으로.
+# (예전) M3~M5의 끝 그림은 K2e-1(고기 한 팩): K2a-1은 M1의 두 팩이 됨 (K0a-1이 두 팩을 넣음)
 # 12/14 (사용자): 카트를 보다 고개를 드는 K3-1 · a · k · m · n을 흐름에서 뺌 — 계산대에 도착해 카트를 본 뒤 바로 암전 → 매장 밖(K3-1b). 대사 · 생각이 걸려 있지 않았음. 되돌리려면 cart 목록 끝에 다시 넣음
 # 12/8 밤 2차: 카트를 보다 고개를 드는 K3-1은 카트 속이 결과마다 달라 to_camp에서 빼고 카트 목록 끝에 둠 (a = M1 두 팩, m = M2, n = M6)
 # 그림 번호를 지키려고 남기는 옛 순서 (12/4 전의 계산대 카트 순서). 흐름에서 빠진 K2g · K2i · K2j도 번호는 유지
@@ -139,18 +140,24 @@ TAIL_BURNT = {"c_minsu": ["T-1b", "T-3"], "c_speaker": ["T-1c", "T-3"]}
 # 12/14: 탄 고기로 넘어가는 계기. 꼬리 장면 끝 화면에서 멈춘 채 친구 외침 자막 → 눈 깜빡임 → 그릴로 (사용자 승인)
 # 키 = "컷" 또는 "앞 컷>컷". hold = 멈춘 화면에서 기다리는 초 (자막은 그동안), blink = 그다음 눈을 감았다 새 컷에서 뜸
 CUE_BEFORE = {
+    "D-0>O-3": {"hold": 0, "blink": True}, "D-0r": {"hold": 0, "blink": True},   # 12/14 일기장 들어가고 나오기
+    "K0f-1>K1-1f": {"hold": 0, "blink": True}, "K0h-1>K1-1f": {"hold": 0, "blink": True},   # 12/14: 폰이 갑자기 올라와 있는 이음새
+    "M2-1s>M2-1b": {"hold": 0, "blink": True},   # 12/14 (사용자 승인): M2-1s 끝 2초(은색 냄비 근접)를 잘랐음
     "T-1": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
     "T-1b": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
     "T-1c": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},
     "T-1b>T-3": {"hold": 0, "blink": True},     # 돌아보니 멀리 연기 → 그릴 앞 (자리가 바뀜)
     "T-1c>T-3": {"hold": 0, "blink": True},
+    # 12/14 사용자 승인(마트 점검): 장난감 섬 → 통로 걷기(K0k-3 = K0j-1 뒷부분)는 자리가 바뀜, 라면 경로는 계산대 걷기 → 친구가 뛰어가는 컷
+    "K0k-3": {"hold": 0, "blink": True},
+    "K1-1m>K2h-1m": {"hold": 0, "blink": True},
 }
 # 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
 # 문구 출처: Tools/build_thought_review.py의 FLOWING (Figma 메모 "맛있네→ 흐생"). M4-2 계열은 12/4에 같은 문구로 추가
 FLOWING = {
  "M2-1c": {"at": 0.45, "sec": 2.2, "text": "맛있네"},
  "M3-1s": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"}, "M3-1sp": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"},
- "M5-3": {"at": 0.5, "sec": 2.4, "text": "오 이런 고양이 인형도 / 파려나?"},   # 12/9 사용자 메모: 인형 앞에서 머뭇거릴 때
+ "M5-3": {"at": 0.5, "sec": 2.4, "text": "진짜 똑같이 / 생겼네…"},   # 12/14 (사용자 승인): 꼬리 생각에서 이미 인형을 봐서 "파려나?"는 순서가 거꾸로   # 12/9 사용자 메모: 인형 앞에서 머뭇거릴 때
  "M5-2k": [{"at": 0.42, "sec": 2.2, "text": "종류 / 다양하네"}, {"at": 0.7, "sec": 2.2, "text": "저건 전에도 / 있던 건데"}],   # 12/9 사용자 메모 (m_kids 둘러보기)
 }
 for _c in ("M3-2", "M3-2p", "M4-2", "M4-2p", "M4-2t"):
@@ -173,10 +180,9 @@ LINES = {
  "T-3": [{"at": 0.3, "sec": 3.0, "who": "친구", "text": "버리고 다른 줄 굽자. / 키친타월 좀 갖다줘"}],
  # 12/8 밤 2차: 계산대에서 고기가 없는 것을 친구가 알아챔 → 가지러 뛰어감 (M2~M6)
  "K2-1": [{"at": 0.55, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}],
- "K2-1m": [{"at": 0.55, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}],
  "K2-1n": [{"at": 0.55, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}],
  "K2h-1": [{"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}],
- "K2h-1m": [{"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}],
+ "K2h-1m": [{"at": 0.05, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}, {"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}],   # 12/14 사용자 승인: 라면 봉지가 갑자기 생기던 K2-1m을 빼고 대사를 옮김
  "K2h-1n": [{"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}],
  "E1-1": [{"at": 0.35, "sec": 2.6, "who": "친구", "text": "아까 부탁한 건?"}],
  "E1-2": [{"at": 0.08, "sec": 3.2, "who": "친구 (아까)", "text": "＿＿＿＿ 좀 갖다줘"}],
@@ -204,8 +210,8 @@ LINES = {
 # 12/5: 끝의 일기. 겪은 경로대로 문장이 채워진다 (first → 마트 결과 → burnt → 엔딩 → last, 그 뒤 question). 문구는 초안
 DIARY = {
  "first": "친구들이랑 캠핑을 다녀왔다.",
- "mart": {"M1": "마트에서 고기만 한참 고르다가 음료를 빼먹었다.", "M2": "마트에서 시식을 하다가 고기는 잊고 라면을 샀다.",
-          "M3": "마트에서 폰만 보다가 고기를 빼먹었다.", "M4": "마트에서 옛날 사진을 보다가 고기를 빼먹었다.",
+ "mart": {"M1": "마트에서 고기만 한참 고르다가 음료를 빼먹었다.", "M2": "마트에서 라면에 정신이 팔려 고기는 잊고 라면만 샀다.",
+          "M3": "마트에서 폰만 보다가 고기를 빼먹었다.", "M4": "마트에서 갤러리를 보다가 고기를 빼먹었다.",
           "M5": "마트에서 장난감 구경을 하다가 고기를 빼먹었다.", "M6": "마트에서 고기는 잊고 계획에 없던 맥주를 샀다."},
  "burnt": "고기는 내가 굽다가 다 태웠다.",
  # 12/7: E3 · E5는 새 고기를 굽는 중의 엔딩이라 "밥을 다 먹고도" · "또 끓였다"가 그림과 안 맞았음 → 굽는 중으로 고침
@@ -216,6 +222,7 @@ DIARY = {
  "ending_alt": {"E5": {"맥주": "고기를 굽다 말고, 그만하라는데도 맥주부터 땄다."}},
  "last": "애들한테 미안했다.",
  "question": "타인의 행동은 보지만, 그 속의 과정을 생각해 본 적이 있나요?",
+ "clip": "D-0r",   # 12/14: 엔딩 뒤 사진에서 빠져나와 일기장으로 (D-0 거꾸로), 오른쪽 빈 면에 Unity 손글씨
 }
 CAMP_RESULTS = {
  "C1": {"name": "다른 곳에 시선", "family": "부주의"}, "C3": {"name": "친구 말을 흘려들음", "family": "부주의"},
@@ -232,7 +239,7 @@ ENDINGS = {  # 변형: 라면 / 맥주. drink(음료 캔 버전)는 12/4부터 �
  "E6": {"name": "더 중요한 것 같았어", "clips": ["E6-1", "E6-2", "E6-3"], "drink": ["E6-1d", "E6-2d", "E6-3d"]},
 }
 SEQ = {
- "opening": ["O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],
+ "opening": ["D-0", "O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"],   # 12/14: 맨 앞 일기장 → 사진 속으로(D-0) → 깜빡임 → 차 안
  "to_checkout": ["K1-1"],
  "to_camp": ["K3-1b", "K3-1c", "K3-2", "K3-2s", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"],   # K3-3 = 눈을 뜨면 캠핑장 입구 (12/7 장면 전환)
  "burnt": ["T-1", "T-3"],
@@ -240,7 +247,7 @@ SEQ = {
 # 12/8: 결과 장면이 끝난 자리에서 전화가 와 폰을 꺼내며 계산대 쪽으로 출발(K0?-1) → 전화 화면(K0-1) → 계산대 앞 걷기(K1-1).
 # 출발 컷은 결과가 끝난 자리마다 다르므로 계산대로 가는 컷을 결과 컷 뒤에 붙이고, sequences.to_checkout은 비운다 (사용자 선택 '전화 받으며 출발')
 CALL_START = {"M1-2": "K0a-1", "M1-3w": "K0b-1", "M2-2": "K0c-1", "M2-2m": "K0d-1", "M2-2s": "K0e-1", "M2-4s": "K0e-1", "M3-2": "K0f-1", "M3-2p": "K0g-1",
-              "M4-2": "K0h-1", "M4-2p": "K0i-1", "M4-2t": "K0j-1", "M5-2": ["K0k-1", "K0k-2", "K0k-3"], "M5-2k": ["K0k-1k", "K0k-2", "K0k-3"], "M5-3": ["K0l-1", "K0l-2", "K0k-3"], "M6-2": ["K0m-1", "K0m-2"]}
+              "M4-2": "K0h-1", "M4-2p": "K0i-1", "M4-2t": "K0j-1", "M5-2": ["K0k-1", "K0k-3"], "M5-2k": ["K0k-1k", "K0k-3"], "M5-3": ["K0l-1", "K0k-3"], "M6-2": ["K0m-1", "K0m-2"]}
 # 12/8 밤 2차 (사용자 결정): K0-1(어디서나 쓰는 폰 근접 그림)을 뺌. 그림이 갑자기 확대되고 배경이 바뀌었음.
 # 출발 컷이 폰을 든 채 통화하며 K1-1 시작 자리까지 걸어가고, 전화 대사는 출발 컷에서 나온다 (at = 폰이 다 올라온 뒤)
 TO_CHECKOUT = ["K1-1"]
@@ -252,7 +259,7 @@ CALL_LINE = {"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 �
 # K0a-1은 고기를 카트에 놓은 뒤 폰을 듦 (12/9: 몸을 내밀어 넣느라 item_t 5.4 → 7.4, 21초 중 8.65초 = 0.412). K0k-1 · K0l-1은 일어난 뒤 폰을 듦 (item_t 3.4, 5.5초 중 4.65초 = 0.845). 컷 길이가 바뀌면 다시 계산.
 # 12/9 메모 컷에도 2판 (사용자): K0a · K0c · K0f · K0i · K0l의 at, M5-3 흐르는 생각 0.49 → 0.5 (단계 시간에 맞춰 옮김)
 # 12/9 1인칭 규칙 2판: 메모 없는 K0b · K0d · K0e · K0g · K0h · K0j는 카트 U턴이 초당 32도 이하로 느려져(약 5.5초) item_t · at를 다시 계산
-CALL_AT = {"K0a-1": 0.833, "K0b-1": 0.597, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0f-1": 0.851, "K0g-1": 0.622, "K0h-1": 0.838, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/13: K0a-1 · K0b-1은 새 기둥 렌더로 다시 잰 값(폰이 다 올라온 뒤 0.4초, mart_phone_track.json도 이 둘만 새 값). 나머지 컷은 아직 예전 렌더라 그대로 — 새로 렌더하면 같이 다시 잼. 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
+CALL_AT = {"K0a-1": 0.833, "K0b-1": 0.597, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0g-1": 0.622, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/13: K0a-1 · K0b-1은 새 기둥 렌더로 다시 잰 값(폰이 다 올라온 뒤 0.4초, mart_phone_track.json도 이 둘만 새 값). 나머지 컷은 아직 예전 렌더라 그대로 — 새로 렌더하면 같이 다시 잼. 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
 for _c, _at in CALL_AT.items():
     LINES[_c] = [dict(CALL_LINE, at=_at)]
 # 12/9 (사용자 승인, 시간 흐름): 폰을 들면 통화 화면에 시계 3:39 · 부재중 전화 2통이 보이고(Unity), 그때 위 화면에 "어? 벌써 / 시간이…".
@@ -274,9 +281,17 @@ for _c in CALL_AT:
 LINES["O-3"] = [{"at": 0.4, "sec": 3.2, "who": "친구", "text": "넌 고기랑 쌈이랑 음료. / 3시 반까지 계산대에서 봐!"}]
 
 
+# 12/14 (사용자 승인): K0f-1 · K0h-1은 폰이 끝 0.2초에야 올라오는데 통화가 6초쯤부터 들렸음 → 이 두 출발 컷에선 통화를 빼고,
+# 다음 계산대 앞 걷기를 K1-1f(K1-1 첫 장면 = 폰을 두 손으로 든 장면을 3.8초 멈춤)로 바꿔 멈춘 동안 울리고(1초) 받음. 앞은 깜빡임
+CALL_LATE = {"K0f-1", "K0h-1"}
+LINES["K1-1f"] = [dict(CALL_LINE, at=0.07)]   # K1-1f = K1-1 첫 장면 3.8초 멈춤 + K1-1 (344프레임): 1초 울리고 받음
+
+
 def _with_checkout(clips, result, tail=None):
     st = CALL_START[clips[-1]]
-    return list(clips) + (list(st) if isinstance(st, list) else [st]) + (TO_CHECKOUT_BY_TAIL.get(tail) or TO_CHECKOUT_BY_RESULT.get(result, TO_CHECKOUT))
+    sts = list(st) if isinstance(st, list) else [st]
+    if sts[-1] in CALL_LATE: return list(clips) + sts + ["K1-1f"]
+    return list(clips) + sts + (TO_CHECKOUT_BY_TAIL.get(tail) or TO_CHECKOUT_BY_RESULT.get(result, TO_CHECKOUT))
 
 
 ROUTES = {t: {k: _with_checkout(v, MART_TAILS[k][1], k) for k, v in r.items()} for t, r in ROUTES.items()}
@@ -326,6 +341,8 @@ def build():
         for _c, _rows in _vv.items():
             _src = os.path.join(ROOT, _vm.get(_c, {}).get("source", ""))
             if os.path.exists(_src) and datetime.datetime.fromtimestamp(os.path.getmtime(_src)).strftime("%Y-%m-%d %H:%M") == _vm[_c].get("mtime"):
+                if not _rows:   # 12/14: 빈 표 = 이 영상엔 덮을 폰이 없음(잘못 잡힌 것 · 폰이 끝에야 올라옴) → 렌더 표도 쓰지 않음
+                    flow["phone_track"].pop(_c, None); print("폰 자리: 덮지 않음", _c); continue
                 flow["phone_track"][_c] = _rows
                 print("폰 자리: 영상에서 잰 값", _c, len(_rows), "줄")
             else:
@@ -380,7 +397,7 @@ def check(flow):
         for k in alts:
             if k not in ENDINGS.get(eid, {}): problems.append(f"diary.ending_alt: {eid}에 '{k}' 변형이 없음")
     for cid in sorted(used):
-        if cid not in cut_ids: problems.append(f"컷 {cid}: 좌표 파일에 없음")
+        if cid not in cut_ids and cid not in ("K1-1f", "D-0"): problems.append(f"컷 {cid}: 좌표 파일에 없음")   # K1-1f = K1-1과 같은 영상 (12/14)
         elif not os.path.exists(os.path.join(ROOT, "Art", "Renders", "conti", f"{cid}_end.png")): problems.append(f"컷 {cid}: 구도 렌더 없음")
     unused = sorted(cut_ids - used)
     return problems, unused, len(used)
