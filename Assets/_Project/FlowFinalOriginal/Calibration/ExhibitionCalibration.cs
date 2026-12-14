@@ -1,4 +1,4 @@
-// FlowFinal – 2abedf91. Kept separate from the eye-tracking experiments.
+// Exhibition scene entry. Keeps the existing scene binding and any completion listeners.
 namespace FlowFinalOriginal
 {
 using System;
@@ -86,6 +86,17 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void Awake()
     {
+        if (nextScene == FinalScene)
+        {
+            // Configure the runtime assembly before the shared prelude creates its tracker.
+            // An exhibition visit does not arm the editor's comparison or frame recorder.
+            enabled = false;
+            FlowRehearsal.BeginExhibition();
+            var prelude = gameObject.AddComponent<global::ExhibitionCalibration>();
+            prelude.nextScene = nextScene;
+            prelude.onCompleted = onCompleted;
+            return;
+        }
         Tracker = FindFirstObjectByType<UniGazeTracker>();
         if (!Tracker)
         {

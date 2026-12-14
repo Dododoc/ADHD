@@ -178,7 +178,7 @@ internal static class FlowLiveGazeProbe
             throw new InvalidOperationException("FlowFinal 씬을 찾을 수 없습니다.");
         string path = "Library/FlowLiveGazeHistory/full-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff") + "Z.status";
         Directory.CreateDirectory(Path.GetDirectoryName(path));
-        var checks = paired ? "transition pre/post" : "post only";
+                var checks = paired ? "transition pre/post | posture follow v2" : "post only";
         File.WriteAllText(path, $"FlowFinal | rehearsal | original 9pt | {checks} | upper pose bank | observed dwell | rolling 1s | no numeric answers\n");
         FlowFinalOriginal.FlowRehearsal.ClearPre();
         SessionState.SetBool(FlowFinalOriginal.FlowRehearsal.PairedKey,paired);
@@ -236,7 +236,9 @@ internal static class FlowLiveGazeProbe
         {
             if (state==PlayModeStateChange.ExitingPlayMode || state==PlayModeStateChange.EnteredEditMode)
                 FlowTestFrames.End();
-            if (FlowFinalOriginal.FlowRehearsal.Enabled)
+            // Normal FlowFinal shares the paired gaze algorithm. Only a rehearsal
+            // explicitly armed by LaunchArtwork has a report or camera recorder.
+            if (FlowFinalOriginal.FlowRehearsal.Report.Length != 0)
             {
                 if (state==PlayModeStateChange.EnteredPlayMode)
                     FlowTestFrames.Begin(FlowFinalOriginal.FlowRehearsal.Report);
@@ -250,6 +252,14 @@ internal static class FlowLiveGazeProbe
                         ExhibitionCalibrationEditor.SelectDevelopmentResolution();
                 }
                 return;
+            }
+            if (state == PlayModeStateChange.EnteredPlayMode)
+            {
+                // Direct Play can still be loading the calibration scene. Ignore
+                // pending development requests even before the tracker is ready.
+                var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().path;
+                if (FlowFinalOriginal.FlowRehearsal.Exhibition || scene == FlowFinalOriginal.FlowRehearsal.ArtworkScene ||
+                    scene == ExhibitionCalibrationEditor.ScenePath) return;
             }
             bool requestedInMenu = SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false);
             if (state == PlayModeStateChange.ExitingEditMode)
@@ -325,6 +335,8 @@ internal static class FlowLiveGazeProbe
             if (state == PlayModeStateChange.ExitingPlayMode) Stop();
             if (state == PlayModeStateChange.EnteredEditMode)
             {
+                FlowFinalOriginal.FlowRehearsal.ClearPre();
+                FlowSurveyValidation.ReleaseLights();
                 SessionState.EraseBool(BaselineSession);
                 SessionState.EraseBool(UniGazeUnityClient.FriendPlusKey);
                 SessionState.EraseBool(UniGazeUnityClient.EyePairKey);

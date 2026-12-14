@@ -221,7 +221,6 @@ internal sealed class ThoughtFringe
         private float stopped, ageAtStop;
         private float pausedAt = -1, lastTail = -1;
 
-#if UNITY_EDITOR
         internal const int NearTail = -2;
         // The padded hover region can hold the layout open, never earn dwell.
         internal int GazeRow(Vector2 pointer, float now)
@@ -239,7 +238,6 @@ internal sealed class ThoughtFringe
             }
             return row < 0 ? NearTail : row;
         }
-#endif
 
         // A glance from a sentence to its satellites suspends only the parent clock.
         // The preview's own timeline keeps running so later lines can still arrive.

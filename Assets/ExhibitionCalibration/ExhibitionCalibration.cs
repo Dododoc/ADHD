@@ -81,7 +81,8 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     double cameraHintUntil;
     const string CameraMissing = "연결된 카메라가 없습니다. 마우스로 계속할 수 있어요.";
     Vector2 invitationCenter;
-    bool IsFlowCalibration => nextScene == FinalScene || returnToArtwork != null;
+    bool IsFlowCalibration => nextScene == FinalScene || nextScene == FlowFinalOriginal.FlowRehearsal.ArtworkScene ||
+                              returnToArtwork != null;
     bool IsMouseInvitation => mode == PointerMode.Mouse && passage == Passage.Invitation;
     const float MouseStartHold = .85f;
     const float MousePointHold = .65f;
@@ -95,9 +96,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     Font font;
     GUIStyle hint, operatorText, operatorButton;
     static double Now => Time.realtimeSinceStartupAsDouble;
-#if UNITY_EDITOR
     FlowSurveyValidation.TransitionCheck beforeTransition;
-#endif
     static float Radius => Mathf.Clamp(Mathf.Min(Screen.width, Screen.height) * .026f, 12f, 49f);
     static float InvitationRadius => Radius * 1.45f;
     static Vector2 Center => new Vector2(Screen.width * .5f, Screen.height * .5f);
@@ -107,7 +106,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     void Awake()
     {
         var modeAsset = Resources.Load<TextAsset>("FlowGazeMode");
-        useBaselineOverride = modeAsset == null ||
+        useBaselineOverride = FlowFinalOriginal.FlowRehearsal.Exhibition || modeAsset == null ||
             !string.Equals(modeAsset.text.Trim(), "enhanced", StringComparison.OrdinalIgnoreCase) ||
             Environment.GetEnvironmentVariable("FLOW_GAZE_BASELINE") == "1";
 #if UNITY_EDITOR
@@ -123,16 +122,12 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         else Tracker.StopCamera();
         Tracker.TrackingHeightFraction = 1f;
         Tracker.PointTransitionSeconds = ExhibitionParticleTarget.FlightDuration;
-#if UNITY_EDITOR
         Tracker.FullVisit = FlowFinalOriginal.FlowRehearsal.Enabled;
         if (Tracker.FullVisit) Tracker.SurveyFrameChecked+=RecordBeforeHandoff;
-#endif
         Tracker.CalibrationPointAccepted += PointAccepted;
-#if UNITY_EDITOR
         if (UniGazeTracker.FriendTrial)
             particles = new FriendCalibrationTarget();
         else
-#endif
             particles = new ExhibitionParticleTarget();
     }
 
@@ -142,16 +137,15 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             WarmInvitation();
     }
 
-#if UNITY_EDITOR
     void RecordBeforeHandoff(UniGazeReply reply)
     {
         if (beforeTransition != null)
         {
             beforeTransition.ReadProbe(reply);
-            FlowFinalOriginal.FlowRehearsal.Note("TR_FRAME "+FlowSurveyValidation.FrameState(reply));
+            if (!FlowFinalOriginal.FlowRehearsal.Exhibition)
+                FlowFinalOriginal.FlowRehearsal.Note("TR_FRAME "+FlowSurveyValidation.FrameState(reply));
         }
     }
-#endif
     void WarmInvitation()
     {
         if (Tracker.Phase == UniGazeTracker.Stage.Error) Tracker.StopCamera();
@@ -170,9 +164,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (Tracker)
         {
             if (passage != Passage.Complete) EndTrial("cancelled");
-#if UNITY_EDITOR
             Tracker.SurveyFrameChecked-=RecordBeforeHandoff;
-#endif
             Tracker.CalibrationPointAccepted -= PointAccepted;
             if (passage != Passage.Complete) Tracker.StopCamera();
         }
@@ -237,11 +229,9 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         startAfterWarmup = false;
         mode = PointerMode.EyeTracking;
         Tracker.ValidateForArtwork = IsFlowCalibration;
-#if UNITY_EDITOR
         // The original path takes six fresh samples after .85 s, then fits
         // without the one-pass validation or separate eye tasks.
         if (UniGazeTracker.FriendTrial) Tracker.ValidateForArtwork = false;
-#endif
         visitStarted = Now;
 #if UNITY_EDITOR
         firstRingPaint = -1;
@@ -337,7 +327,6 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (press.HasValue) HandlePress(new Vector2(press.Value.x, Screen.height - press.Value.y));
 #endif
         double now = Now;
-#if UNITY_EDITOR
         if (beforeTransition != null)
         {
             if (!beforeTransition.Finished(now,Tracker && Tracker.CalibrationFinished)) return;
@@ -354,7 +343,6 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             Complete(PointerMode.EyeTracking);
             return;
         }
-#endif
         if (passage == Passage.Invitation && TimedMode && !IsMouseInvitation)
         {
             if (Tracker.ModelReady)
@@ -547,9 +535,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             {
                 stageAge = 0f;
                 passage = returnToArtwork != null ? Passage.FirstPoint : Passage.Instruction;
-#if UNITY_EDITOR
                 if (UniGazeTracker.FriendTrial) passage = Passage.Instruction;
-#endif
             }
             return;
         }
@@ -593,7 +579,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 #if UNITY_EDITOR
         // A rehearsal without a stream cannot measure gaze. Leave the invitation
         // available, keeping the normal exhibition and explicit mouse paths intact.
-        if (FlowFinalOriginal.FlowRehearsal.Enabled && IsFlowCalibration &&
+        if (FlowFinalOriginal.FlowRehearsal.Report.Length != 0 && IsFlowCalibration &&
             (InPrelude || passage == Passage.Following) && visitStarted >= 0 && outcome == "unavailable")
         {
             details ??= Tracker.Status;
@@ -638,9 +624,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void ReturnToInvitation(bool warm = true)
     {
-#if UNITY_EDITOR
         CancelTransition();
-#endif
         startAfterWarmup = false;
         EndTrial("cancelled");
         Tracker.StopCamera();
@@ -657,7 +641,6 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     {
         EndTrial(outcome);
         Tracker.StopCamera();
-        if (returnToArtwork == null) skippedScene = nextScene;
         Complete(PointerMode.Mouse);
     }
 
@@ -672,6 +655,11 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void Finish()
     {
+        if (FlowFinalOriginal.FlowRehearsal.Exhibition && Tracker.GazeCoverage != "original-fit")
+        {
+            ContinueWithMouse("unavailable-mouse");
+            return;
+        }
         if (IsFlowCalibration && !Tracker.IsWordComparison && Tracker.GazeCoverage != "full")
         {
             ContinueWithMouse(Tracker.GazeCoverage == "local" ? "partial-mouse" : "unavailable-mouse");
@@ -679,7 +667,6 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         }
         EndTrial(Tracker.GazeCoverage == "original-fit" ? "original-fit" :
             Tracker.GazeCoverage == "full" ? "usable" : Tracker.GazeCoverage == "local" ? "partial" : "unavailable");
-#if UNITY_EDITOR
         // The paired full visit keeps its first three measurements across the scene change.
         if (returnToArtwork == null && IsFlowCalibration && Tracker.IsWordComparison && FlowSurveyValidation.TransitionTrial &&
             (!FlowFinalOriginal.FlowRehearsal.Enabled || FlowFinalOriginal.FlowRehearsal.Paired))
@@ -687,15 +674,13 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             beforeTransition = new FlowSurveyValidation.TransitionCheck(true,Now);
             return;
         }
-#endif
         Complete(PointerMode.EyeTracking);
     }
 
     void Complete(PointerMode input)
     {
-#if UNITY_EDITOR
         CancelTransition();
-#endif
+        if (returnToArtwork == null) skippedScene = input == PointerMode.Mouse ? nextScene : null;
         passage = Passage.Complete;
         panel = false;
         if (input == PointerMode.EyeTracking) onCompleted?.Invoke();
@@ -707,16 +692,15 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             Destroy(gameObject);
         }
 #if UNITY_EDITOR
-        else if (FlowFinalOriginal.FlowRehearsal.Enabled && nextScene==FinalScene)
+        else if (FlowFinalOriginal.FlowRehearsal.Report.Length != 0 && nextScene==FinalScene)
         {
             FlowFinalOriginal.FlowRehearsal.Note($"HANDOFF mode={input} coverage={Tracker.GazeCoverage}");
-            SceneManager.LoadSceneAsync("Assets/_Project/Scenes/FlowFinal.unity",LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(FlowFinalOriginal.FlowRehearsal.ArtworkScene,LoadSceneMode.Single);
         }
 #endif
         else if (CanLoadNextScene()) SceneManager.LoadSceneAsync(nextScene, LoadSceneMode.Single);
     }
 
-#if UNITY_EDITOR
     void CancelTransition()
     {
         if (beforeTransition == null) return;
@@ -726,7 +710,6 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         // optional comparison on a manual skip so it cannot mask mouse input.
         Debug.Log("[FlowCalibrationTrial] event=transition-cancelled");
     }
-#endif
 
     void TogglePanel()
     {
@@ -785,9 +768,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         }
         else if (ev.type == EventType.MouseDown && ev.button == 0 && HandlePress(ev.mousePosition)) ev.Use();
 #endif
-#if UNITY_EDITOR
         if (beforeTransition != null) { beforeTransition.Draw(Now); return; }
-#endif
         // The scene camera clears to black. Release the artwork overlay for the next scene.
         if (passage == Passage.Complete)
         {
@@ -862,10 +843,8 @@ public sealed class ExhibitionCalibration : MonoBehaviour
                 particles.DrawTarget(Tracker.CalibrationTargetPixels, radius, Tracker.PointSampleCount / (float)Tracker.RequiredPointSamples);
             else if (Tracker.Phase == UniGazeTracker.Stage.Resetting)
                 particles.DrawTarget(FirstEyeTarget, radius, 0f);
-#if UNITY_EDITOR
             if (Tracker.WaitingOnPoint)
                 DrawStatus($"얼굴을 카메라에 맞추고 이 빛을 조금 더 바라봐 주세요.   {Tracker.PointIndex+1}/{Tracker.PointCount}");
-#endif
             if (TimedMode && passage == Passage.Following && Tracker.PointIndex == 0 &&
                 Now - firstCueStarted < FirstPointHold)
                 particles.DrawFirstPointCue(FirstEyeTarget, radius, (float)(Now - firstCueStarted), FirstPointHold);

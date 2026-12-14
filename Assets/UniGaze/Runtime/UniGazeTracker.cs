@@ -46,20 +46,36 @@ public sealed class UniGazeTracker : MonoBehaviour
     public bool UsesExtendedChecks => ValidateForArtwork && extendedCalibrationDiagnostics;
     bool UseNaturalEyeCalibration => ValidateForArtwork && !extendedCalibrationDiagnostics;
     public bool TimedCalibration { get; private set; }
+    // The scene selects the paired path before starting the worker. This
+    // assembly is also used on its own and cannot reference Assembly-CSharp.
+    public static bool Exhibition { get; set; }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetExhibition() => Exhibition = false;
+    public string VisitorState { get; private set; }
+    double nextFlightCheck;
 #if UNITY_EDITOR
+    // With domain reload disabled, editor menu callbacks run before the next
+    // SubsystemRegistration. Keep an earlier visit out of their trial flags.
+    [UnityEditor.InitializeOnLoadMethod]
+    static void BindExhibitionReset()
+    {
+        UnityEditor.EditorApplication.playModeStateChanged += state =>
+        {
+            if (state == UnityEditor.PlayModeStateChange.EnteredEditMode) ResetExhibition();
+        };
+    }
     public const string WordComparisonSessionKey = "FlowFinal.LiveGaze.CompareWordsForPlay";
     public const string FriendTrialKey = "FlowFinal.LiveGaze.FriendOriginalForPlay";
-    public static bool FriendTrial => UnityEditor.SessionState.GetBool(WordComparisonSessionKey, false) &&
+    public static bool FriendTrial => Exhibition || UnityEditor.SessionState.GetBool(WordComparisonSessionKey, false) &&
         UnityEditor.SessionState.GetBool(FriendTrialKey, false);
     public const string VisitorTrialKey = "FlowFinal.LiveGaze.VisitorTrialForPlay";
     public bool VisitorTrial { get; private set; }
     public bool VisitorRingVisible { get; set; }
     public bool VisitorWords { get; set; }
-    public string VisitorState { get; private set; }
     [Serializable] sealed class VisitorProgress { public int streak = 0; }
     public float RingProgress { get; private set; }
     GUIStyle confirmationStyle;
-    double firstVisitorFrame, visitorStart, nextFlightCheck;
+    double firstVisitorFrame, visitorStart;
     // Include time to settle back after clicking. The visit's 30 s deadline remains in force.
     public bool VisitorTimedOut => VisitorTrial && Now >= visitorStart + 2.4;
     public void ConfirmVisitor()
@@ -103,7 +119,8 @@ public sealed class UniGazeTracker : MonoBehaviour
     public bool IsWordComparison => FriendTrial || UseNaturalEyeCalibration &&
         UnityEditor.SessionState.GetBool(WordComparisonSessionKey, false);
 #else
-    public bool IsWordComparison => false;
+    public static bool FriendTrial => Exhibition;
+    public bool IsWordComparison => FriendTrial;
 #endif
     public bool ModelReady => modelReady;
     public int RequiredPointSamples => TimedCalibration ? 9 : 6;
@@ -128,10 +145,12 @@ public sealed class UniGazeTracker : MonoBehaviour
     public int PointSampleCount { get; private set; }
     /// <summary>Released target index and normalized top-left position, for the particle handoff.</summary>
     public event Action<int, Vector2> CalibrationPointAccepted;
-#if UNITY_EDITOR
     public event Action<UniGazeReply> SurveyFrameChecked;
+#if UNITY_EDITOR
     public static event Action<UniGazeReply> ComparisonCalibrationRead;
     bool meterFlights;
+#else
+    const bool meterFlights = false;
 #endif
     public bool HasCameraFrame { get; private set; }
     public bool FaceReady => lastFaceTime >= 0 && Now - lastFaceTime <= FaceFreshness;
@@ -231,10 +250,8 @@ public sealed class UniGazeTracker : MonoBehaviour
     string cameraName;
     bool modelReady, triedAlternateSize;
     readonly GazeCaptureGuard captureGuard = new();
-#if UNITY_EDITOR
     public bool FullVisit { get; set; }
     public bool WaitingOnPoint => FullVisit && FriendTrial && Phase==Stage.Collecting && Now-pointStarted>=8;
-#endif
     int firstCaptureWidth;
     int captureWidth, captureHeight, captureRotation, viewportWidth, viewportHeight, trackingHeight;
     bool captureMirrored;
@@ -305,9 +322,9 @@ public sealed class UniGazeTracker : MonoBehaviour
         highQualityDarkFrames = TimedCalibration && preserveDarkFrameDetail;
         visitDeadline = deadline;
 #if UNITY_EDITOR
-        VisitorTrial = TimedCalibration && IsWordComparison &&
+        VisitorTrial = !Exhibition && TimedCalibration && IsWordComparison &&
             UnityEditor.SessionState.GetBool(VisitorTrialKey, false);
-        meterFlights = TimedCalibration && IsWordComparison && !VisitorTrial &&
+        meterFlights = !Exhibition && TimedCalibration && IsWordComparison && !VisitorTrial &&
             UnityEditor.SessionState.GetBool(UniGazeUnityClient.AnchorSession, false);
         if (meterFlights) nextFlightCheck = 0;
         if (VisitorTrial)
@@ -341,11 +358,10 @@ public sealed class UniGazeTracker : MonoBehaviour
         {
             cameraName = deviceName;
             Phase = Stage.Starting;
-            if (!string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("UNIGAZE_FRAME_DIAGNOSTICS")))
+            if (!Exhibition && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("UNIGAZE_FRAME_DIAGNOSTICS")))
                 frameTimings = new FrameTimings();
             bool logi = cameraName.IndexOf("logi", StringComparison.OrdinalIgnoreCase) >= 0 ||
                         cameraName.IndexOf("C920", StringComparison.OrdinalIgnoreCase) >= 0;
-#if UNITY_EDITOR
             if (FriendTrial)
             {
                 firstCaptureWidth = 1920;
@@ -353,7 +369,6 @@ public sealed class UniGazeTracker : MonoBehaviour
                 OpenCapture(1920, 1080);
                 return;
             }
-#endif
             firstCaptureWidth = logi ? 640 : 1280;
             OpenCapture(firstCaptureWidth, logi ? 480 : 720);
         }
@@ -395,8 +410,9 @@ public sealed class UniGazeTracker : MonoBehaviour
     {
 #if UNITY_EDITOR
         VisitorTrial = VisitorWords = false;
-        VisitorState = null;
 #endif
+        VisitorState = null;
+        nextFlightCheck = 0;
         HasCameraFrame = false;
         frameTimings?.Flush();
         frameTimings = null;
@@ -539,7 +555,6 @@ public sealed class UniGazeTracker : MonoBehaviour
             if (client.Busy) return;
             client.AmbientLandmarks = TimedCalibration && refineDimFaces;
             client.PreserveDarkFrameDetail = TimedCalibration && highQualityDarkFrames;
-#if UNITY_EDITOR
             // Unlabelled observations keep the locked viewer through the
             // flight. Stop early enough to leave the first real sample free.
             if (FullVisit && FriendTrial && Phase==Stage.Collecting && Now<pointStarted+.85)
@@ -548,6 +563,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                     nextFlightCheck=Now+.12;
                 return;
             }
+#if UNITY_EDITOR
             if (meterFlights && Phase == Stage.Collecting && Now < pointStarted)
             {
                 // Unlabelled diagnostic only. Leave one inference budget free before landing.
@@ -589,10 +605,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                     if (Now - pointStarted >= .65) client.TryFrame(webcam, Epoch);
                     break;
                 case Stage.Collecting:
-                    double limit=8;
-#if UNITY_EDITOR
-                    if (FullVisit && FriendTrial) limit=30;
-#endif
+                    double limit = FullVisit && FriendTrial ? 30 : 8;
                     if (!UseNaturalEyeCalibration && Now - pointStarted >= limit) { Fail("해당 점에서 눈을 충분히 추적하지 못했습니다. 조명과 카메라 위치를 확인하고 다시 시작해 주세요."); return; }
                     if (Now - pointStarted >= (TimedCalibration ? 0 : .85))
                         client.TryFrame(webcam, Epoch, PointIndex, CalibrationTarget - Vector2.one * .5f, UseNaturalEyeCalibration);
@@ -687,10 +700,8 @@ public sealed class UniGazeTracker : MonoBehaviour
                 bool completedWithoutMap = UseNaturalEyeCalibration && reply.reason == "no-validated-map";
                 if (!reply.calibrated && !completedWithoutMap) { Fail("보정 모델을 만들 수 없습니다."); return; }
                 GazeCoverage = reply.calibrated ? (reply.gazeCoverage == "local" ? "local" : "full") : "none";
-#if UNITY_EDITOR
                 // A successful legacy solve has no independent coverage test.
                 if (FriendTrial && reply.calibrated) GazeCoverage = "original-fit";
-#endif
                 if (UseNaturalEyeCalibration)
                     LogNinePointResult(reply);
                 if (UsesExtendedChecks)
@@ -701,7 +712,6 @@ public sealed class UniGazeTracker : MonoBehaviour
                 else { Phase = Stage.Tracking; Status = "9점 측정 완료"; }
                 break;
             case "frame":
-#if UNITY_EDITOR
                 if (FullVisit && FriendTrial)
                 {
                     if (!reply.seatTracking || !reply.HasViewer)
@@ -712,14 +722,21 @@ public sealed class UniGazeTracker : MonoBehaviour
                     if (reply.visitorState!=VisitorState)
                     {
                         VisitorState=reply.visitorState;
-                        Debug.Log($"[FlowCalibrationTrial] seat={VisitorState} faces={reply.measuredFaces} selected={reply.visitorSelected}");
+#if UNITY_EDITOR
+                        if (!Exhibition)
+                            Debug.Log($"[FlowCalibrationTrial] seat={VisitorState} faces={reply.measuredFaces} selected={reply.visitorSelected}");
+#endif
                     }
                 }
                 if ((meterFlights || FriendTrial) && Phase == Stage.Collecting)
                 {
-                    ComparisonCalibrationRead?.Invoke(reply);
+#if UNITY_EDITOR
+                    if (!Exhibition) ComparisonCalibrationRead?.Invoke(reply);
+#endif
+                    // Transit samples update the seat, never the point count.
                     if (reply.point < 0) return;
                 }
+#if UNITY_EDITOR
                 if (VisitorTrial)
                 {
                     VisitorState = reply.visitorState;
@@ -745,9 +762,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                 }
 #endif
                 ObserveFrame(reply);
-#if UNITY_EDITOR
                 SurveyFrameChecked?.Invoke(reply);
-#endif
                 frameTimings?.Observe(reply);
                 if (Phase == Stage.MeasuringEyes)
                 {
@@ -813,11 +828,9 @@ public sealed class UniGazeTracker : MonoBehaviour
         if (reply.ageAtRead <= .15) rawGaze = position;
         if (position.x < 0 || position.y < 0 || position.x > 1 || position.y > 1) return;
         decisionPoint = position;
-#if UNITY_EDITOR
-        // The archive has no per-region certification. Only its diagnostic preview
-        // should react. Leave artwork collection disabled throughout this trial.
+        // The paired path collects through SurveyFrameChecked and its own
+        // dwell filter. Do not also feed the generic decision path.
         if (FriendTrial) decisionPoint = null;
-#endif
         LastRejectionReason = "";
         if (rawGaze.HasValue)
             smoothedGaze = cursorFilter.Step(position, SampleTime, viewportWidth, TrackingHeightPixels);

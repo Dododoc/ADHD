@@ -14,12 +14,11 @@ public sealed class UniGazeUnityClient : IDisposable
         public int id;
         public string op;
         public string jpeg;
-#if UNITY_EDITOR
         public double pairCaptureTime;
+        public double visitorTime;
         [NonSerialized] public UniGazeCameraSampler.Frame borrowed;
         [NonSerialized] public long captureTick;
         [NonSerialized] public bool skipped;
-#endif
         public int point = -1;
         public float[] target;
         public bool naturalEyeCalibration;
@@ -32,14 +31,13 @@ public sealed class UniGazeUnityClient : IDisposable
         public bool meterTrackingLight;
 #if UNITY_EDITOR
         public string visitorPhase;
-        public double visitorTime;
         public bool keepVisitor, confirmVisitor;
 #endif
     }
 
     const double MaxFrameAgeSeconds = 0.25;
     Process worker;
-    bool meterTrackingLight;
+    bool meterTrackingLight, fullVisit;
     Task<string> pending;
     Request sent;
     double sampleTime, submittedAt, ageAtJpeg;
@@ -63,9 +61,13 @@ public sealed class UniGazeUnityClient : IDisposable
     public const string AnchorSession = "FlowFinal.LiveGaze.AnchorForPlay";
     public const string FriendPlusKey = "FlowFinal.LiveGaze.FriendPlus";
     public const string EyePairKey = "FlowFinal.LiveGaze.EyePair";
-    public static bool EyePair => FriendPlus && UnityEditor.SessionState.GetBool(EyePairKey, false);
-    public static bool FriendPlus => UniGazeTracker.FriendTrial &&
+    const string ArtworkSession = "EyeTrackingDevelopment.FlowFinal.Once";
+    public static bool EyePair => !UniGazeTracker.Exhibition && FriendPlus && UnityEditor.SessionState.GetBool(EyePairKey, false);
+    public static bool FriendPlus => UniGazeTracker.Exhibition || UniGazeTracker.FriendTrial &&
         UnityEditor.SessionState.GetBool(FriendPlusKey, false);
+#else
+    public static bool EyePair => false;
+    public static bool FriendPlus => UniGazeTracker.Exhibition;
 #endif
 
     public void Start(string explicitModelRoot = null, int captureWidth = 0, int captureHeight = 0)
@@ -102,24 +104,42 @@ public sealed class UniGazeUnityClient : IDisposable
             options.EnvironmentVariables["UNIGAZE_COMPARE_NATIVE_FACE"] = "0";
             options.EnvironmentVariables["UNIGAZE_COMPARE_PEAKS"] = "0";
             options.EnvironmentVariables["UNIGAZE_ANCHOR_METRICS"] = "0";
-#if UNITY_EDITOR
-            // Fail explicitly if the comparison archive is missing. Never mix the two workers.
+            // Never fall back to a different calibration model for this session.
+            bool exhibition = UniGazeTracker.Exhibition;
+            if (exhibition) options.EnvironmentVariables.Remove("UNIGAZE_FRAME_DIAGNOSTICS");
             if (UniGazeTracker.FriendTrial)
             {
                 if (!File.Exists(Path.Combine(ModelRoot, "FriendOriginal", "unity_worker.py")))
-                    throw new FileNotFoundException("친구 원본 비교용 시선 모듈이 없습니다.");
-                bool full = !string.IsNullOrEmpty(UnityEditor.SessionState.GetString("EyeTrackingDevelopment.FlowFinal.Once",""));
-                options.Arguments = full ? "-B -u flow_visitor.py FriendOriginal" : "-B -u FriendOriginal/unity_worker.py";
+                    throw new FileNotFoundException("FriendOriginal 시선 모듈이 없습니다.");
+                fullVisit = exhibition;
+                bool paired = exhibition, dimCheck = false;
+#if UNITY_EDITOR
+                if (!exhibition)
+                {
+                    fullVisit = !string.IsNullOrEmpty(UnityEditor.SessionState.GetString(ArtworkSession, ""));
+                    paired = fullVisit && UnityEditor.SessionState.GetBool(ArtworkSession + ".Paired", false);
+                    dimCheck = paired && !UnityEditor.SessionState.GetBool(FlowTestFrames.OptOut, false);
+                }
+#endif
+                if (fullVisit && (!File.Exists(Path.Combine(ModelRoot, "flow_visitor.py")) ||
+                                  !File.Exists(Path.Combine(ModelRoot, "visitor_track.py"))))
+                    throw new FileNotFoundException("UniGazeRuntime 관람자 추적 모듈이 없습니다.");
+                options.EnvironmentVariables["FLOW_SEAT_FOLLOW"] = paired ? "1" : "0";
+                options.EnvironmentVariables["FLOW_SEAT_RETURN"] = paired ? "1" : "0";
+                options.EnvironmentVariables["FLOW_DIM_CHECK"] = dimCheck ? "1" : "0";
+                options.Arguments = fullVisit ? "-B -u flow_visitor.py FriendOriginal" : "-B -u FriendOriginal/unity_worker.py";
                 options.EnvironmentVariables["UNIGAZE_FRIEND_METRICS"] = FriendPlus ? "1" : "0";
                 options.EnvironmentVariables["UNIGAZE_EYE_PAIR"] = EyePair ? "1" : "0";
             }
-            if (UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+#if UNITY_EDITOR
+            bool comparison = !exhibition && UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false);
+            if (comparison &&
                 UnityEditor.SessionState.GetBool(AnchorSession, false))
                 options.EnvironmentVariables["UNIGAZE_ANCHOR_METRICS"] = "1";
-            if (!LaptopMode && UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+            if (!LaptopMode && comparison &&
                 UnityEditor.SessionState.GetBool("FlowFinal.LiveGaze.NativeFaceForPlay", false))
                 options.EnvironmentVariables["UNIGAZE_COMPARE_NATIVE_FACE"] = "1";
-            if (!LaptopMode && UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false) &&
+            if (!LaptopMode && comparison &&
                 UnityEditor.SessionState.GetBool("FlowFinal.LiveGaze.PeakForPlay", false))
                 options.EnvironmentVariables["UNIGAZE_COMPARE_PEAKS"] = "1";
 #endif
@@ -211,7 +231,7 @@ public sealed class UniGazeUnityClient : IDisposable
         var request = new Request { op = "fit", acceptedFrameIds = acceptedFrameIds,
             onePass = onePass, fixationValidation = fixationValidation };
 #if UNITY_EDITOR
-        request.compareFixations = fixationValidation &&
+        request.compareFixations = !UniGazeTracker.Exhibition && fixationValidation &&
             UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey, false);
 #endif
         return Submit(request);
@@ -226,8 +246,7 @@ public sealed class UniGazeUnityClient : IDisposable
         try
         {
             double capturedAt = Time.realtimeSinceStartupAsDouble;
-#if UNITY_EDITOR
-            if (!string.IsNullOrEmpty(UnityEditor.SessionState.GetString("EyeTrackingDevelopment.FlowFinal.Once", "")))
+            if (fullVisit)
             {
                 long tick = Stopwatch.GetTimestamp();
                 if (!sampler.TryBorrow(camera, out var frame, PreserveDarkFrameDetail)) return false;
@@ -236,7 +255,6 @@ public sealed class UniGazeUnityClient : IDisposable
                 request.captureTick = tick;
                 return Submit(request, capturedAt, cameraSession);
             }
-#endif
             if (!sampler.TryCapture(camera, out byte[] uprightJpeg, PreserveDarkFrameDetail)) return false;
             return TryJpeg(uprightJpeg, capturedAt, cameraSession, point, centeredTarget, naturalEyeCalibration);
         }
@@ -263,11 +281,13 @@ public sealed class UniGazeUnityClient : IDisposable
             op = "frame",
             point = point,
             naturalEyeCalibration = point >= 0 && naturalEyeCalibration,
-#if UNITY_EDITOR
             pairCaptureTime = capturedAt,
+#if UNITY_EDITOR
             visitorPhase = VisitorPhase,
             visitorTime = VisitorPhase == null ? capturedAt : capturedAt - VisitorStarted,
             confirmVisitor = ConfirmVisitor,
+#else
+            visitorTime = capturedAt,
 #endif
             ambientLandmarks = AmbientLandmarks,
             meterTrackingLight = point < 0 && meterTrackingLight,
@@ -285,7 +305,6 @@ public sealed class UniGazeUnityClient : IDisposable
         var process = worker;
         pending = Task.Run(() =>
         {
-#if UNITY_EDITOR
             // Busy owns this buffer through TryRead. No additional queue, texture
             // calls or main-thread wait, and the original capture clock is retained.
             if (request.borrowed.Present)
@@ -300,7 +319,6 @@ public sealed class UniGazeUnityClient : IDisposable
                 }
                 request.jpeg = Convert.ToBase64String(bytes);
             }
-#endif
             string line = JsonUtility.ToJson(request);
             process.StandardInput.WriteLine(line);
             process.StandardInput.Flush();
@@ -329,9 +347,7 @@ public sealed class UniGazeUnityClient : IDisposable
         try
         {
             string line = task.GetAwaiter().GetResult();
-#if UNITY_EDITOR
             if (sent.skipped) return false; // Nothing sent to Python for this expired input.
-#endif
             if (line == null) throw new EndOfStreamException(ExitMessage());
             var result = JsonUtility.FromJson<UniGazeReply>(line);
             if (result == null || result.id != sent.id)
@@ -346,10 +362,8 @@ public sealed class UniGazeUnityClient : IDisposable
             {
                 result.ageAtRead = Time.realtimeSinceStartupAsDouble - sampleTime;
                 result.ageAtJpeg = ageAtJpeg;
-#if UNITY_EDITOR
                 if (result.seatTracking && !result.HasViewer)
                     result.valid = result.hasHead = result.probeAvailable = false;
-#endif
                 result.workerValid = result.ok && result.valid;
                 if (result.ageAtRead > MaxFrameAgeSeconds)
                 {
@@ -359,7 +373,7 @@ public sealed class UniGazeUnityClient : IDisposable
                 }
             }
 #if UNITY_EDITOR
-            FlowTestFrames.Store(sent.jpeg,sent.target,result);
+            if (!UniGazeTracker.Exhibition) FlowTestFrames.Store(sent.jpeg,sent.target,result);
             if (!string.IsNullOrEmpty(sent.visitorPhase) && result.ok)
             {
                 if (string.IsNullOrEmpty(result.visitorState))
@@ -483,10 +497,11 @@ public sealed class UniGazeReply
     public int leftLuma, rightLuma;
     public string gazeCoverage, fitIssue, mappingMethod;
     public UniGazeTargetCheck[] targetChecks;
-#if UNITY_EDITOR
-    // Editor comparison only. Never feed probe fields into a decision or renderer.
+    // The paired path needs the selected seat, calibrated prediction and
+    // measured posture from this same frame for the transition correction.
     public bool probeAvailable;
     public float[] probeOrigin, probeRotation, probeHead, probeFace;
+    public int[] dimEyeV1;
     public int measuredFaces;
     public bool seatTracking;
     public int visitorSelected;
@@ -502,8 +517,10 @@ public sealed class UniGazeReply
     public float[] probeTimes;
     public int probeFlags;
     public float probeX, probeY, probePitch, probeYaw;
-    public string probeReason, robustVerdict, comparisonVisit;
+    public string probeReason;
     public string visitorState, visitorTrace;
+#if UNITY_EDITOR
+    public string robustVerdict, comparisonVisit;
     public int robustPoints, robustHits, robustTotal;
     public UniGazeFitComparison fixationComparison;
     public string fixationComparisonError;
@@ -526,7 +543,7 @@ public static class FlowTestFrames
     public static void Begin(string archive)
     {
         End();
-        if (Application.isBatchMode || !Application.isPlaying || string.IsNullOrEmpty(archive) ||
+        if (UniGazeTracker.Exhibition || Application.isBatchMode || !Application.isPlaying || string.IsNullOrEmpty(archive) ||
             UnityEditor.SessionState.GetBool(OptOut,false) ||
             !UnityEditor.SessionState.GetBool(UniGazeTracker.WordComparisonSessionKey,false)) return;
         try
@@ -565,7 +582,7 @@ public static class FlowTestFrames
         public double t,delay;
         public bool ok,valid,calibrated,workerValid;
         public float[] target,angles,uv,ear,face,head;
-        public int[] light;
+        public int[] light,dimEyeV1;
     }
     internal sealed class Writer
     {
@@ -598,6 +615,7 @@ public static class FlowTestFrames
                 calibrated=r.calibrated,faces=r.measuredFaces,ear=r.measuredEar,face=r.probeFace,
                 visitorSelected=r.seatTracking?r.visitorSelected:-1, visitorState=r.visitorState,
                 head=r.probeRotation,angles=r.inputPitchYaw,light=r.meteredEyes?new[]{r.leftLuma,r.rightLuma}:null,
+                dimEyeV1=r.dimEyeV1,
                 uv=r.probeAvailable?new[]{.5f+r.probeX,.5f-r.probeY}:null});
             if(!queue.TryAdd((row,file,jpeg)))
             {

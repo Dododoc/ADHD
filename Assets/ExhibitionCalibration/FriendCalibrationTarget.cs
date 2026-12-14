@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 // Original particle atlas and flights from a513a500.
 using System;
 using UnityEngine;
@@ -356,7 +355,6 @@ internal sealed class FriendCalibrationTarget : ICalibrationParticles
     }
 }
 
-#endif
 
 internal interface ICalibrationParticles : System.IDisposable
 {

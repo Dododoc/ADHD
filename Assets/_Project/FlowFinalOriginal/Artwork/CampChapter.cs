@@ -33,7 +33,6 @@ internal sealed partial class CampChapter : MonoBehaviour
     private readonly ChoiceWave campEntrance = new();
     internal bool ShowChoiceWave { get; set; } = true;
     internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
-    private const float DecisionSeconds = 60f;
     private const float InterruptAt = 14f;
     private const float GatherSeconds = ThoughtFringe.OverlapSeconds;
     // Each initial thought and each peripheral phrase gets its own ignition.
@@ -51,7 +50,6 @@ internal sealed partial class CampChapter : MonoBehaviour
         ? (FilmScreen ? ThoughtGrainFormation.FilmAt : ThoughtGrainFormation.WallFlightSeconds) : 6.35f;
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
 
-    private readonly float[] thoughtTime = new float[CampThoughts.Main.Length];
     private readonly Vector2[] driftOffsets = new Vector2[CampThoughts.Main.Length];
     private readonly Vector2[] driftTravel = new Vector2[CampThoughts.Main.Length];
     private Phase phase;
@@ -248,7 +246,6 @@ internal sealed partial class CampChapter : MonoBehaviour
 
         ReleaseFormation();
         mainIndex = selectedTail = -1;
-        System.Array.Clear(thoughtTime, 0, thoughtTime.Length);
         RequireNewFocus();
         if (previous.phase == Phase.Arrival)
         {
@@ -257,7 +254,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         else
         {
-            // Restored words are immediately readable, with a fresh dwell and decision interval.
+            // Restored words are immediately readable with a fresh dwell.
             selectionStarted = now - (MarketEntrance ? Mathf.Max(DisperseSeconds, .20f+13*.42f+BloomSeconds) : DisperseSeconds);
         }
         ChangePhase(previous.phase, now, remember:false);
@@ -394,14 +391,6 @@ internal sealed partial class CampChapter : MonoBehaviour
     {
         float elapsed = now - selectionStarted;
         bool reading = focus >= 0;
-#if UNITY_EDITOR
-        if (!FlowRehearsal.Enabled)
-#endif
-        if (elapsed >= DecisionSeconds && !reading)
-        {
-            ChooseMostWatched(now);
-            return;
-        }
         if (!interrupted && elapsed >= InterruptAt && !reading)
         {
             interrupted = true;
@@ -413,28 +402,23 @@ internal sealed partial class CampChapter : MonoBehaviour
 
         if (waitForMovement)
         {
-#if UNITY_EDITOR
-            // Wait for a new observation after a passing thought, not an artificial eye movement.
+            // Resume after a passing thought with a fresh camera observation.
             if (FlowRehearsal.UsingEyes)
             {
-                if(!FlowRehearsal.Current.FreshAfter(resumeCameraAfter))return;
+                if (!FlowRehearsal.Current.FreshAfter(resumeCameraAfter)) return;
             }
-            else
-#endif
-            if (!clicked && Vector2.SqrMagnitude(cursor - previousFocus) < .0016f)
+            else if (!clicked && Vector2.SqrMagnitude(cursor - previousFocus) < .0016f)
                 return;
             waitForMovement = false;
         }
         int target = ThoughtAt(cursor);
-#if UNITY_EDITOR
-        if(FlowRehearsal.UsingEyes)
+        if (FlowRehearsal.UsingEyes)
         {
-            bool commit=FlowRehearsal.Current.ReadThought(target,preview,cursor,
-                now,ChoiceDwellSeconds,out focus,out focusAge);
-            if(commit && focus>=0)Commit(focus,now);
+            bool commit = FlowRehearsal.Current.ReadThought(target, preview, cursor,
+                now, ChoiceDwellSeconds, out focus, out focusAge);
+            if (commit && focus >= 0) Commit(focus, now);
             return;
         }
-#endif
         if (preview.PauseForReading(focus,target,cursor,now,lastSeen,ref focusSince))
         {
             focusAge = Mathf.Max(0,now-focusSince);
@@ -450,7 +434,6 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (target < 0) return;
         lastSeen = now;
         focusAge = Mathf.Max(0, now-focusSince);
-        thoughtTime[target] += Mathf.Min(.10f, Time.unscaledDeltaTime);
         if (focusAge >= ChoiceDwellSeconds) Commit(target, now);
     }
 
@@ -472,14 +455,10 @@ internal sealed partial class CampChapter : MonoBehaviour
         return new ThoughtFringe(dots,words,MainPosition(target),nearby,tailMaterial,gazeFlow,ChoiceDwellSeconds);
     }
 
-#if UNITY_EDITOR
     private double resumeCameraAfter;
-#endif
     private void RequireNewFocus()
     {
-#if UNITY_EDITOR
-        resumeCameraAfter=Time.realtimeSinceStartupAsDouble;
-#endif
+        resumeCameraAfter = Time.realtimeSinceStartupAsDouble;
         previousFocus = cursor;
         waitForMovement = true;
     }
@@ -497,7 +476,6 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             bool readable=MarketEntrance ? PlaybackTime-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
             if (i == mainIndex || !readable || !MainBounds(i).Contains(pointer)) continue;
-#if UNITY_EDITOR
             if (FlowRehearsal.UsingEyes)
             {
                 if (i!=focus && preview.Active!=null && preview.Active.Covers(MainBounds(i))) continue;
@@ -505,7 +483,6 @@ internal sealed partial class CampChapter : MonoBehaviour
                 nearest=i;
                 continue;
             }
-#endif
             if (i == focus) return i;
             if (preview.Active != null && preview.Active.Covers(MainBounds(i))) continue;
             float distance = (pointer-MainPosition(i)).sqrMagnitude;
@@ -514,14 +491,6 @@ internal sealed partial class CampChapter : MonoBehaviour
             nearest = i;
         }
         return nearest;
-    }
-
-    private void ChooseMostWatched(float now)
-    {
-        int cluster = mainIndex >= 0 ? mainIndex : 1;
-        for (int i = 0; i < thoughtTime.Length; i++)
-            if (thoughtTime[i] > thoughtTime[cluster]) cluster = i;
-        Commit(cluster, now);
     }
 
     private Vector2 PhrasePosition(int index, float now)
