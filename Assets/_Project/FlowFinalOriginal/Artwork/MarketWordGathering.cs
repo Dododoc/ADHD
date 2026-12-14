@@ -30,6 +30,13 @@ internal sealed class MarketWordGathering : IDisposable
     RenderTexture depthPlate;
     float previousAge = -1f;
     int observed;
+    internal readonly MarketMemoryTrail CampTrail = new();
+    MarketWordGathering arrival;
+    float arrivalAt=float.PositiveInfinity;
+    internal void EnterCamp()
+    {
+        if(float.IsPositiveInfinity(arrivalAt))arrivalAt=Mathf.Max(0,previousAge);
+    }
 
     sealed class Batch : IDisposable
     {
@@ -64,9 +71,9 @@ internal sealed class MarketWordGathering : IDisposable
         new(.235f,.68f), new(.755f,.56f), new(.55f,.83f), new(.30f,.35f)
     };
 
-    internal MarketWordGathering(Camera upper, int layer, MarketLettering lettering, ADHD.Flow.LowerScreen film, bool withObjects = false)
+    // Caption-only passes reuse their host's sky, command buffer and render target.
+    internal MarketWordGathering(Camera upper, MarketLettering lettering)
     {
-        this.withObjects = withObjects;
         camera = upper;
         this.lettering = lettering;
         Shader shader = Resources.Load<Shader>("CampThoughtPuzzle");
@@ -74,6 +81,12 @@ internal sealed class MarketWordGathering : IDisposable
             throw new InvalidOperationException("The thought particle shader is unavailable.");
         ink = new Material(shader) { hideFlags = HideFlags.DontSave, enableInstancing = true };
         ink.SetFloat("_GatherDepth", 1f);
+    }
+
+    internal MarketWordGathering(Camera upper, int layer, MarketLettering lettering, ADHD.Flow.LowerScreen film, bool withObjects = false)
+        : this(upper,lettering)
+    {
+        this.withObjects = withObjects;
         draw = new CommandBuffer { name = "Collect words from lower film" };
         canvasObject = new GameObject("시선이 모은 생각", typeof(RectTransform), typeof(Canvas));
         try
@@ -129,7 +142,8 @@ internal sealed class MarketWordGathering : IDisposable
             g.destination = new Vector3(radius * Mathf.Cos(angle), radius * .65f * Mathf.Sin(angle), 2f * U());
             grains.Add(g);
         }
-        lastRise = Mathf.Max(age, lastRise + PassageSeconds + RestSeconds);
+        // Camping does not extend the running film to drain a queue.
+        lastRise = draw == null ? age : Mathf.Max(age, lastRise + PassageSeconds + RestSeconds);
         List<Grain> sculpture = null;
         bool sourceRelief = withObjects && GalleryReliefs.TryGet(memory.Kind, out sculpture);
         if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(memory.Kind);
@@ -163,7 +177,7 @@ internal sealed class MarketWordGathering : IDisposable
         draw.DrawProcedural(Matrix4x4.identity, light, 1, MeshTopology.Triangles, 6*5*grainsPerFold);
     }
 
-    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f, float currentAge = 0f)
+    void Gather(float elapsed, IReadOnlyList<MarketMemory> readings)
     {
         if (previousAge > elapsed || observed > readings.Count)
         {
@@ -178,6 +192,20 @@ internal sealed class MarketWordGathering : IDisposable
             observed++;
         }
         previousAge = elapsed;
+    }
+
+    internal void AppendCampWords(CommandBuffer buffer, RenderTexture target, float elapsed, float alpha = 1f)
+    {
+        if (CampTrail.Readings.Count == 0 || !camera || !target) return;
+        Gather(elapsed,CampTrail.Readings);
+        if(elapsed >= ReadyAt || alpha<=.001f)return;
+        buffer.SetRenderTarget(target);
+        RecordWords(buffer,target.height,elapsed,CampTrail.Readings,alpha);
+    }
+
+    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f, float currentAge = 0f)
+    {
+        Gather(elapsed,readings);
         int width = Mathf.Clamp(camera.pixelWidth, 32, 2560);
         int height = Mathf.Max(1, Mathf.RoundToInt((float)width * camera.pixelHeight / Mathf.Max(1, camera.pixelWidth)));
         if (!depthPlate || depthPlate.width != width || depthPlate.height != height)
@@ -202,6 +230,18 @@ internal sealed class MarketWordGathering : IDisposable
             draw.SetRenderTarget(depthPlate);
             draw.ClearRenderTarget(true, false, Color.black);
         }
+        RecordWords(draw,height,elapsed,readings,1f);
+        if (CampTrail.Readings.Count>0)
+        {
+            arrival ??= new MarketWordGathering(camera,lettering);
+            arrival.Gather(elapsed,CampTrail.Readings);
+            arrival.RecordWords(draw,height,elapsed,CampTrail.Readings,1f-Ease(closing));
+        }
+        Graphics.ExecuteCommandBuffer(draw);
+    }
+
+    void RecordWords(CommandBuffer buffer, int height, float elapsed, IReadOnlyList<MarketMemory> readings, float opacity)
+    {
         var cameraFrame = Matrix4x4.TRS(camera.transform.position, camera.transform.rotation, Vector3.one);
         var view = camera.worldToCameraMatrix;
         var projection = GL.GetGPUProjectionMatrix(camera.projectionMatrix, true);
@@ -215,9 +255,9 @@ internal sealed class MarketWordGathering : IDisposable
             props.SetMatrix("_Landing", landing);
             props.SetMatrix("_MemoryView", view);
             props.SetMatrix("_MemoryProjection", projection);
-            props.SetVector("_Playback", new Vector4(elapsed, alpha, 0, morph));
+            props.SetVector("_Playback", new Vector4(elapsed, alpha*opacity, 0, morph));
             props.SetVector("_Lens", new Vector4(height, role, travelZ, 3.5f));
-            draw.DrawProcedural(Matrix4x4.identity, ink, 0, MeshTopology.Triangles, 6, batch.particles.count, props);
+            buffer.DrawProcedural(Matrix4x4.identity, ink, 0, MeshTopology.Triangles, 6, batch.particles.count, props);
         }
 
         float fieldHeight = 2f / Mathf.Abs(camera.projectionMatrix.m11);
@@ -251,6 +291,10 @@ internal sealed class MarketWordGathering : IDisposable
             var frame = Place(local,tilt,scale);
             float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
             float visibility = Ease(age/(withObjects ? 1.40f : .75f))*(1f-Ease((progress-.84f)/.16f));
+            // A landing sentence may have been queued before the drive. Only
+            // landmark readings (Word == -1) can travel on into the campsite.
+            if(withObjects && readings[word.reading].Word>=0 && elapsed>=arrivalAt)
+                visibility*=1f-Ease((elapsed-arrivalAt)/.6f);
             visibility *= Mathf.Lerp(.63f,1f,Ease(progress/.45f));
             // The launch and the last radial bloom each stay in this word's own pocket.
             word.glyph.properties.SetVector("_PocketBloom",new Vector4(open, bloom, phase, 1));
@@ -266,7 +310,6 @@ internal sealed class MarketWordGathering : IDisposable
                     0, word.sourceRelief ? -2 : -1, 0);
             }
         }
-        Graphics.ExecuteCommandBuffer(draw);
     }
 
     void ClearCaptions()
@@ -277,6 +320,9 @@ internal sealed class MarketWordGathering : IDisposable
 
     public void Dispose()
     {
+        arrival?.Dispose();
+        arrival = null;
+        CampTrail.Clear();
         ClearCaptions();
         if (light) UnityEngine.Object.Destroy(light);
         draw?.Release();

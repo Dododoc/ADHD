@@ -161,18 +161,27 @@ internal static class FlowLiveGazeProbe
     }
 
 // This entry point belongs only to the editor. Do not start the numbered test driver.
-    const string RunOnce = "Eye Tracking Development/FlowFinal 전체 시선 리허설 (9점 + 전환 3점 + 자세 보정)";
+    const string RunOnce = "Eye Tracking Development/FlowFinal 전체 시선 리허설 (9점 + 빛 3개 한 번)";
+    const string RunPair = "Eye Tracking Development/FlowFinal 전체 시선 리허설 (9점 + 전환 전후 3점씩)";
+    [MenuItem(RunPair, true)]
+    static bool ReadyForPairedArt() => ReadyForArt();
+    [MenuItem(RunPair, false, 4)]
+    static void RunPairedArtwork() => LaunchArtwork(true);
     [MenuItem(RunOnce, true)]
     static bool ReadyForArt() => CanStartComparison() && !EditorApplication.isUpdating;
     [MenuItem(RunOnce, false, 5)]
-    static void RunArtwork()
+    static void RunArtwork() => LaunchArtwork(false);
+    static void LaunchArtwork(bool paired)
     {
         if (!ReadyForArt()) return;
         if (!Array.Exists(EditorBuildSettings.scenes,s => s.enabled && s.path == "Assets/_Project/Scenes/FlowFinal.unity"))
             throw new InvalidOperationException("FlowFinal 씬을 찾을 수 없습니다.");
         string path = "Library/FlowLiveGazeHistory/full-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss-fffffff") + "Z.status";
         Directory.CreateDirectory(Path.GetDirectoryName(path));
-        File.WriteAllText(path, "FlowFinal | rehearsal | original 9pt | transition pre/post | upper pose + face height | rolling 1s | no numeric answers\n");
+        var checks = paired ? "transition pre/post" : "post only";
+        File.WriteAllText(path, $"FlowFinal | rehearsal | original 9pt | {checks} | upper pose bank | observed dwell | rolling 1s | no numeric answers\n");
+        FlowFinalOriginal.FlowRehearsal.ClearPre();
+        SessionState.SetBool(FlowFinalOriginal.FlowRehearsal.PairedKey,paired);
         SessionState.SetString(FlowFinalOriginal.FlowRehearsal.Key,path);
         try
         {
@@ -185,6 +194,10 @@ internal static class FlowLiveGazeProbe
 
     static void Disarm()
     {
+        FlowFinalOriginal.FlowRehearsal.CloseReport();
+        FlowFinalOriginal.FlowRehearsal.ClearPre();
+        SessionState.EraseBool(FlowFinalOriginal.FlowRehearsal.PairedKey);
+        FlowSurveyValidation.ReleaseLights();
         SessionState.EraseString(FlowFinalOriginal.FlowRehearsal.Key);
         SessionState.EraseBool(BaselineSession);
         SessionState.EraseBool(UniGazeTracker.WordComparisonSessionKey);

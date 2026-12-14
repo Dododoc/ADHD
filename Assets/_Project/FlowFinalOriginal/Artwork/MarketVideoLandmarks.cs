@@ -67,6 +67,102 @@ internal static partial class MarketVideoLandmarks
     static readonly Patch[] CartBeer = { new(MarketMemoryKind.Beer,"맥주",.34f,.79f,.57f,.99f),CartMeat[0],CartOnly[0] };
     static readonly Patch[] SaleApproach = { new(MarketMemoryKind.Sale,"행사표",.35f,.08f,.61f,.43f) };
 
+    // Top-origin image bounds sampled on the lower, uncropped film, not the wall.
+    // Only score stationary views. Leave the transit between framings empty.
+    static Patch Prop(string text,float x0,float y0,float x1,float y1) =>
+        new(MarketMemoryKind.CampItem,text,x0,y0,x1,y1);
+    static readonly Patch[] Campsite = {
+        Prop("모닥불",.603f,.42f,.683f,.618f), Prop("장작",.75f,.49f,.866f,.608f),
+        Prop("텐트",.17f,.29f,.28f,.49f), Prop("고기",.423f,.766f,.609f,.836f),
+        Prop("캠핑 테이블",.216f,.655f,.42f,.78f), Prop("전구",.44f,.155f,.56f,.228f)
+    };
+    static readonly Patch[] Grill = {
+        Prop("고기",.36f,.446f,.62f,.56f), Prop("캠핑 테이블",.14f,.264f,.319f,.387f),
+        Prop("장작",.745f,.07f,.867f,.193f), Prop("모닥불",.61f,.065f,.67f,.175f)
+    };
+    static readonly Patch[] Firewood = {
+        Prop("모닥불",.394f,.447f,.487f,.635f), Prop("장작",.548f,.514f,.656f,.637f),
+        Prop("캠핑 의자",.67f,.42f,.742f,.604f), Prop("캠핑 테이블",.02f,.745f,.216f,.834f)
+    };
+    static readonly Patch[] FamilySite = {
+        Prop("모닥불",.238f,.525f,.308f,.664f), Prop("장작",.374f,.57f,.465f,.672f),
+        Prop("캠핑 의자",.511f,.493f,.556f,.64f), Prop("텐트",.17f,.417f,.232f,.533f)
+    };
+    static readonly Patch[] Neighbours = {
+        Prop("모닥불",.143f,.55f,.202f,.68f), Prop("장작",.233f,.596f,.349f,.701f),
+        Prop("캠핑 의자",.031f,.52f,.093f,.655f), Prop("전구",.055f,.219f,.175f,.26f)
+    };
+    static readonly Patch[] NightSky = {
+        Prop("별자리",.342f,.01f,.566f,.201f), Prop("연기",.422f,.645f,.475f,.848f)
+    };
+    static readonly Patch[] CampPhone = { Prop("휴대폰",.403f,.29f,.58f,.959f) };
+    static readonly Patch[] TableView = {
+        Prop("고기",.496f,.599f,.673f,.678f), Prop("모닥불",.685f,.236f,.757f,.39f),
+        Prop("장작",.839f,.335f,.95f,.459f), Prop("캠핑 테이블",.297f,.43f,.477f,.565f),
+        Prop("보냉백",.034f,.643f,.144f,.899f)
+    };
+    static readonly Patch[] SideTable = {
+        Prop("고기",.608f,.538f,.804f,.606f), Prop("모닥불",.836f,.212f,.917f,.347f),
+        Prop("캠핑 테이블",.43f,.364f,.583f,.49f), Prop("보냉백",.19f,.539f,.286f,.789f)
+    };
+    static readonly Patch[] LowGrill = {
+        Prop("고기",.397f,.464f,.583f,.55f), Prop("모닥불",.584f,.107f,.657f,.248f),
+        Prop("장작",.717f,.206f,.82f,.305f), Prop("캠핑 테이블",.205f,.325f,.389f,.44f)
+    };
+    static readonly Patch[] Friends = {
+        Prop("텐트",.621f,.392f,.681f,.562f), Prop("캠핑 테이블",.573f,.781f,.743f,.886f),
+        Prop("전구",.427f,.199f,.542f,.27f)
+    };
+    static readonly Patch[] TentTable = {
+        Prop("텐트",.644f,.288f,.745f,.613f), Prop("캠핑 테이블",.402f,.494f,.553f,.599f)
+    };
+    static readonly Patch[] BurntGrill = {
+        Prop("탄 고기",.359f,.383f,.62f,.521f), Prop("불판",.275f,.541f,.679f,.637f),
+        Prop("장작",.762f,.025f,.883f,.149f)
+    };
+    static readonly Patch[] Charcoal = {
+        Prop("탄 고기",.182f,.421f,.832f,.615f), Prop("불판",.163f,.652f,.811f,.831f)
+    };
+    static readonly Patch[] BurntTable = {
+        Prop("탄 고기",.419f,.512f,.576f,.57f), Prop("모닥불",.597f,.113f,.653f,.217f),
+        Prop("장작",.712f,.168f,.828f,.275f), Prop("캠핑 테이블",.186f,.348f,.357f,.443f)
+    };
+
+    internal static MarketMemory CampHit(string cut,float t,Vector2 uv,bool movie)
+    {
+        if(!float.IsFinite(t)||t<0 || t>1)return default;
+        Patch[] view = cut switch
+        {
+            "C0-1" => t>=(movie ? .24f : .70f)?Grill:null,
+            "C0-2" => t<=.28f?Grill:t>=.72f?Campsite:null,
+            "C1-1" or "C1b-1" => t<=.25f?Campsite:t>=.79f?Firewood:null,
+            "C1c-1" => t<=.26f?Campsite:t>=.74f?FamilySite:null,
+            "C1c-1r" => t<=.24f?FamilySite:t>=.78f?Campsite:null,
+            "C1c-2" => Neighbours, "C3-1" => Firewood,
+            "C2-1" or "CA-6" => t<=.26f?Campsite:t>=.76f?TableView:null,
+            "C2b-1" or "C6a-1" => t<=.22f?Campsite:t>=.8f?Friends:null,
+            "C4-1" => t<=.24f?Campsite:t>=.76f?NightSky:null,
+            "C4-1r" => t<=.24f?NightSky:t>=.76f?Campsite:null,
+            "C4-2" => NightSky,
+            "CA-4" or "C5-1" or "C5-1m" or "C5-1s" or "C5-1i" => t<=.25f?Campsite:t>=.75f?CampPhone:null,
+            "CA-4r" => t<=.25f?CampPhone:t>=.75f?Campsite:null,
+            "CA-5" => t<=.23f?Campsite:t>=.8f?SideTable:null,
+            "CA-5r" => t<=.2f?SideTable:t>=.8f?Campsite:null,
+            "CA-6r" => t<=.2f?TableView:t>=.8f?Campsite:null,
+            "CA-7" => t<=.23f?Campsite:t>=.8f?LowGrill:null,
+            "CA-7r" => t<=.2f?LowGrill:t>=.8f?Campsite:null,
+            "C6b-1" or "C6c-1" => t<=.09f?Campsite:t>=.88f?TentTable:null,
+            "T-1" or "T-1b" or "T-1c" => t>=.78f?BurntGrill:null,
+            "T-2" => Charcoal,
+            "T-3" => t<=.22f?BurntTable:null,
+            _ => null
+        };
+        if(view==null)return default;
+        var point=new Vector2(uv.x,1f-uv.y);
+        foreach(var patch in view)if(patch.bounds.Contains(point))return patch.memory;
+        return default;
+    }
+
     static (Patch[] start,Patch[] end) Views(string cut,bool includeArrival) => cut switch
     {
         "O-3" when includeArrival => (Reminder,CarMemo), "O-4" when includeArrival => (CatFar,CatNear),

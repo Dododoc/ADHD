@@ -16,7 +16,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
             // Assembly, opacity, reading progress and attention from a nearby thought.
             float4 _Ink;
             float4 _Rhythm; // time, phrase phase, motion weight, reserved
-            float4 _Flight; // tail: offset to parent, mode 1, collapse. Main: scale, group, mode 2, age.
+            float4 _Flight; // Tail: parent offset, 1, collapse. Main: scale, group, 2 burst or 3 entrance, age.
             float4 _Page;
 
             struct Grain
@@ -61,6 +61,32 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 float radius=clamp(em*.031,.65,1.85)*(.86+.29*seed);
                 float alpha=_Ink.y*smoothstep(0,.36,_Ink.x)*(.82+.18*seed);
                 float glint=0;
+                if (_Flight.z==3)
+                {
+                    // Match FlowFinalMarket's local bloom and carrier handoff. Camp glyphs
+                    // are drawn in label-local pixels, so reconstruct the common paper origin.
+                    float units=max(_Flight.x,.001), age=_Flight.w, u=saturate(age/3.3);
+                    float2 screenOrigin=mul(unity_ObjectToWorld,float4(0,0,0,1)).xy;
+                    float pixelScale=max(.001,abs(unity_ObjectToWorld._m00));
+                    float2 node=(screenOrigin-.5*(_Page.xy+_Page.zw))*float2(1,-1)/(pixelScale*units);
+                    float2 glyph=grain.position.xy/units;
+                    float2 direction=float2(cos(angle*2.17),sin(angle*2.17));
+                    float2 bloom=glyph*smoothstep(0,.78,u)+direction*(.28+1.2*seed)*sin(3.14159*u);
+                    xy=lerp(units*bloom,xy,smoothstep(.52,1,u));
+
+                    // Seed the same five horizontal banks without creating a second particle mesh.
+                    float sheet=floor(grain.noise.y*3);
+                    float along=frac(seed*.83+(node.x+glyph.x)*.031+sheet*.19);
+                    float lane=floor(5*frac(grain.noise.y*13.71+seed*2.37));
+                    float2 carrier=float2((along-.5)*13,(lane-2)*.88+.54*sin(7*along+.8*lane)+.30*cos(angle));
+                    float catchUp=smoothstep(.27+.22*seed,1.44+.27*seed,age);
+                    float side=node.x+glyph.x<0 ? -1 : 1;
+                    carrier+=float2(side*(.80+seed*1.4),.32*sin(angle+catchUp*4))*4*catchUp*(1-catchUp);
+                    xy=lerp(units*(carrier-node),xy,catchUp);
+                    float birth=smoothstep(.05+.42*seed,.38+.51*seed,age);
+                    alpha*=birth*smoothstep(.32,.88,catchUp)*lerp(.26,1,smoothstep(0,.9,u));
+                    radius=lerp(units*(.007+.004*seed),radius,catchUp);
+                }
                 if (_Flight.z==1)
                 {
                     float2 home=_Flight.xy;

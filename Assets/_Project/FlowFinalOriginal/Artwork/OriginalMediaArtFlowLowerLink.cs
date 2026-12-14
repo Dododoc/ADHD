@@ -127,8 +127,14 @@ public sealed partial class OriginalMediaArtFlow
     // drawn on black, so its radiance adds to the ground in the same pass.
     internal static void PaintWall(Material baseLight, int width, int height)
     {
-        baseLight.SetVector("_Wall",new Vector4(width,height,ADHD.Output.ExhibitionOutput.FilmInset,0));
-        Graphics.DrawTexture(new Rect(0,0,width,height),Texture2D.whiteTexture,baseLight,2);
+        const float inset = ADHD.Output.ExhibitionOutput.FilmInset;
+        float feather = 128f * height / ADHD.Output.ExhibitionOutput.WallHeight;
+        float strip = Mathf.Min(.5f * width, Mathf.Ceil(width * inset + feather));
+        // Both strips use absolute wall coordinates. Skip the fully transparent
+        // middle of the overlay without changing the camera or movie rectangle.
+        baseLight.SetVector("_Wall",new Vector4(width,height,inset,feather));
+        Graphics.DrawTexture(new Rect(0,0,strip,height),Texture2D.whiteTexture,baseLight,2);
+        Graphics.DrawTexture(new Rect(width-strip,0,strip,height),Texture2D.whiteTexture,baseLight,2);
     }
 
     partial void NotifyLowerCutComplete(string cutId);
@@ -148,6 +154,13 @@ public sealed partial class OriginalMediaArtFlow
     {
         StopWordSound();
         if (!art) return;
+        if(gatherWordsAfterLandscape && Phase=="mart/result" && (cutId=="C0-1" || cutId=="C0-2"))
+        {
+            lower.ClearLand();
+            art.CampArrivalFilm?.EnterCamp();
+        }
+        art.CampArrivalFilm?.CampTrail.BreakFixation();
+        campFilmWords?.CampTrail.BreakFixation();
         art.ObserveLower(default, Phase == "mart/approach" || Phase == "mart/result");
     }
 
@@ -236,6 +249,7 @@ public sealed partial class OriginalMediaArtFlow
         }
         endingDraw.Clear();
         MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight, true);
+        campFilmWords?.AppendCampWords(endingDraw,endingField,campWordAge,1f-Mathf.SmoothStep(0,1,campFade));
         var previousTarget = RenderTexture.active;
         bool previousGamma = GL.sRGBWrite;
         GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
@@ -288,6 +302,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void OnDestroy()
     {
+        CloseCampWords();
         if (wordSound) Destroy(wordSound);
         ReleaseEndingField();
         if (wall) Destroy(wall);

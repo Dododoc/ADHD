@@ -18,6 +18,7 @@ public sealed class UniGazeUnityClient : IDisposable
         public string op;
         public string jpeg;
         public int point = -1;
+        public double visitorTime;
         public float[] target;
     }
 
@@ -53,7 +54,7 @@ public sealed class UniGazeUnityClient : IDisposable
             sampler.LaptopMode = LaptopMode;
             var options = new ProcessStartInfo
             {
-                Arguments = "-B -u FlowFinalOriginal/unity_worker.py",
+                Arguments = "-B -u flow_visitor.py FlowFinalOriginal",
                 WorkingDirectory = ModelRoot,
                 UseShellExecute = false,
                 CreateNoWindow = true,
@@ -162,6 +163,7 @@ public sealed class UniGazeUnityClient : IDisposable
         return Submit(new Request
         {
             op = "frame",
+            visitorTime = capturedAt,
             jpeg = Convert.ToBase64String(uprightJpeg),
             point = point,
             target = point < 0 ? null : new[] { centeredTarget.x, centeredTarget.y }
@@ -217,6 +219,10 @@ public sealed class UniGazeUnityClient : IDisposable
             if (sent.op == "frame")
             {
                 result.ageAtRead = Time.realtimeSinceStartupAsDouble - sampleTime;
+                if (result.ok && !result.HasViewer)
+                {
+                    result.valid = result.hasHead = false;
+                }
                 result.ageAtJpeg = ageAtJpeg;
                 result.workerValid = result.ok && result.valid;
                 if (result.ageAtRead > MaxFrameAgeSeconds)
@@ -272,6 +278,11 @@ public sealed class UniGazeReply
     public float x, y;
     public float[] headRotation;
     public string reason, error;
+    public bool seatTracking;
+    public string visitorState;
+    public int measuredFaces, visitorSelected;
+    public bool HasViewer => seatTracking && visitorState=="locked" &&
+                             visitorSelected>=0 && visitorSelected<measuredFaces;
 
     // Local request metadata. The worker cannot supply its own capture clock.
     [NonSerialized] public string op;

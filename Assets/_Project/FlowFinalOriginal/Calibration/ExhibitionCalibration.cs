@@ -506,7 +506,11 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             if (passage == Passage.MouseFollowing && mousePointIndex < Tracker.PointCount && Now >= burstEnds)
                 particles.DrawTarget(MouseTarget, Radius, mouseHold / MousePointHold);
             else if (Tracker.Phase == UniGazeTracker.Stage.Collecting && Now >= burstEnds)
+            {
                 particles.DrawTarget(Tracker.CalibrationTargetPixels, radius, Tracker.PointSampleCount / 6f);
+                if (Tracker.WaitingOnPoint)
+                    DrawHint("같은 빛을 조금 더 바라봐 주세요.", Tracker.PointHintAge);
+            }
             else if (Tracker.Phase == UniGazeTracker.Stage.Resetting)
                 particles.DrawTarget(ToPixels(Tracker.FirstCalibrationTarget), radius, 0f);
         }

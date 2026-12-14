@@ -7,6 +7,7 @@ Shader "Hidden/FlowFinal/Market"
         [HideInInspector] _RuneAtlas ("Symbol atlas", 2D) = "black" {}
         [HideInInspector] _OpeningThreads ("Opening cursor threads", 2D) = "black" {}
         [HideInInspector] _WordMasks ("Korean word silhouettes", 2D) = "black" {}
+        [HideInInspector] _SideMemory ("Passing memory grains", 2D) = "black" {}
         [HideInInspector] _MaskSize ("Mask size", Vector) = (13.44,7.56,0,0)
         [HideInInspector] _InkProgress ("Ink progress", Float) = 0
         [HideInInspector] _MorphProgress ("Morph progress", Float) = 0
@@ -47,6 +48,8 @@ Shader "Hidden/FlowFinal/Market"
             SAMPLER(sampler_OpeningThreads);
             TEXTURE2D(_WordMasks);
             SAMPLER(sampler_WordMasks);
+            TEXTURE2D(_SideMemory);
+            SAMPLER(sampler_SideMemory);
             CBUFFER_START(UnityPerMaterial)
                 float4 _MaskSize;
                 float _InkProgress;
@@ -72,6 +75,7 @@ Shader "Hidden/FlowFinal/Market"
                 float _Route;
                 float _MarketPhoneCue, _TraceSources, _RelatedBuild;
                 float4 _MarketHoverCue;
+                float4 _SideMemoryBox;
                 float _ThoughtProfileReady;
             float4 _OpeningFrame;
             float4 _OpeningFlow;
@@ -412,9 +416,12 @@ Shader "Hidden/FlowFinal/Market"
                 int word = (int)clamp(group,0,13);
                 float4 node = _ThoughtNodes[word], peer = _ThoughtPeers[word];
                 float clockTime=_Time.y;
-                float2 lift=WordFloat(group,input.landing.z,clockTime)*(1-.64*hush);
+                bool passingCaption=word>=8 && word<13;
+                float underEye=passingCaption && abs(_MarketHoverCue.x-(word-8))<.25 ? _MarketHoverCue.z : 0;
+                float sway=passingCaption ? lerp(.58,.21,underEye) : 1;
+                float2 lift=WordFloat(group,input.landing.z,clockTime)*(1-.64*hush)*sway;
                 motion+=lift*gather;
-                float2 breathing=BreatheStroke(input,group,input.landing.z,clockTime,saturate(node.z+node.w))*(1-.57*hush);
+                float2 breathing=BreatheStroke(input,group,input.landing.z,clockTime,saturate(node.z+node.w))*(1-.57*hush)*sway;
                 float transferLight=1;
                 float attention=saturate(node.z+.75*node.w);
                 if (input.landing.z != input.landing.w && seed < .10)
@@ -484,7 +491,13 @@ Shader "Hidden/FlowFinal/Market"
                 float dim = 1-.53*hush*(1-saturate(node.z+node.w));
                 output.isPaper = 4;
                 output.rune = glint*dispersal;
-                output.tint=lerp(.72,1,gather)*lerp(1,.84,ambient);
+                float tint = lerp(1,.84,ambient);
+                if (passingCaption)
+                {
+                    // Background thoughts should remain subordinate even when acknowledged.
+                    tint = lerp(.20,.45,underEye);
+                }
+                output.tint=lerp(.72,1,gather)*tint;
                 output.tint = lerp(output.tint,.86,dispersal*.66);
                 output.tint *= pow(shade,1.45)*dim;
                 if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
@@ -1288,142 +1301,6 @@ Shader "Hidden/FlowFinal/Market"
                     *smoothstep(.52,.94,_MorphProgress)*_Reveal;
             }
 
-            float Stipple(float2 p, float size)
-            {
-                float2 grid = p*47;
-                float2 cell = floor(grid);
-                float2 offset = float2(InkHash(cell+13),InkHash(cell+67))-.5;
-                float distance = length(frac(grid)-.5-offset*.71);
-                return (1-smoothstep(size,size+.16,distance))*(.48+.52*InkHash(cell+31));
-            }
-
-
-            uint BabyCaptionRows(int glyph, int row)
-            {
-                // Two 16-bit dot rows per word, sampled from the caption's Hangul strokes.
-                switch (glyph)
-                {
-                    case 0: return row < 8 ? uint4(0x30000000u,0x307031fcu,0x30503070u,0x3fd830d8u)[row >> 1] : uint4(0x318c3088u,0x3104318cu,0x30003000u,0x00000000u)[(row-8) >> 1];
-                    case 1: return row < 8 ? uint4(0x18000000u,0x190019fcu,0x19001900u,0x19001900u)[row >> 1] : uint4(0x19001900u,0x19001900u,0x18001800u,0x00000000u)[(row-8) >> 1];
-                    case 2: return row < 8 ? uint4(0x18000000u,0x187019fcu,0x18501870u,0x18d818d8u)[row >> 1] : uint4(0x198c1888u,0x1904198cu,0x18001800u,0x00000000u)[(row-8) >> 1];
-                    case 3: return row < 8 ? uint4(0x06000000u,0x06040604u,0x06040604u,0x7e047e04u)[row >> 1] : uint4(0x06040604u,0x07fc0604u,0x06000600u,0x00000000u)[(row-8) >> 1];
-                    case 4: return row < 8 ? uint4(0x06000000u,0x070007fcu,0x07000700u,0x7f007f00u)[row >> 1] : uint4(0x07000700u,0x07000700u,0x06000600u,0x00000000u)[(row-8) >> 1];
-                    case 5: return row < 8 ? uint4(0x00080000u,0x00080008u,0x00080008u,0x00001ff8u)[row >> 1] : uint4(0x3ffc0000u,0x00100000u,0x00100010u,0x00001ff0u)[(row-8) >> 1];
-                    case 6: return row < 8 ? uint4(0x32000000u,0x32f832f8u,0x338c338cu,0x3f8c3f8cu)[row >> 1] : uint4(0x338c338cu,0x32f832f8u,0x32003200u,0x00000000u)[(row-8) >> 1];
-                    case 7: return row < 8 ? uint4(0x33fc0000u,0x32003200u,0x32003200u,0x32003200u)[row >> 1] : uint4(0x37fe3000u,0x30603060u,0x30603060u,0x00003000u)[(row-8) >> 1];
-                    case 8: return row < 8 ? uint4(0x30000000u,0x3fdc30f8u,0x318c3f8cu,0x3fdc3f8cu)[row >> 1] : uint4(0x300030f8u,0x10101010u,0x10101ff0u,0x00001ff0u)[(row-8) >> 1];
-                    case 9: return row < 8 ? uint4(0x06000000u,0x060407fcu,0x06040604u,0x7e047e04u)[row >> 1] : uint4(0x06040604u,0x07fc0604u,0x06000600u,0x00000000u)[(row-8) >> 1];
-                    default: return 0u;
-                }
-            }
-
-            float BabyCaption(float2 p, float appear)
-            {
-                const int letters[14] = { 0, 1, -1, 2, 3, 4, 5, -1, 6, 1, -1, 7, 8, 9 };
-                float2 grid = (p - float2(3.19,-3.26)) / float2(.326,.44) + float2(7,.5);
-                if (any(grid < 0) || grid.x >= 14 || grid.y >= 1) return 0;
-                int letter = (int)floor(grid.x);
-                float2 cell = float2(frac(grid.x),1-grid.y)*15.999;
-                int row = (int)floor(cell.y);
-                uint rows = BabyCaptionRows(letters[letter],row);
-                uint bit = (rows >> ((row & 1)*16+(int)floor(cell.x))) & 1u;
-                float2 grainCell = floor(cell)+float2(letter*23,0);
-                float2 grain = float2(InkHash(grainCell+17),InkHash(grainCell+68))-.5;
-                float bead = 1-smoothstep(.30,.52,length(frac(cell)-.5-grain*.27));
-                return bit*bead*smoothstep(.02*letter,.26+.02*letter,appear);
-            }
-
-            float Limb(float2 p, float2 a, float2 b, float thickness)
-            {
-                float2 segment = b-a;
-                return length(p-a-segment*saturate(dot(p-a,segment)/dot(segment,segment)))-thickness;
-            }
-
-            #include "../Art/UpperProjection/ThoughtEverydayDetails.hlsl"
-
-            float PassingBaby(float2 p)
-            {
-                if (_ThoughtAge < 0 || p.y > -2.61 || p.y < -3.92) return 0;
-                if (abs(_MarketHoverCue.x-4) > .2 || _MarketHoverCue.z <= 0) return 0;
-                return ToddlerWalk(p, _MarketHoverCue.y, _MarketHoverCue.z);
-            }
-
-            float PersonOutline(float2 q)
-            {
-                return min(abs(length(q-float2(0,.165))-.09),
-                    abs(length((q+float2(0,.08))*float2(1,.76))-.134));
-            }
-
-            float MarketReaction(float2 p)
-            {
-                float4 cue = _MarketHoverCue;
-                if (_ThoughtAge < 0 || cue.z <= 0 || cue.x >= 3.5) return 0;
-                float age = cue.y;
-                const float2 centers[4] = {float2(-3.85,3.54),float2(3.65,3.51),
-                    float2(-3.85,-3.52),float2(3.65,-3.51)};
-                float2 center = centers[(int)clamp(cue.x,0,3)];
-                float2 q = (p-center)/float2(1,.70);
-                if (any(abs(q) > float2(2.65,1.05))) return 0;
-                float distance = 8;
-                if (cue.x < .5)
-                {
-                    float wave = sin(q.x*3.1-age*4);
-                    float envelope = 1-smoothstep(.15,2.45,abs(q.x));
-                    float core = q.y-.17*wave;
-                    float strings = abs(frac((core+.33)*7.7)-.5)/7.7;
-                    distance = strings+smoothstep(.23,.43,abs(core))+smoothstep(2.15,2.48,abs(q.x));
-                    [unroll] for(int i=0;i<5;i++)
-                    {
-                        float x = 4.90*frac(age*.34+i/5.0)-2.45;
-                        float2 n = Rotate(q-float2(x,.13+.32*sin(x*2.1-age*4)),.12*sin(x-age));
-                        float note = max(0,length(n*float2(1,1.47))-.078);
-                        float stem = Limb(n,float2(.054,0),float2(.054,.28),.018);
-                        float flag = Limb(n,float2(.054,.28),float2(.173,.19),.017);
-                        distance = min(distance,min(note,max(0,min(stem,flag))));
-                    }
-                    distance += (1-envelope)*.018;
-                }
-                else if (cue.x < 1.5)
-                {
-                    [unroll] for(int i=0;i<8;i++)
-                    {
-                        float angle = i*2.39996+age*(1.05+.095*i);
-                        float orbit = .37+.61*frac(i*.618)+.16*sin(age*4+i);
-                        float depth = .75+.27*sin(angle);
-                        float2 n = (q-float2(cos(angle)*orbit*2.04,sin(angle)*orbit*.73))/depth;
-                        float ripple = length(n-float2(0,-.26))-(.21+.20*frac(age*1.2+i*.18));
-                        distance = min(distance,min(PersonOutline(n),abs(ripple)+.027)*depth);
-                    }
-                }
-                else if (cue.x < 2.5)
-                {
-                    distance = WalkMemory(q, age);
-                }
-                else
-                {
-                    float stepTime = frac(age*.78);
-                    float shuffle = smoothstep(.63,.86,stepTime);
-                    [unroll] for(int i=0;i<5;i++)
-                    {
-                        float x = -.13+(i-2)*.67+.14*shuffle;
-                        float2 n = q-float2(x,.03*sin(age*4+i));
-                        float2 basket = n-float2(.20,-.30);
-                        float cart = max(abs(basket.x)-.13,abs(basket.y)-.075);
-                        float wheels = min(abs(length(basket+float2(.08,.12))-.032),
-                            abs(length(basket+float2(-.08,.12))-.032));
-                        float handle = Limb(basket,float2(-.125,.054),float2(-.218,.125),.017);
-                        distance = min(distance,min(PersonOutline(n),min(abs(cart),min(wheels,abs(handle)))));
-                    }
-                    float2 till = abs(q-float2(1.94,-.15))-float2(.19,.24);
-                    distance = min(distance,abs(max(till.x,till.y)));
-                    float scanner = abs(q.y+.15-.33*frac(age*1.05))+
-                        smoothstep(.14,.26,abs(q.x-1.94));
-                    distance = min(distance,scanner+.012);
-                }
-                float glow = 1-smoothstep(.016,.059,distance);
-                return glow*Stipple(q-.014*sin(float2(3,5)*age+q.yx*7),.29)*cue.z*.59;
-            }
-
             float ProfileDotPhrase(float2 local, float row, float2 size)
             {
                 float2 uv = local/size+.5;
@@ -1461,6 +1338,16 @@ Shader "Hidden/FlowFinal/Market"
                     float shade = max(Surround(position),profile);
                     if (_WeaveInk > .001)
                         shade = max(shade,.55*_WeaveInk*SAMPLE_TEXTURE2D(_WeaveMap,sampler_WeaveMap,FrameUV(position)).r);
+                    // Composite in the paper layer, before any lettering is drawn.
+                    if (_SideMemoryBox.w > 0 && _ThoughtAge >= 0 && _WordCascade.w < .5)
+                    {
+                        float2 uv=(position-_SideMemoryBox.xy)/max(.001,_SideMemoryBox.z)+.5;
+                        if (all(uv>0) && all(uv<1))
+                        {
+                            float grain=SAMPLE_TEXTURE2D_LOD(_SideMemory,sampler_SideMemory,uv,0).r;
+                            shade=max(shade,.34*grain*_SideMemoryBox.w*_Reveal);
+                        }
+                    }
                     shade *= 1-.34*_PassingShade;
                     float scene = smoothstep(.66,.99,_MorphProgress);
                     if (scene > .001 && _Branch >= 0 && _Branch < 8)
