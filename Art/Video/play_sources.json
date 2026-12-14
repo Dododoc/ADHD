@@ -476,6 +476,78 @@
    "from": 0,
    "frames": 192,
    "note": "12/14 w1: 렌더 걸음 반동(smooth_cam.py) + 시식대 기둥 숨김, 시작 = S1-3 재생 끝 프레임"
+  },
+  "M3-1": {
+   "file": "Art/Video/A_1211/still_phone/M3-1.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M3-1c": {
+   "file": "Art/Video/A_1211/still_phone/M3-1c.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M3-1g": {
+   "file": "Art/Video/A_1211/still_phone/M3-1g.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M3-1n": {
+   "file": "Art/Video/A_1211/still_phone/M3-1n.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M3-1s": {
+   "file": "Art/Video/A_1211/still_phone/M3-1s.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M3-1sp": {
+   "file": "Art/Video/A_1211/still_phone/M3-1sp.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: M3-0sp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1": {
+   "file": "Art/Video/A_1211/still_phone/M4-1.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1g": {
+   "file": "Art/Video/A_1211/still_phone/M4-1g.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1p": {
+   "file": "Art/Video/A_1211/still_phone/M4-1p.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: M4-0p 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1gp": {
+   "file": "Art/Video/A_1211/still_phone/M4-1gp.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: M4-0gp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1gt": {
+   "file": "Art/Video/A_1211/still_phone/M4-1gt.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  },
+  "M4-1t": {
+   "file": "Art/Video/A_1211/still_phone/M4-1t.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)"
   }
  }
 }

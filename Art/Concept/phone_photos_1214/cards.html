@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12/14 폰 속 사진 (ChatGPT)</title><style>:root{--bg:#f6f5f2;--card:#fff;--ink:#1d2433;--sub:#5d6677;--line:#dcdad3;--acc:#c8621e;--code:#f0eee8}
+@media (prefers-color-scheme:dark){:root{--bg:#141922;--card:#1c2330;--ink:#e8eaf0;--sub:#9aa3b5;--line:#2e3747;--acc:#f0935a;--code:#111620}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:0 0 6px}
+p.lead{color:var(--sub);margin:0 0 20px}.job{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.imgs{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:10px 0}figure{margin:0}figure img{width:100%;display:block;border-radius:6px;background:#000}
+figcaption{font-size:13px;color:var(--sub);margin-top:4px;word-break:break-all}figcaption b{color:var(--ink)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.9em}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px;margin:8px 0 0;white-space:pre-wrap;font:13px/1.5 Consolas,monospace}
+button{font:14px inherit;padding:6px 14px;border:1px solid var(--acc);border-radius:6px;background:var(--acc);color:#fff;cursor:pointer}
+.chk{float:right;font-size:14px;color:var(--sub)}.save{color:var(--sub);font-size:14px}</style></head><body><main>
+<h1>12/14 폰 속 사진 — ChatGPT로 만들기</h1><p class="lead">폰 화면(사진첩 · 인별 저장 · 음악)에 들어갈 사진. 첨부 1(스타일)을 붙이고 프롬프트를 붙여 넣는다. 받은 그림은 아래 이름으로 <code>Art/Concept/phone_photos_1214/</code>에 저장하면 Claude가 잘라 폰에 넣음. A가 가장 중요(지금은 대신 쓰는 중), B · C 다음, D는 선택.</p>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>A. 마시멜로 굽는 사진 (사진첩에서 크게 보임)</h2><div>m_mallow '마시멜로 구워먹었던 게 좋았지' · M4-1 사진 넘김의 마지막 장. 지금은 모닥불 장면으로 대신하고 있음</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure><div></div></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p1').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p1">Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+
+Make one photo that the main character took with a smartphone at a previous camping trip (not the same night as Image 1; a different, earlier trip).
+Subject: a close-up of two or three marshmallows on long metal skewers being toasted over a small campfire at dusk. The front marshmallow is golden-brown and slightly puffed, one is a little burnt at the edge. Only hands are visible (a hand in a grey hoodie sleeve holding the skewer, a friend's hand holding another skewer from the side). No faces.
+Background: softly blurred campfire glow, a tent and string lights out of focus, blue-hour sky.
+Feel: a warm, happy, casual phone snapshot, slightly tilted framing, shallow depth of field.
+Portrait 3:4 (vertical). No text, no logos, no watermark, no phone frame or UI around the photo.</pre>
+<p class="save">저장: <code>Art/Concept/phone_photos_1214/A_mallow.png</code></p></section>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>B. 지난번 캠핑 사진 9장 (사진첩 격자)</h2><div>사진첩 격자 · 사진 넘김. 지금은 오늘 캠핑장 장면을 잘라 쓰고 있어 이야기상 어색함(아직 안 간 캠핑)</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure><div></div></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p2').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p2">Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+
+Make a 3×3 grid of nine different square photos, like a phone gallery of a previous camping trip with friends (a different campsite from Image 1: daytime and sunset by a lake and pine trees).
+Each tile is its own photo, separated by a thin white gap (about 1% of the width). Keep every tile clearly different:
+1 a tent pitched by a lake in the afternoon, 2 a camping table with snacks and paper cups, 3 meat sizzling on a small charcoal grill (close-up), 4 a campfire at night with sparks, 5 marshmallows on skewers over the fire, 6 a friend seen from behind sitting in a camping chair looking at the sunset, 7 string lights over the tent at night, 8 a starry sky over pine trees, 9 four pairs of hands clinking paper cups together (no faces).
+No faces anywhere (people only from behind or hands). Casual smartphone snapshot feel, warm colors.
+Square 1:1 overall. No text, no logos, no watermark, no phone UI.</pre>
+<p class="save">저장: <code>Art/Concept/phone_photos_1214/B_lastcamp_grid.png</code></p></section>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>C. 인스타 저장 게시물 9장 (인별 저장 목록)</h2><div>C5-1i '전에 나중에 보려고 인별에 저장해놓은 거' · 캠핑 · 맛집 · 감성 게시물. 지금은 오늘 캠핑장 장면 조각</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure><div></div></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p3').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p3">Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+
+Make a 3×3 grid of nine different vertical photos (each tile 3:4), like the saved-posts page of a social media app, separated by a thin white gap (about 1% of the width).
+Each tile is a different post someone saved to try later: 1 a cozy camping lantern on a wooden table, 2 a camping cookout one-pan dish (Korean style, bubbling), 3 a stylish folding camping chair by a river, 4 drip coffee being poured at a campsite in the morning, 5 a cute café dessert plate, 6 a tent glowing at night under stars, 7 a bowl of ramen cooked on a camping stove, 8 a hiking trail with autumn leaves, 9 a wooden camping table set with plates and a small vase.
+No people's faces, no text, no logos, no watermark, no app UI. Bright, appealing social-media photo feel.
+Layout: 3 columns × 3 rows, so the whole image is 3:4 (vertical).</pre>
+<p class="save">저장: <code>Art/Concept/phone_photos_1214/C_saved_grid.png</code></p></section>
+<section class="job"><label class="chk"><input type="checkbox"> 다 만듦</label>
+<h2>D. 음악 앨범 표지 (음악 앱, 선택)</h2><div>C5-1m '팝송 듣고 싶다' 음악 재생 화면. 지금은 코드로 그린 노을 그림. 가짜 곡 'Golden Hour Drive' · 가수 'Mellow Bay'</div>
+<div class="imgs"><figure><a href="../key_visual_1209/kv_2.png" target="_blank"><img src="../key_visual_1209/kv_2.png"></a><figcaption><b>첨부 1</b> 스타일 kv_2.png</figcaption></figure><div></div></div>
+<button onclick="navigator.clipboard.writeText(document.getElementById('p4').textContent);this.textContent='복사됨'">프롬프트 복사</button>
+<pre id="p4">Image 1 is the art style to copy exactly: clean low-poly 3D look with flat color planes, no outlines, no texture noise, soft warm light, muted colors.
+
+Make a square album cover for a fictional chill pop song "Golden Hour Drive" by a fictional band "Mellow Bay".
+Image: a small car driving along a coastal road at golden hour, big soft sun, palm-like trees, pastel orange and purple sky. Simple and iconic, readable at a small size.
+You may put the title "Golden Hour Drive" in small clean letters at the bottom left; no other text. Square 1:1, no watermark.</pre>
+<p class="save">저장: <code>Art/Concept/phone_photos_1214/D_album.png</code></p></section></main></body></html>

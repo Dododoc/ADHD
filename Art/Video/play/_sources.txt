@@ -1,4 +1,4 @@
-컷 169개: conti 14, gen 142, keep 1, previz 10, render 2
+컷 169개: conti 12, gen 154, keep 1, render 2
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C5-1i	conti				영상 없음 → 콘티 그림
@@ -11,8 +11,6 @@ E4-1	conti				영상 없음 → 콘티 그림
 E4-1d	conti				영상 없음 → 콘티 그림
 E4-2	conti				영상 없음 → 콘티 그림
 E4-2d	conti				영상 없음 → 콘티 그림
-M4-1gt	conti				영상 없음 → 콘티 그림
-M4-1t	conti				영상 없음 → 콘티 그림
 O-3	conti				영상 없음 → 콘티 그림
 T-2	conti				영상 없음 → 콘티 그림
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
@@ -118,17 +116,29 @@ M2-1b	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	192	108	12/1
 M2-1c	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	300	108	12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)
 M2-1m	gen	Art/Video/A_1211/gen/M2-1m_dm25draft_n1_24.mp4	0	204	임시(12/14): 시식대에 직원이 없음 → 뒤 시식 장면에서 직원이 생김, 냄비 은색. 이음새 깜빡임
 M2-1s	gen	Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4	0	204	12/14 새 계정. 흠: 냄비가 은색(뒤 시식 장면은 검은 냄비) → 이음새 깜빡임
-M2-2	gen	Art/Video/A_1211/gen/M2-2_queuefix_joined.mp4	0	408	12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78)
+M2-2	gen	Art/Video/A_1211/gen/M2-2_queuefix_bob.mp4	0	408	12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78) + 걸어가는 226~302프레임에 편집 반동(Tools/add_walk_bob.py)
 M2-2m	gen	Art/Video/A_1211/gen/M2-2m_dm25draft_n6_24.mp4	0	384	12/14 고기 쪽 길 시식 뒤 라면 들고 카트로
 M2-2s	gen	Art/Video/A_1211/gen/M2-2s_dm25draft_n8_24.mp4	0	456	12/14 1+1 쪽 길 시식 뒤 라면 들고 카트로
 M2-3s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	0	228	드리미나 Draft (12/14 2차 묶음)
 M2-4s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	228	156	드리미나 Draft (12/14 2차 묶음)
 M3-0sp	gen	Art/Video/A_1211/gen/M3-0sp_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
+M3-1	gen	Art/Video/A_1211/still_phone/M3-1.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1c	gen	Art/Video/A_1211/still_phone/M3-1c.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1g	gen	Art/Video/A_1211/still_phone/M3-1g.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1n	gen	Art/Video/A_1211/still_phone/M3-1n.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1s	gen	Art/Video/A_1211/still_phone/M3-1s.mp4	0	72	12/14 폰 화면 컷: MA-5 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M3-1sp	gen	Art/Video/A_1211/still_phone/M3-1sp.mp4	0	60	12/14 폰 화면 컷: M3-0sp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 M3-2	gen	Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4	0	84	12/12 받은 영상(손 합성)
 M3-2p	gen	Art/Video/A_1211/gen/M3-2p+K0g-1_dm25draft_n10_24.mp4	0	84	12/14 1+1 매대에서 폰 내리고 전화 받으며 계산대로. 임시: 계산대에 남색 옷 남자 여럿이 줄
 M4-0gp	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	M4-0p와 같은 렌더(폰 화면만 다름)
 M4-0gt	gen	Art/Video/A_1211/gen/M4-0gt_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
 M4-0p	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	12/14 새 계정, 캠핑 선반 앞에서 폰을 듦
+M4-1	gen	Art/Video/A_1211/still_phone/M4-1.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1g	gen	Art/Video/A_1211/still_phone/M4-1g.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1gp	gen	Art/Video/A_1211/still_phone/M4-1gp.mp4	0	60	12/14 폰 화면 컷: M4-0gp 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1gt	gen	Art/Video/A_1211/still_phone/M4-1gt.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1p	gen	Art/Video/A_1211/still_phone/M4-1p.mp4	0	60	12/14 폰 화면 컷: M4-0p 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
+M4-1t	gen	Art/Video/A_1211/still_phone/M4-1t.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 + 손떨림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-2	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	18	72	허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)
 M4-2p	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	0	84	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
 M4-2t	gen	Art/Video/A_1211/gen/M4-2t_dm25draft_n5_24.mp4	0	84	12/14 장난감 섬 앞 폰 내림 (렌더보다 덜 올려 봄)
@@ -158,15 +168,5 @@ T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132
 T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
 T-3	gen	Art/Video/A_1211/gen/T-3_sd25_v1.mp4	0	168	
 S0-1	keep	Art/Video/A_1211/keep_play/S0-1.mp4	0	145	폰을 꺼내는 공용 영상(손으로 만든 것) 그대로 (길이도 원래대로 전부)
-M3-1	previz	Art/Video/previz/cuts/M3-1.mp4	0	72	
-M3-1c	previz	Art/Video/previz/cuts/M3-1c.mp4	0	72	
-M3-1g	previz	Art/Video/previz/cuts/M3-1g.mp4	0	72	
-M3-1n	previz	Art/Video/previz/cuts/M3-1n.mp4	0	72	
-M3-1s	previz	Art/Video/previz/cuts/M3-1s.mp4	0	72	
-M3-1sp	previz	Art/Video/previz/cuts/M3-1sp.mp4	0	60	
-M4-1	previz	Art/Video/previz/cuts/M4-1.mp4	0	72	
-M4-1g	previz	Art/Video/previz/cuts/M4-1g.mp4	0	72	
-M4-1gp	previz	Art/Video/previz/cuts/M4-1gp.mp4	0	60	
-M4-1p	previz	Art/Video/previz/cuts/M4-1p.mp4	0	60	
 C1c-2	render	Art/Video/A_1211/render/fix1212/camp_rest/C1c-2.mp4	0	96	새 렌더
 K0k-3	render	Art/Video/A_1211/render/fix1212/mart_rest/K0k-3.mp4	0	492	새 렌더

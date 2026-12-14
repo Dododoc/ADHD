@@ -642,7 +642,7 @@ namespace ADHD.Flow
                 y += 22f;
             }
             var probe = Tx(p, 0, 0, maxW, 30f, text, fs, fReg, PhBlack);
-            float w = Mathf.Min(maxW, probe.preferredWidth + 1f);
+            float w = Mathf.Min(maxW, probe.preferredWidth * 1.06f + 6f);   // 글꼴 글자판이 아직 안 찼을 때 폭을 조금 짧게 재서 줄이 넘어갔음 (12/14)
             ((RectTransform)probe.transform).sizeDelta = new Vector2(w, 30f);
             float h = probe.preferredHeight;
             ((RectTransform)probe.transform).sizeDelta = new Vector2(w, h);

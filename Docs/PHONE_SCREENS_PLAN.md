@@ -38,3 +38,5 @@
 - 만듦: 위 표의 화면 전부 (`Assets/_Project/Scripts/Flow/LowerScreenPhone.cs` `PhonePlan`), 소리 6개(`Tools/make_phone_sounds.py`), 사진 21장(`Tools/make_phone_photos.py`)
 - 화면이 붙는 컷 = 폰 위치 표가 있는 컷 30개 (S0-1 · S0-2 · MA-2/5/6(+r) · M1-1m(r) · M3-0sp · M4-0p · M4-0gp · 전화 K0 · K1-1)
 - 아직 안 붙는 컷: 재생 영상이 콘티 · 프리비즈인 M3-1 계열 · M4-1 계열 · O-3 · CA-4 · C5-1 계열, 폰이 남색이라 못 잰 M4-0gt
+- 08시 반: 폰 화면 컷 12개를 '앞 영상 마지막 장면 + 손떨림' 영상으로 바꿈(`Tools/make_phone_stills.py`) → 위치 40컷. 남은 것: 캠핑 폰 컷(O-3 · CA-4 · C5-1 계열)은 아직 영상이 없음(콘티), M4-0gt(폰을 꺼내는 움직임)
+- 사진 다시: ChatGPT 카드 `Art/Concept/phone_photos_1214/cards.html` (A 마시멜로 · B 지난번 캠핑 9장 · C 인별 저장 9장 · D 앨범 표지). 오늘 캠핑장 장면을 '지난번 캠핑' 사진으로 쓰는 것이 이야기상 어색해서
