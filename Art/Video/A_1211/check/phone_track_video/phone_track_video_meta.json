@@ -208,17 +208,17 @@
   "source": "Art/Video/play/K0a-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 564,
+  "frames": 523,
   "fps": 24.0,
-  "mtime": "2026-12-14 02:25",
+  "mtime": "2026-12-15 07:45",
   "step": 2,
   "aspect": 2.077,
   "samples": 60,
   "tried": 282,
   "clipped_bottom": 0.1,
-  "first_t": 0.7837,
-  "last_t": 0.9965,
-  "note": "12/14 점검: t 0.833~0.883 잡티로 튄 줄을 앞뒤 값으로"
+  "first_t": 0.7667,
+  "last_t": 0.9962,
+  "note": "12/14 점검: t 0.833~0.883 잡티로 튄 줄을 앞뒤 값으로 / 12/15 카트 돌리기 41프레임을 빼서 t를 (t*564-41)/523로 옮김"
  },
  "K0b-1": {
   "source": "Art/Video/play/K0b-1.mp4",

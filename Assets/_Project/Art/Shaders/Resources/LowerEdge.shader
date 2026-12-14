@@ -34,17 +34,16 @@ Shader "ADHD/LowerEdge"
             fixed4 _EdgeCol;
             fixed4 frag(v2f i) : SV_Target
             {
-                // 12/15 2차: 사람 시야처럼 살짝 가로로 긴 타원 비네팅 → 가장자리 · 모서리는 완전히 검게.
-                // 위쪽은 흐린 영상을 섞지 않고(분기 때 어둡게 한 화면 위로 하얀 흐림이 떠 보였음) 위 화면 바탕색으로 녹아듦
-                float2 q = (i.uv - 0.5) * 2.0;
-                float d = length(float2(q.x * 0.92, q.y * _YScale));        // _YScale < 1 = 가로로 긴 타원
-                float vig = _Vig * smoothstep(_Inner, _Outer, d);
-                float sx = smoothstep(0.0, 0.07, i.uv.x) * smoothstep(0.0, 0.07, 1.0 - i.uv.x);
-                float sb = smoothstep(0.0, 0.05, i.uv.y);
-                float st = _TopBand > 0.001 ? smoothstep(0.0, _TopBand, 1.0 - i.uv.y) : 1.0;
-                st = st * st * (3.0 - 2.0 * st);
-                float edge = 1.0 - sx * sb * lerp(1.0, st, _TopDark);
-                float a = saturate(max(vig, edge));
+                // 12/15 3차: 둥근 비네팅은 빼고(답답하고 한쪽 눈 같다는 메모) 위 화면과 이어지는 것만.
+                // 위쪽 28%는 위 화면 바탕색으로 천천히 녹아들고, 양옆 · 아래는 경계선만 안 보이게 아주 얇게 페이드.
+                // 12/15 4차: 둥근 모서리 뺌. 양옆은 폭 12%에 걸쳐 아주 천천히 녹아듦(경계가 모호하게), 아래는 4%
+                float lx = min(i.uv.x, 1.0 - i.uv.x) / 0.12;
+                float sx = saturate(lx); sx = sx * sx * (3.0 - 2.0 * sx); sx = pow(sx, 1.4);
+                float sb = smoothstep(0.0, 0.04, i.uv.y);
+                float t = saturate((1.0 - i.uv.y) / 0.28);
+                float st = t * t * (3.0 - 2.0 * t);
+                st = pow(st, 1.35);   // 12/15 점검: sqrt를 섞으면 맨 위 몇 줄에서 영상이 빨리 드러나 밝은 컷(S1-3)에서 경계가 선처럼 보였음 → 위쪽 끝은 더 천천히 드러나게
+                float a = saturate(1.0 - sx * sb * st);
                 return fixed4(_EdgeCol.rgb, a * i.color.a);
             }
             ENDCG

@@ -1,0 +1,12 @@
+[12/15 최종 프롬프트는 같은 폴더의 prompt_*_m2v.tpl.txt, 실행은 run_*.sh]
+[방법] dm25draft m2v 7초 (~182). 바탕 = K3-1c 다시 렌더(HIDE_ARMS=1, 1인칭 팔 · 다리 숨김, 장바구니만 움직임) 중 2.5~9.5초, 시작 그림 = start_K3-1c_2.5s.png, 참고 = 캠핑 스타일 카드 · 민수 시트. 끝 9.5초에서 원래 영상으로 이음(눈 깜빡임).
+[렌더] 이 PC에서: blender -b camp_pillar_1215/camp_previz_render.blend --python ../../check/fix1212/prev_cuts.py -- previz_cuts.json fix1215/K3-1c 100 K3-1c (HIDE_ARMS=1). 다리(FP 다리)가 따로 있으면 같이 숨김 — 렌더 첫 프레임에서 확인.
+
+Prompt:
+First-person view of a person getting into the passenger seat of a white car in a parking lot at sunset, following the reference video's camera motion exactly: stepping in, sitting down, the view settling inside the car looking forward over the dashboard. Slow, smooth motion, no cuts, no zoom.
+
+Hands: the person carries a woven orange basket (green cabbage and a red-and-white box inside) with BOTH hands underneath it, low in front of the body, the whole time. While sitting down the basket stays level and is placed on the lap. After it is on the lap, the two hands rest lightly on the sides of the basket. Two hands only, grey sleeves, five fingers each; hands never bend backward, never merge with the basket, never appear from the side.
+
+Legs: do not show legs or feet while getting in. Once seated, at most the tops of the knees under the basket in dark trousers, still.
+
+Car: the door is already open at the start and closes on its own at the end; dashboard, gear stick and steering wheel on the left stay the same shape. Nobody else appears in the car yet. Stylized 3D animation look, warm sunset light.

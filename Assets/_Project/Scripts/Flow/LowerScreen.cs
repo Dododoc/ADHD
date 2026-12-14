@@ -185,7 +185,7 @@ namespace ADHD.Flow
         {
             if (frame == null) frame = (RectTransform)transform;
             if (!lowerTexts) { showCutLabel = false; markPhotoCuts = false; }   // 개발용 라벨도 기본 끔 (H로 잠깐 켤 수 있음)
-            UiKit.Fill("Back", frame, new Color32(11, 13, 20, 255));
+            UiKit.Fill("Back", frame, new Color(0.02f, 0.012f, 0.01f, 1f));   // 12/15: 위 화면 바탕색 — 꺼져 있을 때 경계선 안 보이게
             if (lookShader == null) lookShader = Shader.Find("ADHD/LowerLook");
             if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
             imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End"); imgFade = MakeRaw("Fade");
@@ -194,7 +194,7 @@ namespace ADHD.Flow
             video = gameObject.AddComponent<VideoPlayer>();
             video.playOnAwake = false; video.isLooping = false; video.waitForFirstFrame = true; video.skipOnDrop = true;
             video.audioOutputMode = VideoAudioOutputMode.None; video.renderMode = VideoRenderMode.RenderTexture;
-            dim = UiKit.Fill("Dim", frame, new Color(0.02f, 0.03f, 0.06f, 0f));
+            dim = UiKit.Fill("Dim", frame, new Color(0.02f, 0.012f, 0.01f, 0f));
             BuildEdge();       // 12/14: 사람 시야 비네팅 + 위쪽 흐림 (LowerScreenEdge.cs)
             // 일기장 (끝 장면). 지금은 자리 표시: 어두운 책상 위 종이 한 장. 일기장 그림이 나오면 배경을 그 그림으로 바꾼다
             var desk = UiKit.Fill("Diary", frame, new Color32(24, 20, 18, 255));
@@ -207,7 +207,7 @@ namespace ADHD.Flow
             // 일기 아래, 책상 위에 뜨는 질문 한 줄 (일기가 다 적힌 뒤)
             diaryQuestion = UiKit.Label("DiaryQuestion", UiKit.Rect("QuestionBox", desk.transform, new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.14f)), 38, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
             BuildDiaryInk();   // 12/14 일기장 영상 위 손글씨 (LowerScreenDiary.cs)
-            curtain = UiKit.Fill("Curtain", frame, new Color(0, 0, 0, 0f));
+            curtain = UiKit.Fill("Curtain", frame, new Color(0.02f, 0.012f, 0.01f, 0f));
             landRect = UiKit.Rect("Land", frame, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.98f));
             landed = UiKit.Label("LandText", landRect, 44, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
             BuildSubtitle();
@@ -409,7 +409,11 @@ namespace ADHD.Flow
             var size = frame.rect.size; var fr0 = size;
             callPhone.sizeDelta = new Vector2(size.x * callScreen.width, size.y * callScreen.height);          // 꾸민 화면 크기 그대로 두고 비율로 줄임 (글자 크기가 같이 줄도록)
             // 12/15: 잰 자리는 테두리 포함 → 한쪽씩 폭의 phoneBezel만큼 안으로 (세로는 같은 픽셀 수 = 화면 비율로 바꿈)
-            float bw = V(3) * phoneBezel, bh = bw * (fr0.x / Mathf.Max(1f, fr0.y));
+            // 12/15 점검: 폰이 올라오거나 움직이는 동안은 잰 자리와 영상이 조금 어긋나 테두리 안쪽에 영상의 하얀 화면이 가는 선으로 보였음(S0-1) →
+            // 움직이는 동안은 안쪽 여백을 거의 0으로(검은 판이 하얀 화면 끝까지 덮음), 멈추면 원래 여백으로 천천히
+            float wantBezel = PhoneSteady(shownCut) ? phoneBezel : phoneBezelMoving;
+            bezelNow = bezelNow < 0f ? wantBezel : Mathf.MoveTowards(bezelNow, wantBezel, Time.deltaTime * 0.08f);
+            float bw = V(3) * bezelNow, bh = bw * (fr0.x / Mathf.Max(1f, fr0.y));
             callPhone.localScale = new Vector3(Mathf.Max(0.001f, V(3) - 2f * bw) / callScreen.width, Mathf.Max(0.001f, V(4) - 2f * bh) / callScreen.height, 1f);
             callPhone.localRotation = Quaternion.Euler(0f, 0f, V(5));
         }
@@ -602,9 +606,9 @@ namespace ADHD.Flow
             float from = curtain.color.a;
             for (float t = 0; t < sec; t += Time.deltaTime)
             {
-                curtain.color = new Color(0, 0, 0, Mathf.SmoothStep(from, to, t / sec)); yield return null;
+                curtain.color = new Color(0.02f, 0.012f, 0.01f, Mathf.SmoothStep(from, to, t / sec)); yield return null;
             }
-            curtain.color = new Color(0, 0, 0, to);
+            curtain.color = new Color(0.02f, 0.012f, 0.01f, to);
             curtainRoutine = null;
         }
 
@@ -895,7 +899,7 @@ namespace ADHD.Flow
         {
             StopHoldVideo();
             seenCuts.Clear(); backPending = false;
-            StopCutFx(); dipped = false; if (dipCover != null) SetDip(0f);
+            StopCutFx(); dipped = false; prevFxCut = null;   // 12/15: 지운 뒤 첫 컷이 예전 컷과의 이음새 연출(cue)을 잘못 받지 않게 if (dipCover != null) SetDip(0f);
             SetPhotoMark(false);
             diary.alpha = 0;
             HideDiaryInk();

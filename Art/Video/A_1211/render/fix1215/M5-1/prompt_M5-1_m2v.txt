@@ -1,0 +1,12 @@
+[12/15 최종 프롬프트는 같은 폴더의 prompt_*_m2v.tpl.txt, 실행은 run_*.sh]
+[방법] dm25draft m2v 7초 (~182). 바탕 = 다시 렌더한 M5-1의 7.0~14.0초(파란 기둥 손님 숨김, HIDE_ARMS=1), 시작 그림 = start_M5-1_7.0s.png, 참고 = 마트 스타일 카드.
+[렌더] 마트 .blend(units/r1214에서 M5-1 렌더한 것)에서: HIDE_ARMS=1 + HIDE_MORE=<파란 기둥 손님 루트 이름> 로 hide_sample_staff.py 방식. 기둥 이름은 Blender에서 장난감 섬 옆 파란 원통(검은 공 머리)을 눌러 확인 (CHR_shopper_* 계열 추정).
+
+Prompt:
+First-person view pushing a shopping cart through a supermarket toward a toy island, following the reference video's camera motion exactly (walking speed, gentle walking bob, slight turn to the right), no cuts, no zoom.
+
+Hands: both hands in grey sleeves hold the red cart handle at the bottom of the frame for the whole clip; they move only with the walking. Five fingers each, no extra hands.
+
+People: NO people near the toy island. There is NO blue cylinder, pole or mannequin with a black ball head next to the toy shelves — the space to the right of the toy island is empty grey floor and dark wall. Do not add any shopper.
+
+Scene: toy shelves with red, blue, green and orange boxes (cars, houses, bunnies), colorful bunting at the top, a block set on the top shelf. Cart contents stay the same (cabbage, bottle). Stylized 3D animation look matching the start frame.

@@ -40,6 +40,9 @@ namespace ADHD.Flow
         [SerializeField] Vector2 phoneSteadyHold = new Vector2(0.2f, 0.3f);
         [Tooltip("12/15 사용자: 영상에서 잰 폰 자리는 테두리까지 포함 → 화면만 덮게 폭의 이 비율만큼 한쪽씩 안으로 줄임")]
         [Range(0f, 0.15f)] [SerializeField] float phoneBezel = 0.05f;
+        [Tooltip("12/15: 폰이 움직이는 동안의 안쪽 여백 (하얀 화면 끝이 안 보이게 작게)")]
+        [Range(-0.05f, 0.15f)] [SerializeField] float phoneBezelMoving = -0.02f;   // 음수 = 잰 자리보다 조금 크게 (움직일 때 흐린 하얀 끝까지 덮음)
+        float bezelNow = -1f;
         float phWake;       // 0 = 꺼진 화면, 1 = 켜진 화면
         float phSteadyFor, phMovingFor; RectTransform phOut; float phOutT;
 

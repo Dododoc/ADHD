@@ -76,7 +76,8 @@ namespace ADHD.Flow
         const int LidRows = 128;        // 눈꺼풀 끝 띠 그림의 세로 픽셀 (띠만 그리고 나머지는 까만 판을 늘림)
         readonly HashSet<string> seams = new();
         readonly HashSet<string> flowBlinkSeams = new();
-        JObject cueBefore;      // 12/14 flow.json cue_before: 컷 앞에서 앞 화면을 멈춘 채 자막 · 눈 깜빡임 (탄 고기 앞 "야, 고기 타!")
+        JObject cueBefore;
+        JObject midBlink;       // 12/15 flow.json mid_blink: 컷 안에서 잘라 붙인 자리(영상 초)에 눈 깜빡임 (K0a-1 카트 돌리기를 뺀 이음)      // 12/14 flow.json cue_before: 컷 앞에서 앞 화면을 멈춘 채 자막 · 눈 깜빡임 (탄 고기 앞 "야, 고기 타!")
 
         /// 화면이 이어지는 컷 쌍 표를 받아 둔다 (flow.json seams: "앞>뒤"). 같은 파일에 blink_seams가 있으면 그것도 읽음
         public void SetSeams(JArray list)
@@ -94,6 +95,7 @@ namespace ADHD.Flow
             flowBlinkSeams.Clear();
             if (root["blink_seams"] is JArray pick) foreach (var t in pick) flowBlinkSeams.Add((string)t);
             cueBefore = root["cue_before"] as JObject;
+            midBlink = root["mid_blink"] as JObject;
         }
 
         bool IsSeam(string cutId)
@@ -223,6 +225,18 @@ namespace ADHD.Flow
                 dipped = false;
                 for (float t = 0; t < dipSeconds.z; t += Time.deltaTime * sp) { SetDip(1f - t / dipSeconds.z); yield return null; }
                 SetDip(0f);
+            }
+            if (midBlink?[cutId] is JArray mids && lidTop != null && HasVideo(cutId))     // blinkEnabled와 상관없는 편집 이음 (다 감긴 순간 = 잘라 붙인 초)
+            {
+                float lead = blurSeconds.x + seamBlinkSeconds.x;     // 영상도 Speed배로 돌아서 영상 초로 같음
+                foreach (var m in mids)
+                {
+                    float at = (float)m;
+                    while (shownCut == cutId && (videoCut != cutId || video.time < at - lead)) yield return null;
+                    if (shownCut != cutId) break;
+                    yield return CloseEyes(seamBlinkSeconds.x);
+                    yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
+                }
             }
             bool blink = blinkEnabled && Starts(blinkCuts, cutId), price = cutId == priceCut && !string.IsNullOrEmpty(priceText);
             if (blink)

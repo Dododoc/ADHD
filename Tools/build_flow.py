@@ -187,10 +187,14 @@ CUE_BEFORE = {
         "O-3>O-4", "S0-2>S1-1", "S1-1>S1-3", "M3-2>K0f-1", "K1-1f>K2-1", "K2h-1>K2f-1", "K3-1b>K3-1c", "K3-1c>K3-2",
         "K3-3>K4-1", "K4-2>C0-1", "MA-1>M1-1", "M1-2>M1-3", "M1-3b>M1-3c", "K1-1k>K2-1k", "K0a-1>K1-1a", "K1-1a>K2-1a",
         "K2-1a>K2a-1", "K2a-1>K3-1b", "M5-2>K0k-1", "K1-1>K2-1", "M6-1>M6-2", "K0m-2>K1-1n", "MA-2>M1-1")},
-    "K3-2s>K3-3": {"hold": 0, "blink": True, "shut": 1.4},   # 12/15 메모: 잠들었다 깸 → 천천히 감고 1.4초 더 감은 채, 천천히 뜸 (LowerScreenCutFx shut)
+    "K3-2s>K3-3": {"hold": 0, "blink": True, "shut": 1.4},
+    "S0-1>S0-2": {"hold": 2.8},   # 12/15 (사용자 승인): 처음 폰 메모가 다 올라온 게 1.6초뿐 → 끝 화면(폰 메모 그대로)에서 2.8초 더 읽고 넘어감   # 12/15 메모: 잠들었다 깸 → 천천히 감고 1.4초 더 감은 채, 천천히 뜸 (LowerScreenCutFx shut)
     **ANY_TAIL_BLINK,   # 12/15: 위 화면이 아무 꼬리나 고를 때만 나오는 이음새 (아래 표)
     **{f"T-3>{e}": {"hold": 0, "blink": True} for e in ("E1-1", "E2-1", "E2-1b", "E3-1", "E3-1b", "E4-0", "E5-1", "E5-1b", "E6-1")},   # 탄 고기 → 시간이 지나 엔딩
 }
+# 12/15 (사용자 승인): 컷 안에서 잘라 붙인 자리(영상 초)에 눈 깜빡임. 다 감긴 순간 = 이 초 (LowerScreenCutFx mid_blink)
+# K0a-1: 휘는 카트 돌리기(turnfix 193~233프레임)를 빼고 이어 붙임 → 이음 193프레임 = 8.04초. 폰 자리 표 · CALL_AT도 41프레임 당김
+MID_BLINK = {"K0a-1": [round(193 / 24, 3)]}
 # 흐르는 생각: 결과 컷 도중 위 화면에 잠깐 맺혔다 흩어짐 (고르지 않음). at = 컷 길이에서의 위치(0~1), sec = 떠 있는 시간
 # 문구 출처: Tools/build_thought_review.py의 FLOWING (Figma 메모 "맛있네→ 흐생"). M4-2 계열은 12/4에 같은 문구로 추가
 FLOWING = {
@@ -299,7 +303,7 @@ CALL_LINE = {"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 �
 # K0a-1은 고기를 카트에 놓은 뒤 폰을 듦 (12/9: 몸을 내밀어 넣느라 item_t 5.4 → 7.4, 21초 중 8.65초 = 0.412). K0k-1 · K0l-1은 일어난 뒤 폰을 듦 (item_t 3.4, 5.5초 중 4.65초 = 0.845). 컷 길이가 바뀌면 다시 계산.
 # 12/9 메모 컷에도 2판 (사용자): K0a · K0c · K0f · K0i · K0l의 at, M5-3 흐르는 생각 0.49 → 0.5 (단계 시간에 맞춰 옮김)
 # 12/9 1인칭 규칙 2판: 메모 없는 K0b · K0d · K0e · K0g · K0h · K0j는 카트 U턴이 초당 32도 이하로 느려져(약 5.5초) item_t · at를 다시 계산
-CALL_AT = {"K0a-1": 0.833, "K0b-1": 0.597, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0g-1": 0.622, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/13: K0a-1 · K0b-1은 새 기둥 렌더로 다시 잰 값(폰이 다 올라온 뒤 0.4초, mart_phone_track.json도 이 둘만 새 값). 나머지 컷은 아직 예전 렌더라 그대로 — 새로 렌더하면 같이 다시 잼. 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
+CALL_AT = {"K0a-1": 0.82, "K0b-1": 0.597, "K0c-1": 0.851, "K0d-1": 0.544, "K0e-1": 0.621, "K0g-1": 0.622, "K0i-1": 0.704, "K0j-1": 0.381, "K0k-1": 0.82, "K0k-1k": 0.72, "K0l-1": 0.792, "K0m-2": 0.04}   # 12/13: K0a-1 · K0b-1은 새 기둥 렌더로 다시 잰 값(폰이 다 올라온 뒤 0.4초, mart_phone_track.json도 이 둘만 새 값). 나머지 컷은 아직 예전 렌더라 그대로 — 새로 렌더하면 같이 다시 잼. 12/9 메모 2차: 폰은 카트를 돌린 뒤 걷는 중에 1.5초에 걸쳐 올라옴 (item_t = 걸음 시작 + 1.6초), 대사는 다 올라온 뒤 0.4초
 for _c, _at in CALL_AT.items():
     LINES[_c] = [dict(CALL_LINE, at=_at)]
 # 12/9 (사용자 승인, 시간 흐름): 폰을 들면 통화 화면에 시계 3:39 · 부재중 전화 2통이 보이고(Unity), 그때 위 화면에 "어? 벌써 / 시간이…".
@@ -371,7 +375,7 @@ def build():
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"burnt": TAIL_BURNT[k]} if k in TAIL_BURNT else {})) for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
-        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "lines": LINES, "cue_before": CUE_BEFORE,
+        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "lines": LINES, "cue_before": CUE_BEFORE, "mid_blink": MID_BLINK,
         "hub_start": hub_start(),
     }
     # 12/9: 전화 컷에서 손에 든 폰 화면의 자리 (Tools/blender_phone_track.py). Unity가 그 위에 통화 화면을 겹침

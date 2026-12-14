@@ -1,0 +1,1334 @@
+{
+ "version": 1,
+ "note": "대사 목록 (12/15 설계). t = 그 컷이 뜬 순간부터 초. flow가 있으면 Tools/voice_to_cues.py가 flow.json at x 영상 길이 (+offset)로 다시 계산. cut 'cue>X' = X 앞 cue_before 멈춤 동안(C# 연결 필요, Docs/VOICE_LINES.md 4장). 생성: Tools/make_voice_lines.py (--dry-run 기본).",
+ "speakers": {
+  "minsu": {
+   "name": "민수",
+   "voice_id": "",
+   "search": "Korean male 20s casual conversational",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "friendB": {
+   "name": "친구 B (여)",
+   "voice_id": "",
+   "search": "Korean female 20s friendly natural",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "friendC": {
+   "name": "친구 C (남, 멀리)",
+   "voice_id": "",
+   "search": "Korean male young energetic",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "hero": {
+   "name": "주인공 (말할 경우)",
+   "voice_id": "",
+   "search": "Korean young male soft fast-talking",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.05
+  },
+  "butcher": {
+   "name": "정육 직원 (남 40대)",
+   "voice_id": "",
+   "search": "Korean middle-aged male warm",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "sampler": {
+   "name": "시식 직원 (여 50대)",
+   "voice_id": "",
+   "search": "Korean middle-aged female warm friendly",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  },
+  "cashier": {
+   "name": "계산원 (여 30대)",
+   "voice_id": "",
+   "search": "Korean female 30s polite service",
+   "model": "eleven_v3",
+   "stability": 1.0,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
+  }
+ },
+ "filters": {
+  "near": "highpass=f=80,loudnorm=I=-18:TP=-2:LRA=7",
+  "car": "highpass=f=90,lowpass=f=9000,aecho=0.8:0.5:18:0.18,loudnorm=I=-19:TP=-2:LRA=7",
+  "mid": "highpass=f=120,lowpass=f=7000,aecho=0.8:0.6:40|75:0.18|0.10,loudnorm=I=-21:TP=-2:LRA=7",
+  "far": "highpass=f=200,lowpass=f=4500,aecho=0.8:0.7:70|140:0.28|0.16,loudnorm=I=-25:TP=-3:LRA=7",
+  "phone": "highpass=f=320,lowpass=f=3300,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,aresample=8000,aresample=44100,volume=1.5,loudnorm=I=-20:TP=-2:LRA=5",
+  "memory": "highpass=f=250,lowpass=f=2600,aecho=0.8:0.8:180|320:0.35|0.22,loudnorm=I=-24:TP=-3:LRA=7"
+ },
+ "lines": [
+  {
+   "id": "V01_car_plan",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "넌 고기랑 쌈이랑 음료. 3시 반까지 계산대에서 봐!",
+   "text_tts": "[cheerfully] 넌, 고기랑 쌈이랑 음료. 세 시 반까지 계산대에서 봐!",
+   "tone": "밝게, 운전하며 툭 던지듯",
+   "alts": [
+    "[casually] 넌 고기랑, 쌈, 음료 맡아. 세 시 반에 계산대 앞에서 보자!"
+   ],
+   "filter": "car",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V01_car_plan.mp3",
+   "cuts": [
+    {
+     "cut": "O-3",
+     "flow": [
+      "lines",
+      "O-3",
+      0
+     ],
+     "t": 3.2
+    }
+   ]
+  },
+  {
+   "id": "V02_butcher_call",
+   "speaker": "butcher",
+   "status": "proposal",
+   "priority": "nice",
+   "text": "오늘 삼겹살 세일이에요~ 보고 가세요!",
+   "text_tts": "[cheerfully, calling out] 오늘 삼겹살 세일이에요~ 보고 가세요!",
+   "tone": "정육 코너 특유의 늘어지는 호객",
+   "alts": [
+    "[calling out] 고기 좋아요~ 한번 보고 가세요~"
+   ],
+   "filter": "far",
+   "gain": 0.45,
+   "file": "Art/Audio/voice/V02_butcher_call.mp3",
+   "cuts": [
+    {
+     "cut": "S0-2",
+     "t": 1.6,
+     "note": "정육 직원이 가운데 보이는 1.5초 (PEOPLE_mart.md)"
+    }
+   ]
+  },
+  {
+   "id": "V03_sampler_offer",
+   "speaker": "sampler",
+   "status": "proposal",
+   "priority": "nice",
+   "text": "라면 시식 한번 해 보세요~",
+   "text_tts": "[warmly, calling out] 라면, 시식 한번 해 보세요~",
+   "tone": "친절, 약간 높은 톤",
+   "alts": [
+    "[warmly] 따끈할 때 하나 드셔 보세요~"
+   ],
+   "filter": "mid",
+   "gain": 0.6,
+   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
+   "cuts": [
+    {
+     "cut": "M2-1",
+     "t": 5.0,
+     "note": "프레임 확인: 4.5초부터 시식대 · 직원이 가까워짐"
+    },
+    {
+     "cut": "M2-1m",
+     "t": 5.3,
+     "note": "비율로 추정, 확인 필요"
+    },
+    {
+     "cut": "M2-1s",
+     "t": 4.0,
+     "note": "비율로 추정, 확인 필요"
+    }
+   ]
+  },
+  {
+   "id": "V04_sampler_sale",
+   "speaker": "sampler",
+   "status": "proposal",
+   "priority": "nice",
+   "text": "맛있죠? 오늘 원 플러스 원이에요.",
+   "text_tts": "[warmly] 맛있죠? 이거 오늘 원 플러스 원이에요.",
+   "tone": "웃으며 권함",
+   "alts": [
+    "[warmly] 오늘 하나 더 드려요~"
+   ],
+   "filter": "near",
+   "gain": 0.7,
+   "file": "Art/Audio/voice/V04_sampler_sale.mp3",
+   "cuts": [
+    {
+     "cut": "M2-1c",
+     "t": 2.8,
+     "note": "주인공 생각 '맛있네'(0.45=2.0초) 바로 뒤"
+    }
+   ]
+  },
+  {
+   "id": "V05_call_where",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "어디야? 왜 이렇게 안 와?",
+   "text_tts": "[impatient] 어디야? … 왜 이렇게 안 와?",
+   "tone": "짜증 반 걱정 반, 빠르게",
+   "alts": [
+    "[impatient, slightly annoyed] 야, 어디야? 왜 이렇게 안 와.",
+    "[sighs] 어디야… 왜 안 와?"
+   ],
+   "filter": "phone",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cuts": [
+    {
+     "cut": "K0a-1",
+     "flow": [
+      "lines",
+      "K0a-1",
+      0
+     ],
+     "t": 18.81
+    },
+    {
+     "cut": "K0b-1",
+     "flow": [
+      "lines",
+      "K0b-1",
+      0
+     ],
+     "t": 9.66
+    },
+    {
+     "cut": "K0c-1",
+     "flow": [
+      "lines",
+      "K0c-1",
+      0
+     ],
+     "t": 6.81
+    },
+    {
+     "cut": "K0d-1",
+     "flow": [
+      "lines",
+      "K0d-1",
+      0
+     ],
+     "t": 8.89
+    },
+    {
+     "cut": "K0e-1",
+     "flow": [
+      "lines",
+      "K0e-1",
+      0
+     ],
+     "t": 8.45
+    },
+    {
+     "cut": "K0g-1",
+     "flow": [
+      "lines",
+      "K0g-1",
+      0
+     ],
+     "t": 7.84
+    },
+    {
+     "cut": "K0i-1",
+     "flow": [
+      "lines",
+      "K0i-1",
+      0
+     ],
+     "t": 7.4
+    },
+    {
+     "cut": "K0j-1",
+     "flow": [
+      "lines",
+      "K0j-1",
+      0
+     ],
+     "t": 8.42
+    },
+    {
+     "cut": "K0k-1",
+     "flow": [
+      "lines",
+      "K0k-1",
+      0
+     ],
+     "t": 4.51
+    },
+    {
+     "cut": "K0k-1k",
+     "flow": [
+      "lines",
+      "K0k-1k",
+      0
+     ],
+     "t": 2.88
+    },
+    {
+     "cut": "K0l-1",
+     "flow": [
+      "lines",
+      "K0l-1",
+      0
+     ],
+     "t": 4.36
+    },
+    {
+     "cut": "K0m-2",
+     "flow": [
+      "lines",
+      "K0m-2",
+      0
+     ],
+     "t": 1.73
+    },
+    {
+     "cut": "K1-1f",
+     "flow": [
+      "lines",
+      "K1-1f",
+      0
+     ],
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "id": "V06_hero_callreply",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "nice",
+   "text": "어, 어! 지금 가!",
+   "text_tts": "[flustered] 어, 어! 지금 가, 지금!",
+   "tone": "허둥지둥, 숨 섞임",
+   "alts": [
+    "[flustered] 아 맞다… 금방 가!"
+   ],
+   "filter": "near",
+   "gain": 0.8,
+   "file": "Art/Audio/voice/V06_hero_callreply.mp3",
+   "cuts": [
+    {
+     "cut": "K0a-1",
+     "flow": [
+      "lines",
+      "K0a-1",
+      0
+     ],
+     "t": 21.21,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0b-1",
+     "flow": [
+      "lines",
+      "K0b-1",
+      0
+     ],
+     "t": 12.06,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0c-1",
+     "flow": [
+      "lines",
+      "K0c-1",
+      0
+     ],
+     "t": 9.21,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0d-1",
+     "flow": [
+      "lines",
+      "K0d-1",
+      0
+     ],
+     "t": 11.29,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0e-1",
+     "flow": [
+      "lines",
+      "K0e-1",
+      0
+     ],
+     "t": 10.85,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0g-1",
+     "flow": [
+      "lines",
+      "K0g-1",
+      0
+     ],
+     "t": 10.24,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0i-1",
+     "flow": [
+      "lines",
+      "K0i-1",
+      0
+     ],
+     "t": 9.8,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0j-1",
+     "flow": [
+      "lines",
+      "K0j-1",
+      0
+     ],
+     "t": 10.82,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0k-1",
+     "flow": [
+      "lines",
+      "K0k-1",
+      0
+     ],
+     "t": 6.91,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0k-1k",
+     "flow": [
+      "lines",
+      "K0k-1k",
+      0
+     ],
+     "t": 5.28,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0l-1",
+     "flow": [
+      "lines",
+      "K0l-1",
+      0
+     ],
+     "t": 6.76,
+     "offset": 2.4
+    },
+    {
+     "cut": "K0m-2",
+     "flow": [
+      "lines",
+      "K0m-2",
+      0
+     ],
+     "t": 4.13,
+     "offset": 2.4
+    },
+    {
+     "cut": "K1-1f",
+     "flow": [
+      "lines",
+      "K1-1f",
+      0
+     ],
+     "t": 3.4,
+     "offset": 2.4
+    }
+   ]
+  },
+  {
+   "id": "V07_cashier_next",
+   "speaker": "cashier",
+   "status": "proposal",
+   "priority": "nice",
+   "text": "다음 분 계산 도와드릴게요~",
+   "text_tts": "다음 분, 계산 도와드릴게요~",
+   "tone": "사무적이지만 친절, 반복된 말투",
+   "alts": [
+    "봉투 필요하세요?"
+   ],
+   "filter": "far",
+   "gain": 0.4,
+   "file": "Art/Audio/voice/V07_cashier_next.mp3",
+   "cuts": [
+    {
+     "cut": "K1-1",
+     "t": 1.0
+    },
+    {
+     "cut": "K1-1a",
+     "t": 1.0
+    },
+    {
+     "cut": "K1-1k",
+     "t": 1.0
+    },
+    {
+     "cut": "K1-1m",
+     "t": 1.0
+    },
+    {
+     "cut": "K1-1n",
+     "t": 1.0
+    }
+   ]
+  },
+  {
+   "id": "V08_minsu_wheremeat",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "어? 고기 어딨어?",
+   "text_tts": "[surprised] 어? … 고기 어딨어?",
+   "tone": "황당, 카트를 들여다보며",
+   "alts": [
+    "[surprised] 야, 고기는?"
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
+   "cuts": [
+    {
+     "cut": "K2-1",
+     "flow": [
+      "lines",
+      "K2-1",
+      0
+     ],
+     "t": 1.65
+    },
+    {
+     "cut": "K2-1n",
+     "flow": [
+      "lines",
+      "K2-1n",
+      0
+     ],
+     "t": 1.65
+    },
+    {
+     "cut": "K2h-1m",
+     "flow": [
+      "lines",
+      "K2h-1m",
+      0
+     ],
+     "t": 0.68
+    }
+   ]
+  },
+  {
+   "id": "V09_minsu_illget",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "기다려 봐, 내가 가져올게",
+   "text_tts": "[hurriedly] 기다려 봐, 내가 가져올게.",
+   "tone": "한숨 섞인 체념 + 급함, 말하며 돌아섬",
+   "alts": [
+    "[sighs] 됐어, 내가 갖고 올게."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
+   "cuts": [
+    {
+     "cut": "K2h-1",
+     "flow": [
+      "lines",
+      "K2h-1",
+      0
+     ],
+     "t": 4.59
+    },
+    {
+     "cut": "K2h-1m",
+     "flow": [
+      "lines",
+      "K2h-1m",
+      1
+     ],
+     "t": 4.59
+    },
+    {
+     "cut": "K2h-1n",
+     "flow": [
+      "lines",
+      "K2h-1n",
+      0
+     ],
+     "t": 4.59
+    }
+   ]
+  },
+  {
+   "id": "V10_minsu_ramen",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "라면은 또 언제 담았어?",
+   "text_tts": "[amused, disbelieving] 라면은 또 언제 담았어?",
+   "tone": "어이없어 웃음",
+   "alts": [
+    "[laughs] 아니, 라면은 언제 담았냐?"
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V10_minsu_ramen.mp3",
+   "cuts": [
+    {
+     "cut": "K2b-1",
+     "flow": [
+      "lines",
+      "K2b-1",
+      0
+     ],
+     "t": 0.75
+    }
+   ]
+  },
+  {
+   "id": "V11_minsu_beer",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "맥주? 우리 이거 안 마시잖아",
+   "text_tts": "[amused, disbelieving] 맥주? 우리 이거 안 마시잖아.",
+   "tone": "어이없음",
+   "alts": [
+    "[laughs] 맥주는 왜? 우리 안 마시잖아."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V11_minsu_beer.mp3",
+   "cuts": [
+    {
+     "cut": "K2d-1",
+     "flow": [
+      "lines",
+      "K2d-1",
+      0
+     ],
+     "t": 0.75
+    }
+   ]
+  },
+  {
+   "id": "V12_minsu_getin",
+   "speaker": "minsu",
+   "status": "script",
+   "priority": "must",
+   "text": "얼른 타, 늦었어",
+   "text_tts": "[hurriedly] 얼른 타, 늦었어.",
+   "tone": "재촉, 차 문 쪽에서",
+   "alts": [
+    "[hurriedly] 빨리 타, 늦었다."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V12_minsu_getin.mp3",
+   "cuts": [
+    {
+     "cut": "K3-1b",
+     "flow": [
+      "lines",
+      "K3-1b",
+      0
+     ],
+     "t": 1.92
+    }
+   ]
+  },
+  {
+   "id": "V13_group_late_B",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "왜 이렇게 늦었어~",
+   "text_tts": "[shouting, playful] 왜 이렇게 늦었어~!",
+   "tone": "멀리서 반갑게 타박",
+   "alts": [
+    "[shouting] 야, 늦었잖아~!"
+   ],
+   "filter": "far",
+   "gain": 0.7,
+   "file": "Art/Audio/voice/V13_group_late_B.mp3",
+   "cuts": [
+    {
+     "cut": "K4-1",
+     "flow": [
+      "lines",
+      "K4-1",
+      0
+     ],
+     "t": 2.16
+    }
+   ]
+  },
+  {
+   "id": "V14_group_late_C",
+   "speaker": "friendC",
+   "status": "proposal",
+   "priority": "nice",
+   "text": "아 배고파 죽겠다",
+   "text_tts": "[groaning, playful] 아 배고파 죽겠다~",
+   "tone": "B 말 끝에 겹쳐서",
+   "alts": [
+    "[shouting] 배고파!"
+   ],
+   "filter": "far",
+   "gain": 0.6,
+   "file": "Art/Audio/voice/V14_group_late_C.mp3",
+   "cuts": [
+    {
+     "cut": "K4-1",
+     "flow": [
+      "lines",
+      "K4-1",
+      0
+     ],
+     "t": 3.06,
+     "offset": 0.9
+    }
+   ]
+  },
+  {
+   "id": "V15_B_yougrill",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "늦었으니까 네가 구워",
+   "text_tts": "[teasing] 늦었으니까, 네가 구워.",
+   "tone": "장난스럽게 집게 넘기듯",
+   "alts": [
+    "[teasing] 늦은 사람이 굽는 거다~"
+   ],
+   "filter": "mid",
+   "gain": 0.8,
+   "file": "Art/Audio/voice/V15_B_yougrill.mp3",
+   "cuts": [
+    {
+     "cut": "K4-2",
+     "flow": [
+      "lines",
+      "K4-2",
+      0
+     ],
+     "t": 2.25
+    }
+   ]
+  },
+  {
+   "id": "V16_B_burning",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "야, 고기 타!",
+   "text_tts": "[shouting, alarmed] 야, 고기 타!",
+   "tone": "다급, 멀리서 외침",
+   "alts": [
+    "[shouting] 야야, 고기 탄다!"
+   ],
+   "filter": "far",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V16_B_burning.mp3",
+   "cuts": [
+    {
+     "cut": "cue>T-1b",
+     "t": 0.0
+    },
+    {
+     "cut": "cue>T-1c",
+     "t": 0.0
+    },
+    {
+     "cut": "cue>T-3",
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "V17_B_newbatch",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "버리고 다른 줄 굽자. 키친타월 좀 갖다줘",
+   "text_tts": "[sighs] 버리고, 다른 줄 굽자. … 키친타월 좀 갖다줘.",
+   "tone": "한숨, 나무라지 않고 수습",
+   "alts": [
+    "[sighs] 할 수 없지, 다른 거 굽자. 키친타월 좀 줘."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V17_B_newbatch.mp3",
+   "cuts": [
+    {
+     "cut": "T-3",
+     "t": 4.3,
+     "note": "flow.json은 0.3(2.1초)인데 이때 친구는 아직 그릴 뒤로 걸어오는 중. 입이 보이는 건 4.5초부터 → 4.3초 제안"
+    }
+   ]
+  },
+  {
+   "id": "V18_B_askedthing",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "아까 부탁한 건?",
+   "text_tts": "[curious] 아까 부탁한 건?",
+   "tone": "가볍게 물음",
+   "alts": [
+    "[curious] 아까 그거는?"
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V18_B_askedthing.mp3",
+   "cuts": [
+    {
+     "cut": "E1-1",
+     "flow": [
+      "lines",
+      "E1-1",
+      0
+     ],
+     "t": 1.05
+    },
+    {
+     "cut": "E1-1d",
+     "flow": [
+      "lines",
+      "E1-1",
+      0
+     ],
+     "t": 1.05,
+     "note": "flow.json lines에 E1-1d 없음 → 같은 비율"
+    }
+   ]
+  },
+  {
+   "id": "V19_B_memory_blank",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "＿＿＿ 좀 갖다줘 (기억 속, 단어 빠짐)",
+   "text_tts": "",
+   "tone": "V17을 잘라 '키친타월'만 무음",
+   "alts": [],
+   "filter": "memory",
+   "gain": 0.7,
+   "file": "Art/Audio/voice/V19_B_memory_blank.mp3",
+   "derive": {
+    "from": "V17_B_newbatch",
+    "keep_from": null,
+    "mute": null,
+    "how": "V17 뽑은 뒤 '키친타월' 구간 초를 적으면 그 부분만 무음 + 기억 필터"
+   },
+   "cuts": [
+    {
+     "cut": "E1-2",
+     "flow": [
+      "lines",
+      "E1-2",
+      0
+     ],
+     "t": 0.2
+    },
+    {
+     "cut": "E1-2d",
+     "flow": [
+      "lines",
+      "E1-2",
+      0
+     ],
+     "t": 0.2,
+     "note": "flow.json lines에 E1-2d 없음"
+    }
+   ]
+  },
+  {
+   "id": "V20_B_lookaround",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "왜 이렇게 두리번거려?",
+   "text_tts": "[puzzled] 왜 이렇게 두리번거려?",
+   "tone": "웃음기 섞인 의아함",
+   "alts": [
+    "[puzzled] 뭘 그렇게 두리번거려?"
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V20_B_lookaround.mp3",
+   "cuts": [
+    {
+     "cut": "E2-2",
+     "flow": [
+      "lines",
+      "E2-2",
+      0
+     ],
+     "t": 1.65
+    },
+    {
+     "cut": "E2-2b",
+     "flow": [
+      "lines",
+      "E2-2b",
+      0
+     ],
+     "t": 1.65
+    }
+   ]
+  },
+  {
+   "id": "V21_hero_newramen",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "question",
+   "text": "이 라면 신상이래",
+   "text_tts": "[excited, fast] 이 라면 신상이래!",
+   "tone": "신나서 빠르게",
+   "alts": [],
+   "filter": "near",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V21_hero_newramen.mp3",
+   "cuts": [
+    {
+     "cut": "E3-1",
+     "flow": [
+      "flowing",
+      "E3-1",
+      0
+     ],
+     "t": 0.36
+    }
+   ]
+  },
+  {
+   "id": "V22_hero_newbeer",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "question",
+   "text": "이 맥주 콜라보래",
+   "text_tts": "[excited, fast] 이 맥주 콜라보래!",
+   "tone": "신나서 빠르게",
+   "alts": [],
+   "filter": "near",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V22_hero_newbeer.mp3",
+   "cuts": [
+    {
+     "cut": "E3-1b",
+     "flow": [
+      "flowing",
+      "E3-1b",
+      0
+     ],
+     "t": 0.36
+    }
+   ]
+  },
+  {
+   "id": "V23_hero_movie",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "question",
+   "text": "아 맞다, 그 영화 봤어?",
+   "text_tts": "[excited, fast] 아 맞다, 그 영화 봤어?",
+   "tone": "말 끝나기 전에 다음 얘기",
+   "alts": [],
+   "filter": "near",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V23_hero_movie.mp3",
+   "cuts": [
+    {
+     "cut": "E3-1",
+     "flow": [
+      "flowing",
+      "E3-1",
+      1
+     ],
+     "t": 1.74
+    },
+    {
+     "cut": "E3-1b",
+     "flow": [
+      "flowing",
+      "E3-1b",
+      1
+     ],
+     "t": 1.74
+    }
+   ]
+  },
+  {
+   "id": "V24_B_uhhuh",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "응, 응…",
+   "text_tts": "[distracted] 응, 응…",
+   "tone": "건성, 고기 보면서",
+   "alts": [
+    "[distracted] 어, 어…"
+   ],
+   "filter": "near",
+   "gain": 0.75,
+   "file": "Art/Audio/voice/V24_B_uhhuh.mp3",
+   "cuts": [
+    {
+     "cut": "E3-1",
+     "flow": [
+      "lines",
+      "E3-1",
+      0
+     ],
+     "t": 2.25
+    },
+    {
+     "cut": "E3-1b",
+     "flow": [
+      "lines",
+      "E3-1b",
+      0
+     ],
+     "t": 2.25
+    }
+   ]
+  },
+  {
+   "id": "V25_hero_breakfast",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "question",
+   "text": "근데 내일 아침은 뭐 먹지?",
+   "text_tts": "[fast] 근데 내일 아침은 뭐 먹지?",
+   "tone": "앞 얘기와 상관없이 툭",
+   "alts": [],
+   "filter": "near",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V25_hero_breakfast.mp3",
+   "cuts": [
+    {
+     "cut": "E3-2",
+     "flow": [
+      "flowing",
+      "E3-2",
+      0
+     ],
+     "t": 0.35
+    },
+    {
+     "cut": "E3-2b",
+     "flow": [
+      "flowing",
+      "E3-2b",
+      0
+     ],
+     "t": 0.35
+    }
+   ]
+  },
+  {
+   "id": "V26_B_wasntmovie",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "방금 영화 얘기 아니었어?",
+   "text_tts": "[amused] 방금 영화 얘기 아니었어?",
+   "tone": "웃으며 어이없음",
+   "alts": [
+    "[laughs] 영화 얘기하다가 갑자기?"
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V26_B_wasntmovie.mp3",
+   "cuts": [
+    {
+     "cut": "E3-2",
+     "flow": [
+      "lines",
+      "E3-2",
+      0
+     ],
+     "t": 1.05
+    },
+    {
+     "cut": "E3-2b",
+     "flow": [
+      "lines",
+      "E3-2b",
+      0
+     ],
+     "t": 1.05
+    }
+   ]
+  },
+  {
+   "id": "V27_hero_lasttime",
+   "speaker": "hero",
+   "status": "question",
+   "priority": "question",
+   "text": "아 그리고 저번에 말이야",
+   "text_tts": "[fast] 아 그리고, 저번에 말이야…",
+   "tone": "친구 말 끝에 겹쳐 끼어듦",
+   "alts": [],
+   "filter": "near",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V27_hero_lasttime.mp3",
+   "cuts": [
+    {
+     "cut": "E3-2",
+     "flow": [
+      "flowing",
+      "E3-2",
+      1
+     ],
+     "t": 1.93
+    },
+    {
+     "cut": "E3-2b",
+     "flow": [
+      "flowing",
+      "E3-2b",
+      1
+     ],
+     "t": 1.93
+    }
+   ]
+  },
+  {
+   "id": "V28_B_breathe",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "야, 숨 좀 쉬어",
+   "text_tts": "[laughs] 야, 숨 좀 쉬어.",
+   "tone": "웃음 터지며",
+   "alts": [
+    "[laughing] 야야, 천천히 해."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V28_B_breathe.mp3",
+   "cuts": [
+    {
+     "cut": "E3-2",
+     "flow": [
+      "lines",
+      "E3-2",
+      1
+     ],
+     "t": 2.73
+    },
+    {
+     "cut": "E3-2b",
+     "flow": [
+      "lines",
+      "E3-2b",
+      1
+     ],
+     "t": 2.73
+    }
+   ]
+  },
+  {
+   "id": "V29_B_busy",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "왜 이렇게 바빠?",
+   "text_tts": "[gently] 왜 이렇게 바빠?",
+   "tone": "바로 옆에서 낮고 다정하게 (무릎에 손)",
+   "alts": [
+    "[softly] 좀 쉬어, 왜 이렇게 바빠."
+   ],
+   "filter": "near",
+   "gain": 0.8,
+   "file": "Art/Audio/voice/V29_B_busy.mp3",
+   "cuts": [
+    {
+     "cut": "E4-3",
+     "flow": [
+      "lines",
+      "E4-3",
+      0
+     ],
+     "t": 0.8
+    }
+   ]
+  },
+  {
+   "id": "V30_B_whatdoing",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "야, 고기 굽다 말고 뭐 해",
+   "text_tts": "[annoyed] 야, 고기 굽다 말고 뭐 해?",
+   "tone": "짜증 살짝, 웃음 없이",
+   "alts": [
+    "[annoyed] 야, 고기는 어쩌고?"
+   ],
+   "filter": "mid",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V30_B_whatdoing.mp3",
+   "cuts": [
+    {
+     "cut": "E5-2",
+     "flow": [
+      "lines",
+      "E5-2",
+      0
+     ],
+     "t": 1.05
+    },
+    {
+     "cut": "E5-2b",
+     "flow": [
+      "lines",
+      "E5-2b",
+      0
+     ],
+     "t": 0.36
+    }
+   ]
+  },
+  {
+   "id": "V31_B_stop",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "그만해, 고기부터 굽자니까",
+   "text_tts": "[firmly] 그만해, 고기부터 굽자니까.",
+   "tone": "단호, 한 박자 끊어서",
+   "alts": [
+    "[firmly] 그만하라니까, 고기부터 굽자."
+   ],
+   "filter": "near",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V31_B_stop.mp3",
+   "cuts": [
+    {
+     "cut": "E5-2c",
+     "flow": [
+      "lines",
+      "E5-2c",
+      0
+     ],
+     "t": 0.6
+    },
+    {
+     "cut": "E5-2b",
+     "flow": [
+      "lines",
+      "E5-2b",
+      1
+     ],
+     "t": 1.8
+    }
+   ]
+  },
+  {
+   "id": "V32_B_plate",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "접시 좀 갖다줘",
+   "text_tts": "[casually] 접시 좀 갖다줘.",
+   "tone": "아무렇지 않게",
+   "alts": [
+    "[casually] 접시 좀 줄래?"
+   ],
+   "filter": "mid",
+   "gain": 0.85,
+   "file": "Art/Audio/voice/V32_B_plate.mp3",
+   "cuts": [
+    {
+     "cut": "E6-1",
+     "flow": [
+      "lines",
+      "E6-1",
+      0
+     ],
+     "t": 0.3
+    },
+    {
+     "cut": "E6-1d",
+     "flow": [
+      "lines",
+      "E6-1",
+      0
+     ],
+     "t": 0.3,
+     "note": "flow.json lines에 E6-1d 없음"
+    }
+   ]
+  },
+  {
+   "id": "V33_B_plate2",
+   "speaker": "friendB",
+   "status": "script",
+   "priority": "must",
+   "text": "접시는?",
+   "text_tts": "[impatient] 접시는?",
+   "tone": "두 번째라 살짝 짜증",
+   "alts": [
+    "[impatient] 야, 접시!"
+   ],
+   "filter": "mid",
+   "gain": 0.9,
+   "file": "Art/Audio/voice/V33_B_plate2.mp3",
+   "cuts": [
+    {
+     "cut": "E6-2",
+     "flow": [
+      "lines",
+      "E6-2",
+      0
+     ],
+     "t": 1.35
+    },
+    {
+     "cut": "E6-2d",
+     "flow": [
+      "lines",
+      "E6-2",
+      0
+     ],
+     "t": 1.35,
+     "note": "flow.json lines에 E6-2d 없음"
+    }
+   ]
+  }
+ ]
+}

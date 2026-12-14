@@ -1,0 +1,15 @@
+[방법] dm25draft first_last_frame 4초 (52). 처음 = first_E6-3_0.0s_clean.png, 끝 = last_E6-3_3.0s_clean.png
+[준비] CHATGPT_CARDS.md 카드 1 · 2. 두 그림에서 의자 뒤 초록 원통 몸(기둥) · 그 받침(테이블 밑 · 왼쪽 아래 초록 덩어리)을 ChatGPT로 지워 _clean.png로 저장 (지운 자리는 텐트 · 어두운 땅). 다른 물건은 그대로.
+
+Prompt:
+First-person view of a person sitting at a night campsite after dinner, looking at the wooden camping table. The camera slowly tilts down from the table toward a dark stain on the ground in front of it, then holds still. Smooth, slow, human head motion, no cuts, no zoom.
+
+Scene: wooden slat table with bowls, white plates with leftover meat pieces, cups, a cloth sack, crumpled tissues; orange tent and a campfire in a black fire bowl behind; stacked firewood on the right; a dark grill on the right edge. Warm firelight, deep night sky. Keep every object exactly where it is in the first and last frames.
+
+People: the friends standing near the fire stay where they are and only shift slightly; no one new appears. Behind the folding chair there is NO person and NO green cylinder or pole — just the tent and the dark ground. Never add a green pillar, mannequin or post anywhere.
+
+Hands: no hands or arms appear in the frame at any time.
+
+Phone: the small phone lying on the table is a plain black rectangle with a switched-off black screen the whole time; nothing lights up.
+
+Ground: the brown dotted ground and the dark spilled stain stay the same shape; nothing moves on the ground. Stylized 3D animation look, same colors as the frames.

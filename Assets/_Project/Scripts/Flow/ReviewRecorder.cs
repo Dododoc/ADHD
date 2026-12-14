@@ -35,24 +35,24 @@ namespace ADHD.Flow
         {
             if (!File.Exists(JobPath) || SceneManager.GetActiveScene().path != Scene) return;
             // 시선 보정 씬으로 가지 않고 마우스(=외부 포인터) 모드로 시작
-            typeof(ExhibitionCalibration).GetField("skippedScene", BindingFlags.NonPublic | BindingFlags.Static)?.SetValue(null, Scene);
+            typeof(FlowFinalOriginal.ExhibitionCalibration).GetField("skippedScene", BindingFlags.NonPublic | BindingFlags.Static)?.SetValue(null, Scene);
             var go = new GameObject("Review Recorder");
             DontDestroyOnLoad(go);
             go.AddComponent<ReviewRecorder>();
         }
 
-        Job job; Rec rec; OriginalMediaArtFlow flow; LowerScreen lower;
+        Job job; Rec rec; FlowFinalOriginal.OriginalMediaArtFlow flow; LowerScreen lower;
         Process ff; Stream pipe; RenderTexture full, small; int w, h;
         double t0; long slots; bool stopping; string lastPhase; byte[] last;
-        static readonly MethodInfo Drifting = typeof(UpperProjectionParticles).GetMethod("DriftingBounds", BindingFlags.NonPublic | BindingFlags.Instance);
-        static readonly FieldInfo CampField = typeof(UpperProjectionParticles).GetField("campChapter", BindingFlags.NonPublic | BindingFlags.Instance);
-        static readonly MethodInfo MainPos = typeof(CampChapter).GetMethod("MainPosition", BindingFlags.NonPublic | BindingFlags.Instance);
+        static readonly MethodInfo Drifting = typeof(FlowFinalOriginal.UpperProjectionParticles).GetMethod("DriftingBounds", BindingFlags.NonPublic | BindingFlags.Instance);
+        static readonly FieldInfo CampField = typeof(FlowFinalOriginal.UpperProjectionParticles).GetField("campChapter", BindingFlags.NonPublic | BindingFlags.Instance);
+        static readonly MethodInfo MainPos = typeof(FlowFinalOriginal.CampChapter).GetMethod("MainPosition", BindingFlags.NonPublic | BindingFlags.Instance);
 
         IEnumerator Start()
         {
             job = JsonUtility.FromJson<Job>(File.ReadAllText(JobPath));
             rec = new Rec { name = job.name, m = job.m, c = job.c, status = "recording" };
-            while (!(flow = FindAnyObjectByType<OriginalMediaArtFlow>())) yield return null;
+            while (!(flow = FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>())) yield return null;
             lower = FindAnyObjectByType<LowerScreen>();
             flow.AutoPilot = false;
             lower.CutStarted += c => Note("cut", c);
@@ -90,7 +90,7 @@ namespace ADHD.Flow
                 return;
             }
             art.CompanionDemoTick();   // 원본 데모: 오프닝 · 퍼즐 등은 그대로
-            var camp = CampField.GetValue(art) as CampChapter;
+            var camp = CampField.GetValue(art) as FlowFinalOriginal.CampChapter;
             if (camp != null)
             {
                 if (camp.IsChoosing)

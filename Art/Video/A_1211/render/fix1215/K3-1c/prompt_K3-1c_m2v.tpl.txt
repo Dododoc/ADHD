@@ -1,0 +1,23 @@
+{{VID}} is only a crude low-poly 3D blockout of a first-person shot. Use it ONLY for the camera path, camera height, timing and where things stand. Copy its camera exactly, frame by frame: the same speed, the same lowering into the seat, the same turns; no extra camera moves, no cuts, no zoom. Do NOT copy its flat colors, blocky shapes or plain surfaces.
+
+START. The first frame is exactly the start image {{START}}: the white car with its passenger door open, the parking lot at sunset, the grey small car and the wooden flower bed on the right, the trees and the low building behind, warm low golden light and long shadows. The video continues smoothly from it in that exact look; {{STYLE}} only adds soft realistic shading and clean surfaces.
+
+WHAT HAPPENS (first person, a young man getting into the passenger seat):
+- 0 s to 2 s: he steps in through the open door, the view moves forward and down into the car, the inside of the door (navy panel) passes on the right.
+- 2 s to 3.5 s: he sits down; the view drops and looks down at the basket on his lap.
+- 3.5 s to 6.3 s: he sits still in the passenger seat, looking down at the basket on his lap with the dashboard and the gear stick on the left at the top; only a small breathing sway.
+- 6.3 s to 7 s: his head turns to the right toward the open door (the door is about to close in the next shot); the basket stays on his lap.
+
+THE BASKET. One woven orange-brown basket with a handle, holding a green cabbage and a red-and-white box, the same as in {{START}}. It stays the same shape, size and contents the whole time; nothing falls out, nothing is added.
+
+HANDS (read carefully). {{VID}} has NO hands, NO arms and NO legs: the basket moves there on its own. Draw the viewer's own real hands only like this:
+- 0 s to 2 s (getting in): both hands are under the basket, holding it from below, low in front of the body; they are mostly hidden by the basket and the bottom edge of the frame. They never come in from the side and never touch the door.
+- 2 s to 3.5 s (sitting down): the hands keep holding the basket level from below while it is lowered onto the lap.
+- 3.5 s to 7 s (seated): the basket rests on the lap; both hands rest relaxed on the two sides of the basket, fingers loosely curled, not side by side in a stiff pose, barely moving.
+- Hands as in {{HANDS}}: adult hands with exactly five fingers each, natural warm skin, short clean nails, no ring, no watch, a grey hoodie cuff at each wrist, the forearms leaving the frame at the bottom edge. Never a third hand, never a hand bent backward, never fingers merging into the basket, never a flat block or mitten shape.
+
+LEGS. While getting in (0 s to 3.5 s) no legs or feet are visible. Once seated, at most the tops of the thighs in dark grey trousers under the basket, still. Never extra legs, never legs coming in from the side.
+
+PEOPLE. Nobody else appears anywhere: no one in the car, no one in the parking lot, no one walking past. There are NO columns, cylinders or mannequins anywhere.
+
+CAR. The passenger door stays open the whole clip (it closes later, in the next shot). Inside: a navy door panel, a dark seat, a beige-grey dashboard, a gear stick on the left; they keep the same shape the whole time. Nothing floats. No phone appears; if any screen shows, it is black and switched off. No floating particles. No readable text. Stylized 3D animation look matching {{START}}.

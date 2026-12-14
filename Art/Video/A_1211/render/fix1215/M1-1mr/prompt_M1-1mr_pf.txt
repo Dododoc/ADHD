@@ -1,0 +1,11 @@
+[방법] dm25draft first_last_frame 4초 (52). 처음 = first_M1-1mr_1.0s_clean.png (없으면 원본, 폰 내리는 중), 끝 = last_M1-1mr_3.5s_clean.png
+[준비] CHATGPT_CARDS.md 카드 3(꼭) · 4(권장, 처음 그림 맨 위 왼쪽 주황 조각 → first_M1-1mr_1.0s_clean.png). 끝 그림에서 정육 쇼케이스 뒤 왼쪽의 달걀 머리 마네킹(주황 받침)을 ChatGPT로 지워 _clean.png로 (뒤 벽 · 쇼케이스 그대로). 4초 결과를 재생 1.0~3.5초 자리에 길이 맞춰 끼움 (gen/M1-1mr_pf_joined.mp4).
+
+Prompt:
+First-person view in a supermarket meat section. The person is lowering a phone with a black, switched-off screen out of view at the bottom, then both hands go back to the red cart handle, and the person looks ahead at the refrigerated meat counter and the butcher behind it. Slow, natural motion, slight breathing sway, no cuts, no zoom.
+
+Hands: two hands in grey sleeves. The right hand holds the black phone and lowers it down and out of the frame within the first second; the phone screen stays black the whole time. Then both hands rest on the red cart handle at the bottom of the frame and do not move much. Five fingers each, natural size.
+
+People: only ONE person behind the counter — the butcher in a white cap and navy apron, wiping the counter. There is NO other figure, mannequin, egg-shaped head or orange post to the left of the butcher; that area is empty grey wall.
+
+Scene: rows of red meat trays in the showcase, grey floor, shopping cart with a green cabbage and a white bottle. Keep everything exactly as in the frames. Stylized 3D animation look.
