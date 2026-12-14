@@ -1,0 +1,182 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Text;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace ADHD.Flow
+{
+    /// 일기장 손글씨 (12/14).
+    /// - 시작 D-0: 일기장에서 멈춘 동안 이미 쓴 일기가 보임. 첫 줄 · 끝 줄은 또렷하고, 가운데 세 줄(마트 · 탄 고기 · 엔딩)은
+    ///   잉크가 번진 듯 흐려 못 읽음 (관객이 아직 고르기 전). 카메라가 사진 쪽으로 다가가면 글씨도 종이에 붙어 같이 커짐.
+    /// - 끝 D-0r(D-0 거꾸로): 사진에서 빠져나오는 동안 같은 모습(가운데는 겪은 경로의 문장이 번진 채) → 일기장에 멈추면
+    ///   가운데 줄이 하나씩 초점이 맞듯 또렷해짐 → 질문 한 줄이 잉크처럼 번지며 적힘.
+    /// - 줌 표: flow.json diary.zoom (Art/Video/A_1211/check/D-0_1214/zoom_track.json에서 build_flow가 넣음)
+    public partial class LowerScreen
+    {
+        [Header("일기장 손글씨 (12/14)")]
+        [SerializeField] string diaryClip = "D-0r", diaryIntroClip = "D-0";
+        [SerializeField] Vector2 diaryPageMin = new Vector2(0.522f, 0.08f), diaryPageMax = new Vector2(0.832f, 0.668f);   // 오른쪽 면 안쪽 (멈춘 일기장 화면 비율, 아래가 0)
+        [SerializeField] int diaryInkSize = 40;
+        [SerializeField] Color32 diaryInk = new Color32(52, 44, 60, 255);
+        [Tooltip("번진 잉크: 겹쳐 그리는 장 수 · 퍼진 반경(px)")]
+        [SerializeField] int diaryBlurCopies = 14;
+        [SerializeField] float diaryBlurRadius = 10f;
+        [Tooltip("끝: 가운데 한 줄이 또렷해지는 초 · 줄 사이 쉼")]
+        [SerializeField] Vector2 diaryFocusSeconds = new Vector2(1.5f, 0.35f);
+
+        JObject diaryData;
+        RectTransform diaryScaleRt, diaryZoomRt;
+        CanvasGroup diaryInkGroup;
+        Text diaryInkText;
+        readonly List<Text> diaryBlurTexts = new();
+        string[] inkLines = new string[0];
+        float[] inkClear = new float[0], inkBlur = new float[0];
+        float inkBlurR = 1f;
+        string inkTail = "";
+
+        void BuildDiaryInk()
+        {
+            // 영상 그림과 같은 배율(imgStart) → 일기장 줌(D-0 · D-0r 프레임마다) → 오른쪽 면
+            diaryScaleRt = UiKit.Rect("DiaryScale", frame, Vector2.zero, Vector2.one);
+            diaryInkGroup = diaryScaleRt.gameObject.AddComponent<CanvasGroup>(); diaryInkGroup.alpha = 0; diaryInkGroup.blocksRaycasts = false;
+            diaryZoomRt = UiKit.Rect("DiaryZoom", diaryScaleRt, Vector2.zero, Vector2.one);
+            diaryZoomRt.pivot = new Vector2(0f, 1f);
+            var page = UiKit.Rect("DiaryInk", diaryZoomRt, diaryPageMin, diaryPageMax);
+            var hand = Resources.Load<Font>("DiaryFonts/Gaegu-Regular");
+            Text Make(string n)
+            {
+                var t = UiKit.Label(n, UiKit.Rect(n + "Box", page, Vector2.zero, Vector2.one), diaryInkSize, TextAnchor.UpperLeft, diaryInk);
+                if (hand != null) t.font = hand;
+                t.lineSpacing = 1.08f; t.supportRichText = true; t.raycastTarget = false;
+                t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+                return t;
+            }
+            for (int i = 0; i < Mathf.Max(1, diaryBlurCopies); i++) diaryBlurTexts.Add(Make("DiaryBlur" + i));
+            diaryInkText = Make("DiaryInkText");
+        }
+
+        void HideDiaryInk()
+        {
+            if (diaryInkGroup == null) return;
+            diaryInkGroup.alpha = 0; inkLines = new string[0]; inkTail = "";
+            diaryInkText.text = ""; foreach (var t in diaryBlurTexts) t.text = "";
+        }
+
+        /// 컷이 시작될 때: 시작 일기장이면 미리 보기, 끝 일기장이면 그대로(DiaryInk가 다룸), 그 밖에는 지움
+        void DiaryInkOnCut(string cutId)
+        {
+            if (cutId == diaryIntroClip && diaryData != null)
+            {
+                // 가운데 줄은 아직 모름 → 아무 경로의 문장을 번진 채로 (못 읽음)
+                var ls = DiaryLines(diaryData, "M1", null, "E1");
+                SetInk(ls, new[] { 1f, 0f, 0f, 0f, 1f }, new[] { 0f, 1f, 1f, 1f, 0f }, 1f, "");
+                diaryInkGroup.alpha = 1;
+                return;
+            }
+            if (cutId != diaryClip && diaryInkGroup != null && diaryInkGroup.alpha > 0f) HideDiaryInk();
+        }
+
+        void SetInk(string[] ls, float[] clear, float[] blur, float r, string tail)
+        {
+            inkLines = ls; inkClear = clear; inkBlur = blur; inkBlurR = r; inkTail = tail;
+            RenderInk();
+        }
+
+        /// 또렷한 글씨 한 장 + 번진 글씨 여러 장. 모든 장이 같은 글을 담고(안 보일 줄은 투명) 줄 자리가 늘 같음
+        void RenderInk()
+        {
+            if (diaryInkText == null) return;
+            string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
+            string Layer(float[] a, string tail)
+            {
+                var sb = new StringBuilder();
+                for (int i = 0; i < inkLines.Length; i++)
+                {
+                    if (i > 0) sb.Append('\n');
+                    int al = Mathf.Clamp((int)(Mathf.Clamp01(i < a.Length ? a[i] : 0f) * 255f), 0, 255);
+                    sb.Append("<color=#").Append(rgb).Append(al.ToString("X2")).Append('>').Append(inkLines[i]).Append("</color>");
+                }
+                return sb.Append(tail).ToString();
+            }
+            diaryInkText.text = Layer(inkClear, inkTail);
+            int n = diaryBlurTexts.Count;
+            // 번진 장: 한 장마다 옅게(겹치면 진해짐), 반경 안에 고르게 흩어 놓음
+            var ba = new float[inkBlur.Length];
+            for (int i = 0; i < ba.Length; i++) ba[i] = Mathf.Clamp01(inkBlur[i] * 2.4f / n);
+            string blurText = Layer(ba, "");
+            for (int k = 0; k < n; k++)
+            {
+                float ang = k * 2.39996f, rad = diaryBlurRadius * inkBlurR * Mathf.Sqrt((k + 0.5f) / n);   // 해바라기 배치
+                var rt = diaryBlurTexts[k].rectTransform.parent as RectTransform;
+                rt.anchoredPosition = new Vector2(Mathf.Cos(ang) * rad, Mathf.Sin(ang) * rad * 0.6f);
+                diaryBlurTexts[k].text = blurText;
+            }
+        }
+
+        /// D-0 · D-0r 동안 글씨가 종이에 붙어 같이 커짐 (flow.json diary.zoom: 프레임마다 e, 화면 = 첫 그림의 box(e))
+        void UpdateDiaryZoom()
+        {
+            if (diaryInkGroup == null || diaryInkGroup.alpha <= 0f) return;
+            diaryScaleRt.localScale = imgStart.rectTransform.localScale;
+            float e = 0f;
+            if ((shownCut == diaryIntroClip || shownCut == diaryClip) && diaryData?["zoom"] is JObject z && z[shownCut] is JArray es && es.Count > 0)
+                e = (float)es[Mathf.Clamp(Mathf.RoundToInt(CutTime01 * (es.Count - 1)), 0, es.Count - 1)];
+            var crop = diaryData?["zoom"]?["crop"] as JArray;
+            if (crop == null || e <= 0f) { diaryZoomRt.localScale = Vector3.one; diaryZoomRt.anchoredPosition = Vector2.zero; return; }
+            float x0 = (float)crop[0] * e, y0 = (float)crop[1] * e, x1 = 1920f + ((float)crop[2] - 1920f) * e;
+            float sc = 1920f / Mathf.Max(1f, x1 - x0);
+            var fr = frame.rect;
+            diaryZoomRt.localScale = new Vector3(sc, sc, 1f);
+            diaryZoomRt.anchoredPosition = new Vector2(-x0 / 1920f * fr.width * sc, y0 / 1080f * fr.height * sc);
+        }
+
+        /// 엔딩 뒤: D-0r을 틀고(번진 일기가 같이 보임) → 멈춘 일기장에서 가운데 줄이 하나씩 또렷해짐 → 질문이 번지며 적힘
+        IEnumerator DiaryInk(string[] lines, float lineSeconds, string question)
+        {
+            ClearSubtitle(); SetCall(false); SetPhotoMark(false);
+            var clear = new float[lines.Length]; var blur = new float[lines.Length];
+            for (int i = 0; i < lines.Length; i++) { bool mid = i > 0 && i < lines.Length - 1; clear[i] = mid ? 0f : 1f; blur[i] = mid ? 1f : 0f; }
+            SetInk(lines, clear, blur, 1f, "");
+            diaryInkGroup.alpha = 1;
+            yield return PlayCut(diaryClip);     // 마지막 장면(펼친 일기장)이 화면에 남음
+            labelText = "일기장"; label.text = showCutLabel ? labelText : "";
+            float sp = Mathf.Max(1f, Speed);
+            for (float t = 0; t < 0.6f / sp; t += Time.deltaTime) yield return null;
+            for (int i = 1; i < lines.Length - 1; i++)
+            {
+                for (float t = 0; t < 1f; t += Time.deltaTime * sp / Mathf.Max(0.1f, diaryFocusSeconds.x))
+                {
+                    float k = Mathf.SmoothStep(0f, 1f, t);
+                    clear[i] = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.25f) / 0.75f)); blur[i] = 1f - k;
+                    // 번진 장들은 모든 줄이 같이 쓰므로 반경은 그대로 두고(다른 줄까지 또렷해짐) 옅어지기만
+                    RenderInk();
+                    yield return null;
+                }
+                clear[i] = 1f; blur[i] = 0f; RenderInk();
+                for (float t = 0; t < diaryFocusSeconds.y / sp; t += Time.deltaTime) yield return null;
+            }
+            if (string.IsNullOrEmpty(question)) yield break;
+            for (float t = 0; t < lineSeconds * 0.4f; t += Time.deltaTime) yield return null;
+            // 질문: 한 줄 띄우고, 글자가 앞에서부터 잉크처럼 번지며 나타남
+            string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
+            float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(question.Length / 18f, 0.6f, 1.6f);
+            const float spread = 4f;
+            for (float t = 0; t < 1f; t += Time.deltaTime / sec)
+            {
+                float head = t * (question.Length + spread);
+                var sb = new StringBuilder("\n\n");
+                for (int i = 0; i < question.Length; i++)
+                {
+                    float a = Mathf.Clamp01((head - i) / spread);
+                    if (a <= 0f) break;
+                    sb.Append("<color=#").Append(rgb).Append(((int)(a * 255)).ToString("X2")).Append('>').Append(question[i]).Append("</color>");
+                }
+                inkTail = sb.ToString(); RenderInk();
+                yield return null;
+            }
+            inkTail = "\n\n" + question; RenderInk();
+        }
+    }
+}

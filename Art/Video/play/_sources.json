@@ -217,11 +217,11 @@
  },
  "D-0": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/D-0_pf_v1_24.mp4",
+  "file": "Art/Video/A_1211/gen/D-0_hold6_24.mp4",
   "from": 0,
-  "frames": 97,
-  "note": "12/14 일기장 → 사진 속으로 (처음·끝 그림 4초, 52크레딧). 그림 Art/Concept/diary_1214/diary_open.png",
-  "mtime": 1797252479
+  "frames": 241,
+  "note": "12/14 일기장에서 6초(144프레임) 멈춤(Unity가 이미 쓴 일기, 가운데 줄은 번진 잉크) → 사진 속으로 4초 (D-0_pf_v1_24.mp4)",
+  "mtime": 1797253963
  },
  "D-0r": {
   "kind": "gen",

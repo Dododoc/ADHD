@@ -48,24 +48,24 @@ namespace ADHD.Flow
         [Tooltip("깜빡임을 걸 이음새 \"앞>뒤\" (화면이 끊기는 곳). flow.json에 blink_seams가 있으면 그것도 더함")]
         [SerializeField] string[] blinkSeams = { };
         [Tooltip("이음새 깜빡임: 감기 (앞 컷 끝 화면 위) · 감은 채 · 뜨기 (새 컷 위) 초")]
-        [SerializeField] Vector3 seamBlinkSeconds = new Vector3(0.16f, 0.06f, 0.34f);
+        [SerializeField] Vector3 seamBlinkSeconds = new Vector3(0.24f, 0.14f, 0.62f);   // 12/14 사용자 "딱딱함" → 느리게 감고 · 잠깐 감은 채 · 천천히 뜸
 
         [Header("눈꺼풀 모양 (12/14)")]
         [Tooltip("눈꺼풀 끝이 둥근 정도: 가운데가 양 끝보다 이만큼(화면 높이 비율) 더 열려 있음. 0 = 일자")]
         [Range(0f, 0.4f)] [SerializeField] float lidArc = 0.16f;
         [Tooltip("눈꺼풀 끝의 흐린 폭 (화면 높이 비율)")]
-        [Range(0.01f, 0.3f)] [SerializeField] float lidFeather = 0.1f;
+        [Range(0.01f, 0.4f)] [SerializeField] float lidFeather = 0.22f;   // 12/14: 눈꺼풀 끝을 더 흐리게
         [Tooltip("눈을 감는 동안 화면을 이만큼 어둡게 (0 = 안 어두움)")]
         [Range(0f, 1f)] [SerializeField] float blinkDarken = 0.35f;
         [Tooltip("감기 직전 · 뜬 직후 화면 흐림 세기 (0 = 흐림 없음)")]
-        [Range(0f, 1f)] [SerializeField] float blinkBlur = 0.75f;
+        [Range(0f, 1f)] [SerializeField] float blinkBlur = 1f;
         [Tooltip("흐려지기 시작 (감기 전) · 흐림이 걷히는 시간 (뜬 뒤) 초")]
-        [SerializeField] Vector2 blurSeconds = new Vector2(0.12f, 0.45f);
+        [SerializeField] Vector2 blurSeconds = new Vector2(0.22f, 0.8f);   // 12/14: 감기 전 흐려짐 · 뜬 뒤 초점이 천천히 돌아옴
 
         RectTransform lidTop, lidBottom;
         Image lidTopImg, lidBottomImg;
-        RawImage blurImg;
-        RenderTexture blurA, blurB;
+        RawImage blurImg, blurHeavyImg;      // 12/14: 흐림 두 단계 (약하게 · 세게) — 한 장을 크게 늘리던 때는 네모가 보여 딱딱했음
+        RenderTexture blurA, blurB, blurC, blurD, blurUp1, blurUp2;
         Image dipCover;
         Text priceLabel;
         Coroutine fxRoutine;
@@ -115,6 +115,10 @@ namespace ADHD.Flow
             blurRt.SetSiblingIndex(imgFade.transform.GetSiblingIndex() + 1);
             blurImg = blurRt.gameObject.AddComponent<RawImage>(); blurImg.raycastTarget = false; blurImg.color = new Color(1, 1, 1, 0);
             blurImg.material = look;
+            var heavyRt = UiKit.Rect("BlinkBlurHeavy", frame, Vector2.zero, Vector2.one);
+            heavyRt.SetSiblingIndex(blurRt.GetSiblingIndex() + 1);
+            blurHeavyImg = heavyRt.gameObject.AddComponent<RawImage>(); blurHeavyImg.raycastTarget = false; blurHeavyImg.color = new Color(1, 1, 1, 0);
+            blurHeavyImg.material = look;
             lidTop = Lid("LidTop", root, true, out lidTopImg); lidBottom = Lid("LidBottom", root, false, out lidBottomImg);
             dipCover = UiKit.Fill("Dip", root, new Color(0, 0, 0, 0));
             dipCover.raycastTarget = false;
@@ -259,12 +263,20 @@ namespace ADHD.Flow
             for (float t = 0; t < open; t += Time.deltaTime)
             {
                 float k = t / open;
-                SetLids(1f - Mathf.SmoothStep(0f, 1f, k)); SetBlur(Mathf.Lerp(1f, 0.55f, k));
+                SetLids(OpenCurve(k)); SetBlur(Mathf.Lerp(1f, 0.55f, Mathf.SmoothStep(0f, 1f, k)));
                 yield return null;
             }
             SetLids(0f);
             for (float t = 0; t < post; t += Time.deltaTime) { SetBlur(0.55f * (1f - Mathf.SmoothStep(0f, 1f, t / post))); yield return null; }
             SetBlur(0f);
+        }
+
+        /// 12/14: 뜨는 모양 (1 = 감음 → 0 = 다 뜸). 앞 45%에 반쯤 뜨고, 잠깐 살짝 다시 내려왔다가, 끝까지 부드럽게 뜸
+        static float OpenCurve(float k)
+        {
+            if (k < 0.45f) return Mathf.Lerp(1f, 0.42f, Mathf.SmoothStep(0f, 1f, k / 0.45f));
+            if (k < 0.6f) return Mathf.Lerp(0.42f, 0.55f, Mathf.SmoothStep(0f, 1f, (k - 0.45f) / 0.15f));
+            return Mathf.Lerp(0.55f, 0f, Mathf.SmoothStep(0f, 1f, (k - 0.6f) / 0.4f));
         }
 
         void SetDip(float a) => dipCover.color = new Color(0, 0, 0, Mathf.Clamp01(a));
@@ -291,17 +303,21 @@ namespace ADHD.Flow
             blurNow = Mathf.Clamp01(a);
             if (blurImg == null) return;
             var src = imgStart.texture;
-            if (blurNow * blinkBlur <= 0.001f || src == null || imgStart.color.a <= 0f) { blurImg.color = new Color(1, 1, 1, 0); return; }
+            if (blurNow * blinkBlur <= 0.001f || src == null || imgStart.color.a <= 0f) { blurImg.color = blurHeavyImg.color = new Color(1, 1, 1, 0); return; }
             if (blurA == null)
             {
-                blurA = new RenderTexture(480, 270, 0) { name = "BlinkBlurA", filterMode = FilterMode.Bilinear };
-                blurB = new RenderTexture(120, 68, 0) { name = "BlinkBlurB", filterMode = FilterMode.Bilinear };
-                owned.Add(blurA); owned.Add(blurB);
+                RenderTexture R(string n, int w, int h) { var r = new RenderTexture(w, h, 0) { name = n, filterMode = FilterMode.Bilinear }; owned.Add(r); return r; }
+                blurA = R("BlinkBlurA", 480, 270); blurB = R("BlinkBlurB", 240, 135); blurC = R("BlinkBlurC", 120, 68); blurD = R("BlinkBlurD", 60, 34);
+                blurUp1 = R("BlinkBlurUp1", 120, 68); blurUp2 = R("BlinkBlurUp2", 240, 135);
             }
-            Graphics.Blit(src, blurA); Graphics.Blit(blurA, blurB);
-            blurImg.texture = blurB;
-            blurImg.rectTransform.localScale = imgStart.rectTransform.localScale;
-            blurImg.color = new Color(1, 1, 1, blurNow * blinkBlur);
+            // 반씩 줄이며 내려가고(약한 흐림 = 240), 60까지 줄인 것을 다시 반씩 키움(센 흐림, 계단 없이 부드러움)
+            Graphics.Blit(src, blurA); Graphics.Blit(blurA, blurB); Graphics.Blit(blurB, blurC); Graphics.Blit(blurC, blurD);
+            Graphics.Blit(blurD, blurUp1); Graphics.Blit(blurUp1, blurUp2);
+            blurImg.texture = blurB; blurHeavyImg.texture = blurUp2;
+            blurImg.rectTransform.localScale = blurHeavyImg.rectTransform.localScale = imgStart.rectTransform.localScale;
+            float s = blurNow * blinkBlur;
+            blurImg.color = new Color(1, 1, 1, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(s * 2f)));
+            blurHeavyImg.color = new Color(1, 1, 1, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(s * 2f - 1f)));
         }
 
         void SetPrice(float a) { var c = priceColor; c.a *= Mathf.Clamp01(a); priceLabel.color = c; }

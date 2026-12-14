@@ -28,7 +28,7 @@ CA-6	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	0	96
 CA-6r	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	96	72	
 CA-7	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	0	96	
 CA-7r	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	96	72	
-D-0	gen	Art/Video/A_1211/gen/D-0_pf_v1_24.mp4	0	97	12/14 일기장 → 사진 속으로 (처음·끝 그림 4초, 52크레딧). 그림 Art/Concept/diary_1214/diary_open.png
+D-0	gen	Art/Video/A_1211/gen/D-0_hold6_24.mp4	0	241	12/14 일기장에서 6초(144프레임) 멈춤(Unity가 이미 쓴 일기, 가운데 줄은 번진 잉크) → 사진 속으로 4초 (D-0_pf_v1_24.mp4)
 D-0r	gen	Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4	0	97	12/14 D-0을 거꾸로: 사진에서 빠져나와 펼친 일기장으로 (끝). Unity가 오른쪽 면에 손글씨
 E1-1	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	
 E1-1d	gen	Art/Video/A_1211/gen/E1-1_sd25_v3.mp4	0	72	술 캔 없는 판도 기대기 영상 그대로 (사용자 결정)

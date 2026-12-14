@@ -278,6 +278,12 @@ for _c in CALL_AT:
     _d = max(0.0, min(CALL_RING, _room))
     if _d > 0: LINES[_c][0]["at"] = round(CALL_AT[_c] + _d / _LEN[_c], 3)
 # 12/9 (사용자 승인): 약속 시각 4시 → 3시 반 (통화 3:39 = 9분 늦음, 계산대 15:42). 차 안 친구 목소리 (O-3 메모를 넘긴 뒤)
+# 12/14 일기장 줌: D-0(일기장 6초 멈춤 + 사진 속으로) · D-0r(거꾸로) 프레임마다 화면 = 첫 그림의 box(e). Unity가 손글씨를 종이에 붙여 같이 키움
+_ZT = os.path.join(ROOT, "Art", "Video", "A_1211", "check", "D-0_1214", "zoom_track.json")
+DIARY_ZOOM = None
+if os.path.exists(_ZT):
+    _z = json.load(open(_ZT, encoding="utf-8"))
+    DIARY_ZOOM = {"crop": _z["crop"], "D-0": [0.0] * 144 + _z["e"], "D-0r": list(reversed(_z["e"]))}
 LINES["O-3"] = [{"at": 0.4, "sec": 3.2, "who": "친구", "text": "넌 고기랑 쌈이랑 음료. / 3시 반까지 계산대에서 봐!"}]
 
 
@@ -317,7 +323,7 @@ def build():
         # 그 끝 화면에서 멈춰 꼬리 생각 → sequences.opening (폰 · 고양이 · 마트)
         # 12/5: 고르는 연습 생각은 없앰. 아래 화면이 열리며 approach(차가 주차장에 들어와 섬)가 바로 나오고 생각은 flowing으로 뜬다
         "tutorial": {"approach": ["O-2"]},
-        "diary": DIARY,
+        "diary": dict(DIARY, **({"zoom": DIARY_ZOOM} if DIARY_ZOOM else {})),
         "sequences": SEQ,
         "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {})) for t, ts in MART_INITIAL],
                  "keep_numbers": KEEP_NUMBERS,

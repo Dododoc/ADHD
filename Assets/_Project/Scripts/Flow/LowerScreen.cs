@@ -130,13 +130,6 @@ namespace ADHD.Flow
         Image dim, curtain;
         CanvasGroup diary;
         Text diaryText, diaryQuestion;
-        // 12/14: 일기장 영상(사진에서 빠져나와 펼친 일기장으로)이 있으면 그 마지막 장면의 빈 오른쪽 면에 손글씨로 적음
-        [SerializeField] string diaryClip = "D-0r";
-        [SerializeField] Vector2 diaryPageMin = new Vector2(0.522f, 0.08f), diaryPageMax = new Vector2(0.832f, 0.668f);   // 오른쪽 면 안쪽 (화면 비율, 아래가 0)
-        [SerializeField] int diaryInkSize = 40;
-        [SerializeField] Color32 diaryInk = new Color32(52, 44, 60, 255);
-        CanvasGroup diaryInkGroup;
-        Text diaryInkText;
         Coroutine curtainRoutine;
         Text landed, label;
         RectTransform landRect;
@@ -208,13 +201,7 @@ namespace ADHD.Flow
             diaryText.lineSpacing = 1.5f; diaryText.supportRichText = true;
             // 일기 아래, 책상 위에 뜨는 질문 한 줄 (일기가 다 적힌 뒤)
             diaryQuestion = UiKit.Label("DiaryQuestion", UiKit.Rect("QuestionBox", desk.transform, new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.14f)), 38, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
-            // 일기장 영상 위 손글씨 (오른쪽 면). 글꼴 Gaegu (OFL, Assets/_Project/Art/Diary/Resources/DiaryFonts)
-            var ink = UiKit.Rect("DiaryInk", frame, diaryPageMin, diaryPageMax);
-            diaryInkGroup = ink.gameObject.AddComponent<CanvasGroup>(); diaryInkGroup.alpha = 0; diaryInkGroup.blocksRaycasts = false;
-            diaryInkText = UiKit.Label("DiaryInkText", ink, diaryInkSize, TextAnchor.UpperLeft, diaryInk);
-            var hand = Resources.Load<Font>("DiaryFonts/Gaegu-Regular"); if (hand != null) diaryInkText.font = hand;
-            diaryInkText.lineSpacing = 1.08f; diaryInkText.supportRichText = true;
-            diaryInkText.horizontalOverflow = HorizontalWrapMode.Wrap; diaryInkText.verticalOverflow = VerticalWrapMode.Overflow;
+            BuildDiaryInk();   // 12/14 일기장 영상 위 손글씨 (LowerScreenDiary.cs)
             curtain = UiKit.Fill("Curtain", frame, new Color(0, 0, 0, 0f));
             landRect = UiKit.Rect("Land", frame, new Vector2(0.05f, 0.76f), new Vector2(0.95f, 0.98f));
             landed = UiKit.Label("LandText", landRect, 44, TextAnchor.MiddleCenter, new Color(1f, 0.95f, 0.85f, 0f));
@@ -419,7 +406,7 @@ namespace ADHD.Flow
         }
 
         /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
-        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
+        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); diaryData = (table?.Root as JObject)?["diary"] as JObject; }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
 
         void StartLines(string cutId)
         {
@@ -497,6 +484,7 @@ namespace ADHD.Flow
                 if (f.a <= 0f) { fading = false; imgFade.texture = null; }
             }
             UpdateCall();
+            UpdateDiaryZoom();
             UpdateLook();
             UpdateEdge();
             var kb = Keyboard.current;
@@ -658,7 +646,7 @@ namespace ADHD.Flow
 
         IEnumerator PlayOne(string cutId)
         {
-            if (cutId != diaryClip && diaryInkGroup.alpha > 0f) { diaryInkGroup.alpha = 0f; diaryInkText.text = ""; }   // 일기 손글씨는 일기장 영상에서만
+            DiaryInkOnCut(cutId);   // 일기 손글씨: 시작 일기장(D-0)에서 미리 보기, 다른 컷에서는 지움
             yield return BeginCutFx(cutId);     // 이 컷 앞의 암전 (K3-1b)
             StartLines(cutId);      // 이 컷의 대사 자막
             StartCutFx(cutId);      // 깜빡임 · 가격 숫자 · 암전 풀기 (시험 영상 반복 · 영상 · 콘티 그림 어느 쪽이든)
@@ -854,49 +842,13 @@ namespace ADHD.Flow
             qc.a = 1; diaryQuestion.color = qc;
         }
 
-        /// 12/14: 일기장 영상(D-0r: 사진에서 빠져나와 펼친 일기장으로)을 틀고, 멈춘 마지막 장면의 빈 오른쪽 면에 손글씨로 한 줄씩.
-        /// 타이핑이 아니라 글자가 잉크처럼 번지며 나타남 (앞 글자부터 차례로 투명 → 진하게). 질문은 일기 아래 한 줄 띄워 같은 손글씨로
-        IEnumerator DiaryInk(string[] lines, float lineSeconds, string question)
-        {
-            ClearSubtitle(); SetCall(false); SetPhotoMark(false);
-            diaryInkText.text = ""; diaryInkGroup.alpha = 1;
-            yield return PlayCut(diaryClip);     // 마지막 장면(펼친 일기장)이 화면에 남음
-            labelText = "일기장"; label.text = showCutLabel ? labelText : "";
-            var all = new List<string>(lines);
-            if (!string.IsNullOrEmpty(question)) { all.Add(""); all.Add(question); }
-            string ink = ColorUtility.ToHtmlStringRGB(diaryInk);
-            var done = new System.Text.StringBuilder();
-            foreach (var line in all)
-            {
-                if (line.Length == 0) { done.Append('\n'); continue; }
-                float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(line.Length / 18f, 0.6f, 1.4f);
-                const float spread = 4f;      // 동시에 번지고 있는 글자 수
-                for (float t = 0; t < 1f; t += Time.deltaTime / sec)
-                {
-                    float head = t * (line.Length + spread);
-                    var sb = new System.Text.StringBuilder(done.ToString());
-                    for (int i = 0; i < line.Length; i++)
-                    {
-                        float a = Mathf.Clamp01((head - i) / spread);
-                        if (a <= 0f) break;
-                        sb.Append("<color=#").Append(ink).Append(((int)(a * 255)).ToString("X2")).Append('>').Append(line[i]).Append("</color>");
-                    }
-                    diaryInkText.text = sb.ToString();
-                    yield return null;
-                }
-                done.Append(line).Append('\n');
-                diaryInkText.text = done.ToString();
-                yield return new WaitForSeconds(lineSeconds * 0.25f);
-            }
-        }
-
         public void Clear()
         {
             seenCuts.Clear(); backPending = false;
             StopCutFx(); dipped = false; if (dipCover != null) SetDip(0f);
             SetPhotoMark(false);
             diary.alpha = 0;
-            diaryInkGroup.alpha = 0; diaryInkText.text = "";
+            HideDiaryInk();
             shownCut = null;
             if (memoryCue) memoryCue.enabled = false;
             ClearSubtitle(); callOn = false; callGroup.alpha = 0;
