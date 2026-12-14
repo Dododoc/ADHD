@@ -1,19 +1,30 @@
-// FlowFinal – 2abedf91. Kept separate from the eye-tracking experiments.
 namespace FlowFinalOriginal
 {
 using ADHD.Flow;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-#if UNITY_EDITOR
-// A single play-mode visit. The regular exhibition tracker is never started in this path.
+// Shared full visit. Only an explicit editor rehearsal arms reporting and test capture.
 public sealed class FlowRehearsal
 {
+    public const string ArtworkScene = "Assets/_Project/Scenes/FlowFinal.unity";
     public const string Key = "EyeTrackingDevelopment.FlowFinal.Once";
-    public static string Report => UnityEditor.SessionState.GetString(Key,"");
-    public static bool Enabled => Report.Length != 0;
     public const string PairedKey = Key + ".Paired";
-    public static bool Paired => Enabled && UnityEditor.SessionState.GetBool(PairedKey,false);
+    public static bool Exhibition => global::UniGazeTracker.Exhibition;
+#if UNITY_EDITOR
+    public static string Report => Exhibition ? "" : UnityEditor.SessionState.GetString(Key,"");
+    public static bool Paired => Exhibition || (Report.Length != 0 && UnityEditor.SessionState.GetBool(PairedKey,false));
+#else
+    public static string Report => "";
+    public static bool Paired => Exhibition;
+#endif
+    public static bool Enabled => Exhibition || Report.Length != 0;
+    internal static void BeginExhibition()
+    {
+        ClearPre();
+        global::UniGazeTracker.Exhibition = true;
+    }
+
     static global::FlowSurveyValidation.TransitionCheck before;
     internal static void SetPre(global::FlowSurveyValidation.TransitionCheck check) => before=check;
     public static void ClearPre() => before=null;
@@ -112,7 +123,7 @@ public sealed class FlowRehearsal
             var hit=default(global::GazeChoiceHit);
             if (Valid)
             {
-                var margin=new Vector2((page.Options.Length==6 ? .158f : .31f)*.10f,.027f);
+                var margin=page.GazeMargin;
                 for (int i=0;i<page.Options.Length;i++)
                     hit.Include(i,Position,page.EntryRegion(i,true,true),margin,choice.Option);
             }
@@ -123,6 +134,25 @@ public sealed class FlowRehearsal
     internal sealed class UpperCorrection
     {
         readonly System.Collections.Generic.List<global::FlowSurveyValidation.PoseBias> poses=new();
+        global::FlowSurveyValidation.PoseBias transferable;
+        global::FlowSurveyValidation.TransitionCheck.Lateral lateral;
+        internal float Horizontal => lateral.bias;
+        internal float AppliedX {get;private set;}
+        internal bool Adaptive => transferable!=null;
+        internal bool Carried { get; private set; }
+        internal void CheckTransfer(global::FlowSurveyValidation.TransitionCheck first,
+                                    global::FlowSurveyValidation.TransitionCheck second)
+        {
+            transferable=null;
+            lateral=default;
+            if(first==null || second==null || first==second || !poses.Contains(first.pose))return;
+            lateral=first.VerifyLateral(second);
+            if(!poses.Contains(second.pose))return;
+            var a=first.CheckedBias();
+            var b=second.CheckedBias();
+            if(a.HasValue && b.HasValue && a.Value*b.Value>0 && second.BetterTransfer(first.pose))
+                transferable=first.pose;
+        }
         public bool Active=>poses.Count>0;
         public int Count=>poses.Count;
         public int Used { get; private set; }=-1;
@@ -136,7 +166,12 @@ public sealed class FlowRehearsal
         {
             visit.Fit(bias);
             if(!visit.Ready)return false;
-            if(poses.Count==4)poses.RemoveAt(0);
+            lateral=default;
+            if(poses.Count==4)
+            {
+                if(poses[0]==transferable)transferable=null;
+                poses.RemoveAt(0);
+            }
             poses.Add(visit);
             Clear();
             return true;
@@ -144,11 +179,13 @@ public sealed class FlowRehearsal
         public void Clear()
         {
             Used=-1;
+            Carried=false;
+            AppliedX=0;
             foreach(var pose in poses)pose.Clear();
         }
         // Scores refer only to the current posture, never to the distance to a word.
         // The last accepted pose wins ties. A small hysteresis prevents oscillation.
-        public float Apply(ref Vector2 uv,ref bool ok,bool lower,float scale,global::UniGazeReply r)
+        public float Apply(ref Vector2 uv,ref bool ok,bool lower,float scale,global::UniGazeReply r,bool branch=false)
         {
             if(lower || !ok) {Clear();return 0;}
             ok=r.HasViewer && r.ageAtRead>=0 && r.ageAtRead<=.25 &&
@@ -164,9 +201,20 @@ public sealed class FlowRehearsal
                 if(support<=weight)continue;
                 weight=support; next=i;dy=v;
             }
+            Carried=false;
+            // Only the first, independently checked model can carry its offset.
+            // Leave a better supported measured correction alone.
+            if(transferable!=null && dy*transferable.Candidate>0 &&
+                Mathf.Abs(transferable.Candidate)>Mathf.Abs(dy))
+            {
+                dy=transferable.Candidate;
+                Carried=true;
+            }
             Used=next;
+            AppliedX=branch ? lateral.At(r.probeFace,r.probeRotation) : 0;
+            uv.x-=AppliedX;
             uv.y-=dy*scale;
-            ok=uv.y>=0 && uv.y<=1;
+            ok=uv.y>=0 && uv.y<=1 && uv.x>=0 && uv.x<=1;
             return dy;
         }
     }
@@ -299,7 +347,7 @@ public sealed class FlowRehearsal
             displayedSeconds=Mathf.MoveTowards(displayedSeconds,shown,Time.unscaledDeltaTime);
         held=displayedSeconds;
         displayedOwner=owner;
-        if(!wasLocked && (lastTrace!=displayId || thought.Locked))
+        if(!Exhibition && !wasLocked && (lastTrace!=displayId || thought.Locked))
         {
             lastTrace=displayId;
             Note(System.FormattableString.Invariant($"HOLD {displayId} {phase} hit={hit} owner={owner} tail={row>=0} fresh={displayGood} clear={displayRelease} held={thought.Held:F3} commit={thought.Locked} preview={preview.Word} row={row}"));
@@ -380,6 +428,126 @@ public sealed class FlowRehearsal
             return changed;
         }
     }
+    // Suppress unstable motion across both screens. Keep the fitted camera
+    // and require fresh samples at the new posture before allowing dwell.
+    internal sealed class MotionGate
+    {
+        Vector3 reference;
+        Vector2 rotation, previousRotation;
+        bool linkedBefore;
+        double anchorTime;
+        int previous, count;
+        double since,last;
+        internal bool Moving { get; private set; }
+        internal void Clear(){ Moving=false;count=0;linkedBefore=false; }
+        internal bool Pause(global::UniGazeReply r)
+        {
+            var f=r.probeFace;var h=r.probeRotation;
+            if(!r.HasViewer || f==null || f.Length<3 || h==null || h.Length==0 ||
+                !float.IsFinite(f[0]+f[1]+f[2]+h[0]) || f[2]<=0 ||
+                !double.IsFinite(r.sampleTime) || !(r.ageAtRead>=0 && r.ageAtRead<=.25))
+            {
+                count=0;
+                return Moving;
+            }
+            // Interocular distance is a depth cue, not a measured distance.
+            // Rotation can also shorten it. Never scale gaze by this value.
+            var current=new Vector3(f[0],f[1],f[2]);
+            var angles=new Vector2(h[0],h.Length>1 && float.IsFinite(h[1])?h[1]:0);
+            bool linked=count>0 && previous+1==r.id && r.sampleTime>last && r.sampleTime-last<=.25;
+            previous=r.id;last=r.sampleTime;
+            if(!linked)
+            {
+                count=1;reference=current;since=anchorTime=last;
+                rotation=previousRotation=angles;linkedBefore=false;
+                return Moving;
+            }
+            // Cancel alternating landmark jitter. Compare to a short fixed
+            // baseline, so a sequence of small diagonal moves is visible.
+            var smoothed=.5f*(previousRotation+angles);
+            previousRotation=angles;
+            float dx=(current.x-reference.x)/.025f,dy=(current.y-reference.y)/.020f;
+            float dz=(current.z-reference.z)/(.12f*reference.z);
+            bool shifted=dx*dx+dy*dy+dz*dz>1f ||
+                (linkedBefore && (Mathf.Abs(smoothed.x-rotation.x)>.14f ||
+                                  Mathf.Abs(smoothed.y-rotation.y)>.14f));
+            linkedBefore=true;
+            if(shifted)
+            {
+                reference=current;rotation=smoothed;since=anchorTime=last;count=1;
+                Moving=true;
+                return true;
+            }
+            count++;
+            if(Moving && count>=3 && last-since>=.12)Moving=false;
+            if(!Moving && last-anchorTime>=.45)
+            { reference=current;rotation=smoothed;anchorTime=last; }
+            return Moving;
+        }
+    }
+
+    // No old dwell or median may carry across an excursion off both displays.
+    // A blink shorter than the existing half-second grace is left to Stream.
+    internal sealed class ScreenReturn
+    {
+        double lastVisible=double.NaN,previous,first;
+        int id,count;
+        internal bool Away {get;private set;}
+        internal void Clear(){lastVisible=double.NaN;Away=false;count=0;}
+        internal bool Pause(global::UniGazeReply r,bool visible)
+        {
+            double t=r.sampleTime;
+            bool fresh=visible && r.HasViewer && r.valid && r.calibrated && r.probeAvailable &&
+                       double.IsFinite(t) && r.ageAtRead>=0 && r.ageAtRead<=.25;
+            if(!Away && t-lastVisible>.50) {Away=true;count=0;}
+            if(!fresh){count=0;return Away;}
+            if(Away)
+            {
+                if(count==0 || r.id!=id+1 || t<=previous || t-previous>.25)
+                {first=t;count=0;}
+                previous=t;id=r.id;
+                if(++count<3 || t-first<.12)return true;
+                Away=false;
+            }
+            lastVisible=t;
+            return false;
+        }
+    }
+
+    // An idle mouse must not pick a word when the backup becomes available.
+    internal sealed class ReturnGate
+    {
+        int previous,count;
+        double first,last;
+        Vector2 mouseAt;
+        bool hasMouse;
+        internal bool Waiting { get; private set; }
+        internal void Cancel(){ Waiting=false;count=0; }
+        internal void Begin(Vector2? cursor)
+        {
+            Waiting=true;count=0;hasMouse=cursor.HasValue;mouseAt=cursor.GetValueOrDefault();
+        }
+        internal bool MouseUsed(Vector2? cursor,bool pressed)
+        {
+            if(!Waiting)return false;
+            if(pressed)return true;
+            if(!cursor.HasValue)return false;
+            if(!hasMouse){hasMouse=true;mouseAt=cursor.Value;}
+            return (mouseAt-cursor.Value).sqrMagnitude>=36;
+        }
+        internal void Observe(double now,global::UniGazeReply r,bool onScreen)
+        {
+            if(!Waiting)return;
+            if(!onScreen || !r.seatTracking || !r.HasViewer || !r.valid || !r.calibrated ||
+               !r.probeAvailable || !(r.ageAtRead>=0 && r.ageAtRead<=.25) ||
+               !(now>=r.sampleTime && now-r.sampleTime<=.25))
+            {count=0;return;}
+            if(count==0 || r.id!=previous+1 || r.sampleTime<=last || r.sampleTime-last>.25)
+            {count=0;first=r.sampleTime;}
+            count++;previous=r.id;last=r.sampleTime;
+        }
+        internal bool Ready(double now) => Waiting && count>=5 && last-first>=.35 && now>=last && now-last<=.25;
+    }
     internal sealed class LowerCrossing
     {
         double first=double.NegativeInfinity;
@@ -396,6 +564,10 @@ public sealed class FlowRehearsal
     }
     readonly LowerCrossing crossing=new();
     readonly Posture posture=new();
+    readonly MotionGate motion=new();
+    readonly ScreenReturn screenReturn=new();
+    readonly ReturnGate returning=new();
+    readonly bool follow=Paired;
     UpperCorrection correction=new();
     readonly Stream stream=new();
     readonly OriginalMediaArtFlow flow;
@@ -441,13 +613,17 @@ public sealed class FlowRehearsal
         owner=null;
         inputTimeout.Clear();
         posture.Clear();
+        motion.Clear();
+        screenReturn.Clear();
         crossing.Clear();
         acceptAt=Now;
     }
     void Switch(bool enable,string reason)
     {
+        returning.Cancel();
         if(refreshing)FinishRefresh(true);
         eyes=enable;
+        if (pendingPost || post != null) ClearPre();
         post=null;
         pendingPost=false;
         ResetRead();
@@ -473,7 +649,7 @@ public sealed class FlowRehearsal
         if (post!=null)
         {
             post.ReadProbe(r);
-            Note("TR_FRAME "+global::FlowSurveyValidation.FrameState(r));
+            if (!Exhibition) Note("TR_FRAME "+global::FlowSurveyValidation.FrameState(r));
             return;
         }
         bool ok=r.calibrated && r.valid && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
@@ -485,6 +661,36 @@ public sealed class FlowRehearsal
         else if (ok && page==null && lower.TryScreenPointInFrame(screen,out uv))
             isLower=true;
         else ok=false;
+        if(follow)
+        {
+            bool wasMoving=motion.Moving;
+            // Keep the last surface while in transit. An unconfirmed crossing
+            // must neither clear a preview nor start collecting on the video.
+            if(motion.Pause(r)){ok=false;isLower=below;}
+            if(wasMoving!=motion.Moving)
+            {
+                stream.Recenter();
+                posture.Clear();
+                correction.Clear();
+                crossing.Clear();
+                Note($"MOTION {r.id} {phase} moving={motion.Moving}");
+            }
+            if(returning.Waiting)
+            {
+                returning.Observe(Now,r,ok);
+                return;
+            }
+            bool away=screenReturn.Away;
+            if(screenReturn.Pause(r,ok && Now>=r.sampleTime && Now-r.sampleTime<=.25))
+            {ok=false;isLower=below;}
+            if(away!=screenReturn.Away)
+            {
+                if(!thought.Locked)thought.Clear();
+                if(stream.Locked<0)stream.Clear();
+                posture.Clear();correction.Clear();crossing.Clear();
+                Note($"SCREEN {r.id} {phase} away={screenReturn.Away}");
+            }
+        }
         bool branch=phase=="mart/choose" || phase=="camp/choose";
         bool lowerConfirmed=crossing.Confirm(r.id,r.sampleTime,isLower && ok && r.HasViewer &&
             r.ageAtRead>=0 && r.ageAtRead<=.25);
@@ -500,15 +706,15 @@ public sealed class FlowRehearsal
             correction.Clear();
             Note($"POSTURE {r.id} {phase} recenter");
         }
-        float offset=correction.Apply(ref uv,ref ok,isLower,Screen.height/camera.pixelRect.height,r);
+        float offset=correction.Apply(ref uv,ref ok,isLower,Screen.height/camera.pixelRect.height,r,branch && follow);
         below=isLower;
         sampleId=r.id;
         multiple=r.measuredFaces>1 && !r.HasViewer;
-        bool blink=r.reason=="eyes-closed" && r.HasViewer;
+        bool blink=r.reason=="eyes-closed" && r.HasViewer && !motion.Moving;
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,page,holdSeconds,blink);
-        if(page!=null || phase=="camp/choose" || phase=="mart/choose")
-            Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} pos={stream.Position.x:F4},{stream.Position.y:F4}"));
-        if(phase=="camp/choose" || phase=="mart/choose")
+        if(!Exhibition && (page!=null || phase=="camp/choose" || phase=="mart/choose"))
+            Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} carry={correction.Carried} moving={motion.Moving} pos={stream.Position.x:F4},{stream.Position.y:F4} dx={correction.AppliedX:F6} away={screenReturn.Away}"));
+        if(!Exhibition && (phase=="camp/choose" || phase=="mart/choose"))
         {
             int focus=flow.SoundFocus(out float dwell);
             Note(System.FormattableString.Invariant($"FOCUS {r.id} {phase} target={focus} dwell={dwell:F3} valid={stream.Valid} lower={below} pos={stream.Position.x:F4},{stream.Position.y:F4} reason={r.reason}"));
@@ -542,7 +748,7 @@ public sealed class FlowRehearsal
         if (recovery) return;
         var art=flow.Artwork;
         if(!art || !lower) return;
-        if(!subscribed)
+        if(!Exhibition && !subscribed)
         {
             art.CompanionMartSelected+=RecordMart;
             art.CompanionCampStarted+=RecordCamp;
@@ -557,11 +763,11 @@ public sealed class FlowRehearsal
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }
         }
         var key=ExhibitionCalibration.ReadModeKey();
-        if(CheckRefresh(key,art))return;
+        if(!returning.Waiting && CheckRefresh(key,art))return;
         if(key==ExhibitionCalibration.PointerMode.Mouse && eyes) Switch(false,"key2");
         if(key==ExhibitionCalibration.PointerMode.EyeTracking && !eyes && phase!="diary")
         {
-            if(source && source.IsCalibrated) Switch(true,"key1");
+            if(source && source.IsCalibrated && source.GazeCoverage=="original-fit") Switch(true,"key1");
             else { RecoverInPlace(); return; }
         }
         if (!eyes) return;
@@ -571,12 +777,30 @@ public sealed class FlowRehearsal
             Switch(false,"lost");
             return;
         }
+        if(returning.Waiting)
+        {
+            var mouse=UnityEngine.InputSystem.Mouse.current;
+            if(returning.MouseUsed(mouse?.position.ReadValue(),mouse!=null && mouse.leftButton.wasPressedThisFrame))
+                Switch(false,"mouse-after-loss");
+            else if(returning.Ready(Now))
+                Switch(true,"viewer-returned");
+            return;
+        }
         bool choosing=page!=null || (phase=="mart/choose" && art.CompanionMarketChoiceReady &&
             art.CurrentNavigationBeat==UpperProjectionParticles.NavigationBeat.MarketChoice) ||
             (phase=="camp/choose" && art.RehearsalCampChoice);
         bool fresh=post==null && stream.Valid && Now>=stream.At && Now-stream.At<=stream.settings.maximumSampleAge;
         if(inputTimeout.Expired(Now,choosing && post==null))
         {
+            if(follow && source.GazeCoverage=="original-fit" && !thought.Locked)
+            {
+                ResetRead();
+                returning.Begin(UnityEngine.InputSystem.Mouse.current?.position.ReadValue());
+                art.SetExternalPointer(default,false);
+                flow.SetLowerGaze(default,false);
+                Note("WAIT viewer-or-mouse "+phase);
+                return;
+            }
             Switch(false,"no-valid-gaze-30s");
             return;
         }
@@ -589,20 +813,15 @@ public sealed class FlowRehearsal
         flow.SetLowerGaze(stream.Position,fresh && below);
     }
 
-    readonly global::MarketLettering surveyFace=new();
+    internal bool CheckingPose => pendingPost || post!=null || refreshing;
+    global::MarketLettering surveyFace;
     global::PlaceQuestionPrint surveyPrint;
-    global::MindSpaceSurvey.Question drawnPage;
-    MindSpaceSurvey.Question drawnOwner;
     internal void PaintQuestion(Camera camera, MindSpaceSurvey survey, int option, float progress, float release)
     {
-        if (post!=null || refreshing || pendingPost || Event.current.type!=EventType.Repaint) return;
+        if (CheckingPose || Event.current.type!=EventType.Repaint) return;
+        surveyFace ??= new global::MarketLettering();
         surveyPrint ??= new global::PlaceQuestionPrint(surveyFace, rehearsal:true);
-        if (drawnOwner!=survey.Page)
-        {
-            drawnOwner=survey.Page;
-            drawnPage=new global::MindSpaceSurvey.Question(drawnOwner.Prompt,drawnOwner.Options);
-        }
-        surveyPrint.DrawRehearsal(camera,drawnPage,survey.Stage,option,progress,release);
+        surveyPrint.DrawRehearsal(camera,survey.Page.GazePage,survey.Stage,option,progress,release);
     }
 
     internal bool ReadQuestion(MindSpaceSurvey.Question question,float seconds,out int option,out float held)
@@ -620,14 +839,16 @@ public sealed class FlowRehearsal
             if(!post.Finished(Now,source && source.IsCalibrated)) return false;
             var bias=post.BiasY();
             bool added=Paired && before!=null && correction.AddChecked(before);
-            ClearPre();
             bool accepted=correction.AddChecked(post);
+            if(added)correction.CheckTransfer(before,post);
+            ClearPre();
             if(!accepted && !added)
             {
-                refreshText="9점 보정 유지   ·   필요하면 3번으로 자세 보정";
+                refreshText=Paired ? "9점 보정 유지" : "9점 보정 유지   ·   필요하면 3번으로 자세 보정";
                 refreshHint=(float)Now+3;
             }
             Note($"POSE_BANK pre={added} count={correction.Count} one_check={!Paired} accepted={accepted}");
+            if(Paired)Note(System.FormattableString.Invariant($"POSE_FOLLOW checked_transfer={correction.Adaptive} checked_horizontal={correction.Horizontal:F6}"));
             Note(System.FormattableString.Invariant($"POSE_FIT ready={correction.Active} y={bias:F7} scope=upper"));
             post=null;
         }
@@ -635,7 +856,7 @@ public sealed class FlowRehearsal
         {
             ResetRead();
             owner=question;
-            page=new global::MindSpaceSurvey.Question(question.Prompt,question.Options);
+            page=question.GazePage;
             holdSeconds=seconds;
             acceptAt=Now+global::FlowSurveyValidation.Settle;
             Note("QUESTION "+question.Prompt);
@@ -653,12 +874,14 @@ public sealed class FlowRehearsal
     {
         if (recovery) return;
         if (post!=null) {post.Draw(Now);return;}
-        if (Now>=hintUntil && Now>=refreshHint) return;
+        if (!returning.Waiting && Now>=hintUntil && Now>=refreshHint) return;
         var style=new GUIStyle(GUI.skin.label) {alignment=TextAnchor.MiddleCenter,
             font=global::MarketLettering.GetFont(),fontSize=Mathf.RoundToInt(Screen.height*.016f)};
         string fallback=source && source.IsCalibrated ? "마우스   ·   1 시선   ·   3 자세 보정" :
             "마우스   ·   1을 누르면 현재 장면에서 시선을 다시 보정합니다";
-        GUI.Label(new Rect(0,Screen.height*.45f,Screen.width,Screen.height*.05f),Now<refreshHint?refreshText:eyes?"시선 추적":fallback,style);
+        var line=returning.Waiting ? "시선을 다시 찾고 있어요   ·   마우스를 움직이거나 2번을 눌러 계속할 수 있어요" :
+            Now<refreshHint?refreshText:eyes?"시선 추적":fallback;
+        GUI.Label(new Rect(0,Screen.height*.45f,Screen.width,Screen.height*.05f),line,style);
     }
     public void Close()
     {
@@ -678,11 +901,11 @@ public sealed class FlowRehearsal
         }
         surveyPrint?.Dispose();
         surveyPrint=null;
-        surveyFace.Dispose();
+        surveyFace?.Dispose();
+        if (Exhibition) global::FlowSurveyValidation.ReleaseLights();
         if(Current==this) Current=null;
     }
 }
-#endif
 
 /// <summary>Routes the calibrated full-screen gaze to the two interactive surfaces in FlowFinal.</summary>
 [DefaultExecutionOrder(-50)]
@@ -693,183 +916,54 @@ public sealed class ExhibitionGazeRouting : MonoBehaviour
 
     [SerializeField] LowerScreen lower;
 
-#if UNITY_EDITOR
-    FlowRehearsal rehearsal;
-#endif
+    FlowRehearsal visit;
     OriginalMediaArtFlow flow;
-    UniGazeTracker tracker;
-    ExhibitionCalibration.PointerMode mode;
-    ExhibitionCalibration overlay;
-    float previousTimeScale;
-    double cameraHintUntil;
-    Font hintFont;
-    GUIStyle hintStyle;
-
-    internal bool CameraAvailable => WebCamTexture.devices.Length > 0;
 
     void Awake()
     {
         flow = GetComponent<OriginalMediaArtFlow>();
-#if UNITY_EDITOR
-        if (FlowRehearsal.Enabled)
+        if (FlowRehearsal.Report.Length == 0)
         {
-            rehearsal=new FlowRehearsal(flow,lower);
-            return;
+            // Direct Play has no handoff. A completed mouse prelude must not loop back here.
+            bool mouse = global::ExhibitionCalibration.ConsumeSkip(gameObject.scene.path) ||
+                         ExhibitionCalibration.ConsumeSkip(gameObject.scene.path);
+            var source = FindAnyObjectByType<global::UniGazeTracker>();
+            if (!mouse && (!FlowRehearsal.Exhibition || !source || !source.IsCalibrated ||
+                           source.GazeCoverage != "original-fit"))
+            {
+                OpenCalibration();
+                return;
+            }
+            if (!FlowRehearsal.Exhibition) FlowRehearsal.BeginExhibition();
         }
-#endif
-        tracker = FindAnyObjectByType<UniGazeTracker>();
-        mode = ExhibitionCalibration.ConsumeSkip(gameObject.scene.path)
-            ? ExhibitionCalibration.PointerMode.Mouse : ExhibitionCalibration.PointerMode.EyeTracking;
-        if (mode == ExhibitionCalibration.PointerMode.EyeTracking && (!tracker || !tracker.IsCalibrated))
-            OpenCalibration();
+        visit = new FlowRehearsal(flow,lower);
     }
 
     internal void OpenCalibration()
     {
+        string target = CalibrationScene;
 #if UNITY_EDITOR
-        if (rehearsal!=null)
-        {
-            SceneManager.LoadSceneAsync("Assets/_Project/Scenes/EyeTrackingCalibration.unity");
-            return;
-        }
+        if (FlowRehearsal.Report.Length != 0)
+            target = "Assets/_Project/Scenes/EyeTrackingCalibration.unity";
 #endif
-        // Loading FlowFinal directly must take the same path as launching the build.
-        // Suspend the artwork before Start can play its opening beneath the prelude.
-        if (!Application.CanStreamedLevelBeLoaded(CalibrationScene))
+        if (!Application.CanStreamedLevelBeLoaded(target))
         {
-            flow.enabled = false;
-            Debug.LogError("Build Profiles의 Scene List에서 시선 보정 씬을 활성화해 주세요.", this);
+            Debug.LogError("Missing calibration scene in Build Profiles: " + target, this);
             return;
         }
-
-        SceneManager.LoadSceneAsync(CalibrationScene, LoadSceneMode.Single);
+        SceneManager.LoadSceneAsync(target, LoadSceneMode.Single);
         foreach (var root in gameObject.scene.GetRootGameObjects())
             root.SetActive(false);
     }
 
-    void Update()
-    {
-#if UNITY_EDITOR
-        if (rehearsal!=null) { rehearsal.Tick(); return; }
-#endif
-        if (overlay) return;
-        var requested = ExhibitionCalibration.ReadModeKey();
-        if (requested.HasValue)
-        {
-            if (requested == ExhibitionCalibration.PointerMode.EyeTracking && (!tracker || !tracker.IsCalibrated))
-            {
-                if (!CameraAvailable)
-                {
-                    SwitchToMouse();
-                    cameraHintUntil = Time.realtimeSinceStartupAsDouble + 4;
-                    return;
-                }
-                BeginCalibrationOverlay();
-                return;
-            }
-            if (mode != requested.Value)
-            {
-                cameraHintUntil = 0;
-                if (requested == ExhibitionCalibration.PointerMode.Mouse) SwitchToMouse();
-                else mode = requested.Value;
-            }
-            if (flow.AutoPilot) flow.AutoPilot = false;
-        }
-
-        var art = flow.Artwork;
-        if (mode == ExhibitionCalibration.PointerMode.Mouse || !art || !lower) return;
-        var gaze = tracker ? tracker.InteractionGaze : null;
-        var camera = art.CompanionCamera;
-        Vector2 screenPoint = gaze.HasValue
-            ? Vector2.Scale(gaze.Value, new Vector2(Screen.width, Screen.height))
-            : default;
-        bool onUpper = gaze.HasValue && camera && camera.pixelRect.Contains(screenPoint);
-        if (!flow.AutoPilot)
-        {
-            art.SetMouseSuppressedForGaze(true);
-            art.SetExternalPointer(onUpper ? (Vector2)camera.ScreenToViewportPoint(screenPoint) : default, onUpper);
-        }
-
-        Vector2 lowerPoint = default;
-        bool onLower = gaze.HasValue && !onUpper && lower.TryScreenPointInFrame(screenPoint, out lowerPoint);
-        flow.SetLowerGaze(lowerPoint, onLower);
-    }
-
-    void BeginCalibrationOverlay()
-    {
-        cameraHintUntil = 0;
-        flow.CalibrationPaused = true;
-        flow.AutoPilot = false;
-        previousTimeScale = Time.timeScale;
-        Time.timeScale = 0f;
-        overlay = new GameObject("Artwork Gaze Calibration").AddComponent<ExhibitionCalibration>();
-        overlay.BeginOverlay(ResumeArtwork);
-    }
-
-    void ResumeArtwork(ExhibitionCalibration.PointerMode input)
-    {
-        tracker = overlay.Tracker;
-        overlay = null;
-        mode = input;
-        if (mode == ExhibitionCalibration.PointerMode.Mouse) RestoreMouse();
-        Time.timeScale = previousTimeScale;
-        flow.CalibrationPaused = false;
-        // Install the new input in the same frame that the pause ends.
-        if (mode == ExhibitionCalibration.PointerMode.EyeTracking)
-        {
-            flow.SetLowerGaze(default, false);
-            if (flow.Artwork) flow.Artwork.SetMouseSuppressedForGaze(true);
-        }
-    }
+    void Update() => visit?.Tick();
+    void OnGUI() => visit?.Paint();
 
     void OnDisable()
     {
-#if UNITY_EDITOR
-        if (rehearsal!=null) { rehearsal.Close(); rehearsal=null; }
-#endif
-        if (overlay)
-        {
-            Destroy(overlay.gameObject);
-            overlay = null;
-            Time.timeScale = previousTimeScale;
-            if (flow) flow.CalibrationPaused = false;
-        }
+        visit?.Close();
+        visit = null;
         RestoreMouse();
-    }
-
-    void SwitchToMouse()
-    {
-        mode = ExhibitionCalibration.PointerMode.Mouse;
-        flow.AutoPilot = false;
-        RestoreMouse();
-    }
-
-    void OnGUI()
-    {
-#if UNITY_EDITOR
-        if (rehearsal!=null) { rehearsal.Paint(); return; }
-#endif
-        double remaining = cameraHintUntil - Time.realtimeSinceStartupAsDouble;
-        if (remaining <= 0) return;
-        if (hintStyle == null)
-        {
-            hintFont = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "Apple SD Gothic Neo", "Arial" }, 24);
-            hintStyle = new GUIStyle(GUI.skin.label)
-            {
-                font = hintFont,
-                alignment = TextAnchor.MiddleCenter,
-                wordWrap = true
-            };
-        }
-        hintStyle.fontSize = Mathf.RoundToInt(Mathf.Clamp(Screen.width * .018f, 13f, 28f));
-        hintStyle.normal.textColor = new Color(.94f, .92f, .86f, Mathf.Clamp01((float)remaining * 2f));
-        GUI.Label(new Rect(Screen.width * .1f, Screen.height * .04f, Screen.width * .8f, hintStyle.fontSize * 2.5f),
-            "카메라를 연결한 뒤 1을 누르세요. 현재 마우스로 조작 중입니다.", hintStyle);
-    }
-
-    void OnDestroy()
-    {
-        if (hintFont) Destroy(hintFont);
     }
 
     void RestoreMouse()

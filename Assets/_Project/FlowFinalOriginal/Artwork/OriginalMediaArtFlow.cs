@@ -123,7 +123,8 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         var keyboard=Keyboard.current;
         if(keyboard!=null)
         {
-            if(keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
+            // The exhibition waits for the visitor, even if the demo shortcut is pressed.
+            if(!FlowRehearsal.Exhibition && keyboard.aKey.wasPressedThisFrame) AutoPilot=!AutoPilot;
             if(!gatherWordsAfterLandscape && keyboard.lKey.wasPressedThisFrame) showLowerLink = !showLowerLink;
             if(keyboard.rKey.wasPressedThisFrame){Restart();return;}
             // The text-entry chat owns the arrows and Space while the artwork is disabled.
@@ -136,7 +137,6 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             if(keyboard.leftBracketKey.wasPressedThisFrame)Speed=speed/2;
             if(keyboard.rightBracketKey.wasPressedThisFrame)Speed=speed*2;
         }
-        UpdateBranchIdle();
         if(!AutoPilot||art==null)return;
         var survey=art.GetComponent<MarketThoughtChat>();
         if(survey!=null&&!survey.CompanionSurveyDone)
@@ -421,6 +421,12 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     public void Restart()
     {
+        // A new visitor starts with a fresh fit, even after a mouse fallback or diary.
+        if (FlowRehearsal.Exhibition && TryGetComponent<ExhibitionGazeRouting>(out var exhibition))
+        {
+            exhibition.OpenCalibration();
+            return;
+        }
         StopWordSound();
         StopAllCoroutines();
         playingCuts = false;
@@ -430,7 +436,6 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         asideResultShown=false;currentEndingClips=null;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
         liveMarketCaption=default;
-        ResetBranchIdle();
         Log.Clear();Bind();StartCoroutine(Run());
     }
     // 12/15 (Docs/UPPER_TEXT_DESIGN.md): 끼어드는 생각의 소리. 0~5 = 마트 끼어들기 줄 번호, 6~9 = 캠핑 (모기 · 휴지 · 불티 · 현관문)

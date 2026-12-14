@@ -27,7 +27,6 @@ public sealed class UniGazeCameraSampler : IDisposable
     static int Quality(Color32[] source, int width, int height, bool preserve) =>
         preserve && IsDim(source, width, height) ? 96 : 88;
 
-#if UNITY_EDITOR
     // Borrowed until the client's only outstanding request completes. The task
     // keeps the array alive even when the sampler is disposed during shutdown.
     internal readonly struct Frame
@@ -53,7 +52,6 @@ public sealed class UniGazeCameraSampler : IDisposable
         frame = new Frame(source, w, h, preserve);
         return true;
     }
-#endif
 
     // Texture access and orientation stay on the Unity thread for every mode.
     bool TryPixels(WebCamTexture camera, out Color32[] source, out int outputWidth, out int outputHeight)

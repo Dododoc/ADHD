@@ -17,11 +17,6 @@ public sealed partial class UpperProjectionParticles
     internal bool CompanionMarketChoiceReady => stage == Stage.Main && fieldReleaseAt >= 0 &&
         properties != null && properties.GetFloat("_WashPhase") >= 1f;
 
-    internal void CompanionChooseIdleMarket()
-    {
-        if (CompanionMarketChoiceReady)
-            BeginWordBurst(DemoMarketWord, DriftingBounds(DemoMarketWord).center, PlaybackNow);
-    }
     public event Action<int> CompanionMartResult;
     // 12/15: 끼어드는 생각이 뜰 때 한 번 (MarketLettering.Interruptions 줄 번호). 소리용
     public event Action<int> CompanionInterruption;
@@ -68,10 +63,6 @@ internal sealed partial class CampChapter
     internal bool IsChoosing => phase == Phase.Looking;
     internal bool HasChoiceFocus => focus >= 0;
 
-    internal void CompanionChooseIdleCamp()
-    {
-        if (IsChoosing) ChooseMostWatched(PlaybackTime);
-    }
     internal void CompanionDemoTick()
     {
         Vector2 at = MainPosition(2);

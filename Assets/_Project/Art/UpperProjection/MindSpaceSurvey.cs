@@ -50,13 +50,16 @@ internal sealed class MindSpaceSurvey
             Options = options;
         }
 
+        // Both the exhibition and its rehearsal use a single row for gaze.
+        bool SingleRowOfSix(bool gaze) => gaze && Options.Length == 6;
+        float Spacing(bool gaze) => SingleRowOfSix(gaze) ? .158f : .31f;
+        internal Vector2 GazeMargin => new Vector2(Spacing(true) * .10f, .027f);
+
         // All positions, including the hit regions, are local to the upper camera's viewport.
         internal Vector2 Center(int i, bool gaze = false)
         {
             if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
-            // In webcam mode each landscape has its own horizontal lane.
-            // Keep the 2 x 3 mouse layout independent from eye-tracking.
-            if (gaze && Options.Length == 6) return new Vector2(.105f + .158f * i, .42f);
+            if (SingleRowOfSix(gaze)) return new Vector2(.105f + .158f * i, .42f);
             float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : .42f;
             return new Vector2(.19f + .31f * (i % 3), y);
         }
@@ -69,9 +72,8 @@ internal sealed class MindSpaceSurvey
                 float radius = Options.Length == 6 ? .076f : .15f;
                 return new Rect(center.x - radius, 0f, radius * 2f, 1f);
             }
-            float spacing = gaze && Options.Length == 6 ? .158f : .31f;
-            float height = !gaze && Options.Length == 6 ? .12f : .22f;
-            return ThoughtFringe.Centered(center, new Vector2(spacing * .60f, height));
+            float height = Options.Length == 6 && !SingleRowOfSix(gaze) ? .12f : .22f;
+            return ThoughtFringe.Centered(center, new Vector2(Spacing(gaze) * .60f, height));
         }
     }
 

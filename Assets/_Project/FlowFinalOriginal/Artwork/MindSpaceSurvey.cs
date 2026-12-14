@@ -44,25 +44,18 @@ internal sealed class MindSpaceSurvey
 {
     internal sealed class Question
     {
-        internal readonly string Prompt;
-        internal readonly string[] Options;
+        // The printed word, its two-axis gaze region and the burst share this page.
+        // The artwork still supplies its own prompts, order and answers.
+        internal readonly global::MindSpaceSurvey.Question GazePage;
+        internal string Prompt => GazePage.Prompt;
+        internal string[] Options => GazePage.Options;
 
         internal Question(string prompt, params string[] options)
         {
-            Prompt = prompt;
-            Options = options;
+            GazePage = new global::MindSpaceSurvey.Question(prompt, options);
         }
 
-        // All positions, including the hit regions, are local to the upper camera's viewport.
-        internal Vector2 Center(int i)
-        {
-            if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
-#if UNITY_EDITOR
-            if (FlowRehearsal.UsingEyes && Options.Length==6) return new Vector2(.105f+.158f*i,.42f);
-#endif
-            float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : .42f;
-            return new Vector2(.19f + .31f * (i % 3), y);
-        }
+        internal Vector2 Center(int i) => GazePage.Center(i, FlowRehearsal.UsingEyes);
     }
 
     static readonly Question landscapes = new Question("지금 마음을 풍경으로 그리면 어디에 가까울까요?",

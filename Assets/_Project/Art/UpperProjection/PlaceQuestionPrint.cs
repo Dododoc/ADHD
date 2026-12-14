@@ -54,7 +54,6 @@ internal sealed class PlaceQuestionPrint : IDisposable
             alphabet.Append(page.Prompt);
             foreach (string option in page.Options) alphabet.Append(option);
         }
-#if UNITY_EDITOR
         // The exhibition and comparison scenes have different follow-up text.
         if (rehearsal)
             foreach (var page in FlowFinalOriginal.MindSpaceSurvey.Questions)
@@ -62,7 +61,6 @@ internal sealed class PlaceQuestionPrint : IDisposable
                 alphabet.Append(page.Prompt);
                 foreach (string option in page.Options) alphabet.Append(option);
             }
-#endif
         this.alphabet = alphabet.ToString();
     }
 
@@ -161,7 +159,6 @@ internal sealed class PlaceQuestionPrint : IDisposable
         }
     }
 
-#if UNITY_EDITOR
     internal void DrawRehearsal(Camera camera, MindSpaceSurvey.Question page, int stage,
         int hover, float dwell, float release)
     {
@@ -182,7 +179,6 @@ internal sealed class PlaceQuestionPrint : IDisposable
         try { DrawBranchQuestion(view,page,stage,hover,dwell,true,fade,true,release,true); }
         finally { GUI.color = saved; }
     }
-#endif
 
     void DrawBranchQuestion(Rect view, MindSpaceSurvey.Question page, int stage, int hover,
         float dwell, bool gaze, float fade, bool reviewed, float release, bool rehearsal=false)

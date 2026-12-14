@@ -1,22 +1,42 @@
-#if UNITY_EDITOR
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
+#if UNITY_EDITOR
+using System.IO;
 using UnityEngine.InputSystem;
+#endif
 
-// Optional play-mode check. Measure first, then explicitly ask what was viewed.
-// No click or corrective hint can feed into the measured interval.
+// Both FlowFinal and its editor rehearsal measure the same transition lights.
+// The numbered comparison, its recording and its UI exist only in the editor.
 public sealed class FlowSurveyValidation : MonoBehaviour
 {
+    internal const float Settle = 1.8f;
+    public static bool TransitionTrial
+    {
+        get
+        {
+            if (FlowFinalOriginal.FlowRehearsal.Exhibition) return true;
+#if UNITY_EDITOR
+            return UniGazeUnityClient.FriendPlus && !UniGazeUnityClient.EyePair &&
+                UnityEditor.SessionState.GetBool(TransitionKey,false);
+#else
+            return false;
+#endif
+        }
+    }
+    static float Mid(List<float> data)
+    {
+        if (data.Count == 0) return float.NaN;
+        data.Sort();
+        return (data[(data.Count-1)/2]+data[data.Count/2])*.5f;
+    }
+#if UNITY_EDITOR
     const string Report = "Library/FlowLiveGaze.status";
-    internal const float Settle = 1.8f, Measure = 4f;
+    internal const float Measure = 4f;
     const int FirstTrials = 8;
     public const string ParticleSession = "FlowFinal.LiveGaze.ParticlePreviewForPlay";
     bool particlePreview, paired;
     HeadCheck head;
     public const string TransitionKey = "FlowFinal.LiveGaze.TransitionCheckForPlay";
-    public static bool TransitionTrial => UniGazeUnityClient.FriendPlus && !UniGazeUnityClient.EyePair &&
-        UnityEditor.SessionState.GetBool(TransitionKey,false);
     TransitionCheck afterTransition;
     internal bool ShowingTargets => afterTransition != null;
     public bool ReadingTransition => afterTransition != null || (trial == 1 && Now < started + Settle + .25);
@@ -64,6 +84,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
     }
     public static string FrameState(UniGazeReply r)
     {
+        if (FlowFinalOriginal.FlowRehearsal.Exhibition) return string.Empty;
         return JsonUtility.ToJson(new State {
             id=r.id, faces=r.measuredFaces, t=r.sampleTime, delay=r.ageAtRead, reason=r.reason,
             valid=r.valid && r.ageAtRead>=0 && r.ageAtRead<=.25,
@@ -75,11 +96,16 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             light=r.meteredEyes ? new[]{r.leftLuma,r.rightLuma} : null
         });
     }
+#else
+    public static string FrameState(UniGazeReply r) => string.Empty;
+#endif
 
-    // Measurement only. Use the three post-intro targets, never word positions or responses.
+    // Each posture is fitted exclusively from the three known lights.
     internal sealed class PoseBias
     {
         readonly List<float> rotations = new(), heights = new();
+        readonly List<float> spans = new();
+        float eyeSpan;
         readonly List<(double t,float rotation,float height)> recent = new();
         readonly List<float> xs = new(), ys = new();
         float rotation, height, rotationScale, heightScale, bias;
@@ -92,6 +118,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             if (!Complete(r,face)) return;
             rotations.Add(r[0]);
             heights.Add(face[1]);
+            if(face.Length>2 && float.IsFinite(face[2]) && face[2]>0) spans.Add(face[2]);
         }
         static bool Complete(float[] r,float[] face) =>
             r!=null && r.Length>0 && face!=null && face.Length>1 &&
@@ -112,6 +139,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             height=Mid(heights);
             rotationScale=Scale(rotations,rotation);
             heightScale=Scale(heights,height);
+            eyeSpan=spans.Count==heights.Count ? Mid(spans) : 0;
             Ready=rotationScale>1e-6f && heightScale>1e-6f;
         }
         public void Clear()
@@ -119,11 +147,15 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             previous=0;
             recent.Clear();
             Applied=0;
-            Support=0;
+            Candidate=Support=0;
         }
+        // The candidate uses only the original measured offset. Decay it on the
+        // scale of small head motion, not just landmark jitter at a fixed point.
+        // Keep the unmodified support for selecting among measured poses.
+        internal float Candidate { get; private set; }
         public float Offset(int id,double t,bool usable,float[] r,float[] face)
         {
-            Support=0;
+            Candidate=Support=0;
             if (!Ready || !usable || !double.IsFinite(t) || !Complete(r,face))
             {
                 recent.Clear();
@@ -141,19 +173,34 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             xs.Clear();
             ys.Clear();
             foreach (var v in recent) { xs.Add(v.rotation); ys.Add(v.height); }
-            float a=(Mid(xs)-rotation)/rotationScale, b=(Mid(ys)-height)/heightScale;
+            float dr=Mid(xs)-rotation, dh=Mid(ys)-height;
+            float a=dr/rotationScale, b=dh/heightScale;
             Applied++;
             Support=1f/(1+a*a+b*b);
-            return bias/(1+a*a+b*b);
+            float original=bias/(1+a*a+b*b);
+            Candidate=original;
+            if(eyeSpan>0 && face.Length>2 && float.IsFinite(face[2]) &&
+                Mathf.Abs(face[2]-eyeSpan)<=.12f*eyeSpan)
+            {
+                float x=dr/Mathf.Max(.05f,rotationScale), y=dh/Mathf.Max(.10f*eyeSpan,heightScale);
+                Candidate=bias/(1+x*x+y*y);
+            }
+            return original;
         }
     }
 
-    // The rehearsal uses three lights once. The diagnostic comparison keeps its original discs.
+    // A single texture pair serves both sides of the transition and optional refreshes.
     static Texture2D currentLight, stardust;
     public static void ReleaseLights()
     {
-        if (currentLight) DestroyImmediate(currentLight);
-        if (stardust) DestroyImmediate(stardust);
+        static void Release(Texture2D texture)
+        {
+            if (!texture) return;
+            if (Application.isPlaying) Destroy(texture);
+            else DestroyImmediate(texture);
+        }
+        Release(currentLight);
+        Release(stardust);
         currentLight=stardust=null;
     }
     internal static Texture2D LightTexture(bool ribbon)
@@ -209,6 +256,91 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         readonly List<float>[] residuals={new(),new(),new()};
         internal readonly PoseBias pose = new();
         readonly List<Vector2>[] errors={new(),new(),new()};
+        readonly List<(int slot, int id, double t, float[] rotation, float[] face, Vector2 error)> checks=new();
+        // Evaluate a model fitted before the handoff against later labelled
+        // targets. Word positions and selections never become training data.
+        internal bool BetterTransfer(PoseBias prior)
+        {
+            if(prior==null || !prior.Ready || !CheckedBias().HasValue || checks.Count==0)return false;
+            var hits=new int[3];
+            float oldError=0,newError=0;
+            prior.Clear();
+            foreach(var s in checks)
+            {
+                float old=prior.Offset(s.id,s.t,true,s.rotation,s.face);
+                float a=Mathf.Abs(s.error.y-old),b=Mathf.Abs(s.error.y-prior.Candidate);
+                oldError+=a;newError+=b;
+                if(Mathf.Abs(s.error.x)<=.093f)hits[s.slot]+=(b<=.055f?1:0)-(a<=.055f?1:0);
+            }
+            prior.Clear();
+            return newError<oldError && hits[0]>=0 && hits[1]>=0 && hits[2]>=0 &&
+                hits[0]+hits[1]+hits[2]>0;
+        }
+        // Fit a single translation on the earlier accepted reference only.
+        // Later dots may veto it, but never provide a fitted offset or admit
+        // a rejected pose. Word positions are not observed here.
+        internal readonly struct Lateral
+        {
+            public readonly float bias;
+            readonly Vector3 eyes;
+            readonly Vector2 angles;
+            public Lateral(float b,Vector3 e,Vector2 a){bias=b;eyes=e;angles=a;}
+            public float At(float[] face,float[] rotation)
+            {
+                if(bias==0 || face==null || face.Length<3 || rotation==null || rotation.Length<2 ||
+                   !float.IsFinite(face[0]+face[1]+face[2]+rotation[0]+rotation[1]) || face[2]<=0)return 0;
+                // Fade to the original map outside the measured neighbourhood.
+                float lateral=new Vector2(face[0]-eyes.x,face[1]-eyes.y).magnitude/(.5f*eyes.z);
+                float depth=Mathf.Abs(face[2]-eyes.z)/(.2f*eyes.z);
+                float turn=(new Vector2(rotation[0],rotation[1])-angles).magnitude/.20f;
+                float distance=Mathf.Max(lateral,Mathf.Max(depth,turn));
+                return bias*Mathf.SmoothStep(1,0,Mathf.InverseLerp(.55f,1f,distance));
+            }
+        }
+        float XCentre(int slot)
+        {
+            var values=new List<float>();
+            foreach(var e in errors[slot])values.Add(e.x);
+            return Mid(values);
+        }
+        internal Lateral VerifyLateral(TransitionCheck later)
+        {
+            if(later==null || later==this || !pose.Ready || !CheckedBias().HasValue ||
+               later.aborted || !later.BiasY().HasValue)return default;
+            var centres=new List<float>{XCentre(0),XCentre(1),XCentre(2)};
+            float dx=Mid(centres);
+            if(!float.IsFinite(dx) || dx==0 || Mathf.Abs(dx)>.0474f)return default;
+            var xs=new List<float>();var ys=new List<float>();var spans=new List<float>();
+            var pitch=new List<float>();var yaw=new List<float>();
+            foreach(var s in checks)
+            {
+                var f=s.face;var h=s.rotation;
+                if(f==null || f.Length<3 || h==null || h.Length<2 || f[2]<=0 ||
+                   !float.IsFinite(f[0]+f[1]+f[2]+h[0]+h[1]))return default;
+                xs.Add(f[0]);ys.Add(f[1]);spans.Add(f[2]);pitch.Add(h[0]);yaw.Add(h[1]);
+            }
+            var trial=new Lateral(dx,new Vector3(Mid(xs),Mid(ys),Mid(spans)),new Vector2(Mid(pitch),Mid(yaw)));
+            int gained=0;
+            for(int i=0;i<3;i++)
+            {
+                if(centres[i]*dx<=0 || later.errors[i].Count!=later.residuals[i].Count ||
+                   later.XCentre(i)*dx<=0)return default;
+                float improvement=0;
+                int narrow=0,wide=0;
+                foreach(var s in later.checks)
+                {
+                    if(s.slot!=i)continue;
+                    float a=Mathf.Abs(s.error.x),b=Mathf.Abs(s.error.x-trial.At(s.face,s.rotation));
+                    improvement+=a-b;
+                    if(Mathf.Abs(s.error.y)>.055f)continue;
+                    narrow+=(b<=.0474f?1:0)-(a<=.0474f?1:0);
+                    wide+=(b<=.093f?1:0)-(a<=.093f?1:0);
+                }
+                if(improvement<=0 || narrow<0 || wide<0)return default;
+                gained+=narrow;
+            }
+            return gained>0 ? trial : default;
+        }
         bool aborted;
         // Additional references require complete, stable measurements of all three known points.
         internal float? CheckedBias()
@@ -236,7 +368,12 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             {
                 if(first[i]<0)first[i]=r.sampleTime;
                 last[i]=r.sampleTime;
-                if(float.IsFinite(r.probeX))errors[i].Add(new Vector2(.5f+r.probeX-X[i],.5f-r.probeY-Y));
+                if(float.IsFinite(r.probeX))
+                {
+                    var error=new Vector2(.5f+r.probeX-X[i],.5f-r.probeY-Y);
+                    errors[i].Add(error);
+                    checks.Add((i,r.id,r.sampleTime,r.probeRotation,r.probeFace,error));
+                }
                 pose.Add(r.probeRotation,r.probeFace);
                 residuals[i].Add(.5f-r.probeY-Y);
             }
@@ -260,8 +397,11 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         int index = -1;
         GUIStyle label;
 
+        [System.Diagnostics.Conditional("UNITY_EDITOR")]
         public static void Log(System.FormattableString line)
         {
+#if UNITY_EDITOR
+            if (FlowFinalOriginal.FlowRehearsal.Exhibition) return;
             if (FlowFinalOriginal.FlowRehearsal.Enabled)
             {
                 FlowFinalOriginal.FlowRehearsal.Note(System.FormattableString.Invariant(line));
@@ -270,6 +410,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             try { File.AppendAllText(Report, System.FormattableString.Invariant(line) + "\n"); }
             catch (System.Exception e) when (e is IOException || e is System.UnauthorizedAccessException)
             { Debug.LogWarning("[Transition] " + e.Message); }
+#endif
         }
         public TransitionCheck(bool before, double now,bool refresh=false)
         {
@@ -397,6 +538,7 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
     // Measurement only. Schedule fixed locations on the first actual repaint,
     // then use capture times to assign frames even when a reply arrives late.
     sealed class HeadCheck
@@ -763,12 +905,6 @@ public sealed class FlowSurveyValidation : MonoBehaviour
         int hit = art.RequireExplicitChoice ? survey.ChoiceAt(uv, -1, true).Id : survey.GazeHit(uv, -1);
         if (hit >= 0) hits[hit]++;
     }
-    static float Mid(List<float> data)
-    {
-        if (data.Count == 0) return float.NaN;
-        data.Sort();
-        return (data[(data.Count-1)/2]+data[data.Count/2])*.5f;
-    }
     Rect Answer(int i) => survey.Count == 6 ? new Rect(Screen.width*(.034f+i*.158f), Screen.height*.70f, Screen.width*.142f, Screen.height*.125f) : new Rect(Screen.width*(.115f + (i%3)*.265f),
         Screen.height*(survey.Count == 3 ? .72f : i<3 ? .665f : .80f),Screen.width*.24f,Screen.height*.11f);
     void Update()
@@ -912,13 +1048,27 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             GUI.DrawTexture(new Rect(Screen.width*.18f,Screen.height*.73f,Screen.width*.64f*Mathf.Clamp01((float)(Now-started)/(Settle+Measure)),Screen.height*.005f),Texture2D.whiteTexture);
         }
     }
+#endif
 }
-// Editor-only. The comparison is frozen before the answer. Never calls Choose.
+
+// FlowFinal uses the same causal rolling median as the editor comparison.
 internal sealed class WordFixationProbe
 {
-    readonly GazeChoice rolling = new();
     readonly List<Vector2> rawWindow = new(32);
     readonly List<double> rawTimes = new(32);
+    readonly List<float> axis = new(32);
+    internal void Break()
+    {
+        rawWindow.Clear();
+        rawTimes.Clear();
+#if UNITY_EDITOR
+        window.Clear();
+        stamps.Clear();
+        run = 0;
+#endif
+    }
+#if UNITY_EDITOR
+    readonly GazeChoice rolling = new();
     readonly System.Text.StringBuilder stateLog = new(24576);
     bool paired;
     bool showRolling;
@@ -944,7 +1094,6 @@ internal sealed class WordFixationProbe
     }
     readonly List<Vector2> window = new(32);
     readonly List<double> stamps = new(32);
-    readonly List<float> axis = new(32);
     Vector2 a, b, lastMedian;
     int run, previousId, available, windowCount, lastRegion, lastXRegion;
     double previous, lastTime;
@@ -964,14 +1113,6 @@ internal sealed class WordFixationProbe
         lastRegion = lastXRegion = -1;
         previous = lastTime = double.NegativeInfinity;
         Break();
-    }
-    internal void Break()
-    {
-        rawWindow.Clear();
-        rawTimes.Clear();
-        window.Clear();
-        stamps.Clear();
-        run = 0;
     }
     static float Middle(float x, float y, float z) => Mathf.Max(Mathf.Min(x,y),Mathf.Min(Mathf.Max(x,y),z));
     float Axis(int start, int end, int which)
@@ -1069,6 +1210,7 @@ internal sealed class WordFixationProbe
         Feed(sustained,lastMedian,stable);
     }
 
+#endif
     // Causal, target-independent median. Two consecutive observations displaced
     // in the same direction end the old fixation. Invalid samples clear both lists.
     internal Vector2 RollingPosition(double t, Vector2 uv, GazeChoiceSettings settings)
@@ -1100,6 +1242,7 @@ internal sealed class WordFixationProbe
         rawTimes.RemoveRange(0,n-2);
         return uv;
     }
+#if UNITY_EDITOR
     bool recent;
     static void Append(string path, string text)
     {
@@ -1124,7 +1267,9 @@ internal sealed class WordFixationProbe
         string xy = recent ? F($"{delta.x:F5},{delta.y:F5}") : "n/a";
         Append(path,F($"PROBE_SCORE {trial} answer={answer} raw={Grade(raw.Locked)} median3={Grade(med3.Locked)} sustained={Grade(sustained.Locked)} finalCore={Grade(recent?lastRegion:-1)} xOnly={Grade(recent?lastXRegion:-1)} finalErrorUV={xy}\n"));
     }
+#endif
 }
+#if UNITY_EDITOR
 public sealed partial class UpperProjectionParticles
 {
     internal GazeChoiceSettings ProbeSettings => gazeChoiceSettings;

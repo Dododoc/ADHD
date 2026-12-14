@@ -221,9 +221,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void ResetSequence()
     {
-#if UNITY_EDITOR
         rehearsalBurst=default;
-#endif
         marketPreview.Clear();
         stage = Stage.Main;
         playbackOffset = 0;
@@ -1093,7 +1091,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float openingHold, openingActivatedAt = -1f;
     private bool openingWaiting;
 
-#if UNITY_EDITOR
     global::SurveyWordBurst rehearsalBurst;
     internal bool RehearsalReleasing => rehearsalBurst.Active;
     internal bool RehearsalOpeningChoice => openingWaiting && openingLandscape!=null;
@@ -1126,7 +1123,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
     }
 
-#endif
     private float UpdateOpening(float now, float duration)
     {
         float elapsed = now-inkStart;
@@ -1136,12 +1132,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         Vector2 eye = cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
             transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
         openingWaiting = ready;
-#if UNITY_EDITOR
-        if (ready && openingLandscape != null && (FlowRehearsal.UsingEyes || rehearsalBurst.Active))
+        if (ready && openingLandscape != null && (FlowRehearsal.UsingEyes || RehearsalReleasing))
             RehearsalQuestion(now,elapsed);
-        else
-#endif
-        if (ready && openingLandscape != null)
+        else if (ready && openingLandscape != null)
         {
             int option = cursorWasInside ? openingSurvey.Hit(eye, openingOption) : -1;
             if (option != blockedOpeningOption) blockedOpeningOption = -1;
@@ -1246,6 +1239,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (inkStart < 0) inkStart = now;
         if (openingActivatedAt < 0)
         {
+            // A locked answer will advance once when its grains finish releasing.
+            if (RehearsalReleasing) return false;
             if (SeekPlayback(inkStart + OpeningReadyAge)) return true;
             if (!replayChoice || openingLandscape == null || now < nextOpeningPageAt) return false;
             int answer = openingSurvey.SavedAnswer;
@@ -1339,9 +1334,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void RestoreMainMesh(float now)
     {
-#if UNITY_EDITOR
         rehearsalBurst=default;
-#endif
         marketPreview.Clear();
         ClosePicture();
         if (marketResult != null) Destroy(marketResult.gameObject);
@@ -1772,14 +1765,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             marketEntrance.Paint(projectionCamera,clock,exit,overThoughts:clock>=OpeningTransitionSeconds);
         }
         if(openingWaiting && projectionCamera!=null){
-#if UNITY_EDITOR
-            if(FlowRehearsal.UsingEyes || rehearsalBurst.Active)
+            if(FlowRehearsal.UsingEyes || RehearsalReleasing)
             {
                 FlowRehearsal.Current?.PaintQuestion(projectionCamera,openingSurvey,openingOption,
                     Mathf.Clamp01(openingHold/OpeningHoldSeconds),rehearsalBurst.Progress(PlaybackNow));
                 return;
             }
-#endif
             openingLandscape?.PaintQuestion(projectionCamera,openingSurvey,openingOption,Mathf.Clamp01(openingHold/OpeningHoldSeconds));
             return;
         }
@@ -1975,15 +1966,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if (!IsMarketChoice(i) || FieldBounds(i).size.x <= 0 || !MarketReadable(i)) continue;
                 float distance = DriftingBounds(i).SqrDistance(position);
                 float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
-#if UNITY_EDITOR
                 if (FlowRehearsal.UsingEyes && i!=dwellWord && marketPreview.Active!=null &&
                     marketPreview.Active.Covers(ThoughtViewportBounds(DriftingBounds(i)))) continue;
                 if (FlowRehearsal.UsingEyes && distance<=margin*margin && word>=0)
                 {
-                    word=-1; // Overlapping targets never resolve to the nearest thought in a rehearsal.
+                    word=-1; // Overlapping gaze targets never resolve to the nearest thought.
                     break;
                 }
-#endif
                 if (distance > margin * margin || distance >= nearest)
                     continue;
                 word = i;
@@ -1991,7 +1980,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
         }
 
-#if UNITY_EDITOR
         if(FlowRehearsal.UsingEyes)
         {
             Vector2 pointer=inside ? ThoughtViewport(position) : new Vector2(-1,-1);
@@ -2005,7 +1993,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 BeginWordBurst(dwellWord,DriftingBounds(dwellWord).center,now);
             return;
         }
-#endif
         if (marketPreview.PauseForReading(dwellWord,word,
             inside ? ThoughtViewport(position) : new Vector2(-1,-1),now,dwellLastSeen,ref dwellStart)) return;
         if (word < 0 || word == lastWord)
