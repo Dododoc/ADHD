@@ -750,5 +750,29 @@
   "first_t": 0.0,
   "last_t": 0.7826,
   "note": "12/14 앞 91프레임은 K1-1 첫 줄 고정(멈춘 장면), 뒤는 K1-1 표를 옮김"
+ },
+ "CA-5": {
+  "source": "Art/Video/play/CA-5.mp4",
+  "width": 1280,
+  "height": 720,
+  "mtime": "2026-12-13 20:35",
+  "step": 2,
+  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌"
+ },
+ "E2-2": {
+  "source": "Art/Video/play/E2-2.mp4",
+  "width": 1280,
+  "height": 720,
+  "mtime": "2026-12-13 20:35",
+  "step": 2,
+  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌"
+ },
+ "E2-2b": {
+  "source": "Art/Video/play/E2-2b.mp4",
+  "width": 1280,
+  "height": 720,
+  "mtime": "2026-12-13 20:35",
+  "step": 2,
+  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌"
  }
 }

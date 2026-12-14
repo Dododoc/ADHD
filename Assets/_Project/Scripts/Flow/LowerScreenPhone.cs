@@ -155,6 +155,9 @@ namespace ADHD.Flow
             foreach (var s in phScreens.Values) s.root.gameObject.SetActive(false);
         }
 
+        [Tooltip("12/14: 영상 속 손가락(살색)이 폰 화면 위에 있으면 화면을 그 자리만 비움 (0 = 끔)")]
+        [Range(0f, 1f)] [SerializeField] float phoneSkinMask = 1f;
+
         void OnDestroyPhone()
         {
             if (phCam != null) phCam.targetTexture = null;
@@ -173,6 +176,16 @@ namespace ADHD.Flow
                 float aspect = Mathf.Abs(sz.y * sc.y) / Mathf.Max(1f, Mathf.Abs(sz.x * sc.x));
                 phMat.SetFloat("_Aspect", aspect); phMat.SetFloat("_Radius", phoneCorner); phMat.SetFloat("_Soft", phoneSoft);
                 phMat.SetFloat("_Grain", phoneGrain); phMat.SetFloat("_Sat", lookMode == LookMode.Mono ? 0f : 1f);
+                // 12/14 손가락 가리기: 영상 그림과 그 그림이 화면에 그려진 자리(픽셀)를 셰이더에 넘김
+                phMat.SetTexture("_VideoTex", imgStart.texture);
+                var vc = new Vector3[4]; imgStart.rectTransform.GetWorldCorners(vc);
+                var cam = phView.canvas != null && phView.canvas.renderMode != RenderMode.ScreenSpaceOverlay ? phView.canvas.worldCamera : null;
+                Vector2 p0 = RectTransformUtility.WorldToScreenPoint(cam, vc[0]), p1 = RectTransformUtility.WorldToScreenPoint(cam, vc[2]);
+                var ur = imgStart.uvRect; var span = p1 - p0;
+                p0 -= new Vector2(span.x * ur.x / ur.width, span.y * ur.y / ur.height);
+                p1 = p0 + new Vector2(span.x / ur.width, span.y / ur.height);
+                phMat.SetVector("_VideoRect", new Vector4(p0.x, p0.y, p1.x, p1.y));
+                phMat.SetFloat("_SkinMask", phoneSkinMask);
             }
             string cut = shownCut;
             if (cut == null) return;
@@ -200,7 +213,7 @@ namespace ADHD.Flow
             foreach (var c in phClocks) if (c.text != phTime) c.text = phTime;
             if (callGroup.alpha > 0f) phCur?.tick?.Invoke(phLocal);   // 폰이 주머니에 있는 동안에도 소리(진동 · 알림)는 남
             // 12/14: 폰이 움직이는 동안은 꺼진 화면(영상 속 검은 폰 그대로), 멈추면 아이폰처럼 켜짐. 통화는 받은 순간만
-            bool want = PhoneSteady(cut);
+            bool want = plan[0].scr == "lock_table" || PhoneSteady(cut);   // 12/14: 테이블 위에 놓인 폰은 카메라가 움직여도 늘 켜짐(알림이 와서 켜진 화면)
             if (plan[step].scr == "call" && callTalking && Time.time - callTalkStart > callScreenAfterAnswer) want = false;
             if (cut.StartsWith("K1") && cut != "K1-1f") want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤 (K1-1f는 여기서 울리고 받음, 12/14)
             float wk = want ? phoneWakeSeconds.x : phoneWakeSeconds.y;

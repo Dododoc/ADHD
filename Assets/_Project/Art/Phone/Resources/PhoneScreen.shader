@@ -14,6 +14,9 @@ Shader "ADHD/PhoneScreen"
         _Sat ("채도", Range(0, 1.2)) = 1
         _Lift ("검정 띄우기", Range(0, 0.1)) = 0.03
         _White ("흰색 낮추기", Range(0.8, 1)) = 0.94
+        _VideoTex ("영상 (손가락 가리기용)", 2D) = "black" {}
+        _VideoRect ("영상이 그려진 화면 자리 (픽셀 x0 y0 x1 y1)", Vector) = (0, 0, 0, 0)
+        _SkinMask ("손가락 가리기 세기", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -29,7 +32,8 @@ Shader "ADHD/PhoneScreen"
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; float4 scr : TEXCOORD1; };
             sampler2D _MainTex;
-            float _Aspect, _Radius, _Inset, _Soft, _Grain, _Sat, _Lift, _White;
+            float _Aspect, _Radius, _Inset, _Soft, _Grain, _Sat, _Lift, _White, _SkinMask;
+            sampler2D _VideoTex; float4 _VideoRect;
             v2f vert(appdata v) { v2f o; o.pos = UnityObjectToClipPos(v.vertex); o.uv = v.uv; o.color = v.color; o.scr = ComputeScreenPos(o.pos); return o; }
             float hash(float2 p) { return frac(sin(dot(p, float2(12.9898, 78.233))) * 43758.5453); }
             fixed4 frag(v2f i) : SV_Target
@@ -48,6 +52,16 @@ Shader "ADHD/PhoneScreen"
                 c = c * (_White - _Lift) + _Lift;
                 float2 sp = i.scr.xy / max(i.scr.w, 1e-5) * _ScreenParams.xy;
                 c += (hash(floor(sp) + frac(_Time.y * 24.0) * 91.7) - 0.5) * _Grain;
+                // 12/14 손가락 가리기: 같은 자리의 영상 색이 살색(주황 · 밝음)이면 화면을 그리지 않음 → 엄지가 화면 위로 보임.
+                // 영상 속 폰 화면은 늘 검어서 살색과 잘 갈림. 폰 둘레를 넘친 부분(테이블 나무색 · 손바닥)도 같이 깎임
+                if (_SkinMask > 0 && _VideoRect.z > _VideoRect.x)
+                {
+                    float2 vuv = (sp - _VideoRect.xy) / (_VideoRect.zw - _VideoRect.xy);
+                    float3 v = tex2Dlod(_VideoTex, float4(vuv, 0, 0)).rgb;
+                    float lum = dot(v, float3(0.299, 0.587, 0.114));
+                    float skin = smoothstep(0.06, 0.16, v.r - v.b) * smoothstep(0.16, 0.28, lum);
+                    a *= 1 - skin * _SkinMask;
+                }
                 return fixed4(c * i.color.rgb, a * i.color.a);     // 12/14: 화면 켜짐 정도(검게 → 밝게)를 색으로 받음
             }
             ENDCG
