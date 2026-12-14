@@ -112,6 +112,7 @@ Shader "Capstone/Upper Projection Dots with Market Chat"
                 float age = fmod(clock,12.3);
                 float side = fmod(id,2)*2-1;
                 float row = fmod(id,6);
+                if (id > 5.5) age = 99;   // 12/15: 한 바퀴만 (C# MarketInterruption과 같이)
                 float shockStart = row < .5 ? .82 : .18;
                 float pulse = smoothstep(shockStart,shockStart+.11,age) *
                     (1-smoothstep(shockStart+.32,shockStart+1.08,age))*step(3.8,_IntrusionAge);

@@ -53,7 +53,7 @@ MART_INITIAL = [
 ]
 CAMP_TAILS = {
  "c_warm": ("저 불에 고기 구우면 바로 익겠는데", "C1", ["C1-1"]),
- "c_wood": ("장작 저거 직접 하신건가..? (내가 도끼질 하는 상상)", "C1", ["C1b-1"]),
+ "c_wood": ("장작 저거 직접 패신 건가…? 나도 도끼질 한번 해 보고 싶다", "C1", ["C1b-1"]),
  "c_family": ("우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?", "C1", ["C1c-1"]),
  "c_grad": ("벌써 날짜가.. 이제 졸업도 얼마 안 남았구나", "C2", ["C2-1"]),
  "c_future": ("앞으로 뭘 하며 살아야할까", "C2", ["C2-1"]),
@@ -65,7 +65,7 @@ CAMP_TAILS = {
  "c_star": ("아 별 많다. 저 별자리 이름이 뭐지", "C4", ["C4-1"]),
  "c_space": ("우주는 끝이 있을까", "C4", ["C4-1"]),
  "c_pop": ("아 갑자기 팝송 듣고 싶다", "C5", ["C5-1m"]),
- "c_insta": ("맞다, 전에 나중에 보려고 인별에 저장해놓은 거 있었는데", "C5", ["C5-1i"]),
+ "c_insta": ("맞다, 전에 나중에 보려고 저장해 놓은 거 있었는데", "C5", ["C5-1i"]),
  "c_table": ("캠핑테이블 괜찮다 무슨 제품이지", "C5", ["C5-1s"]),
  "c_angry": ("아까 늦어서 애들 화 많이 났을까?", "C6", ["C6a-1"]),
  "c_minsu": ("민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다", "C6", ["C6b-1"]),
@@ -132,8 +132,10 @@ ROUTES = {
  _CAMPING: {"m_mallow": ["M4-0p", "M4-1p", "M4-2p"], "m_where": ["M4-0gp", "M4-1gp", "M4-1p", "M4-2p"], "m_longtime": ["M4-0p", "M4-1p", "M4-2p"],   # 12/9: 폰을 드는 컷(M4-0*)을 앞에, 폰 그림은 렌즈 24
             "m_plenty": ["MA-8w", "M1-1", "M1-2", "M1-3", "M1-3b", "M1-3c", "M1-3w"]},                                             # 캠핑 매대 → 쇼케이스까지 걸어감
  _LEGO: {"m_where": ["M4-0gt", "M4-1gt", "M4-1t", "M4-2t"]},                                                     # 12/8: 장난감 섬 앞에서 폰을 봄 (배경이 그 자리)
- _S3: {"m_kids": ["M6-1w", "M5-2k"]},                                                                    # 안내판 앞 → 장난감 섬까지 걸어감
+ _S3: {"m_kids": ["M6-1w", "M5-2k"]},   # 12/15부터 캔맥주는 m_cute(PICK)로 가서 이 길은 안 씀                                                                    # 안내판 앞 → 장난감 섬까지 걸어감
 }
+# 12/15 (사용자 결정): 위 화면이 고른 꼬리를 알려 주지 않는 초기 생각(캔맥주)에서 아래가 고를 꼬리. 예전엔 코드에 m_kids(장난감)
+PICK = {_S3: "m_cute"}
 # 꼬리 생각에 따라 탄 고기 장면이 달라지는 경우: 조리대에 가 있는 채로 고기가 탐
 # 12/14: 예전 그림의 탄 고기 근접(T-2)은 뺌. T-1 끝에서 이미 탄 고기가 가깝게 보임 (사용자: 이야기가 안 이어짐)
 TAIL_BURNT = {"c_minsu": ["T-1b", "T-3"], "c_speaker": ["T-1c", "T-3"]}
@@ -341,7 +343,7 @@ def build():
         "tutorial": {"approach": ["O-2"]},
         "diary": dict(DIARY, **({"zoom": DIARY_ZOOM} if DIARY_ZOOM else {})),
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {})) for t, ts in MART_INITIAL],
+        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {}), **({"pick": PICK[t]} if t in PICK else {})) for t, ts in MART_INITIAL],
                  "keep_numbers": KEEP_NUMBERS,
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],

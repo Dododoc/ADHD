@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>빠른 검토 — 아래 화면 전 경로</title>
+<style>
+:root{--bg:#14171e;--pan:#1c2029;--pan2:#232836;--line:#2f3646;--tx:#e6e9f0;--dim:#8a93a6;--acc:#f0b37e;--ok:#3fae7a;--meh:#e0b040;--bad:#e05555}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Pretendard","Malgun Gothic",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--pan2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+button:hover{border-color:var(--acc);cursor:pointer}button.on{background:#3a2f22;border-color:var(--acc)}
+#top{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#top .tab{font-size:15px;padding:5px 14px}#prog{margin-left:auto;color:var(--dim)}#prog b{color:var(--acc)}
+#main{flex:1;display:flex;min-height:0}
+#list{width:420px;overflow:auto;border-right:1px solid var(--line);background:var(--pan)}
+.it{padding:5px 10px;border-bottom:1px solid #20242e;cursor:pointer;display:flex;gap:8px;align-items:center}
+.it:hover{background:#262c3a}.it.sel{background:#3a2f22}.it .n{color:var(--dim);width:42px;text-align:right;font-size:12px}
+.it .k{flex:1;word-break:break-all}.it .c{color:var(--dim);font-size:12px}.dot{width:10px;height:10px;border-radius:50%;background:#3a4152;flex:none}
+.m1{background:var(--ok)}.m2{background:var(--meh)}.m3{background:var(--bad)}.cue{color:#9ec5ff;font-size:12px}
+#stage{flex:1;display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;overflow:auto}
+#vrow{display:flex;gap:12px;align-items:flex-start}
+#vwrap{position:relative;width:800px;height:450px;background:#000;border-radius:4px;overflow:hidden;flex:none}
+#vwrap video{position:absolute;inset:0;width:100%;height:100%}#vb{visibility:hidden}
+#black{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .12s}
+#ovl{position:absolute;left:0;right:0;bottom:40px;text-align:center;color:#ffe9b0;text-shadow:0 1px 3px #000;font-size:20px}
+#tag{position:absolute;left:8px;top:6px;background:#000a;padding:2px 8px;border-radius:4px;font-size:13px}
+#side{flex:1;min-width:220px;background:var(--pan);border-radius:5px;padding:10px;max-height:450px;overflow:auto}
+#side h4{margin:6px 0 4px;color:var(--acc);font-size:13px}#side .ln{margin:3px 0}#side .dim{color:var(--dim);font-size:12px}
+#ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#marks button{min-width:84px}#marks button.m1.on{background:#1f3a2c}#marks button.m2.on{background:#3a3220}#marks button.m3.on{background:#3a2020}
+#marks button.m1,#marks button.m2,#marks button.m3{background:var(--pan2)}
+#memo{width:100%;height:70px;font-size:15px}
+#info{color:var(--dim)}#info b{color:var(--tx)}
+#rsel select{max-width:250px}#segs{display:flex;flex-wrap:wrap;gap:3px}
+.sg{font-size:12px;padding:1px 6px;border-radius:3px;background:var(--pan2);cursor:pointer;border:1px solid transparent}.sg.now{border-color:var(--acc);background:#3a2f22}
+#rmemos .ln{padding:2px 0;border-bottom:1px solid #20242e}
+.help{color:var(--dim);font-size:12px}
+#vwrap.rec.both{width:600px;height:675px}#vwrap.rec video{object-fit:fill}
+#vwrap.rec.low video,#vwrap.rec.up video{inset:auto;left:0;top:0;height:200%}#vwrap.rec.low video{top:-100%}
+#tag .src{color:#9ec5ff}#tag .raw{color:#e0b040}.rawk{color:#e0b040;font-size:12px}
+</style></head><body>
+<div id="top">
+  <button class="tab" data-t="seam">이음새</button><button class="tab" data-t="cut">컷</button><button class="tab" data-t="route">경로</button>
+  <label style="margin-left:12px" id="sortL">정렬 <select id="sort"><option value="count">많이 보이는 것부터</option><option value="place">장소별 (시작·마트·캠핑·엔딩)</option><option value="todo">안 본 것 먼저</option></select></label>
+  <label>속도 <select id="rate"><option>1</option><option>1.5</option><option selected>2</option></select></label>
+  <span id="viewL">보기 <button data-v="both">위+아래</button><button data-v="low">아래만</button><button data-v="up">위만</button></span>
+  <button id="exp">내보내기</button><button id="imp">가져오기</button><input type="file" id="impf" accept=".json" style="display:none">
+  <span id="prog"></span>
+</div>
+<div id="main">
+  <div id="list"></div>
+  <div id="stage">
+    <div id="rsel" style="display:none;gap:6px;flex-wrap:wrap;align-items:center"></div>
+    <div id="vrow"><div id="vwrap"><video id="va" muted playsinline preload="auto"></video><video id="vb" muted playsinline preload="auto"></video><div id="black"></div><div id="ovl"></div><div id="tag"></div></div><div id="side"></div></div>
+    <div id="ctl"></div>
+    <div id="marks"><button class="m1" data-m="1">1 괜찮음</button> <button class="m2" data-m="2">2 거슬림</button> <button class="m3" data-m="3">3 심각</button> <span class="help">스페이스 다시 보기 · ←/→ 이전/다음 · 1/2/3 표시(표시하면 다음으로) · 메모 칸에 쓰는 동안은 단축키 꺼짐 (Esc로 빠져나옴)</span></div>
+    <textarea id="memo" placeholder="메모 (한국어로 자유롭게, 자동 저장)"></textarea>
+    <div id="info"></div>
+    <div id="rmemos"></div>
+  </div>
+</div>
+<script>
+const FLOW = {"tutorial": {"approach": ["O-2"]}, "sequences": {"opening": ["D-0", "O-3", "O-4", "S0-1", "S0-2", "S1-1", "S1-3"], "to_checkout": [], "to_camp": ["K3-1b", "K3-1c", "K3-2", "K3-2s", "K3-3", "K4-1", "K4-2", "C0-1", "C0-2"], "burnt": ["T-1", "T-3"]}, "mart": {"hub": "S1-3", "initial": [{"text": "일단 고기 담으러 가볼까", "approach": ["MA-1"], "return": null, "tails": ["m_color", "m_howmuch", "m_list", "m_plenty", "m_smell", "m_taste"], "routes": {"m_smell": ["M2-1m", "M2-1b", "M2-1c", "M2-2m", "K0d-1", "K1-1m"], "m_taste": ["M2-1m", "M2-1b", "M2-1c", "M2-2m", "K0d-1", "K1-1m"]}}, {"text": "아까 사려던 게 뭐였더라 (폰 메모)", "approach": ["MA-2"], "return": "MA-2r", "tails": ["m_howmuch", "m_list", "m_katalk", "m_homework", "m_notice"], "routes": {"m_howmuch": ["MA-2r", "MA-1", "M1-1", "M1-2", "K0a-1", "K1-1a"], "m_list": ["MA-2r", "MA-1", "M1-1", "M1-2", "K0a-1", "K1-1a"]}}, {"text": "저기 라면 1+1 행사하네?", "approach": ["MA-3"], "return": null, "tails": ["m_smell", "m_taste", "m_put", "m_shop"], "routes": {"m_shop": ["M3-0sp", "M3-1sp", "M3-2p", "K0g-1", "K1-1"], "m_smell": ["M2-1s", "M2-1b", "M2-1c", "M2-2s", "K0e-1", "K1-1m"], "m_taste": ["M2-1s", "M2-1b", "M2-1c", "M2-2s", "K0e-1", "K1-1m"], "m_put": ["M2-3s", "M2-4s", "K0e-1", "K1-1m"]}}, {"text": "저기는 라면 시식행사 중인가?", "approach": ["M2-1"], "return": null, "tails": ["m_smell", "m_taste", "m_yum", "m_put"]}, {"text": "(진동) 뭐지 연락왔나", "approach": ["MA-5"], "return": "MA-5r", "tails": ["m_katalk", "m_homework", "m_team", "m_notice", "m_longtime"]}, {"text": "아까 주차장에서 본 고양이 사진...", "approach": ["MA-6"], "return": "MA-6r", "tails": ["m_where", "m_longtime", "m_catdoll", "m_katalk", "m_notice"]}, {"text": "오 레고 코너다", "approach": ["M5-1"], "return": null, "tails": ["m_pricey", "m_kids", "m_catdoll", "m_s2", "m_where"], "routes": {"m_where": ["M4-0gt", "M4-1gt", "M4-1t", "M4-2t", "K0j-1", "K1-1"]}}, {"text": "지난번 캠핑 진짜 재밌었는데", "approach": ["MA-8"], "return": null, "tails": ["m_mallow", "m_where", "m_longtime", "m_plenty"], "routes": {"m_mallow": ["M4-0p", "M4-1p", "M4-2p", "K0i-1", "K1-1"], "m_where": ["M4-0gp", "M4-1gp", "M4-1p", "M4-2p", "K0i-1", "K1-1"], "m_longtime": ["M4-0p", "M4-1p", "M4-2p", "K0i-1", "K1-1"], "m_plenty": ["MA-8w", "M1-1", "M1-2", "M1-3", "M1-3b", "M1-3c", "M1-3w", "K0b-1", "K1-1k"]}}, {"text": "어? 고양이 캔맥주다!", "approach": ["M6-1"], "return": null, "tails": ["m_bag", "m_dmart", "m_cute", "m_kids"], "routes": {"m_kids": ["M6-1w", "M5-2k", "K0k-1k", "K0k-3", "K1-1"]}, "pick": "m_cute"}], "keep_numbers": ["K2a-1", "K2b-1", "K2g-1", "K2h-1", "K2i-1", "K2j-1", "K2-1", "K2f-1", "K2d-1"], "tails": {"m_color": {"text": "와 이거 때깔 좋다", "result": "M1", "clips": ["M1-1", "M1-2", "K0a-1", "K1-1a"]}, "m_howmuch": {"text": "삼겹살 몇 근, 목살 몇 근?", "result": "M1", "clips": ["M1-1", "M1-2", "K0a-1", "K1-1a"]}, "m_list": {"text": "잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..", "result": "M1", "clips": ["M1-1m", "M1-1mr", "M1-1", "M1-2", "K0a-1", "K1-1a"]}, "m_plenty": {"text": "저번에 고기 좀 부족했으니까 넉넉히 담자", "result": "M1", "clips": ["M1-1", "M1-2", "M1-3", "M1-3b", "M1-3c", "M1-3w", "K0b-1", "K1-1k"], "cart": ["K2-1k", "K2k-1"]}, "m_smell": {"text": "아 라면냄새 장난 아니다", "result": "M2", "clips": ["M2-1", "M2-1b", "M2-1c", "M2-2", "K0c-1", "K1-1m"]}, "m_taste": {"text": "이쪽으로 온 김에 라면 시식이나 하고 가자", "result": "M2", "clips": ["M2-1", "M2-1b", "M2-1c", "M2-2", "K0c-1", "K1-1m"]}, "m_yum": {"text": "맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?", "result": "M2", "clips": ["M2-1", "M2-1b", "M2-1c", "M2-2", "K0c-1", "K1-1m"]}, "m_put": {"text": "아 이거 담을까 말까", "result": "M2", "clips": ["M2-1", "M2-1b", "M2-1c", "M2-2", "K0c-1", "K1-1m"]}, "m_shop": {"text": "코팡이 더 싸네, 장바구니 담아놔야겠다", "result": "M3", "clips": ["M3-1s", "M3-2", "K0f-1", "K1-1f"]}, "m_katalk": {"text": "언제 카톡이 이렇게 쌓였지", "result": "M3", "clips": ["M3-1c", "M3-2", "K0f-1", "K1-1f"]}, "m_homework": {"text": "아 맞다 이번 주 과제…", "result": "M3", "clips": ["M3-1", "M3-2", "K0f-1", "K1-1f"]}, "m_team": {"text": "팀플 단톡 답장해야 하는데", "result": "M3", "clips": ["M3-1g", "M3-2", "K0f-1", "K1-1f"]}, "m_notice": {"text": "갑자기 웬 공지? 중간 성적은 언제 올라오지?", "result": "M3", "clips": ["M3-1n", "M3-2", "K0f-1", "K1-1f"]}, "m_mallow": {"text": "마시멜로 구워먹었던 게 좋았지", "result": "M4", "clips": ["M4-1", "M4-2", "K0h-1", "K1-1f"]}, "m_where": {"text": "아 그때 사진 찍어놓은 거 있었는데 어딨지", "result": "M4", "clips": ["M4-1g", "M4-1", "M4-2", "K0h-1", "K1-1f"]}, "m_longtime": {"text": "오? 이 사진 진짜 오랜만이다ㅋㅋㅋㅋㅋ", "result": "M4", "clips": ["M4-1", "M4-2", "K0h-1", "K1-1f"]}, "m_pricey": {"text": "어릴 때도 비쌌지만 여전히 비싸네", "result": "M5", "clips": ["M5-1", "M5-2", "K0k-1", "K0k-3", "K1-1"]}, "m_kids": {"text": "요즘은 무슨 캐릭터가 제일 인기있나?", "result": "M5", "clips": ["M5-1", "M5-2k", "K0k-1k", "K0k-3", "K1-1"]}, "m_catdoll": {"text": "오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네", "result": "M5", "clips": ["M5-1", "M5-3", "K0l-1", "K0k-3", "K1-1"]}, "m_s2": {"text": "어릴 때 갖고 놀던 블록 아직도 나오네?", "result": "M5", "clips": ["M5-1", "M5-2", "K0k-1", "K0k-3", "K1-1"]}, "m_bag": {"text": "맥주 사면 고양이 보냉백 주는 거야?", "result": "M6", "clips": ["M6-1", "M6-2", "K0m-1", "K0m-2", "K1-1n"]}, "m_dmart": {"text": "앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지", "result": "M6", "clips": ["M6-1", "M6-2", "K0m-1", "K0m-2", "K1-1n"]}, "m_cute": {"text": "아 귀엽다.. 맥주 살 겸 이걸로 하나 살까", "result": "M6", "clips": ["M6-1", "M6-2", "K0m-1", "K0m-2", "K1-1n"]}}, "results": {"M1": {"name": "고기 비교에 빠짐", "type": "빠뜨림", "meat": true, "drink": false, "extra": null, "cart": ["K2-1a", "K2a-1"]}, "M2": {"name": "시식 · 라면", "type": "더함", "meat": false, "drink": false, "extra": "라면", "cart": ["K2h-1m", "K2f-1m", "K2b-1"]}, "M3": {"name": "폰에 빠짐", "type": "빠뜨림", "meat": false, "drink": false, "extra": null, "cart": ["K2-1", "K2h-1", "K2f-1"]}, "M4": {"name": "갤러리 추억", "type": "빠뜨림", "meat": false, "drink": false, "extra": null, "cart": ["K2-1", "K2h-1", "K2f-1"]}, "M5": {"name": "장난감 코너", "type": "빠뜨림", "meat": false, "drink": false, "extra": null, "cart": ["K2-1", "K2h-1", "K2f-1"]}, "M6": {"name": "콜라보 맥주", "type": "더함", "meat": false, "drink": true, "extra": "맥주", "cart": ["K2-1n", "K2h-1n", "K2f-1n", "K2d-1"]}}}, "camp": {"hub": "C0-2", "initial": [{"text": "날씨가 좋아서 그런가 다른 가족들도 많이 왔네", "approach": ["C1c-1"], "return": "C1c-1r", "tails": ["c_warm", "c_family", "c_laugh", "c_child", "c_table"]}, {"text": "타닥타닥 불 소리 좋다", "approach": ["C1-1"], "return": null, "tails": ["c_warm", "c_wood", "c_family", "c_future", "c_child", "c_asmr"]}, {"text": "연기 엄청 나오네.. (하늘로 시선 이동)", "approach": ["C4-1"], "return": "C4-1r", "tails": ["c_grad", "c_future", "c_tomorrow", "c_star", "c_space"]}, {"text": "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?", "approach": ["CA-4"], "return": "CA-4r", "tails": ["c_grad", "c_webtoon", "c_tomorrow", "c_pop", "c_insta"]}, {"text": "노래 좀 틀까?", "approach": ["CA-5", "CA-5r"], "return": null, "tails": ["c_webtoon", "c_pop", "c_insta", "c_table", "c_speaker"]}, {"text": "테이블 세팅해놓으니까 캠핑 기분 나네", "approach": ["CA-6", "CA-6r"], "return": null, "tails": ["c_pop", "c_table", "c_angry", "c_minsu", "c_speaker"]}, {"text": "후... 하루하루 쉽지 않네", "approach": ["CA-7", "CA-7r"], "return": null, "tails": ["c_grad", "c_future", "c_tomorrow", "c_pop", "c_angry"]}], "tails": {"c_warm": {"text": "저 불에 고기 구우면 바로 익겠는데", "result": "C1", "clips": ["C1-1", "C3-1"]}, "c_wood": {"text": "장작 저거 직접 패신 건가…? 나도 도끼질 한번 해 보고 싶다", "result": "C1", "clips": ["C1b-1"]}, "c_family": {"text": "우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?", "result": "C1", "clips": ["C1c-1", "C1c-2"]}, "c_grad": {"text": "벌써 날짜가.. 이제 졸업도 얼마 안 남았구나", "result": "C2", "clips": ["C2-1"]}, "c_future": {"text": "앞으로 뭘 하며 살아야할까", "result": "C2", "clips": ["C2-1"]}, "c_laugh": {"text": "애들은 잘 정리하고 있나? 왜 이리 웃음 소리가 들리지", "result": "C2", "clips": ["C2b-1"]}, "c_child": {"text": "어릴 때 가족들이랑 캠핑 갔었던 게 생각나네", "result": "C3", "clips": ["C3-1"]}, "c_asmr": {"text": "시험기간에 모닥불 asmr 듣던 거 생각나네", "result": "C3", "clips": ["C3-1"]}, "c_webtoon": {"text": "예전에 봤던 그 웹툰 제목이 뭐였지?", "result": "C3", "clips": ["C3-1"]}, "c_tomorrow": {"text": "내일 해야 하는 게 뭐였더라..", "result": "C4", "clips": ["C4-1", "C4-2"]}, "c_star": {"text": "아 별 많다. 저 별자리 이름이 뭐지", "result": "C4", "clips": ["C4-1", "C4-2"]}, "c_space": {"text": "우주는 끝이 있을까", "result": "C4", "clips": ["C4-1", "C4-2"]}, "c_pop": {"text": "아 갑자기 팝송 듣고 싶다", "result": "C5", "clips": ["C5-1m"]}, "c_insta": {"text": "맞다, 전에 나중에 보려고 저장해 놓은 거 있었는데", "result": "C5", "clips": ["C5-1i"]}, "c_table": {"text": "캠핑테이블 괜찮다 무슨 제품이지", "result": "C5", "clips": ["C5-1s"]}, "c_angry": {"text": "아까 늦어서 애들 화 많이 났을까?", "result": "C6", "clips": ["C6a-1"]}, "c_minsu": {"text": "민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다", "result": "C6", "clips": ["C6b-1"], "burnt": ["T-1b", "T-3"]}, "c_speaker": {"text": "스피커가 어딨지?", "result": "C6", "clips": ["C6c-1"], "burnt": ["T-1c", "T-3"]}}, "results": {"C1": {"name": "다른 곳에 시선", "family": "부주의"}, "C3": {"name": "친구 말을 흘려들음", "family": "부주의"}, "C2": {"name": "걱정이 휘몰아침", "family": "과잉행동"}, "C4": {"name": "별 → 우주", "family": "과잉행동"}, "C5": {"name": "폰으로 이것저것", "family": "충동"}, "C6": {"name": "친구들 테이블로", "family": "충동"}}}, "ending_rule": {"부주의": {"빠뜨림": "E1", "더함": "E2"}, "과잉행동": {"빠뜨림": "E4", "더함": "E3"}, "충동": {"빠뜨림": "E6", "더함": "E5"}}, "endings": {"E1": {"name": "뭐였더라?", "clips": ["E1-1", "E1-2"], "drink": ["E1-1d", "E1-2d"]}, "E2": {"name": "놓치지 않을 거예요", "clips": ["E2-1", "E2-2"], "맥주": ["E2-1b", "E2-2b"]}, "E3": {"name": "다음, 다음!", "clips": ["E3-1", "E3-2"], "맥주": ["E3-1b", "E3-2b"]}, "E4": {"name": "가만히 있는데도 바빠", "clips": ["E4-0", "E4-3"], "drink": ["E4-0", "E4-3"]}, "E5": {"name": "브레이크 고장", "clips": ["E5-1", "E5-2", "E5-2c"], "맥주": ["E5-1b", "E5-2b"]}, "E6": {"name": "더 중요한 것 같았어", "clips": ["E6-1", "E6-2", "E6-3"], "drink": ["E6-1d", "E6-2d", "E6-3d"]}}, "flowing": {"M2-1c": {"at": 0.45, "sec": 2.2, "text": "맛있네"}, "M3-1s": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"}, "M3-1sp": {"at": 0.4, "sec": 2.6, "text": "코팡이 더 싸네, / 담아 놔야지"}, "M5-3": {"at": 0.5, "sec": 2.4, "text": "진짜 똑같이 / 생겼네…"}, "M5-2k": [{"at": 0.42, "sec": 2.2, "text": "종류 / 다양하네"}, {"at": 0.7, "sec": 2.2, "text": "저건 전에도 / 있던 건데"}], "M3-2": {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "M3-2p": {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "M4-2": {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "M4-2p": {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "M4-2t": {"at": 0.6, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "M1-1mr": {"at": 0.35, "sec": 2.0, "text": "일단 고기부터…"}, "O-2": [{"at": 0.2, "sec": 2.2, "text": "오늘 재밌겠다"}, {"at": 0.65, "sec": 2.0, "text": "다들 벌써 / 와 있으려나"}], "O-3": [{"at": 0.12, "sec": 3.2, "text": "맞다, 급하게 나오느라 / 오늘 약을 못 먹었네"}, {"at": 0.62, "sec": 2.2, "text": "어쩔 수 없지..."}], "E1-2": {"at": 0.55, "sec": 2.6, "text": "뭐였더라?"}, "E3-1": [{"at": 0.12, "sec": 2.0, "text": "이 라면 / 신상이래"}, {"at": 0.58, "sec": 2.0, "text": "아 맞다, / 그 영화 봤어?"}], "E3-1b": [{"at": 0.12, "sec": 2.0, "text": "이 맥주 / 콜라보래"}, {"at": 0.58, "sec": 2.0, "text": "아 맞다, / 그 영화 봤어?"}], "E3-2": [{"at": 0.1, "sec": 2.0, "text": "근데 내일 아침은 / 뭐 먹지?"}, {"at": 0.55, "sec": 2.0, "text": "아 그리고 / 저번에 말이야"}], "E3-2b": [{"at": 0.1, "sec": 2.0, "text": "근데 내일 아침은 / 뭐 먹지?"}, {"at": 0.55, "sec": 2.0, "text": "아 그리고 / 저번에 말이야"}], "K0a-1": {"at": 0.773, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0b-1": {"at": 0.5, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0c-1": {"at": 0.676, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0d-1": {"at": 0.447, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0e-1": {"at": 0.504, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0k-1": {"at": 0.565, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0k-1k": {"at": 0.37, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0l-1": {"at": 0.537, "sec": 2.4, "text": "어? 벌써 / 시간이…"}, "K0m-2": {"at": 0.01, "sec": 2.4, "text": "어? 벌써 / 시간이…"}}, "lines": {"T-3": [{"at": 0.3, "sec": 3.0, "who": "친구", "text": "버리고 다른 줄 굽자. / 키친타월 좀 갖다줘"}], "K2-1": [{"at": 0.55, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}], "K2-1n": [{"at": 0.55, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}], "K2h-1": [{"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}], "K2h-1m": [{"at": 0.05, "sec": 2.2, "who": "친구", "text": "어? 고기 어딨어?"}, {"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}], "K2h-1n": [{"at": 0.34, "sec": 2.4, "who": "친구", "text": "기다려 봐, / 내가 가져올게"}], "E1-1": [{"at": 0.35, "sec": 2.6, "who": "친구", "text": "아까 부탁한 건?"}], "E1-2": [{"at": 0.08, "sec": 3.2, "who": "친구 (아까)", "text": "＿＿＿＿ 좀 갖다줘"}], "E3-1": [{"at": 0.75, "sec": 2.2, "who": "친구", "text": "응, 응…"}], "E3-1b": [{"at": 0.75, "sec": 2.2, "who": "친구", "text": "응, 응…"}], "E3-2": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "방금 영화 얘기 아니었어?"}, {"at": 0.78, "sec": 2.4, "who": "친구", "text": "야, 숨 좀 쉬어"}], "E3-2b": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "방금 영화 얘기 아니었어?"}, {"at": 0.78, "sec": 2.4, "who": "친구", "text": "야, 숨 좀 쉬어"}], "E2-2": [{"at": 0.55, "sec": 2.4, "who": "친구", "text": "왜 이렇게 두리번거려?"}], "E2-2b": [{"at": 0.55, "sec": 2.4, "who": "친구", "text": "왜 이렇게 두리번거려?"}], "E4-3": [{"at": 0.2, "sec": 2.6, "who": "친구", "text": "왜 이렇게 바빠?"}], "E6-1": [{"at": 0.1, "sec": 2.2, "who": "친구", "text": "접시 좀 갖다줘"}], "E6-2": [{"at": 0.45, "sec": 2.4, "who": "친구", "text": "접시는?"}], "E5-2": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "야, 고기 굽다 말고 뭐 해"}], "E5-2c": [{"at": 0.2, "sec": 2.6, "who": "친구", "text": "그만해, 고기부터 굽자니까"}], "E5-2b": [{"at": 0.12, "sec": 2.2, "who": "친구", "text": "야, 고기 굽다 말고 뭐 해"}, {"at": 0.6, "sec": 2.4, "who": "친구", "text": "그만해, 고기부터 굽자니까"}], "K3-1b": [{"at": 0.35, "sec": 2.2, "who": "친구", "text": "얼른 타, 늦었어"}], "K4-1": [{"at": 0.45, "sec": 2.6, "who": "친구들", "text": "왜 이렇게 늦었어, / 배고파"}], "K4-2": [{"at": 0.3, "sec": 2.6, "who": "친구", "text": "늦었으니까 / 네가 구워"}], "K2b-1": [{"at": 0.3, "sec": 2.4, "who": "친구", "text": "라면은 또 언제 담았어?"}], "K2d-1": [{"at": 0.3, "sec": 2.6, "who": "친구", "text": "맥주? / 우리 이거 안 마시잖아"}], "K0a-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.876}], "K0b-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.666}], "K0c-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.851}], "K0d-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.613}], "K0e-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.704}], "K0g-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.713}], "K0i-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.74}], "K0j-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.432}], "K0k-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.82}], "K0k-1k": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.72}], "K0l-1": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.792}], "K0m-2": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.096}], "O-3": [{"at": 0.4, "sec": 3.2, "who": "친구", "text": "넌 고기랑 쌈이랑 음료. / 3시 반까지 계산대에서 봐!"}], "K1-1f": [{"sec": 2.6, "who": "민수", "text": "어디야? / 왜 이렇게 안 와?", "at": 0.07}]}, "cue_before": {"D-0>O-3": {"hold": 0, "blink": true}, "D-0r": {"hold": 0, "blink": true}, "K0f-1>K1-1f": {"hold": 0, "blink": true}, "K0h-1>K1-1f": {"hold": 0, "blink": true}, "M2-1s>M2-1b": {"hold": 0, "blink": true}, "T-1": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": true}, "T-1b": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": true}, "T-1c": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": true}, "T-1>T-3": {"hold": 0, "blink": true}, "T-1b>T-3": {"hold": 0, "blink": true}, "T-1c>T-3": {"hold": 0, "blink": true}, "K0k-3": {"hold": 0, "blink": true}, "K1-1m>K2h-1m": {"hold": 0, "blink": true}, "O-4>S0-1": {"hold": 0, "blink": true}, "MA-3>M6-1": {"hold": 0, "blink": true}, "M6-1>M5-1": {"hold": 0, "blink": true}, "MA-8>M4-1": {"hold": 0, "blink": true}, "K0k-3>K1-1": {"hold": 0, "blink": true}, "CA-4r>C3-1": {"hold": 0, "blink": true}, "CA-5r>C3-1": {"hold": 0, "blink": true}, "C1c-1>C3-1": {"hold": 0, "blink": true}, "CA-5r>C5-1m": {"hold": 0, "blink": true}, "CA-7r>C5-1m": {"hold": 0, "blink": true}, "CA-6r>C5-1s": {"hold": 0, "blink": true}, "CA-4>C3-1": {"hold": 0, "blink": true}, "CA-6r>C3-1": {"hold": 0, "blink": true}, "MA-2>M1-1m": {"hold": 0, "blink": true}, "E5-2>E5-2c": {"hold": 0, "blink": true}, "C1-1>C1b-1": {"hold": 0, "blink": true}, "C1-1>C2-1": {"hold": 0, "blink": true}, "C1-1>CA-4": {"hold": 0, "blink": true}, "C1-1>CA-5": {"hold": 0, "blink": true}, "C1-1>CA-6": {"hold": 0, "blink": true}, "C1-1>CA-7": {"hold": 0, "blink": true}, "C1-1>C1c-1": {"hold": 0, "blink": true}, "C1-1>C4-1": {"hold": 0, "blink": true}, "T-3>E1-1": {"hold": 0, "blink": true}, "T-3>E2-1": {"hold": 0, "blink": true}, "T-3>E2-1b": {"hold": 0, "blink": true}, "T-3>E3-1": {"hold": 0, "blink": true}, "T-3>E3-1b": {"hold": 0, "blink": true}, "T-3>E4-0": {"hold": 0, "blink": true}, "T-3>E5-1": {"hold": 0, "blink": true}, "T-3>E5-1b": {"hold": 0, "blink": true}, "T-3>E6-1": {"hold": 0, "blink": true}}, "hub_start": ["S1-3", "M2-1", "M5-1", "M6-1", "MA-1", "MA-2", "MA-3", "MA-5", "MA-6", "MA-8", "K0f-1", "C1-1", "C2-1", "C4-1", "C5-1", "C1b-1", "C1c-1", "C6a-1", "C6b-1", "C6c-1", "C2b-1", "CA-4", "CA-5", "CA-6", "CA-7"], "diary": {"first": "친구들이랑 캠핑을 다녀왔다.", "mart": {"M1": "마트에서 고기만 한참 고르다가 음료를 빼먹었다.", "M2": "마트에서 라면에 정신이 팔려 고기는 잊고 라면만 샀다.", "M3": "마트에서 폰만 보다가 고기를 빼먹었다.", "M4": "마트에서 갤러리를 보다가 고기를 빼먹었다.", "M5": "마트에서 장난감 구경을 하다가 고기를 빼먹었다.", "M6": "마트에서 고기는 잊고 계획에 없던 맥주를 샀다."}, "burnt": "고기는 내가 굽다가 다 태웠다.", "ending": {"E1": "친구가 부탁한 게 있었는데, 뭐였는지 끝내 기억나지 않았다.", "E2": "작은 소리가 날 때마다 자꾸 두리번거렸다.", "E3": "고기를 굽는 내내 쉬지 않고 떠들었다.", "E4": "다들 편하게 앉아 쉬는데, 나만 이상하게 가만히 있지를 못했다.", "E5": "고기를 굽다 말고, 그만하라는데도 라면부터 끓였다.", "E6": "접시를 갖다 달라는데 딴 것부터 했다."}, "ending_alt": {"E5": {"맥주": "고기를 굽다 말고, 그만하라는데도 맥주부터 땄다."}}, "last": "시간도 제대로 못 지키고... 고기도 태우고... 애들한테 너무 미안했다.", "question": "타인의 행동은 보지만, 그 속의 과정을 생각해 본 적이 있나요?", "clip": "D-0r"}}, DUR = {"C0-1": 11.08, "C0-2": 3.0, "C1-1": 3.0, "C1b-1": 3.0, "C1c-1": 3.0, "C1c-1r": 3.0, "C1c-2": 4.04, "C2-1": 3.0, "C2b-1": 3.0, "C3-1": 3.0, "C4-1": 3.0, "C4-1r": 3.0, "C4-2": 4.0, "C5-1i": 3.0, "C5-1m": 3.0, "C5-1s": 3.0, "C6a-1": 3.0, "C6b-1": 6.0, "C6c-1": 6.5, "CA-4": 4.04, "CA-4r": 3.5, "CA-5": 4.0, "CA-5r": 3.0, "CA-6": 4.0, "CA-6r": 3.0, "CA-7": 4.0, "CA-7r": 3.0, "D-0": 10.04, "D-0r": 4.04, "E1-1": 3.0, "E1-1d": 3.0, "E1-2": 2.5, "E1-2d": 2.5, "E2-1": 3.0, "E2-1b": 3.0, "E2-2": 3.0, "E2-2b": 3.0, "E3-1": 3.0, "E3-1b": 3.0, "E3-2": 3.5, "E3-2b": 3.5, "E4-0": 4.0, "E4-1": 2.5, "E4-1d": 2.5, "E4-2": 2.5, "E4-2d": 2.5, "E4-3": 4.0, "E5-1": 3.0, "E5-1b": 3.0, "E5-2": 3.5, "E5-2b": 3.0, "E5-2c": 3.0, "E6-1": 3.0, "E6-1d": 3.0, "E6-2": 3.0, "E6-2d": 3.0, "E6-3": 3.0, "E6-3d": 3.0, "K0a-1": 23.5, "K0b-1": 14.5, "K0c-1": 8.0, "K0d-1": 14.5, "K0e-1": 12.0, "K0f-1": 8.0, "K0g-1": 11.0, "K0h-1": 7.0, "K0i-1": 10.0, "K0j-1": 19.5, "K0k-1": 5.5, "K0k-1k": 4.0, "K0k-2": 8.5, "K0k-3": 9.5, "K0l-1": 5.5, "K0l-2": 7.5, "K0m-1": 7.5, "K0m-2": 18.0, "K1-1": 10.54, "K1-1a": 10.5, "K1-1f": 14.33, "K1-1k": 10.5, "K1-1m": 10.5, "K1-1n": 10.5, "K2-1": 3.0, "K2-1a": 3.0, "K2-1k": 3.0, "K2-1m": 3.0, "K2-1n": 3.0, "K2a-1": 2.5, "K2b-1": 2.5, "K2d-1": 2.5, "K2e-1": 2.5, "K2f-1": 5.0, "K2f-1m": 5.0, "K2f-1n": 5.0, "K2h-1": 13.5, "K2h-1m": 13.5, "K2h-1n": 13.5, "K2k-1": 2.5, "K3-1": 4.0, "K3-1a": 4.0, "K3-1b": 5.5, "K3-1c": 13.5, "K3-1k": 4.0, "K3-2": 3.0, "K3-2s": 10.0, "K3-3": 17.04, "K4-1": 4.79, "K4-2": 7.5, "M1-1": 7.5, "M1-1m": 3.5, "M1-1mr": 3.5, "M1-2": 3.5, "M1-3": 4.0, "M1-3b": 9.5, "M1-3c": 4.0, "M1-3w": 5.0, "M2-1": 8.0, "M2-1b": 4.5, "M2-1c": 4.5, "M2-1m": 8.5, "M2-1s": 6.5, "M2-2": 17.0, "M2-2m": 16.0, "M2-2s": 19.0, "M2-3s": 9.5, "M2-4s": 6.5, "M3-0sp": 3.5, "M3-1": 3.0, "M3-1c": 3.0, "M3-1g": 3.0, "M3-1n": 3.0, "M3-1s": 3.0, "M3-1sp": 2.5, "M3-2": 3.0, "M3-2p": 3.5, "M4-0gp": 3.5, "M4-0gt": 3.5, "M4-0p": 3.5, "M4-1": 3.0, "M4-1g": 3.0, "M4-1gp": 2.5, "M4-1gt": 3.0, "M4-1p": 2.5, "M4-1t": 3.0, "M4-2": 3.0, "M4-2p": 3.5, "M4-2t": 3.5, "M5-1": 14.0, "M5-2": 5.54, "M5-2k": 9.0, "M5-3": 9.0, "M6-1": 12.5, "M6-1w": 10.0, "M6-2": 12.0, "MA-1": 8.0, "MA-2": 4.0, "MA-2r": 4.0, "MA-3": 5.5, "MA-5": 4.0, "MA-5r": 3.5, "MA-6": 4.0, "MA-6r": 4.0, "MA-8": 4.0, "MA-8w": 10.0, "O-2": 6.0, "O-3": 8.0, "O-4": 4.0, "S0-1": 4.04, "S0-2": 3.5, "S1-1": 8.5, "S1-3": 3.0, "T-1": 3.5, "T-1b": 5.5, "T-1c": 5.0, "T-2": 2.5, "T-3": 7.0}, VBASE = '../../Video/play/', REC = {"cut": {}, "seam": {}}, RBASE = 'rec/';
+// 12/15: Unity가 실제로 그린 화면(위+아래) 녹화 클립. 없으면 원본 영상 (아래 화면만, "원본")
+let VIEW = localStorage.getItem('adhd_review_v1_view') || 'both';
+function recMode(on){ $('vwrap').className = on ? 'rec ' + VIEW : ''; document.querySelectorAll('#viewL button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW)); }
+const srcTag = (on, extra) => on ? ` <span class="src">· Unity 녹화${extra || ''}</span>` : ' <span class="raw">· 원본 (아래 화면만, Unity 글·효과 없음)</span>';
+const LS = 'adhd_review_v1', WAIT = 3, DIARY_HOLD = 14, BLINK = 0.35, DEF_DUR = 4, EDGE = 1.5;
+const $ = id => document.getElementById(id), enc = p => p.split('/').map(encodeURIComponent).join('/');
+const vurl = c => VBASE + enc(c) + '.mp4';
+const PLACE = { tutorial: '시작', opening: '시작', mart: '마트', checkout: '마트', cart: '마트', to_camp: '캠핑', camp: '캠핑', burnt: '캠핑', ending: '엔딩', diary: '엔딩' };
+const PORDER = { '시작': 0, '마트': 1, '캠핑': 2, '엔딩': 3 };
+const SECN = { tutorial: '튜토리얼', opening: '오프닝', mart: '마트', checkout: '계산대로', cart: '카트', to_camp: '캠핑으로', camp: '캠핑', burnt: '탄 고기', ending: '엔딩', diary: '일기' };
+
+// ---------- 경로 규칙 (sound_timeline_template.html의 buildRoute 복사 + 구간 이름) ----------
+function withRet(clips, rt){ return (rt && clips.length && FLOW.hub_start.includes(clips[0])) ? [rt].concat(clips) : clips; }
+function tailClips(X, k, T){ return (X.routes && X.routes[k]) ? X.routes[k].slice() : withRet(T.clips.filter(c => !X.approach.includes(c)), X['return']); }
+function buildRoute(mi, mk, ci, ck){
+  const L = []; const push = (cs, sec) => cs.forEach(c => L.push({ cut: c, ext: [], sec })); const ext = (len, label) => { if (L.length) L[L.length - 1].ext.push({ len, label }); };
+  push((FLOW.tutorial && FLOW.tutorial.approach) || [], 'tutorial'); push(FLOW.sequences.opening, 'opening');
+  const MX = FLOW.mart.initial[mi], MT = FLOW.mart.tails[mk], MR = FLOW.mart.results[MT.result];
+  ext(WAIT, '마트 생각 고르기'); push(MX.approach, 'mart'); ext(WAIT, '꼬리 생각 고르기');
+  push(tailClips(MX, mk, MT), 'mart'); push(FLOW.sequences.to_checkout || [], 'checkout'); push(MT.cart || MR.cart || [], 'cart'); push(FLOW.sequences.to_camp || [], 'to_camp');
+  const CX = FLOW.camp.initial[ci], CT = FLOW.camp.tails[ck], CR = FLOW.camp.results[CT.result];
+  ext(WAIT, '캠핑 생각 고르기'); push(CX.approach, 'camp'); ext(WAIT, '꼬리 생각 고르기');
+  push(tailClips(CX, ck, CT), 'camp'); push(CT.burnt || FLOW.sequences.burnt, 'burnt');
+  const eid = FLOW.ending_rule[CR.family][MR.type], E = FLOW.endings[eid];
+  let ec = E.clips; if (MR.extra === '맥주' && E['맥주']) ec = E['맥주']; else if (MR.type === '빠뜨림' && MR.drink && E.drink) ec = E.drink;
+  push(ec, 'ending'); push([FLOW.diary.clip], 'diary'); ext(DIARY_HOLD, '일기 글씨 · 질문');
+  for (let i = 1; i < L.length; i++) {
+    const cue = cueOf(L[i - 1].cut, L[i].cut);
+    if (cue) L[i - 1].ext.push({ len: (cue.hold || 0) + (cue.blink ? BLINK : 0), label: cue.text ? cue.who + ': ' + cue.text.replace(' / ', ' ') : '눈 깜빡임', cue });
+  }
+  let t = 0;
+  L.forEach((s, i) => { s.i = i; s.vdur = DUR[s.cut] || DEF_DUR; s.miss = !(s.cut in DUR); s.start = t; s.dur = s.vdur + s.ext.reduce((a, e) => a + e.len, 0); t += s.dur; });
+  return { segs: L, total: t, ending: eid + ' ' + E.name, mart: MT.result, camp: CT.result };
+}
+function cueOf(a, b){ const cb = FLOW.cue_before || {}; return cb[a + '>' + b] || cb[b] || null; }
+
+// ---------- 모든 경로 펼치기 ----------
+const ROUTES = [];
+FLOW.mart.initial.forEach((MX, mi) => MX.tails.forEach(mk => FLOW.camp.initial.forEach((CX, ci) => CX.tails.forEach(ck => ROUTES.push({ mi, mk, ci, ck })))));
+const SEAMS = {}, CUTS = {};
+ROUTES.forEach((R, ri) => {
+  const r = buildRoute(R.mi, R.mk, R.ci, R.ck); R.ending = r.ending;
+  const seenC = new Set(), seenS = new Set();
+  r.segs.forEach((s, i) => {
+    const C = CUTS[s.cut] || (CUTS[s.cut] = { key: s.cut, n: 0, secs: new Set(), place: PLACE[s.sec], miss: s.miss, first: ri });
+    if (!seenC.has(s.cut)) { seenC.add(s.cut); C.n++; } C.secs.add(s.sec);
+    if (i) { const a = r.segs[i - 1].cut, k = a + '>' + s.cut;
+      const S = SEAMS[k] || (SEAMS[k] = { key: k, a, b: s.cut, n: 0, cue: cueOf(a, s.cut), place: PLACE[s.sec], first: ri });
+      if (!seenS.has(k)) { seenS.add(k); S.n++; } }
+  });
+});
+const SEAML = Object.values(SEAMS), CUTL = Object.values(CUTS);
+const TOT = { seam: SEAML.reduce((a, s) => a + s.n, 0), cut: CUTL.reduce((a, s) => a + s.n, 0) };
+const routeName = R => `${FLOW.mart.initial[R.mi].text} → ${FLOW.mart.tails[R.mk].text} / ${FLOW.camp.initial[R.ci].text} → ${FLOW.camp.tails[R.ck].text}`;
+
+// ---------- 저장 ----------
+let ST = load();
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS)); if (s && s.items) { s.notes = s.notes || []; return s; } } catch (e) {} return { items: {}, notes: [] }; }
+function save(){ localStorage.setItem(LS, JSON.stringify(ST)); progress(); }
+const itemKey = (type, key) => type + ':' + key;
+function rec(type, key){ return ST.items[itemKey(type, key)] || null; }
+function setRec(type, key, patch){ const k = itemKey(type, key); const o = ST.items[k] || { type, key }; Object.assign(o, patch, { ts: new Date().toISOString() }); ST.items[k] = o; save(); }
+
+// ---------- 화면 ----------
+let TAB = localStorage.getItem(LS + '_tab') || 'seam', cur = 0, view = [], token = 0;
+const va = $('va'), vb = $('vb'), black = $('black'), ovl = $('ovl'), tag = $('tag');
+const rate = () => +$('rate').value;
+function sorted(){
+  const L = (TAB === 'seam' ? SEAML : CUTL).slice(), mode = $('sort').value;
+  L.sort((x, y) => y.n - x.n || x.key.localeCompare(y.key));
+  if (mode === 'place') L.sort((x, y) => (PORDER[x.place] - PORDER[y.place]) || (x.first - y.first));
+  if (mode === 'todo') L.sort((x, y) => (!!rec(TAB, x.key)?.mark) - (!!rec(TAB, y.key)?.mark));
+  return L;
+}
+function progress(){
+  if (TAB === 'route') { $('prog').innerHTML = `경로 ${ROUTES.length}개 · 경로 메모 <b>${ST.notes.length}</b>`; return; }
+  const L = TAB === 'seam' ? SEAML : CUTL; let done = 0, w = 0;
+  L.forEach(x => { if (rec(TAB, x.key)?.mark) { done++; w += x.n; } });
+  $('prog').innerHTML = `본 것 <b>${done}</b> / ${L.length} · 관람 기준 <b>${(100 * w / TOT[TAB]).toFixed(1)}%</b> 확인 (경로 ${ROUTES.length}개 기준)`;
+}
+function listHTML(){
+  let acc = 0;
+  $('list').innerHTML = view.map((x, i) => { acc += x.n; const r = rec(TAB, x.key) || {};
+    const lab = (TAB === 'seam' ? `${x.a} → ${x.b}` : x.key + (x.miss ? ' ⚠영상 없음' : '')) + ((TAB === 'seam' ? REC.seam[x.key] : REC.cut[x.key]) ? '' : ' <span class="rawk">원본</span>');
+    const cue = TAB === 'seam' && x.cue ? `<span class="cue">${x.cue.hold ? '멈춤+' : ''}깜빡</span>` : '';
+    return `<div class="it${i === cur ? ' sel' : ''}" data-i="${i}"><span class="dot ${r.mark ? 'm' + r.mark : ''}"></span><span class="k">${lab} ${cue}${r.memo ? ' ✎' : ''}</span><span class="c">${x.place} · ${x.n}경로 · ${(100 * acc / TOT[TAB]).toFixed(0)}%</span></div>`; }).join('');
+}
+$('list').onclick = e => { const it = e.target.closest('.it'); if (it) go(+it.dataset.i); };
+function go(i){
+  cur = Math.max(0, Math.min(view.length - 1, i));
+  document.querySelectorAll('.it').forEach(el => el.classList.toggle('sel', +el.dataset.i === cur));
+  const el = document.querySelector(`.it[data-i="${cur}"]`); if (el) el.scrollIntoView({ block: 'nearest' });
+  show();
+}
+function textsFor(c){
+  let h = '';
+  const F = (FLOW.flowing || {})[c]; if (F) h += '<h4>흐르는 생각</h4>' + [].concat(F).map(f => `<div class="ln">💭 ${f.text} <span class="dim">(${Math.round(f.at * 100)}% 지점)</span></div>`).join('');
+  const L = (FLOW.lines || {})[c]; if (L) h += '<h4>대사</h4>' + L.map(l => `<div class="ln"><b>${l.who}</b>: ${l.text} <span class="dim">(${Math.round(l.at * 100)}%)</span></div>`).join('');
+  return h;
+}
+function show(){
+  token++; black.style.opacity = 0; ovl.textContent = '';
+  const x = view[cur]; if (!x) return;
+  const r = rec(TAB, x.key) || {};
+  document.querySelectorAll('#marks button').forEach(b => b.classList.toggle('on', +b.dataset.m === r.mark));
+  $('memo').value = r.memo || '';
+  if (TAB === 'seam') {
+    const cue = x.cue;
+    $('info').innerHTML = `<b>${x.a}</b> 끝 ${EDGE}초 → <b>${x.b}</b> 처음 ${EDGE}초 · ${x.place} · 경로 ${x.n}개 (${(100 * x.n / ROUTES.length).toFixed(1)}%)${cue ? ` · 컷 사이: ${cue.hold ? cue.hold + '초 멈춤' + (cue.text ? ' (' + cue.who + ': ' + cue.text + ')' : '') + ' + ' : ''}${cue.blink ? '눈 깜빡임' : ''}` : ''} · 예: ${routeName(ROUTES[x.first])}`;
+    $('side').innerHTML = `<div class="dim">앞 컷 ${x.a}</div>${textsFor(x.a) || '<div class="dim">(글 없음)</div>'}<hr style="border-color:#2f3646"><div class="dim">뒤 컷 ${x.b}</div>${textsFor(x.b) || '<div class="dim">(글 없음)</div>'}`;
+    $('ctl').innerHTML = `<button id="rp">↻ 다시 (스페이스)</button><span class="help">이음새는 늘 1배속으로 재생돼요</span>`;
+    $('rp').onclick = show; const RS = REC.seam[x.key]; recMode(!!RS); if (RS) playRecSeam(x, RS); else playSeam(x);
+  } else if (TAB === 'cut') {
+    $('info').innerHTML = `<b>${x.key}</b> · ${(DUR[x.key] || 0).toFixed(1)}초 · ${x.place} · 구간: ${[...x.secs].map(s => SECN[s]).join(', ')} · 경로 ${x.n}개 (${(100 * x.n / ROUTES.length).toFixed(1)}%) · 예: ${routeName(ROUTES[x.first])}`;
+    $('side').innerHTML = textsFor(x.key) || '<div class="dim">(이 컷에 흐르는 생각 · 대사 없음)</div>';
+    $('ctl').innerHTML = `<button id="rp">↻ 처음부터 (스페이스)</button><span class="help">영상 아래 막대로 앞뒤로 끌어 볼 수 있어요. 메모에 지금 초가 같이 저장돼요.</span>`;
+    $('rp').onclick = show; vb.style.visibility = 'hidden'; va.style.visibility = 'visible'; va.controls = true;
+    const RC = REC.cut[x.key]; recMode(!!RC); tag.innerHTML = x.key + srcTag(RC, RC && RC.prev ? ` (앞 컷 ${RC.prev}에서 이어서)` : ''); va.src = RC ? RBASE + RC.file : vurl(x.key); va.dataset.cut = x.key; va.playbackRate = rate(); va.play().catch(() => {});
+  }
+}
+function waitMeta(v){ return new Promise(ok => { if (v.readyState >= 1) ok(); else { v.onloadedmetadata = () => ok(); v.onerror = () => ok(); } }); }
+function seek(v, t){ return new Promise(ok => { v.onseeked = () => ok(); v.currentTime = t; setTimeout(ok, 800); }); }
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+async function playRecSeam(x, RS){
+  const my = token; va.controls = true; vb.pause(); vb.style.visibility = 'hidden'; va.style.visibility = 'visible';
+  va.src = RBASE + RS.file; va.dataset.cut = ''; va.playbackRate = 1; tag.innerHTML = x.a + srcTag(true);
+  await waitMeta(va); if (my !== token) return; va.play().catch(() => {});
+  const f = () => { if (my !== token) { va.removeEventListener('timeupdate', f); return; } tag.innerHTML = (va.currentTime >= RS.b_at ? x.b : x.a) + srcTag(true); };
+  va.addEventListener('timeupdate', f);
+}
+async function playSeam(x){
+  const my = token; va.controls = false; va.pause(); vb.pause();
+  va.style.visibility = 'visible'; vb.style.visibility = 'hidden';
+  va.src = vurl(x.a); va.dataset.cut = ''; vb.src = vurl(x.b); tag.innerHTML = x.a + srcTag(false);
+  await Promise.all([waitMeta(va), waitMeta(vb)]); if (my !== token) return;
+  const da = va.duration || DUR[x.a] || 0;
+  await Promise.all([seek(va, Math.max(0, da - EDGE)), seek(vb, 0)]); if (my !== token) return;
+  va.playbackRate = 1; vb.playbackRate = 1;
+  await va.play().catch(() => {});
+  await new Promise(ok => { const f = () => { if (my !== token || va.ended || va.currentTime >= da - 0.04) { va.removeEventListener('timeupdate', f); clearInterval(iv); ok(); } }; va.addEventListener('timeupdate', f); const iv = setInterval(f, 30); va.onended = f; });
+  if (my !== token) return; va.pause();
+  const cue = x.cue;
+  if (cue && cue.hold) { ovl.textContent = cue.text ? cue.who + ': ' + cue.text : '(멈춤)'; await sleep(cue.hold * 1000); ovl.textContent = ''; if (my !== token) return; }
+  if (cue && cue.blink) { black.style.opacity = 1; await sleep(BLINK * 1000 / 2); }
+  if (my !== token) return;
+  va.style.visibility = 'hidden'; vb.style.visibility = 'visible'; tag.innerHTML = x.b + srcTag(false);
+  vb.play().catch(() => {});
+  if (cue && cue.blink) { await sleep(BLINK * 1000 / 2); black.style.opacity = 0; }
+  await sleep(EDGE * 1000 - (cue && cue.blink ? BLINK * 500 : 0)); if (my === token) vb.pause();
+}
+
+// ---------- 경로 탭 ----------
+let RT = { segs: [], i: 0 }, rplaying = false;
+function routeUI(){
+  const s = JSON.parse(localStorage.getItem(LS + '_route') || '[0,null,0,null]');
+  $('rsel').style.display = 'flex';
+  $('rsel').innerHTML = `마트 <select id="mi"></select><select id="mk"></select> 캠핑 <select id="ci"></select><select id="ck"></select> <span id="rend" style="color:var(--acc)"></span><div id="segs" style="width:100%"></div>`;
+  const fill = (id, items, v) => { const el = $(id); el.innerHTML = items.map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); if (v != null && items.some(x => String(x[0]) === String(v))) el.value = v; };
+  const refresh = () => {
+    fill('mk', FLOW.mart.initial[+$('mi').value].tails.map(k => [k, FLOW.mart.tails[k].text]), $('mk').value || s[1]);
+    fill('ck', FLOW.camp.initial[+$('ci').value].tails.map(k => [k, FLOW.camp.tails[k].text]), $('ck').value || s[3]);
+  };
+  fill('mi', FLOW.mart.initial.map((x, i) => [i, x.text]), s[0]); fill('ci', FLOW.camp.initial.map((x, i) => [i, x.text]), s[2]); refresh();
+  const rebuild = () => { refresh(); localStorage.setItem(LS + '_route', JSON.stringify([$('mi').value, $('mk').value, $('ci').value, $('ck').value]));
+    const r = buildRoute(+$('mi').value, $('mk').value, +$('ci').value, $('ck').value); RT = { segs: r.segs, i: 0, r };
+    $('rend').textContent = `마트 ${r.mart} · 캠핑 ${r.camp} → 엔딩 ${r.ending} · ${r.segs.length}컷 · ${Math.round(r.total)}초`;
+    $('segs').innerHTML = r.segs.map((g, i) => `<span class="sg" data-i="${i}" title="${SECN[g.sec]}">${g.cut}</span>`).join('');
+    token++; rplaying = false; playSeg(0, false); };
+  ['mi', 'mk', 'ci'].forEach(id => $(id).onchange = () => { if (id !== 'mk') { if (id === 'mi') $('mk').value = ''; if (id === 'ci') $('ck').value = ''; } rebuild(); });
+  $('ck').onchange = rebuild;
+  $('segs').onclick = e => { const g = e.target.closest('.sg'); if (g) playSeg(+g.dataset.i, true); };
+  $('ctl').innerHTML = `<button id="rplay">▶ 재생 (스페이스)</button><button id="rprev">◀ 앞 컷 (←)</button><button id="rnext">다음 컷 ▶ (→)</button><button id="rmemo">✎ 지금 자리에 메모 (M)</button><span class="help">메모 칸에 쓰고 ✎를 누르면 지금 컷 + 초가 같이 저장돼요.</span>`;
+  $('rplay').onclick = rtoggle; $('rprev').onclick = () => playSeg(RT.i - 1, true); $('rnext').onclick = () => playSeg(RT.i + 1, true); $('rmemo').onclick = addNote;
+  $('marks').style.display = 'none'; $('side').innerHTML = ''; rebuild();
+}
+function rtoggle(){ if (rplaying) { rplaying = false; token++; va.pause(); $('rplay').textContent = '▶ 재생 (스페이스)'; } else { rplaying = true; $('rplay').textContent = '⏸ 멈춤 (스페이스)'; playSeg(RT.i, true, va.currentTime); } }
+async function playSeg(i, run, from){
+  if (i < 0 || i >= RT.segs.length) { rplaying = false; if ($('rplay')) $('rplay').textContent = '▶ 재생 (스페이스)'; return; }
+  const my = ++token, g = RT.segs[i]; RT.i = i; if (run) { rplaying = true; $('rplay').textContent = '⏸ 멈춤 (스페이스)'; }
+  document.querySelectorAll('.sg').forEach(el => el.classList.toggle('now', +el.dataset.i === i));
+  va.controls = true; vb.style.visibility = 'hidden'; va.style.visibility = 'visible'; black.style.opacity = 0; ovl.textContent = ''; recMode(false);
+  tag.textContent = `${i + 1}/${RT.segs.length} ${g.cut} · ${SECN[g.sec]}`; $('side').innerHTML = textsFor(g.cut) || '<div class="dim">(글 없음)</div>';
+  $('info').innerHTML = `지금: <b>${g.cut}</b> (${SECN[g.sec]}) · 경로 시각 ${Math.round(g.start)}초`;
+  if (from == null || va.dataset.cut !== g.cut) { va.src = vurl(g.cut); va.dataset.cut = g.cut; from = null; await waitMeta(va); if (my !== token) return; }
+  if (from != null && from < va.duration - 0.05) await seek(va, from); else if (from == null) await seek(va, 0);
+  if (!rplaying || my !== token) return;
+  va.playbackRate = rate(); await va.play().catch(() => {});
+  await new Promise(ok => { va.onended = ok; }); if (my !== token) return;
+  for (const e of g.ext) {
+    if (e.cue && e.cue.hold) { ovl.textContent = e.cue.text ? e.cue.who + ': ' + e.cue.text : ''; await sleep(e.cue.hold * 1000 / rate()); }
+    else if (!e.cue) { ovl.textContent = '(' + e.label + ' — ' + e.len + '초, 빨리 넘김)'; await sleep(Math.min(e.len, 1.2) * 1000); }
+    if (e.cue && e.cue.blink) { black.style.opacity = 1; await sleep(BLINK * 1000); black.style.opacity = 0; }
+    ovl.textContent = ''; if (my !== token) return;
+  }
+  playSeg(i + 1, true);
+}
+function addNote(){
+  const g = RT.segs[RT.i]; if (!g) return; const m = $('memo').value.trim(); if (!m) { $('memo').focus(); return; }
+  ST.notes.push({ type: 'route', route: [$('mi').value, $('mk').value, $('ci').value, $('ck').value], routeName: routeName({ mi: +$('mi').value, mk: $('mk').value, ci: +$('ci').value, ck: $('ck').value }), cut: g.cut, seconds: +va.currentTime.toFixed(2), memo: m, ts: new Date().toISOString() });
+  $('memo').value = ''; save(); notesUI();
+}
+function notesUI(){ $('rmemos').innerHTML = TAB === 'route' ? '<h4 style="color:var(--acc);margin:6px 0">경로 메모</h4>' + ST.notes.map((n, i) => `<div class="ln">${n.cut} ${n.seconds}초 — ${n.memo} <span class="help">${n.routeName}</span> <button data-del="${i}">지우기</button></div>`).join('') : ''; }
+$('rmemos').onclick = e => { const b = e.target.closest('[data-del]'); if (b && confirm('이 메모를 지울까요?')) { ST.notes.splice(+b.dataset.del, 1); save(); notesUI(); } };
+
+// ---------- 탭 전환 · 입력 ----------
+function setTab(t){
+  TAB = t; localStorage.setItem(LS + '_tab', t); token++; va.pause(); vb.pause();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('sortL').style.display = t === 'route' ? 'none' : ''; $('rsel').style.display = 'none'; $('marks').style.display = t === 'route' ? 'none' : '';
+  $('list').style.display = t === 'route' ? 'none' : ''; $('memo').placeholder = t === 'route' ? '메모를 쓰고 ✎ 버튼(또는 Ctrl+Enter) — 지금 컷 + 초가 같이 저장돼요' : '메모 (한국어로 자유롭게, 자동 저장)';
+  $('memo').value = ''; notesUI(); progress();
+  if (t === 'route') { routeUI(); return; }
+  view = sorted(); cur = 0; listHTML(); go(0);
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.t));
+document.querySelectorAll('#viewL button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; localStorage.setItem('adhd_review_v1_view', VIEW); if ($('vwrap').className) recMode(true); else recMode(false); });
+$('sort').onchange = () => { const k = view[cur]?.key; view = sorted(); cur = Math.max(0, view.findIndex(x => x.key === k)); listHTML(); go(cur); };
+$('rate').onchange = () => { va.playbackRate = rate(); };
+function mark(m){
+  const x = view[cur]; if (!x) return;
+  setRec(TAB, x.key, Object.assign({ mark: m, memo: $('memo').value }, TAB === 'cut' ? { seconds: +va.currentTime.toFixed(2) } : {}));
+  listHTML(); go(cur + 1);
+}
+document.querySelectorAll('#marks button').forEach(b => b.onclick = () => mark(+b.dataset.m));
+$('memo').oninput = () => { if (TAB === 'route') return; const x = view[cur]; if (x) { setRec(TAB, x.key, Object.assign({ memo: $('memo').value }, TAB === 'cut' ? { seconds: +va.currentTime.toFixed(2) } : {})); const el = document.querySelector(`.it[data-i="${cur}"] .k`); if (el && !el.textContent.includes('✎')) el.textContent += ' ✎'; } };
+$('memo').onkeydown = e => { if (e.key === 'Escape') $('memo').blur(); if (TAB === 'route' && e.key === 'Enter' && e.ctrlKey) addNote(); };
+document.addEventListener('keydown', e => {
+  const tg = e.target.tagName; if (tg === 'TEXTAREA' || tg === 'INPUT' || tg === 'SELECT' || e.isComposing) return;
+  if (TAB === 'route') {
+    if (e.code === 'Space') { e.preventDefault(); rtoggle(); } else if (e.key === 'ArrowLeft') playSeg(RT.i - 1, true); else if (e.key === 'ArrowRight') playSeg(RT.i + 1, true);
+    else if (e.key === 'm' || e.key === 'M' || e.key === 'ㅡ') { e.preventDefault(); va.pause(); token++; rplaying = false; $('rplay').textContent = '▶ 재생 (스페이스)'; $('memo').focus(); }
+    return;
+  }
+  if (e.code === 'Space') { e.preventDefault(); show(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  else if ('123'.includes(e.key) && e.key) mark(+e.key);
+});
+
+// ---------- 내보내기 · 가져오기 ----------
+function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+const MN = { 1: '괜찮음', 2: '거슬림', 3: '심각' };
+$('exp').onclick = () => {
+  const items = Object.values(ST.items).filter(x => x.mark || x.memo).map(x => Object.assign({}, x, x.type === 'seam' ? { pair: x.key, routes: (SEAMS[x.key] || {}).n } : { cut: x.key, routes: (CUTS[x.key] || {}).n }, { markName: MN[x.mark] || '' }));
+  const out = { version: 1, exported: new Date().toISOString(), totals: { routes: ROUTES.length, seams: SEAML.length, cuts: CUTL.length }, items, routeNotes: ST.notes };
+  dl('review_memos.json', JSON.stringify(out, null, 1), 'application/json');
+  let md = `# 빠른 검토 메모 (${new Date().toLocaleString()})\n\n경로 ${ROUTES.length} · 이음새 ${SEAML.length} · 컷 ${CUTL.length}\n`;
+  const sec = (title, type) => { const L = items.filter(x => x.type === type).sort((a, b) => (b.mark || 0) - (a.mark || 0) || b.routes - a.routes);
+    md += `\n## ${title} (${L.length})\n\n`; L.forEach(x => md += `- [${x.markName || '표시 없음'}] **${type === 'seam' ? x.key.replace('>', ' → ') : x.key}** (경로 ${x.routes})${x.seconds != null ? ' ' + x.seconds + '초' : ''}${x.memo ? ' — ' + x.memo.replace(/\n/g, ' ') : ''}\n`); };
+  sec('이음새', 'seam'); sec('컷', 'cut');
+  md += `\n## 경로 메모 (${ST.notes.length})\n\n`; ST.notes.forEach(n => md += `- **${n.cut}** ${n.seconds}초 — ${n.memo.replace(/\n/g, ' ')} (${n.routeName})\n`);
+  setTimeout(() => dl('review_memos.md', md, 'text/markdown'), 300);
+};
+$('imp').onclick = () => $('impf').click();
+$('impf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text());
+  (d.items || []).forEach(x => { ST.items[itemKey(x.type, x.key)] = { type: x.type, key: x.key, mark: x.mark, memo: x.memo, seconds: x.seconds, ts: x.ts }; });
+  const have = new Set(ST.notes.map(n => n.ts + n.memo)); (d.routeNotes || []).forEach(n => { if (!have.has(n.ts + n.memo)) ST.notes.push(n); });
+  save(); setTab(TAB); alert('가져왔어요: ' + (d.items || []).length + '개 + 경로 메모 ' + (d.routeNotes || []).length); } catch (err) { alert('못 읽었어요: ' + err.message); } e.target.value = ''; };
+
+window.REVIEW = { ROUTES, SEAML, CUTL, TOT };
+setTab(TAB);
+</script></body></html>

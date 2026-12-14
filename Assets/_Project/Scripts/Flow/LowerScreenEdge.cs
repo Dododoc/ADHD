@@ -28,7 +28,7 @@ namespace ADHD.Flow
             edgeImg = UiKit.Rect("Edge", frame, Vector2.zero, Vector2.one).gameObject.AddComponent<RawImage>();
             edgeImg.raycastTarget = false; edgeImg.material = edgeMat;
             edgeA = new RenderTexture(320, 180, 0) { name = "EdgeA", filterMode = FilterMode.Bilinear };
-            edgeB = new RenderTexture(64, 36, 0) { name = "EdgeB", filterMode = FilterMode.Bilinear };
+            edgeB = new RenderTexture(160, 90, 0) { name = "EdgeB", filterMode = FilterMode.Bilinear };
             owned.Add(edgeA); owned.Add(edgeB);
             edgeImg.texture = edgeB;
         }
@@ -39,6 +39,7 @@ namespace ADHD.Flow
             edgeImg.enabled = edgeOn;
             if (!edgeOn) return;
             edgeMat.SetFloat("_Vig", edgeVignette); edgeMat.SetFloat("_Inner", edgeRange.x); edgeMat.SetFloat("_Outer", edgeRange.y);
+            var fr = frame.rect; edgeMat.SetFloat("_Aspect", fr.height > 1f ? fr.width / fr.height : 16f / 9f);
             edgeMat.SetFloat("_YScale", edgeYScale); edgeMat.SetFloat("_TopBand", edgeTopBand); edgeMat.SetFloat("_TopDark", edgeTopDark);
             var src = imgStart.texture;
             bool has = src != null && imgStart.color.a > 0f;

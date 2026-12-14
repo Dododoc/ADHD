@@ -130,6 +130,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         foreach (string thought in CampThoughts.Tail) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Ambient) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Interruptions) alphabet.Append(thought);
+        foreach (string thought in CampThoughts.Asides) alphabet.Append(thought);
+        campLettering = lettering;
         dots = new CampDotType(lettering,alphabet.ToString());
         float distanceToPaper=projectionCamera.WorldToViewportPoint(transform.position).z;
         paperScale=.5f*Reference.y*Mathf.Abs(projectionCamera.projectionMatrix.m11)/
@@ -773,6 +775,59 @@ internal sealed partial class CampChapter : MonoBehaviour
         occupied[slot]=ThoughtFringe.Centered(new Vector2(.343f,.763f),
             dots.Get(personalThought,32,560).Size/Reference);
         passingThoughts.Arrange(true,interruption,dots,occupied);
+        CompanionInterruption?.Invoke(interruption);   // 12/15 소리용
+    }
+
+    // 12/15: 짧은 생각 (주변 글 방식 33/468 · α.74 · 깜빡임)과 마지막 일기 질문 (떠오름 → 5초 머묾 → 흩어짐)
+    internal event System.Action<int> CompanionInterruption;
+    private MarketLettering campLettering;
+    private readonly List<(string text, Vector2 at, float start, float seconds)> asides = new();
+    private string question;
+    private float questionStart;
+    private const float QuestionHold = 5f, QuestionScatter = 1.6f;
+
+    // 결과 뒤에는 벽 전체 그림(LowerLink PaintWall, depth -60)이 이 장의 OnGUI(-15)를 덮어서, 그 위에서 따로 그림
+    internal void PaintAsidesOverlay()
+    {
+        if (asides.Count == 0 && question == null) return;
+        Matrix4x4 previousMatrix = GUI.matrix;
+        Color previousColor = GUI.color;
+        Rect viewport = projectionCamera.pixelRect;
+        GUI.matrix = Matrix4x4.TRS(new Vector3(viewport.x, Screen.height - viewport.yMax, 0),
+            Quaternion.identity, new Vector3(viewport.width / Reference.x, viewport.height / Reference.y, 1));
+        PaintAsides(PlaybackTime);
+        GUI.matrix = previousMatrix;
+        GUI.color = previousColor;
+    }
+
+    internal void ShowAside(string text, Vector2 at, float seconds) => asides.Add((text, at, PlaybackTime, seconds));
+
+    internal void RiseQuestion(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return;
+        campLettering?.Cache(text);
+        question = text;
+        questionStart = PlaybackTime;
+    }
+
+    private void PaintAsides(float now)
+    {
+        for (int i = asides.Count - 1; i >= 0; i--)
+        {
+            var a = asides[i];
+            float t = now - a.start;
+            if (t > a.seconds) { asides.RemoveAt(i); continue; }
+            float shown = Ease(t / .47f) * (1 - Ease((t - (a.seconds - .81f)) / .81f));
+            float flicker = Mathf.Pow(Mathf.Max(0, Mathf.Sin((now - began) * .71f + i * 2.1f)), 11);
+            Write(a.text, a.at, 33, 468, .74f * shown, (.58f * flicker + .5f * (1 - shown)) * shown);
+        }
+        if (question == null) return;
+        float q = now - questionStart;
+        float rise = Ease((q - .24f) / .47f);
+        float scatter = Ease((q - .71f - QuestionHold) / QuestionScatter);
+        if (scatter >= 1) { question = null; return; }
+        Write(question, new(.50f, .470f), 56, 1300, rise * (1 - scatter),
+            rise * (.50f + .60f * (1 - rise)) * (1 - scatter) + 1.4f * scatter * (1 - scatter * .6f));
     }
 
     private void DrawAmbient(float now, float brightness = 1)

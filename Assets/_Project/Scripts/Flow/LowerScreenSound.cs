@@ -159,7 +159,18 @@ namespace ADHD.Flow
             }
         }
 
-        void PlayVoice(AudioClip clip, Sfx s, float late)
+        /// 12/15: 컷 시계와 상관없이 지금 한 번 틂 (위 화면 끼어드는 생각 소리). start · len 초로 파일의 한 부분만
+        public void PreloadSfx(string relFile) { if (!string.IsNullOrEmpty(relFile)) RequestClip(relFile); }
+        public void PlaySfxNow(string relFile, float vol = 1f, float start = 0f, float len = 0f, float fin = 0f, float fout = 0f)
+        {
+            if (string.IsNullOrEmpty(relFile)) return;
+            if (!clipCache.TryGetValue(relFile, out var clip)) { RequestClip(relFile); Debug.Log("[소리] 아직 못 읽어 건너뜀 " + relFile); return; }
+            var v = PlayVoice(clip, new Sfx { file = relFile, vol = vol, fin = fin, fout = fout }, start);
+            if (len > 0f) v.len = Mathf.Min(clip.length, start + len);
+            if (soundLog) Debug.Log($"SOUND now {relFile} start={start:0.00} len={len:0.00}");
+        }
+
+        Voice PlayVoice(AudioClip clip, Sfx s, float late)
         {
             Voice v = null;
             foreach (var x in voices) if (!x.on) { v = x; break; }
@@ -171,6 +182,7 @@ namespace ADHD.Flow
             v.src.clip = clip; v.vol = s.vol; v.fin = s.fin; v.fout = s.fout; v.len = clip.length; v.t = Mathf.Clamp(late, 0f, clip.length);
             v.src.time = v.t; v.src.volume = s.fin > 0f ? 0f : s.vol * (soundOn ? soundMaster : 0f); v.on = true;
             v.src.Play();
+            return v;
         }
     }
 }

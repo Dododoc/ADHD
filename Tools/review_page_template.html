@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>빠른 검토 — 아래 화면 전 경로</title>
+<style>
+:root{--bg:#14171e;--pan:#1c2029;--pan2:#232836;--line:#2f3646;--tx:#e6e9f0;--dim:#8a93a6;--acc:#f0b37e;--ok:#3fae7a;--meh:#e0b040;--bad:#e05555}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 "Pretendard","Malgun Gothic",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--pan2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+button:hover{border-color:var(--acc);cursor:pointer}button.on{background:#3a2f22;border-color:var(--acc)}
+#top{display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#top .tab{font-size:15px;padding:5px 14px}#prog{margin-left:auto;color:var(--dim)}#prog b{color:var(--acc)}
+#main{flex:1;display:flex;min-height:0}
+#list{width:420px;overflow:auto;border-right:1px solid var(--line);background:var(--pan)}
+.it{padding:5px 10px;border-bottom:1px solid #20242e;cursor:pointer;display:flex;gap:8px;align-items:center}
+.it:hover{background:#262c3a}.it.sel{background:#3a2f22}.it .n{color:var(--dim);width:42px;text-align:right;font-size:12px}
+.it .k{flex:1;word-break:break-all}.it .c{color:var(--dim);font-size:12px}.dot{width:10px;height:10px;border-radius:50%;background:#3a4152;flex:none}
+.m1{background:var(--ok)}.m2{background:var(--meh)}.m3{background:var(--bad)}.cue{color:#9ec5ff;font-size:12px}
+#stage{flex:1;display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;overflow:auto}
+#vrow{display:flex;gap:12px;align-items:flex-start}
+#vwrap{position:relative;width:800px;height:450px;background:#000;border-radius:4px;overflow:hidden;flex:none}
+#vwrap video{position:absolute;inset:0;width:100%;height:100%}#vb{visibility:hidden}
+#black{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .12s}
+#ovl{position:absolute;left:0;right:0;bottom:40px;text-align:center;color:#ffe9b0;text-shadow:0 1px 3px #000;font-size:20px}
+#tag{position:absolute;left:8px;top:6px;background:#000a;padding:2px 8px;border-radius:4px;font-size:13px}
+#side{flex:1;min-width:220px;background:var(--pan);border-radius:5px;padding:10px;max-height:450px;overflow:auto}
+#side h4{margin:6px 0 4px;color:var(--acc);font-size:13px}#side .ln{margin:3px 0}#side .dim{color:var(--dim);font-size:12px}
+#ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#marks button{min-width:84px}#marks button.m1.on{background:#1f3a2c}#marks button.m2.on{background:#3a3220}#marks button.m3.on{background:#3a2020}
+#marks button.m1,#marks button.m2,#marks button.m3{background:var(--pan2)}
+#memo{width:100%;height:70px;font-size:15px}
+#info{color:var(--dim)}#info b{color:var(--tx)}
+#rsel select{max-width:250px}#segs{display:flex;flex-wrap:wrap;gap:3px}
+.sg{font-size:12px;padding:1px 6px;border-radius:3px;background:var(--pan2);cursor:pointer;border:1px solid transparent}.sg.now{border-color:var(--acc);background:#3a2f22}
+#rmemos .ln{padding:2px 0;border-bottom:1px solid #20242e}
+.help{color:var(--dim);font-size:12px}
+#vwrap.rec.both{width:600px;height:675px}#vwrap.rec video{object-fit:fill}
+#vwrap.rec.low video,#vwrap.rec.up video{inset:auto;left:0;top:0;height:200%}#vwrap.rec.low video{top:-100%}
+#tag .src{color:#9ec5ff}#tag .raw{color:#e0b040}.rawk{color:#e0b040;font-size:12px}
+</style></head><body>
+<div id="top">
+  <button class="tab" data-t="seam">이음새</button><button class="tab" data-t="cut">컷</button><button class="tab" data-t="route">경로</button>
+  <label style="margin-left:12px" id="sortL">정렬 <select id="sort"><option value="count">많이 보이는 것부터</option><option value="place">장소별 (시작·마트·캠핑·엔딩)</option><option value="todo">안 본 것 먼저</option></select></label>
+  <label>속도 <select id="rate"><option>1</option><option>1.5</option><option selected>2</option></select></label>
+  <span id="viewL">보기 <button data-v="both">위+아래</button><button data-v="low">아래만</button><button data-v="up">위만</button></span>
+  <button id="exp">내보내기</button><button id="imp">가져오기</button><input type="file" id="impf" accept=".json" style="display:none">
+  <span id="prog"></span>
+</div>
+<div id="main">
+  <div id="list"></div>
+  <div id="stage">
+    <div id="rsel" style="display:none;gap:6px;flex-wrap:wrap;align-items:center"></div>
+    <div id="vrow"><div id="vwrap"><video id="va" muted playsinline preload="auto"></video><video id="vb" muted playsinline preload="auto"></video><div id="black"></div><div id="ovl"></div><div id="tag"></div></div><div id="side"></div></div>
+    <div id="ctl"></div>
+    <div id="marks"><button class="m1" data-m="1">1 괜찮음</button> <button class="m2" data-m="2">2 거슬림</button> <button class="m3" data-m="3">3 심각</button> <span class="help">스페이스 다시 보기 · ←/→ 이전/다음 · 1/2/3 표시(표시하면 다음으로) · 메모 칸에 쓰는 동안은 단축키 꺼짐 (Esc로 빠져나옴)</span></div>
+    <textarea id="memo" placeholder="메모 (한국어로 자유롭게, 자동 저장)"></textarea>
+    <div id="info"></div>
+    <div id="rmemos"></div>
+  </div>
+</div>
+<script>
+const FLOW = __FLOW__, DUR = __DUR__, VBASE = '__VBASE__', REC = __REC__, RBASE = 'rec/';
+// 12/15: Unity가 실제로 그린 화면(위+아래) 녹화 클립. 없으면 원본 영상 (아래 화면만, "원본")
+let VIEW = localStorage.getItem('adhd_review_v1_view') || 'both';
+function recMode(on){ $('vwrap').className = on ? 'rec ' + VIEW : ''; document.querySelectorAll('#viewL button').forEach(b => b.classList.toggle('on', b.dataset.v === VIEW)); }
+const srcTag = (on, extra) => on ? ` <span class="src">· Unity 녹화${extra || ''}</span>` : ' <span class="raw">· 원본 (아래 화면만, Unity 글·효과 없음)</span>';
+const LS = 'adhd_review_v1', WAIT = 3, DIARY_HOLD = 14, BLINK = 0.35, DEF_DUR = 4, EDGE = 1.5;
+const $ = id => document.getElementById(id), enc = p => p.split('/').map(encodeURIComponent).join('/');
+const vurl = c => VBASE + enc(c) + '.mp4';
+const PLACE = { tutorial: '시작', opening: '시작', mart: '마트', checkout: '마트', cart: '마트', to_camp: '캠핑', camp: '캠핑', burnt: '캠핑', ending: '엔딩', diary: '엔딩' };
+const PORDER = { '시작': 0, '마트': 1, '캠핑': 2, '엔딩': 3 };
+const SECN = { tutorial: '튜토리얼', opening: '오프닝', mart: '마트', checkout: '계산대로', cart: '카트', to_camp: '캠핑으로', camp: '캠핑', burnt: '탄 고기', ending: '엔딩', diary: '일기' };
+
+// ---------- 경로 규칙 (sound_timeline_template.html의 buildRoute 복사 + 구간 이름) ----------
+function withRet(clips, rt){ return (rt && clips.length && FLOW.hub_start.includes(clips[0])) ? [rt].concat(clips) : clips; }
+function tailClips(X, k, T){ return (X.routes && X.routes[k]) ? X.routes[k].slice() : withRet(T.clips.filter(c => !X.approach.includes(c)), X['return']); }
+function buildRoute(mi, mk, ci, ck){
+  const L = []; const push = (cs, sec) => cs.forEach(c => L.push({ cut: c, ext: [], sec })); const ext = (len, label) => { if (L.length) L[L.length - 1].ext.push({ len, label }); };
+  push((FLOW.tutorial && FLOW.tutorial.approach) || [], 'tutorial'); push(FLOW.sequences.opening, 'opening');
+  const MX = FLOW.mart.initial[mi], MT = FLOW.mart.tails[mk], MR = FLOW.mart.results[MT.result];
+  ext(WAIT, '마트 생각 고르기'); push(MX.approach, 'mart'); ext(WAIT, '꼬리 생각 고르기');
+  push(tailClips(MX, mk, MT), 'mart'); push(FLOW.sequences.to_checkout || [], 'checkout'); push(MT.cart || MR.cart || [], 'cart'); push(FLOW.sequences.to_camp || [], 'to_camp');
+  const CX = FLOW.camp.initial[ci], CT = FLOW.camp.tails[ck], CR = FLOW.camp.results[CT.result];
+  ext(WAIT, '캠핑 생각 고르기'); push(CX.approach, 'camp'); ext(WAIT, '꼬리 생각 고르기');
+  push(tailClips(CX, ck, CT), 'camp'); push(CT.burnt || FLOW.sequences.burnt, 'burnt');
+  const eid = FLOW.ending_rule[CR.family][MR.type], E = FLOW.endings[eid];
+  let ec = E.clips; if (MR.extra === '맥주' && E['맥주']) ec = E['맥주']; else if (MR.type === '빠뜨림' && MR.drink && E.drink) ec = E.drink;
+  push(ec, 'ending'); push([FLOW.diary.clip], 'diary'); ext(DIARY_HOLD, '일기 글씨 · 질문');
+  for (let i = 1; i < L.length; i++) {
+    const cue = cueOf(L[i - 1].cut, L[i].cut);
+    if (cue) L[i - 1].ext.push({ len: (cue.hold || 0) + (cue.blink ? BLINK : 0), label: cue.text ? cue.who + ': ' + cue.text.replace(' / ', ' ') : '눈 깜빡임', cue });
+  }
+  let t = 0;
+  L.forEach((s, i) => { s.i = i; s.vdur = DUR[s.cut] || DEF_DUR; s.miss = !(s.cut in DUR); s.start = t; s.dur = s.vdur + s.ext.reduce((a, e) => a + e.len, 0); t += s.dur; });
+  return { segs: L, total: t, ending: eid + ' ' + E.name, mart: MT.result, camp: CT.result };
+}
+function cueOf(a, b){ const cb = FLOW.cue_before || {}; return cb[a + '>' + b] || cb[b] || null; }
+
+// ---------- 모든 경로 펼치기 ----------
+const ROUTES = [];
+FLOW.mart.initial.forEach((MX, mi) => MX.tails.forEach(mk => FLOW.camp.initial.forEach((CX, ci) => CX.tails.forEach(ck => ROUTES.push({ mi, mk, ci, ck })))));
+const SEAMS = {}, CUTS = {};
+ROUTES.forEach((R, ri) => {
+  const r = buildRoute(R.mi, R.mk, R.ci, R.ck); R.ending = r.ending;
+  const seenC = new Set(), seenS = new Set();
+  r.segs.forEach((s, i) => {
+    const C = CUTS[s.cut] || (CUTS[s.cut] = { key: s.cut, n: 0, secs: new Set(), place: PLACE[s.sec], miss: s.miss, first: ri });
+    if (!seenC.has(s.cut)) { seenC.add(s.cut); C.n++; } C.secs.add(s.sec);
+    if (i) { const a = r.segs[i - 1].cut, k = a + '>' + s.cut;
+      const S = SEAMS[k] || (SEAMS[k] = { key: k, a, b: s.cut, n: 0, cue: cueOf(a, s.cut), place: PLACE[s.sec], first: ri });
+      if (!seenS.has(k)) { seenS.add(k); S.n++; } }
+  });
+});
+const SEAML = Object.values(SEAMS), CUTL = Object.values(CUTS);
+const TOT = { seam: SEAML.reduce((a, s) => a + s.n, 0), cut: CUTL.reduce((a, s) => a + s.n, 0) };
+const routeName = R => `${FLOW.mart.initial[R.mi].text} → ${FLOW.mart.tails[R.mk].text} / ${FLOW.camp.initial[R.ci].text} → ${FLOW.camp.tails[R.ck].text}`;
+
+// ---------- 저장 ----------
+let ST = load();
+function load(){ try { const s = JSON.parse(localStorage.getItem(LS)); if (s && s.items) { s.notes = s.notes || []; return s; } } catch (e) {} return { items: {}, notes: [] }; }
+function save(){ localStorage.setItem(LS, JSON.stringify(ST)); progress(); }
+const itemKey = (type, key) => type + ':' + key;
+function rec(type, key){ return ST.items[itemKey(type, key)] || null; }
+function setRec(type, key, patch){ const k = itemKey(type, key); const o = ST.items[k] || { type, key }; Object.assign(o, patch, { ts: new Date().toISOString() }); ST.items[k] = o; save(); }
+
+// ---------- 화면 ----------
+let TAB = localStorage.getItem(LS + '_tab') || 'seam', cur = 0, view = [], token = 0;
+const va = $('va'), vb = $('vb'), black = $('black'), ovl = $('ovl'), tag = $('tag');
+const rate = () => +$('rate').value;
+function sorted(){
+  const L = (TAB === 'seam' ? SEAML : CUTL).slice(), mode = $('sort').value;
+  L.sort((x, y) => y.n - x.n || x.key.localeCompare(y.key));
+  if (mode === 'place') L.sort((x, y) => (PORDER[x.place] - PORDER[y.place]) || (x.first - y.first));
+  if (mode === 'todo') L.sort((x, y) => (!!rec(TAB, x.key)?.mark) - (!!rec(TAB, y.key)?.mark));
+  return L;
+}
+function progress(){
+  if (TAB === 'route') { $('prog').innerHTML = `경로 ${ROUTES.length}개 · 경로 메모 <b>${ST.notes.length}</b>`; return; }
+  const L = TAB === 'seam' ? SEAML : CUTL; let done = 0, w = 0;
+  L.forEach(x => { if (rec(TAB, x.key)?.mark) { done++; w += x.n; } });
+  $('prog').innerHTML = `본 것 <b>${done}</b> / ${L.length} · 관람 기준 <b>${(100 * w / TOT[TAB]).toFixed(1)}%</b> 확인 (경로 ${ROUTES.length}개 기준)`;
+}
+function listHTML(){
+  let acc = 0;
+  $('list').innerHTML = view.map((x, i) => { acc += x.n; const r = rec(TAB, x.key) || {};
+    const lab = (TAB === 'seam' ? `${x.a} → ${x.b}` : x.key + (x.miss ? ' ⚠영상 없음' : '')) + ((TAB === 'seam' ? REC.seam[x.key] : REC.cut[x.key]) ? '' : ' <span class="rawk">원본</span>');
+    const cue = TAB === 'seam' && x.cue ? `<span class="cue">${x.cue.hold ? '멈춤+' : ''}깜빡</span>` : '';
+    return `<div class="it${i === cur ? ' sel' : ''}" data-i="${i}"><span class="dot ${r.mark ? 'm' + r.mark : ''}"></span><span class="k">${lab} ${cue}${r.memo ? ' ✎' : ''}</span><span class="c">${x.place} · ${x.n}경로 · ${(100 * acc / TOT[TAB]).toFixed(0)}%</span></div>`; }).join('');
+}
+$('list').onclick = e => { const it = e.target.closest('.it'); if (it) go(+it.dataset.i); };
+function go(i){
+  cur = Math.max(0, Math.min(view.length - 1, i));
+  document.querySelectorAll('.it').forEach(el => el.classList.toggle('sel', +el.dataset.i === cur));
+  const el = document.querySelector(`.it[data-i="${cur}"]`); if (el) el.scrollIntoView({ block: 'nearest' });
+  show();
+}
+function textsFor(c){
+  let h = '';
+  const F = (FLOW.flowing || {})[c]; if (F) h += '<h4>흐르는 생각</h4>' + [].concat(F).map(f => `<div class="ln">💭 ${f.text} <span class="dim">(${Math.round(f.at * 100)}% 지점)</span></div>`).join('');
+  const L = (FLOW.lines || {})[c]; if (L) h += '<h4>대사</h4>' + L.map(l => `<div class="ln"><b>${l.who}</b>: ${l.text} <span class="dim">(${Math.round(l.at * 100)}%)</span></div>`).join('');
+  return h;
+}
+function show(){
+  token++; black.style.opacity = 0; ovl.textContent = '';
+  const x = view[cur]; if (!x) return;
+  const r = rec(TAB, x.key) || {};
+  document.querySelectorAll('#marks button').forEach(b => b.classList.toggle('on', +b.dataset.m === r.mark));
+  $('memo').value = r.memo || '';
+  if (TAB === 'seam') {
+    const cue = x.cue;
+    $('info').innerHTML = `<b>${x.a}</b> 끝 ${EDGE}초 → <b>${x.b}</b> 처음 ${EDGE}초 · ${x.place} · 경로 ${x.n}개 (${(100 * x.n / ROUTES.length).toFixed(1)}%)${cue ? ` · 컷 사이: ${cue.hold ? cue.hold + '초 멈춤' + (cue.text ? ' (' + cue.who + ': ' + cue.text + ')' : '') + ' + ' : ''}${cue.blink ? '눈 깜빡임' : ''}` : ''} · 예: ${routeName(ROUTES[x.first])}`;
+    $('side').innerHTML = `<div class="dim">앞 컷 ${x.a}</div>${textsFor(x.a) || '<div class="dim">(글 없음)</div>'}<hr style="border-color:#2f3646"><div class="dim">뒤 컷 ${x.b}</div>${textsFor(x.b) || '<div class="dim">(글 없음)</div>'}`;
+    $('ctl').innerHTML = `<button id="rp">↻ 다시 (스페이스)</button><span class="help">이음새는 늘 1배속으로 재생돼요</span>`;
+    $('rp').onclick = show; const RS = REC.seam[x.key]; recMode(!!RS); if (RS) playRecSeam(x, RS); else playSeam(x);
+  } else if (TAB === 'cut') {
+    $('info').innerHTML = `<b>${x.key}</b> · ${(DUR[x.key] || 0).toFixed(1)}초 · ${x.place} · 구간: ${[...x.secs].map(s => SECN[s]).join(', ')} · 경로 ${x.n}개 (${(100 * x.n / ROUTES.length).toFixed(1)}%) · 예: ${routeName(ROUTES[x.first])}`;
+    $('side').innerHTML = textsFor(x.key) || '<div class="dim">(이 컷에 흐르는 생각 · 대사 없음)</div>';
+    $('ctl').innerHTML = `<button id="rp">↻ 처음부터 (스페이스)</button><span class="help">영상 아래 막대로 앞뒤로 끌어 볼 수 있어요. 메모에 지금 초가 같이 저장돼요.</span>`;
+    $('rp').onclick = show; vb.style.visibility = 'hidden'; va.style.visibility = 'visible'; va.controls = true;
+    const RC = REC.cut[x.key]; recMode(!!RC); tag.innerHTML = x.key + srcTag(RC, RC && RC.prev ? ` (앞 컷 ${RC.prev}에서 이어서)` : ''); va.src = RC ? RBASE + RC.file : vurl(x.key); va.dataset.cut = x.key; va.playbackRate = rate(); va.play().catch(() => {});
+  }
+}
+function waitMeta(v){ return new Promise(ok => { if (v.readyState >= 1) ok(); else { v.onloadedmetadata = () => ok(); v.onerror = () => ok(); } }); }
+function seek(v, t){ return new Promise(ok => { v.onseeked = () => ok(); v.currentTime = t; setTimeout(ok, 800); }); }
+const sleep = ms => new Promise(ok => setTimeout(ok, ms));
+async function playRecSeam(x, RS){
+  const my = token; va.controls = true; vb.pause(); vb.style.visibility = 'hidden'; va.style.visibility = 'visible';
+  va.src = RBASE + RS.file; va.dataset.cut = ''; va.playbackRate = 1; tag.innerHTML = x.a + srcTag(true);
+  await waitMeta(va); if (my !== token) return; va.play().catch(() => {});
+  const f = () => { if (my !== token) { va.removeEventListener('timeupdate', f); return; } tag.innerHTML = (va.currentTime >= RS.b_at ? x.b : x.a) + srcTag(true); };
+  va.addEventListener('timeupdate', f);
+}
+async function playSeam(x){
+  const my = token; va.controls = false; va.pause(); vb.pause();
+  va.style.visibility = 'visible'; vb.style.visibility = 'hidden';
+  va.src = vurl(x.a); va.dataset.cut = ''; vb.src = vurl(x.b); tag.innerHTML = x.a + srcTag(false);
+  await Promise.all([waitMeta(va), waitMeta(vb)]); if (my !== token) return;
+  const da = va.duration || DUR[x.a] || 0;
+  await Promise.all([seek(va, Math.max(0, da - EDGE)), seek(vb, 0)]); if (my !== token) return;
+  va.playbackRate = 1; vb.playbackRate = 1;
+  await va.play().catch(() => {});
+  await new Promise(ok => { const f = () => { if (my !== token || va.ended || va.currentTime >= da - 0.04) { va.removeEventListener('timeupdate', f); clearInterval(iv); ok(); } }; va.addEventListener('timeupdate', f); const iv = setInterval(f, 30); va.onended = f; });
+  if (my !== token) return; va.pause();
+  const cue = x.cue;
+  if (cue && cue.hold) { ovl.textContent = cue.text ? cue.who + ': ' + cue.text : '(멈춤)'; await sleep(cue.hold * 1000); ovl.textContent = ''; if (my !== token) return; }
+  if (cue && cue.blink) { black.style.opacity = 1; await sleep(BLINK * 1000 / 2); }
+  if (my !== token) return;
+  va.style.visibility = 'hidden'; vb.style.visibility = 'visible'; tag.innerHTML = x.b + srcTag(false);
+  vb.play().catch(() => {});
+  if (cue && cue.blink) { await sleep(BLINK * 1000 / 2); black.style.opacity = 0; }
+  await sleep(EDGE * 1000 - (cue && cue.blink ? BLINK * 500 : 0)); if (my === token) vb.pause();
+}
+
+// ---------- 경로 탭 ----------
+let RT = { segs: [], i: 0 }, rplaying = false;
+function routeUI(){
+  const s = JSON.parse(localStorage.getItem(LS + '_route') || '[0,null,0,null]');
+  $('rsel').style.display = 'flex';
+  $('rsel').innerHTML = `마트 <select id="mi"></select><select id="mk"></select> 캠핑 <select id="ci"></select><select id="ck"></select> <span id="rend" style="color:var(--acc)"></span><div id="segs" style="width:100%"></div>`;
+  const fill = (id, items, v) => { const el = $(id); el.innerHTML = items.map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); if (v != null && items.some(x => String(x[0]) === String(v))) el.value = v; };
+  const refresh = () => {
+    fill('mk', FLOW.mart.initial[+$('mi').value].tails.map(k => [k, FLOW.mart.tails[k].text]), $('mk').value || s[1]);
+    fill('ck', FLOW.camp.initial[+$('ci').value].tails.map(k => [k, FLOW.camp.tails[k].text]), $('ck').value || s[3]);
+  };
+  fill('mi', FLOW.mart.initial.map((x, i) => [i, x.text]), s[0]); fill('ci', FLOW.camp.initial.map((x, i) => [i, x.text]), s[2]); refresh();
+  const rebuild = () => { refresh(); localStorage.setItem(LS + '_route', JSON.stringify([$('mi').value, $('mk').value, $('ci').value, $('ck').value]));
+    const r = buildRoute(+$('mi').value, $('mk').value, +$('ci').value, $('ck').value); RT = { segs: r.segs, i: 0, r };
+    $('rend').textContent = `마트 ${r.mart} · 캠핑 ${r.camp} → 엔딩 ${r.ending} · ${r.segs.length}컷 · ${Math.round(r.total)}초`;
+    $('segs').innerHTML = r.segs.map((g, i) => `<span class="sg" data-i="${i}" title="${SECN[g.sec]}">${g.cut}</span>`).join('');
+    token++; rplaying = false; playSeg(0, false); };
+  ['mi', 'mk', 'ci'].forEach(id => $(id).onchange = () => { if (id !== 'mk') { if (id === 'mi') $('mk').value = ''; if (id === 'ci') $('ck').value = ''; } rebuild(); });
+  $('ck').onchange = rebuild;
+  $('segs').onclick = e => { const g = e.target.closest('.sg'); if (g) playSeg(+g.dataset.i, true); };
+  $('ctl').innerHTML = `<button id="rplay">▶ 재생 (스페이스)</button><button id="rprev">◀ 앞 컷 (←)</button><button id="rnext">다음 컷 ▶ (→)</button><button id="rmemo">✎ 지금 자리에 메모 (M)</button><span class="help">메모 칸에 쓰고 ✎를 누르면 지금 컷 + 초가 같이 저장돼요.</span>`;
+  $('rplay').onclick = rtoggle; $('rprev').onclick = () => playSeg(RT.i - 1, true); $('rnext').onclick = () => playSeg(RT.i + 1, true); $('rmemo').onclick = addNote;
+  $('marks').style.display = 'none'; $('side').innerHTML = ''; rebuild();
+}
+function rtoggle(){ if (rplaying) { rplaying = false; token++; va.pause(); $('rplay').textContent = '▶ 재생 (스페이스)'; } else { rplaying = true; $('rplay').textContent = '⏸ 멈춤 (스페이스)'; playSeg(RT.i, true, va.currentTime); } }
+async function playSeg(i, run, from){
+  if (i < 0 || i >= RT.segs.length) { rplaying = false; if ($('rplay')) $('rplay').textContent = '▶ 재생 (스페이스)'; return; }
+  const my = ++token, g = RT.segs[i]; RT.i = i; if (run) { rplaying = true; $('rplay').textContent = '⏸ 멈춤 (스페이스)'; }
+  document.querySelectorAll('.sg').forEach(el => el.classList.toggle('now', +el.dataset.i === i));
+  va.controls = true; vb.style.visibility = 'hidden'; va.style.visibility = 'visible'; black.style.opacity = 0; ovl.textContent = ''; recMode(false);
+  tag.textContent = `${i + 1}/${RT.segs.length} ${g.cut} · ${SECN[g.sec]}`; $('side').innerHTML = textsFor(g.cut) || '<div class="dim">(글 없음)</div>';
+  $('info').innerHTML = `지금: <b>${g.cut}</b> (${SECN[g.sec]}) · 경로 시각 ${Math.round(g.start)}초`;
+  if (from == null || va.dataset.cut !== g.cut) { va.src = vurl(g.cut); va.dataset.cut = g.cut; from = null; await waitMeta(va); if (my !== token) return; }
+  if (from != null && from < va.duration - 0.05) await seek(va, from); else if (from == null) await seek(va, 0);
+  if (!rplaying || my !== token) return;
+  va.playbackRate = rate(); await va.play().catch(() => {});
+  await new Promise(ok => { va.onended = ok; }); if (my !== token) return;
+  for (const e of g.ext) {
+    if (e.cue && e.cue.hold) { ovl.textContent = e.cue.text ? e.cue.who + ': ' + e.cue.text : ''; await sleep(e.cue.hold * 1000 / rate()); }
+    else if (!e.cue) { ovl.textContent = '(' + e.label + ' — ' + e.len + '초, 빨리 넘김)'; await sleep(Math.min(e.len, 1.2) * 1000); }
+    if (e.cue && e.cue.blink) { black.style.opacity = 1; await sleep(BLINK * 1000); black.style.opacity = 0; }
+    ovl.textContent = ''; if (my !== token) return;
+  }
+  playSeg(i + 1, true);
+}
+function addNote(){
+  const g = RT.segs[RT.i]; if (!g) return; const m = $('memo').value.trim(); if (!m) { $('memo').focus(); return; }
+  ST.notes.push({ type: 'route', route: [$('mi').value, $('mk').value, $('ci').value, $('ck').value], routeName: routeName({ mi: +$('mi').value, mk: $('mk').value, ci: +$('ci').value, ck: $('ck').value }), cut: g.cut, seconds: +va.currentTime.toFixed(2), memo: m, ts: new Date().toISOString() });
+  $('memo').value = ''; save(); notesUI();
+}
+function notesUI(){ $('rmemos').innerHTML = TAB === 'route' ? '<h4 style="color:var(--acc);margin:6px 0">경로 메모</h4>' + ST.notes.map((n, i) => `<div class="ln">${n.cut} ${n.seconds}초 — ${n.memo} <span class="help">${n.routeName}</span> <button data-del="${i}">지우기</button></div>`).join('') : ''; }
+$('rmemos').onclick = e => { const b = e.target.closest('[data-del]'); if (b && confirm('이 메모를 지울까요?')) { ST.notes.splice(+b.dataset.del, 1); save(); notesUI(); } };
+
+// ---------- 탭 전환 · 입력 ----------
+function setTab(t){
+  TAB = t; localStorage.setItem(LS + '_tab', t); token++; va.pause(); vb.pause();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('sortL').style.display = t === 'route' ? 'none' : ''; $('rsel').style.display = 'none'; $('marks').style.display = t === 'route' ? 'none' : '';
+  $('list').style.display = t === 'route' ? 'none' : ''; $('memo').placeholder = t === 'route' ? '메모를 쓰고 ✎ 버튼(또는 Ctrl+Enter) — 지금 컷 + 초가 같이 저장돼요' : '메모 (한국어로 자유롭게, 자동 저장)';
+  $('memo').value = ''; notesUI(); progress();
+  if (t === 'route') { routeUI(); return; }
+  view = sorted(); cur = 0; listHTML(); go(0);
+}
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.t));
+document.querySelectorAll('#viewL button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; localStorage.setItem('adhd_review_v1_view', VIEW); if ($('vwrap').className) recMode(true); else recMode(false); });
+$('sort').onchange = () => { const k = view[cur]?.key; view = sorted(); cur = Math.max(0, view.findIndex(x => x.key === k)); listHTML(); go(cur); };
+$('rate').onchange = () => { va.playbackRate = rate(); };
+function mark(m){
+  const x = view[cur]; if (!x) return;
+  setRec(TAB, x.key, Object.assign({ mark: m, memo: $('memo').value }, TAB === 'cut' ? { seconds: +va.currentTime.toFixed(2) } : {}));
+  listHTML(); go(cur + 1);
+}
+document.querySelectorAll('#marks button').forEach(b => b.onclick = () => mark(+b.dataset.m));
+$('memo').oninput = () => { if (TAB === 'route') return; const x = view[cur]; if (x) { setRec(TAB, x.key, Object.assign({ memo: $('memo').value }, TAB === 'cut' ? { seconds: +va.currentTime.toFixed(2) } : {})); const el = document.querySelector(`.it[data-i="${cur}"] .k`); if (el && !el.textContent.includes('✎')) el.textContent += ' ✎'; } };
+$('memo').onkeydown = e => { if (e.key === 'Escape') $('memo').blur(); if (TAB === 'route' && e.key === 'Enter' && e.ctrlKey) addNote(); };
+document.addEventListener('keydown', e => {
+  const tg = e.target.tagName; if (tg === 'TEXTAREA' || tg === 'INPUT' || tg === 'SELECT' || e.isComposing) return;
+  if (TAB === 'route') {
+    if (e.code === 'Space') { e.preventDefault(); rtoggle(); } else if (e.key === 'ArrowLeft') playSeg(RT.i - 1, true); else if (e.key === 'ArrowRight') playSeg(RT.i + 1, true);
+    else if (e.key === 'm' || e.key === 'M' || e.key === 'ㅡ') { e.preventDefault(); va.pause(); token++; rplaying = false; $('rplay').textContent = '▶ 재생 (스페이스)'; $('memo').focus(); }
+    return;
+  }
+  if (e.code === 'Space') { e.preventDefault(); show(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  else if ('123'.includes(e.key) && e.key) mark(+e.key);
+});
+
+// ---------- 내보내기 · 가져오기 ----------
+function dl(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); }
+const MN = { 1: '괜찮음', 2: '거슬림', 3: '심각' };
+$('exp').onclick = () => {
+  const items = Object.values(ST.items).filter(x => x.mark || x.memo).map(x => Object.assign({}, x, x.type === 'seam' ? { pair: x.key, routes: (SEAMS[x.key] || {}).n } : { cut: x.key, routes: (CUTS[x.key] || {}).n }, { markName: MN[x.mark] || '' }));
+  const out = { version: 1, exported: new Date().toISOString(), totals: { routes: ROUTES.length, seams: SEAML.length, cuts: CUTL.length }, items, routeNotes: ST.notes };
+  dl('review_memos.json', JSON.stringify(out, null, 1), 'application/json');
+  let md = `# 빠른 검토 메모 (${new Date().toLocaleString()})\n\n경로 ${ROUTES.length} · 이음새 ${SEAML.length} · 컷 ${CUTL.length}\n`;
+  const sec = (title, type) => { const L = items.filter(x => x.type === type).sort((a, b) => (b.mark || 0) - (a.mark || 0) || b.routes - a.routes);
+    md += `\n## ${title} (${L.length})\n\n`; L.forEach(x => md += `- [${x.markName || '표시 없음'}] **${type === 'seam' ? x.key.replace('>', ' → ') : x.key}** (경로 ${x.routes})${x.seconds != null ? ' ' + x.seconds + '초' : ''}${x.memo ? ' — ' + x.memo.replace(/\n/g, ' ') : ''}\n`); };
+  sec('이음새', 'seam'); sec('컷', 'cut');
+  md += `\n## 경로 메모 (${ST.notes.length})\n\n`; ST.notes.forEach(n => md += `- **${n.cut}** ${n.seconds}초 — ${n.memo.replace(/\n/g, ' ')} (${n.routeName})\n`);
+  setTimeout(() => dl('review_memos.md', md, 'text/markdown'), 300);
+};
+$('imp').onclick = () => $('impf').click();
+$('impf').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const d = JSON.parse(await f.text());
+  (d.items || []).forEach(x => { ST.items[itemKey(x.type, x.key)] = { type: x.type, key: x.key, mark: x.mark, memo: x.memo, seconds: x.seconds, ts: x.ts }; });
+  const have = new Set(ST.notes.map(n => n.ts + n.memo)); (d.routeNotes || []).forEach(n => { if (!have.has(n.ts + n.memo)) ST.notes.push(n); });
+  save(); setTab(TAB); alert('가져왔어요: ' + (d.items || []).length + '개 + 경로 메모 ' + (d.routeNotes || []).length); } catch (err) { alert('못 읽었어요: ' + err.message); } e.target.value = ''; };
+
+window.REVIEW = { ROUTES, SEAML, CUTL, TOT };
+setTab(TAB);
+</script></body></html>

@@ -1,6 +1,6 @@
 # 위 화면 글 설계 (12/15)
 
-`Docs/UPPER_TEXT_AUDIT.md`를 바탕으로, 12/15 사용자 결정 4가지를 반영한 **위 화면 글의 최종안**이에요. 아직 코드 · 씬은 고치지 않았어요. 줄 번호는 12/15 기준이에요.
+`Docs/UPPER_TEXT_AUDIT.md`를 바탕으로, 12/15 사용자 결정 4가지를 반영한 **위 화면 글의 최종안**이에요. **12/15 완료** (아래 E에 전시 쪽 파일:줄). 줄 번호는 12/15 기준이에요.
 
 결정 요약
 1. 마지막 일기 질문을 위 화면이 이어받아요. 팀원의 점 글씨 그대로 떠올라 머문 뒤 흩어져요.
@@ -142,3 +142,25 @@
 5. 소리는 위 화면 이벤트로 바로 틀까요(권장), 소리 타임라인(sound_cues.json)에 허브 컷 + 초로 놓을까요?
 6. 고르는 생각 "타닥타닥 불 소리 좋다"는 소리 흉내가 들어가지만 아래와 같은 문구라 유지했어요. 괜찮나요?
 7. 마지막 질문이 위에서 머무는 시간 5초 괜찮나요?
+
+---
+
+## E. 12/15 반영 (완료)
+
+**중요: 전시 씬 `FlowFinal.unity`는 `Assets/_Project/FlowFinalOriginal/Artwork/` 사본을 써요.** B의 `Art/UpperProjection/` 경로는 시험 씬(FlowPrototype · EyeTrackingDevelopment)용이라 같이 고쳐 두었고, 전시에는 아래 파일에 넣었어요. 캠핑 글 `Art/UpperProjection/CampThoughts.cs`는 두 쪽이 같이 써요.
+
+| 무엇 | 전시 쪽 파일:줄 (FlowFinalOriginal/Artwork) | 상태 |
+|---|---|---|
+| 끼어들기 문구 (깜짝이야… · 아, 큰일 날 뻔했다 · 다있소) | `MarketLettering.cs:24-28` | 완료 |
+| M5 · M6 메인, 얼마 만이지, 구워 먹었던, M8 꼬리 3줄 | `MarketLettering.cs:61-73`, `Story` rows `:99` | 완료 |
+| 끼어들기 한 바퀴 | 전시 쪽은 원래 한 방문에 한 번만 뜸(`UpperProjectionParticles.cs` `UpdatePassingThought` ≈`:1880`, 시계가 끝에서 멈춤) → 바꿀 것 없음 | 완료 |
+| 마트 끼어들기 소리 이벤트 | `UpperProjectionParticles.cs:1889` → `UpperProjectionCompanionSignals.cs:26-28` `CompanionInterruption(row)` | 완료 |
+| 캠핑 끼어들기 소리 이벤트 | `CampChapter.cs:779` (`ArrangeInterruption`) | 완료 |
+| 짧은 생각 · 마지막 질문 | `OriginalMediaArtFlowLowerLink.cs` OnGUI의 `PaintWall` 뒤 `camp.PaintAsidesOverlay()` (결과 뒤 벽 그림이 캠핑 OnGUI를 덮어서), `CampChapter.cs` `:782-` `ShowAside` · `RiseQuestion` · `PaintAsides` (질문은 56/1300, 전시 끼어들기 글이 42/466이라 크기만 맞춤) | 완료 |
+| 컷에 맞춰 띄우기 · 질문 연결 · 소리 표 · 캔맥주 꼬리 | `OriginalMediaArtFlow.cs:66-68`, `:245` (pick), `:436-` (`InterruptSfx` · `OnAsideCut` · `Aside`) | 완료 |
+| 캠핑 문구 (C4 · 장작 · 웃음소리 · ASMR · 저장 · 앗, · 짧은 생각 6줄) | `Art/UpperProjection/CampThoughts.cs:26-85` (공유) | 완료 |
+| `PlaySfxNow` | `Scripts/Flow/LowerScreenSound.cs:164` | 완료 |
+| flow.json | `Tools/build_flow.py` `PICK = {캔맥주: m_cute}`, c_wood · c_insta 문구 | 완료 |
+
+C의 소리: S1 `C-15 falling_box` 전체, S2 `B-03` 0~2초, S3 모기 1.25초부터 2.5초, S4 천 펄럭임 3.75초부터 2.5초(약하게 맞음, 더 나은 것 찾으면 교체), S5 `729395_campfire` 71.85초부터 0.7초. 끼어들기 3~6 · 현관문은 소리 없음.
+엔딩 줄은 사용자 결정으로 "오늘 왜 이렇게 다 꼬였지..." (D-4).

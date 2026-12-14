@@ -20,9 +20,9 @@ internal sealed class MarketLettering : IDisposable
     public readonly string[] Main, Ambient;
     public readonly string[][] Tails;
     static readonly string[] Interruptions = {
-        "와르르!  뭐지?", "악, 큰일 날 뻔했다", "화장실 불 껐었나?",
+        "깜짝이야… 뭐가 쏟아졌나?", "아, 큰일 날 뻔했다", "화장실 불 껐었나?",
         "아, 집에 보일러 안 끄고 나왔다!", "옷에 실밥이…",
-        "어제 다이소에서 뭐 사려고 했는데 뭐지…", "뭐지?"
+        "어제 다있소에서 뭐 사려고 했는데 뭐지…", "뭐지?"
     };
     static readonly Vector2[] MainCenters = {
         new(-4.78f,2.35f),new(-1.13f,2.05f),new(1.04f,.96f),new(4.53f,2.80f),
@@ -48,9 +48,9 @@ internal sealed class MarketLettering : IDisposable
         string A(int i) => chat != null ? chat.Answer(i) : new[]{"치약","파워레인저","푸앙이","별 보기"}[i];
         Main = new[]{ "일단 고기\n담으러 가볼까", "아까 사려던 게\n뭐였더라", "오 레고 코너다",
             "저기 "+A(0)+"\n행사하네?", "저기는 라면\n시식행사 중인가?",
-            "폰 진동…\n누구지?", "아까 단톡방에\n올라온 고양이 사진…", "지난번 캠핑\n진짜 재밌었는데", "어? "+A(2)+"다!" };
+            "뭐지,\n연락 왔나?", "아까 주차장에서 본\n고양이 사진…", "지난번 캠핑\n진짜 재밌었는데", "어? "+A(2)+"다!" };
         Ambient = new[]{"심심한데 음악 들으면서 할까", "사람 너무 많다, 어지러워",
-            "이렇게 놀러 나오는 게 얼마만이지", "계산대 줄 길겠다", "저기 지나가는 애기 귀엽다"};
+            "이렇게 놀러 나오는 게 얼마 만이지", "계산대 줄 길겠다", "저기 지나가는 애기 귀엽다"};
         Tails = new string[][]{
             new[]{"와 이거 때깔 좋다","몇 근 사기로 했더라? 삼겹살이었나, 목살이었나","잠깐만… 고기랑, 쌈이랑, 음료랑…","저번에 고기 좀 부족했으니까 넉넉히 담자"},
             new[]{"잠깐만… 사야 할 게 뭐였지?","고기랑, 쌈이랑, 음료랑…","코팡이 더 싸네, 장바구니에 담아 놔야겠다"},
@@ -59,7 +59,8 @@ internal sealed class MarketLettering : IDisposable
             new[]{"아 라면 냄새 장난 아니다","이쪽으로 온 김에 라면 시식이나 하고 가자","맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?"},
             new[]{"언제 카톡이 이렇게 쌓였지","아 맞다 이번 주 과제…","팀플 단톡 답장해야 하는데","갑자기 웬 공지? 중간 성적은 언제 올라오지?"},
             new[]{"그때 사진 찍어 놓은 거 있었는데 어디 있지","오? 이 사진 진짜 오랜만이다ㅋㅋㅋ","이런 고양이 인형 장난감 코너에 있으려나?"},
-            new[]{"마시멜로 구워먹었던 게 좋았지","아 그때 사진 어디 있지?","캠핑 가면 "+A(3)+" 하고 싶었지"}
+            new[]{"마시멜로 구워 먹었던 게 좋았지","아 그때 사진 어디 있지?","캠핑 가면 "+A(3)+" 하고 싶었지"},
+            new[]{"맥주 사면 고양이 보냉백 주는 거야?","아 귀엽다…\n맥주 살 겸 이걸로 하나 살까","앞으로 D마트 올 일 없는데…\n오늘 아니면 못 사는데"}   // 12/15 M8 캔맥주 (flow m_bag · m_cute · m_dmart)
         };
         var alphabet = string.Concat(Main)+string.Concat(Ambient)
                       + string.Concat(Interruptions);
@@ -87,7 +88,7 @@ internal sealed class MarketLettering : IDisposable
 
     public List<Vector3> Story(int word)
     {
-        int[] rows = { 3, 0, 0, 1, 2, 2, 0, 0 };
+        int[] rows = { 3, 0, 0, 1, 2, 2, 0, 0, 0 };
         string text = Tails[word][rows[word]];
         if (text.Length > 18)
         {

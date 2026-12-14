@@ -63,6 +63,9 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         data=JObject.Parse(flowJson.text);
         lower.SetLines(data["lines"] as JObject);
         lower.CutStarted += BreakLowerFixation;
+        lower.CutStarted += OnAsideCut;   // 12/15 결과 · 탄 고기 · 엔딩 · 일기의 짧은 생각
+        lower.DiaryQuestionRise += q => camp?.RiseQuestion(q);   // 12/15 마지막 질문을 위 화면이 이어받음
+        foreach (var s in InterruptSfx) if (s.file != null) lower.PreloadSfx(s.file);
         lower.SetPhoneTrack(data["phone_track"] as JObject);   // 12/9: 걸으며 든 폰 위에 통화 화면 (flow.json phone_track)
         Bind();
         StartCoroutine(Run());
@@ -84,9 +87,11 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             Say("원본 마트 선택: "+art.CompanionMainText(word).Replace('\n',' '));
         };
         art.CompanionMartResult+=branch=>martReady=true;
+        art.CompanionInterruption+=i=>PlayInterruptSfx(i);
         art.CompanionCampStarted+=value=>
         {
             camp=value;camp.CompanionMode=true;
+            camp.CompanionInterruption+=i=>{ if(camp==value) PlayInterruptSfx(6+i); };
             camp.WaitForFullFlight = gatherWordsAfterLandscape;
             camp.CompanionMainSelected+=index=>
             {
@@ -237,7 +242,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 
     JToken MarketInitialNode => MarketInitialFor(martWord, martBranch);
     JToken MarketInitialFor(int word, int branch) => data["mart"]["initial"][word == 13 ? 8 : MartInitial[branch]];
-    JToken MarketTailNode => data["mart"]["tails"][martWord == 13 ? "m_kids" : MartTail[martBranch]];
+    JToken MarketTailNode => data["mart"]["tails"][martWord == 13 ? ((string)data["mart"]["initial"][8]["pick"] ?? "m_cute") : MartTail[martBranch]];   // 12/15: 캔맥주 → 맥주 쪽 (flow pick)
     JToken MarketResultNode => data["mart"]["results"][(string)MarketTailNode["result"]];
     JToken CampTailNode => data["camp"]["tails"][CampTail[campTail]];
 
@@ -364,6 +369,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         if((string)market["extra"]=="맥주"&&ending["맥주"]!=null)endingClips=Items(ending["맥주"]);
         else if((string)market["type"]=="빠뜨림"&&(bool)market["drink"]&&ending["drink"]!=null)endingClips=Items(ending["drink"]);
         Say("엔딩: "+endingId+" "+ending["name"]);
+        currentEndingClips=endingClips;
         Phase="ending";lower.ClearLand();yield return Play(endingClips);
         // 엔딩 뒤 일기장 (12/5 결정): 겪은 경로대로 문장이 적히고 질문 한 줄. 문구는 flow.json의 diary
         if(data["diary"] is JObject diary)
@@ -421,10 +427,52 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         if(rig!=null){rig.SetActive(false);Destroy(rig);}
         rig=Instantiate(rigPrefab);rig.name="Original Media Art Rig";
         opening=martReady=campReady=false;
+        asideResultShown=false;currentEndingClips=null;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
         liveMarketCaption=default;
         ResetBranchIdle();
         Log.Clear();Bind();StartCoroutine(Run());
+    }
+    // 12/15 (Docs/UPPER_TEXT_DESIGN.md): 끼어드는 생각의 소리. 0~5 = 마트 끼어들기 줄 번호, 6~9 = 캠핑 (모기 · 휴지 · 불티 · 현관문)
+    static readonly (string file, float vol, float start, float len, float fout)[] InterruptSfx = {
+        ("Art/Audio/freesound/mart/C-15/C-15_c3_483640_falling_box_of_objects_12_wav.mp3", .9f, 0f, 0f, 0f),
+        ("Art/Audio/freesound/mart/B-03/B-03_c2_397994_noisy_rolling_metal_cart_on_rubber_wheel.mp3", 1f, 0f, 2f, .5f),
+        (null,0,0,0,0),(null,0,0,0,0),(null,0,0,0,0),(null,0,0,0,0),
+        ("Art/Audio/candidates/freesound/662970_mosquito-1-edit-wav_preview-hq.mp3", 1f, 1.25f, 2.5f, .6f),
+        ("Art/Audio/candidates/freesound/569538_tent-fabric-blow-in-light-wind-wav_preview-hq.mp3", .9f, 3.75f, 2.5f, .7f),
+        ("Art/Audio/candidates/freesound/729395_campfire-01_preview-hq.mp3", 1f, 71.85f, .7f, .25f),
+        (null,0,0,0,0)
+    };
+    void PlayInterruptSfx(int i)
+    {
+        if (i < 0 || i >= InterruptSfx.Length || InterruptSfx[i].file == null) return;
+        var s = InterruptSfx[i];
+        Say("끼어드는 생각 소리 " + i);
+        lower.PlaySfxNow(s.file, s.vol, s.start, s.len, 0f, s.fout);
+    }
+
+    bool asideResultShown;
+    List<string> currentEndingClips;
+    void OnAsideCut(string cut)
+    {
+        if (camp == null || cut == null) return;
+        if (Phase == "camp/result" && !asideResultShown && !cut.StartsWith("T-"))
+        { asideResultShown = true; StartCoroutine(Aside(2f, 0, new Vector2(.252f, .091f), 4f)); }
+        else if (cut.StartsWith("T-1")) StartCoroutine(Aside(.8f, 1, new Vector2(.737f, .091f), 3.5f));
+        else if (cut == "T-3") StartCoroutine(Aside(3.6f, 2, new Vector2(.224f, .891f), 4f));
+        if (Phase == "ending" && currentEndingClips != null && currentEndingClips.Count > 0)
+        {
+            if (cut == currentEndingClips[0]) StartCoroutine(Aside(2f, 3, new Vector2(.754f, .877f), 4f));
+            if (cut == currentEndingClips[currentEndingClips.Count - 1]) StartCoroutine(Aside(1.5f, 4, new Vector2(.252f, .091f), 4f));
+        }
+        if (data?["diary"]?["clip"] != null && cut == (string)data["diary"]["clip"])
+            StartCoroutine(Aside(2f, 5, new Vector2(.737f, .091f), 4f));
+    }
+    IEnumerator Aside(float delay, int line, Vector2 at, float seconds)
+    {
+        var target = camp;
+        yield return new WaitForSeconds(delay / Mathf.Max(.25f, speed));
+        if (target != null && target == camp) target.ShowAside(CampThoughts.Asides[line], at, seconds);
     }
     void Say(string text){Log.Add(text);Debug.Log("[OriginalMediaArtFlow] "+text);}
 }

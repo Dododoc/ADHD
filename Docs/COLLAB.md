@@ -34,6 +34,7 @@
 
 | 날짜 | 파일 | 무엇을 · 왜 | 되돌리려면 |
 |---|---|---|---|
+| 12/15 | `Art/UpperProjection/` MarketLettering · CampThoughts · CampChapter · OriginalMediaArtFlow · UpperProjectionParticles · UpperProjectionCompanionSignals · UpperProjectionDotsMarketChat.shader (+ 내 `Scripts/Flow/LowerScreenSound.cs` PlaySfxNow) | 12/15부터 위 화면 미디어아트 글은 사용자(담당자)가 맡음. Docs/UPPER_TEXT_DESIGN.md대로 문구 수정 · 끼어들기 한 바퀴 · 끼어들기 소리 이벤트 · 짧은 생각(ShowAside) · 일기 질문(RiseQuestion) · 캔맥주 → m_cute. 전시 씬 FlowFinal은 `FlowFinalOriginal/Artwork/` 사본을 써서 같은 내용을 그쪽에도 넣음: MarketLettering · CampChapter · OriginalMediaArtFlow · UpperProjectionParticles(UpdatePassingThought 한 줄) · UpperProjectionCompanionSignals. 캠핑 글(CampThoughts.cs)은 두 쪽이 같이 씀. Art/UpperProjection 쪽은 시험용으로 둠 | 백업 D:/ClaudeCode/tmp/claude/s/553316669509/scratchpad/upper1215/ 또는 git checkout |
 | 12/8 | `Art/UpperProjection/OriginalMediaArtFlow.cs` | 아래 화면 대사 자막(`lower.SetLines`), 엔딩 뒤 일기장, 마트 꼬리의 `cart`를 먼저 쓰기 (m_plenty 고기 두 팩). 합치기에서 방향키는 팀원 것을 씀 | 해당 줄 삭제 |
 | 12/8 | `Art/UpperProjection/MarketThoughtChat.cs` | 체험 전 설문 없앰 (사용자 결정): `surveyEnabled` 스위치(기본 꺼짐). 꺼져 있으면 입력 창 없이 바로 시작하고, 답 자리에 화면 속 물건(과자 1+1 · 어릴 때 갖고 놀던 블록 · 고양이 캔맥주 · 별 보기)이 들어감. 원래 설문 코드는 그대로 | 인스펙터에서 `surveyEnabled` 켜기 |
 | 12/8 | `Art/UpperProjection/MarketLettering.cs` | 문구 두 곳: "세일하네?" → "행사하네?", "맥주 사면 ○○ 보냉백" → "고양이 보냉백" (flow.json 문구와 맞춤) | 두 줄 되돌리기 |

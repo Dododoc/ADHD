@@ -49,12 +49,16 @@ namespace ADHD.Flow
         [Range(0, 12)] [SerializeField] int crossFrames = 5;
 
         [Header("생각 모드")]
-        [Range(0f, 1f)] [SerializeField] float dimAlpha = 0.3f;   // 12/7: 0.55 → 0.3 (흑백 톤의 대비가 너무 죽지 않게)
+        // 12/15: 분기(생각 고르기) 때 아래 화면 덮개. 예전 덮개 값(씬마다 0.3 · 0.66, 눈으로 약 25~33% 어두워짐)을 대신함.
+        // 덮개는 선형 색 공간에서 섞여 0.9 ≈ 밝기 약 60% 낮춤 (12/15 측정: 0.66 → 33%, 0.85 → 50%, 0.92 → 64%). 씬에 저장된 예전 값에 안 묶이게 새 이름
+        [Range(0f, 1f)] [SerializeField] float branchDimAlpha = 0.9f;
         [SerializeField] float dimFadeSeconds = 0.6f;
 
         [Header("대사 자막")]
         [Tooltip("12/14 사용자: 1인칭이라 대사는 목소리로 듣고 자막은 뺌. 끄면 자막 상자는 안 보이고, 대사 시각(통화 중으로 바뀌는 때)은 그대로 쓴다")]
         [SerializeField] bool showSubtitles = false;
+        [Tooltip("12/15 사용자: 아래 화면 위에 뜨는 글(자막 · 고른 생각 · 컷 라벨 · 사진 표시)을 모두 끔. 일기장 손글씨 · 폰 화면 · 계산대 가격은 영상 속 물건이라 그대로. 위 화면으로 가는 이벤트도 그대로")]
+        [SerializeField] bool lowerTexts = false;
 
         [Header("친구 전화 화면")]
         [Tooltip("이 컷이 나오는 동안 그림 속 폰 화면(비어 있음) 위에 통화 화면을 그린다. 수신 화면으로 시작해 그 컷의 대사 자막이 뜰 때 통화 중으로 바뀐다")]
@@ -180,6 +184,7 @@ namespace ADHD.Flow
         void Awake()
         {
             if (frame == null) frame = (RectTransform)transform;
+            if (!lowerTexts) { showCutLabel = false; markPhotoCuts = false; }   // 개발용 라벨도 기본 끔 (H로 잠깐 켤 수 있음)
             UiKit.Fill("Back", frame, new Color32(11, 13, 20, 255));
             if (lookShader == null) lookShader = Shader.Find("ADHD/LowerLook");
             if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
@@ -438,7 +443,7 @@ namespace ADHD.Flow
             subWho.text = who ?? ""; subWho.gameObject.SetActive(!string.IsNullOrEmpty(who));
             subText.text = (text ?? "").Replace(" / ", "\n");
             if (callOn && !callTalking) { callTalking = true; callTalkStart = Time.time; }   // 전화 컷: 상대 목소리가 들리면 받은 것
-            if (!showSubtitles) { subtitle.alpha = 0; return; }
+            if (!showSubtitles || !lowerTexts) { subtitle.alpha = 0; return; }
             subRoutine = StartCoroutine(ShowSubtitle(seconds));
         }
 
@@ -474,9 +479,10 @@ namespace ADHD.Flow
 
         void Update()
         {
+            UpdateMemo();      // 12/15 플레이 중 메모 (LowerScreenMemo.cs). 메모 중엔 멈춘 상태라 맨 앞에서 부름
             if (calibrationPaused) return;
             var c = dim.color;
-            c.a = Mathf.MoveTowards(c.a, dimOn ? dimAlpha : 0f, Time.deltaTime / Mathf.Max(0.01f, dimFadeSeconds) * Mathf.Max(0.1f, dimAlpha));
+            c.a = Mathf.MoveTowards(c.a, dimOn ? branchDimAlpha : 0f, Time.deltaTime / Mathf.Max(0.01f, dimFadeSeconds) * Mathf.Max(0.1f, branchDimAlpha));
             dim.color = c;
             if (fading)
             {
@@ -490,7 +496,6 @@ namespace ADHD.Flow
             UpdateLook();
             UpdateEdge();
             UpdateSound();
-            UpdateMemo();      // 12/15 플레이 중 메모 (LowerScreenMemo.cs)
             if (MemoOpen) return;
             var kb = Keyboard.current;
             if (nextCutKey && kb != null && (kb.nKey.wasPressedThisFrame || kb.pageDownKey.wasPressedThisFrame)) SkipRequested = true;
@@ -511,7 +516,7 @@ namespace ADHD.Flow
                 if (k.f6Key.wasPressedThisFrame) SetTestLoop(!testVideoLoop);
                 if (!hideDevelopmentLabels && k.hKey.wasPressedThisFrame) { showCutLabel = !showCutLabel; if (!showCutLabel) label.text = ""; }
                 if (k.f12Key.wasPressedThisFrame) crossFrames = crossFrames > 0 ? 0 : 5;
-                if (k.f10Key.wasPressedThisFrame) dimAlpha = dimAlpha > 0.4f ? 0.3f : dimAlpha > 0.2f ? 0.15f : dimAlpha > 0.05f ? 0f : 0.55f;
+                if (k.f10Key.wasPressedThisFrame) branchDimAlpha = branchDimAlpha > 0.7f ? 0.5f : branchDimAlpha > 0.4f ? 0.3f : branchDimAlpha > 0.05f ? 0f : 0.9f;
                 if (lookMode == LookMode.Mono || lookMode == LookMode.Color)
                 {
                     if (k.f1Key.wasPressedThisFrame) contrast = Mathf.Max(0.5f, contrast - 0.05f);
@@ -541,8 +546,8 @@ namespace ADHD.Flow
             look.SetFloat("_PixelCols", pixelCols); look.SetFloat("_PixelSteps", pixelSteps); look.SetFloat("_PixelChroma", pixelChroma); look.SetFloat("_PixelLine", pixelLine ? 1f : 0f);
             if (testVideoLoop && !loopShown && loopRoutine == null) loopRoutine = StartCoroutine(StartLoop());
             if (!showCutLabel) return;
-            string values = lookMode == LookMode.Mono || lookMode == LookMode.Color ? $"{(lookMode == LookMode.Color ? "컬러 톤" : "흑백 톤")} (F5) · 대비 {contrast:0.00} (F1·F2) · 밝기 {brightness:0.00} (F3·F4) · 알갱이 {grain:0.00} (F7·F8) · 톤 {toneSteps}단계 (F9) · 생각 중 어둡게 {dimAlpha:0.00} (F10) · 선 굵기 {lineWidth:0.0} (F11)"
-                : lookMode == LookMode.Pixel ? $"픽셀화 (F5) · 가로 {pixelCols}칸 (F1·F2) · 밝기 {pixelSteps}단계 (F3·F4) · 색 {pixelChroma}단계 (F7·F8) · 윤곽선 {(pixelLine ? "켬" : "끔")} (F11) · 생각 중 어둡게 {dimAlpha:0.00} (F10)"
+            string values = lookMode == LookMode.Mono || lookMode == LookMode.Color ? $"{(lookMode == LookMode.Color ? "컬러 톤" : "흑백 톤")} (F5) · 대비 {contrast:0.00} (F1·F2) · 밝기 {brightness:0.00} (F3·F4) · 알갱이 {grain:0.00} (F7·F8) · 톤 {toneSteps}단계 (F9) · 생각 중 어둡게 {branchDimAlpha:0.00} (F10) · 선 굵기 {lineWidth:0.0} (F11)"
+                : lookMode == LookMode.Pixel ? $"픽셀화 (F5) · 가로 {pixelCols}칸 (F1·F2) · 밝기 {pixelSteps}단계 (F3·F4) · 색 {pixelChroma}단계 (F7·F8) · 윤곽선 {(pixelLine ? "켬" : "끔")} (F11) · 생각 중 어둡게 {branchDimAlpha:0.00} (F10)"
                 : "후처리 끔 = 원본 (F5)";
             label.text = $"{labelText}{Note}{(loopShown ? "  [시험 영상 반복, F6으로 끔]" : "")}   {values} · 이음새 {(crossFrames > 0 ? crossFrames + "프레임" : "끔")} (F12)";
         }
@@ -610,6 +615,42 @@ namespace ADHD.Flow
             if (loopShown) { SetLabel(cutId, "멈춤"); return; }
             if (videoCut == cutId) { SetLabel(cutId, "멈춤 (영상 끝)"); return; }
             videoCut = null;
+            // 12/15: 화살표로 넘기거나 이어 보기로 들어오면 허브 컷 영상이 안 틀어진 채 Hold가 불려 콘티(렌더) 그림이 떴음.
+            // 영상이 있는 컷은 그 영상의 마지막 프레임을 열어 멈춰 둔다 (콘티 그림은 영상이 없거나 열기에 실패할 때만)
+            if (HasVideo(cutId)) { StopHoldVideo(); holdRoutine = StartCoroutine(HoldVideo(cutId)); SetLabel(cutId, "멈춤 (영상 끝 프레임)"); return; }
+            HoldStill(cutId);
+        }
+
+        Coroutine holdRoutine;
+        void StopHoldVideo() { if (holdRoutine != null) { StopCoroutine(holdRoutine); holdRoutine = null; } }
+
+        IEnumerator HoldVideo(string cutId)
+        {
+            KeepScreen();
+            bool ok = false;
+            yield return OpenVideo(VideoPath(cutId), false, r => ok = r);
+            if (ok)
+            {
+                bool sought = false;
+                VideoPlayer.EventHandler onSeek = _ => sought = true;
+                video.seekCompleted += onSeek;
+                video.Pause();
+                video.frame = (long)video.frameCount - 1;
+                for (float t = 0; !sought && t < 2f; t += Time.unscaledDeltaTime) yield return null;
+                video.seekCompleted -= onSeek;
+                yield return null;      // 찾은 프레임이 텍스처에 그려질 한 프레임
+                ShowVideo();
+                imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
+                videoCut = cutId;
+                SetPhotoMark(false);
+                ReleaseScreen();
+            }
+            else HoldStill(cutId);
+            holdRoutine = null;
+        }
+
+        void HoldStill(string cutId)
+        {
             var still = ContiLibrary.Frame(cutId, true);
             bool same = imgStart.texture == still && imgStart.color.a > 0.5f;   // 방금 끝난 컷의 끝 그림 그대로면 겹칠 것이 없음
             if (!same) KeepScreen();
@@ -651,6 +692,7 @@ namespace ADHD.Flow
 
         IEnumerator PlayOne(string cutId)
         {
+            StopHoldVideo();
             DiaryInkOnCut(cutId);   // 일기 손글씨: 시작 일기장(D-0)에서 미리 보기, 다른 컷에서는 지움
             yield return BeginCutFx(cutId);     // 이 컷 앞의 암전 (K3-1b)
             StartLines(cutId);      // 이 컷의 대사 자막
@@ -806,7 +848,7 @@ namespace ADHD.Flow
             if (!on && loopShown) { loopShown = false; video.Stop(); imgStart.color = new Color(1, 1, 1, 0); }
         }
 
-        public void Land(string text) { landed.text = text; StartCoroutine(FadeLand(1f, 0.25f)); }
+        public void Land(string text) { if (!lowerTexts) return; landed.text = text; StartCoroutine(FadeLand(1f, 0.25f)); }
         public void ClearLand() { if (landed.color.a > 0) StartCoroutine(FadeLand(0f, 0.6f)); }
 
         IEnumerator FadeLand(float to, float sec)
@@ -849,6 +891,7 @@ namespace ADHD.Flow
 
         public void Clear()
         {
+            StopHoldVideo();
             seenCuts.Clear(); backPending = false;
             StopCutFx(); dipped = false; if (dipCover != null) SetDip(0f);
             SetPhotoMark(false);

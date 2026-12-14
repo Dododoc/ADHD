@@ -20,6 +20,20 @@ public sealed partial class UpperProjectionParticles
             BeginWordBurst(DemoMarketWord, DriftingBounds(DemoMarketWord).center, PlaybackNow);
     }
     public event Action<int> CompanionMartResult;
+    // 12/15: 끼어드는 생각 소리용. 글이 들어오기 0.3초 전에 한 번 (0~5)
+    public event Action<int> CompanionInterruption;
+    float interruptionSoundAge = float.NegativeInfinity;
+    void SignalInterruption(float age)
+    {
+        float before = interruptionSoundAge;
+        interruptionSoundAge = age;
+        if (age > before && before > float.NegativeInfinity)
+            for (int p = 0; p < 6; p++)
+            {
+                float cue = 3.8f + p * 12.3f + (p == 0 ? .82f : .18f) - .3f;
+                if (before < cue && age >= cue) CompanionInterruption?.Invoke(p);
+            }
+    }
     internal event Action<CampChapter> CompanionCampStarted;
     public Camera CompanionCamera => projectionCamera;
     public string CompanionMainText(int word) => word < 8 ? lettering.Main[word]

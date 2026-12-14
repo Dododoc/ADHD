@@ -1886,6 +1886,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             {
                 marketEvent=PassingThoughts.TakeMarket();
                 ArrangeMarketEvent(marketEvent);
+                SignalInterruption(marketEvent);   // 12/15 소리
             }
         }
         float t=marketEventAge;

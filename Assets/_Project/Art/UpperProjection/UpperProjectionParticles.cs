@@ -1537,6 +1537,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (allowIntrusion && !reading) marketEventAge += Time.unscaledDeltaTime;
         properties.SetFloat("_IntrusionAge",allowIntrusion ? marketEventAge : -1);
         marketInterruption = allowIntrusion ? MarketInterruption(marketEventAge) : 0;
+        if (allowIntrusion) SignalInterruption(marketEventAge);
         meshRenderer.SetPropertyBlock(properties);
         float age = now - stageStart;
         switch (stage)
@@ -1835,6 +1836,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float elapsed = thoughtAge - 3.8f;
         if (elapsed <= 0) return 0;
         int pulse = Mathf.FloorToInt(elapsed / 12.3f);
+        if (pulse >= 6) return 0;   // 12/15: 한 바퀴만 (셰이더 Intrusion()과 같이)
         float start = pulse % 6 == 0 ? .82f : .18f;
         float age = elapsed - pulse * 12.3f - start;
         if (age <= -.16f || age >= 1.48f) return 0;

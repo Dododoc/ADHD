@@ -109,6 +109,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         foreach (string thought in CampThoughts.Tail) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Ambient) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Interruptions) alphabet.Append(thought);
+        foreach (string thought in CampThoughts.Asides) alphabet.Append(thought);
+        campLettering = lettering;
         dots = new CampDotType(lettering,alphabet.ToString());
         for (int i = 0; i < driftTravel.Length; i++)
         {
@@ -377,6 +379,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             outgoingFringe = null;
             RequireNewFocus();
             ChangePhase(Phase.Interrupted, now);
+            CompanionInterruption?.Invoke(interruption);   // 12/15 소리용
             return;
         }
 
@@ -715,6 +718,45 @@ internal sealed partial class CampChapter : MonoBehaviour
                 fringe?.Paint(now - tailsOpened, 1 - p, selectedRow, 1 - p);
                 break;
         }
+        PaintAsides(now);
+    }
+
+    // 12/15: 짧은 생각 (주변 글 방식 33/468 · α.74 · 깜빡임)과 마지막 일기 질문 (끼어들기 점 글씨 72 → 5초 머묾 → 흩어짐)
+    internal event System.Action<int> CompanionInterruption;
+    private MarketLettering campLettering;
+    private readonly List<(string text, Vector2 at, float start, float seconds)> asides = new();
+    private string question;
+    private float questionStart;
+    private const float QuestionHold = 5f, QuestionScatter = 1.6f;
+
+    internal void ShowAside(string text, Vector2 at, float seconds) => asides.Add((text, at, PlaybackTime, seconds));
+
+    internal void RiseQuestion(string text)
+    {
+        if (string.IsNullOrEmpty(text)) return;
+        campLettering?.Cache(text);
+        question = text;
+        questionStart = PlaybackTime;
+    }
+
+    private void PaintAsides(float now)
+    {
+        for (int i = asides.Count - 1; i >= 0; i--)
+        {
+            var a = asides[i];
+            float t = now - a.start;
+            if (t > a.seconds) { asides.RemoveAt(i); continue; }
+            float shown = Ease(t / .47f) * (1 - Ease((t - (a.seconds - .81f)) / .81f));
+            float flicker = Mathf.Pow(Mathf.Max(0, Mathf.Sin((now - began) * .71f + i * 2.1f)), 11);
+            Write(a.text, a.at, 33, 468, .74f * shown, (.58f * flicker + .5f * (1 - shown)) * shown);
+        }
+        if (question == null) return;
+        float q = now - questionStart;
+        float rise = Ease((q - .24f) / .47f);
+        float scatter = Ease((q - .71f - QuestionHold) / QuestionScatter);
+        if (scatter >= 1) { question = null; return; }
+        Write(question, new(.50f, .470f), 72, 1000, rise * (1 - scatter),
+            rise * (.50f + .60f * (1 - rise)) * (1 - scatter) + 1.4f * scatter * (1 - scatter * .6f));
     }
 
     private void DrawAmbient(float now)

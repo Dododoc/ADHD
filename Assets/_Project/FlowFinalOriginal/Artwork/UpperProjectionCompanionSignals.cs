@@ -23,6 +23,9 @@ public sealed partial class UpperProjectionParticles
             BeginWordBurst(DemoMarketWord, DriftingBounds(DemoMarketWord).center, PlaybackNow);
     }
     public event Action<int> CompanionMartResult;
+    // 12/15: 끼어드는 생각이 뜰 때 한 번 (MarketLettering.Interruptions 줄 번호). 소리용
+    public event Action<int> CompanionInterruption;
+    void SignalInterruption(int row) => CompanionInterruption?.Invoke(row);
     internal event Action<CampChapter> CompanionCampStarted;
     public Camera CompanionCamera => projectionCamera;
     public string CompanionMainText(int word) => word < 8 ? lettering.Main[word]
