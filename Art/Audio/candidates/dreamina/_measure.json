@@ -1,0 +1,72 @@
+[
+ {
+  "file": "K1-1e+K2-1_dm25draft_v1.wav",
+  "dur": 5.95,
+  "lufs": "-31.8",
+  "lra": "7.1",
+  "tp": "-9.2",
+  "rms": "-34.941067",
+  "peak": "-9.229001",
+  "sil_total": 0,
+  "sil_starts": [],
+  "win_min": -40.6,
+  "win_max": -30.8,
+  "size": 1050056
+ },
+ {
+  "file": "K1-1k+K2-1k+K2k-1_dm25draft_v1.wav",
+  "dur": 15.97,
+  "lufs": "-32.7",
+  "lra": "10.1",
+  "tp": "-8.1",
+  "rms": "-36.007635",
+  "peak": "-8.168193",
+  "sil_total": 0,
+  "sil_starts": [],
+  "win_min": -42.8,
+  "win_max": -30.1,
+  "size": 2816880
+ },
+ {
+  "file": "K3-1k_dm25draft_v1.wav",
+  "dur": 3.97,
+  "lufs": "-29.3",
+  "lra": "0.5",
+  "tp": "-10.8",
+  "rms": "-31.587028",
+  "peak": "-10.784751",
+  "sil_total": 0,
+  "sil_starts": [],
+  "win_min": -35.6,
+  "win_max": -29.1,
+  "size": 700080
+ },
+ {
+  "file": "K3-1k_dm25draft_v2.wav",
+  "dur": 3.97,
+  "lufs": "-34.5",
+  "lra": "0.4",
+  "tp": "-20.2",
+  "rms": "-36.485464",
+  "peak": "-20.225020",
+  "sil_total": 0,
+  "sil_starts": [],
+  "win_min": -38.5,
+  "win_max": -35.0,
+  "size": 700080
+ },
+ {
+  "file": "M1-3w+K0b-1_dm25draft_v1.wav",
+  "dur": 19.97,
+  "lufs": "-30.0",
+  "lra": "11.8",
+  "tp": "-12.2",
+  "rms": "-32.390605",
+  "peak": "-12.366358",
+  "sil_total": 0,
+  "sil_starts": [],
+  "win_min": -42.1,
+  "win_max": -20.6,
+  "size": 3522480
+ }
+]

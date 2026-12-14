@@ -15,7 +15,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 P = lambda *a: os.path.join(ROOT, *a)
 OUT = P("Art", "Audio", "timeline", "sound_timeline.html")
 FFPROBE = os.environ.get("FFPROBE") or "ffprobe"
-AUDIO_DIRS = ["Assets/_Project/Audio", "Art/Audio/candidates", "Art/Audio/freesound", "Art/Audio/voice", "Art/Audio/edit", "Art/Audio/work"]
+AUDIO_DIRS = ["Assets/_Project/Audio", "Art/Audio/team", "Art/Audio/candidates", "Art/Audio/freesound", "Art/Audio/voice", "Art/Audio/edit"]   # 저장소에 올라간 폴더만 (work는 시험용이라 뺌)
 AUDIO_EXT = (".wav", ".mp3", ".ogg")
 
 

@@ -45,24 +45,17 @@ button:hover{border-color:var(--acc);cursor:pointer}button.on{background:#3a2f22
   <label>마트 생각</label><select id="mi"></select><label>꼬리</label><select id="mk"></select>
   <label>캠핑 생각</label><select id="ci"></select><label>꼬리</label><select id="ck"></select>
   <span id="ending"></span>
-  <button id="play">▶ 재생 (스페이스)</button><button id="home">⏮ 처음</button>
+  <button id="help2" style="font-size:15px">❓ 쓰는 법</button><button id="play">▶ 재생 (스페이스)</button><button id="home">⏮ 처음</button>
   <button id="exp">내보내기 (sound_cues.json)</button><button id="imp">불러오기</button><input type="file" id="impf" accept=".json" hidden>
   <button id="repo" title="브라우저에 저장된 작업 대신 저장소의 sound_cues.json으로">저장소 것으로</button>
   <span id="saved"></span>
 </div>
+<div id="guide" style="display:none;position:fixed;inset:0;background:#000b;z-index:50;align-items:center;justify-content:center"><div style="background:#1c2029;border:1px solid #3d465e;border-radius:10px;max-width:980px;width:92%;max-height:88vh;overflow:auto;padding:28px 34px;font-size:19px;line-height:1.7"><div style="display:flex;align-items:center;margin-bottom:10px"><b style="font-size:24px">소리 타임라인 쓰는 법</b><button id="gclose" style="margin-left:auto;font-size:17px;padding:6px 16px">닫기 (Esc)</button></div><ol style="padding-left:26px;margin:0"><li style="margin:10px 0">위에서 경로를 고르면 그 경로의 영상이 아래 타임라인에 이어 붙어요. 엔딩은 자동으로 정해져요.</li><li style="margin:10px 0">오른쪽 소리 목록에서 파일을 끌어 <b>사건</b> 줄에 놓으면 그 자리의 <b>컷 + 초</b>로 저장돼요. 같은 컷은 다른 경로에서도 같은 순간에 나요.</li><li style="margin:10px 0">바탕음은 파일을 <b>바탕음</b> 줄에 놓은 뒤, 그 줄에서 컷 칸을 끌어 칠하면(다시 끌면 지움) 그 컷들 동안 반복돼요.</li><li style="margin:10px 0">소리 칸을 누르면 왼쪽 영상 아래 칸에서 초 · 음량 · 페이드를 고쳐요. 칸을 옆으로 끌면 옮겨져요.</li><li style="margin:10px 0">빗금 = 영상이 끝난 화면에서 멈춘 시간(생각 고르기 · 대사 · 일기 글씨). 여기 놓은 소리도 그대로 나요.</li><li style="margin:10px 0">목록에 없는 내 PC의 소리는 탐색기에서 소리 목록이나 타임라인으로 바로 끌어 오면 돼요(노란 글씨). 이 파일들은 내보낸 json과 <b>같이 보내 주세요</b>.</li><li style="margin:10px 0">작업은 이 브라우저에 자동 저장돼요. 다 되면 <b>내보내기</b> → 받은 sound_cues.json을 보내 주세요.</li></ol><p style="color:#8a93a6;font-size:16px;margin-top:18px">이 창은 위의 ❓ 쓰는 법 버튼으로 언제든 다시 열 수 있어요.</p></div></div>
 <div id="mid">
   <div id="left">
-    <div id="vwrap"><video id="vid" muted playsinline preload="auto"></video><div id="vsub"></div><div id="vnote"></div></div>
+    <div id="vwrap"><video id="vid" muted playsinline preload="auto"></video><div id="vsub"></div><div id="vnote"></div><div id="vwarn" style="display:none;position:absolute;inset:0;background:#000c;padding:30px;font-size:15px;line-height:1.6">영상을 못 찾았어요.<br>이 페이지는 <b>저장소 안의 파일</b>을 열어야 영상 · 소리가 나와요.<br>저장소를 pull 한 뒤 <code>Art/Audio/timeline/sound_timeline.html</code>을 열어 주세요.</div></div>
     <div id="now"></div>
-    <div id="insp"><div id="help">
-      <b>쓰는 법</b><br>
-      1. 위에서 경로를 고르면 그 경로의 영상이 아래 타임라인에 이어 붙어요. 엔딩은 자동으로 정해져요.<br>
-      2. 오른쪽 소리 목록에서 파일을 끌어 <b>사건</b> 줄에 놓으면 그 자리의 <b>컷 + 초</b>로 저장돼요. 같은 컷은 다른 경로에서도 같은 순간에 나요.<br>
-      3. 바탕음은 파일을 <b>바탕음</b> 줄에 놓은 뒤, 그 줄에서 컷 칸을 끌어 칠하면(다시 끌면 지움) 그 컷들 동안 반복돼요.<br>
-      4. 소리 칸을 누르면 여기서 초 · 음량 · 페이드를 고쳐요. 칸을 옆으로 끌면 옮겨져요.<br>
-      5. 빗금 = 영상이 끝난 화면에서 멈춘 시간(생각 고르기 · 대사 · 일기 글씨). 여기 놓은 소리도 그대로 나요.<br>
-      6. 작업은 이 브라우저에 자동 저장돼요. 다 되면 <b>내보내기</b> → 받은 sound_cues.json을 보내 주세요.
-    </div></div>
+    <div id="insp"><div id="help" style="font-size:14px">소리 칸을 누르면 여기서 고쳐요. 쓰는 법은 위의 <b>❓ 쓰는 법</b> 버튼.</div></div>
   </div>
   <div id="right">
     <div style="display:flex;gap:6px"><input id="q" placeholder="소리 파일 찾기 (이름 · 폴더)" style="flex:1"><span id="fcount" style="color:var(--dim);align-self:center"></span></div>
@@ -78,6 +71,8 @@ const FLOW = __FLOW__, DUR = __DUR__, FILES = __FILES__, REPO_CUES = __CUES__;
 const ROOT = '../../../', LS = 'adhd_sound_cues_v1', WAIT = 3, DIARY_HOLD = 14, BLINK = 0.35, DEF_DUR = 4;
 const $ = id => document.getElementById(id);
 const enc = p => p.split('/').map(encodeURIComponent).join('/');
+const BLOBS = {};      // 내 PC에서 끌어 온 소리: 경로 → blob 주소 (저장소에 아직 없음)
+const src = p => BLOBS[p] || ROOT + enc(p);
 const fdur = p => (FILES.find(f => f.p === p) || {}).d || 1;
 const short = p => p.split('/').pop();
 let CUES = load(), pps = 40, segs = [], total = 0, sel = null, selAmb = null;
@@ -178,7 +173,9 @@ const sc = $('scroll');
 function tFromEvent(e){ const r = $('canvas').getBoundingClientRect(); return Math.max(0, Math.min(total, (e.clientX - r.left) / pps)); }
 sc.addEventListener('dragover', e => { e.preventDefault(); });
 sc.addEventListener('drop', e => {
-  e.preventDefault(); const path = e.dataTransfer.getData('text/plain'); if (!path) return;
+  e.preventDefault();
+  if (e.dataTransfer.files && e.dataTransfer.files.length) { const t = tFromEvent(e), lane = e.target.closest('#ambLane') ? 'amb' : 'sfx'; addLocal(e.dataTransfer.files).then(ps => ps.forEach((p, i) => addAt(p, t + i * 0.5, lane))); return; }
+  const path = e.dataTransfer.getData('text/plain'); if (!path) return;
   addAt(path, tFromEvent(e), e.target.closest('#ambLane') ? 'amb' : 'sfx');
 });
 function addAt(path, t, lane){
@@ -235,20 +232,36 @@ function inspector(){
   }
 }
 
+// ---------- 내 PC 소리 (목록에 끌어 놓거나 타임라인에 바로) ----------
+function idb(){ return new Promise((ok, no) => { const r = indexedDB.open('adhd_sound', 1); r.onupgradeneeded = () => r.result.createObjectStore('files'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }); }
+async function addLocal(list){
+  const db = await idb(), out = [];
+  for (const f of list) { if (!/\.(wav|mp3|ogg)$/i.test(f.name)) continue; const p = 'Art/Audio/team/' + f.name;
+    await new Promise(ok => { const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(f, p); tx.oncomplete = ok; });
+    await regLocal(p, f); out.push(p); }
+  listFiles(); return out;
+}
+function regLocal(p, blob){ return new Promise(ok => { BLOBS[p] = URL.createObjectURL(blob); const a = new Audio(BLOBS[p]); a.onloadedmetadata = () => { put(a.duration); }; a.onerror = () => put(0); function put(d){ const ex = FILES.find(x => x.p === p); if (ex) { ex.d = d; ex.local = true; } else FILES.unshift({ p, d: +(+d).toFixed(2), local: true }); ok(); } }); }
+async function loadLocal(){ try { const db = await idb(); const tx = db.transaction('files'); const st = tx.objectStore('files'); const keys = await new Promise(ok => { const r = st.getAllKeys(); r.onsuccess = () => ok(r.result); });
+  for (const k of keys) { const b = await new Promise(ok => { const r = db.transaction('files').objectStore('files').get(k); r.onsuccess = () => ok(r.result); }); if (b) await regLocal(k, b); } listFiles(); render(); } catch (e) {} }
+$('files').addEventListener('dragover', e => e.preventDefault());
+$('files').addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files && e.dataTransfer.files.length) addLocal(e.dataTransfer.files); });
+
 // ---------- 소리 목록 ----------
 let prevAudio = null;
-function preview(p){ if (prevAudio) { prevAudio.pause(); const same = prevAudio.dataset.p === p; prevAudio = null; if (same) return; } prevAudio = new Audio(ROOT + enc(p)); prevAudio.dataset.p = p; prevAudio.play(); }
+function preview(p){ if (prevAudio) { prevAudio.pause(); const same = prevAudio.dataset.p === p; prevAudio = null; if (same) return; } prevAudio = new Audio(src(p)); prevAudio.dataset.p = p; prevAudio.play(); }
 function listFiles(){
   const q = $('q').value.trim().toLowerCase(); const fs = FILES.filter(f => !q || f.p.toLowerCase().includes(q));
   $('fcount').textContent = fs.length + ' / ' + FILES.length;
-  $('files').innerHTML = fs.map(f => { const parts = f.p.split('/'); return `<div class="f" draggable="true" data-p="${f.p}" title="${f.p}"><button data-pre="${f.p}">▶</button><span class="n">${parts.pop()}</span><span class="g">${parts.slice(-2).join('/')}</span><span class="d">${f.d ? f.d.toFixed(1) + '초' : ''}</span></div>`; }).join('');
+  $('files').innerHTML = fs.map(f => { const parts = f.p.split('/'); return `<div class="f" draggable="true" data-p="${f.p}" title="${f.p}"><button data-pre="${f.p}">▶</button><span class="n">${parts.pop()}</span><span class="g"${f.local ? ' style="color:#ffd166"' : ''}>${f.local ? '내 PC → 같이 보내기' : parts.slice(-2).join('/')}</span><span class="d">${f.d ? f.d.toFixed(1) + '초' : ''}</span></div>`; }).join('');
 }
 $('files').addEventListener('dragstart', e => { const f = e.target.closest('.f'); if (f) e.dataTransfer.setData('text/plain', f.dataset.p); });
 $('files').addEventListener('click', e => { const b = e.target.closest('button[data-pre]'); if (b) preview(b.dataset.pre); });
 $('q').oninput = listFiles;
 
 // ---------- 재생 ----------
-const vid = $('vid'); let T = 0, playing = false, last = 0, loaded = null, live = [], ambEl = new Map();
+const vid = $('vid'); vid.onerror = () => { if (vid.getAttribute('src')) $('vwarn').style.display = 'block'; }; vid.onloadeddata = () => $('vwarn').style.display = 'none';
+let T = 0, playing = false, last = 0, loaded = null, live = [], ambEl = new Map();
 function seek(t){ stopSfx(); T = Math.max(0, Math.min(total, t)); syncVideo(true); drawHead(); status(); }
 function toggle(){ playing = !playing; $('play').textContent = playing ? '⏸ 멈춤 (스페이스)' : '▶ 재생 (스페이스)'; $('play').classList.toggle('on', playing); last = performance.now();
   if (!playing) { vid.pause(); stopSfx(); ambEl.forEach(el => el.pause()); } else syncVideo(true); }
@@ -272,7 +285,7 @@ function frame(now){
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (playing) {
     const t0 = T; T = Math.min(total, T + dt);
-    occ().forEach(o => { if (!o.off && o.t > t0 && o.t <= T) { const el = new Audio(ROOT + enc(o.c.file)); el.volume = o.c.fin > 0 ? 0 : Math.min(1, o.c.vol); el.play().catch(() => {}); live.push({ el, c: o.c, t: 0 }); } });
+    occ().forEach(o => { if (!o.off && o.t > t0 && o.t <= T) { const el = new Audio(src(o.c.file)); el.volume = o.c.fin > 0 ? 0 : Math.min(1, o.c.vol); el.play().catch(() => {}); live.push({ el, c: o.c, t: 0 }); } });
     live = live.filter(l => { l.t += dt; if (l.el.ended) return false; const len = l.el.duration || fdur(l.c.file); let g = 1; if (l.c.fin > 0) g *= Math.min(1, l.t / l.c.fin); if (l.c.fout > 0) g *= Math.max(0, Math.min(1, (len - l.t) / l.c.fout)); l.el.volume = Math.max(0, Math.min(1, l.c.vol * g)); return true; });
     if (T >= total) toggle();
     syncVideo(false); drawHead(); status();
@@ -280,7 +293,7 @@ function frame(now){
   }
   const s = segAt(T);
   CUES.amb.forEach(a => {
-    let el = ambEl.get(a.id); if (!el) { el = new Audio(ROOT + enc(a.file)); el.loop = true; el.volume = 0; el._v = 0; ambEl.set(a.id, el); }
+    let el = ambEl.get(a.id); if (!el) { el = new Audio(src(a.file)); el.loop = true; el.volume = 0; el._v = 0; ambEl.set(a.id, el); }
     const target = playing && s && a.cuts.includes(s.cut) ? +a.vol : 0;
     el._v = target > el._v ? Math.min(target, el._v + dt * Math.max(0.05, a.vol) / Math.max(0.05, a.fade)) : Math.max(target, el._v - dt * Math.max(0.05, a.vol) / Math.max(0.05, a.fade));
     el.volume = Math.max(0, Math.min(1, el._v));
@@ -290,6 +303,10 @@ function frame(now){
   ambEl.forEach((el, id) => { if (!CUES.amb.some(a => a.id === id)) { el.pause(); ambEl.delete(id); } });
   requestAnimationFrame(frame);
 }
+const guide = on => { $('guide').style.display = on ? 'flex' : 'none'; if (!on) localStorage.setItem(LS + '_guided', '1'); };
+$('help2').onclick = () => guide(true); $('gclose').onclick = () => guide(false); $('guide').onclick = e => { if (e.target.id === 'guide') guide(false); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') guide(false); });
+if (!localStorage.getItem(LS + '_guided') && location.hash !== '#selftest') guide(true);
 $('play').onclick = toggle; $('home').onclick = () => seek(0);
 document.addEventListener('keydown', e => { if (e.target.matches('input,select')) return; if (e.code === 'Space') { e.preventDefault(); toggle(); } if (e.key === 'ArrowRight') seek(T + 1); if (e.key === 'ArrowLeft') seek(T - 1); if (e.key === 'Delete' && sel) { CUES.sfx = CUES.sfx.filter(x => x !== sel); sel = null; save(); render(); } });
 $('exp').onclick = exportJSON; $('imp').onclick = () => $('impf').click();
@@ -300,7 +317,7 @@ $('repo').onclick = () => { if (!confirm('브라우저 작업을 지우고 저�
 refreshSelects();
 try { const r = JSON.parse(localStorage.getItem(LS + '_route') || 'null'); if (r) { $('mi').value = r[0]; refreshSelects(); $('mk').value = r[1]; $('ci').value = r[2]; refreshSelects(); $('ck').value = r[3]; } } catch (e) {}
 if (location.hash === '#selftest') { localStorage.removeItem(LS); CUES = { version: 1, amb: [], sfx: [] }; }
-listFiles(); rebuild(); save(); requestAnimationFrame(t => { last = t; frame(t); });
+listFiles(); rebuild(); save(); loadLocal(); requestAnimationFrame(t => { last = t; frame(t); });
 if (location.hash === '#selftest') {     // 점검용: 끌어 놓기와 같은 함수로 소리를 넣고 내보낼 내용을 제목에 씀
   const s4 = segs[4]; addAt(FILES[0].p, s4.start + 1.25, 'sfx'); addAt(FILES[0].p, segs[3].start + 0.5, 'amb');
   CUES.amb[0].cuts.push(segs[5].cut); selAmb = null; sel = CUES.sfx[0]; render();
