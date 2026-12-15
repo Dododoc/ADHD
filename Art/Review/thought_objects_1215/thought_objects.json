@@ -1,0 +1,4589 @@
+{
+ "note": "12/15 위 화면 생각 ↔ 아래 영상 물건. box = [x, y, w, h] 1920×1080 기준(왼쪽 위 원점). 원본 영상은 1280×720이라 1.5배 한 값. t = 그 컷 재생 초. 0.1 단위 눈대중(10% 격자 시트로 잼).",
+ "video_size": [
+  1280,
+  720
+ ],
+ "frame": [
+  1920,
+  1080
+ ],
+ "items": [
+  {
+   "id": "T001",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "일단 고기 담으러 가볼까",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "정육 코너 진열대",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      480,
+      389,
+      672,
+      184
+     ],
+     "crop": "crops/T001_S1-3_1.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-1",
+     "clip": "정육 코너로 걸어감",
+     "visible_sec": [
+      0,
+      8
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "box": [
+        480,
+        432,
+        730,
+        216
+       ],
+       "crop": "crops/T001_MA-1_0.jpg"
+      },
+      {
+       "t": 4,
+       "box": [
+        518,
+        508,
+        1344,
+        410
+       ],
+       "crop": "crops/T001_MA-1_4.jpg"
+      },
+      {
+       "t": 7,
+       "box": [
+        0,
+        410,
+        1920,
+        454
+       ],
+       "crop": "crops/T001_MA-1_7.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T002",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "아까 사려던 게 뭐였더라 (폰 메모)",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "폰 (갈림길엔 없음, 다음 영상에서 올라옴)",
+   "no_object": true,
+   "suggestion": "갈림길 화면에선 카트 손잡이 아래(화면 아래 가운데, x 760~1160, y 980~1080)에서 입자를 올리거나, 폰 메모 영상(MA-2) 2.5초부터 폰에서",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [
+    {
+     "cut": "MA-2",
+     "clip": "걷다가 폰 메모를 꺼냄",
+     "visible_sec": [
+      2.2,
+      4
+     ],
+     "keys": [
+      {
+       "t": 2.5,
+       "box": [
+        768,
+        356,
+        518,
+        724
+       ],
+       "crop": "crops/T002_MA-2_2.5.jpg"
+      },
+      {
+       "t": 3.0,
+       "box": [
+        672,
+        292,
+        576,
+        788
+       ],
+       "crop": "crops/T002_MA-2_3.0.jpg"
+      },
+      {
+       "t": 3.5,
+       "box": [
+        653,
+        292,
+        538,
+        788
+       ],
+       "crop": "crops/T002_MA-2_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T003",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "저기 라면 1+1 행사하네?",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "1+1 행사표 (천장 매달림)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      1344,
+      43,
+      250,
+      248
+     ],
+     "crop": "crops/T003_S1-3_1.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-3",
+     "clip": "1+1 라면 매대로 다가감",
+     "visible_sec": [
+      0,
+      5.5
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "box": [
+        1382,
+        22,
+        230,
+        194
+       ],
+       "crop": "crops/T003_MA-3_0.jpg"
+      },
+      {
+       "t": 2.75,
+       "box": [
+        1056,
+        184,
+        326,
+        216
+       ],
+       "crop": "crops/T003_MA-3_2.75.jpg"
+      },
+      {
+       "t": 4.8,
+       "box": [
+        768,
+        248,
+        346,
+        292
+       ],
+       "crop": "crops/T003_MA-3_4.8.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T004",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "저기는 라면 시식행사 중인가?",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "라면 시식 매대 (직원 + 냄비)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      0,
+      324,
+      422,
+      410
+     ],
+     "crop": "crops/T004_S1-3_1.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M2-1",
+     "clip": "시식 매대로 다가감",
+     "visible_sec": [
+      0,
+      8
+     ],
+     "keys": [
+      {
+       "t": 0,
+       "box": [
+        0,
+        324,
+        422,
+        432
+       ],
+       "crop": "crops/T004_M2-1_0.jpg"
+      },
+      {
+       "t": 5,
+       "box": [
+        403,
+        108,
+        288,
+        324
+       ],
+       "crop": "crops/T004_M2-1_5.jpg"
+      },
+      {
+       "t": 7,
+       "box": [
+        922,
+        270,
+        576,
+        540
+       ],
+       "crop": "crops/T004_M2-1_7.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T005",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "(진동) 뭐지 연락왔나",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "폰 (갈림길엔 없음)",
+   "no_object": true,
+   "suggestion": "진동이니 화면 아래 오른쪽(주머니 자리, x 1500~1920, y 900~1080)에서 떨리듯 입자를 내거나, 폰 확인 영상(MA-5) 2.5초부터 폰에서",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [
+    {
+     "cut": "MA-5",
+     "clip": "걷다가 폰을 꺼냄",
+     "visible_sec": [
+      2.2,
+      4
+     ],
+     "keys": [
+      {
+       "t": 2.5,
+       "box": [
+        768,
+        356,
+        518,
+        724
+       ],
+       "crop": "crops/T005_MA-5_2.5.jpg"
+      },
+      {
+       "t": 3.0,
+       "box": [
+        672,
+        292,
+        576,
+        788
+       ],
+       "crop": "crops/T005_MA-5_3.0.jpg"
+      },
+      {
+       "t": 3.5,
+       "box": [
+        653,
+        292,
+        538,
+        788
+       ],
+       "crop": "crops/T005_MA-5_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T006",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "아까 주차장에서 본 고양이 사진...",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "폰 (갈림길엔 없음, 기억)",
+   "no_object": true,
+   "suggestion": "기억이라 갈림길엔 물건이 없음. 사진 보기 영상(MA-6) 2.5초부터 폰에서. 앞서 차에서 내려 고양이를 본 영상(O-4)과 이어 줘도 좋음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [
+    {
+     "cut": "MA-6",
+     "clip": "걷다가 폰 사진첩을 꺼냄",
+     "visible_sec": [
+      2.2,
+      4
+     ],
+     "keys": [
+      {
+       "t": 2.5,
+       "box": [
+        768,
+        356,
+        518,
+        724
+       ],
+       "crop": "crops/T006_MA-6_2.5.jpg"
+      },
+      {
+       "t": 3.0,
+       "box": [
+        672,
+        292,
+        576,
+        788
+       ],
+       "crop": "crops/T006_MA-6_3.0.jpg"
+      },
+      {
+       "t": 3.5,
+       "box": [
+        653,
+        292,
+        538,
+        788
+       ],
+       "crop": "crops/T006_MA-6_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T007",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "오 레고 코너다",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "장난감 코너 (1+1 매대 뒤, 주황 깃발 진열장)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      1171,
+      259,
+      230,
+      173
+     ],
+     "crop": "crops/T007_S1-3_1.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M5-1",
+     "clip": "장난감 코너로 카트를 돌림",
+     "visible_sec": [
+      3.4,
+      9
+     ],
+     "keys": [
+      {
+       "t": 3.4,
+       "box": [
+        576,
+        54,
+        672,
+        378
+       ],
+       "crop": "crops/T007_M5-1_3.4.jpg"
+      },
+      {
+       "t": 4.5,
+       "box": [
+        422,
+        76,
+        960,
+        594
+       ],
+       "crop": "crops/T007_M5-1_4.5.jpg"
+      },
+      {
+       "t": 7.9,
+       "box": [
+        230,
+        76,
+        1690,
+        972
+       ],
+       "crop": "crops/T007_M5-1_7.9.jpg"
+      }
+     ]
+    }
+   ],
+   "note": "갈림길에선 작고 흐림. 확실한 건 장난감 코너 영상"
+  },
+  {
+   "id": "T008",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "지난번 캠핑 진짜 재밌었는데",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "랜턴처럼 보이는 검정·흰 병 진열 (왼쪽 선반)",
+   "no_object": false,
+   "suggestion": "약한 연결. 랜턴 모양 병을 캠핑 랜턴으로 읽게 하거나, 없다고 보고 폰(추억 사진)으로",
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      0,
+      378,
+      115,
+      540
+     ],
+     "crop": "crops/T008_S1-3_1.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-8",
+     "clip": "왼쪽 선반 쪽으로 걸어감",
+     "visible_sec": [
+      0,
+      4
+     ],
+     "keys": [
+      {
+       "t": 2,
+       "box": [
+        0,
+        270,
+        864,
+        648
+       ],
+       "crop": "crops/T008_MA-8_2.jpg"
+      },
+      {
+       "t": 3.5,
+       "box": [
+        0,
+        0,
+        1056,
+        918
+       ],
+       "crop": "crops/T008_MA-8_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T009",
+   "group": "mart_initial",
+   "thought_type": "초기 선택",
+   "text": "어? 고양이 캔맥주다!",
+   "current_timing": "마트 갈림길 정지 화면(S1-3 끝 3.0초에서 멈춤) 동안 9개 초기 생각으로 뜸 (12/15 추가된 9번째, 옆쪽 작은 글씨)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "맥주 냉장고 (갈림길엔 없음)",
+   "no_object": true,
+   "suggestion": "갈림길엔 냉장고가 안 보임. 캔맥주 영상(M6-1) 2.1초부터 냉장고 · 1+1 받침대에서",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [
+    {
+     "cut": "M6-1",
+     "clip": "맥주 냉장고로 다가감",
+     "visible_sec": [
+      2.1,
+      8.5
+     ],
+     "keys": [
+      {
+       "t": 2.1,
+       "box": [
+        768,
+        162,
+        922,
+        648
+       ],
+       "crop": "crops/T009_M6-1_2.1.jpg"
+      },
+      {
+       "t": 4.25,
+       "box": [
+        845,
+        130,
+        1075,
+        626
+       ],
+       "crop": "crops/T009_M6-1_4.25.jpg"
+      },
+      {
+       "t": 7.4,
+       "box": [
+        576,
+        0,
+        1344,
+        972
+       ],
+       "crop": "crops/T009_M6-1_7.4.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T010",
+   "group": "mart_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "심심한데 음악 들으면서 할까",
+   "current_timing": "마트 갈림길 정지 화면 가장자리의 작은 배경 생각 (MarketLettering Ambient)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음(그냥 떠오름) 또는 화면 위 천장 스피커 자리",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T011",
+   "group": "mart_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "사람 너무 많다, 어지러워",
+   "current_timing": "마트 갈림길 정지 화면 가장자리의 작은 배경 생각 (MarketLettering Ambient)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": "지나가는 손님 (초록 셔츠 여자)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      1306,
+      270,
+      230,
+      540
+     ],
+     "crop": "crops/T011_S1-3_0.jpg"
+    },
+    {
+     "t": 1.5,
+     "box": [
+      1344,
+      270,
+      230,
+      594
+     ],
+     "crop": "crops/T011_S1-3_1.5.jpg"
+    },
+    {
+     "t": 2.6,
+     "box": [
+      1651,
+      270,
+      230,
+      594
+     ],
+     "crop": "crops/T011_S1-3_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T012",
+   "group": "mart_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "이렇게 놀러 나오는 게 얼마 만이지",
+   "current_timing": "마트 갈림길 정지 화면 가장자리의 작은 배경 생각 (MarketLettering Ambient)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T013",
+   "group": "mart_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "계산대 줄 길겠다",
+   "current_timing": "마트 갈림길 정지 화면 가장자리의 작은 배경 생각 (MarketLettering Ambient)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "계산대는 안 보임. 벽시계(15:02, x 960 y 65 115×54)에서 올리면 \"시간\" 느낌",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T014",
+   "group": "mart_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "저기 지나가는 애기 귀엽다",
+   "current_timing": "마트 갈림길 정지 화면 가장자리의 작은 배경 생각 (MarketLettering Ambient)",
+   "cut": "S1-3",
+   "clip": "마트 갈림길 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "아이가 화면에 없음. 없음으로 두거나 문구를 화면에 있는 사람으로",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T015",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "와 이거 때깔 좋다",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고기)",
+   "cut": "MA-1",
+   "clip": "정육 코너로 걸어간 끝",
+   "object": "정육 진열대 고기 팩",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    6,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      0,
+      410,
+      1920,
+      454
+     ],
+     "crop": "crops/T015_MA-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M1-1",
+     "clip": "고기 팩을 집어 비교",
+     "visible_sec": [
+      0,
+      7.5
+     ],
+     "keys": [
+      {
+       "t": 2.8,
+       "box": [
+        0,
+        0,
+        1920,
+        864
+       ],
+       "crop": "crops/T015_M1-1_2.8.jpg"
+      },
+      {
+       "t": 4.7,
+       "box": [
+        672,
+        594,
+        480,
+        486
+       ],
+       "crop": "crops/T015_M1-1_4.7.jpg"
+      },
+      {
+       "t": 6.6,
+       "box": [
+        0,
+        270,
+        1920,
+        756
+       ],
+       "crop": "crops/T015_M1-1_6.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T016",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "삼겹살 몇 근, 목살 몇 근?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고기)",
+   "cut": "MA-1",
+   "clip": "정육 코너로 걸어간 끝",
+   "object": "정육 진열대 고기 팩",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    6,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      0,
+      410,
+      1920,
+      454
+     ],
+     "crop": "crops/T016_MA-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M1-1",
+     "clip": "고기 팩을 집어 비교",
+     "visible_sec": [
+      0,
+      7.5
+     ],
+     "keys": [
+      {
+       "t": 2.8,
+       "box": [
+        0,
+        0,
+        1920,
+        864
+       ],
+       "crop": "crops/T016_M1-1_2.8.jpg"
+      },
+      {
+       "t": 4.7,
+       "box": [
+        672,
+        594,
+        480,
+        486
+       ],
+       "crop": "crops/T016_M1-1_4.7.jpg"
+      },
+      {
+       "t": 6.6,
+       "box": [
+        0,
+        270,
+        1920,
+        756
+       ],
+       "crop": "crops/T016_M1-1_6.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T017",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "저번에 고기 좀 부족했으니까 넉넉히 담자",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고기)",
+   "cut": "MA-1",
+   "clip": "정육 코너로 걸어간 끝",
+   "object": "정육 진열대 고기 팩",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    6,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      0,
+      410,
+      1920,
+      454
+     ],
+     "crop": "crops/T017_MA-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M1-1",
+     "clip": "고기 팩을 집어 비교",
+     "visible_sec": [
+      0,
+      7.5
+     ],
+     "keys": [
+      {
+       "t": 2.8,
+       "box": [
+        0,
+        0,
+        1920,
+        864
+       ],
+       "crop": "crops/T017_M1-1_2.8.jpg"
+      },
+      {
+       "t": 4.7,
+       "box": [
+        672,
+        594,
+        480,
+        486
+       ],
+       "crop": "crops/T017_M1-1_4.7.jpg"
+      },
+      {
+       "t": 6.6,
+       "box": [
+        0,
+        270,
+        1920,
+        756
+       ],
+       "crop": "crops/T017_M1-1_6.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T018",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (폰 메모 / 고기)",
+   "cut": "MA-2",
+   "clip": "폰 메모를 꺼낸 끝",
+   "object": "폰 (메모)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T018_MA-2_3.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M1-1m",
+     "clip": "정육 앞에서 폰 메모 확인",
+     "visible_sec": [
+      0,
+      1.3
+     ],
+     "keys": [
+      {
+       "t": 0.5,
+       "box": [
+        634,
+        270,
+        518,
+        810
+       ],
+       "crop": "crops/T018_M1-1m_0.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T019",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "아 라면냄새 장난 아니다",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (시식 / 1+1)",
+   "cut": "M2-1",
+   "clip": "시식 매대 앞에 선 끝",
+   "object": "시식 냄비 (끓는 라면)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    4,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      922,
+      270,
+      576,
+      540
+     ],
+     "crop": "crops/T019_M2-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-3",
+     "clip": "1+1 라면 매대 앞 끝",
+     "visible_sec": [
+      4,
+      5.5
+     ],
+     "keys": [
+      {
+       "t": 4.8,
+       "box": [
+        710,
+        670,
+        557,
+        410
+       ],
+       "crop": "crops/T019_MA-3_4.8.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T020",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "이쪽으로 온 김에 라면 시식이나 하고 가자",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (시식 / 1+1)",
+   "cut": "M2-1",
+   "clip": "시식 매대 앞에 선 끝",
+   "object": "시식 냄비 (끓는 라면)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    4,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      922,
+      270,
+      576,
+      540
+     ],
+     "crop": "crops/T020_M2-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-3",
+     "clip": "1+1 라면 매대 앞 끝",
+     "visible_sec": [
+      4,
+      5.5
+     ],
+     "keys": [
+      {
+       "t": 4.8,
+       "box": [
+        710,
+        670,
+        557,
+        410
+       ],
+       "crop": "crops/T020_MA-3_4.8.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T021",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "맛있겠다. 이따 고기랑 같이 먹으면 괜찮겠는데?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (시식 / 1+1)",
+   "cut": "M2-1",
+   "clip": "시식 매대 앞에 선 끝",
+   "object": "시식 냄비 (끓는 라면)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    4,
+    8
+   ],
+   "keys": [
+    {
+     "t": 7,
+     "box": [
+      922,
+      270,
+      576,
+      540
+     ],
+     "crop": "crops/T021_M2-1_7.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "MA-3",
+     "clip": "1+1 라면 매대 앞 끝",
+     "visible_sec": [
+      4,
+      5.5
+     ],
+     "keys": [
+      {
+       "t": 4.8,
+       "box": [
+        710,
+        670,
+        557,
+        410
+       ],
+       "crop": "crops/T021_MA-3_4.8.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T022",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "아 이거 담을까 말까",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (1+1 / 시식)",
+   "cut": "MA-3",
+   "clip": "1+1 라면 매대 앞 끝",
+   "object": "1+1 라면 상자 더미",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2,
+    5.5
+   ],
+   "keys": [
+    {
+     "t": 4.8,
+     "box": [
+      710,
+      670,
+      557,
+      410
+     ],
+     "crop": "crops/T022_MA-3_4.8.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T023",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "코팡이 더 싸려나? 한번 찾아볼까",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (1+1)",
+   "cut": "MA-3",
+   "clip": "1+1 라면 매대 앞 끝",
+   "object": "1+1 행사표",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    5.5
+   ],
+   "keys": [
+    {
+     "t": 4.8,
+     "box": [
+      768,
+      248,
+      346,
+      292
+     ],
+     "crop": "crops/T023_MA-3_4.8.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M3-1s",
+     "clip": "폰 쇼핑앱",
+     "visible_sec": [
+      0,
+      3
+     ],
+     "keys": [
+      {
+       "t": 1.5,
+       "box": [
+        634,
+        281,
+        653,
+        788
+       ],
+       "crop": "crops/T023_M3-1s_1.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T024",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "언제 카톡이 이렇게 쌓였지",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (진동 / 메모 / 고양이 사진)",
+   "cut": "MA-5",
+   "clip": "폰을 꺼낸 끝",
+   "object": "폰 (화면은 Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T024_MA-5_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T025",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "아 맞다 이번 주 과제…",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (진동 / 메모 / 고양이 사진)",
+   "cut": "MA-5",
+   "clip": "폰을 꺼낸 끝",
+   "object": "폰 (화면은 Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T025_MA-5_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T026",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "팀플 단톡 답장해야 하는데",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (진동 / 메모 / 고양이 사진)",
+   "cut": "MA-5",
+   "clip": "폰을 꺼낸 끝",
+   "object": "폰 (화면은 Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T026_MA-5_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T027",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "갑자기 웬 공지? 중간 성적은 언제 올라오지?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (진동 / 메모 / 고양이 사진)",
+   "cut": "MA-5",
+   "clip": "폰을 꺼낸 끝",
+   "object": "폰 (화면은 Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T027_MA-5_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T028",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "어? 몇 년 전 오늘 사진 알림이네",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (진동 / 메모 / 고양이 사진)",
+   "cut": "MA-5",
+   "clip": "폰을 꺼낸 끝",
+   "object": "폰 (화면은 Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T028_MA-5_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T029",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "아 그때 사진 찍어놓은 거 있었는데 어딨지",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고양이 사진 / 캠핑)",
+   "cut": "MA-6",
+   "clip": "폰 사진첩을 꺼낸 끝",
+   "object": "폰 (사진첩)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T029_MA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T030",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "오? 이 사진 진짜 오랜만이다ㅋㅋㅋㅋㅋ",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고양이 사진 / 캠핑)",
+   "cut": "MA-6",
+   "clip": "폰 사진첩을 꺼낸 끝",
+   "object": "폰 (사진첩)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T030_MA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T031",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "이런 고양이 인형, 장난감 코너에 있으려나?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (고양이 사진 / 캠핑)",
+   "cut": "MA-6",
+   "clip": "폰 사진첩을 꺼낸 끝",
+   "object": "폰 (사진첩)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      653,
+      292,
+      538,
+      788
+     ],
+     "crop": "crops/T031_MA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T032",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "마시멜로 구워먹었던 게 좋았지",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (캠핑)",
+   "cut": "MA-8",
+   "clip": "왼쪽 선반 쪽으로 걸어간 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "기억. 끝 화면 왼쪽 랜턴 모양 병(x 0~860, y 0~920)이나 폰(다음 사진첩 영상 M4-1, 폰 x 750 y 280 384×790)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T033",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "어릴 때도 비쌌지만 여전히 비싸네",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (레고)",
+   "cut": "M5-1",
+   "clip": "장난감 진열대 앞 끝",
+   "object": "블록 · 장난감 상자 진열대",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    3.4,
+    9
+   ],
+   "keys": [
+    {
+     "t": 7.9,
+     "box": [
+      230,
+      76,
+      1690,
+      972
+     ],
+     "crop": "crops/T033_M5-1_7.9.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M5-2k",
+     "clip": "장난감 상자 둘러보기",
+     "visible_sec": [
+      0,
+      9
+     ],
+     "keys": [
+      {
+       "t": 4.5,
+       "box": [
+        0,
+        0,
+        1920,
+        1026
+       ],
+       "crop": "crops/T033_M5-2k_4.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T034",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "요즘은 무슨 캐릭터가 제일 인기있나?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (레고)",
+   "cut": "M5-1",
+   "clip": "장난감 진열대 앞 끝",
+   "object": "블록 · 장난감 상자 진열대",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    3.4,
+    9
+   ],
+   "keys": [
+    {
+     "t": 7.9,
+     "box": [
+      230,
+      76,
+      1690,
+      972
+     ],
+     "crop": "crops/T034_M5-1_7.9.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M5-2k",
+     "clip": "장난감 상자 둘러보기",
+     "visible_sec": [
+      0,
+      9
+     ],
+     "keys": [
+      {
+       "t": 4.5,
+       "box": [
+        0,
+        0,
+        1920,
+        1026
+       ],
+       "crop": "crops/T034_M5-2k_4.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T035",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "어릴 때 갖고 놀던 블록 아직도 나오네?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (레고)",
+   "cut": "M5-1",
+   "clip": "장난감 진열대 앞 끝",
+   "object": "블록 · 장난감 상자 진열대",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    3.4,
+    9
+   ],
+   "keys": [
+    {
+     "t": 7.9,
+     "box": [
+      230,
+      76,
+      1690,
+      972
+     ],
+     "crop": "crops/T035_M5-1_7.9.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M5-2k",
+     "clip": "장난감 상자 둘러보기",
+     "visible_sec": [
+      0,
+      9
+     ],
+     "keys": [
+      {
+       "t": 4.5,
+       "box": [
+        0,
+        0,
+        1920,
+        1026
+       ],
+       "crop": "crops/T035_M5-2k_4.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T036",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (레고)",
+   "cut": "M5-1",
+   "clip": "장난감 진열대 앞 끝",
+   "object": "고양이 인형 (맨 위 칸, 작음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    6,
+    9
+   ],
+   "keys": [
+    {
+     "t": 7.9,
+     "box": [
+      1210,
+      184,
+      173,
+      184
+     ],
+     "crop": "crops/T036_M5-1_7.9.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M5-3",
+     "clip": "고양이 인형을 집음",
+     "visible_sec": [
+      0,
+      9
+     ],
+     "keys": [
+      {
+       "t": 3.4,
+       "box": [
+        826,
+        270,
+        230,
+        400
+       ],
+       "crop": "crops/T036_M5-3_3.4.jpg"
+      },
+      {
+       "t": 5.6,
+       "box": [
+        922,
+        324,
+        154,
+        346
+       ],
+       "crop": "crops/T036_M5-3_5.6.jpg"
+      },
+      {
+       "t": 7.9,
+       "box": [
+        730,
+        54,
+        576,
+        972
+       ],
+       "crop": "crops/T036_M5-3_7.9.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T037",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "맥주 사면 고양이 보냉백 주는 거야?",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (캔맥주)",
+   "cut": "M6-1",
+   "clip": "맥주 냉장고 앞 끝",
+   "object": "1+1 받침대 위 보냉백",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.1,
+    8.5
+   ],
+   "keys": [
+    {
+     "t": 2.1,
+     "box": [
+      538,
+      324,
+      192,
+      270
+     ],
+     "crop": "crops/T037_M6-1_2.1.jpg"
+    },
+    {
+     "t": 4.25,
+     "box": [
+      576,
+      270,
+      192,
+      400
+     ],
+     "crop": "crops/T037_M6-1_4.25.jpg"
+    },
+    {
+     "t": 7.4,
+     "box": [
+      96,
+      270,
+      422,
+      486
+     ],
+     "crop": "crops/T037_M6-1_7.4.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T038",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "아 귀엽다.. 맥주 살 겸 이걸로 하나 살까",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (캔맥주, 이 경로로 감)",
+   "cut": "M6-1",
+   "clip": "맥주 냉장고 앞 끝",
+   "object": "맥주 냉장고 (고양이 캔)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.1,
+    8.5
+   ],
+   "keys": [
+    {
+     "t": 7.4,
+     "box": [
+      576,
+      0,
+      1344,
+      972
+     ],
+     "crop": "crops/T038_M6-1_7.4.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "M6-2",
+     "clip": "고양이 캔맥주를 집음",
+     "visible_sec": [
+      0,
+      12
+     ],
+     "keys": [
+      {
+       "t": 1.5,
+       "box": [
+        576,
+        324,
+        730,
+        108
+       ],
+       "crop": "crops/T038_M6-2_1.5.jpg"
+      },
+      {
+       "t": 9,
+       "box": [
+        538,
+        378,
+        384,
+        432
+       ],
+       "crop": "crops/T038_M6-2_9.jpg"
+      },
+      {
+       "t": 10.5,
+       "box": [
+        576,
+        270,
+        864,
+        594
+       ],
+       "crop": "crops/T038_M6-2_10.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T039",
+   "group": "mart_tail",
+   "thought_type": "꼬리",
+   "text": "앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지",
+   "current_timing": "초기 생각을 고른 뒤 다가가는 영상 끝(정지)에서 꼬리 생각 3~4개로 뜸 (캔맥주)",
+   "cut": "M6-1",
+   "clip": "맥주 냉장고 앞 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "행사 받침대의 1+1 표(끝 화면 x 100~520, y 270~760)에서 \"오늘만\" 느낌으로",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T040",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "날씨가 좋아서 그런가 다른 가족들도 많이 왔네",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "옆 자리 가족 (빨간 옷 아빠 + 아이)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      1536,
+      130,
+      250,
+      389
+     ],
+     "crop": "crops/T040_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "C1c-1",
+     "clip": "먼 가족들 쪽을 봄",
+     "visible_sec": [
+      0,
+      3
+     ],
+     "keys": [
+      {
+       "t": 1.5,
+       "box": [
+        1344,
+        410,
+        230,
+        151
+       ],
+       "crop": "crops/T040_C1c-1_1.5.jpg"
+      },
+      {
+       "t": 2.6,
+       "box": [
+        1306,
+        432,
+        230,
+        130
+       ],
+       "crop": "crops/T040_C1c-1_2.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T041",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "타닥타닥 불 소리 좋다",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "모닥불",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      998,
+      410,
+      307,
+      216
+     ],
+     "crop": "crops/T041_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "C1-1",
+     "clip": "모닥불 쪽을 봄",
+     "visible_sec": [
+      0,
+      3
+     ],
+     "keys": [
+      {
+       "t": 2.6,
+       "box": [
+        922,
+        432,
+        269,
+        238
+       ],
+       "crop": "crops/T041_C1-1_2.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T042",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "연기 엄청 나오네.. (하늘로 시선 이동)",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "모닥불 위 연기",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      1018,
+      54,
+      192,
+      378
+     ],
+     "crop": "crops/T042_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "C4-1",
+     "clip": "연기를 따라 하늘로",
+     "visible_sec": [
+      0,
+      3
+     ],
+     "keys": [
+      {
+       "t": 1.1,
+       "box": [
+        1056,
+        0,
+        211,
+        540
+       ],
+       "crop": "crops/T042_C4-1_1.1.jpg"
+      },
+      {
+       "t": 1.9,
+       "box": [
+        768,
+        0,
+        346,
+        1080
+       ],
+       "crop": "crops/T042_C4-1_1.9.jpg"
+      },
+      {
+       "t": 2.6,
+       "box": [
+        730,
+        0,
+        326,
+        1080
+       ],
+       "crop": "crops/T042_C4-1_2.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T043",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "테이블 위 폰 (작음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      518,
+      767,
+      86,
+      59
+     ],
+     "crop": "crops/T043_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "CA-4",
+     "clip": "폰을 집어 듦",
+     "visible_sec": [
+      2.2,
+      4
+     ],
+     "keys": [
+      {
+       "t": 2.5,
+       "box": [
+        730,
+        432,
+        461,
+        648
+       ],
+       "crop": "crops/T043_CA-4_2.5.jpg"
+      },
+      {
+       "t": 3.0,
+       "box": [
+        768,
+        270,
+        384,
+        810
+       ],
+       "crop": "crops/T043_CA-4_3.0.jpg"
+      },
+      {
+       "t": 3.5,
+       "box": [
+        768,
+        270,
+        384,
+        810
+       ],
+       "crop": "crops/T043_CA-4_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T044",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "노래 좀 틀까?",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "정지 화면에 스피커가 없음. 테이블 위 폰(x 520 y 767 86×59)이나 위쪽 전구 줄에서. 스피커는 스피커 찾기 영상(C6c-1) 5.7초에 친구 테이블 위에 나옴",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T045",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "테이블 세팅해놓으니까 캠핑 기분 나네",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "캠핑 테이블 (음식 · 컵)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      288,
+      594,
+      768,
+      248
+     ],
+     "crop": "crops/T045_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "CA-6",
+     "clip": "테이블 쪽으로 돌아봄",
+     "visible_sec": [
+      0,
+      4
+     ],
+     "keys": [
+      {
+       "t": 3.5,
+       "box": [
+        634,
+        486,
+        557,
+        184
+       ],
+       "crop": "crops/T045_CA-6_3.5.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T046",
+   "group": "camp_initial",
+   "thought_type": "초기 선택",
+   "text": "후... 하루하루 쉽지 않네",
+   "current_timing": "캠핑 정지 화면(C0-2 끝에서 멈춤) 동안 7개 초기 생각으로 뜸 (CampThoughts.Main)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "혼잣생각. 없음(화면 위쪽 밤하늘에서 조용히)이 어울림. 땅을 내려다보는 영상(CA-7)과 맞음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T047",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "저 불에 고기 구우면 바로 익겠는데",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1-1",
+   "clip": "모닥불 쪽을 본 끝",
+   "object": "모닥불",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      922,
+      432,
+      269,
+      238
+     ],
+     "crop": "crops/T047_C1-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T048",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "장작 저거 직접 패신 건가…? 나도 도끼질 한번 해 보고 싶다",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1-1",
+   "clip": "모닥불 쪽을 본 끝",
+   "object": "장작 더미",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      1190,
+      486,
+      346,
+      184
+     ],
+     "crop": "crops/T048_C1-1_2.6.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "C1b-1",
+     "clip": "옆 가족 장작 쪽을 봄",
+     "visible_sec": [
+      0,
+      3
+     ],
+     "keys": [
+      {
+       "t": 2.6,
+       "box": [
+        1056,
+        497,
+        250,
+        130
+       ],
+       "crop": "crops/T048_C1b-1_2.6.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T049",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1c-1",
+   "clip": "먼 가족들 쪽을 본 끝",
+   "object": "먼 가족들",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      1306,
+      432,
+      230,
+      130
+     ],
+     "crop": "crops/T049_C1c-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T050",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "벌써 날짜가.. 이제 졸업도 얼마 안 남았구나",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C4-1",
+   "clip": "하늘을 본 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "폰 날짜(폰 영상 CA-4 끝, x 768 y 270 384×810)에서. 하늘 경로에선 없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T051",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "앞으로 뭘 하며 살아야할까",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C4-1",
+   "clip": "하늘을 본 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (밤하늘 전체에서 흩어지듯)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T052",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "애들은 잘 정리하고 있나? 왜 이리 웃음 소리가 들리지",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1c-1",
+   "clip": "먼 가족들 쪽을 본 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "소리. 친구들은 웃는 친구 영상(C2b-1) 끝 x 634 y 378 326×432에 보임",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T053",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "어릴 때 가족들이랑 캠핑 갔었던 게 생각나네",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1-1",
+   "clip": "모닥불 쪽을 본 끝",
+   "object": "모닥불",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      922,
+      432,
+      269,
+      238
+     ],
+     "crop": "crops/T053_C1-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T054",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "시험기간에 모닥불 asmr 듣던 거 생각나네",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C1-1",
+   "clip": "모닥불 쪽을 본 끝",
+   "object": "모닥불",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      922,
+      432,
+      269,
+      238
+     ],
+     "crop": "crops/T054_C1-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T055",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "예전에 봤던 그 웹툰 제목이 뭐였지?",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-4",
+   "clip": "폰을 집어 든 끝",
+   "object": "폰",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      768,
+      270,
+      384,
+      810
+     ],
+     "crop": "crops/T055_CA-4_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T056",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "내일 해야 하는 게 뭐였더라..",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C4-1",
+   "clip": "하늘을 본 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (또는 폰)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T057",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "아 별 많다. 저 별자리 이름이 뭐지",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C4-1",
+   "clip": "하늘을 본 끝",
+   "object": "밤하늘 별",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "crop": "crops/T057_C4-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T058",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "우주는 끝이 있을까",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "C4-1",
+   "clip": "하늘을 본 끝",
+   "object": "밤하늘 별",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "crop": "crops/T058_C4-1_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T059",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "아 갑자기 팝송 듣고 싶다",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-4",
+   "clip": "폰을 집어 든 끝",
+   "object": "폰",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      768,
+      270,
+      384,
+      810
+     ],
+     "crop": "crops/T059_CA-4_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T060",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "맞다, 전에 나중에 보려고 저장해 놓은 거 있었는데",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-4",
+   "clip": "폰을 집어 든 끝",
+   "object": "폰",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      768,
+      270,
+      384,
+      810
+     ],
+     "crop": "crops/T060_CA-4_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T061",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "캠핑테이블 괜찮다 무슨 제품이지",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-6",
+   "clip": "테이블 쪽을 본 끝",
+   "object": "캠핑 테이블",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      634,
+      486,
+      557,
+      184
+     ],
+     "crop": "crops/T061_CA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T062",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "아까 늦어서 애들 화 많이 났을까?",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-6",
+   "clip": "테이블 쪽을 본 끝",
+   "object": "친구들 (왼쪽 텐트 앞)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      0,
+      0,
+      346,
+      702
+     ],
+     "crop": "crops/T062_CA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T063",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-6",
+   "clip": "테이블 쪽을 본 끝",
+   "object": "민수 (파란 옷)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2,
+    4
+   ],
+   "keys": [
+    {
+     "t": 3.5,
+     "box": [
+      0,
+      0,
+      230,
+      648
+     ],
+     "crop": "crops/T063_CA-6_3.5.jpg"
+    }
+   ],
+   "also_in": [
+    {
+     "cut": "C6b-1",
+     "clip": "민수 쪽으로 감",
+     "visible_sec": [
+      0,
+      6
+     ],
+     "keys": [
+      {
+       "t": 3,
+       "box": [
+        384,
+        54,
+        576,
+        918
+       ],
+       "crop": "crops/T063_C6b-1_3.jpg"
+      },
+      {
+       "t": 5.3,
+       "box": [
+        576,
+        108,
+        672,
+        702
+       ],
+       "crop": "crops/T063_C6b-1_5.3.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T064",
+   "group": "camp_tail",
+   "thought_type": "꼬리",
+   "text": "스피커가 어딨지?",
+   "current_timing": "캠핑 초기 생각을 고른 뒤 영상 끝(정지)에서 꼬리 생각으로 뜸 (CampThoughts.Tail)",
+   "cut": "CA-5",
+   "clip": "왼쪽으로 돌아본 끝",
+   "object": null,
+   "no_object": true,
+   "suggestion": "고르는 화면엔 스피커 없음. 스피커 찾기 영상(C6c-1) 5.7초 친구 테이블 위 검은 스피커에서",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [
+    {
+     "cut": "C6c-1",
+     "clip": "친구 테이블 쪽으로 감",
+     "visible_sec": [
+      5.0,
+      6.5
+     ],
+     "keys": [
+      {
+       "t": 5.7,
+       "box": [
+        864,
+        529,
+        163,
+        119
+       ],
+       "crop": "crops/T064_C6c-1_5.7.jpg"
+      }
+     ]
+    }
+   ],
+   "note": null
+  },
+  {
+   "id": "T065",
+   "group": "camp_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "나오니까 좋다",
+   "current_timing": "캠핑 정지 화면 가장자리의 작은 배경 생각 (CampThoughts.Ambient)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (위쪽 전구 줄 x 190~1340, y 0~160에서 가볍게)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T066",
+   "group": "camp_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "바람 시원하네",
+   "current_timing": "캠핑 정지 화면 가장자리의 작은 배경 생각 (CampThoughts.Ambient)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (타프 천 x 0~330, y 0~110)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T067",
+   "group": "camp_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "내일 몇 시에 일어나지",
+   "current_timing": "캠핑 정지 화면 가장자리의 작은 배경 생각 (CampThoughts.Ambient)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "테이블 위 폰 (x 520 y 767 86×59)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T068",
+   "group": "camp_ambient",
+   "thought_type": "배경(흐르는)",
+   "text": "아, 결제하고 카드 잘 갖고 왔나? 마트에 두고 온 거 아니겠지?",
+   "current_timing": "캠핑 정지 화면 가장자리의 작은 배경 생각 (CampThoughts.Ambient)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "테이블 위 폰 · 짐 (없음에 가까움)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T069",
+   "group": "camp_interrupt",
+   "thought_type": "끼어드는 생각",
+   "text": "모기가 왜 이렇게 많아?",
+   "current_timing": "캠핑 고르기 중 끼어드는 생각 (CampThoughts.Interruptions, 소리와 함께)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "모기는 안 보임. 전구 줄 근처에서 작은 점이 맴돌다 올라가게",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T070",
+   "group": "camp_interrupt",
+   "thought_type": "끼어드는 생각",
+   "text": "저거? 아이고… 휴지가 날아갔다",
+   "current_timing": "캠핑 고르기 중 끼어드는 생각 (CampThoughts.Interruptions, 소리와 함께)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "휴지는 안 보임. 테이블(x 288 y 594 768×248) 가장자리에서",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T071",
+   "group": "camp_interrupt",
+   "thought_type": "끼어드는 생각",
+   "text": "앗, 옷에 불붙을 뻔했네",
+   "current_timing": "캠핑 고르기 중 끼어드는 생각 (CampThoughts.Interruptions, 소리와 함께)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": "모닥불",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      998,
+      410,
+      307,
+      216
+     ],
+     "crop": "crops/T071_C0-2_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T072",
+   "group": "camp_interrupt",
+   "thought_type": "끼어드는 생각",
+   "text": "현관문 잠갔나?",
+   "current_timing": "캠핑 고르기 중 끼어드는 생각 (CampThoughts.Interruptions, 소리와 함께)",
+   "cut": "C0-2",
+   "clip": "캠핑장 정지 화면",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (집 걱정)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T073",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "그날 캠핑… 시작은 좋았는데",
+   "current_timing": "D-0 재생 2.0초부터 3.0초 (upper_thoughts)",
+   "cut": "D-0",
+   "clip": "일기장 사진 확대 (회상 시작)",
+   "object": "일기장에 붙은 캠핑 사진",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    10
+   ],
+   "keys": [
+    {
+     "t": 2,
+     "box": [
+      326,
+      475,
+      595,
+      389
+     ],
+     "crop": "crops/T073_D-0_2.jpg"
+    },
+    {
+     "t": 7.5,
+     "box": [
+      230,
+      270,
+      1018,
+      702
+     ],
+     "crop": "crops/T073_D-0_7.5.jpg"
+    },
+    {
+     "t": 8.75,
+     "box": [
+      38,
+      0,
+      1824,
+      1080
+     ],
+     "crop": "crops/T073_D-0_8.75.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T074",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "맞다, 급하게 나오느라 약을 못 먹었네",
+   "current_timing": "O-3 재생 0.6초부터 3.0초 (upper_thoughts)",
+   "cut": "O-3",
+   "clip": "차 안에서 폰 (약 알림)",
+   "object": "폰 (약 알림 화면, Unity가 덮음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    8
+   ],
+   "keys": [
+    {
+     "t": 0.6,
+     "box": [
+      730,
+      324,
+      422,
+      648
+     ],
+     "crop": "crops/T074_O-3_0.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T075",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어쩔 수 없지…",
+   "current_timing": "O-3 재생 6.2초부터 2.4초 (upper_thoughts)",
+   "cut": "O-3",
+   "clip": "차 안에서 폰",
+   "object": "폰",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    8
+   ],
+   "keys": [
+    {
+     "t": 6.2,
+     "box": [
+      730,
+      324,
+      422,
+      648
+     ],
+     "crop": "crops/T075_O-3_6.2.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "체념. 폰에서 나와도 되고 없음도 괜찮음"
+  },
+  {
+   "id": "T076",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어, 고양이다",
+   "current_timing": "O-4 재생 2.4초부터 2.2초 (upper_thoughts)",
+   "cut": "O-4",
+   "clip": "주차장에서 고양이를 봄",
+   "object": "주차장 고양이",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    4
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      1594,
+      670,
+      96,
+      108
+     ],
+     "crop": "crops/T076_O-4_1.5.jpg"
+    },
+    {
+     "t": 2.0,
+     "box": [
+      1382,
+      670,
+      115,
+      119
+     ],
+     "crop": "crops/T076_O-4_2.0.jpg"
+    },
+    {
+     "t": 3.5,
+     "box": [
+      1114,
+      626,
+      115,
+      130
+     ],
+     "crop": "crops/T076_O-4_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T077",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "고기, 쌈, 음료. 3시 반까지 계산대",
+   "current_timing": "S0-1 재생 0.8초부터 3.0초 (upper_thoughts)",
+   "cut": "S0-1",
+   "clip": "마트 통로 걷기 → 폰 메모",
+   "object": "폰 메모",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2.0,
+    4
+   ],
+   "keys": [
+    {
+     "t": 2.0,
+     "box": [
+      826,
+      950,
+      365,
+      130
+     ],
+     "crop": "crops/T077_S0-1_2.0.jpg"
+    },
+    {
+     "t": 2.5,
+     "box": [
+      730,
+      281,
+      461,
+      799
+     ],
+     "crop": "crops/T077_S0-1_2.5.jpg"
+    },
+    {
+     "t": 3.5,
+     "box": [
+      634,
+      281,
+      557,
+      799
+     ],
+     "crop": "crops/T077_S0-1_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "생각(0.8초)이 폰(2.0초)보다 먼저 뜸. 폰에서 올리려면 생각을 2.0초로 늦추거나 0.8초엔 카트 손잡이에서"
+  },
+  {
+   "id": "T078",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "근데 뭐부터 담으러 가지?",
+   "current_timing": "S1-1 재생 5.2초부터 2.6초 (upper_thoughts)",
+   "cut": "S1-1",
+   "clip": "갈림길 쪽으로 걸어감",
+   "object": "정육 코너 + 1+1 행사표 (여러 개)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    8.5
+   ],
+   "keys": [
+    {
+     "t": 5.3,
+     "box": [
+      576,
+      378,
+      576,
+      140
+     ],
+     "crop": "crops/T078_S1-1_5.3.jpg"
+    },
+    {
+     "t": 5.3,
+     "box": [
+      1152,
+      54,
+      288,
+      162
+     ],
+     "crop": "crops/T078_S1-1_5.3.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "두 물건에서 동시에 조금씩 (고르기 직전)"
+  },
+  {
+   "id": "T079",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "이것도 좋고 저것도 좋고…",
+   "current_timing": "M1-1 재생 2.5초부터 2.6초 (upper_thoughts)",
+   "cut": "M1-1",
+   "clip": "고기 고르기",
+   "object": "정육 진열대 고기 팩",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    7.5
+   ],
+   "keys": [
+    {
+     "t": 2.8,
+     "box": [
+      0,
+      0,
+      1920,
+      864
+     ],
+     "crop": "crops/T079_M1-1_2.8.jpg"
+    },
+    {
+     "t": 4.7,
+     "box": [
+      672,
+      594,
+      480,
+      486
+     ],
+     "crop": "crops/T079_M1-1_4.7.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T080",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "일단 고기부터…",
+   "current_timing": "M1-1mr 재생 2.6초부터 2.0초 (upper_thoughts)",
+   "cut": "M1-1mr",
+   "clip": "폰 메모를 내리고 정육 앞",
+   "object": "정육 진열대",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.3,
+    3.5
+   ],
+   "keys": [
+    {
+     "t": 2.6,
+     "box": [
+      0,
+      302,
+      1920,
+      292
+     ],
+     "crop": "crops/T080_M1-1mr_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T081",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "맛있네",
+   "current_timing": "M2-1c 재생 2.0초부터 2.2초 (upper_thoughts)",
+   "cut": "M2-1c",
+   "clip": "라면 시식 컵",
+   "object": "시식 컵 → 라면 냄비",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    4.5
+   ],
+   "keys": [
+    {
+     "t": 1.1,
+     "box": [
+      730,
+      594,
+      576,
+      486
+     ],
+     "crop": "crops/T081_M2-1c_1.1.jpg"
+    },
+    {
+     "t": 2.8,
+     "box": [
+      672,
+      594,
+      384,
+      432
+     ],
+     "crop": "crops/T081_M2-1c_2.8.jpg"
+    },
+    {
+     "t": 3.4,
+     "box": [
+      710,
+      324,
+      480,
+      378
+     ],
+     "crop": "crops/T081_M2-1c_3.4.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T082",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "코팡이 더 싸네, 담아 놔야지",
+   "current_timing": "M3-1s 재생 1.5초부터 2.6초 (upper_thoughts)",
+   "cut": "M3-1s",
+   "clip": "폰 쇼핑앱",
+   "object": "폰 (쇼핑앱)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.5,
+     "box": [
+      634,
+      281,
+      653,
+      788
+     ],
+     "crop": "crops/T082_M3-1s_1.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "M3-1sp도 같은 문구"
+  },
+  {
+   "id": "T083",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "아, 이때 진짜 재밌었는데",
+   "current_timing": "M4-1 재생 0.4초부터 2.4초 (upper_thoughts)",
+   "cut": "M4-1",
+   "clip": "폰 사진첩",
+   "object": "폰 (사진첩)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 0.4,
+     "box": [
+      634,
+      281,
+      653,
+      788
+     ],
+     "crop": "crops/T083_M4-1_0.4.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "M4-1p · M4-1gp도 같은 문구 (폰 자리 같다고 봄, 시트 미확인)"
+  },
+  {
+   "id": "T084",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "진짜 똑같이 생겼네…",
+   "current_timing": "M5-3 재생 2.0초부터 2.4초 (upper_thoughts)",
+   "cut": "M5-3",
+   "clip": "고양이 인형",
+   "object": "고양이 인형",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    9
+   ],
+   "keys": [
+    {
+     "t": 2.0,
+     "box": [
+      576,
+      238,
+      192,
+      194
+     ],
+     "crop": "crops/T084_M5-3_2.0.jpg"
+    },
+    {
+     "t": 3.4,
+     "box": [
+      826,
+      270,
+      230,
+      400
+     ],
+     "crop": "crops/T084_M5-3_3.4.jpg"
+    },
+    {
+     "t": 7.9,
+     "box": [
+      730,
+      54,
+      576,
+      972
+     ],
+     "crop": "crops/T084_M5-3_7.9.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T085",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "종류 다양하네",
+   "current_timing": "M5-2k 재생 2.3초부터 2.2초 (upper_thoughts)",
+   "cut": "M5-2k",
+   "clip": "장난감 상자 둘러보기",
+   "object": "장난감 상자 진열",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    9
+   ],
+   "keys": [
+    {
+     "t": 2.3,
+     "box": [
+      0,
+      0,
+      1920,
+      1026
+     ],
+     "crop": "crops/T085_M5-2k_2.3.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T086",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "저건 전에도 있던 건데",
+   "current_timing": "M5-2k 재생 3.9초부터 2.2초 (upper_thoughts)",
+   "cut": "M5-2k",
+   "clip": "장난감 상자 둘러보기",
+   "object": "장난감 상자 (한 개)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    9
+   ],
+   "keys": [
+    {
+     "t": 3.9,
+     "box": [
+      384,
+      108,
+      672,
+      378
+     ],
+     "crop": "crops/T086_M5-2k_3.9.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T087",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "계획엔 없었지만… 귀여우니까",
+   "current_timing": "M6-2 재생 4.0초부터 2.6초 (upper_thoughts)",
+   "cut": "M6-2",
+   "clip": "고양이 캔맥주 집기",
+   "object": "고양이 캔맥주 (주황 캔 줄)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    12
+   ],
+   "keys": [
+    {
+     "t": 4.0,
+     "box": [
+      576,
+      324,
+      730,
+      130
+     ],
+     "crop": "crops/T087_M6-2_4.0.jpg"
+    },
+    {
+     "t": 9,
+     "box": [
+      538,
+      378,
+      384,
+      432
+     ],
+     "crop": "crops/T087_M6-2_9.jpg"
+    },
+    {
+     "t": 10.5,
+     "box": [
+      576,
+      270,
+      864,
+      594
+     ],
+     "crop": "crops/T087_M6-2_10.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "4초엔 캔이 진열대에 있고 9초부터 손에 듦"
+  },
+  {
+   "id": "T088",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "M3-2 재생 1.8초부터 2.4초 (upper_thoughts)",
+   "cut": "M3-2",
+   "clip": "폰을 내리고 갈림길로 (시계 15:39)",
+   "object": "벽시계 15:39",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    3
+   ],
+   "keys": [
+    {
+     "t": 1.8,
+     "box": [
+      960,
+      54,
+      154,
+      54
+     ],
+     "crop": "crops/T088_M3-2_1.8.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "M3-2p · M4-2 · M4-2p · M4-2t도 같은 문구 (같은 시계 자리일 가능성, 시트는 M3-2만 확인)"
+  },
+  {
+   "id": "T089",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0a-1 재생 16.6초(비율 0.76)부터 2.4초",
+   "cut": "K0a-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(19.3초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    19.3,
+    21.8
+   ],
+   "keys": [
+    {
+     "t": 19.3,
+     "box": [
+      825,
+      447,
+      241,
+      496
+     ],
+     "crop": "crops/T089_K0a-1_19.3.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T090",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0b-1 재생 7.2초(비율 0.5)부터 2.4초",
+   "cut": "K0b-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(11.1초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    11.1,
+    14.5
+   ],
+   "keys": [
+    {
+     "t": 11.1,
+     "box": [
+      813,
+      589,
+      258,
+      568
+     ],
+     "crop": "crops/T090_K0b-1_11.1.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T091",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0c-1 재생 5.4초(비율 0.676)부터 2.4초",
+   "cut": "K0c-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(7.2초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    7.2,
+    8.0
+   ],
+   "keys": [
+    {
+     "t": 7.2,
+     "box": [
+      818,
+      549,
+      255,
+      561
+     ],
+     "crop": "crops/T091_K0c-1_7.2.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T092",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0d-1 재생 6.5초(비율 0.447)부터 2.4초",
+   "cut": "K0d-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(11.1초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    11.1,
+    14.5
+   ],
+   "keys": [
+    {
+     "t": 11.1,
+     "box": [
+      816,
+      591,
+      256,
+      562
+     ],
+     "crop": "crops/T092_K0d-1_11.1.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T093",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0e-1 재생 6.0초(비율 0.504)부터 2.4초",
+   "cut": "K0e-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(9.8초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    9.8,
+    12.0
+   ],
+   "keys": [
+    {
+     "t": 9.8,
+     "box": [
+      814,
+      589,
+      255,
+      562
+     ],
+     "crop": "crops/T093_K0e-1_9.8.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T094",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0k-1 재생 3.1초(비율 0.565)부터 2.4초",
+   "cut": "K0k-1",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(4.5초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    4.5,
+    5.5
+   ],
+   "keys": [
+    {
+     "t": 4.5,
+     "box": [
+      884,
+      658,
+      240,
+      527
+     ],
+     "crop": "crops/T094_K0k-1_4.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T095",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0k-1k 재생 1.5초(비율 0.37)부터 2.4초",
+   "cut": "K0k-1k",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(2.9초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    2.9,
+    4.0
+   ],
+   "keys": [
+    {
+     "t": 2.9,
+     "box": [
+      822,
+      591,
+      246,
+      522
+     ],
+     "crop": "crops/T095_K0k-1k_2.9.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T096",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0m-2 재생 0.2초(비율 0.0309)부터 2.4초",
+   "cut": "K0m-2",
+   "clip": "카트 밀다 민수 전화 (폰이 올라옴)",
+   "object": "폰 (통화 화면 자리, phone_track)",
+   "no_object": false,
+   "suggestion": "생각이 폰보다 먼저 뜸 → 폰이 올라오는 순간(2.7초)에 맞추거나, 폰이 들어올 화면 아래 가운데에서",
+   "visible_sec": [
+    2.7,
+    5.8
+   ],
+   "keys": [
+    {
+     "t": 2.7,
+     "box": [
+      816,
+      586,
+      252,
+      553
+     ],
+     "crop": "crops/T096_K0m-2_2.7.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "폰 자리는 flow.json phone_track(아래 원점 y를 위 원점으로 바꿈)"
+  },
+  {
+   "id": "T097",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "어? 벌써 시간이…",
+   "current_timing": "K0l-1 재생 비율 0.537부터 2.4초",
+   "cut": "K0l-1",
+   "clip": "카트 밀다 민수 전화",
+   "object": null,
+   "no_object": true,
+   "suggestion": "phone_track 없음. 다른 전화 컷처럼 폰 자리 재야 함",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T098",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1 재생 1.0초부터 2.6초",
+   "cut": "K1-1",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T098_K1-1_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T099",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1a 재생 1.0초부터 2.6초",
+   "cut": "K1-1a",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T099_K1-1a_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T100",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1m 재생 1.0초부터 2.6초",
+   "cut": "K1-1m",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T100_K1-1m_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T101",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1n 재생 1.0초부터 2.6초",
+   "cut": "K1-1n",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T101_K1-1n_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T102",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1k 재생 1.0초부터 2.6초",
+   "cut": "K1-1k",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T102_K1-1k_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T103",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "큰일 났다, 3시 반 넘었네",
+   "current_timing": "K1-1f 재생 1.0초부터 2.6초",
+   "cut": "K1-1f",
+   "clip": "계산대로 걷기 (처음에 폰 시계)",
+   "object": "폰 (시간 화면)",
+   "no_object": false,
+   "suggestion": "폰은 0~0.6초에만 보임 → 생각을 0.3초로 당기거나, 1.0초엔 계산대 위 모니터(x 1150 y 160 230×160)에서",
+   "visible_sec": [
+    0,
+    0.6
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      672,
+      486,
+      576,
+      594
+     ],
+     "crop": "crops/T103_K1-1f_0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "시트는 K1-1만 확인. 다른 판도 처음 폰은 같다고 봄"
+  },
+  {
+   "id": "T104",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "아 맞다, 음료… 깜빡했다",
+   "current_timing": "K2-1a 재생 1.0초부터 2.4초 (upper_thoughts)",
+   "cut": "K2-1a",
+   "clip": "계산대 카트 (고기만 삼)",
+   "object": "카트 안 (음료 없음)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 0.4,
+     "box": [
+      768,
+      864,
+      480,
+      216
+     ],
+     "crop": "crops/T104_K2-1a_0.4.jpg"
+    },
+    {
+     "t": 1.5,
+     "box": [
+      806,
+      702,
+      384,
+      378
+     ],
+     "crop": "crops/T104_K2-1a_1.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T105",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "아… 고기를 까먹었구나",
+   "current_timing": "K2h-1 재생 7.4초부터 2.6초 (upper_thoughts)",
+   "cut": "K2h-1",
+   "clip": "민수가 고기 가지러 감",
+   "object": "카트 안 (고기 없음) / 고기 가지러 가는 민수",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    7.0,
+    11.25
+   ],
+   "keys": [
+    {
+     "t": 8.4,
+     "box": [
+      422,
+      378,
+      384,
+      486
+     ],
+     "crop": "crops/T105_K2h-1_8.4.jpg"
+    },
+    {
+     "t": 9.8,
+     "box": [
+      864,
+      432,
+      384,
+      378
+     ],
+     "crop": "crops/T105_K2h-1_9.8.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "K2h-1m · K2h-1n도 같은 문구 (시트는 K2h-1만)"
+  },
+  {
+   "id": "T106",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "나 때문에 늦어졌네…",
+   "current_timing": "K3-1b 재생 3.6초부터 2.4초 (upper_thoughts)",
+   "cut": "K3-1b",
+   "clip": "트렁크에 짐 싣기",
+   "object": null,
+   "no_object": true,
+   "suggestion": "물건 없음 (자책). 앞의 트렁크(0~1.4초 x 384 y 270 768×540)는 이미 지나감 → 없음 권장",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T107",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "애들 벌써 다 와 있겠다",
+   "current_timing": "K3-1c 재생 5.5초부터 2.4초 (upper_thoughts)",
+   "cut": "K3-1c",
+   "clip": "장바구니 안고 차에 탐",
+   "object": null,
+   "no_object": true,
+   "suggestion": "시계 같은 물건 없음. 계기판(6.4초 x 290 y 430 140×110) 또는 없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T108",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "늦어서 다들 배고프겠네…",
+   "current_timing": "K3-2s 재생 3.0초부터 2.6초 (upper_thoughts)",
+   "cut": "K3-2s",
+   "clip": "노을 → 밤 차 안",
+   "object": "노을 하늘 (시간이 흐름)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    5
+   ],
+   "keys": [
+    {
+     "t": 3.0,
+     "box": [
+      0,
+      108,
+      1920,
+      324
+     ],
+     "crop": "crops/T108_K3-2s_3.0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "물건은 아니고 하늘. 장바구니(8.75초~)는 늦음"
+  },
+  {
+   "id": "T109",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "내가 굽기로 했지…",
+   "current_timing": "K4-2 재생 3.0초부터 1.8초 (upper_thoughts)",
+   "cut": "K4-2",
+   "clip": "캠핑장 도착해 자리로",
+   "object": "그릴",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    2,
+    7.5
+   ],
+   "keys": [
+    {
+     "t": 2.8,
+     "box": [
+      1210,
+      864,
+      326,
+      184
+     ],
+     "crop": "crops/T109_K4-2_2.8.jpg"
+    },
+    {
+     "t": 6.6,
+     "box": [
+      922,
+      702,
+      576,
+      324
+     ],
+     "crop": "crops/T109_K4-2_6.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T110",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "그래, 고기는 내가 맡는다",
+   "current_timing": "C0-1 재생 3.0초부터 2.4초 (upper_thoughts)",
+   "cut": "C0-1",
+   "clip": "집게로 고기 올림",
+   "object": "그릴 위 고기 + 집게",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.4,
+    11
+   ],
+   "keys": [
+    {
+     "t": 2.8,
+     "box": [
+      614,
+      410,
+      442,
+      130
+     ],
+     "crop": "crops/T110_C0-1_2.8.jpg"
+    },
+    {
+     "t": 4.1,
+     "box": [
+      576,
+      432,
+      614,
+      378
+     ],
+     "crop": "crops/T110_C0-1_4.1.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T111",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "타지 않게 잘 봐야지",
+   "current_timing": "C0-1 재생 7.0초부터 2.4초 (upper_thoughts)",
+   "cut": "C0-1",
+   "clip": "집게로 고기 올림",
+   "object": "그릴 위 고기",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.4,
+    11
+   ],
+   "keys": [
+    {
+     "t": 6.9,
+     "box": [
+      710,
+      432,
+      307,
+      108
+     ],
+     "crop": "crops/T111_C0-1_6.9.jpg"
+    },
+    {
+     "t": 9.6,
+     "box": [
+      614,
+      432,
+      576,
+      378
+     ],
+     "crop": "crops/T111_C0-1_9.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T112",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "아… 다 탔다",
+   "current_timing": "T-3 재생 0.3초부터 1.6초 (upper_thoughts)",
+   "cut": "T-3",
+   "clip": "탄 고기",
+   "object": "그릴 위 탄 고기",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    1.8
+   ],
+   "keys": [
+    {
+     "t": 0.3,
+     "box": [
+      768,
+      475,
+      422,
+      119
+     ],
+     "crop": "crops/T112_T-3_0.3.jpg"
+    },
+    {
+     "t": 1.75,
+     "box": [
+      864,
+      626,
+      288,
+      108
+     ],
+     "crop": "crops/T112_T-3_1.75.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T113",
+   "group": "upper_flowing",
+   "thought_type": "흐르는",
+   "text": "키친타월, 키친타월…",
+   "current_timing": "T-3 재생 4.0초부터 1.8초 (upper_thoughts)",
+   "cut": "T-3",
+   "clip": "탄 고기 → 친구",
+   "object": null,
+   "no_object": true,
+   "suggestion": "키친타월이 화면에 없음. 말하는 친구(4초 x 860 y 380 400×700) 쪽이나 없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T114",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "아… 뭐 하러 일어났더라?",
+   "current_timing": "E1-1 재생 0.3초부터 2.2초 (upper_thoughts)",
+   "cut": "E1-1",
+   "clip": "엔딩 뭐였더라 (테이블 앞)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (테이블 접시 x 806 y 454 346×173이 어울리긴 함)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T115",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "뭐였더라?",
+   "current_timing": "E1-2 재생 1.4초부터 2.6초 (upper_thoughts)",
+   "cut": "E1-2",
+   "clip": "엔딩 뭐였더라 (테이블 앞)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (기억이 안 남)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T116",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "방금 무슨 소리지?",
+   "current_timing": "E2-1 재생 0.2초부터 1.8초 (upper_thoughts)",
+   "cut": "E2-1",
+   "clip": "엔딩 두리번 (그릴 앞)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "소리. 없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T117",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "저쪽인가…?",
+   "current_timing": "E2-2 재생 0.3초부터 1.6초 (upper_thoughts)",
+   "cut": "E2-2",
+   "clip": "엔딩 두리번 (텐트 쪽)",
+   "object": "텐트 쪽",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    4.45
+   ],
+   "keys": [
+    {
+     "t": 0.3,
+     "box": [
+      576,
+      270,
+      672,
+      486
+     ],
+     "crop": "crops/T117_E2-2_0.3.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "물건보다 방향"
+  },
+  {
+   "id": "T118",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "아니 이쪽?",
+   "current_timing": "E2-2 재생 2.0초부터 1.0초 (upper_thoughts)",
+   "cut": "E2-2",
+   "clip": "엔딩 두리번 (텐트 쪽)",
+   "object": "모닥불 쪽 (오른쪽)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    1.5,
+    4.45
+   ],
+   "keys": [
+    {
+     "t": 2.0,
+     "box": [
+      1632,
+      410,
+      288,
+      292
+     ],
+     "crop": "crops/T118_E2-2_2.0.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "물건보다 방향"
+  },
+  {
+   "id": "T119",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "다리가 자꾸 떨리네",
+   "current_timing": "E4-0 재생 0.3초부터 2.0초 (upper_thoughts)",
+   "cut": "E4-0",
+   "clip": "엔딩 다리 떨기 (내려다봄)",
+   "object": "무릎과 손",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    4
+   ],
+   "keys": [
+    {
+     "t": 0.3,
+     "box": [
+      576,
+      324,
+      864,
+      756
+     ],
+     "crop": "crops/T119_E4-0_0.3.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T120",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "이거 지금 따야 제맛이지",
+   "current_timing": "E5-2b 재생 1.0초부터 1.8초 (upper_thoughts)",
+   "cut": "E5-2b",
+   "clip": "엔딩 맥주 캔 들기",
+   "object": "고양이 캔맥주 (손에 듦)",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    3
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "box": [
+      768,
+      324,
+      326,
+      594
+     ],
+     "crop": "crops/T120_E5-2b_0.jpg"
+    },
+    {
+     "t": 1.5,
+     "box": [
+      922,
+      410,
+      230,
+      400
+     ],
+     "crop": "crops/T120_E5-2b_1.5.jpg"
+    },
+    {
+     "t": 2.6,
+     "box": [
+      960,
+      410,
+      192,
+      346
+     ],
+     "crop": "crops/T120_E5-2b_2.6.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T121",
+   "group": "ending",
+   "thought_type": "흐르는",
+   "text": "접시… 저기 있네",
+   "current_timing": "E6-1 재생 0.2초부터 1.4초 (upper_thoughts)",
+   "cut": "E6-1",
+   "clip": "엔딩 접시 찾기",
+   "object": "테이블 위 접시",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    1.2
+   ],
+   "keys": [
+    {
+     "t": 0.2,
+     "box": [
+      806,
+      454,
+      346,
+      173
+     ],
+     "crop": "crops/T121_E6-1_0.2.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "E6-1d도 같은 문구"
+  },
+  {
+   "id": "T122",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "어? 내가 뭐 하고 있었지",
+   "current_timing": "camp/result 첫 컷(T- 아님) 2.0초부터 4초, 왼쪽 아래",
+   "cut": "(캠핑 결과 첫 컷)",
+   "clip": "캠핑 결과 영상 (C1~C6 중 고른 것)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (정신이 돌아옴)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T123",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "어디서 타는 냄새…",
+   "current_timing": "T-1* 0.8초부터 3.5초, 오른쪽 아래",
+   "cut": "T-1",
+   "clip": "고기 타기 시작 (T-1 · T-1b · T-1c)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "냄새. 연기/그릴 쪽에서 올리면 좋음 (시트에서 그릴 자리 따로 안 잼)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T124",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "아… 또 나만 딴생각했네",
+   "current_timing": "T-3 3.6초부터 4초, 왼쪽 위",
+   "cut": "T-3",
+   "clip": "탄 고기 → 친구",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음 (자책)",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T125",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "왜 자꾸 이러지, 나…",
+   "current_timing": "엔딩 첫 컷 2.0초부터 4초, 오른쪽 위",
+   "cut": "(엔딩 첫 컷)",
+   "clip": "엔딩 첫 영상 (E1-1, E2-1, E3-1, E4-0, E5-1, E6-1 등)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T126",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "오늘 왜 이렇게 다 꼬였지...",
+   "current_timing": "엔딩 마지막 컷 1.5초부터 4초, 왼쪽 아래",
+   "cut": "(엔딩 마지막 컷)",
+   "clip": "엔딩 마지막 영상 (E1-2, E2-2, E3-2, E4-3, E5-2c, E6-3 등)",
+   "object": null,
+   "no_object": true,
+   "suggestion": "없음",
+   "visible_sec": null,
+   "keys": [],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T127",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "오늘 하루, 길었다",
+   "current_timing": "D-0r 2.0초부터 4초, 오른쪽 아래",
+   "cut": "D-0r",
+   "clip": "엔딩 뒤 사진에서 일기장으로",
+   "object": "일기장 캠핑 사진",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    4
+   ],
+   "keys": [
+    {
+     "t": 2.0,
+     "box": [
+      250,
+      302,
+      902,
+      616
+     ],
+     "crop": "crops/T127_D-0r_2.0.jpg"
+    },
+    {
+     "t": 3.5,
+     "box": [
+      326,
+      432,
+      595,
+      432
+     ],
+     "crop": "crops/T127_D-0r_3.5.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": null
+  },
+  {
+   "id": "T128",
+   "group": "aside",
+   "thought_type": "곁생각",
+   "text": "근데 저 얼룩은 뭐지… 언제 생긴 거지?",
+   "current_timing": "E6-2(· E6-2d) 0.1초부터 3.2초, 왼쪽 위",
+   "cut": "E6-2",
+   "clip": "엔딩 접시 가지러 가다 바닥 얼룩",
+   "object": "바닥 갈색 얼룩",
+   "no_object": false,
+   "suggestion": null,
+   "visible_sec": [
+    0,
+    1.5
+   ],
+   "keys": [
+    {
+     "t": 0.1,
+     "box": [
+      1574,
+      950,
+      288,
+      130
+     ],
+     "crop": "crops/T128_E6-2_0.1.jpg"
+    },
+    {
+     "t": 1.1,
+     "box": [
+      1306,
+      886,
+      326,
+      194
+     ],
+     "crop": "crops/T128_E6-2_1.1.jpg"
+    }
+   ],
+   "also_in": [],
+   "note": "얼룩은 처음 1.5초에 잘 보이고 뒤엔 화면 아래 끝에 걸림"
+  }
+ ]
+}
