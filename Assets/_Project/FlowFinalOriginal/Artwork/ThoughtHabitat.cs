@@ -13,15 +13,31 @@ internal sealed class ThoughtHabitat : IDisposable
     internal static readonly string[] Names={"숲속","햇살 드는 바닷속","우주","구름 위","수정 동굴","빛이 스미는 들판","끝없는 얕은 물가"};
     readonly SurveyHabitatView pointView;
     internal bool UsesSurveyDots => pointView!=null;
+    internal bool NeedsHalfPlate => UsesSurveyDots || shoreSky!=null;
     readonly Mesh field;
     readonly HabitatLayers layers;
     readonly Material material;
+    readonly Material shoreSky;
+    VistaApparition apparition, turtle, jelly, detail;
+    static VistaApparition.Subject? DetailFor(MindSpaceProfile p) => (p.Family,p.Variant) switch
+    {
+        (0,0) => VistaApparition.Subject.Fern,
+        (0,2) => VistaApparition.Subject.Wisteria,
+        (1,1) => VistaApparition.Subject.Coral,
+        (2,2) => VistaApparition.Subject.Spiral,
+        (3,0) => VistaApparition.Subject.Feather,
+        (4,1) => VistaApparition.Subject.Limestone,
+        (5,1) => VistaApparition.Subject.Reed,
+        _ => null
+    };
     readonly Place place;
     readonly MaterialPropertyBlock settings=new();
     MindSpaceProfile profile;
     internal void SetAnswers(MindSpaceProfile answer)
     {
         profile=answer;
+        apparition?.SetAnswers(answer);
+        detail?.SetAnswers(answer);
         pointView?.SetAnswers(answer);
     }
     Vector2 gaze=new(.5f,.5f);
@@ -49,7 +65,10 @@ internal sealed class ThoughtHabitat : IDisposable
         {
             var shader=Resources.Load<Shader>("ThoughtShoreline");
             if(shader && shader.isSupported){
-                field=ThoughtShoreline.Build(seed);
+                field=ThoughtShoreline.Build(seed,profile.Valid);
+                var atmosphere=Resources.Load<Shader>("FlowFinalVista");
+                if(atmosphere && atmosphere.isSupported)
+                    shoreSky=new Material(atmosphere){hideFlags=HideFlags.DontSave};
                 material=new Material(shader){hideFlags=HideFlags.DontSave};
                 return;
             }
@@ -70,19 +89,60 @@ internal sealed class ThoughtHabitat : IDisposable
         material=new Material(Resources.Load<Shader>("ThoughtHabitat")){hideFlags=HideFlags.DontSave};
         layers.BindGrains(material);
     }
-    internal void Draw(CommandBuffer draw,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f)
+    // Called once just before disposal. Keep the actual terrain and the visitor's
+    // chosen width, with a neutral lens and no foreground subjects or text.
+    internal RenderTexture TakeScenery()
     {
+        if (!profile.Valid || !(pointView?.CanIsolateScenery ?? false) && !shoreSky) return null;
+        const int w=1664, h=720;
+        var format=SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+            ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32;
+        var target=new RenderTexture(w,h,0,format,RenderTextureReadWrite.Linear) {
+            name="FlowFinal | selected landscape",filterMode=FilterMode.Bilinear,
+            wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave };
+        if (!target.Create()) { UnityEngine.Object.Destroy(target); return null; }
+        using var cmd=new CommandBuffer { name="FlowFinal | retain landscape" };
+        cmd.SetRenderTarget(target);
+        cmd.ClearRenderTarget(false,true,Color.black);
+        float age=place switch {
+            Place.Forest => 9.4f, Place.Sea => 7.6f, Place.Cosmos => 11f,
+            Place.Sky => 10.5f, Place.Grotto => 10f, _ => 9f
+        };
+        gaze=Vector2.one*.5f;
+        Draw(cmd,age,-1,(float)w/h,gaze,false,h,wall:true,sceneryOnly:true);
+        Graphics.ExecuteCommandBuffer(cmd);
+        return target;
+    }
+
+    internal void Draw(CommandBuffer draw,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false)
+    {
+        float pace=previewPace>=0 ? previewPace : profile.Pace;
+        float absoluteAge=motionAge>=0 ? motionAge : age;
+        float phase=resolvedPhase ? absoluteAge : absoluteAge*(profile.Valid ? MindSpaceProfile.MotionRate(pace) : 1.035f);
+        if(wall && profile.Valid && apparition==null && !sceneryOnly)
+        {
+            apparition=new VistaApparition(profile);
+            if(DetailFor(profile) is VistaApparition.Subject secondary)
+                detail=new VistaApparition(profile,secondary);
+        }
         if(pointView!=null)
         {
-            pointView.Draw(draw,age,release,aspect,pointer,inside,height,opacity,motionAge,previewSpread,resolvedPhase,previewPace);
+            pointView.Draw(draw,age,release,aspect,pointer,inside,height,opacity,motionAge,previewSpread,resolvedPhase,previewPace,wall,sceneryOnly);
+            if(sceneryOnly) return;
+            if(wall) apparition?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity,pointView);
+            if(wall) detail?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity,pointView);
+            if(wall && profile.Valid && profile.Family==1 && profile.Variant==0)
+            {
+                turtle ??= new VistaApparition(profile,VistaApparition.Subject.Turtle);
+                jelly ??= new VistaApparition(profile,VistaApparition.Subject.Jelly);
+                turtle.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity);
+                jelly.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity);
+            }
             return;
         }
         gaze=Vector2.Lerp(gaze,inside?pointer:new Vector2(.5f,.5f),1-Mathf.Exp(-4*Time.unscaledDeltaTime));
         settings.SetVector("_Look",new Vector4(gaze.x,gaze.y,inside?1:0,0));
-        float pace=previewPace>=0 ? previewPace : profile.Pace;
         float reach=previewSpread>=0 ? previewSpread : profile.Valid ? profile.Spread : .5f;
-        float absoluteAge=motionAge>=0 ? motionAge : age;
-        float phase=resolvedPhase ? absoluteAge : absoluteAge*(profile.Valid ? MindSpaceProfile.MotionRate(pace) : 1.035f);
         // Shore travel uses age while its water and reeds use the independent phase.
         // Legacy layered spaces receive the same motion clock in their _Walk vector.
         float travelAge = profile.Valid ? MindSpaceProfile.TravelAge(age, pace) : age;
@@ -92,9 +152,20 @@ internal sealed class ThoughtHabitat : IDisposable
         settings.SetVector("_HabitatAnswer",new Vector4(profile.Valid ? pace : -1f,reach,opacity,phase));
         float plateAspect=layers!=null && profile.Valid ? aspect*SurveyFlightPath.Width(.5f)/SurveyFlightPath.Width(reach) : aspect;
         settings.SetVector("_Plate",new Vector4(plateAspect,height,release,1));
+        settings.SetFloat("_WallShore",wall ? 1 : 0);
+        settings.SetFloat("_SceneryOnly",sceneryOnly ? 1 : 0);
         settings.SetFloat("_Gather",Mathf.SmoothStep(0,1,age/BuildTime));
         if(layers==null){
+            settings.SetFloat("_ShoreLift",.54f);
+            if(shoreSky)
+            {
+                settings.SetVector("_Vista",new Vector4(1,2,wall ? 1 : 0,0));
+                settings.SetVector("_Lens",new Vector4(aspect,height,phase,release));
+                settings.SetVector("_Formation",new Vector4(Mathf.Clamp01(age/BuildTime),0,pace,opacity));
+                draw.DrawProcedural(Matrix4x4.identity,shoreSky,1,MeshTopology.Triangles,3,1,settings);
+            }
             draw.DrawMesh(field,Matrix4x4.identity,material,0,0,settings);
+            if(wall && !sceneryOnly) apparition?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity);
             return;
         }
         settings.SetFloat("_Place",(int)place);
@@ -110,9 +181,14 @@ internal sealed class ThoughtHabitat : IDisposable
     public void Dispose()
     {
         pointView?.Dispose();
+        apparition?.Dispose();
+        detail?.Dispose();
+        turtle?.Dispose();
+        jelly?.Dispose();
         layers?.Dispose();
         if(field)UnityEngine.Object.Destroy(field);
         if(material)UnityEngine.Object.Destroy(material);
+        if(shoreSky)UnityEngine.Object.Destroy(shoreSky);
     }
 }
 }

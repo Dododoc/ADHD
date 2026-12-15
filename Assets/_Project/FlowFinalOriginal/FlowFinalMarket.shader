@@ -6,6 +6,7 @@ Shader "Hidden/FlowFinal/Market"
         [HideInInspector] _ThoughtMask ("Glyph and distance mask", 2D) = "black" {}
         [HideInInspector] _RuneAtlas ("Symbol atlas", 2D) = "black" {}
         [HideInInspector] _OpeningThreads ("Opening cursor threads", 2D) = "black" {}
+        [HideInInspector] _RoomLight ("Survey atmosphere", 2D) = "black" {}
         [HideInInspector] _WordMasks ("Korean word silhouettes", 2D) = "black" {}
         [HideInInspector] _SideMemory ("Passing memory grains", 2D) = "black" {}
         [HideInInspector] _MaskSize ("Mask size", Vector) = (13.44,7.56,0,0)
@@ -41,6 +42,7 @@ Shader "Hidden/FlowFinal/Market"
             #include "../Art/UpperProjection/UpperProjectionHorizon.hlsl"
 
             TEXTURE2D(_WeaveMap);
+            TEXTURE2D(_RoomLight);
             SAMPLER(sampler_WeaveMap);
             float _WeaveInk, _FocusPeak;
             TEXTURE2D(_ThoughtMask);
@@ -1457,7 +1459,15 @@ Shader "Hidden/FlowFinal/Market"
                     if (scene > .001 && _Branch >= 0 && _Branch < 8)
                         shade = lerp(shade, _ImageDotFormation > .5 ? 0 : _Reveal *
                             SceneBackdrop(position,_Branch,saturate(_Shed),_Time.y),scene);
-                    return half4(shade.xxx,1);
+                    half3 room=0;
+                    if (_WeaveInk>.001 && _ThoughtAge>=0 && _WordCascade.w<.5)
+                    {
+                        room=SAMPLE_TEXTURE2D(_RoomLight,sampler_WeaveMap,FrameUV(position)).rgb;
+                        float visibility=1-.31*max(quiet,saturate(_PassingShade));
+                        if (_TailBloomAge>=0) visibility=.93;
+                        room*=_WeaveInk*visibility*(1-scene);
+                    }
+                    return half4(shade.xxx+room,1);
                 }
 
                 return OpeningPlate(position);

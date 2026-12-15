@@ -54,31 +54,32 @@ public sealed partial class OriginalMediaArtFlow
     void LateUpdate()
     {
         if (CalibrationPaused || !art || !lower) return;
-        bool campMovie = gatherWordsAfterLandscape && (Phase=="camp/approach" || Phase=="camp/result");
-        if(campFilmWords!=null && !campMovie)
-        {
-            if(Phase=="ending" && campFade<1f)
-            {
-                campFade+=Time.deltaTime/.8f;
-                campWordAge+=Time.deltaTime;
-            }
-            else CloseCampWords();
-        }
+        // Diary drives the lower player directly, outside the cut coroutine.
+        bool diaryFilm = Phase=="diary" && lower.CurrentCut=="D-0r" && lower.IsVideo && !lower.IsHolding;
+        bool campMovie = gatherWordsAfterLandscape && (Phase=="camp/approach" || Phase=="camp/result" ||
+            Phase=="ending" || Phase=="diary");
+        if(campFilmWords!=null && !campMovie) CloseCampWords();
         bool arrival = gatherWordsAfterLandscape && Phase=="mart/result" &&
             (lower.CurrentCut=="C0-1" || lower.CurrentCut=="C0-2");
         if(campMovie || arrival)
         {
             // C0 is still in the mart/result coroutine. Never fall through to
             // its landed thought, including in the gap before a new cut opens.
-            if(campMovie)campWordAge+=Time.deltaTime;
+            if(campMovie)
+            {
+                campWordAge+=Time.deltaTime;
+                // Leave the final handwritten question clear once the film stops.
+                campFade = Phase=="diary" && !diaryFilm ? Mathf.Min(1f,campFade+Time.deltaTime/.8f) : 0f;
+            }
             var film = arrival ? art.CampArrivalFilm : campFilmWords;
-            if(!playingCuts || lower.IsHolding || !TryReadLowerPointer(out var at,out var uv) ||
+            if((!playingCuts && !diaryFilm) || lower.IsHolding || !TryReadLowerPointer(out var at,out var uv) ||
                 lower.CampCaptionCovers(at) || lower.IsOverMemoryCaption(at,liveMarketCaption.Text))
             {
                 film?.CampTrail.BreakFixation();
                 return;
             }
             var item=MarketVideoLandmarks.CampHit(lower.CurrentCut,lower.CutTime01,uv,lower.IsVideo);
+            if (lower.IsVideo) item=ReviewedObject(uv,item,out at);
             if(item.Kind!=MarketMemoryKind.CampItem)
             {
                 film?.CampTrail.BreakFixation();
@@ -103,8 +104,17 @@ public sealed partial class OriginalMediaArtFlow
         var caption = afterChoice ? liveMarketCaption : default;
         bool onCaption = lower.IsOverMemoryCaption(viewport, caption.Text);
         var hit = onCaption ? caption : LandmarkAt(videoUv);
+        if (!onCaption && gatherWordsAfterLandscape && lower.IsVideo)
+            hit=ReviewedObject(videoUv,hit,out viewport);
         if (art.ObserveLower(hit,afterChoice) && !onCaption)
             Lift(afterChoice ? art.CampArrivalFilm : art.OpeningFilm, hit, viewport, false);
+    }
+
+    MarketMemory ReviewedObject(Vector2 uv, MarketMemory fallback, out Vector2 origin)
+    {
+        // CutLengthSeconds is wall time, while the review uses source MP4 seconds.
+        float seconds=lower.CutTime01*lower.CutLengthSeconds*Mathf.Clamp(lower.Speed,.1f,8f);
+        return ThoughtObjectTracks.Resolve(lower.CurrentCut,seconds,uv,lowerTracker,fallback,out origin);
     }
 
     MarketMemory LandmarkAt(Vector2 videoUv) => MarketVideoLandmarks.Hit(lower.CurrentCut, lower.CutTime01, videoUv,

@@ -88,15 +88,15 @@ internal sealed partial class SurveyPointField
             float z=8.6f + 14.8f*k + (k==0 ? 0 : Range(-2.5f,2.5f));
             float side=k%2==0 ? -1f : 1f;
             float x=side*(Mathf.Lerp(4.8f,8.6f,spread) + 1.4f*S(k*1.27f));
-            float y=night ? 3.7f+.9f*S(k*1.43f) : -2.5f+.64f*C(.97f*k);
+            float y=night ? 4.45f+.83f*S(k*1.43f) : -3.04f+.71f*C(.97f*k);
             var c=SurveyFlightPath.At(Place.Sky,z)+new Vector3(x,y,0);
             CloudBank(stamps[k%2], c, side*(10.1f+1.7f*C(k*.84f)),
-                night ? -2.8f : 1.95f, 3.9f, side*.28f + .12f*S(k), k+.4f, night, true,lightEnds);
+                night ? -2.58f : 2.23f, 4.8f, side*.25f + .12f*S(k), k+.4f, night, true,lightEnds);
 
             float secondZ=z+Range(5,10);
-            c=SurveyFlightPath.At(Place.Sky,secondZ)+new Vector3(-x*1.30f,night?-2.5f:4.6f,0);
+            c=SurveyFlightPath.At(Place.Sky,secondZ)+new Vector3(-x*1.21f,night?-3.2f:5.15f,0);
             CloudBank(stamps[night ? k%2 : 2],c,-side*(night?12.9f:14.7f),
-                night?1.54f:1.62f, 5.4f,-side*.19f+.13f*S(k*2.3f), k+3.65f, night, false,lightEnds);
+                night?1.83f:1.88f, 5.4f,-side*.19f+.13f*S(k*2.3f), k+3.65f, night, false,lightEnds);
         }
         CloudSeaHorizon(night,spread,end,lightEnds);
         if (night) MoonThroughClouds();
@@ -135,7 +135,7 @@ internal sealed partial class SurveyPointField
             pigment*=Mathf.Min(1.05f,Mathf.Pow(luminosity,night?.84f:.89f)*level);
             float reflection=LightThroughBreaks(g.position,night?SurveyMoon:SurveySun,lightEnds)*rim;
             pigment=Color.Lerp(pigment,night?moon:warm,(night?.21f:.07f)*reflection);
-            g.ink=new Vector4(pigment.r,pigment.g,pigment.b,g.ink.w*(main ? 1.24f : .99f)*(1+.40f*reflection));
+            g.ink=new Vector4(pigment.r,pigment.g,pigment.b,g.ink.w*(main ? 1.02f : .92f)*(1+.31f*reflection));
             float sx=span/(.53f*z),sy=rise/(.17f*z);
             var axis=new Vector2(g.ellipse.z*sx,g.ellipse.w*sy);
             var normal=new Vector2(-g.ellipse.w*sx,g.ellipse.z*sy);
@@ -172,11 +172,11 @@ internal sealed partial class SurveyPointField
             float crest=.5f+.5f*S(z*.43f+1.5f*S(x*.13f)+wave);
             float y= -3.6f+Mathf.Lerp(-.65f,.65f,spread)+.72f*C(z*.21f+x*.13f)+.74f*crest+wave;
             if(night) y-=.68f+.39f*C(x*.21f);
-            float grain=R(),light=.04f+.34f*Mathf.Pow(crest,5)*grain;
+            float grain=R(),light=.064f+.27f*Mathf.Pow(crest,3)*grain;
             var col=Color.Lerp(blue,silver,crest*grain);
             float reflection=crest*LightThroughBreaks(new Vector3(x,y,z),night?SurveyMoon:SurveySun,lightEnds);
             light*=1+(night?.95f:.32f)*reflection;
-            SkyMote(new Vector3(x,y+.10f*Bell(),z),col,light,Range(.012f,.028f),Range(.007f,.012f),
+            SkyMote(new Vector3(x,y+.26f*Bell(),z),col,light,Range(.012f,.020f),Range(.009f,.017f),
                 wave*.13f,Motion.Cloud,z*.021f,(night ? -2f : -1f) - (reflection>.18f ? 2f : 0));
         }
     }

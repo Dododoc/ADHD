@@ -111,7 +111,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int upperDisplay;
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
-        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default, bool enterFromSorting = false)
+        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default,
+        bool enterFromSorting = false, RenderTexture scenery = null)
     {
         arrivalRoute = spaceRoute;
         arrivalProfile = profile;
@@ -169,7 +170,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         BuildCampAssociations();
         BuildChoiceField();
-        campWeave = new ThoughtWeave(campAssociations,lettering,true);
+        campWeave = new ThoughtWeave(campAssociations,lettering,true) { Scenery=scenery };
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
         dots.Get(PassingThoughts.CampCaption(interruption),42,466);
         tailMaterial = ThoughtFringe.CreateMaterial();
@@ -382,7 +383,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (upperScene) upperScene.SetFloat("_WeaveInk",fieldInkAmount);
             if (ink > .001f)
             {
-                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview);
+                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview,arrivalProfile);
                 if (upperScene) upperScene.SetTexture("_WeaveMap",campWeave.Surface);
             }
         }
@@ -789,6 +790,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         fieldInk.SetFloat("_WeaveInk",fieldInkAmount);
         if (fieldInkAmount>0) fieldInk.SetTexture("_WeaveMap",campWeave.Surface);
+        if (campWeave.Room) fieldInk.SetTexture("_RoomLight",campWeave.Room);
         float interruption = phase==Phase.Interrupted ? Ease((since-.12f)/.46f)*(1-Ease((since-1.53f)/.66f)) : 0;
         fieldInk.SetFloat("_PassingShade",interruption);
         Vector2 pointer = FieldPoint(cursor);

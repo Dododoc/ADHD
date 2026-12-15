@@ -11,6 +11,8 @@ using UnityEngine.Rendering;
 internal sealed class SurveyHabitatView : IDisposable
 {
     readonly Camera traveller;
+    internal Matrix4x4 LandscapeVP { get; private set; }
+    internal Vector4 TrailRoot { get; private set; }
     readonly ComputeBuffer grains;
     readonly Mesh[] meshGrains;
     readonly Material material;
@@ -18,11 +20,14 @@ internal sealed class SurveyHabitatView : IDisposable
     readonly MaterialPropertyBlock properties = new MaterialPropertyBlock();
     MindSpaceProfile profile;
     readonly float bakedWidth;
+    readonly bool living;
+    internal bool CanIsolateScenery => living;
     internal void SetAnswers(MindSpaceProfile answer) { profile=answer; }
     bool RingScene => place==Place.Cosmos && profile.Valid && profile.Variant==1;
     Vector2 focus, after, head;
     float interest;
     bool tracking;
+    VistaCurrent current;
 
     internal SurveyHabitatView(Place place,int seed,Shader shader,MindSpaceProfile profile=default,bool useBuffer=true)
     {
@@ -37,7 +42,10 @@ internal sealed class SurveyHabitatView : IDisposable
         traveller.nearClipPlane=.10f;
         traveller.farClipPlane=220;
         Move(5.2f, false);
-        var points=SurveyPointField.Create(place,seed,traveller.transform,profile);
+        var vista = useBuffer && profile.Valid ? Resources.Load<Shader>("FlowFinalVista") : null;
+        living = vista && vista.isSupported;
+        if (living) shader=vista;
+        var points=SurveyPointField.Create(place,seed,traveller.transform,profile,living);
         material=new Material(shader){hideFlags=HideFlags.DontSave};
         if (useBuffer)
         {
@@ -71,6 +79,8 @@ internal sealed class SurveyHabitatView : IDisposable
     void Move(float age, bool walk=true)
     {
         float travelAge = walk && profile.Valid ? MindSpaceProfile.TravelAge(age, profile.Pace) : age;
+        if (walk && profile.Valid && place==Place.Forest && profile.Variant==0)
+            travelAge=SurveyPointField.WoodlandTravelAge(age,profile.Pace);
         float z = SurveyFlightPath.DistanceAt(place, travelAge);
         float height=0, tilt=0;
         if (profile.Valid && place==Place.Forest)
@@ -83,6 +93,22 @@ internal sealed class SurveyHabitatView : IDisposable
             height=.70f;
             tilt=-1.5f;
         }
+        // Build entrance geometry in its authored frame, then lift only the
+        // lens. Moving the reference transform too would cancel the parallax.
+        if (walk)
+        {
+            (float rise,float down) = place switch
+            {
+                Place.Marsh => profile.Variant==1 ? (.99f,4.15f) : (.60f,3.35f),
+                Place.Forest => profile.Variant==2 ? (.38f,1.75f) : (.55f,3.6f),
+                Place.Sea => (.47f,2.5f),
+                Place.Sky => (.48f,1.6f),
+                Place.Cosmos => (.36f,.55f),
+                _ => (.51f,3.35f)
+            };
+            height+=rise;
+            tilt+=down;
+        }
         Vector3 path=RingScene ? SurveyPointField.RingViewer(z) : SurveyFlightPath.At(place,z);
         var forward=RingScene ? Quaternion.identity : SurveyFlightPath.Look(place,z);
         var offset=new Vector3(.48f*head.x,height+.25f*head.y,0);
@@ -90,7 +116,7 @@ internal sealed class SurveyHabitatView : IDisposable
             forward*Quaternion.Euler(tilt-1.95f*head.y,3.0f*head.x,0));
     }
 
-    internal void Draw(CommandBuffer cmd,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f)
+    internal void Draw(CommandBuffer cmd,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false)
     {
         float dt=Mathf.Min(.12f,Time.unscaledDeltaTime);
         if(inside && !tracking)focus=after=pointer;
@@ -102,15 +128,18 @@ internal sealed class SurveyHabitatView : IDisposable
         head=Vector2.Lerp(head,Vector2.ClampMagnitude(target,1.2f),1-Mathf.Exp(-dt*2.65f));
         tracking=inside;
         interest=Mathf.Lerp(interest,inside?1:0,1-Mathf.Exp(-dt*3.6f));
+        if (sceneryOnly) { head=Vector2.zero; interest=0; }
         Move(age);
         if (RingScene) properties.SetVector("_GrainEye",traveller.transform.position);
         traveller.aspect=aspect;
-        // The vertical field stays fixed as the camera reveals the two lateral strips.
-        traveller.fieldOfView=2*Mathf.Atan(.520567f)*Mathf.Rad2Deg;
-        properties.SetFloat("_FocalScale",1);
+        // Open the lens vertically rather than stretching an upper-half image.
+        float focal = wall ? (RingScene ? .79f : place==Place.Cosmos ? .69f : .61f) : 1;
+        traveller.fieldOfView=2*Mathf.Atan(.520567f/focal)*Mathf.Rad2Deg;
+        properties.SetFloat("_FocalScale",focal);
         var view=traveller.worldToCameraMatrix;
         var projection=GL.GetGPUProjectionMatrix(traveller.projectionMatrix,true);
-        properties.SetMatrix("_HabitatVP",projection*view);
+        LandscapeVP=projection*view;
+        properties.SetMatrix("_HabitatVP",LandscapeVP);
         float absoluteAge=motionAge>=0 ? motionAge : age;
         float pace = previewPace >= 0 ? previewPace : profile.Pace;
         float phase=resolvedPhase ? absoluteAge : absoluteAge*(profile.Valid ? MindSpaceProfile.MotionRate(pace) : 1.035f);
@@ -125,13 +154,36 @@ internal sealed class SurveyHabitatView : IDisposable
         properties.SetVector("_Lens",new Vector4(aspect,height,phase,release));
         properties.SetVector("_Attention",new Vector4(focus.x,focus.y,after.x,after.y));
         properties.SetVector("_Formation",new Vector4(Mathf.Clamp01(age/ThoughtHabitat.BuildTime),interest,profile.Valid ? pace : -1f,opacity));
+        if (living)
+        {
+            properties.SetFloat("_SceneryOnly",sceneryOnly ? 1 : 0);
+            if(wall && !sceneryOnly)
+            {
+                current ??= new VistaCurrent();
+                current.Step(cmd,properties,phase,focus,interest);
+            }
+            else properties.SetFloat("_CurrentOn",0);
+            properties.SetVector("_Vista", new Vector4(profile.Family,profile.Variant,wall ? 1 : 0,age));
+            if(wall && ((place==Place.Forest && profile.Variant<2) || (place==Place.Marsh && profile.Variant==0)))
+            {
+                TrailRoot=SurveyPointField.TrailContact(profile);
+                properties.SetVector("_TrailRoot",TrailRoot);
+            }
+            if(place==Place.Sea) properties.SetVector("_TideEye",traveller.transform.position);
+            cmd.DrawProcedural(Matrix4x4.identity,material,1,MeshTopology.Triangles,3,1,properties);
+        }
         if (meshGrains!=null)
             foreach(var mesh in meshGrains) cmd.DrawMesh(mesh,Matrix4x4.identity,material,0,0,properties);
         else cmd.DrawProcedural(Matrix4x4.identity,material,0,MeshTopology.Triangles,6,grains.count,properties);
+        if(living && wall && place==Place.Sea && profile.Variant<2 && !sceneryOnly)
+        {
+            cmd.DrawProcedural(Matrix4x4.identity,material,3,MeshTopology.Triangles,3,2*24*2048,properties);
+        }
     }
     public void Dispose()
     {
         grains?.Release();
+        current?.Dispose();
         if (meshGrains!=null) foreach(var mesh in meshGrains) UnityEngine.Object.Destroy(mesh);
         UnityEngine.Object.Destroy(material);
         UnityEngine.Object.Destroy(traveller.gameObject);

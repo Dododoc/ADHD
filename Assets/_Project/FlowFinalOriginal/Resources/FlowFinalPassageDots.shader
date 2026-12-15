@@ -12,12 +12,13 @@ Shader "Hidden/FlowFinal/PassageDots"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #include "../../Art/UpperProjection/ThoughtFormationInk.hlsl"
 
             StructuredBuffer<uint> _Reliefs;
             uint _GrainCount;
             float4 _View, _Path[7];
             float _Seconds, _TailSide, _Fields;
-            struct Dot { float4 pos:SV_POSITION; float2 disc:TEXCOORD0; float level:TEXCOORD1; };
+            struct Dot { float4 pos:SV_POSITION; float2 disc:TEXCOORD0; float4 ink:TEXCOORD1; };
 
             float3 noise3(uint id)
             {
@@ -63,7 +64,7 @@ Shader "Hidden/FlowFinal/PassageDots"
                 float sy,cy,sr,cr;
                 sincos(yaw,sy,cy);
                 sincos(tilt,sr,cr);
-                float h=(.54-relief)*.061+.012*(seed.y-.5);
+                float h=(.54-relief)*.126+.021*(seed.y-.5);
                 float3 p=float3(local.x*cy+h*sy,local.y,h*cy-local.x*sy);
                 p.xy=float2(p.x*cr-p.y*sr,p.y*cr+p.x*sr);
                 p*=path.z;
@@ -72,6 +73,14 @@ Shader "Hidden/FlowFinal/PassageDots"
                 if (layer==6u) axis.x+=.065*_TailSide;
                 axis+=float2(.077*(phase.x-.5),.11*(phase.z-.5));
                 axis+=float2(.058*sin(.76*t+branch.z*6.28),.04*cos(.92*t+phase.y*6.28));
+                // Keep the studies off the face of the primary sculpture as
+                // it comes into focus. As the viewer passes, the final tail
+                // retains its original, more central course.
+                if (layer<4u || layer==5u)
+                {
+                    axis.x+=sign(axis.x)*(.12+.30*max(0,-offsetTime));
+                    axis.y+=sign(axis.y)*.035;
+                }
                 p.xy+=axis;
                 p.z+=1-offsetTime*(layer==6u?.51:.61);
 
@@ -109,18 +118,26 @@ Shader "Hidden/FlowFinal/PassageDots"
                              *smoothstep(.5,1.9,t)*(1-smoothstep(12.1,13,t));
                 float clear=(1-smoothstep(.38,1.42,offsetTime+.32*seed.y))*smoothstep(.15,.62,p.z);
                 float nearLight=lerp(.74,1.0,smoothstep(-2.6,0,offsetTime));
-                float grade=layer<3u ? .86 : layer==6u ? 1.19 : 1.03;
-                o.level=light*(.64+.39*seed.x)*nearLight*reveal*clear*grade*(1-.57*drift);
-                float radius=(1.24+.71*seed.y)*clamp(rsqrt(p.z),.70,1.44);
+                // Planes 0-2 were sampled mostly on contours. The later
+                // chalk studies and all tail illustrations have a higher
+                // exposure floor. Align their tones before applying distance.
+                float tone=saturate((light-(layer<3u ? .17 : .26))*1.08);
+                float ridge=smoothstep(.24,.77,tone);
+                float keep=formationStipple(tone,ridge,wind.z);
+                float grade=layer<3u ? .91 : layer==6u ? 1.13 : 1.0;
+                float level=(.76+.34*seed.x)*nearLight*reveal*clear*grade*(1-.57*drift)*keep;
+                float3 ink=formationShoulder(formationInk(tone)*level);
+                float radius=formationRadius(ridge,seed.y)*clamp(rsqrt(p.z),.70,1.44)*(.78+.22*keep);
                 if (ember)
                 {
                     float emberLight=(.145+.37*light)*(.72+.28*sin(2.32*t+6.283*seed.x));
                     float fade=(1-smoothstep(2.3,8.8,driftAge))*(1-smoothstep(13.85,16.28,_Seconds));
                     fade*=1-.51*smoothstep(-1.05,.20,_Seconds-_View.w);
-                    o.level=lerp(o.level,emberLight*fade,floatOff);
+                    ink=lerp(ink,float3(1,.837,.686)*emberLight*fade,floatOff);
                     radius=lerp(radius,.86+.94*seed.z,floatOff);
                 }
-                if (o.level<.006) return o;
+                if (ink.r<.006) return o;
+                o.ink=float4(ink,saturate(ink.r*7));
                 o.disc=float2(vertex==1u||vertex==2u||vertex==4u?1:-1,vertex==2u||vertex==4u||vertex==5u?1:-1);
                 view.y=.5+(view.y-.5)/_Fields;
                 o.pos=float4(2*(view+o.disc*radius/float2(_View.x,_View.y*_Fields)),0,1);
@@ -131,12 +148,12 @@ Shader "Hidden/FlowFinal/PassageDots"
             }
             float4 frag(Dot dotIn) : SV_Target
             {
-                float falloff=1-smoothstep(.18,1,dot(dotIn.disc,dotIn.disc));
-                float3 colour=dotIn.level*falloff*float3(1,.837,.686);
+                float falloff=formationDisc(dotIn.disc);
+                float3 colour=dotIn.ink.rgb*falloff;
                 #ifndef UNITY_COLORSPACE_GAMMA
                     colour=GammaToLinearSpace(colour);
                 #endif
-                return float4(colour,falloff*saturate(dotIn.level*7));
+                return float4(colour,falloff*dotIn.ink.a);
             }
             ENDHLSL
         }

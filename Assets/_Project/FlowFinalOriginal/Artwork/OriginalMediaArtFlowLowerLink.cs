@@ -248,7 +248,10 @@ public sealed partial class OriginalMediaArtFlow
                 art.CampArrivalFilm?.DrawRises();
             }
             campFilmWords?.DrawRises();
-            if (wall) PaintWall(wall,Screen.width,Screen.height);
+            // The side strips belong to the 16:9 film. This overlay is drawn
+            // after the landscape, so it must wait for the actual handoff.
+            if (wall && !(art && art.WallOpening) && Phase!="survey/intro")
+                PaintWall(wall,Screen.width,Screen.height);
             if (camp) camp.PaintAsidesOverlay();   // 12/15 짧은 생각 · 마지막 질문 (벽 그림 위)
             PaintFlowThoughts();   // 12/15 흐르는 생각 (OriginalMediaArtFlowThoughts.cs)
         }

@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 // The waterline is shared by the wet sand, breakers, reed beds and half-submerged stones.
 internal sealed class ThoughtShoreline
 {
-    enum Surface { Bank, Water, Foam, Reeds, Stone, Distance, Bottom, Eddy, Tideway, Distributary }
+    enum Surface { Bank, Water, Foam, Reeds, Stone, Distance, Bottom, Eddy, Tideway, Distributary, Gull, Spray }
     readonly System.Random random;
     readonly List<Vector3> vertices = new();
     readonly List<Vector2> corners = new();
@@ -209,7 +209,67 @@ internal sealed class ThoughtShoreline
         }
     }
 
-    internal static Mesh Build(int seed)
+    void PassingGulls()
+    {
+        // A loose echelon above the low sun. Each wing has a swept leading
+        // edge, overlapping flight feathers and a narrow, trailing tip.
+        for (int i=0;i<7;i++)
+        {
+            int rank=(i+1)/2, side=i%2==0 ? 1 : -1;
+            float span=Between(1.05f,1.48f);
+            float z=46f+rank*4.7f+side*rank*.82f;
+            Vector3 centre=new(5.6f+rank*side*5.12f+Spread(),8.31f+.74f*rank+Spread()*1.32f+side*.79f,z);
+            for (int wing=-1;wing<=1;wing+=2)
+            for (int k=0;k<202;k++)
+            {
+                float u=(k+R())/202, feather=R();
+                float chord=(.245f+.043f*C(39*u)*u)*(1-u*u*u);
+                var p=new Vector3(wing*u,.119f*S(4.15f*u)-.043f*feather+.025f*Spread(),
+                    -.14f*S(u*3.67f)+.24f*u*u+chord*feather);
+                // Store the shared flight phase in the integer part and
+                // signed wing span in the fraction. Body points stay centred.
+                Grain(centre+p*span,Color.Lerp(Silver,Ochre,feather*.7f),.71f-.22f*feather,.96f,
+                    Surface.Gull,i+.5f+wing*u*span*.30f);
+            }
+            for (int k=0;k<71;k++)
+            {
+                float u=R(), w=.096f*(1-u)+.13f*u*u*u;
+                Grain(centre+span*new Vector3(w*Spread(),-.06f+.047f*Spread(),.68f*u-.24f),
+                    Silver,.58f,.83f,Surface.Gull,i+.5f);
+            }
+        }
+    }
+
+    void SprayAndShingle()
+    {
+        // Strands of spray lift off the same travelling crest, with a
+        // different air time and height for every droplet.
+        for (int i=0;i<128;i++)
+        {
+            float station=Between(-3,54), lane=Between(.07f,.69f);
+            for (int j=0;j<52;j++)
+            {
+                float z=station+.66f*Spread();
+                var p=new Vector3(Coast(z)+lane+.16f*Spread(),.039f,z);
+                Grain(p,Color.Lerp(FoamTip,Ochre,.43f*R()),Between(.24f,.78f),Between(.61f,1.08f),
+                    Surface.Spray,.08f+.36f*R()*R());
+            }
+        }
+        // Slender remnants of the previous wash left on the exposed sand.
+        for (int i=0;i<94;i++)
+        {
+            float station=Between(-3,54), lane=Between(.38f,3.6f), length=Between(.6f,3.25f);
+            for (int j=0;j<78;j++)
+            {
+                float u=R(),z=station+u*length;
+                float inland=lane+.31f*S(Mathf.PI*u)+.12f*Spread();
+                Grain(new Vector3(Coast(z)-inland,BankHeight(inland)+.02f,z),
+                    Color.Lerp(Sand,Ochre,R()),.12f+.25f*S(Mathf.PI*u),Between(.72f,1.12f),Surface.Bank);
+            }
+        }
+    }
+
+    internal static Mesh Build(int seed, bool exhibition=false)
     {
         var s=new ThoughtShoreline(seed);
         s.TidalEdge();s.Sandbar();s.Headland();
@@ -222,6 +282,7 @@ internal sealed class ThoughtShoreline
         s.ShorePlants(-4.8f,4.9f,1.35f);
         s.LakeBed();
         s.TidalChannels();
+        if (exhibition) { s.PassingGulls(); s.SprayAndShingle(); }
         var mesh=new Mesh{name="얕은 물가 · 물결과 젖은 모래",indexFormat=IndexFormat.UInt32,hideFlags=HideFlags.DontSave};
         mesh.SetVertices(s.vertices);mesh.SetColors(s.colours);
         mesh.SetUVs(0,s.corners);mesh.SetUVs(1,s.attributes);

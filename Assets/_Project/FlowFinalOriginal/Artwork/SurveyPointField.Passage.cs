@@ -29,6 +29,21 @@ internal sealed partial class SurveyPointField
     bool addingPassage;
     float distanceScale;
 
+    // Ground is sampled in the authored coordinate system, before SetWidth.
+    // The sea floor follows the dive path. Dry terrain stays in world metres.
+    static float PassageFloor(Place place, float x, float z)
+    {
+        if(place!=Place.Sea) return Floor(x,z);
+        var path=SurveyFlightPath.At(place,z);
+        return path.y+SeaBed(x-path.x,z);
+    }
+
+    static Vector3 Grounded(Place place,Vector3 point)
+    {
+        point.y=PassageFloor(place,point.x,point.z);
+        return point;
+    }
+
     void SetForm(Window window,float station,float side,float altitude,float width,float height,
                  float thickness,float yaw,float pigment=1)
     {
@@ -75,15 +90,12 @@ internal sealed partial class SurveyPointField
                 var kelp=new Window(.075f,.40f,.085f,.34f,15);
                 var reef=new Window(.155f,.14f,.16f,.20f,19);
                 var bell=new Window(.674f,.55f,.065f,.116f,18);
-                var tide=new Window(.52f,.916f,.48f,.086f,20);
                 SetForm(kelp,26,-4,-.7f,1.9f,4.3f,1.8f,22);
                 SetForm(fan,33,4,-1.9f,3.7f,2.8f,1.2f,-26);
-                SetForm(tide,43,1,4.5f,12,.86f,4,18,.83f);
                 SetForm(reef,51,-5.4f,-2.2f,4.1f,3.2f,2,34);
                 SetForm(bell,58,2.1f,1.1f,-1.25f,1.65f,1,-21);
                 SetForm(kelp,68,5,-1.1f,-2.9f,4.7f,2,-37);
                 SetForm(fan,75,-4.5f,-1.7f,-5.2f,3.3f,1.4f,38);
-                SetForm(tide,84,-2,6,18,1.3f,6,-20);
                 SetForm(reef,96,6,-2.3f,-7.3f,4.2f,3,-29);
                 SetForm(bell,109,-.6f,1.5f,2.1f,2.5f,1.2f,11);
                 break;
@@ -167,6 +179,14 @@ internal sealed partial class SurveyPointField
                 float length=Mathf.Max(.001f,major.magnitude);
                 g.ellipse=new Vector4(g.ellipse.x*length,g.ellipse.y*minor.magnitude,major.x/length,major.y/length);
                 g.ink.w*=1.55f*envelope*site.pigment;
+                if(place!=Place.Cosmos && place!=Place.Sky)
+                {
+                    // Repeated entrance patches can contain part of the original
+                    // horizon. Only the connected bed below supplies terrain here.
+                    if((int)g.behaviour.x==(int)Motion.Ground) continue;
+                    float above=g.position.y-PassageFloor(place,g.position.x,g.position.z);
+                    g.ink.w*=Mathf.SmoothStep(0,1,Mathf.InverseLerp(-.1f,.22f,above));
+                }
                 g.behaviour.w+=j*.74f;
                 g.radius=-1; // Secondary volumes share distance haze with the connecting terrain.
                 grains.Add(g);
@@ -192,8 +212,7 @@ internal sealed partial class SurveyPointField
             Vector3 spine=SurveyFlightPath.At(place,z);
             float x=Signed()*Range(3.2f,17);
             float ridge=.36f*S(x*.7f+z*.23f)+.19f*S(x*1.35f-z*.47f);
-            float y=-2.65f+ridge+.11f*x;
-            var pos=spine+new Vector3(x,y,0);
+            var pos=spine+new Vector3(x,0,0);
             switch(place)
             {
                 case Place.Cosmos:
@@ -211,10 +230,10 @@ internal sealed partial class SurveyPointField
                         pos.y=spine.y+Signed()*4.6f;
                         Dot(pos,Teal,Ice,Range(.18f,.54f),.62f,Motion.Current,1,Range(0,Tau));
                     }else if(i%3==0){
-                        pos.y=3.8f+.39f*S(x*.41f+z*.49f)+.19f*C(x*.76f-z*.35f);
+                        pos.y=3.91f+.12f*S(x*.41f+z*.49f)+.09f*C(x*.76f-z*.35f);
                         Dot(pos,Teal,Pearl,.41f,.88f,Motion.Surface,1,z*.1f);
                     }else{
-                        pos.y-=.54f+.55f*C(z*.17f);
+                        pos.y=spine.y+SeaBed(x,z);
                         Dot(pos,Teal,Ice,.30f+.18f*ridge,.8f,Motion.Ground);
                     }
                     break;
@@ -223,11 +242,12 @@ internal sealed partial class SurveyPointField
                     float span=6.8f+2.55f*S(z*.105f)+.77f*C(z*.32f);
                     if(i%4!=0){
                         pos.x=spine.x+span*C(arch)+.31f*S(z*.65f+arch*8);
-                        pos.y=spine.y-2.8f+(4.8f+1.2f*C(z*.09f))*S(arch);
-                    }
+                        pos.y=Floor(pos.x,z)+(4.8f+1.2f*C(z*.09f))*S(arch);
+                    }else pos.y=Floor(pos.x,z);
                     Dot(pos,Ice,Teal,.18f+.32f*R(),.85f,Motion.Cave);
                     break;
                 default:
+                    pos.y=Floor(pos.x,z)+.042f*ridge;
                     Dot(pos,Moss,place==Place.Marsh?Straw:Bark,.27f+.22f*R(),.81f,Motion.Ground);
                     break;
             }
@@ -246,16 +266,16 @@ internal sealed partial class SurveyPointField
                 case Place.Marsh:
                     for(int j=0;j<18;j++){
                         Vector3 foot=bank+new Vector3(Signed()*3.7f,Range(-.3f,.25f),Signed()*3.8f);
-                        GrassTuft(foot,Range(.9f,2.5f),j%6==0?3:6,j%6==0);
+                        GrassTuft(Grounded(place,foot),Range(.9f,2.5f),j%6==0?3:6,j%6==0);
                     }
                     break;
                 case Place.Forest:
-                    Tree(bank,Range(6.7f,10.1f),Range(.28f,.54f),Range(.55f,.86f));
-                    for(int j=0;j<5;j++) GrassTuft(bank+new Vector3(Signed()*2,0,Signed()*2),Range(.4f,1),4,false);
+                    Tree(Grounded(place,bank),Range(6.7f,10.1f),Range(.28f,.54f),Range(.55f,.86f));
+                    for(int j=0;j<5;j++) GrassTuft(Grounded(place,bank+new Vector3(Signed()*2,0,Signed()*2)),Range(.4f,1),4,false);
                     break;
                 case Place.Sea:
-                    Fan(bank,Range(.54f,1.02f),side*.23f,5,cluster%3==0?Rose:Teal,phase);
-                    Kelp(bank+new Vector3(.8f*side,0,-1.4f),Range(2.1f,4.4f),5);
+                    Fan(Grounded(place,bank),Range(.54f,1.02f),side*.23f,5,cluster%3==0?Rose:Teal,phase);
+                    Kelp(Grounded(place,bank+new Vector3(.8f*side,0,-1.4f)),Range(2.1f,4.4f),5);
                     if(cluster%4==2) Jellyfish(centre+new Vector3(-2.3f*side,1.2f,2.5f),.68f);
                     break;
                 case Place.Sky:
@@ -274,7 +294,7 @@ internal sealed partial class SurveyPointField
                 case Place.Grotto:
                     for(int j=0;j<3;j++){
                         float h=Range(1.2f,4.2f);
-                        Crystal(bank+new Vector3(Signed(),0,Signed()),h,.16f*h,side*Range(-.4f,.3f),false,
+                        Crystal(Grounded(place,bank+new Vector3(Signed(),0,Signed())),h,.16f*h,side*Range(-.4f,.3f),false,
                             cluster%3==0?Lilac:Teal,phase);
                     }
                     if(cluster%3==1) Crystal(centre+new Vector3(-side*2.2f,4.3f,1),2.4f,.33f,side*.16f,true,Ice,phase);
@@ -292,11 +312,17 @@ internal sealed partial class SurveyPointField
         int count=place==Place.Sky ? 76000 : 46500;
         for(int i=0;i<count;i++)
         {
-            float z=Range(17,reach),x=Signed()*18;
+            // Open the near field all the way under the entrance. Retain wide
+            // slopes, concentrating half the samples along the travelled lane.
+            bool sky=place==Place.Sky;
+            float z=Range(sky?17:-3,reach), x=Signed();
+            x*=(sky || (i&2)==0) ? 18 : 4.65f;
             Vector3 spine=SurveyFlightPath.At(place,z);
             float fold=S(.62f*x+.22f*z+1.2f*S(.19f*x-.11f*z));
             float hill=S(.24f*x+.12f*z)+.58f*C(.43f*x-.19f*z);
-            Vector3 p=spine+new Vector3(x,-2.8f+.50f*hill+.16f*fold,0);
+            Vector3 p=spine+new Vector3(x,0,0);
+            if(place==Place.Forest || place==Place.Marsh)
+                p.y=Floor(p.x,z)+.027f*fold;
             Motion role=Motion.Ground;
             Color hue=Moss,light=Bark;
             float grain=Range(.006f,.020f);
@@ -317,9 +343,9 @@ internal sealed partial class SurveyPointField
                 case Place.Sea:
                     hue=Teal;light=Ice;
                     if(i%4==0){
-                        p.y=spine.y+4.4f+.40f*hill+.11f*fold;
+                        p.y=3.91f+.11f*hill+.06f*fold;
                         role=Motion.Surface;value*=1.35f;
-                    }else p.y-=.56f+.40f*C(z*.16f);
+                    }else p.y=spine.y+SeaBed(x,z);
                     break;
                 case Place.Grotto:
                     hue=Teal;light=Lilac;role=Motion.Cave;
@@ -327,16 +353,23 @@ internal sealed partial class SurveyPointField
                     if(i%2==0){
                         float a=Range(-.13f,3.27f);
                         p.x=spine.x+span*C(a)+.31f*S(z*.65f+a*8);
-                        p.y=spine.y-2.8f+(4.8f+1.2f*C(z*.09f))*S(a);
+                        p.y=Floor(p.x,z)+(4.8f+1.2f*C(z*.09f))*S(a);
                         value*=.69f;
-                    }else p.y+=.075f*fold;
+                    }else p.y=Floor(p.x,z)+.023f*fold;
                     break;
                 case Place.Marsh:
                     hue=Olive;light=Straw;
-                    p.y+=.43f*Mathf.Abs(x)*.12f;
                     break;
             }
             Color c=Color.Lerp(hue,light,.17f+.63f*R());
+            if(place==Place.Forest)
+            {
+                // Feather the inner verge, picking up moss and dapple on both sides.
+                float trail=Mathf.Abs(x-.51f*S(.36f*z))-.38f*S(.61f*z);
+                float verge=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.1f,1.15f,Mathf.Abs(trail-1.35f)));
+                c=Color.Lerp(FernGreen,Silk,.24f+.31f*verge+.12f*fold);
+                value*=1+.57f*verge;
+            }
             grains.Add(new Grain{ position=p,radius=-1,ink=new Vector4(c.r,c.g,c.b,value),
                 behaviour=new Vector4((int)role,.43f,R(),.14f*z),
                 ellipse=new Vector4(grain*(role==Motion.Ground?1.65f:1),grain,1,0)});

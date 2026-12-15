@@ -61,6 +61,11 @@ internal sealed class ThoughtWeave : System.IDisposable
     readonly ThoughtAssociations graph;
     readonly Vector2 white;
     internal RenderTexture Surface { get; }
+    internal RenderTexture Room { get; private set; }
+    internal RenderTexture Scenery { get; set; }
+    Material atmosphere;
+    MindSpaceProfile landscape;
+    float roomTime;
 
     internal ThoughtWeave(ThoughtAssociations graph,MarketLettering font,bool camp)
     {
@@ -119,7 +124,8 @@ internal sealed class ThoughtWeave : System.IDisposable
         Surface.Create();
     }
 
-    internal void Render(float time,UpperProjectionFlowField flow,Vector2 eye,bool inside,int selected,float release,ThoughtFringe.Preview preview)
+    internal void Render(float time,UpperProjectionFlowField flow,Vector2 eye,bool inside,int selected,float release,ThoughtFringe.Preview preview,
+        MindSpaceProfile profile=default)
     {
         bool reading=preview.Active!=null;
         if (!inside) connected=false;
@@ -130,8 +136,11 @@ internal sealed class ThoughtWeave : System.IDisposable
             connected=false;
             next=0;
         }
-        if (time<nextDraw && showingTails==reading) return;
+        if (time<nextDraw && showingTails==reading && landscape.Valid==profile.Valid &&
+            landscape.Family==profile.Family && landscape.Variant==profile.Variant) return;
         showingTails=reading;
+        landscape=profile;
+        roomTime=time;
         nextDraw=time+1f/30f;
         vertices.Clear(); uvs.Clear(); colors.Clear(); indices.Clear();
         Vector2 cursor=Vector2.Scale(eye,Canvas);
@@ -246,6 +255,38 @@ internal sealed class ThoughtWeave : System.IDisposable
         }
     }
 
+    // This layer has no actors, picking or camera input. Use the same live
+    // word envelopes as the links, including the moving tail layout.
+    void PaintRoom(int wordCount)
+    {
+        if (!landscape.Valid)
+        {
+            if (Room) { RenderTexture.active=Room; GL.Clear(false,true,Color.black); }
+            return;
+        }
+        if (!atmosphere)
+        {
+            var shader=Resources.Load<Shader>("FlowFinalQuietSpace");
+            if (!shader || !shader.isSupported) return;
+            atmosphere=new Material(shader){hideFlags=HideFlags.HideAndDontSave};
+            var format=SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+                ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32;
+            Room=new RenderTexture(Mathf.RoundToInt(Canvas.x*.80f),Mathf.RoundToInt(Canvas.y*.80f),0,
+                format,RenderTextureReadWrite.Linear){
+                filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
+            Room.Create();
+        }
+        RenderTexture.active=Room;
+        bool captured=Scenery && Scenery.IsCreated();
+        atmosphere.SetTexture("_Scenery",captured ? (Texture)Scenery : Texture2D.blackTexture);
+        atmosphere.SetFloat("_Retained",captured ? 1 : 0);
+        atmosphere.SetVector("_Realm",new Vector4(landscape.Family,landscape.Variant,
+            roomTime*Mathf.Lerp(.31f,.69f,landscape.Pace),landscape.Spread));
+        atmosphere.SetVectorArray("_Clearances",clearances);
+        atmosphere.SetInt("_WordCount",wordCount);
+        if (atmosphere.SetPass(0)) Graphics.DrawProceduralNow(MeshTopology.Triangles,3);
+    }
+
     void Flush(int wordCount,float clearance)
     {
         mesh.Clear();mesh.SetVertices(vertices);mesh.SetColors(colors);mesh.SetUVs(0,uvs);
@@ -254,7 +295,9 @@ internal sealed class ThoughtWeave : System.IDisposable
         material.SetInt("_WordCount",wordCount);
         material.SetFloat("_ClearanceWeight",clearance);
         var prior=RenderTexture.active;
-        try{RenderTexture.active=Surface;GL.Clear(false,true,Color.black);
+        try{
+            PaintRoom(wordCount);
+            RenderTexture.active=Surface;GL.Clear(false,true,Color.black);
             if(indices.Count>0 && material.SetPass(0)) Graphics.DrawMeshNow(mesh,Matrix4x4.identity);}
         finally{RenderTexture.active=prior;}
     }
@@ -523,6 +566,8 @@ internal sealed class ThoughtWeave : System.IDisposable
     }
     public void Dispose()
     {
+        if (Room) { Room.Release();Object.Destroy(Room); }
+        if (atmosphere) Object.Destroy(atmosphere);
         Surface.Release(); Object.Destroy(Surface);Object.Destroy(material);Object.Destroy(mesh);Object.Destroy(atlas);
     }
 }

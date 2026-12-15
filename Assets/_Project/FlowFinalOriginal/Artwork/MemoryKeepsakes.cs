@@ -37,6 +37,14 @@ internal static class MemoryKeepsakes
             "종이컵" => MarketMemoryKind.PaperCup,
             "상추" => MarketMemoryKind.Lettuce,
             "소나무" => MarketMemoryKind.Pine,
+            "옆자리 가족" => MarketMemoryKind.Family,
+            "친구들" => MarketMemoryKind.Friends,
+            "민수" => MarketMemoryKind.Camper,
+            "스피커" => MarketMemoryKind.Speaker,
+            "무릎" => MarketMemoryKind.Knees,
+            "고양이 캔맥주" => MarketMemoryKind.CatCan,
+            "바닥 얼룩" => MarketMemoryKind.Spill,
+            "캠핑 사진" => MarketMemoryKind.CampPrint,
             _ => MarketMemoryKind.CampItem
         };
     }
@@ -44,7 +52,13 @@ internal static class MemoryKeepsakes
     internal static List<Grain> Create(MarketMemoryKind kind)
     {
         if (models.TryGetValue(kind, out var model)) return model;
-        if (kind == MarketMemoryKind.Basket)
+        if (kind >= MarketMemoryKind.MeatCounter && GalleryReliefs.TryGet(kind, out var sketch))
+        {
+            // The older puzzle pass expects intensity instead of packed normals.
+            model = sketch.ConvertAll(g => new Grain(g.point, g.radius,
+                Vector3.Dot(g.destination, new Vector3(.32f, .53f, .15f))));
+        }
+        else if (kind == MarketMemoryKind.Basket)
         {
             model = new MemoryGrains(5179).Basket();
         }

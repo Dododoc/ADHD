@@ -49,49 +49,57 @@ internal sealed partial class SurveyPointField
             }
         }
     }
-    // Continue boundary fibres into the space outside the authored entrance.
-    // Work in entrance-camera coordinates so each grain keeps its own depth.
-    void ContinueEntrance(Transform entry,int first,int end)
+    // Blend the edges of an authored volume into the procedural terrain.
+    // Extending by reflection produced a second ceiling and an inverted floor.
+    void BlendEntrance(Transform entry,int first,int end,Place place)
     {
-        var toLocal=entry.worldToLocalMatrix;
-        var toWorld=entry.localToWorldMatrix;
-        const float halfHeight=.520567f; // tan(55 degrees / 2)
-        const float halfWidth=halfHeight*16f/9f;
+        Matrix4x4 view=entry.worldToLocalMatrix;
+        const float halfHeight=.520567f, halfWidth=halfHeight*16f/9f;
         for(int i=first;i<end;i++)
         {
-            Grain grain=grains[i];
-            Vector3 p=toLocal.MultiplyPoint3x4(grain.position);
+            Grain g=grains[i];
+            Vector3 p=view.MultiplyPoint3x4(g.position);
             if(p.z<=0) continue;
-            float x=p.x/(halfWidth*p.z), y=p.y/(halfHeight*p.z);
-            bool beside=Mathf.Abs(x)>.52f && Mathf.Abs(x)<=1;
-            bool aboveOrBelow=Mathf.Abs(y)>.45f && Mathf.Abs(y)<=1;
-            if(beside) ContinueGrain(grain,p.z,x,y,true,false,toWorld,halfWidth,halfHeight);
-            if(aboveOrBelow) ContinueGrain(grain,p.z,x,y,false,true,toWorld,halfWidth,halfHeight);
-            if(beside && aboveOrBelow)
-                ContinueGrain(grain,p.z,x,y,true,true,toWorld,halfWidth,halfHeight);
+            float x=Mathf.Abs(p.x)/(halfWidth*p.z), y=p.y/(halfHeight*p.z);
+            float edge=Mathf.Max(x,Mathf.Abs(y));
+            float dissolve=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.81f,1.01f,edge));
+            g.ink.w*=1-dissolve;
+            // Replace the projected strip of surface glitter with an actual
+            // overhead wave field, leaving the descending shafts intact.
+            if(place==Place.Sea && y>.48f && (int)g.behaviour.x!=(int)Motion.Shaft)
+                g.ink.w*=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.48f,.74f,y));
+            if(place!=Place.Sky && place!=Place.Cosmos)
+            {
+                // The depth-painted opening can extend many metres below the
+                // trail. Reproject its ground pigment along the original rays
+                // onto the same surface used by the moving camera and actors.
+                float floor=PassageFloor(place,g.position.x,g.position.z);
+                if((int)g.behaviour.x==(int)Motion.Ground)
+                {
+                    Vector3 eye=entry.position, ray=g.position-eye;
+                    float scale=Mathf.Clamp((eye.y-floor)/Mathf.Max(.15f,-ray.y),.16f,1);
+                    g.position=eye+ray*scale;
+                    g.position.y=PassageFloor(place,g.position.x,g.position.z)+.036f*(g.behaviour.z-.5f);
+                    g.ellipse.x*=scale;
+                    g.ellipse.y*=scale;
+                    g.ink.w*=.46f;
+                }
+                else if(g.position.y<0)
+                {
+                    // Compress the submerged base of the canopy, grasses and
+                    // reef without laying a second bright sheet under the floor.
+                    float reach=place==Place.Marsh ? 5.92f : place==Place.Sea ? 6.66f :
+                        place==Place.Forest ? 7.65f : 5.78f;
+                    float u=-g.position.y/reach;
+                    float depth=Mathf.Clamp01(-floor/reach);
+                    g.position.y=floor*(u+(1-depth)*u*(1-u)*(1-u));
+                    g.ink.w*=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.87f,1.06f,u));
+                    g.ellipse.y*=Mathf.Lerp(1,.60f,Mathf.Clamp01(u*2));
+                }
+            }
+            grains[i]=g;
         }
     }
-
-    void ContinueGrain(Grain grain,float depth,float x,float y,bool side,bool cap,
-        Matrix4x4 toWorld,float halfWidth,float halfHeight)
-    {
-        float dx=side ? 1-Mathf.Abs(x) : 0;
-        float dy=cap ? 1-Mathf.Abs(y) : 0;
-        float spread=Mathf.Max(dx/.48f,dy/.55f);
-        // Gentle shear grows away from the join. At the join depth, colour and
-        // density agree; at the outer edge the continuation dissolves into air.
-        float u=side ? Mathf.Sign(x)*(1+1.42f*dx) : x;
-        float v=cap ? Mathf.Sign(y)*(1+1.34f*dy) : y;
-        u+=dy*.15f*Mathf.Sin(3*x+.09f*depth);
-        v+=dx*.19f*Mathf.Sin(4*y+.11f*depth);
-        depth*=1+.10f*(dx+dy)*Mathf.Sin(2*y+3*x);
-        grain.position=toWorld.MultiplyPoint3x4(new Vector3(u*halfWidth*depth,v*halfHeight*depth,depth));
-        if(side) grain.ellipse.z=-grain.ellipse.z;
-        if(cap) grain.ellipse.w=-grain.ellipse.w;
-        grain.ink.w*=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.55f,1,spread));
-        grains.Add(grain);
-    }
-
     void ReadOrientedGrain(BinaryReader input,Transform entry)
     {
         var centre=new Vector3(input.ReadSingle(),input.ReadSingle(),input.ReadSingle());

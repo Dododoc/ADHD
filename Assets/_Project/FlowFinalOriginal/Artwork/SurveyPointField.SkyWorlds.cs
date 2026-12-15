@@ -56,24 +56,27 @@ internal sealed partial class SurveyPointField
             if (z > end+40) break;
             float side = j%2==0 ? -1f : 1f;
             Vector3 core = SurveyFlightPath.At(Place.Cosmos,z) + new Vector3(
-                side*Range(3.25f,5.8f), 2.3f*C(j*2.48f)-.15f, 0);
-            float radius=Range(1.85f,3.35f)*Mathf.Lerp(.75f,1.28f,spread);
-            float tilt=Range(-1.2f,1.2f);
-            var rotation=Quaternion.Euler(Range(-25,25),Range(-25,25),tilt*Mathf.Rad2Deg);
+                side*4.52f, 2.3f*C(j*2.48f)-.15f, 0);
+            float radius=Range(3.5f,5.7f)*Mathf.Lerp(.84f,1.19f,spread);
+            var rotation=Quaternion.Euler(Range(-18,18),Range(-22,22),Range(-39,39));
             Color heart=j%3==0?warmWhite:blueWhite;
-            // A compact aggregate with tidal tails and an uneven, sparse outer halo.
-            for (int k=0;k<11300;k++)
+            // Open tidal fans leave negative space between their arms. Uniform
+            // arc samples avoid a singular concentration at the cluster centre.
+            Color edge=j%2==0 ? RGB(0x78cefb) : RGB(0xbd93ff);
+            for (int k=0;k<6410;k++)
             {
-                float a=Range(0,Tau), y=Signed(), d=Mathf.Sqrt(1-y*y);
-                Vector3 dir=new Vector3(d*C(a),y,d*S(a));
-                float dist=radius*Mathf.Min(2.2f, .43f*Mathf.Sqrt(R()/Mathf.Max(.031f,R())));
-                Vector3 local = rotation*Vector3.Scale(dir*dist,new Vector3(1.12f,.84f,.98f));
-                float shell=Mathf.Clamp01(dist/(radius*2.2f));
-                float tail=local.x/radius;
-                local.y+=.21f*tail*Mathf.Abs(tail)*radius;
-                SkyGrain(core+local,Color.Lerp(heart,Slate,.12f+.66f*shell),
-                    (.27f+.61f*(1-shell))*Range(.32f,1),Range(.009f,.023f),
-                    Motion.Star,a);
+                float u=Signed(), a=j*2.40f+k%4*1.57f;
+                float branch=a+u*(1.4f+.41f*S(a)), drift=.14f+.37f*u*u;
+                float halo=k%5==0 ? 2.15f : 1;
+                float cross=drift*halo*Bell();
+                float x=1.31f*u+.14f*C(branch)+.25f*cross;
+                float y=.33f*S(2.67f*u+.69f*j)+.73f*drift*C(branch)+.53f*cross;
+                float depth=.61f*S(branch)+.43f*cross+.36f*Bell();
+                Vector3 local=rotation*new Vector3(x,y,depth)*radius;
+                float flare=Mathf.Pow(R(),8);
+                SkyGrain(core+local,Color.Lerp(edge,heart,flare+.18f),
+                    (.17f+.31f*(1-u*u)+.29f*flare)*Range(.46f,1),
+                    Range(.0051f,.0103f)+.006f*flare,Motion.Star,a);
             }
             // Scattered bright members with fine diffraction rays amid the granular haze.
             for (int k=0;k<8;k++)
@@ -81,7 +84,7 @@ internal sealed partial class SurveyPointField
                 var pt=core+rotation*new Vector3(Bell()*radius,Bell()*radius*.7f,Bell()*radius*.75f);
                 float size=Range(.075f,.17f);
                 SkyGrain(pt,Pearl,.92f,size*.34f,Motion.Star,k);
-                for (int i=0;i<76;i++)
+                for (int i=0;i<38;i++)
                 {
                     float l=Signed(), arm=i%2==0 ? .68f : 2.25f;
                     Vector3 offset=new Vector3(C(arm)*l,S(arm)*l,0)*size;

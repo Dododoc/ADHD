@@ -30,7 +30,7 @@ internal sealed partial class SurveyPointField
         Teal=RGB(0x78c9ce), Pearl=RGB(0xe4e8e4), Rose=RGB(0xc5a7be), Ice=RGB(0x9abacb),
         Lilac=RGB(0xb99ecc), Slate=RGB(0x7388b8);
     SurveyPointField(int seed) { rng=new System.Random(seed); }
-    internal static Grain[] Create(Place place,int seed,Transform entry,MindSpaceProfile profile=default)
+    internal static Grain[] Create(Place place,int seed,Transform entry,MindSpaceProfile profile=default,bool living=false)
     {
         var f=new SurveyPointField(seed);
         if (profile.Valid && profile.Variant > 0)
@@ -41,6 +41,7 @@ internal sealed partial class SurveyPointField
             else if (place == Place.Sea || place == Place.Grotto) f.WaterWorld(place,profile.Variant,profile.Spread);
             else f.SkyWorld(place,profile.Variant,profile.Spread);
             f.AddReachDetails(place, profile);
+            if (living) f.AddLivingDetails(place,profile);
             return f.grains.ToArray();
         }
         var strokes=Resources.Load<TextAsset>("SurveyVolumes"+place);
@@ -59,11 +60,12 @@ internal sealed partial class SurveyPointField
         if(strokes) f.PopulateVolumes(strokes,entry);
         int entranceEnd=f.grains.Count;
         f.Extend(place,entry,start);
-        if(strokes) f.ContinueEntrance(entry,start,entranceEnd);
+        if(strokes) f.BlendEntrance(entry,start,entranceEnd,place);
         if(place==Place.Forest) f.CanopyLeafFall(false);
         if(profile.Valid)
         {
             f.AddReachDetails(place, profile);
+            if (living) f.AddLivingDetails(place,profile);
             f.SetWidth(place, profile.Spread);
         }
         return f.grains.ToArray();
@@ -136,6 +138,7 @@ internal sealed partial class SurveyPointField
         float group=Range(0,Tau);
         for(int j=0;j<blades;j++){
             var root=foot+new Vector3(Signed()*.46f,0,Signed()*.36f)*scale;
+            root.y=Floor(root.x,root.z)-.015f;
             float h=scale*Range(.56f,1.22f),sweep=Range(-.62f,.37f)*h;
             float line=Range(.30f,.95f);
             int steps=ears?32:19;
@@ -230,7 +233,8 @@ internal sealed partial class SurveyPointField
             float z=6.6f+1.5f*j+1.35f*j*j/11;
             for(int side=-1;side<=1;side+=2){
                 float x=side*(j==0?4.7f:Range(3.5f,8.9f)) + .85f*S(z*.17f);
-                Tree(new Vector3(x,Floor(x,z),z+Range(-.75f,.85f)),j==0?9.0f:Range(6,11),j==0?.52f:Range(.19f,.44f),j==0?.94f:Range(.42f,.76f));
+                float pz=z+Range(-.75f,.85f);
+                Tree(new Vector3(x,Floor(x,pz),pz),j==0?9.0f:Range(6,11),j==0?.52f:Range(.19f,.44f),j==0?.94f:Range(.42f,.76f));
             }
         }
         for(int i=0;i<75;i++){

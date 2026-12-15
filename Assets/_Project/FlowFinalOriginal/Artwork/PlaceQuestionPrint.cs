@@ -20,14 +20,12 @@ internal sealed class PlaceQuestionPrint : IDisposable
     public PlaceQuestionPrint(MarketLettering face)
     {
         this.face = face;
-        var alphabet = new StringBuilder(MindSpaceSurvey.Instruction);
-        alphabet.Append(MindSpaceSurvey.PreviewInstruction);
+        var alphabet = new StringBuilder();
         foreach (var page in MindSpaceSurvey.Questions)
         {
             alphabet.Append(page.Prompt);
             foreach (string option in page.Options) alphabet.Append(option);
         }
-        if (FlowRehearsal.Enabled) alphabet.Append("마음이 가는 답을 잠시 바라보세요");
         face.Cache(alphabet.ToString());
     }
 
@@ -88,23 +86,18 @@ internal sealed class PlaceQuestionPrint : IDisposable
         Rect view = camera.pixelRect;
         view.y = Screen.height - view.yMax;
         Color previousColor = GUI.color;
+        GUI.color = new Color(0f, 0f, 0f, survey.ChoosingMovement ? .22f : .44f);
+        GUI.DrawTexture(new Rect(view.x, view.y, view.width, Screen.height - view.y), Texture2D.whiteTexture);
         GUI.BeginGroup(view);
         try
         {
-            bool previewingAnswer = survey.ChoosingMovement;
-            GUI.color = new Color(0f, 0f, 0f, previewingAnswer ? .22f : .44f);
-            GUI.DrawTexture(new Rect(0f, 0f, view.width, view.height), Texture2D.whiteTexture);
-            DrawLine(view, visible.Prompt, new Vector2(.5f, .74f), .054f, .88f, fade, .97f, 0, false, 0f);
+            DrawLine(view, visible.Prompt, new Vector2(.5f, visible.GazePage.PromptY), .069f, .88f, fade, .97f, 0, false, 0f);
             for (int i = 0; i < visible.Options.Length; i++)
             {
                 bool focused = !leaving && i == hover;
-                DrawLine(view, visible.Options[i], visible.Center(i), .041f, .256f, fade,
+                DrawLine(view, visible.Options[i], visible.Center(i), visible.Options.Length==6 ? .078f : .058f, .256f, fade,
                     focused ? 1f : .86f, i + 1, focused, Mathf.Clamp01(dwell));
             }
-            string instruction = previewingAnswer ? MindSpaceSurvey.PreviewInstruction : MindSpaceSurvey.Instruction;
-            if (FlowRehearsal.UsingEyes) instruction="마음이 가는 답을 잠시 바라보세요";
-            DrawLine(view, instruction, new Vector2(.5f, .14f), .026f, .76f,
-                1f, .72f, 0, false, 0f);
         }
         finally
         {

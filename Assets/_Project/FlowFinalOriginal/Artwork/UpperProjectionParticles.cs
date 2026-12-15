@@ -258,6 +258,28 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private OpeningLandscape openingLandscape;
     private ThoughtWeave marketWeave;
+    // Both chapters borrow this view. It belongs to this visit, not to a
+    // static cache or the lower player. A rewind to the film retains it.
+    private RenderTexture selectedScenery;
+    private void ClearScenery()
+    {
+        if (selectedScenery) { selectedScenery.Release(); Destroy(selectedScenery); }
+        selectedScenery=null;
+        if (marketWeave!=null) marketWeave.Scenery=null;
+    }
+
+    private void FinishLandscape()
+    {
+        if (openingLandscape==null) return;
+        ClearScenery();
+        if (openingSurvey.Completed && marketWeave!=null)
+        {
+            selectedScenery=openingLandscape.TakeScenery();
+            marketWeave.Scenery=selectedScenery;
+        }
+        openingLandscape.Dispose();
+        openingLandscape=null;
+    }
     private void ReleaseMeshes()
     {
         CloseWordGathering();
@@ -265,6 +287,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         ClosePicture();
         openingLandscape?.Dispose();
         openingLandscape = null;
+        ClearScenery();
         marketWeave?.Dispose();
         marketWeave = null;
         if (meshFilter != null)
@@ -1078,8 +1101,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         meshRenderer.SetPropertyBlock(properties);
         ReleaseMesh(openingDustMesh);
         openingDustMesh = null;
-        openingLandscape?.Dispose();
-        openingLandscape = null;
+        FinishLandscape();
         wordGathering = new MarketWordGathering(projectionCamera, gameObject.layer, lettering, FilmScreen);
         gatheringStartedAt = now;
         gatheringClosingAt = -1f;
@@ -1124,9 +1146,40 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     global::SurveyWordBurst rehearsalBurst;
     internal bool RehearsalReleasing => rehearsalBurst.Active;
     internal bool RehearsalOpeningChoice => openingWaiting && openingLandscape!=null;
+    // Keep the camera and all answer hit tests in upper-viewport coordinates.
+    // Only the sky, terrain and their local reaction use the entire projection.
+    internal bool WallOpening => WordGatheringEnabled && openingLandscape != null &&
+        openingDustMesh != null && campChapter == null && projectionCamera &&
+        Mathf.Approximately(projectionCamera.rect.height, .5f);
+    Vector2 lowerWallGaze;
+    bool lowerWallValid;
+    internal void SetLowerWallGaze(Vector2 uv, bool valid)
+    {
+        lowerWallGaze = uv;
+        lowerWallValid = valid;
+    }
+
+    bool WallPointer(ref Vector2 uv)
+    {
+        if (cursorWasInside)
+        {
+            uv.y = .5f + .5f * uv.y;
+            return true;
+        }
+        if (FlowRehearsal.UsingEyes)
+        {
+            uv = new Vector2(lowerWallGaze.x, .5f * lowerWallGaze.y);
+            return lowerWallValid;
+        }
+        if (!useMouse || suppressMouseForGaze || !Application.isFocused || Mouse.current == null) return false;
+        Vector2 p = Mouse.current.position.ReadValue();
+        uv = new Vector2(p.x / Screen.width, p.y / Screen.height);
+        return uv.x >= 0 && uv.x <= 1 && uv.y >= 0 && uv.y < .5f;
+    }
     internal bool RehearsalCampChoice => campChapter && campChapter.IsChoosing;
     private void RehearsalQuestion(float now, float elapsed)
     {
+        focusSince = -1; // A pointer takeover starts a new dwell, even on the same word.
         // Hold the selected page until the visible burst has finished. Gaze
         // during that time must neither move the selection nor seed the next.
         if(rehearsalBurst.Active)
@@ -1170,7 +1223,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (option != blockedOpeningOption) blockedOpeningOption = -1;
             bool clicked = useMouse && !suppressMouseForGaze && !externalValid && Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
             if (now < nextOpeningPageAt || (!clicked && option == blockedOpeningOption)) option = -1;
-            if (option != openingOption || option < 0)
+            if (option != openingOption || option < 0 || focusSince < 0)
             {
                 focusSince = option < 0 ? -1 : now;
                 openingHold = 0;
@@ -1207,11 +1260,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float drain = Mathf.Clamp01(age/OpeningDrainSeconds);
         if (openingActivatedAt >= 0)
             phase = Mathf.Lerp(OpeningRestPhase,OpeningPhrasePhase,drain);
+        bool wall = WallOpening;
+        Vector2 viewEye = eye;
+        bool inView = wall ? WallPointer(ref viewEye) : cursorWasInside;
         openingLandscape?.Render(projectionCamera,properties,elapsed,worldAge,
-            eye,cursorWasInside,openingWaiting ? openingOption : openingRoute,openingWaiting,Mathf.Clamp01(openingHold/OpeningHoldSeconds),fieldReleaseAt<0 ? -1 : age);
-        ViewportOnPaper(Vector2.zero,out Vector3 lower);
-        ViewportOnPaper(Vector2.one,out Vector3 upper);
-        properties.SetVector("_OpeningFrame",new Vector4(lower.x,lower.y,upper.x,upper.y));
+            viewEye,inView,openingWaiting ? openingOption : openingRoute,openingWaiting,Mathf.Clamp01(openingHold/OpeningHoldSeconds),
+            fieldReleaseAt<0 ? -1 : age,wall ? (float)Screen.width/Screen.height : 0);
+        UpdatePaperFrame();
         const float passage = 0f;
         properties.SetVector("_OpeningFlow",new Vector4(elapsed,age,projectionCamera.pixelRect.width/Mathf.Max(1,projectionCamera.pixelRect.height),passage));
         return phase;
@@ -1596,8 +1651,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             meshFilter.sharedMesh = mainMesh;
             ReleaseMesh(openingDustMesh);
             openingDustMesh = null;
-            openingLandscape?.Dispose();
-            openingLandscape = null;
+            FinishLandscape();
         }
         if (fieldReleaseAt < 0 || (WordGatheringEnabled ? openingDustMesh != null : now-fieldReleaseAt < OpeningTransitionSeconds))
         {
@@ -1708,10 +1762,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             properties.SetFloat("_WeaveInk",ink);
             if (ink>.001f)
             {
+                // Re-entering a chapter may create a fresh material block without
+                // rendering the opening. Never sample four clamped corner pixels.
+                UpdatePaperFrame();
                 Vector2 eye = ThoughtViewport(cursorPosition);
                 eye.y=1-eye.y;
-                marketWeave.Render(now,gazeFlow,eye,cursorWasInside,lastWord,release,marketPreview);
+                marketWeave.Render(now,gazeFlow,eye,cursorWasInside,lastWord,release,marketPreview,
+                    openingSurvey != null && openingSurvey.Completed ? openingSurvey.Profile : default);
                 properties.SetTexture("_WeaveMap",marketWeave.Surface);
+                if (marketWeave.Room) properties.SetTexture("_RoomLight",marketWeave.Room);
             }
         }
         meshRenderer.SetPropertyBlock(properties);
@@ -1777,6 +1836,17 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void OnGUI()
     {
         if(Event.current.type!=EventType.Repaint) return;
+        if (WallOpening && calibrationPauseAt < 0 && openingLandscape.Texture)
+        {
+            // Draw once across the seam, under prompts. The final frame is black
+            // before BeginWordGathering releases the plate and starts the film.
+            var saved = GUI.color;
+            float fade = fieldReleaseAt < 0 ? 0 : Mathf.SmoothStep(0,1,
+                Mathf.InverseLerp(9.1f,14.85f,(PlaybackNow-fieldReleaseAt)*15f/LandscapeFadeSeconds));
+            GUI.color = new Color(1-fade,1-fade,1-fade,1);
+            GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),openingLandscape.Texture,ScaleMode.StretchToFill,false);
+            GUI.color = saved;
+        }
         if (campChapter == null && projectionCamera && WordGatheringEnabled && wordGathering == null &&
             stage == Stage.Main && fieldReleaseAt >= 0)
         {
@@ -1803,7 +1873,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             marketEntrance.Paint(projectionCamera,clock,exit,overThoughts:clock>=OpeningTransitionSeconds);
         }
         if(openingWaiting && projectionCamera!=null){
-            if(FlowRehearsal.UsingEyes || RehearsalReleasing)
+            if(FlowRehearsal.Current != null && (WallOpening || FlowRehearsal.UsingEyes || RehearsalReleasing))
             {
                 FlowRehearsal.Current?.PaintQuestion(projectionCamera,openingSurvey,openingOption,
                     Mathf.Clamp01(openingHold/OpeningHoldSeconds),rehearsalBurst.Progress(PlaybackNow));
@@ -1832,7 +1902,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             campChapter.ShowChoiceWave = false;
         }
         campChapter.Begin(GetComponent<MarketThoughtChat>()?.Answer(3), BranchForWord(lastWord), campResultClips,
-            projectionCamera, lettering, useMouse, gazeFlow, openingRoute, openingSurvey.Profile, enterFromSorting:true);
+            projectionCamera, lettering, useMouse, gazeFlow, openingRoute, openingSurvey.Profile,
+            enterFromSorting:true,scenery:selectedScenery);
         campChapter.SuppressMouseForGaze = suppressMouseForGaze;
         campChapter.ArrivingMemories=arriving;
         savedCampHistory?.RestoreInto(campChapter);
@@ -2141,6 +2212,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
 
         return ViewportOnPaper(viewport,out position);
+    }
+
+    private void UpdatePaperFrame()
+    {
+        if (ViewportOnPaper(Vector2.zero,out var lo) && ViewportOnPaper(Vector2.one,out var hi)
+            && hi.x>lo.x && hi.y>lo.y)
+            properties.SetVector("_OpeningFrame",new Vector4(lo.x,lo.y,hi.x,hi.y));
     }
 
     private bool ViewportOnPaper(Vector2 viewport, out Vector3 position)

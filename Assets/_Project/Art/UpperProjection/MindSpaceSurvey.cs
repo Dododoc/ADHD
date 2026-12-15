@@ -43,15 +43,20 @@ internal sealed class MindSpaceSurvey
     {
         internal readonly string Prompt;
         internal readonly string[] Options;
+        internal readonly bool Wall;
+        internal float PromptY => Wall ? .56f : .74f;
+        float RowY => Wall ? .17f : .42f;
 
-        internal Question(string prompt, params string[] options)
+        internal Question(string prompt, params string[] options) : this(prompt, options, false) {}
+        internal Question(string prompt, string[] options, bool wall)
         {
             Prompt = prompt;
             Options = options;
+            Wall = wall;
         }
 
         // Both the exhibition and its rehearsal use a single row for gaze.
-        bool SingleRowOfSix(bool gaze) => gaze && Options.Length == 6;
+        bool SingleRowOfSix(bool gaze) => (Wall || gaze) && Options.Length == 6;
         float Spacing(bool gaze) => SingleRowOfSix(gaze) ? .158f : .31f;
         internal Vector2 GazeMargin => new Vector2(Spacing(true) * .10f, .027f);
 
@@ -59,8 +64,8 @@ internal sealed class MindSpaceSurvey
         internal Vector2 Center(int i, bool gaze = false)
         {
             if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
-            if (SingleRowOfSix(gaze)) return new Vector2(.105f + .158f * i, .42f);
-            float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : .42f;
+            if (SingleRowOfSix(gaze)) return new Vector2(.105f + .158f * i, RowY);
+            float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : RowY;
             return new Vector2(.19f + .31f * (i % 3), y);
         }
 

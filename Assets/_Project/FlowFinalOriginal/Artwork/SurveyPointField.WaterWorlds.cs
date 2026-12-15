@@ -30,11 +30,11 @@ internal sealed partial class SurveyPointField
         float opening=Mathf.Lerp(.74f,1.31f,spread);
         for(int n=0;n<46000;n++)
         {
-            float z=Range(-5,extent),x=Signed()*Range(5,14);
+            float z=Range(-5,extent),x=Signed()*Range(4,12);
             Vector3 route=SurveyFlightPath.At(Place.Sea,z);
             float floor=ReefDepth(x,z,opening);
             float caustic=.5f+.5f*C(2.3f*x+.58f*z+1.6f*S(.41f*z-.27f*x));
-            float grain=.10f+.54f*Mathf.Pow(caustic,10);
+            float grain=.15f+.47f*Mathf.Pow(caustic,8);
             Fleck(route+new Vector3(x,floor+.026f*Bell(),0),Color.Lerp(ReefGreen,Ice,.33f),grain,Motion.Ground,0,0,.94f);
         }
         int island=0;
@@ -182,7 +182,7 @@ internal sealed partial class SurveyPointField
                 float x=side*width*Range(.53f,.77f);
                 float roof=VaultCeiling(x,pz,width);
                 Vector3 top=centre+new Vector3(x,roof,0);
-                float h=roof+Range(.45f,2.45f),radius=Range(.47f,.94f);
+                float h=Mathf.Min(roof+Range(.45f,2.45f),roof+2.20f-.14f*S(.74f*x+.22f*pz)),radius=Range(.47f,.94f);
                 Flowstone(top,h,radius,-1,clay,highlight,1500);
                 // Smaller soda-straw pendant tips around the main fluted pillar.
                 for(int k=0;k<7;k++){
@@ -191,7 +191,11 @@ internal sealed partial class SurveyPointField
                     Flowstone(p,Range(.50f,2.3f),Range(.13f,.38f),-1,clay,highlight,198);
                 }
                 if(R()<.65f)
-                    Flowstone(centre+new Vector3(x+Signed()*.36f,-2.2f,0),Range(.8f,2.15f),radius*.82f,1,clay,highlight,576);
+                {
+                    float foot=x+Signed()*.36f;
+                    Flowstone(centre+new Vector3(foot,-2.20f+.14f*S(.74f*foot+.22f*pz),0),
+                        Range(.8f,2.15f),radius*.82f,1,clay,highlight,576);
+                }
             }
             float x0=Signed()*1.42f;
             Vector3 c=SurveyFlightPath.At(Place.Grotto,z+1.6f);
