@@ -120,6 +120,10 @@ def plan(team):
     out += [S("t16_gravel_C6b1", "C6b-1", 0.5, f"{SFX}/sfx15_gravel_steps_5s.wav", 0.6, 0, 0.5),
             S("t16_gravel_C6c1", "C6c-1", 0.5, f"{SFX}/sfx15_gravel_steps_5s.wav", 0.6, 0, 0.5)]
     out.append(S("t16_child_C1c2", "C1c-2", 1.7, F("sfx16_child_run"), 0.15))
+    # 12/16 속도 손질 2차(Tools/pace_1216.py): 위 시각은 손질 전 영상 기준 → 새 영상 시각으로
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from pace_1216 import shift_sec
+    for x in out: x["at"] = shift_sec(x["cut"], x["at"])
     return out
 
 
