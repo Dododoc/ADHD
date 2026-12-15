@@ -1,5 +1,4 @@
 using System;
-using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -109,6 +108,8 @@ namespace ADHD.Ops
             preview.raycastTarget = false;
             var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
             hint.text = "↑ 여기를 클릭하면 관객 화면에서 고르기 (마우스 모드)";
+            if (FlowFinalOriginal.BranchAssist.Enabled)
+                hint.text += "    ·    분기  QWE / ASD / ZXC    ·    Enter 이어서 선택    ·    Backspace 취소";
             hint.color = new Color(.6f, .6f, .65f);
 
             // 오른쪽: 상태 · 경고 · 버튼
@@ -282,7 +283,6 @@ namespace ADHD.Ops
 
         FlowFinalOriginal.OriginalMediaArtFlow flow;
         UniGazeTracker tracker;
-        MonoBehaviour routing;
         float nextFind;
 
         void UpdateStatus()
@@ -292,12 +292,11 @@ namespace ADHD.Ops
                 nextFind = Time.unscaledTime + 1f;
                 if (!flow) flow = FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>();
                 if (!tracker) tracker = FindAnyObjectByType<UniGazeTracker>();
-                if (!routing) routing = FindAnyObjectByType<global::ExhibitionGazeRouting>();
             }
             string scene = SceneManager.GetActiveScene().name;
             string phase = scene == "FlowFinal" && flow ? flow.Phase : null;
             VisitLog.NotePhase(phase);
-            bool eyes = EyesOn();
+            bool eyes = FlowFinalOriginal.FlowRehearsal.UsingEyes;
             if (eyes && tracker && tracker.FaceReady) lastGaze = Time.unscaledTime;
             bool choosing = phase != null && phase.EndsWith("/choose");
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
@@ -325,21 +324,6 @@ namespace ADHD.Ops
             warn.text = w.ToString();
 
             footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
-        }
-
-        static FieldInfo visitField, eyesField;
-        bool EyesOn()
-        {
-            if (!routing) return false;
-            try
-            {
-                visitField ??= routing.GetType().GetField("visit", BindingFlags.Instance | BindingFlags.NonPublic);
-                var visit = visitField?.GetValue(routing);
-                if (visit == null) return false;
-                eyesField ??= visit.GetType().GetField("eyes", BindingFlags.Instance | BindingFlags.NonPublic);
-                return eyesField != null && (bool)eyesField.GetValue(visit);
-            }
-            catch { return false; }
         }
 
         static string Clock(float s) => s < 0 ? "-" : $"{(int)(s / 60)}:{(int)(s % 60):00}";

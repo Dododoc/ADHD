@@ -7,23 +7,39 @@ using UnityEngine.InputSystem;
 // the tracker, its pose fit, the lower-film pointer or the gaze statistics.
 internal sealed class BranchAssist
 {
+    // Opt in for this launch only. Q is visible even in a normal exhibition
+    // for Ctrl+Shift+Q, so the artwork must also guard its own input.
+    internal static readonly bool Enabled=System.Array.Exists(System.Environment.GetCommandLineArgs(),
+        arg=>string.Equals(arg,"-branchkeys",System.StringComparison.OrdinalIgnoreCase));
+
     static readonly Key[] Board = { Key.Q,Key.W,Key.E, Key.A,Key.S,Key.D, Key.Z,Key.X,Key.C };
     // Artwork slots in reading order, not flow.json indices or sculpture IDs.
     static readonly int[] Market = { 0,1,3, 4,2,5, 13,6,7 };
     static readonly int[] Camp = { 0,1,2, 3,4,5, -1,-1,6 };
     static readonly Key[] Compass = { Key.D,Key.C,Key.X,Key.Z,Key.A,Key.Q,Key.W,Key.E };
 
+    internal static bool AllowInPlayer(Key key)
+    {
+        if (!Enabled || !(key is Key.Enter or Key.NumpadEnter or Key.Backspace ||
+            System.Array.IndexOf(Board,key)>=0)) return false;
+        var visit=FlowRehearsal.Current;
+        return visit!=null && (visit.CanAssist(false) || visit.CanAssist(true));
+    }
+
     internal static Key ReadKey(bool camp)
     {
+        if (!Enabled) return Key.None;
         var keys=Keyboard.current;
         if (keys==null || !Application.isFocused || ADHD.Flow.LowerScreen.MemoOpen ||
+            ADHD.Ops.ExhibitInputGuard.RHoldProgress>0 || ADHD.Ops.ExhibitInputGuard.QuitHoldProgress>0 ||
             FlowRehearsal.Current?.CanAssist(camp)!=true) return Key.Backspace;
         return Press(keys);
     }
 
     internal static Key Press(Keyboard keys)
     {
-        if (keys.backspaceKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame ||
+        if ((keys.ctrlKey.isPressed && keys.shiftKey.isPressed && keys.qKey.isPressed) ||
+            keys.backspaceKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame ||
             keys.rightArrowKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame ||
             keys.rKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame ||
             keys.backquoteKey.wasPressedThisFrame || keys.digit1Key.wasPressedThisFrame ||

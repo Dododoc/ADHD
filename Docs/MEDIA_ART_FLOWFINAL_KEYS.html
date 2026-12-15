@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowFinal · 전시 운영 단축키</title>
+<style>
+*{box-sizing:border-box}
+html{color:#192d36;background:#e8eeef;font:15px/1.52 "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+body{margin:0}
+main{width:min(100%,900px);margin:24px auto;padding:38px 42px 32px;background:white;box-shadow:0 10px 36px #07212d12}
+header,footer,.name,.row,.tip{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+.name{gap:10px;font:700 20px/1.2 Arial,sans-serif;letter-spacing:-.03em}
+svg{width:34px;height:34px;color:#087968}
+button{font:inherit;font-size:13px;color:#155b58;background:white;border:1px solid #99bab6;border-radius:6px;padding:6px 14px;cursor:pointer}
+h1,h2,p{margin:0}
+h1{font-size:1.93rem;letter-spacing:-.06em;margin:14px 0 3px}
+h2{font-size:1.1rem;letter-spacing:-.03em;border-bottom:2px solid #284353;padding-bottom:6px;margin:20px 0 0}
+h2 span{font:700 .78rem Arial;color:#087565;margin-right:9px;letter-spacing:.05em}
+.intro{color:#425b66;font-size:.94rem}
+.row{display:grid;grid-template-columns:137px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #dce4e6}
+.keys{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#526b72;font-size:.82rem}
+kbd{display:inline-block;text-align:center;font:600 .9rem/1.45 Arial,"Malgun Gothic",sans-serif;min-width:30px;padding:1px 7px;color:#153345;background:#f5f8fa;border:1px solid #b8c7cd;border-bottom-width:2px;border-radius:5px}
+strong{color:#102f40}
+.tip{gap:9px;background:#eef8f4;border-left:3px solid #118475;padding:9px 12px;margin:12px 0 2px;color:#165a50;font-size:.92rem}
+.command{display:block;font:600 1.04rem/1.4 Consolas,monospace;background:#102d39;color:#e4fff6;border-radius:6px;padding:12px 16px;margin:9px 0}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:#42616a}
+.quit{grid-template-columns:192px 1fr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pair .row{grid-template-columns:106px 1fr;padding:7px 0;font-size:.9rem}
+.pair h2{font-size:1rem}
+.minor{color:#3d5761;font-size:.86rem;margin-top:7px}
+footer{border-top:1px solid #a8bdc0;margin-top:18px;padding-top:10px;font-size:.81rem;color:#42616a}
+footer b{white-space:nowrap;color:#1a625c}
+.jump{color:#086f5e;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 8px}
+.board div{border:1px solid #d0dfe3;border-radius:6px;padding:13px 8px 13px 14px;display:flex;align-items:center;gap:10px;font-size:.96rem}
+.board kbd{color:white;background:#154357;border-color:#153345;font-size:1rem}
+.board .blank{color:#718089;background:#f6f8f8;border-color:#edf1f2}
+.board .blank kbd{border-color:#d5dfe1;background:white;color:#63757b}
+.board .center{background:#e8f6f0;color:#145f53}
+.board .center kbd{background:#087968;border-color:#0a655a}
+#branch{break-before:page}
+@media screen and (max-width:700px){
+  main{margin:0;padding:20px 16px}.pair{grid-template-columns:1fr;gap:0}.row{grid-template-columns:104px 1fr}.keys{gap:3px}kbd{min-width:24px;padding:1px 5px}footer{display:block}h1{font-size:1.65rem}
+  .board{gap:4px}.board div{font-size:.85rem;flex-direction:column;padding:8px 2px;text-align:center;gap:4px}
+}
+@page{size:A4 portrait;margin:13mm 14mm}
+@media print{
+  html{font-size:10.3pt;line-height:1.39;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{width:100%;margin:0;padding:0;box-shadow:none}
+  button,details{display:none}.name{font-size:16px}svg{width:28px;height:28px}
+  h1{font-size:18pt;margin:8px 0 2px}h2{margin-top:14px;padding-bottom:4px}
+  .row{grid-template-columns:108px 1fr;padding:5px 0;break-inside:avoid}.keys{gap:4px}
+  .tip{margin:9px 0 0;padding:6px 9px}.pair{gap:15px}
+  .pair .row{grid-template-columns:87px 1fr;padding:5px 0}
+  kbd{min-width:24px;padding:1px 5px}footer{padding-top:7px;margin-top:12px}
+  .board div{padding:10px}.jump{text-decoration:none}.quit{grid-template-columns:155px 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="name"><svg viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+    <circle cx="18" cy="18" r="4"/><circle cx="5" cy="18" r="2"/><circle cx="31" cy="18" r="2"/>
+    <circle cx="10" cy="11" r="2"/><circle cx="26" cy="11" r="2"/><circle cx="18" cy="8" r="2"/>
+    <circle cx="10" cy="25" r="2"/><circle cx="26" cy="25" r="2"/><circle cx="18" cy="28" r="2"/>
+  </svg>FlowFinal</div>
+  <a class="jump" href="#branch">선택 기능 켜기 · 2쪽</a>
+  <button type="button" onclick="window.print()">A4 인쇄</button>
+</header>
+<h1>전시 기본 단축키</h1>
+<div class="tip"><p><b>기본 실행　·　ADHD.exe</b>　관람객의 시선 또는 마우스로 선택해요. 키보드로 단어를 직접 선택하는 기능은 꺼져 있어요. 도움이 필요하면 2쪽의 실행 옵션을 사용하세요.</p></div>
+<h2><span>01</span>시작과 보정</h2>
+<p class="intro">한 손으로 주먹을 쥐고 턱을 받치세요. 고리와 ‘생각 속으로 접속 중’이 뜨면 손을 내리고 가운데를 바라보세요.</p>
+<section>
+  <div class="row"><div class="keys"><kbd>1</kbd></div><p><strong>시선 추적 시작·복귀</strong>　마우스에서 돌아올 때 유효한 보정이 없으면 현재 장면에서 다시 보정해요.</p></div>
+  <div class="row"><div class="keys"><kbd>2</kbd></div><p><strong>마우스로 전환</strong>　자세 보정 중에는 보정을 취소하고 마우스로 계속해요.</p></div>
+  <div class="row"><div class="keys"><kbd>3</kbd></div><p><strong>현재 자세로 3점 보정</strong>　기본 시선 보정을 마친 뒤 공간 설문이나 마트·캠핑의 선택 대기 화면에서 사용해요. 선택이 확정되거나 전환 중일 때는 작동하지 않아요.</p></div>
+  <div class="row"><div class="keys"><kbd>F2</kbd></div><p><strong>카메라 설정</strong>　첫 보정 화면에서 운영 설정을 열거나 닫아요.</p></div>
+  <p class="minor">숫자 키패드의 1·2·3도 사용할 수 있어요. 시선이 어긋나면 편한 자세로 멈춘 뒤 3을 눌러요.</p>
+</section>
+<section>
+  <h2><span>02</span>운영 모니터와 프로젝터</h2>
+  <div class="row"><div class="keys"><kbd>O</kbd></div><p><strong>운영 화면 표시 전환</strong>　모니터를 확장해서 연결한 경우 두 번째 화면의 미리보기와 상태 표시를 숨기거나 다시 열어요. 영문 O 키예요.</p></div>
+  <div class="row"><div class="keys"><kbd>G</kbd></div><p><strong>격자 표시 전환</strong>　프로젝터의 테두리와 상하 경계를 맞춘 뒤 다시 눌러 꺼 주세요.</p></div>
+  <div class="row"><div class="keys"><kbd>M</kbd></div><p><strong>마우스 커서 표시 전환</strong>　입력 방식을 마우스로 바꾸는 키는 2예요.</p></div>
+  <p class="minor">마우스 모드에서 운영 화면이 보이면 미리보기 안에서 조작하세요. 운영 화면이 없거나 숨겨져 있으면 관객 화면에서 직접 조작할 수 있어요.</p>
+</section>
+<section>
+  <h2><span>03</span>다음 관람객과 종료</h2>
+  <div class="row"><div class="keys"><kbd>R</kbd> 1초</div><p><strong>다음 관람객</strong>　길게 눌러 첫 보정 대기로 돌아가요. 짧게 누르면 반응하지 않아요.</p></div>
+  <div class="row quit"><div class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> 2초</div><p><strong>프로그램 종료</strong>　Ctrl과 Shift를 먼저 누른 뒤 Q를 함께 2초간 유지하세요.</p></div>
+</section>
+<div class="tip"><p><b>전시 빌드에서는 장면 이동과 영상 점검 키가 차단돼요.</b>　방향키, Space, B·N, 배속, 색 조절 키는 2쪽의 분기 선택 옵션을 켜도 차단 상태를 유지해요.</p></div>
+<details>
+<summary>개발용 단축키 펼치기　·　Unity 에디터 기준</summary>
+<section>
+  <h2>작품 진행과 하단 영상 이동</h2>
+  <div class="row"><div class="keys"><kbd>R</kbd></div><p>일반 에디터 재생에서는 한 번 눌러 첫 보정으로 돌아가요.</p></div>
+  <div class="row"><div class="keys"><kbd>←</kbd></div><p><strong>이전 단계</strong>　작품 도입부에서 누르면 보정 화면으로 돌아가요.</p></div>
+  <div class="row"><div class="keys"><kbd>→</kbd></div><p><strong>다음 단계</strong>　저장한 답이나 보고 있는 답을 확정할 수 있어요. 공간 설문에서 둘 다 없으면 첫 답을 선택해요. 마지막 일기에서는 새 관람객 보정으로 돌아가요.</p></div>
+  <div class="row"><div class="keys"><kbd>Space</kbd></div><p><strong>현재 연출 넘기기</strong>　선택 대기 중에는 답을 강제로 확정하지 않아요.</p></div>
+  <div class="row"><div class="keys"><kbd>B</kbd> 또는 <kbd>PgUp</kbd></div><p><strong>이전 컷 다시 보기</strong>　앞 컷을 재생한 뒤 지금 컷으로 이어져요. 여러 번 누르면 더 앞까지 돌아가요.</p></div>
+  <div class="row"><div class="keys"><kbd>N</kbd> 또는 <kbd>PgDn</kbd></div><p><strong>현재 컷 하나 넘기기</strong>　하단 영상에서 재생 중인 컷의 끝으로 이동해요.</p></div>
+  <div class="row"><div class="keys"><kbd>[</kbd> <kbd>]</kbd></div><p><strong>재생 속도 절반 / 두 배</strong>　하단 영상 등 배속이 적용되는 구간에서 0.25배부터 8배까지 조절해요.</p></div>
+  <div class="tip"><p><b>한 컷만 넘길 때는 N을 사용하세요.</b> 상단 연출이 대기 중일 때 → 또는 Space를 누르면 하단 영상 묶음의 끝까지 이동할 수 있어요.</p></div>
+</section>
+<div class="pair">
+  <section>
+    <h2>첫 보정과 화면 점검</h2>
+    <div class="row"><div class="keys"><kbd>←</kbd> <kbd>→</kbd></div><p>보정 중 ←는 시작 대기 화면으로 돌아가요. →는 보정을 건너뛰고 마우스로 진행해요.</p></div>
+    <div class="row"><div class="keys"><kbd>F2</kbd></div><p>보정 화면의 운영 설정 열기·닫기</p></div>
+    <div class="row"><div class="keys"><kbd>G</kbd> <kbd>M</kbd></div><p>매핑 격자 / 마우스 커서 표시 전환. 마우스 입력은 2번으로 바꿔요.</p></div>
+    <div class="row"><div class="keys"><kbd>Tab</kbd> <kbd>&#96;</kbd></div><p>Unity 에디터에서 즉시 메모 저장 / 메모 창 열기. 휠 클릭으로도 열 수 있어요.</p></div>
+  </section>
+  <section>
+    <h2>하단 영상 조정 · 점검용</h2>
+    <div class="row"><div class="keys"><kbd>F5</kbd></div><p>원본 → 컬러 톤 → 흑백 → 픽셀 → 원본</p></div>
+    <div class="row"><div class="keys"><kbd>F6</kbd></div><p>테스트 영상 반복 켜기·끄기</p></div>
+    <div class="row"><div class="keys"><kbd>F10</kbd> <kbd>F12</kbd></div><p>분기 중 어둡기 / 컷 전환 겹침 효과</p></div>
+    <p class="minor">컬러·흑백 모드에서 F1·F2는 대비, F3·F4는 밝기, F7·F8은 입자감, F9는 톤 단계, F11은 선 굵기를 조절해요.</p>
+    <p class="minor">픽셀 모드에서는 같은 키 쌍으로 가로 칸 수, 밝기 단계, 색 단계를 조절해요. F11은 윤곽선 전환이에요.</p>
+  </section>
+</div>
+</details>
+<footer><b>FlowFinal　/　01</b><p>전시 기본 실행　·　키가 안 먹으면 ADHD 창이 활성화되어 있는지 먼저 확인하세요.</p></footer>
+</main>
+<main id="branch">
+<header>
+  <div class="name">FlowFinal　/　전시 운영</div>
+  <button type="button" onclick="window.print()">A4 인쇄</button>
+</header>
+<h1>분기 선택 키 켜기</h1>
+<p class="intro">이 변경을 포함해 새로 빌드한 전시 폴더에서 PowerShell을 열고 아래 명령으로 시작하세요.</p>
+<code class="command">.\ADHD.exe -branchkeys</code>
+<p class="minor">기본 운영 키는 그대로예요. 옵션은 이번 실행에만 적용돼요. 다음에 ADHD.exe를 더블클릭하면 기본 상태로 돌아가요. 마트·캠핑에서 단어가 완전히 펼쳐지면 원하는 위치 키를 한 번 눌러 주세요.</p>
+<div class="row"><div class="keys"><kbd>Enter</kbd></div><p><strong>반응 중인 단어를 이어서 선택</strong>　이미 부풀고 있는 단어의 남은 시간만 채워요. 반응이 없으면 아래 위치 키를 쓰세요.</p></div>
+<div class="row"><div class="keys"><kbd>Backspace</kbd></div><p><strong>확정 전 보조 취소</strong>　다시 관람객의 시선을 따라가요. 다른 위치 키를 누르면 그 단어부터 새로 진행해요.</p></div>
+<section>
+  <h2><span>01</span>마트　·　주 생각</h2>
+  <div class="board">
+    <div><kbd>Q</kbd>고기</div><div><kbd>W</kbd>뭐 사려 했지?</div><div><kbd>E</kbd>라면 1+1</div>
+    <div><kbd>A</kbd>라면 시식</div><div class="center"><kbd>S</kbd>레고 코너</div><div><kbd>D</kbd>연락 왔나?</div>
+    <div><kbd>Z</kbd>고양이 캔맥주</div><div><kbd>X</kbd>고양이 사진</div><div><kbd>C</kbd>지난 캠핑</div>
+  </div>
+  <p class="minor">마트 9개 분기 모두 주 생각이 확정되면 하단 영상이 먼저 나와요. 예를 들어 <b>X</b>로 고양이 사진을 고른 뒤에는 사진 영상이 끝나고 꼬리 4개가 펼쳐질 때까지 기다리세요. 미리 눌러도 예약되지 않아요.</p>
+</section>
+<section>
+  <h2><span>02</span>캠핑　·　주 생각</h2>
+  <div class="board">
+    <div><kbd>Q</kbd>다른 가족들</div><div><kbd>W</kbd>불 소리</div><div><kbd>E</kbd>연기</div>
+    <div><kbd>A</kbd>웹툰</div><div class="center"><kbd>S</kbd>노래</div><div><kbd>D</kbd>테이블 세팅</div>
+    <div class="blank"><kbd>Z</kbd>비어 있음</div><div class="blank"><kbd>X</kbd>비어 있음</div><div><kbd>C</kbd>하루하루</div>
+  </div>
+</section>
+<section>
+  <h2><span>03</span>꼬리 생각　·　마트와 캠핑 공통</h2>
+  <div class="board">
+    <div><kbd>Q</kbd>↖ 왼쪽 위</div><div><kbd>W</kbd>↑ 위</div><div><kbd>E</kbd>↗ 오른쪽 위</div>
+    <div><kbd>A</kbd>← 왼쪽</div><div class="blank"><kbd>S</kbd>중앙 선택 불가</div><div><kbd>D</kbd>→ 오른쪽</div>
+    <div><kbd>Z</kbd>↙ 왼쪽 아래</div><div><kbd>X</kbd>↓ 아래</div><div><kbd>C</kbd>↘ 오른쪽 아래</div>
+  </div>
+  <p class="minor">가운데 주 생각을 기준으로 주변 단어가 놓인 방향을 보세요. 배치가 달라질 수 있어요. 단어가 없는 방향은 반응하지 않아요.</p>
+  <div class="tip"><p><b>주 생각 4초 → 꼬리 생각 1.15초 → 중앙 복귀 0.72초 → 형체화</b><br>한 번 누르면 해당 단계만 진행해요. 누르고 있을 필요가 없어요. 꼬리는 관람객이 직접 고를 수도 있어요.</p></div>
+</section>
+<footer><b>FlowFinal　/　02</b><p>선택 보조 전용　·　시선 추적 모드를 바꾸거나 관객 화면에 키를 표시하지 않아요.</p></footer>
+</main>
+</body>
+</html>
