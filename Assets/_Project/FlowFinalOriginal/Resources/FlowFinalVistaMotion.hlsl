@@ -110,12 +110,18 @@ void TideMotion(Grain g, float t, float eye, inout float3 p, inout float light)
         }
         else
         {
-            float tail=saturate((.12-along)*1.45);
-            float beat=6.8*t-group*5.2+4.9*along;
-            p.x+=sign(flex)*(.53*drift+.073*sin(beat)*tail*tail);
-            p.y+=.33*sin(.74*t-group)+.051*sin(beat)*size*tail;
-            p.z+=.24*cos(.57*t-group)+.25*size*tail*tail*sin(beat);
-            light*=.80+.52*pow(.5+.5*cos(beat*.37+along),3)+.38*eye;
+            // Axial bend propagates from the peduncle to the fork. Each
+            // individual keeps its own cadence while the school travels.
+            float tail=1-smoothstep(-.51,.14,along);
+            float beat=t*(5.8+.6*sin(3.7*group)) + group*3.1+along*6.1;
+            float swing=sin(beat);
+            float turn=.22*cos(.77*t-group);
+            float pitch=.058*cos(.82*t-group);
+            p.x+=sign(flex)*(.51*drift+size*(.047*swing*swing*tail-along*.5*turn*turn-pitch*local.y));
+            p.y+=.24*sin(.82*t-group)+size*(pitch*along+.016*tail*sin(beat));
+            p.z+=.27*cos(.57*t-group)+size*(along*turn+.158*tail*swing);
+            light*=(.87+.38*pow(.5+.5*cos(group+along*6+.95*t),5)+.21*eye)
+                  *smoothstep(2.25,4.8,mul(_HabitatVP,float4(p,1)).w);
         }
     }
     else if (g.behaviour.x==28)

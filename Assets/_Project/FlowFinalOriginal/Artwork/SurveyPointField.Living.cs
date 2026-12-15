@@ -9,6 +9,7 @@ internal sealed partial class SurveyPointField
     // The projector's reach layers use the upper bits, as before.
     void AddLivingDetails(Place place,MindSpaceProfile profile)
     {
+        if(place==Place.Sea) grains.RemoveAll(g=>((int)g.behaviour.x & 31)==(int)Motion.Fish);
         if (place==Place.Forest || place==Place.Marsh)
             GroveDetails(place,profile.Variant,profile.Spread);
         else if (place==Place.Sea || place==Place.Grotto)
@@ -17,7 +18,7 @@ internal sealed partial class SurveyPointField
         if(place==Place.Marsh && profile.Variant==1) ReedReflections(profile.Spread);
         if(place==Place.Marsh && profile.Variant==2) DriftPetals();
         if(place==Place.Grotto && profile.Variant==1) MineralPools();
-        if(place==Place.Forest || place==Place.Grotto) CrepuscularShafts(place,profile.Variant);
+        if(place==Place.Grotto) CrepuscularShafts(profile.Variant);
         if(place==Place.Sea) PelagicJourney(profile.Variant,profile.Spread);
         else if(place==Place.Grotto) KarstJourney(profile.Variant,profile.Spread);
         else if(place==Place.Forest || place==Place.Marsh) WoodlandJourney(place,profile.Variant,profile.Spread);
@@ -68,22 +69,22 @@ internal sealed partial class SurveyPointField
                 }
             }
 
-            // Broken transverse reflections or moving flecks of leaf-filtered light.
-            for(int j=0;j<54;j++)
+            // The creek already has surface-bound reflections in MossCreek.
+            for(int j=0;!forest && j<54;j++)
             {
                 float depth=z+Range(-2.7f,2.7f);
                 float axis=SurveyFlightPath.At(place,depth).x;
-                float width=water?(forest?CreekWidth(depth,spread):1.2f+1.25f*spread):5.1f;
-                if(water) axis=forest?CreekPath(depth):WaterCourse(depth);
+                float width=water?1.2f+1.25f*spread:5.1f;
+                if(water) axis=WaterCourse(depth);
                 float x=axis+Signed()*.89f*width;
                 float phase=Range(0,Tau);
                 float span=water?Range(.11f,.53f):Range(.3f,1.14f);
-                Color hue=water?Color.Lerp(mist,Silk,R()):forest?Color.Lerp(FernGreen,SunMoss,R()):Color.Lerp(Olive,Straw,R());
+                Color hue=water?Color.Lerp(mist,Silk,R()):Color.Lerp(Olive,Straw,R());
                 for(int k=0;k<19;k++)
                 {
                     float u=2*(k+R())/19-1;
                     float xx=x+span*u,zz=depth+(water?.047f*Bell()+.106f*u*S(phase):.42f*Bell());
-                    float y=forest?ForestAnswerFloor(variant,spread,xx,zz):water?-1.74f:
+                    float y=water?-1.74f:
                         variant==2?FlowerSlope(xx,zz):Floor(xx,zz);
                     if(!water) y+=.02f+.082f*R();
                     VistaDot(new Vector3(xx,y+.024f,zz),hue,(.26f-.16f*u*u)*Range(.5f,1.05f),
@@ -95,7 +96,7 @@ internal sealed partial class SurveyPointField
             // obliquely, their wings hinging around a single moving thorax.
             float center=SurveyFlightPath.At(place,z).x;
             var light=water?mist:ember;
-            for(int j=0;j<120;j++)
+            for(int j=0;j<(forest?22:120);j++)
             {
                 float x=center+Signed()*6.5f;
                 float depth=z+Signed()*2.7f;
@@ -227,13 +228,14 @@ internal sealed partial class SurveyPointField
                 Vector3 p = SurveyFlightPath.At(place,z);
                 if (reef)
                 {
-                    // Follow the edge of a coral shelf in a loose, rising school.
-                    p += new Vector3(side*2.5f, .89f+.41f*S(phase), 0);
-                    for (int j=0;j<9;j++)
+                    // Stagger the rows of the school in depth as well as height.
+                    p += new Vector3(side*2.10f, .79f+.36f*S(phase), 0);
+                    for (int j=0;j<7;j++)
                     {
-                        float delay = j*.40f;
-                        Vector3 offset = new Vector3(side*delay, .48f*Bell()+.28f*S(delay), .84f*Bell()+.48f*delay);
-                        TideFish(p+offset, -side, j==0?.91f:Range(.42f,.78f), phase+.13f*delay, (i+j)%4==0);
+                        float lane=(j+1)%3-1, delay=j*.67f;
+                        Vector3 offset = new Vector3(side*delay, .52f*lane+.13f*S(delay), .18f*Bell()+.44f*delay);
+                        int species=(j+2*i)%3;
+                        TideFish(p+offset,-side,j==0?1.10f:Range(.63f,.91f),phase+.16f*delay,species);
                     }
                 }
                 else
@@ -415,36 +417,27 @@ internal sealed partial class SurveyPointField
         }
     }
 
-    void TideFish(Vector3 centre,int direction,float length,float phase,bool golden)
+    // Three individually sampled skins: mackerel, butterflyfish and anthias.
+    // Each record stores signed XYZ in 1/32000 body lengths, RGB and rim light.
+    byte[] skins;
+    void TideFish(Vector3 centre,int direction,float length,float phase,int species)
     {
-        Color hue=golden ? RGB(0xe3b47c) : RGB(0x76cfc9);
-        Color rim=golden ? RGB(0xffe5af) : RGB(0xc3eff2);
-        for(int k=0;k<528;k++)
+        const int stride=10, count=2304;
+        skins ??= Resources.Load<TextAsset>("FlowFinalReefFish")?.bytes ?? System.Array.Empty<byte>();
+        if(skins.Length!=3*stride*count) return;
+        float Read(int k) => (short)(skins[k] | skins[k+1]<<8)/32000f;
+        bool small=length<.52f;
+        int n=small?320:species==0?1380:species==1?2304:1860;
+        int start=species*stride*count;
+        float brightness=small?.65f:species==0?.85f:species==1?.83f:.92f;
+        for(int k=start;k<start+stride*n;k+=stride)
         {
-            float u=Signed(), a=Range(0,Tau);
-            float r=Mathf.Sqrt(1-u*u)*(.88f+.23f*u);
-            float x=.405f*u, y=.218f*r*C(a), z=.071f*r*S(a);
-            float stripe=.5f+.5f*C(x*41+2.3f*y+1.6f*C(y*8));
-            float shine=1-Mathf.Abs(S(a));
-            if(k>=420)
-            {
-                float v=R(), fork=Signed();
-                x=-.32f-v*(.19f+.13f*Mathf.Abs(fork));
-                y=.159f*v*fork; z=.011f*Signed(); shine=.55f;
-            }
-            else if(k>=350)
-            {
-                float slope=R();
-                x=.09f-.34f*slope;
-                y=(k%2==0 ? 1 : -1)*(.172f+.10f*slope*R());
-                z=.016f*Signed(); shine=.85f;
-            }
-            Vector3 p=centre+length*new Vector3(direction*x,y+.065f*x,z-.25f*x);
-            VistaDot(p,Color.Lerp(hue,rim,shine),(.48f+.40f*shine)*(.47f+.53f*stripe),
-                .92f,27,direction*length,-phase,new Vector2(x,y));
+            float x=Read(k), y=Read(k+2), z=Read(k+4);
+            Color hue=new Color(skins[k+6]/255f,skins[k+7]/255f,skins[k+8]/255f);
+            Vector3 p=centre+length*new Vector3(direction*x,y+.043f*x,z);
+            VistaDot(p,hue,brightness*skins[k+9]/255f,small?.69f:.81f,27,direction*length,
+                -phase,new Vector2(x,y));
         }
-        VistaDot(centre+length*new Vector3(.25f*direction,.076f,-.13f),Pearl,1.42f,1.53f,
-            27,direction*length,-phase,new Vector2(.25f,.06f));
     }
 
     // Flocks and curtains are built in metres along the same path as the
@@ -702,23 +695,21 @@ internal sealed partial class SurveyPointField
         }
     }
 
-    // Filaments of dust in clearings and mist at openings in the rock.
+    // Filaments of mist at openings in the rock.
     // They widen away from their world-space source as they approach the floor.
-    void CrepuscularShafts(Place place,int variant)
+    void CrepuscularShafts(int variant)
     {
-        bool forest=place==Place.Forest;
-        Color tint=forest ? RGB(variant==1?0xb0e4c6:0xffe3a0) :
-            RGB(variant==0?0xd1aaff:variant==1?0xc4aa8c:0x80dce1);
+        Color tint=RGB(variant==0?0xd1aaff:variant==1?0xc4aa8c:0x80dce1);
         for(int cluster=0;cluster<8;cluster++)
         {
             float z=11.6f+cluster*11.2f;
-            Vector3 anchor=SurveyFlightPath.At(place,z);
+            Vector3 anchor=SurveyFlightPath.At(Place.Grotto,z);
             float side=(cluster%2==0?1:-1);
             for(int ray=0;ray<11;ray++)
             {
                 float phase=Range(0,Tau);
                 float lateral=Bell()*.57f;
-                Vector3 origin=anchor+new Vector3(side*(3.6f+lateral),forest?6.8f:5.5f,Range(-1,1));
+                Vector3 origin=anchor+new Vector3(side*(3.6f+lateral),5.5f,Range(-1,1));
                 Vector3 foot=anchor+new Vector3(lateral*1.7f-side*.8f,-1.80f,2*Bell());
                 for(int i=0;i<258;i++)
                 {

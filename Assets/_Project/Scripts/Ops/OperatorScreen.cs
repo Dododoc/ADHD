@@ -111,6 +111,8 @@ namespace ADHD.Ops
             preview.raycastTarget = false;
             var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
             hint.text = "↑ 마우스 모드: 생각을 클릭(또는 누르고 있기)하면 관객 화면에서 골라져요. 올려만 두면 아무 일 없음";
+            if (FlowFinalOriginal.BranchAssist.Enabled)
+                hint.text += "    ·    분기  QWE / ASD / ZXC    ·    Enter 이어서 선택    ·    Backspace 취소";
             hint.color = new Color(.6f, .6f, .65f);
 
             // 오른쪽: 상태 · 경고 · 버튼
@@ -293,7 +295,6 @@ namespace ADHD.Ops
 
         FlowFinalOriginal.OriginalMediaArtFlow flow;
         UniGazeTracker tracker;
-        MonoBehaviour routing;
         float nextFind;
 
         void UpdateStatus()
@@ -303,12 +304,11 @@ namespace ADHD.Ops
                 nextFind = Time.unscaledTime + 1f;
                 if (!flow) flow = FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>();
                 if (!tracker) tracker = FindAnyObjectByType<UniGazeTracker>();
-                if (!routing) routing = FindAnyObjectByType<global::ExhibitionGazeRouting>();
             }
             string scene = SceneManager.GetActiveScene().name;
             string phase = scene == "FlowFinal" && flow ? flow.Phase : null;
             VisitLog.NotePhase(phase);
-            bool eyes = EyesOn();
+            bool eyes = FlowFinalOriginal.FlowRehearsal.UsingEyes;
             if (eyes && tracker && tracker.FaceReady) lastGaze = Time.unscaledTime;
             bool choosing = phase != null && phase.EndsWith("/choose");
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
@@ -339,7 +339,7 @@ namespace ADHD.Ops
             footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
         }
 
-        // 보정 화면: 대기(손동작 기다림) / 시선 맞추는 중
+        // 보정 화면: 대기(턱 받치기 동작 기다림) / 시선 맞추는 중
         MonoBehaviour calibration;
         static FieldInfo passageField, gestureField, unavailableField;
         string CalibrationState()
@@ -361,25 +361,10 @@ namespace ADHD.Ops
                 if (unavailableField != null && (bool)unavailableField.GetValue(calibration))
                     return "대기 · 손동작 못 씀 → 미리보기에서 가운데 빛 누르기";
                 var g = gestureField?.GetValue(calibration) as global::HeadStart;
-                if (g == null || !g.Ready) return "대기 · 손동작 준비 중";
-                return g.Progress > 0f ? $"대기 · 손동작 시작 중 {g.Progress * 100f:F0}%" : "대기 · 관객이 한 손을 머리 옆에 대면 시작";
+                if (g == null || !g.Ready) return "대기 · 카메라 준비 중";
+                return g.FaceVisible(Time.realtimeSinceStartupAsDouble) ? "대기 · 얼굴 보임 — 주먹으로 턱을 받치면 시작" : "대기 · 얼굴 안 보임 — 관객이 카메라 앞에 앉으면";
             }
             catch { return "보정 화면 · 다음 관객 대기"; }
-        }
-
-        static FieldInfo visitField, eyesField;
-        bool EyesOn()
-        {
-            if (!routing) return false;
-            try
-            {
-                visitField ??= routing.GetType().GetField("visit", BindingFlags.Instance | BindingFlags.NonPublic);
-                var visit = visitField?.GetValue(routing);
-                if (visit == null) return false;
-                eyesField ??= visit.GetType().GetField("eyes", BindingFlags.Instance | BindingFlags.NonPublic);
-                return eyesField != null && (bool)eyesField.GetValue(visit);
-            }
-            catch { return false; }
         }
 
         static string Clock(float s) => s < 0 ? "-" : $"{(int)(s / 60)}:{(int)(s % 60):00}";

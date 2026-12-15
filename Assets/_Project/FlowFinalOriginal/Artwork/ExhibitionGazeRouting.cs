@@ -77,17 +77,24 @@ public sealed class FlowRehearsal
         internal readonly global::GazeChoiceSettings settings = new();
         readonly global::GazeChoice choice = new();
         internal int Locked => choice.Locked;
-        const double BlinkSpan=.50;
+        // Covers a deliberate blink plus the first returning sample at ~10 Hz.
+        // Missing people and off-screen gaze do not get this longer grace.
+        internal const double BlinkSpan=.85;
+        internal bool PausedBlink => pausedBlink;
         internal int Option => Valid || pausedBlink ? choice.Option : -1;
         internal float Seconds => Valid || pausedBlink ? choice.Seconds : 0;
         internal Vector2 Position { get; private set; }
         internal bool Valid { get; private set; }
         internal double At { get; private set; } = double.NegativeInfinity;
         int previousId;
-        bool pausedBlink;
+        bool pausedBlink, reacquiring, haveCandidate;
         double lastGood=double.NegativeInfinity;
-        Vector2 beforeBlink;
-        internal void Recenter() => window.Break();
+        Vector2 beforeBlink, candidate;
+        internal void Recenter()
+        {
+            window.Break();
+            haveCandidate=false;
+        }
         public void Clear()
         {
             window.Break();
@@ -95,29 +102,50 @@ public sealed class FlowRehearsal
             Valid=false;
             At=double.NegativeInfinity;
             previousId=0;
-            pausedBlink=false;
+            pausedBlink=reacquiring=haveCandidate=false;
             lastGood=double.NegativeInfinity;
         }
         public void Feed(double now, int id, double t, double age, Vector2 at, bool available,
-                         global::MindSpaceSurvey.Question page, float seconds,bool blink=false)
+                         global::MindSpaceSurvey.Question page, float seconds,bool blink=false,bool branch=false)
         {
             if (!double.IsFinite(t) || t<=At) return;
             bool gap = id != previousId+1 || t-At > settings.maximumGap;
-            Valid=available && age>=0 && age<=settings.maximumSampleAge && now>=t &&
+            Valid=available && !blink && age>=0 && age<=settings.maximumSampleAge && now>=t &&
                 now-t<=settings.maximumSampleAge && at.x>=0 && at.x<=1 && at.y>=0 && at.y<=1;
-            // B: retain median history across a short blink only. Never award dwell for the gap.
+            // The old pointer may be painted during a blink, never counted as an observation.
             bool pause = blink && !Valid && !gap && age>=0 && age<=settings.maximumSampleAge &&
                 now>=t && now-t<=settings.maximumSampleAge && t-lastGood<=BlinkSpan;
-            bool resumed = pausedBlink && Valid && t-lastGood<=BlinkSpan &&
-                Mathf.Abs(at.x-beforeBlink.x)<=settings.stableWidth &&
-                Mathf.Abs(at.y-beforeBlink.y)<=settings.stableHeight;
-            if (gap || (!Valid && !pause) || (pausedBlink && !pause && !resumed)) window.Break();
+            bool returning = pausedBlink && Valid && !gap && t-lastGood<=BlinkSpan;
+            if (gap || !Valid || (pausedBlink && !returning)) window.Break();
+            if(branch)
+            {
+                // The first point after reopening can land on a neighbour. Discard the
+                // pre-blink median and require two matching fresh positions before routing.
+                if(!Valid || gap) { reacquiring=true;haveCandidate=false; }
+                if(Valid && reacquiring)
+                {
+                    if(haveCandidate && Mathf.Abs(at.x-candidate.x)<=settings.stableWidth &&
+                       Mathf.Abs(at.y-candidate.y)<=settings.stableHeight)
+                    {
+                        window.RollingPosition(At,candidate,settings);
+                        reacquiring=haveCandidate=false;
+                    }
+                    else
+                    {
+                        candidate=at;
+                        haveCandidate=true;
+                        Valid=false;
+                        pause=returning;
+                    }
+                }
+            }
+            else reacquiring=haveCandidate=false;
             pausedBlink=pause;
-            if(Valid) {lastGood=t;beforeBlink=at;}
-            else if(!pause) lastGood=double.NegativeInfinity;
             At=t;
             previousId=id;
-            Position=Valid ? window.RollingPosition(t,at,settings) : default;
+            Position=Valid ? window.RollingPosition(t,at,settings) : pause ? beforeBlink : default;
+            if(Valid) {lastGood=t;beforeBlink=Position;}
+            else if(!pause) lastGood=double.NegativeInfinity;
             if (page==null || Locked>=0) return;
             if (gap) choice.Step(default,default,seconds,false,false,now,settings);
             var hit=default(global::GazeChoiceHit);
@@ -127,7 +155,12 @@ public sealed class FlowRehearsal
                 for (int i=0;i<page.Options.Length;i++)
                     hit.Include(i,Position,page.EntryRegion(i,true,true),margin,choice.Option);
             }
+            // Survey release normally expires after .72 s of wall time. Keep only a
+            // verified blink alive through the return sample's camera latency.
+            float release=settings.releaseAfter;
+            if(pause || returning) settings.releaseAfter=Mathf.Max(release,(float)BlinkSpan+settings.maximumSampleAge);
             choice.Step(new global::GazeChoiceSample(Position,Valid,t),hit,seconds,false,false,now,settings);
+            settings.releaseAfter=release;
         }
     }
     // Only the editor rehearsal takes this path. A new reference is measured on each visit.
@@ -308,11 +341,13 @@ public sealed class FlowRehearsal
             }
             if(hit<0){other=-1;return;}
             double newHold=0;
-            if((open || (ReadingTails && Owner>=0)) && hit!=Owner)
+            if(Owner>=0 && hit!=Owner)
             {
                 if(!linked || hit!=other){other=hit;switchAt=t;}
-                if(t-switchAt<(ReadingTails ? .18 : SwitchSeconds))return;
-                if(ReadingTails)newHold=t-switchAt;
+                // One noisy point cannot erase an established main or tail.
+                // Only time spent on the new target belongs to that target.
+                if(t-switchAt<(ReadingTails ? .18 : open ? SwitchSeconds : .10))return;
+                if(!open || ReadingTails)newHold=t-switchAt;
             }
             other=-1;
             if(Owner!=hit){Owner=hit;Held=newHold;}
@@ -529,28 +564,62 @@ public sealed class FlowRehearsal
     internal sealed class MotionGate
     {
         Vector3 reference;
-        Vector2 rotation, previousRotation;
-        bool linkedBefore;
+        Vector3 rotation, previousRotation;
+        bool linkedBefore, known;
         double anchorTime;
-        int previous, count;
-        double since,last;
+        int previous, count, occludedId;
+        double since,last,occludedAt=double.NegativeInfinity;
         internal bool Moving { get; private set; }
-        internal void Clear(){ Moving=false;count=0;linkedBefore=false; }
+        internal void Clear(){ Moving=false;count=0;linkedBefore=known=false;occludedAt=double.NegativeInfinity; }
+        bool Shifted(Vector3 current, Vector3 angles, bool measureRotation)
+        {
+            float dx=(current.x-reference.x)/.025f,dy=(current.y-reference.y)/.020f;
+            float dz=(current.z-reference.z)/(.12f*reference.z);
+            return dx*dx+dy*dy+dz*dz>1f ||
+                (measureRotation && (Mathf.Abs(angles.x-rotation.x)>.14f ||
+                                     Mathf.Abs(angles.y-rotation.y)>.14f ||
+                                     Mathf.Abs(angles.z-rotation.z)>.16f));
+        }
         internal bool Pause(global::UniGazeReply r)
         {
             var f=r.probeFace;var h=r.probeRotation;
-            if(!r.HasViewer || f==null || f.Length<3 || h==null || h.Length==0 ||
+            bool closed=r.reason=="eyes-closed";
+            if(!r.HasViewer || !r.calibrated || (!closed && (!r.valid || !r.probeAvailable)) ||
+                f==null || f.Length<3 || h==null || h.Length==0 ||
                 !float.IsFinite(f[0]+f[1]+f[2]+h[0]) || f[2]<=0 ||
                 !double.IsFinite(r.sampleTime) || !(r.ageAtRead>=0 && r.ageAtRead<=.25))
             {
+                occludedAt=double.NegativeInfinity;
                 count=0;
                 return Moving;
             }
             // Interocular distance is a depth cue, not a measured distance.
             // Rotation can also shorten it. Never scale gaze by this value.
             var current=new Vector3(f[0],f[1],f[2]);
-            var angles=new Vector2(h[0],h.Length>1 && float.IsFinite(h[1])?h[1]:0);
+            var angles=new Vector3(h[0],h.Length>1 && float.IsFinite(h[1])?h[1]:0,
+                                   h.Length>2 && float.IsFinite(h[2])?h[2]:0);
+            // The tracker can return head landmarks while withholding the gaze.
+            // A single blink can perturb those landmarks. Only two consecutive
+            // displaced poses can start a pause, and neither can end one.
+            if(closed)
+            {
+                count=0;
+                if(known && r.sampleTime>last && Shifted(current,angles,h.Length>=3))
+                {
+                    if(r.id==occludedId+1 && r.sampleTime>occludedAt && r.sampleTime-occludedAt<=.25)
+                        Moving=true;
+                    occludedId=r.id;
+                    occludedAt=r.sampleTime;
+                }
+                else occludedAt=double.NegativeInfinity;
+                return Moving;
+            }
+            occludedAt=double.NegativeInfinity;
             bool linked=count>0 && previous+1==r.id && r.sampleTime>last && r.sampleTime-last<=.25;
+            // A turn, nod or lean can occur entirely between two usable eye frames.
+            // Preserve the pose reference across the gap, never the old gaze point.
+            if(!linked && known && r.sampleTime>last && Shifted(current,angles,true)) Moving=true;
+            known=true;
             previous=r.id;last=r.sampleTime;
             if(!linked)
             {
@@ -562,11 +631,7 @@ public sealed class FlowRehearsal
             // baseline, so a sequence of small diagonal moves is visible.
             var smoothed=.5f*(previousRotation+angles);
             previousRotation=angles;
-            float dx=(current.x-reference.x)/.025f,dy=(current.y-reference.y)/.020f;
-            float dz=(current.z-reference.z)/(.12f*reference.z);
-            bool shifted=dx*dx+dy*dy+dz*dz>1f ||
-                (linkedBefore && (Mathf.Abs(smoothed.x-rotation.x)>.14f ||
-                                  Mathf.Abs(smoothed.y-rotation.y)>.14f));
+            bool shifted=Shifted(current,smoothed,linkedBefore);
             linkedBefore=true;
             if(shifted)
             {
@@ -583,19 +648,23 @@ public sealed class FlowRehearsal
     }
 
     // No old dwell or median may carry across an excursion off both displays.
-    // A blink shorter than the existing half-second grace is left to Stream.
+    // Only fresh, explicitly closed eyes on the same tracked visitor count as a blink.
     internal sealed class ScreenReturn
     {
-        double lastVisible=double.NaN,previous,first;
+        double lastVisible=double.NaN,lastBlink=double.NegativeInfinity,previous,first;
         int id,count;
         internal bool Away {get;private set;}
-        internal void Clear(){lastVisible=double.NaN;Away=false;count=0;}
+        internal void Clear(){lastVisible=double.NaN;lastBlink=double.NegativeInfinity;Away=false;count=0;}
         internal bool Pause(global::UniGazeReply r,bool visible,bool moving=false)
         {
             double t=r.sampleTime;
-            bool fresh=visible && r.HasViewer && r.valid && r.calibrated && r.probeAvailable &&
-                       double.IsFinite(t) && r.ageAtRead>=0 && r.ageAtRead<=.25;
-            if(!Away && t-lastVisible>.50) {Away=true;count=0;}
+            bool tracked=r.HasViewer && double.IsFinite(t) && r.ageAtRead>=0 && r.ageAtRead<=.25;
+            bool closed=tracked && !moving && r.reason=="eyes-closed";
+            bool fresh=visible && tracked && !closed && r.valid && r.calibrated && r.probeAvailable;
+            bool linked= t>lastBlink && t-lastBlink<=.25;
+            bool blink=!Away && !moving && (closed && (t-lastVisible<=.25 || linked) || fresh && linked);
+            lastBlink=closed && blink ? t : double.NegativeInfinity;
+            if(!Away && t-lastVisible>(blink ? Stream.BlinkSpan : .50)) {Away=true;count=0;}
             if(!fresh){count=0;return Away;}
             if(Away)
             {
@@ -676,7 +745,7 @@ public sealed class FlowRehearsal
     global::MindSpaceSurvey.Question page;
     MindSpaceSurvey.Question owner;
     bool eyes, pendingPost, below, subscribed;
-    double acceptAt, hintUntil;
+    double acceptAt, hintUntil, assistQuietUntil;
     float holdSeconds;
     int samples, received;
     string phase;
@@ -754,7 +823,7 @@ public sealed class FlowRehearsal
             if (!Exhibition) Note("TR_FRAME "+global::FlowSurveyValidation.FrameState(r));
             return;
         }
-        bool ok=r.calibrated && r.valid && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
+        bool ok=r.calibrated && r.valid && r.reason!="eyes-closed" && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
         Vector2 screen=new Vector2((.5f+r.probeX)*Screen.width,(.5f-r.probeY)*Screen.height);
         Vector2 uv=default;
         bool isLower=false;
@@ -820,12 +889,16 @@ public sealed class FlowRehearsal
             correction.Clear();
             Note($"POSTURE {r.id} {phase} recenter");
         }
+        bool hadCorrection=correction.Used>=0;
         float offset=correction.Apply(ref uv,ref ok,isLower,Screen.height/camera.pixelRect.height,r,branch && follow);
+        // A pose fit needs three fresh frames after interruption. Do not let the
+        // uncorrected warm-up coordinates dominate the recovered screen position.
+        if(branch && !hadCorrection && correction.Used>=0) stream.Recenter();
         below=isLower;
         sampleId=r.id;
         multiple=r.measuredFaces>1 && !r.HasViewer;
         bool blink=r.reason=="eyes-closed" && r.HasViewer && !motion.Moving;
-        stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink);
+        stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
         if(!Exhibition && (page!=null || phase=="camp/choose" || phase=="mart/choose"))
             Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} carry={correction.Carried} moving={motion.Moving} pos={stream.Position.x:F4},{stream.Position.y:F4} dx={correction.AppliedX:F6} away={screenReturn.Away}"));
         if(!Exhibition && (phase=="camp/choose" || phase=="mart/choose"))
@@ -883,6 +956,7 @@ public sealed class FlowRehearsal
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }
         }
         var key=ExhibitionCalibration.ReadModeKey();
+        if (key.HasValue) assistQuietUntil=0;
         if(!returning.Waiting && CheckRefresh(key,art))return;
         if(key==ExhibitionCalibration.PointerMode.Mouse && eyes) Switch(false,"key2");
         if(key==ExhibitionCalibration.PointerMode.EyeTracking && !eyes && phase!="diary")
@@ -929,12 +1003,19 @@ public sealed class FlowRehearsal
         displayGood=fresh && !below;
         displayRelease=multiple || below;
         art.SetMouseSuppressedForGaze(true);
-        art.SetExternalPointer(stream.Position,displayGood);
+        // Freeze the line at the last observed word. ReadChoice still sees displayGood=false,
+        // so neither a blink nor its tentative first returning point can advance the timer.
+        bool frozen=thought.Owner>=0 && stream.PausedBlink && !displayRelease && post==null &&
+                    Now>=stream.At && Now-stream.At<=stream.settings.maximumSampleAge;
+        art.SetExternalPointer(stream.Position,displayGood || frozen);
         art.SetLowerWallGaze(stream.Position,fresh && below && art.WallOpening);
         flow.SetLowerGaze(stream.Position,fresh && below && !art.WallOpening);
     }
 
     internal bool CheckingPose => pendingPost || post!=null || refreshing;
+    internal bool CanAssist(bool camp) => Exhibition && flow && !flow.AutoPilot &&
+        !recovery && !CheckingPose && !flow.CalibrationPaused && flow.Artwork &&
+        flow.Artwork.isActiveAndEnabled && flow.Phase==(camp ? "camp/choose" : "mart/choose");
     global::MarketLettering surveyFace;
     global::PlaceQuestionPrint surveyPrint;
     internal void PaintQuestion(Camera camera, MindSpaceSurvey survey, int option, float progress, float release)
@@ -991,11 +1072,34 @@ public sealed class FlowRehearsal
         return true;
     }
 
+    global::ExhibitionParticleWords headHint, choiceHint;
+    double guideStarted = -1;
+    void PaintEntryGuide()
+    {
+        if (!Exhibition || !eyes || !flow.Artwork || Event.current.type != EventType.Repaint ||
+            flow.Artwork.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.Intro) return;
+        if (guideStarted < 0) guideStarted = Now;
+        float age = (float)(Now - guideStarted);
+        if (age < .55f || age >= 8f) return;
+        float fade = 1f - Mathf.SmoothStep(0f, 1f, (age - 7.2f) / .8f);
+        headHint ??= new global::ExhibitionParticleWords("EntryHead");
+        choiceHint ??= new global::ExhibitionParticleWords("EntryChoose");
+        headHint.DrawCaption(age, .95f * fade * Mathf.SmoothStep(0f, 1f, (age - .55f) / .6f), .709f, .022f);
+        choiceHint.DrawCaption(age, fade * Mathf.SmoothStep(0f, 1f, (age - 1.4f) / .65f), .765f, .025f);
+    }
     public void Paint()
     {
         if (recovery) return;
         if (post!=null) {post.Draw(Now);return;}
-        if (flow && flow.Phase == "survey/intro" && !returning.Waiting) return;
+        if (flow && flow.Phase == "survey/intro" && !returning.Waiting)
+        {
+            PaintEntryGuide();
+            return;
+        }
+        // Keep a loss/recovery hint from flashing between the assisted main,
+        // a photo pre-roll and the return of its tail. Explicit controls still win.
+        if (flow && flow.Artwork && flow.Artwork.AssistingChoice) assistQuietUntil=Now+10;
+        if (Now<assistQuietUntil && Now>=refreshHint) return;
         if (!returning.Waiting && Now>=hintUntil && Now>=refreshHint) return;
         if (!global::ADHD.Ops.ExhibitOps.ShowOperatorHints) return;   // 12/16 전시 빌드에선 입력 방식 토스트 숨김 (운영 화면에 표시)
         var style=new GUIStyle(GUI.skin.label) {alignment=TextAnchor.MiddleCenter,
@@ -1008,6 +1112,9 @@ public sealed class FlowRehearsal
     }
     public void Close()
     {
+        headHint?.Dispose();
+        choiceHint?.Dispose();
+        headHint = choiceHint = null;
 #if UNITY_EDITOR
         ReportInput("close");
 #endif

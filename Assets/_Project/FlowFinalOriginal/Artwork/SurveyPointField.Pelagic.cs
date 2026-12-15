@@ -55,28 +55,17 @@ internal sealed partial class SurveyPointField
                 VistaDot(p,Color.Lerp(aqua,silver,warmth),light,Range(.69f,1.12f),31,6,phase);
             }
         }
-        // A bait ball opens into a moving arch. Each small fish banks as a
-        // unit; from outside the shoal only the flash of its flank is visible.
+        // Smaller silver fish follow a second, lower route through the reef.
         for(int i=0;i<5;i++)
         {
-            float station=15f+i*14.8f;
+            float station=14.7f+i*14.8f;
             int side=i%2==0 ? 1 : -1;
-            int count=reef ? 40 : 64;
-            for(int j=0;j<count;j++)
+            for(int j=0;j<15;j++)
             {
-                float a=Range(-1.92f,2.3f),r=1+.19f*Bell();
-                float x=side*(3.2f-2.82f*r*C(a)), y=.45f+1.48f*r*S(a);
-                float z=station+1.52f*Bell()+a*1.35f;
-                Vector3 centre=SurveyFlightPath.At(Place.Sea,z)+new Vector3(x,y,0);
-                float length=Range(.16f,.38f),phase=a+.47f*i+.09f*Bell();
-                for(int k=0;k<37;k++)
-                {
-                    float u=Signed(),w=.098f*(1-u*u)*Signed();
-                    if(k>28) {u=-.8f-.45f*R();w=.34f*(u+.8f)*Signed();}
-                    var local=new Vector2(.5f*u*length,w*length);
-                    VistaDot(centre,Color.Lerp(aqua,silver,R()),Range(.26f,.65f),
-                        .77f,31,8,side*(4f+phase),local);
-                }
+                float step=.39f*j, z=station+.37f*step+.15f*Signed();
+                float x=side*(1.46f+step), y=(reef?-.78f:.32f)+.24f*(j%3-1)+.33f*S(.85f*step+i);
+                var centre=SurveyFlightPath.At(Place.Sea,z)+new Vector3(x,y,0);
+                TideFish(centre,-side,Range(.31f,.48f),4.1f+1.46f*i+.21f*step,0);
             }
         }
         // Fine luminous plankton convects between the larger forms.

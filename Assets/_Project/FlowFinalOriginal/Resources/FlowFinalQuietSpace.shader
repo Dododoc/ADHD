@@ -3,6 +3,7 @@ Shader "Hidden/FlowFinal/QuietSpace"
     Properties
     {
         [HideInInspector] _Scenery ("Chosen landscape", 2D) = "black" {}
+        [HideInInspector] _NextScenery ("Next stretch", 2D) = "black" {}
         [HideInInspector] _Retained ("Has terrain", Float) = 0
     }
     SubShader { Pass {
@@ -13,8 +14,8 @@ Shader "Hidden/FlowFinal/QuietSpace"
         #pragma fragment Glimmer
         #include "UnityCG.cginc"
         float4 _Realm, _Clearances[14];
-        sampler2D _Scenery;
-        float _Retained;
+        sampler2D _Scenery, _NextScenery;
+        float _Retained, _SceneryBlend;
         int _WordCount;
         struct Ink { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; };
         Ink Page(uint id:SV_VertexID)
@@ -138,9 +139,9 @@ Shader "Hidden/FlowFinal/QuietSpace"
             light+=lerp(a,b,plume)*grains*(.036*veil+.089*edge);
             if (_Retained>.5)
             {
-                // Relight the actual particles in place. The rock face and canopy
-                // stay still while tide, cloud light and stardust move through them.
+                // Each view is a new projection of the actual moving 3D point field.
                 float3 scene=max(0,tex2D(_Scenery,i.uv).rgb);
+                if(_SceneryBlend>0) scene=lerp(scene,tex2D(_NextScenery,i.uv).rgb,_SceneryBlend);
                 // Lift the coloured midtones, with a shoulder for the brightest points.
                 float exposure=f==1 && v!=2 ? 1.18 : f==3 ? 1.76 : f==2 ? 1.66 : 1.82;
                 float peak=max(scene.r,max(scene.g,scene.b));

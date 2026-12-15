@@ -58,6 +58,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     public UniGazeTracker Tracker { get; private set; }
     ICalibrationParticles particles;
     ExhibitionParticleWords words;
+    ExhibitionParticleWords connecting;
     ExhibitionPreparationArt preparationArt;
     Passage passage;
     double updated, burstEnds, retryAt;
@@ -66,12 +67,21 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     double firstRingPaint;
     double visitorRingClosed = -1;
 #endif
-    double visitStarted = -1, warmStarted, firstCueStarted;
+    double visitStarted = -1, warmStarted = -1, firstCueStarted;
     bool startAfterWarmup;
     const double WarmupLimit = 30;
     bool useBaselineOverride;
     bool TimedMode => IsFlowCalibration && timedArtworkCalibration && !Tracker.extendedCalibrationDiagnostics &&
         !useBaselineOverride;
+    bool ExhibitionEntry => UniGazeTracker.Exhibition && IsFlowCalibration && Tracker.FullVisit &&
+        returnToArtwork == null && !TimedMode;
+    bool PrepareInAdvance => TimedMode || (ExhibitionEntry && !Application.isBatchMode);
+    const float RingOpening = 1f;
+    const float FaceSeen = .62f;
+    bool handStart;
+    double pendingRingCapture = -1;
+    int eyeFrames;
+    double lastEyeFrame = -1;
     int startCameraFrame;
     bool panel;
     PointerMode mode;
@@ -133,12 +143,27 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void Start()
     {
-        if (TimedMode && passage == Passage.Invitation && mode == PointerMode.EyeTracking)
+        if (PrepareInAdvance && passage == Passage.Invitation && mode == PointerMode.EyeTracking)
             WarmInvitation();
     }
 
     void RecordBeforeHandoff(UniGazeReply reply)
     {
+        if (InPrelude && ExhibitionEntry && Tracker.Phase == UniGazeTracker.Stage.Preview)
+        {
+            // The exhibition worker's valid flag includes the eye check. A locked
+            // seat alone, a preview face, or a repeated Unity frame cannot finish the ring.
+            if (!reply.ok || !reply.seatTracking || !reply.HasViewer || !reply.valid ||
+                !(reply.ageAtRead >= 0 && reply.ageAtRead <= .25))
+            {
+                eyeFrames = 0;
+            }
+            else if (reply.sampleTime > lastEyeFrame)
+            {
+                eyeFrames = reply.sampleTime - lastEyeFrame > .35 ? 1 : Mathf.Min(3, eyeFrames + 1);
+                lastEyeFrame = reply.sampleTime;
+            }
+        }
         if (beforeTransition != null)
         {
             beforeTransition.ReadProbe(reply);
@@ -185,7 +210,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
                 if (cameras.Length == 0) { gestureUnavailable = true; return; }
                 gesture = new HeadStart(Tracker.modelRoot, preferredCamera, now);
             }
-            if (gesture.Tick(now)) StartPassage();
+            if (gesture.Tick(now)) StartPassage(true);
         }
         catch (Exception e)
         {
@@ -207,6 +232,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         }
         particles?.Dispose();
         words?.Dispose();
+        connecting?.Dispose();
         preparationArt?.Dispose();
         if (font) Destroy(font);
     }
@@ -248,7 +274,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         return chosen;
     }
 
-    void StartPassage()
+    void StartPassage(bool byHand = false)
     {
         // The keyboard can also request tracking while the model is cold.
         // Keep the existing in-artwork overlay and non-timed paths independent.
@@ -278,6 +304,16 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         updated = Now;
         burstEnds = 0;
         preparationAge = readiness = stageAge = faceMissingAge = 0f;
+        eyeFrames = 0;
+        lastEyeFrame = -1;
+        handStart = byHand && ExhibitionEntry;
+        pendingRingCapture = handStart ? gesture.CaptureTime : -1;
+        if (handStart)
+        {
+            preparationAge = RingOpening + (float)(Now - pendingRingCapture);
+            readiness = FaceSeen;
+            Debug.Log(FormattableString.Invariant($"[FlowEntry] hand confirmed after {Now-pendingRingCapture:F3}s, modelReady={Tracker.ModelReady} gesture=chin"));
+        }
         details = retryHint = null;
         passage = Passage.Preparing;
         // Show the opening before a webcam driver can block its first frame.
@@ -500,6 +536,22 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (startCameraFrame >= 0)
         {
             if (Time.frameCount < startCameraFrame) return;
+            // During a cold start, keep detecting a face with the invitation
+            // worker. Hand off its one live camera as soon as UniGaze is ready.
+            if (handStart && gesture != null && warmStarted >= 0 && !Tracker.ModelReady &&
+                Tracker.Phase == UniGazeTracker.Stage.Idle && Now - warmStarted < WarmupLimit)
+            {
+                try
+                {
+                    gesture.Tick(Now);
+                    readiness = Mathf.MoveTowards(readiness, gesture.FaceVisible(Now) ? FaceSeen : .24f, dt);
+                    return;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("[FlowEntry] 손동작 미리보기를 종료하고 시선 카메라로 전환합니다. " + e.Message);
+                }
+            }
             startCameraFrame = -1;
             OpenSelectedCamera();
             if (passage != Passage.Preparing) return;
@@ -507,6 +559,11 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (Tracker.Phase == UniGazeTracker.Stage.Error) { AllowRetry(); return; }
         bool modelReady = Tracker.Phase == UniGazeTracker.Stage.Preview;
         bool ready = modelReady && Tracker.HasCameraFrame && Tracker.FaceReady;
+        if (ExhibitionEntry)
+        {
+            if (Now - lastEyeFrame > .35) eyeFrames = 0;
+            ready &= eyeFrames == 3 && Tracker.VisitorState == "locked";
+        }
         if (TimedMode)
         {
 #if UNITY_EDITOR
@@ -571,9 +628,14 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (passage == Passage.Preparing)
         {
             float level = ready ? 1f : .08f + (Tracker.HasCameraFrame ? .32f : 0f) + (modelReady ? .34f : 0f);
-            readiness = Mathf.MoveTowards(readiness, level, dt);
+            if (ExhibitionEntry && !ready)
+                level = Tracker.VisitorState == "locked" ? .68f + .1f * Mathf.Min(2, eyeFrames) :
+                    Tracker.VisitorState == "acquiring" ? FaceSeen : Tracker.HasCameraFrame ? .38f : .25f;
+            readiness = Mathf.MoveTowards(readiness, level, dt * (ExhibitionEntry ? 1.65f : 1f));
             if (ready && readiness >= 1f)
             {
+                if (ExhibitionEntry)
+                    Debug.Log(FormattableString.Invariant($"[FlowEntry] eyes ready after {Now - visitStarted:F3}s"));
                 stageAge = 0f;
                 passage = returnToArtwork != null ? Passage.FirstPoint : Passage.Instruction;
                 if (UniGazeTracker.FriendTrial) passage = Passage.Instruction;
@@ -587,6 +649,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (faceMissingAge >= FaceLossGrace)
         {
             faceMissingAge = stageAge = 0f;
+            if (ExhibitionEntry) readiness = .25f;
             passage = Passage.Preparing;
             return;
         }
@@ -683,13 +746,14 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         startAfterWarmup = false;
         EndTrial("cancelled");
         Tracker.StopCamera();
+        warmStarted = -1;
         startCameraFrame = -1;
         passage = Passage.Invitation;
         panel = false;
         details = retryHint = null;
         mouseHold = 0f;
         invitationCenter = Center;
-        if (warm && TimedMode && mode == PointerMode.EyeTracking) WarmInvitation();
+        if (warm && PrepareInAdvance && mode == PointerMode.EyeTracking) WarmInvitation();
     }
 
     void ContinueWithMouse(string outcome = "cancelled")
@@ -853,16 +917,16 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             }
             else
             {
-                float progress = gesture?.Progress ?? 0f;
-                particles.DrawTarget(IsMouseInvitation ? invitationCenter : center, InvitationRadius * (1f + .22f * progress),
+                particles.DrawTarget(IsMouseInvitation ? invitationCenter : center, InvitationRadius,
                     IsMouseInvitation ? mouseHold / MouseStartHold : 1f);
                 if (passage == Passage.Invitation && !IsMouseInvitation && retryHint != null && Now - retryAt < 2.5)
                     DrawStatus(retryHint, .8f);
                 else if (gesture != null && gesture.Ready && passage == Passage.Invitation && !panel)
-                    DrawStatus(gesture.LowerHand ? "손을 잠깐 내렸다가 다시 머리 옆에 대 주세요." :
-                        "한 손을 머리 옆에 잠시 대거나, 가운데 빛을 눌러 주세요.", .8f);
+                    DrawStatus("한 손으로 주먹을 쥐고 턱을 받치거나, 가운데 빛을 눌러 주세요.", .8f);
                 else if (gestureUnavailable && !IsMouseInvitation && passage == Passage.Invitation)
                     DrawStatus("가운데 빛을 눌러 시작해 주세요.", .8f);
+                else if (ExhibitionEntry && !IsMouseInvitation && passage == Passage.Invitation && !panel)
+                    DrawStatus("카메라를 준비하고 있어요. 정면을 바라봐 주세요.", .8f);
             }
             if (passage == Passage.Retry) DrawStatus(retryHint, Mathf.Clamp01((float)(Now - retryAt) / .25f));
             else if (IsMouseInvitation && !string.IsNullOrEmpty(retryHint)) DrawStatus(retryHint);
@@ -878,6 +942,12 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 #endif
                 preparationArt ??= new ExhibitionPreparationArt();
                 preparationArt.Draw(center, first, radius, preparationAge, readiness, handoff);
+                if (pendingRingCapture >= 0)
+                {
+                    double drawn = Now;
+                    Debug.Log(FormattableString.Invariant($"[FlowEntry] first ring draw captureToDraw={drawn-pendingRingCapture:F3}s confirmToDraw={drawn-visitStarted:F3}s"));
+                    pendingRingCapture = -1;
+                }
             }
             if (handoff > .8f)
                 particles.DrawTarget(first, radius, 0f, Mathf.SmoothStep(0f, 1f, (handoff - .8f) / .2f));
@@ -893,8 +963,20 @@ public sealed class ExhibitionCalibration : MonoBehaviour
                 words ??= new ExhibitionParticleWords();
                 words.Draw(stageAge);
             }
+            else if (passage == Passage.Preparing && ExhibitionEntry)
+                DrawStatus(EntryStatus(), .92f);
             else if (passage == Passage.Preparing && !Tracker.FaceReady && preparationAge > .35f)
                 DrawStatus(string.IsNullOrEmpty(Tracker.Status) ? "카메라를 준비하고 있습니다…" : Tracker.Status);
+            if (ExhibitionEntry && Event.current.type == EventType.Repaint &&
+                (passage == Passage.Preparing || (passage == Passage.Instruction && stageAge < .82f)))
+            {
+                // No extra delay. The caption follows the real lock into the existing cue.
+                float age = (float)(Now - visitStarted);
+                float alpha = passage == Passage.Preparing ? Mathf.SmoothStep(.64f, 1f, age / .21f)
+                    : 1f - Mathf.SmoothStep(0f, 1f, stageAge / .82f);
+                connecting ??= new ExhibitionParticleWords("EntryConnect");
+                connecting.DrawCaption(age, alpha, .74f, .027f);
+            }
         }
         else
         {
@@ -919,6 +1001,21 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         if (IsFlowCalibration && global::ADHD.Ops.ExhibitOps.ShowOperatorHints) DrawModeHint();   // 12/16 전시 빌드에선 운영 글자 숨김 (운영 화면에 표시)
         if (Now < cameraHintUntil) DrawHint(CameraMissing, 4f - (float)(cameraHintUntil - Now));
         if (panel) DrawOperatorPanel();
+    }
+
+    string EntryStatus()
+    {
+        if (handStart && Now - visitStarted < .72)
+            return "손을 내리고 고리 가운데를 바라봐 주세요.";
+        if (!Tracker.ModelReady)
+            return gesture != null && gesture.FaceVisible(Now)
+                ? "얼굴이 보여요. 시선 추적을 준비하고 있어요."
+                : "시선 추적을 준비하고 있어요. 정면을 바라봐 주세요.";
+        if (Tracker.VisitorState == "ambiguous" || Tracker.VisitorState == "off-seat")
+            return "가운데 한 분만 앉아 주세요.";
+        if (Tracker.VisitorState == "locked")
+            return "눈을 뜨고 고리 가운데를 바라봐 주세요.";
+        return "얼굴을 찾고 있어요. 정면을 바라봐 주세요.";
     }
 
     void DrawModeHint()

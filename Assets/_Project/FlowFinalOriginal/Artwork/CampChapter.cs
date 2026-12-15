@@ -84,6 +84,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         set
         {
             if (suppressMouseForGaze == value) return;
+            CancelCampAssist();
             suppressMouseForGaze = value;
             // A camera/mouse handoff invalidates the unfinished dwell, not a chosen main.
             if (preview.Active != null) preview.ResetTail();
@@ -104,7 +105,15 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int mainWidth;
     private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
     private static readonly Vector2 MainPadding = new(.024f,.023f);
+    // FlowFinal uses the expanded wall. Keep its placement local to the artwork,
+    // including where the preceding animation hands off to the live words.
+    internal static readonly Vector2[] ChoiceCenters = {
+        new(.188f,.292f), new(.481f,.175f), new(.807f,.232f), new(.172f,.582f),
+        new(.452f,.453f), new(.735f,.464f), new(.807f,.719f)
+    };
     private readonly Vector2[] backgroundSizes = new Vector2[CampThoughts.Ambient.Length+1];
+    private static readonly Vector2 PersonalCenter=new(.343f,.763f);
+    private static readonly Vector2 AmbientTravel=new(.033f,.014f);
     private UpperProjectionFlowField gazeFlow;
     private Shader formationShader;
     private VideoClip[] resultClips;
@@ -114,7 +123,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
         MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default,
-        bool enterFromSorting = false, RenderTexture scenery = null)
+        bool enterFromSorting = false, BranchLandscape scenery = null)
     {
         arrivalRoute = spaceRoute;
         arrivalProfile = profile;
@@ -148,7 +157,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         for (int i = 0; i < driftTravel.Length; i++)
         {
             mainEm[i] = MarketLettering.ProjectedEm(MarketStyle[i],paperScale);
-            Vector2 center = CampThoughts.MainPositions[i];
+            Vector2 center = ChoiceCenters[i];
             Vector2 size = dots.Get(CampThoughts.Main[i].Words,mainEm[i],mainWidth).Size;
             fieldExtents[i]=size*(.5f/paperScale);
             mainHitSizes[i] = size/Reference + MainPadding;
@@ -163,15 +172,29 @@ internal sealed partial class CampChapter : MonoBehaviour
         for (int i=0;i<driftTravel.Length;i++)
         for (int j=0;j<i;j++)
         {
-            Vector2 delta=CampThoughts.MainPositions[i]-CampThoughts.MainPositions[j];
+            Vector2 delta=ChoiceCenters[i]-ChoiceCenters[j];
             Vector2 clearance=new Vector2(Mathf.Abs(delta.x),Mathf.Abs(delta.y))
-                -(mainHitSizes[i]+mainHitSizes[j])*.5f;
+                -(mainHitSizes[i]+mainHitSizes[j])*.5f-new Vector2(.066f,.113f);
             Vector2 span=driftTravel[i]+driftTravel[j];
             if (clearance.x>=span.x || clearance.y>=span.y) continue;
             int axis=clearance.x/Mathf.Max(.001f,span.x)>clearance.y/Mathf.Max(.001f,span.y) ? 0 : 1;
             float scale=Mathf.Clamp01(clearance[axis]/Mathf.Max(.001f,span[axis]));
             driftTravel[i][axis]*=scale;
             driftTravel[j][axis]*=scale;
+        }
+        // Keep even the trailing edge of a background remark clear of the
+        // neighbouring choice as the two layers drift independently.
+        for(int i=0;i<driftTravel.Length;i++)
+        for(int j=0;j<backgroundSizes.Length;j++)
+        {
+            bool personal=j==CampThoughts.Ambient.Length;
+            Vector2 delta=ChoiceCenters[i]-(personal ? PersonalCenter : CampThoughts.AmbientPositions[j]);
+            Vector2 free=new Vector2(Mathf.Abs(delta.x),Mathf.Abs(delta.y))
+                -(mainHitSizes[i]+backgroundSizes[j])*.5f-new Vector2(.035f,.049f)
+                -(personal ? Vector2.zero : AmbientTravel);
+            if(free.x>=driftTravel[i].x || free.y>=driftTravel[i].y)continue;
+            int axis=free.x*Reference.x>free.y*Reference.y ? 0 : 1;
+            driftTravel[i][axis]=Mathf.Max(0,free[axis]);
         }
         BuildCampAssociations();
         BuildChoiceField();
@@ -305,6 +328,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     internal void SetCalibrationPaused(bool paused)
     {
+        if (paused) CancelCampAssist();
         if (paused && calibrationPauseAt < 0f) calibrationPauseAt = Time.unscaledTime;
         else if (!paused && calibrationPauseAt >= 0f)
         {
@@ -325,7 +349,10 @@ internal sealed partial class CampChapter : MonoBehaviour
             else { ArrivingMemories.Dispose(); ArrivingMemories=null; }
         }
         Mouse mouse = SuppressMouseForGaze ? null : Mouse.current;
-        cursor = MousePosition(mouse);
+        if (CompanionMode && IsChoosing) CampAssist(BranchAssist.ReadKey(true),now);
+        int assisted=preview.Assist.Target;
+        cursor = assisted<0 ? MousePosition(mouse) : preview.Active!=null ?
+            preview.Active.CenterAt(assisted) : MainPosition(assisted);
         bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
         bool sculpture = (phase == Phase.Forming || phase == Phase.Result) && now - formationStarted > 2;
         gazeFlow.Update(CampUV(cursor),inside,Time.unscaledDeltaTime,sculpture);
@@ -414,6 +441,23 @@ internal sealed partial class CampChapter : MonoBehaviour
         return new Vector2(viewport.x, 1 - viewport.y);
     }
 
+    internal bool AssistingChoice => preview.Assist.Active;
+
+    private void CancelCampAssist()
+    {
+        if (preview.CancelAssist()) ResetMainFocus();
+    }
+
+    private void CampAssist(Key key,float now)
+    {
+        if (key==Key.Backspace) { CancelCampAssist(); return; }
+        if (key==Key.None || !IsChoosing) return;
+        if (preview.Active!=null) { preview.AssistTail(key,now,true); return; }
+        int main=BranchAssist.Main(key,true,focus);
+        if ((uint)main>=mainHitSizes.Length || ChoiceAt(MainPosition(main),true)!=main) return;
+        preview.Assist.Start(main,focus,focusAge,now,true,false);
+    }
+
     private void UpdateChoice(float now, bool clicked)
     {
         // The open family is exclusive. Leaving a caption or looking at another
@@ -422,6 +466,15 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             if (preview.ReadTail(cursor, now, out int row))
                 Commit(mainIndex, Links(mainIndex)[row], now);
+            return;
+        }
+        var assist=preview.Assist;
+        if (assist.Active)
+        {
+            bool done=assist.Advance(now,ChoiceDwellSeconds);
+            focus=assist.Target;
+            focusAge=assist.Held;
+            if (done) LockMain(focus,now);
             return;
         }
         float elapsed = now - selectionStarted;
@@ -501,77 +554,51 @@ internal sealed partial class CampChapter : MonoBehaviour
         waitForMovement = true;
     }
 
-    private Vector2 MainPosition(int i) => CampThoughts.MainPositions[i] + driftOffsets[i];
+    private Vector2 MainPosition(int i) => ChoiceCenters[i] + driftOffsets[i];
 
     private Rect MainBounds(int i) =>
         ThoughtFringe.Centered(MainPosition(i), mainHitSizes[i]);
 
-    // The camera sees the enlarged word. Keep the authored layout and mouse
-    // boxes unchanged, and reserve dead space between adjacent gaze targets.
-    private int GazeThoughtAt(Vector2 pointer)
+    private readonly Rect[] choiceInk = new Rect[CampThoughts.Main.Length];
+    private void MeasureChoices(bool eyes)
+    {
+        for(int i=0;i<mainHitSizes.Length;i++)
+            choiceInk[i]=eyes ? ThoughtFringe.Centered(MainPosition(i),mainHitSizes[i]-MainPadding) : MainBounds(i);
+    }
+
+    private ThoughtFringe.MainTarget ChoiceTarget(int i,bool eyes)
+    {
+        float swell=eyes && i==focus ? preview.Inflation(focusAge/ChoiceDwellSeconds,PlaybackTime) : 0f;
+        return new ThoughtFringe.MainTarget(choiceInk,i,swell,eyes,Vector2.zero);
+    }
+    private int GazeThoughtAt(Vector2 pointer) => ChoiceAt(pointer,true);
+    private int ThoughtAt(Vector2 pointer) => FlowRehearsal.UsingEyes ? GazeThoughtAt(pointer) : ChoiceAt(pointer,false);
+
+    private int ChoiceAt(Vector2 pointer,bool eyes)
     {
         if (!(pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1) ||
             preview.Active!=null) return -1;
         float now=PlaybackTime;
-        int direct=-1, margin=-1;
-        bool overlap=false;
-        for(int i=0;i<mainHitSizes.Length;i++)
+        MeasureChoices(eyes);
+        for(int i=0;i<choiceInk.Length;i++)
         {
-            Vector2 ink=mainHitSizes[i]-MainPadding;
-            if(i==mainIndex || ink.x<=0 || ink.y<=0) continue;
+            if(i==mainIndex || choiceInk[i].width<=0) continue;
             bool readable=MarketEntrance ? now-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
-            if(!readable) continue;
-            Vector2 d=pointer-MainPosition(i);
-            d=new Vector2(Mathf.Abs(d.x),Mathf.Abs(d.y));
-            if(d.x<=ink.x*.5f && d.y<=ink.y*.5f)
-            {
-                if(direct>=0) return -1;
-                direct=i;
-                continue;
-            }
-            // Match the dome in FlowFinalMarket. Apply tracking tolerance
-            // around the live silhouette, with rounded rather than square corners.
-            float swell=i==focus ? preview.Inflation(focusAge/ChoiceDwellSeconds,now) : 0f;
-            Vector2 half=Vector2.Scale(ink*.5f,Vector2.one+new Vector2(.45f,.51f)*swell);
-            Vector2 pad=Vector2.Max(new Vector2(.026f,.042f),new Vector2(.080f,.083f)-half);
-            if(swell>0) pad+=new Vector2(.009f,.014f)*Mathf.Clamp01(swell*5);
-            Vector2 delta=Vector2.Max(Vector2.zero,d-half)/pad;
-            if(delta.sqrMagnitude>1f) continue;
-            if(margin>=0) overlap=true;
-            margin=i;
+            if(!readable || !ChoiceTarget(i,eyes).Contains(pointer)) continue;
+            if(eyes && !choiceInk[i].Contains(pointer))
+                for(int j=0;j<backgroundSizes.Length;j++)
+                    if(ThoughtFringe.Centered(PhrasePosition(mainHitSizes.Length+j,now),
+                        backgroundSizes[j]+new Vector2(.012f,.024f)).Contains(pointer)) return -1;
+            return i;
         }
-        if(direct>=0) return direct;
-        if(margin<0 || overlap) return -1;
-        for(int j=0;j<backgroundSizes.Length;j++)
-            if(ThoughtFringe.Centered(PhrasePosition(mainHitSizes.Length+j,now),
-                backgroundSizes[j]+new Vector2(.012f,.024f)).Contains(pointer)) return -1;
-        return margin;
-    }
-
-    private int ThoughtAt(Vector2 pointer)
-    {
-        if (FlowRehearsal.UsingEyes) return GazeThoughtAt(pointer);
-        int nearest = -1;
-        float best = float.PositiveInfinity;
-        for (int i = 0; i < CampThoughts.Main.Length; i++)
-        {
-            bool readable=MarketEntrance ? PlaybackTime-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
-            if (i == mainIndex || !readable || !MainBounds(i).Contains(pointer)) continue;
-            if (i == focus) return i;
-            if (preview.Active != null && preview.Active.Covers(MainBounds(i))) continue;
-            float distance = (pointer-MainPosition(i)).sqrMagnitude;
-            if (distance >= best) continue;
-            best = distance;
-            nearest = i;
-        }
-        return nearest;
+        return -1;
     }
 
     private Vector2 PhrasePosition(int index, float now)
     {
         if (index<CampThoughts.Main.Length) return MainPosition(index);
         int side=index-CampThoughts.Main.Length;
-        return side<CampThoughts.Ambient.Length ? AmbientPosition(side,now) : new Vector2(.343f,.763f);
+        return side<CampThoughts.Ambient.Length ? AmbientPosition(side,now) : PersonalCenter;
     }
 
     private void PlanFireworks(int cluster, float now)
@@ -747,8 +774,8 @@ internal sealed partial class CampChapter : MonoBehaviour
             int slot = FieldSlot(i);
             string text = main ? CampThoughts.Main[i].Words :
                 personal ? personalThought : CampThoughts.Ambient[i-mainCount];
-            Vector2 anchor = main ? CampThoughts.MainPositions[i] :
-                personal ? new Vector2(.343f,.763f) : CampThoughts.AmbientPositions[i-mainCount];
+            Vector2 anchor = main ? ChoiceCenters[i] :
+                personal ? PersonalCenter : CampThoughts.AmbientPositions[i-mainCount];
             fieldHome[i] = FieldPoint(anchor);
             float em = main ? mainEm[i]/paperScale : .285f;
             float width = main ? (mainWidth-8)/paperScale : (personal ? 552f : 460f)/paperScale;
@@ -760,7 +787,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             {
                 if (j==i) continue;
                 float score = (main ? campAssociations.Affinity(i,j) : 0)
-                    - .25f*(anchor-CampThoughts.MainPositions[j]).sqrMagnitude;
+                    - .25f*(anchor-ChoiceCenters[j]).sqrMagnitude;
                 if (score>best) { best=score; peers[slot]=j; }
             }
         }
@@ -1050,7 +1077,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         for(int i=0;i<CampThoughts.Ambient.Length;i++)
             occupied[slot++]=ThoughtFringe.Centered(AmbientPosition(i,now),
                 backgroundSizes[i]);
-        occupied[slot]=ThoughtFringe.Centered(new Vector2(.343f,.763f),
+        occupied[slot]=ThoughtFringe.Centered(PersonalCenter,
             backgroundSizes[CampThoughts.Ambient.Length]);
         passingThoughts.Arrange(true,interruption,dots,occupied);
         CompanionInterruption?.Invoke(interruption);   // 12/15 소리용
@@ -1121,7 +1148,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             float arrival = MarketEntrance ? 1 : Ease((now-selectionStarted-i*.42f)/1.20f);
             Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival,phrase:CampThoughts.Main.Length+i,blur:blur);
         }
-        Vector2 personal = new(.343f,.763f);
+        Vector2 personal = PersonalCenter;
         float visibility = AmbientVisibility(personal, .33f,blur)*(MarketEntrance ? 1 : Ease((now-selectionStarted)/1.2f))*brightness;
         Write(personalThought,personal,32,560,.92f * visibility,
             .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility,phrase:PhraseCount-1,blur:blur);
@@ -1142,7 +1169,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     }
 
     private Vector2 AmbientPosition(int i, float now) => CampThoughts.AmbientPositions[i] +
-        Vector2.Scale(ThoughtFringe.AirDrift(i+7,now-began),new Vector2(.042f,.019f));
+        Vector2.Scale(ThoughtFringe.AirDrift(i+7,now-began),AmbientTravel);
 
     private float ChoiceArrival(int i) => Ease((PlaybackTime-selectionStarted-
         .63f*((i*3)%7))/(1.27f+.19f*(i%4)));
@@ -1150,7 +1177,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private void DrawChoices(float brightness = 1)
     {
         float blur=BackdropBlur(PlaybackTime);
-        for (int i = 0; i < CampThoughts.MainPositions.Length; i++)
+        for (int i = 0; i < ChoiceCenters.Length; i++)
         {
             float visible = MarketEntrance ? 1 : ChoiceArrival(i);
             float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
@@ -1251,6 +1278,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void OnDisable()
     {
+        preview.Clear();
         passingThoughts.Dispose();
         ArrivingMemories?.Dispose(); ArrivingMemories=null;
         arrivalLandscape?.Dispose();

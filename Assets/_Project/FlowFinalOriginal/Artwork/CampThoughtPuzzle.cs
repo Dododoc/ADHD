@@ -237,7 +237,7 @@ internal sealed class CampThoughtPuzzle : IDisposable
         float speed=(Distance(age+.025f)-travel)/.025f;
         float clear=Ramp(0,1.45f,age);
         float finish=Ramp(23.2f,28.9f,age);
-        var want=CampThoughts.MainPositions[campWord];
+        var want=CampChapter.ChoiceCenters[campWord];
         float alignment=Mathf.Lerp(.54f,1f,Ramp(22.2f,27.8f,age));
         Vector3 goal=camera.ViewportToWorldPoint(new Vector3(Mathf.Lerp(.5f,want.x,alignment),
             Mathf.Lerp(.54f,1-want.y,alignment),13.5f));

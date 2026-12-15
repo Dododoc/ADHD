@@ -14,13 +14,14 @@ public sealed class ExhibitionParticleWords : IDisposable
     readonly float aspect;
     RenderTexture surface;
 
-    public ExhibitionParticleWords()
+    public ExhibitionParticleWords(string phrase = "FollowInstruction")
     {
-        var positions = Resources.Load<TextAsset>("ParticlePrelude/FollowInstruction");
+        var positions = Resources.Load<TextAsset>("ParticlePrelude/" + phrase);
         var shader = Resources.Load<Shader>("ParticlePrelude/ParticleWords");
         if (!positions || !shader || !shader.isSupported)
             throw new InvalidOperationException("입자 안내 문장 에셋 또는 셰이더를 불러올 수 없습니다.");
         glyphs = BuildMesh(positions.bytes, out aspect);
+        glyphs.name = phrase;
         material = new Material(shader) { name = "Particle lettering", hideFlags = HideFlags.HideAndDontSave };
         render = new CommandBuffer { name = "Particle prelude lettering" };
     }
@@ -62,7 +63,7 @@ public sealed class ExhibitionParticleWords : IDisposable
             indices[face + 2] = indices[face + 4] = first + 2;
             indices[face + 5] = first + 3;
         }
-        var mesh = new Mesh { name = "입자들을 따라서 시선을 움직이세요.", hideFlags = HideFlags.HideAndDontSave };
+        var mesh = new Mesh { hideFlags = HideFlags.HideAndDontSave };
         if (vertices.Length > 65535) mesh.indexFormat = IndexFormat.UInt32;
         mesh.vertices = vertices;
         mesh.uv = corners;
@@ -80,9 +81,24 @@ public sealed class ExhibitionParticleWords : IDisposable
         // On the exhibition canvas the lettering is about 37 pixels tall.
         // Keep it readable on smaller standalone previews as well.
         float wordWidth = Mathf.Min(w * .88f, Mathf.Max(320f, Mathf.Min(w * .35f, h * .65f)));
-        var center = new Vector2(w * .5f, h * .12f);
+        float opacity = Mathf.SmoothStep(0f, 1f, Mathf.Min(ageSeconds / FadeIn, (Duration - ageSeconds) / FadeOut));
+        DrawLine(ageSeconds, opacity, .12f, wordWidth, false);
+    }
+
+    public void DrawCaption(float ageSeconds, float opacity, float y, float height)
+    {
+        if (Event.current.type != EventType.Repaint || opacity <= 0f) return;
+        float px = Mathf.Max(17f, Mathf.Min(Screen.width, Screen.height) * height);
+        DrawLine(ageSeconds, Mathf.Clamp01(opacity), y, Mathf.Min(Screen.width * .88f, px / aspect), true);
+    }
+
+    void DrawLine(float ageSeconds, float opacity, float y, float wordWidth, bool caption)
+    {
+        int w = Screen.width, h = Screen.height;
+        if (w < 1 || h < 1 || wordWidth <= 0) return;
+        var center = new Vector2(w * .5f, h * y);
         var half = new Vector2(wordWidth * .5f, wordWidth * aspect * .5f);
-        var margin = Vector2.one * (wordWidth * .006f + 3f);
+        var margin = Vector2.one * (wordWidth * (caption ? .03f : .006f) + 3f);
         var lo = center - half - margin;
         var hi = center + half + margin;
         var rect = Rect.MinMaxRect(Mathf.Max(0, Mathf.Floor(lo.x)), Mathf.Max(0, Mathf.Floor(lo.y)),
@@ -94,8 +110,7 @@ public sealed class ExhibitionParticleWords : IDisposable
         var projection = Matrix4x4.Ortho(rect.xMin, rect.xMax, rect.yMax, rect.yMin, -1f, 1f);
         material.SetMatrix("_PixelToClip", GL.GetGPUProjectionMatrix(projection, true));
         material.SetVector("_Layout", new Vector4(center.x, center.y, wordWidth, 0f));
-        float opacity = Mathf.SmoothStep(0f, 1f, Mathf.Min(ageSeconds / FadeIn, (Duration - ageSeconds) / FadeOut));
-        material.SetVector("_Motion", new Vector4(ageSeconds, opacity, 0f, 0f));
+        material.SetVector("_Motion", new Vector4(ageSeconds, opacity, caption ? 1f : 0f, 0f));
         render.Clear();
         render.SetRenderTarget(surface);
         render.ClearRenderTarget(false, true, new Color(1f, 1f, 1f, 0f));

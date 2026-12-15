@@ -180,10 +180,15 @@ internal sealed class SurveyHabitatView : IDisposable
             cmd.DrawProcedural(Matrix4x4.identity,material,3,MeshTopology.Triangles,3,2*24*2048,properties);
         }
     }
+    internal void ReleaseCurrent()
+    {
+        current?.Dispose();
+        current=null;
+    }
     public void Dispose()
     {
         grains?.Release();
-        current?.Dispose();
+        ReleaseCurrent();
         if (meshGrains!=null) foreach(var mesh in meshGrains) UnityEngine.Object.Destroy(mesh);
         UnityEngine.Object.Destroy(material);
         UnityEngine.Object.Destroy(traveller.gameObject);

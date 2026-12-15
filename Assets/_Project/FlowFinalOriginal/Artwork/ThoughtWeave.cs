@@ -64,7 +64,7 @@ internal sealed class ThoughtWeave : System.IDisposable
     readonly Vector2 white;
     internal RenderTexture Surface { get; }
     internal RenderTexture Room { get; private set; }
-    internal RenderTexture Scenery { get; set; }
+    internal BranchLandscape Scenery { get; set; }
     Material atmosphere;
     MindSpaceProfile landscape;
     float roomTime;
@@ -138,7 +138,7 @@ internal sealed class ThoughtWeave : System.IDisposable
             connected=false;
             next=0;
         }
-        if (time<nextDraw && showingTails==reading && landscape.Valid==profile.Valid &&
+        if (time<nextDraw && nextDraw-time<.05f && showingTails==reading && landscape.Valid==profile.Valid &&
             landscape.Family==profile.Family && landscape.Variant==profile.Variant) return;
         showingTails=reading;
         landscape=profile;
@@ -278,9 +278,11 @@ internal sealed class ThoughtWeave : System.IDisposable
                 filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave};
             Room.Create();
         }
+        bool captured=Scenery!=null && Scenery.Advance(roomTime);
         RenderTexture.active=Room;
-        bool captured=Scenery && Scenery.IsCreated();
-        atmosphere.SetTexture("_Scenery",captured ? (Texture)Scenery : Texture2D.blackTexture);
+        atmosphere.SetTexture("_Scenery",captured ? (Texture)Scenery.Frame : Texture2D.blackTexture);
+        atmosphere.SetTexture("_NextScenery",captured && Scenery.Blend>0 ? (Texture)Scenery.Next : Texture2D.blackTexture);
+        atmosphere.SetFloat("_SceneryBlend",captured ? Scenery.Blend : 0);
         atmosphere.SetFloat("_Retained",captured ? 1 : 0);
         atmosphere.SetVector("_Realm",new Vector4(landscape.Family,landscape.Variant,
             roomTime*Mathf.Lerp(.31f,.69f,landscape.Pace),landscape.Spread));

@@ -9,6 +9,7 @@ namespace ADHD.Ops
 {
     /// 전시 모드에서 키보드 입력을 걸러 운영 키만 남긴다 (팀원 코드를 고치지 않으려고 입력 이벤트 단계에서 지움).
     /// 남는 키: 1 2 3 (숫자 · 숫자패드), G, M, O, F2(보정 화면에서만), Ctrl · Shift · Alt · Q.
+    /// -branchkeys 실행 시에만 FlowFinal의 분기 선택 키를 추가로 통과시킨다.
     /// R은 모두에게서 지우고, 1초 계속 누르면 다음 관객 한 번 (키 반복이 들어와도 떼기 전엔 다시 안 됨).
     /// Ctrl+Shift+Q 2초: 프로그램 끄기.
     public sealed class ExhibitInputGuard : MonoBehaviour
@@ -68,7 +69,7 @@ namespace ADHD.Ops
             Key.G or Key.M or Key.O or Key.Q => true,
             Key.LeftCtrl or Key.RightCtrl or Key.LeftShift or Key.RightShift or Key.LeftAlt or Key.RightAlt => true,
             Key.F2 => SceneManager.GetActiveScene().name != "FlowFinal",   // 보정 화면 운영 판만 (FlowFinal에선 화면 색 조절)
-            _ => false,
+            _ => FlowFinalOriginal.BranchAssist.AllowInPlayer(key),
         };
 
         void OnEvent(InputEventPtr ev, InputDevice device)

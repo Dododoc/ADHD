@@ -1,7 +1,7 @@
 """Stateless invitation gesture for the FlowFinal preview. No camera or file output.
 
 Input is an upright JPEG prefixed by its uint32 little-endian size (0 ends).
-Only READY, NEAR, CLEAR and NONE go to stdout. Unity owns timing and release.
+Only READY, CHIN, CLEAR and NONE go to stdout. Unity owns timing and release.
 Model provenance and licenses:
 https://github.com/opencv/opencv_zoo/tree/main/models/palm_detection_mediapipe
 https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
@@ -33,7 +33,7 @@ def anchor_centres():
 
 
 def choose_face(rows, width, height):
-    if rows is None:
+    if rows is None or len(rows) == 0:
         return None
     # A smaller passer-by should not steal the gesture. When two nearby faces
     # are comparable in size, wait instead of assigning either person's hand.
@@ -55,28 +55,40 @@ def choose_face(rows, width, height):
     return face
 
 
-def by_head(hand, face, faces):
+def start_signal(hands, face, faces):
+    # The detector reports a wrist and palm joints, not fingertips. Look for
+    # knuckles supporting the chin beneath the mouth, in face-relative units.
+    if face is None:
+        return "NONE"
     x, y, w, h = face[:4]
+    mouth_x = (face[10] + face[12]) * .5
+    beneath = []
+    for hand in hands:
+        px, py, pw, ph = hand[:4]
+        if (abs(px - mouth_x) < .60*w and .78*h < py-y < 1.43*h
+                and .22*w < min(pw, ph) and max(pw, ph) < .99*w):
+            beneath.append(hand)
+    if not beneath:
+        return "CLEAR"
+    if len(beneath) != 1:
+        return "NONE"
+    hand = beneath[0]
     px, py, pw, ph = hand[:4]
-    if not (.23 * w < min(pw, ph) and max(pw, ph) < .97 * w):
-        return False
-    dx, dy = abs(px - (x + .5 * w)) / w, (py - y) / h
-    side = .40 <= dx <= 1.08 and -.45 <= dy <= .60
-    crown = dx <= .60 and -.66 <= dy <= .06
-    if not (side or crown):
-        return False
-    # Wrist and middle MCP are palm landmarks 0 and 2. A dangling hand is
-    # not the invitation. Allow a sideways hand resting on the crown.
-    wrist, middle = hand[4:6], hand[8:10]
-    if wrist[1] < middle[1] - .31 * ph:
-        return False
+    wrist = hand[4:6]
+    knuckles = hand[6:14].reshape(4, 2).mean(axis=0)
+    if not (abs(px-mouth_x) <= .39*w and .93*h <= py-y <= 1.34*h
+            and .72*h <= py-y-.5*ph <= 1.08*h
+            and abs(knuckles[0]-mouth_x) <= .34*w
+            and .73*h <= knuckles[1]-y <= 1.09*h
+            and wrist[1]-knuckles[1] >= .34*ph):
+        return "CLEAR"
     for other in faces:
         if np.array_equal(other, face):
             continue
         ox, oy, ow, oh = other[:4]
-        if abs(px - ox - ow / 2) < 1.25 * ow and oy - .72 * oh < py < oy + 1.4 * oh:
-            return False
-    return True
+        if abs(px-ox-.5*ow) < 1.15*ow and oy-.35*oh < py < oy+1.5*oh:
+            return "NONE"
+    return "CHIN"
 
 
 class Invitation:
@@ -90,12 +102,11 @@ class Invitation:
         self.logit = math.log(PALM_MIN / (1 - PALM_MIN))
 
     def palms(self, image, face):
-        # Sample a square centred at eye level, including the space above the
-        # forehead. This keeps the palm scale usable for distant visitors.
+        # Keep the entire wrist visible when a visitor rests a fist under the chin.
         x, y, w, h = face[:4]
-        span = max(3.65 * w, 2.70 * h)
+        span = max(2.8 * w, 2.1 * h)
         scale = SIDE / span
-        origin = np.array([x + .5 * w, y + .25 * h], np.float32) - span / 2
+        origin = np.array([x + .5 * w, y + .97 * h], np.float32) - span / 2
         transform = np.array([[scale, 0, -origin[0] * scale],
                               [0, scale, -origin[1] * scale]], np.float32)
         crop = cv.warpAffine(image, transform, (SIDE, SIDE))
@@ -134,10 +145,7 @@ class Invitation:
         if face is None:
             return "NONE"
         faces[:, :14] /= scale
-        for hand in self.palms(image, face):
-            if by_head(hand, face, faces):
-                return "NEAR"
-        return "CLEAR"
+        return start_signal(self.palms(image, face), face, faces)
 
 
 def run():
