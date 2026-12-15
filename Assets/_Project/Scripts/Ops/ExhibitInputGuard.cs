@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -15,7 +16,9 @@ namespace ADHD.Ops
         public const float NextVisitorHold = 1f, QuitHold = 2f;
 
         static ExhibitInputGuard instance;
-        bool rDown, rFired, quitFired;
+        bool rDown, rFired, quitFired, wasLeft;
+        int rDevice = -1;
+        float pressGrace;
         float rHeld, quitHeld;
 
         /// 0~1, 운영 화면 진행 막대용
@@ -29,10 +32,35 @@ namespace ADHD.Ops
             var go = new GameObject("Exhibit Input Guard");
             DontDestroyOnLoad(go);
             instance = go.AddComponent<ExhibitInputGuard>();
+            if (ExhibitOps.ExhibitMode && !Application.isEditor)
+            {
+                // 운영 화면(2번 창)을 클릭해 포커스가 옮겨져도 키보드 · 마우스가 꺼지지 않게 (기본값은 포커스를 잃으면 장치를 끔)
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                mainWindow = GetActiveWindow();
+            }
+            Application.focusChanged += f => Debug.Log($"[Ops] 창 포커스 {(f ? "들어옴" : "나감")}");
         }
 
-        void OnEnable() => InputSystem.onEvent += OnEvent;
-        void OnDisable() => InputSystem.onEvent -= OnEvent;
+        void OnEnable() { InputSystem.onEvent += OnEvent; InputSystem.onDeviceChange += OnDeviceChange; }
+        void OnDisable() { InputSystem.onEvent -= OnEvent; InputSystem.onDeviceChange -= OnDeviceChange; }
+
+        /// 장치 리셋(포커스 · 끊김)은 onEvent를 거치지 않으므로 여기서 R 누름을 푼다
+        void OnDeviceChange(InputDevice device, InputDeviceChange change)
+        {
+            if (device is not Keyboard) return;
+            if (change is InputDeviceChange.SoftReset or InputDeviceChange.HardReset or InputDeviceChange.Disabled or InputDeviceChange.Removed)
+                if (device.deviceId == rDevice || rDevice < 0) rDown = false;
+        }
+
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        [DllImport("user32.dll")] static extern System.IntPtr GetActiveWindow();
+        [DllImport("user32.dll")] static extern bool SetForegroundWindow(System.IntPtr hWnd);
+#else
+        static System.IntPtr GetActiveWindow() => System.IntPtr.Zero;
+        static bool SetForegroundWindow(System.IntPtr hWnd) => false;
+#endif
+        static System.IntPtr mainWindow;
+        float refocusUntil;
 
         static bool Allowed(Key key) => key switch
         {
@@ -48,7 +76,7 @@ namespace ADHD.Ops
             if (device is Mouse mouse) { if (ExhibitOps.ExhibitMode && (ev.IsA<StateEvent>() || ev.IsA<DeltaStateEvent>())) OnMouse(ev, mouse); return; }
             if (ExhibitOps.DebugKeys || device is not Keyboard kb) return;
             if (!ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>()) return;
-            if (kb.rKey.ReadValueFromEvent(ev, out float r)) rDown = r > .5f;
+            if (kb.rKey.ReadValueFromEvent(ev, out float r) && (r > .5f || kb.deviceId == rDevice)) { rDown = r > .5f; rDevice = kb.deviceId; }
             foreach (KeyControl key in kb.allKeys)
             {
                 if (key == null || Allowed(key.keyCode)) continue;
@@ -72,7 +100,12 @@ namespace ADHD.Ops
             }
             bool left = mouse.leftButton.ReadValueFromEvent(ev, out float l) && l > .5f;
             OperatorScreen.SetRaw(disp, pos, left);
-            if (disp == op.OperatorDisplay && op.MapToVisitor(pos, out var visitor))
+            float now = Time.realtimeSinceStartup;
+            if (disp == op.OperatorDisplay && !left && wasLeft) refocusUntil = now + 1f;
+            wasLeft = left;
+            if (left) pressGrace = now + .3f;
+            // 누르고 있는 동안(+0.3초)만 관객 화면으로 넘김: 커서를 올려만 둬도 골라지거나 시선이 마우스로 바뀌지 않게
+            if ((left || now < pressGrace) && disp == op.OperatorDisplay && op.MapToVisitor(pos, out var visitor))
             {
                 mouse.position.WriteValueIntoEvent(visitor, ev);
                 mouse.displayIndex.WriteValueIntoEvent(0, ev);
@@ -88,7 +121,9 @@ namespace ADHD.Ops
         void Update()
         {
             if (ExhibitOps.DebugKeys) { rHeld = quitHeld = 0f; return; }
-            if (!Application.isFocused && !Application.isEditor) rDown = false;   // 빌드: 창 밖으로 나가면 누름 풀기 (에디터는 CLI 시험 때 포커스가 없어서 제외)
+            // 운영 화면 클릭 뒤 주 창이 포커스를 잃었으면 되돌림 (팀원 코드가 포커스 없을 때 마우스를 버림)
+            if (!Application.isFocused && mainWindow != System.IntPtr.Zero && Time.realtimeSinceStartup < refocusUntil)
+            { refocusUntil = 0; SetForegroundWindow(mainWindow); Debug.Log("[Ops] 주 창으로 포커스 되돌림"); }
             float dt = Time.unscaledDeltaTime;
 
             if (rDown)

@@ -31,9 +31,11 @@ namespace ADHD.Ops
         RawImage preview;
         RenderTexture shot;
         Text title, status, warn, footer;
-        readonly (string label, Action act, bool hold)[] buttonDefs = new (string, Action, bool)[6];
-        RectTransform[] buttons = new RectTransform[6];
-        Image[] buttonFill = new Image[6];
+        const int ButtonCount = 8;
+        /// hold: 0이면 누르자마자, 아니면 그 초만큼 누르고 있어야 함
+        readonly (string label, Action act, float hold)[] buttonDefs = new (string, Action, float)[ButtonCount];
+        RectTransform[] buttons = new RectTransform[ButtonCount];
+        Image[] buttonFill = new Image[ButtonCount];
         Font font;
 
         // 운영 화면 쪽 실제 커서 (ExhibitInputGuard가 채움)
@@ -108,7 +110,7 @@ namespace ADHD.Ops
             Fill((RectTransform)preview.transform);
             preview.raycastTarget = false;
             var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
-            hint.text = "↑ 여기를 클릭하면 관객 화면에서 고르기 (마우스 모드)";
+            hint.text = "↑ 마우스 모드: 생각을 클릭(또는 누르고 있기)하면 관객 화면에서 골라져요. 올려만 두면 아무 일 없음";
             hint.color = new Color(.6f, .6f, .65f);
 
             // 오른쪽: 상태 · 경고 · 버튼
@@ -118,17 +120,20 @@ namespace ADHD.Ops
             warn = Label(root, new Rect(x, RefH - 560, w, 150), 26, TextAnchor.UpperLeft);
             warn.color = new Color(1f, .45f, .35f);
 
-            buttonDefs[0] = ("다음 관객 (1초 누르기)", ExhibitOps.RequestNextVisitor, true);
-            buttonDefs[1] = ("마우스로 (2)", () => TapKey(Key.Digit2), false);
-            buttonDefs[2] = ("시선 다시 (1)", () => TapKey(Key.Digit1), false);
-            buttonDefs[3] = ("자세 맞추기 (3)", () => TapKey(Key.Digit3), false);
-            buttonDefs[4] = ("소리 −", () => Volume(-.1f), false);
-            buttonDefs[5] = ("소리 +", () => Volume(+.1f), false);
-            float bw = (w - 20) / 2, bh = 84, by = RefH - 680;
-            for (int i = 0; i < 6; i++)
+            buttonDefs[0] = ("다음 관객 (1초 누르기)", ExhibitOps.RequestNextVisitor, ExhibitInputGuard.NextVisitorHold);
+            buttonDefs[1] = ("마우스로 (2)", () => TapKey(Key.Digit2), 0f);
+            buttonDefs[2] = ("시선 다시 (1)", () => TapKey(Key.Digit1), 0f);
+            buttonDefs[3] = ("자세 맞추기 (3)", () => TapKey(Key.Digit3), 0f);
+            buttonDefs[4] = ("소리 −", () => Volume(-.1f), 0f);
+            buttonDefs[5] = ("소리 +", () => Volume(+.1f), 0f);
+            buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
+            buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
+            float bw = (w - 20) / 2, bh = 76, by = RefH - 640;
+            for (int i = 0; i < ButtonCount; i++)
             {
                 var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 18), bw, bh);
-                var bg = Box(root, r, i == 0 ? new Color(.35f, .12f, .12f) : new Color(.18f, .19f, .22f));
+                bool danger = buttonDefs[i].hold > 0f;
+                var bg = Box(root, r, danger ? new Color(.35f, .12f, .12f) : new Color(.18f, .19f, .22f));
                 buttons[i] = bg.rectTransform;
                 buttonFill[i] = Box(bg.rectTransform, new Rect(0, 0, 0, bh), new Color(.9f, .3f, .25f, .8f));
                 var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
@@ -136,7 +141,6 @@ namespace ADHD.Ops
             }
             footer = Label(root, new Rect(x, 20, w, 120), 20, TextAnchor.LowerLeft);
             footer.color = new Color(.6f, .6f, .65f);
-            AudioListener.volume = PlayerPrefs.GetFloat("ops.volume", 1f);
         }
 
         const float ExhibitionWallAspect = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.WallHeight;
@@ -188,7 +192,8 @@ namespace ADHD.Ops
         }
 
         /// ExhibitInputGuard → 운영 화면 커서 (어느 디스플레이인지 정한 뒤)
-        public static void SetRaw(int disp, Vector2 pos, bool left) { RawDisplay = disp; RawPos = pos; rawLeft = left; }
+        public static void SetRaw(int disp, Vector2 pos, bool left) { RawDisplay = disp; RawPos = pos; rawLeft = left; if (left) pressLatch = true; }
+        static bool pressLatch;   // 한 프레임 안에 눌렀다 뗀 짧은 클릭도 잡기
         public int OperatorDisplay => display;
 
         // ---------- 동작 ----------
@@ -227,19 +232,25 @@ namespace ADHD.Ops
                 var p = ToRef(RawPos);
                 for (int i = 0; i < buttons.Length; i++) if (RefRect(buttons[i]).Contains(p)) over = i;
             }
-            bool down = onOp && rawLeft;
-            if (down && !prevLeft && over >= 0) { heldButton = over; heldTime = 0; if (!buttonDefs[over].hold) buttonDefs[over].act(); }
-            if (down && heldButton >= 0 && buttonDefs[heldButton].hold)
+            bool down = onOp && (rawLeft || pressLatch);
+            pressLatch = false;
+            if (down && !prevLeft && over >= 0) { heldButton = over; heldTime = 0; if (buttonDefs[over].hold <= 0f) buttonDefs[over].act(); }
+            if (down && heldButton >= 0 && buttonDefs[heldButton].hold > 0f)
             {
+                float need = buttonDefs[heldButton].hold;
                 heldTime += dt;
-                if (heldTime >= ExhibitInputGuard.NextVisitorHold && heldTime - dt < ExhibitInputGuard.NextVisitorHold) buttonDefs[heldButton].act();
+                if (heldTime >= need && heldTime - dt < need) buttonDefs[heldButton].act();
             }
             if (!down) heldButton = -1;
             prevLeft = down;
-            float rProg = Mathf.Max(ExhibitInputGuard.RHoldProgress, heldButton == 0 ? Mathf.Clamp01(heldTime / ExhibitInputGuard.NextVisitorHold) : 0f);
-            buttonFill[0].rectTransform.sizeDelta = new Vector2(buttons[0].sizeDelta.x * rProg, buttons[0].sizeDelta.y);
-            for (int i = 1; i < buttons.Length; i++)
-                buttons[i].GetComponent<Image>().color = i == over ? new Color(.28f, .3f, .36f) : new Color(.18f, .19f, .22f);
+            for (int i = 0; i < ButtonCount; i++)
+            {
+                float need = buttonDefs[i].hold;
+                float prog = need <= 0f ? 0f : heldButton == i ? Mathf.Clamp01(heldTime / need) : 0f;
+                if (i == 0) prog = Mathf.Max(prog, ExhibitInputGuard.RHoldProgress);
+                buttonFill[i].rectTransform.sizeDelta = new Vector2(buttons[i].sizeDelta.x * prog, buttons[i].sizeDelta.y);
+                if (need <= 0f) buttons[i].GetComponent<Image>().color = i == over ? new Color(.28f, .3f, .36f) : new Color(.18f, .19f, .22f);
+            }
 
             UpdateStatus();
         }
@@ -302,7 +313,7 @@ namespace ADHD.Ops
             bool choosing = phase != null && phase.EndsWith("/choose");
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
 
-            title.text = scene == "FlowFinal" ? Friendly(phase) : "시선 맞추기 · 다음 관객 대기";
+            title.text = scene == "FlowFinal" ? Friendly(phase) : CalibrationState();
             var sb = new System.Text.StringBuilder();
             if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
             sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
@@ -317,14 +328,43 @@ namespace ADHD.Ops
             if (scene == "FlowFinal" && eyes && Time.unscaledTime - lastGaze > NoGazeWarn) w.AppendLine($"⚠ {Time.unscaledTime - lastGaze:F0}초째 얼굴 없음 — 관객 확인 / 2 마우스");
             if (chooseSince >= 0 && Time.unscaledTime - chooseSince > ChooseWarn) w.AppendLine($"⚠ 고르는 단계 {Time.unscaledTime - chooseSince:F0}초 — 관객이 떠났으면 다음 관객");
             if (tracker && !tracker.HasCameraFrame && scene != "FlowFinal") w.AppendLine("⚠ 웹캠 영상 없음 — 연결 확인 · F2 카메라 바꾸기");
-            if (!string.IsNullOrEmpty(ExhibitOps.UniGazeNote) && !ExhibitOps.UniGazeNote.StartsWith("시선 폴더") && !ExhibitOps.UniGazeNote.StartsWith("환경")) w.AppendLine("⚠ " + ExhibitOps.UniGazeNote);
+            if (tracker && tracker.Phase == UniGazeTracker.Stage.Error) w.AppendLine("⚠ 시선 추적 오류: " + tracker.Status);
+            else if (tracker && !tracker.ModelReady && Time.unscaledTime > 90f) w.AppendLine("⚠ 시선 모델 준비 안 됨: " + tracker.Status + "  " + ExhibitOps.UniGazeNote);
             if (fps < LowFps) w.AppendLine($"⚠ 화면이 느림 {fps:F0} fps");
-            var d0 = Display.displays[0];
-            if (!Application.isEditor && (d0.systemWidth != 3840 || d0.systemHeight != 2160)) w.AppendLine($"⚠ 주 디스플레이 {d0.systemWidth}×{d0.systemHeight} — 프로젝터를 주 디스플레이 · 3840×2160으로");
+            var mw = Screen.mainWindowDisplayInfo;
+            if (!Application.isEditor && (mw.width != 3840 || mw.height != 2160)) w.AppendLine($"⚠ 작품 창이 {mw.name} {mw.width}×{mw.height}에 떠 있음 — 프로젝터를 주 디스플레이 · 3840×2160으로 하고 다시 켜기");
             if (errors > 0) w.AppendLine($"에러 {errors}개: {lastError}");
             warn.text = w.ToString();
 
             footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
+        }
+
+        // 보정 화면: 대기(손동작 기다림) / 시선 맞추는 중
+        MonoBehaviour calibration;
+        static FieldInfo passageField, gestureField, unavailableField;
+        string CalibrationState()
+        {
+            try
+            {
+                if (!calibration || !calibration.isActiveAndEnabled)
+                {
+                    calibration = null;
+                    foreach (var c in FindObjectsByType<global::ExhibitionCalibration>(FindObjectsSortMode.None))
+                        if (c.isActiveAndEnabled) calibration = c;
+                }
+                if (!calibration) return "보정 화면";
+                var t = calibration.GetType();
+                const BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
+                passageField ??= t.GetField("passage", F); gestureField ??= t.GetField("gesture", F); unavailableField ??= t.GetField("gestureUnavailable", F);
+                string passage = passageField?.GetValue(calibration)?.ToString() ?? "";
+                if (passage != "Invitation") return passage == "Retry" ? "시선 맞추기 · 다시 하는 중" : "시선 맞추기 중 (빛 따라 보기)";
+                if (unavailableField != null && (bool)unavailableField.GetValue(calibration))
+                    return "대기 · 손동작 못 씀 → 미리보기에서 가운데 빛 누르기";
+                var g = gestureField?.GetValue(calibration) as global::HeadStart;
+                if (g == null || !g.Ready) return "대기 · 손동작 준비 중";
+                return g.Progress > 0f ? $"대기 · 손동작 시작 중 {g.Progress * 100f:F0}%" : "대기 · 관객이 한 손을 머리 옆에 대면 시작";
+            }
+            catch { return "보정 화면 · 다음 관객 대기"; }
         }
 
         static FieldInfo visitField, eyesField;
