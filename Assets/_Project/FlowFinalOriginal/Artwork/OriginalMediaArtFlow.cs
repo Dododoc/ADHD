@@ -10,8 +10,8 @@ using Newtonsoft.Json.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// The original artwork sends semantic signals. Only the lower screen is driven
-// from the host flow.json. No host option text is ever written into the artwork.
+// The artwork owns appearance and dwell. Its confirmed thought IDs and the
+// corresponding film, cart, and ending use the same flow.json.
 public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 {
     [SerializeField] LowerScreen lower;
@@ -27,6 +27,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     JObject data;
     bool opening, martReady, campReady;
     int martWord=-1, martBranch=-1, campMain=-1, campTail=-1, campVersion;
+    string martTailId;
     float nextDemoSubmit;
     bool autoPilot, playingCuts;
     int cutSequence;
@@ -54,7 +55,14 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     bool calibrationPaused;
     static readonly int[] MartInitial = {0,1,6,2,3,4,5,7};
-    static readonly string[] MartTail = {"m_plenty","m_list","m_pricey","m_bag","m_yum","m_team","m_where","m_mallow"};
+    // Film/lettering order differs from the eight formation slots. The
+    // ninth thought (beer, word 13) shares a sculpture slot with Lego.
+    internal static int MarketInitialIndex(int word) =>
+        word == 13 ? 8 : (uint)word < MartInitial.Length ? MartInitial[word] : -1;
+
+    internal static bool AllowedMarketTail(int word,string id) =>
+        !string.IsNullOrEmpty(id) && !(word == 13 && id == "m_kids"); // 12/15 retired beer-to-toys link
+    internal static int CampIndex(string id) => Array.IndexOf(CampTail,id);
     // Source indices are kept verbatim; source's speaker and Minsu are 16,17.
     static readonly string[] CampTail = {"c_warm","c_wood","c_family","c_grad","c_future","c_laugh","c_child","c_asmr","c_webtoon","c_tomorrow","c_star","c_space","c_pop","c_insta","c_table","c_angry","c_speaker","c_minsu"};
 
@@ -74,6 +82,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     void Bind()
     {
         art=rig.GetComponentInChildren<UpperProjectionParticles>(true);
+        art.BindThoughts(data);
         art.CompanionMode=true;
         art.WordGatheringEnabled=gatherWordsAfterLandscape;
         if (gatherWordsAfterLandscape) art.FilmScreen=lower;
@@ -82,11 +91,21 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         art.CompanionMartHover += PreloadMarketApproach;
         art.CompanionMartSelected+=(word,branch)=>
         {
-            martWord=word;martBranch=branch;
+            var id = art.SelectedMarketTail;
+            if (MarketInitialIndex(word) < 0 || !AllowedMarketTail(word,id) ||
+                !Items(MarketInitialFor(word,branch)["tails"]).Contains(id) ||
+                data["mart"]["tails"][id] is not JObject)
+            {
+                Debug.LogError($"Invalid market choice {word}/{id}; no film started.");
+                return;
+            }
+            // Keep the exact choice through rewind and the diary, even when
+            // the upper artwork releases its preview or starts the next scene.
+            martWord=word;martBranch=branch;martTailId=id;
             PreloadMarketApproach(word,branch);
             Say("원본 마트 선택: "+art.CompanionMainText(word).Replace('\n',' '));
         };
-        art.CompanionMartResult+=branch=>martReady=true;
+        art.CompanionMartResult+=branch=>{ if (martTailId != null && martBranch == branch) martReady=true; };
         art.CompanionInterruption+=i=>PlayInterruptSfx(i);
         art.CompanionCampStarted+=value=>
         {
@@ -102,13 +121,13 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             };
             camp.CompanionCommitted+=(main,tail)=>
             {
-                if(camp != value) return;
+                if(camp != value || !ValidCampChoice(main,tail)) return;
                 if(campMain!=main){campMain=main;campVersion++;}
                 campTail=tail;
             };
             camp.CompanionResult+=(main,tail)=>
             {
-                if(camp != value) return;
+                if(camp != value || !ValidCampChoice(main,tail)) return;
                 campMain=main;campTail=tail;campReady=true;
             };
         };
@@ -195,6 +214,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case UpperProjectionParticles.NavigationBeat.GatheringWords:
                     martWord = martBranch = -1;
+                    martTailId = null;
                     martReady = false;
                     opening = true;
                     resume = StoryPart.Opening;
@@ -219,6 +239,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 default:
                     martWord = martBranch = -1;
+                    martTailId = null;
                     martReady = false;
                     opening = beat == UpperProjectionParticles.NavigationBeat.MarketChoice ||
                         (!gatherWordsAfterLandscape && beat == UpperProjectionParticles.NavigationBeat.DissolvingLandscape);
@@ -241,10 +262,30 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
 
     JToken MarketInitialNode => MarketInitialFor(martWord, martBranch);
-    JToken MarketInitialFor(int word, int branch) => data["mart"]["initial"][word == 13 ? 8 : MartInitial[branch]];
-    JToken MarketTailNode => data["mart"]["tails"][martWord == 13 ? ((string)data["mart"]["initial"][8]["pick"] ?? "m_cute") : MartTail[martBranch]];   // 12/15: 캔맥주 → 맥주 쪽 (flow pick)
+    JToken MarketInitialFor(int word, int branch) => data["mart"]["initial"][MarketInitialIndex(word)];
+    JToken MarketTailNode => data["mart"]["tails"][martTailId];
     JToken MarketResultNode => data["mart"]["results"][(string)MarketTailNode["result"]];
     JToken CampTailNode => data["camp"]["tails"][CampTail[campTail]];
+
+    bool ValidCampChoice(int main, int tail)
+    {
+        if (data["camp"]["initial"] is JArray choices && (uint)main < choices.Count &&
+            (uint)tail < CampTail.Length && Items(choices[main]["tails"]).Contains(CampTail[tail]) &&
+            data["camp"]["tails"][CampTail[tail]] is JObject) return true;
+        Debug.LogError($"Invalid camp choice {main}/{tail}; no film started.");
+        return false;
+    }
+
+    List<string> ChoiceClips(JToken initial, string id, JToken tail)
+    {
+        // A per-pair route already starts where the approach ends, including
+        // any required return shot. Generic clips need those adjustments here.
+        if ((initial["routes"] as JObject)?[id] is JArray route) return Items(route);
+        var seen = Items(initial["approach"]);
+        seen.AddRange(Items(initial["skip"]));
+        return WithReturn(Items(tail["clips"]).Where(cut => !seen.Contains(cut)).ToList(),
+            (string)initial["return"]);
+    }
 
     IEnumerator Run(StoryPart start = StoryPart.Survey)
     {
@@ -291,11 +332,11 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case StoryPart.MarketResult:
                     Phase="mart/result";
-                    Say("마트 결과: "+MarketTailNode["result"]+" / 원본 연상: "+art.CompanionStory(martBranch));
-                    liveMarketCaption=art.MarketStoryMemory(martWord,martBranch);
+                    Say("마트 결과: "+MarketTailNode["result"]+" / "+martTailId+" / "+art.CompanionStory(martWord));
+                    liveMarketCaption=art.MarketStoryMemory(martWord);
                     lower.Land(liveMarketCaption.Text);
-                    yield return Play(WithReturn(Items(MarketTailNode["clips"]).Except(Items(MarketInitialNode["approach"]).Concat(Items(MarketInitialNode["skip"]))).ToList(),   // 12/15 skip: 초기 생각에서 이미 본 장면 (폰 메모)
-                        (string)MarketInitialNode["return"]).Concat(Sequence("to_checkout")).Concat(Items(MarketTailNode["cart"] ?? MarketResultNode["cart"]))   // 꼬리에 cart가 있으면 그것 (m_plenty 고기 두 팩)
+                    yield return Play(ChoiceClips(MarketInitialNode, martTailId, MarketTailNode)
+                        .Concat(Sequence("to_checkout")).Concat(Items(MarketTailNode["cart"] ?? MarketResultNode["cart"]))   // 꼬리에 cart가 있으면 그것 (m_plenty 고기 두 팩)
                         .Concat(Sequence("to_camp")).ToList());
                     break;
                 case StoryPart.MarketPuzzle:
@@ -309,9 +350,9 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                 case StoryPart.CampResult:
                     Phase="camp/result";
                     var initial = data["camp"]["initial"][campMain];
-                    Say("캠핑 결과: "+CampTailNode["result"]+" / 원본 꼬리 생각: "+CampThoughts.TailWords(campMain,campTail).Replace('\n',' '));
-                    yield return Play(WithReturn(Items(CampTailNode["clips"]).Except(Items(initial["approach"])).ToList(),
-                        (string)initial["return"]).Concat(Sequence("burnt")).ToList());
+                    Say("캠핑 결과: "+CampTailNode["result"]+" / "+CampTail[campTail]+" / "+CampThoughts.TailWords(campMain,campTail).Replace('\n',' '));
+                    yield return Play(ChoiceClips(initial, CampTail[campTail], CampTailNode)
+                        .Concat(Items(CampTailNode["burnt"] ?? data["sequences"]["burnt"])).ToList());
                     break;
                 case StoryPart.Ending:
                     yield return PlayEnding();
@@ -435,6 +476,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         opening=martReady=campReady=false;
         asideResultShown=false;currentEndingClips=null;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
+        martTailId=null;
         liveMarketCaption=default;
         Log.Clear();Bind();StartCoroutine(Run());
     }

@@ -2,6 +2,8 @@
 namespace FlowFinalOriginal
 {
 using System;
+using System.Linq;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 // Signals only: the original renderer owns every word, layout and animation.
@@ -25,7 +27,43 @@ public sealed partial class UpperProjectionParticles
     public Camera CompanionCamera => projectionCamera;
     public string CompanionMainText(int word) => word < 8 ? lettering.Main[word]
         : word == 13 ? lettering.Main[8] : lettering.Ambient[word-8];
-    public string CompanionStory(int branch) => lettering.Tails[branch][new[]{3,0,0,1,2,2,0,0}[branch]];
+    // The eight sculpture slots do not identify the nine market thoughts.
+    // Resolve the text and its ID together, in the order supplied by flow.json.
+    internal string SelectedMarketTail { get; private set; }
+    readonly string[][] marketTailIds = new string[14][];
+    readonly string[][] marketLabels = new string[14][];
+    int[][] campLinks;
+    internal void BindThoughts(JObject data)
+    {
+        var market=data["mart"];
+        for(int word=0; word<marketTailIds.Length; word++)
+        {
+            int initial=OriginalMediaArtFlow.MarketInitialIndex(word);
+            if(initial<0)continue;
+            var ids=market["initial"][initial]["tails"].Values<string>()
+                .Where(id=>OriginalMediaArtFlow.AllowedMarketTail(word,id)).ToArray();
+            marketTailIds[word]=ids;
+            marketLabels[word]=ids.Select(id=>(string)market["tails"][id]["text"]).ToArray();
+        }
+        campLinks=new int[CampThoughts.Main.Length][];
+        for(int i=0;i<campLinks.Length;i++)
+            campLinks[i]=data["camp"]["initial"][i]["tails"].Values<string>()
+                .Select(OriginalMediaArtFlow.CampIndex).ToArray();
+        CacheChoiceLetters();
+    }
+
+    void CacheChoiceLetters()
+    {
+        if(lettering!=null && campLinks!=null)
+            lettering.Cache(string.Concat(marketLabels.Where(lines=>lines!=null).SelectMany(lines=>lines)));
+    }
+    public string CompanionStory(int word)
+    {
+        if(marketTailIds[word]==null) return "";
+        int row=Array.IndexOf(marketTailIds[word],SelectedMarketTail);
+        return row>=0 ? marketLabels[word][row] : "";
+    }
+
 
     // A demo supplies gaze positions to the SAME original dwell handlers. It does
     // not change particle parameters, timings, text, associations or geometry.
@@ -47,6 +85,14 @@ public sealed partial class UpperProjectionParticles
         }
         if (stage == Stage.Main && properties != null && properties.GetFloat("_WashPhase") >= 1)
         {
+            if(marketPreview.Active!=null)
+            {
+                int row=Array.IndexOf(marketTailIds[marketPreview.Word],"m_team");
+                if(row<0)return;
+                var at=marketPreview.Active.CenterAt(row);
+                SetExternalPointer(new Vector2(at.x,1-at.y),true);
+                return;
+            }
             Vector3 uv = projectionCamera.WorldToViewportPoint(transform.TransformPoint(DriftingBounds(DemoMarketWord).center));
             SetExternalPointer(uv, true);
         }
@@ -56,6 +102,8 @@ public sealed partial class UpperProjectionParticles
 
 internal sealed partial class CampChapter
 {
+    internal int[][] ExhibitionLinks;
+    int[] Links(int main) => ExhibitionLinks?[main] ?? CampThoughts.Main[main].Connections;
     internal bool CompanionMode;
     internal event Action<int> CompanionMainSelected;
     internal event Action<int,int> CompanionCommitted;
@@ -65,7 +113,7 @@ internal sealed partial class CampChapter
 
     internal void CompanionDemoTick()
     {
-        Vector2 at = MainPosition(2);
+        Vector2 at = DemoPoint(2,10);
         SetExternalPointer(new Vector2(at.x,1-at.y),true);
     }
 }

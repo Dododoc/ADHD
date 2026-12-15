@@ -32,7 +32,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private readonly ChoiceWave campEntrance = new();
     internal bool ShowChoiceWave { get; set; } = true;
-    internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ReadSeconds;
+    internal float ChoiceDwellSeconds { get; set; } = ThoughtFringe.ExhibitionDwell;
     private const float InterruptAt = 14f;
     private const float GatherSeconds = ThoughtFringe.OverlapSeconds;
     // Each initial thought and each peripheral phrase gets its own ignition.
@@ -49,6 +49,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private float ShapeSeconds => HasWallFlight
         ? (FilmScreen ? ThoughtGrainFormation.FilmAt : ThoughtGrainFormation.WallFlightSeconds) : 6.35f;
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
+    private const float MainSwell = ThoughtFringe.MainSwell;
 
     private readonly Vector2[] driftOffsets = new Vector2[CampThoughts.Main.Length];
     private readonly Vector2[] driftTravel = new Vector2[CampThoughts.Main.Length];
@@ -71,7 +72,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         ? PlaybackTime - formationStarted : 0f;
     private float began, phaseStarted, selectionStarted, focusAge, formationStarted;
     private int mainIndex = -1, selectedTail = -1, focus = -1, interruption;
-    private float focusSince, lastSeen;
+    private float lastSeen;
     private bool interrupted, waitForMovement;
     private readonly PassingThoughts passingThoughts = new();
     private Vector2 cursor = new(-1,-1), previousFocus, externalViewport;
@@ -84,9 +85,9 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             if (suppressMouseForGaze == value) return;
             suppressMouseForGaze = value;
-            preview.Clear();
-            focus = -1;
-            focusAge = 0f;
+            // A camera/mouse handoff invalidates the unfinished dwell, not a chosen main.
+            if (preview.Active != null) preview.ResetTail();
+            else ResetMainFocus();
         }
     }
     private string personalThought;
@@ -100,8 +101,6 @@ internal sealed partial class CampChapter : MonoBehaviour
     private static readonly int[] MarketStyle = { 1, 0, 7, 3, 6, 4, 5 };
     private readonly int[] mainEm = new int[CampThoughts.Main.Length];
     private int mainWidth;
-    // Existing film links for family, fire, smoke, webtoon, music, table and solitude.
-    private static readonly int[] FilmTail = { 2, 1, 10, 8, 16, 14, 4 };
     private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
     private UpperProjectionFlowField gazeFlow;
     private Shader formationShader;
@@ -136,7 +135,8 @@ internal sealed partial class CampChapter : MonoBehaviour
         foreach (string thought in CampThoughts.Interruptions) alphabet.Append(thought);
         foreach (string thought in CampThoughts.Asides) alphabet.Append(thought);
         campLettering = lettering;
-        dots = new CampDotType(lettering,alphabet.ToString());
+        lettering.Cache(alphabet.ToString(),field:MarketEntrance);
+        dots = new CampDotType(lettering,null);
         float distanceToPaper=projectionCamera.WorldToViewportPoint(transform.position).z;
         paperScale=.5f*Reference.y*Mathf.Abs(projectionCamera.projectionMatrix.m11)/
             (projectionCamera.orthographic ? 1 : Mathf.Max(.1f,distanceToPaper));
@@ -146,6 +146,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             mainEm[i] = MarketLettering.ProjectedEm(MarketStyle[i],paperScale);
             Vector2 center = CampThoughts.MainPositions[i];
             Vector2 size = dots.Get(CampThoughts.Main[i].Words,mainEm[i],mainWidth).Size;
+            fieldExtents[i]=size*(.5f/paperScale);
             mainHitSizes[i] = new Vector2(size.x/Reference.x+.024f,size.y/Reference.y+.023f);
             float roomX = Mathf.Min(center.x,1-center.x)-size.x/(2*Reference.x)-.025f;
             float roomY = Mathf.Min(center.y,1-center.y)-size.y/(2*Reference.y)-.025f;
@@ -166,6 +167,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             driftTravel[j][axis]*=scale;
         }
         BuildCampAssociations();
+        BuildChoiceField();
         campWeave = new ThoughtWeave(campAssociations,lettering,true);
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
         dots.Get(PassingThoughts.CampCaption(interruption),42,466);
@@ -184,6 +186,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         externalValid = valid;
     }
 
+    // Automated preview supplies a pointer and waits for the same two dwell gates.
+    internal Vector2 DemoPoint(int main, int tail)
+    {
+        if (preview.Active == null || mainIndex != main) return MainPosition(main);
+        int row = System.Array.IndexOf(Links(main), tail);
+        return row >= 0 ? preview.Active.CenterAt(row) : MainPosition(main);
+    }
+
     internal bool SkipToNextBeat(bool replayChoice = false, bool chooseNew = false)
     {
         float now = PlaybackTime;
@@ -193,12 +203,19 @@ internal sealed partial class CampChapter : MonoBehaviour
                 if (!replayChoice) return false;
                 if (beatIndex + 1 >= beats.Count)
                 {
-                    if (!chooseNew) return false;
-                    Commit(Mathf.Max(0,focus), now);
+                    if (!chooseNew || focus < 0) return false;
+                    if (preview.Active == null) LockMain(focus, now);
+                    else
+                    {
+                        int row = preview.GazeRow(cursor, now);
+                        if (row < 0) return false;
+                        Commit(mainIndex, Links(mainIndex)[row], now);
+                    }
                     break;
                 }
                 var next = beats[beatIndex + 1];
-                if (next.phase == Phase.Gathering) Commit(next.main, now);
+                if (next.phase == Phase.Looking && next.main >= 0) LockMain(next.main, now);
+                else if (next.phase == Phase.Gathering) Commit(next.main, next.tail, now);
                 else if (next.phase == Phase.Interrupted)
                 {
                     interrupted = true;
@@ -246,6 +263,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
         ReleaseFormation();
         mainIndex = selectedTail = -1;
+        ResetMainFocus();
         RequireNewFocus();
         if (previous.phase == Phase.Arrival)
         {
@@ -258,6 +276,8 @@ internal sealed partial class CampChapter : MonoBehaviour
             selectionStarted = now - (MarketEntrance ? Mathf.Max(DisperseSeconds, .20f+13*.42f+BloomSeconds) : DisperseSeconds);
         }
         ChangePhase(previous.phase, now, remember:false);
+        if (previous.phase == Phase.Looking && previous.main >= 0)
+            LockMain(previous.main, now, remember:false);
         return true;
     }
 
@@ -327,8 +347,6 @@ internal sealed partial class CampChapter : MonoBehaviour
                 break;
             case Phase.Looking:
                 UpdateChoice(now, mouse != null && mouse.leftButton.wasPressedThisFrame);
-                if (phase==Phase.Looking && preview.Needs(focus,focusAge,now))
-                    preview.Start(focus,MakeFringe(focus,now),now);
                 break;
             case Phase.Interrupted:
                 if (age >= PassingThoughts.CampDuration)
@@ -353,19 +371,21 @@ internal sealed partial class CampChapter : MonoBehaviour
                 }
                 break;
         }
-        if (upperScene != null)
+        if (upperScene || fieldInk)
         {
             float release = phase == Phase.Gathering ? Ease((now-phaseStarted)/PictureAt) :
                 phase == Phase.Forming || phase == Phase.Result ? 1 : 0;
-            float ink = phase == Phase.Arrival ? 0 : (1-release)*Ease(BackdropAge(now)/2f);
-            upperScene.SetFloat("_WeaveInk",ink);
+            float ink = fieldInk ? Ease((now-selectionStarted)/3f)*(1-Ease(release)) :
+                phase == Phase.Arrival ? 0 : (1-release)*Ease(BackdropAge(now)/2f);
+            fieldInkAmount=ink;
+            if (upperScene) upperScene.SetFloat("_WeaveInk",fieldInkAmount);
             if (ink > .001f)
             {
-                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,
-                    null,0f);
-                upperScene.SetTexture("_WeaveMap",campWeave.Surface);
+                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview);
+                if (upperScene) upperScene.SetTexture("_WeaveMap",campWeave.Surface);
             }
         }
+        UpdateChoiceField(now,inside);
         UpdateSceneMaterials(now);
     }
 
@@ -389,12 +409,20 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void UpdateChoice(float now, bool clicked)
     {
+        // The open family is exclusive. Leaving a caption or looking at another
+        // main cannot change the parent, trigger an interruption or pick a clip.
+        if (preview.Active != null)
+        {
+            if (preview.ReadTail(cursor, now, out int row))
+                Commit(mainIndex, Links(mainIndex)[row], now);
+            return;
+        }
         float elapsed = now - selectionStarted;
         bool reading = focus >= 0;
         if (!interrupted && elapsed >= InterruptAt && !reading)
         {
             interrupted = true;
-            preview.Clear();
+            ResetMainFocus();
             RequireNewFocus();
             ChangePhase(Phase.Interrupted, now);
             return;
@@ -414,45 +442,48 @@ internal sealed partial class CampChapter : MonoBehaviour
         int target = ThoughtAt(cursor);
         if (FlowRehearsal.UsingEyes)
         {
-            bool commit = FlowRehearsal.Current.ReadThought(target, preview, cursor,
-                now, ChoiceDwellSeconds, out focus, out focusAge);
-            if (commit && focus >= 0) Commit(focus, now);
-            return;
-        }
-        if (preview.PauseForReading(focus,target,cursor,now,lastSeen,ref focusSince))
-        {
-            focusAge = Mathf.Max(0,now-focusSince);
+            if (FlowRehearsal.Current.ReadMain(target, out focus, out focusAge) && focus >= 0)
+                LockMain(focus, now);
             return;
         }
         if (target < 0 && focus >= 0 && now-lastSeen < .18f) return;
         if (target != focus)
         {
             focus = target;
-            focusSince = now;
             focusAge = 0;
         }
+        else if (target >= 0 && now-lastSeen < .18f)
+            focusAge += Mathf.Clamp(now-lastSeen, 0f, Time.unscaledDeltaTime);
         if (target < 0) return;
         lastSeen = now;
-        focusAge = Mathf.Max(0, now-focusSince);
-        if (focusAge >= ChoiceDwellSeconds) Commit(target, now);
+        if (focusAge >= ChoiceDwellSeconds) LockMain(target, now);
+    }
+
+    private void ResetMainFocus()
+    {
+        focus = -1;
+        focusAge = 0;
+        FlowRehearsal.Current?.ResetMain();
+    }
+
+    private void LockMain(int cluster, float now, bool remember = true)
+    {
+        mainIndex = focus = cluster;
+        focusAge = ChoiceDwellSeconds;
+        selectedTail = -1;
+        waitForMovement = false;
+        preview.Start(cluster, MakeFringe(cluster, now), now);
+        if (remember) RememberBeat();
     }
 
     private ThoughtFringe MakeFringe(int target, float now)
     {
-        int[] connections = CampThoughts.Main[target].Connections;
+        int[] connections = Links(target);
         var words = new string[connections.Length];
         for (int i = 0; i < words.Length; i++) words[i] = CampThoughts.TailWords(target, connections[i]);
-        var nearby = new Rect[CampThoughts.Main.Length + CampThoughts.Ambient.Length + 1];
-        nearby[0] = MainBounds(target);
-        int item = 1;
-        for (int i = 0; i < CampThoughts.Main.Length; i++)
-        {
-            if (i != target) nearby[item++] = MainBounds(i);
-        }
-        for (int i = 0; i < CampThoughts.Ambient.Length; i++)
-            nearby[item++] = ThoughtFringe.Centered(AmbientPosition(i,now), new Vector2(.26f,.070f));
-        nearby[item] = ThoughtFringe.Centered(new Vector2(.343f,.763f), new Vector2(.31f,.068f));
-        return new ThoughtFringe(dots,words,MainPosition(target),nearby,tailMaterial,gazeFlow,ChoiceDwellSeconds);
+        var ids=new string[connections.Length];
+        for(int i=0;i<ids.Length;i++) ids[i]=ThoughtWeave.CampLinkId(connections[i]);
+        return new ThoughtFringe(dots,words,ids,MainBounds(target),tailMaterial);
     }
 
     private double resumeCameraAfter;
@@ -517,16 +548,17 @@ internal sealed partial class CampChapter : MonoBehaviour
             ignitionAt[rest[rank]]=ThoughtFringe.Echo(rank);
     }
 
-    private void Commit(int cluster, float now)
+    private void Commit(int cluster, int tail, float now)
     {
+        if (cluster != mainIndex || preview.Active == null ||
+            System.Array.IndexOf(Links(cluster), tail) < 0) return;
         preview.Clear();
         PlanFireworks(cluster,now);
-        mainIndex = cluster;
-        selectedTail = FilmTail[cluster];
+        selectedTail = tail;
         CompanionMainSelected?.Invoke(cluster);
         CompanionCommitted?.Invoke(cluster, selectedTail);
         CampThoughts.Thought main = CampThoughts.Main[cluster];
-        Vector2 source = MainPosition(cluster);
+        Vector2 source = ThoughtFringe.Hub;
         ThoughtPlate? plate = main.Motif switch
         {
             CampThoughts.Image.Family => ThoughtPlate.Family, CampThoughts.Image.Fire => ThoughtPlate.Fire,
@@ -630,6 +662,181 @@ internal sealed partial class CampChapter : MonoBehaviour
         return null;
     }
 
+    // The market and camp share the same projection shader, mesh generator and
+    // stroke sampling. Only the page layout and the active story belong to camp.
+    private Material fieldInk;
+    private Mesh fieldMesh;
+    private RenderTexture fieldPage;
+    private const int FieldSlots = 14; // FlowFinalMarket's uniform array length
+    private readonly Vector4[] fieldNodes = new Vector4[FieldSlots];
+    private readonly Vector4[] fieldPeers = new Vector4[FieldSlots];
+    private readonly Vector4[] fieldOffsets = new Vector4[FieldSlots];
+    private readonly Vector4[] fieldBursts = new Vector4[FieldSlots];
+    private readonly Vector2[] fieldHome = new Vector2[PhraseCount];
+    private readonly Vector2[] fieldExtents = new Vector2[CampThoughts.Main.Length];
+    private float fieldCharge, fieldInkAmount;
+    private int chargedPhrase = -1;
+    private Vector2 fieldEye;
+
+    // Market reserves 0..7 for large thoughts and 8..12 for background text.
+    // Never pass these rendering slots to the choice or film routing code.
+    private static int FieldSlot(int i) => i < CampThoughts.Main.Length ? i : 8 + i - CampThoughts.Main.Length;
+    private Vector2 FieldPoint(Vector2 topOrigin) =>
+        Vector2.Scale(CampUV(topOrigin)-Vector2.one*.5f,Reference)/paperScale;
+
+    private void BuildChoiceField()
+    {
+        if (!MarketEntrance) return;
+        Material source = GetComponent<MeshRenderer>()?.sharedMaterial;
+        if (!source || !source.shader.isSupported) return;
+        var layout = campLettering.NewFieldLayout();
+        var points = new List<Vector3>();
+        int mainCount = CampThoughts.Main.Length;
+        int[] peers = new int[FieldSlots];
+        for (int i=0; i<PhraseCount; i++)
+        {
+            bool main = i<mainCount, personal = i==PhraseCount-1;
+            int slot = FieldSlot(i);
+            string text = main ? CampThoughts.Main[i].Words :
+                personal ? personalThought : CampThoughts.Ambient[i-mainCount];
+            Vector2 anchor = main ? CampThoughts.MainPositions[i] :
+                personal ? new Vector2(.343f,.763f) : CampThoughts.AmbientPositions[i-mainCount];
+            fieldHome[i] = FieldPoint(anchor);
+            float em = main ? mainEm[i]/paperScale : .285f;
+            float width = main ? (mainWidth-8)/paperScale : (personal ? 552f : 460f)/paperScale;
+            layout.Typeset(points,text,fieldHome[i],em,width,slot+1,linkWords:true);
+
+            // Choose visual threads from the camp relationships only.
+            float best = float.NegativeInfinity;
+            for (int j=0; j<mainCount; j++)
+            {
+                if (j==i) continue;
+                float score = (main ? campAssociations.Affinity(i,j) : 0)
+                    - .25f*(anchor-CampThoughts.MainPositions[j]).sqrMagnitude;
+                if (score>best) { best=score; peers[slot]=j; }
+            }
+        }
+        fieldMesh = UpperProjectionParticles.CreateChoiceMesh(points,layout,peers);
+        fieldInk = new Material(source) { hideFlags=HideFlags.DontSave };
+        Vector2 half = Reference*(.5f/paperScale);
+        fieldInk.SetVector("_OpeningFrame",new Vector4(-half.x,-half.y,half.x,half.y));
+        fieldInk.SetFloat("_InkProgress",1);
+        fieldInk.SetFloat("_WashPhase",1);
+        fieldInk.SetFloat("_LocalMarketBloom",1);
+        fieldInk.SetVector("_MarketHoverCue",new Vector4(-1,0,0,0));
+    }
+
+    private void UpdateChoiceField(float now,bool inside)
+    {
+        if (!fieldInk || phase==Phase.Forming || phase==Phase.Result) return;
+        bool burst = phase==Phase.Gathering;
+        bool focused = phase==Phase.Looking && focus>=0;
+        float age = now-selectionStarted;
+        float since = now-phaseStarted;
+        float attention = focused ? Mathf.Clamp01(focusAge/ChoiceDwellSeconds) : 0;
+        float settle = preview.Active==null ? 0 : Ease((now-preview.Since)/.36f);
+        float emphasis = preview.LockBlend(now);
+        float peak = 0;
+        for (int i=0; i<PhraseCount; i++)
+        {
+            bool main = i<CampThoughts.Main.Length;
+            int slot = FieldSlot(i);
+            Vector2 at = burst && i==mainIndex ? ThoughtFringe.Hub : PhrasePosition(i,burst ? phaseStarted : now);
+            Vector2 point = FieldPoint(at);
+            Vector2 delta = point-fieldHome[i];
+            float shade = 0;
+            if (i==preview.Word) shade=-settle;
+            else if (emphasis>0)
+            {
+                Rect box = main ? MainBounds(i) : ThoughtFringe.Centered(at,new Vector2(.29f,.07f));
+                float remaining = preview.Active.Covers(box) ? .035f : main ? .60f : .51f;
+                shade = (1-remaining)*emphasis;
+            }
+            fieldOffsets[slot] = new Vector4(delta.x,delta.y,0,shade);
+            float memory = main ? campAssociations.Memory(i) : 0;
+            float signal = main ? campAssociations.Signal(i) : 0;
+            peak = Mathf.Max(peak,memory);
+            fieldNodes[slot] = new Vector4(point.x,point.y,memory,signal);
+            if (main)
+            {
+                Vector2 peer = FieldPoint(CampUV(campAssociations.Peer(i)));
+                float strength = campAssociations.Affinity(i,campAssociations.Neighbour(i));
+                fieldPeers[slot] = new Vector4(peer.x,peer.y,strength,Ease(age/3));
+            }
+            if (burst) fieldBursts[slot] = new Vector4(point.x,point.y,ignitionAt[i],1);
+        }
+        gazeFlow.Bind(fieldInk);
+        fieldInk.SetVectorArray("_ThoughtOffsets",fieldOffsets);
+        fieldInk.SetVectorArray("_ThoughtNodes",fieldNodes);
+        fieldInk.SetVectorArray("_ThoughtPeers",fieldPeers);
+        fieldInk.SetFloat("_FocusPeak",peak);
+        fieldInk.SetFloat("_ThoughtAge",age);
+        fieldInk.SetFloat("_ReadMain",focused ? focus : -1);
+        fieldInk.SetFloat("_TailBloomAge",preview.BloomAge(now));
+        fieldInk.SetFloat("_ReadInflate",focused ? preview.Inflation(attention,now) : 0);
+        fieldInk.SetFloat("_ReadBlur",focused ? preview.Defocus(attention) : 0);
+        if (focused)
+        {
+            Vector2 home=fieldHome[focus], extent=fieldExtents[focus];
+            fieldInk.SetVector("_ReadCenter",new Vector4(home.x,home.y,extent.x,extent.y));
+        }
+        fieldInk.SetFloat("_WeaveInk",fieldInkAmount);
+        if (fieldInkAmount>0) fieldInk.SetTexture("_WeaveMap",campWeave.Surface);
+        float interruption = phase==Phase.Interrupted ? Ease((since-.12f)/.46f)*(1-Ease((since-1.53f)/.66f)) : 0;
+        fieldInk.SetFloat("_PassingShade",interruption);
+        Vector2 pointer = FieldPoint(cursor);
+        fieldInk.SetVector("_MarketPointer",new Vector4(pointer.x,pointer.y,inside ? 1 : 0,0));
+        int charge = focused && preview.Active==null ? focus : -1;
+        if (charge!=chargedPhrase) fieldCharge=0;
+        chargedPhrase=charge;
+        if (charge>=0 && inside) fieldEye=pointer;
+        fieldCharge=Mathf.Lerp(fieldCharge,charge>=0 ? attention : 0,1-Mathf.Exp(-11*Time.unscaledDeltaTime));
+        fieldInk.SetVector("_MarketGaze",new Vector4(fieldEye.x,fieldEye.y,fieldCharge,charge));
+        if (burst) fieldInk.SetVectorArray("_WordBursts",fieldBursts);
+        fieldInk.SetVector("_WordCascade",burst ? new Vector4(0,0,since,1) : Vector4.zero);
+    }
+
+    // Render into the upper page only. Even the outermost grains of the burst
+    // are clipped here, before the 1920x1080 lower film is composited.
+    private bool PaintChoiceField(Rect page,float opacity)
+    {
+        if (!fieldInk || !fieldMesh) return false;
+        Rect viewport = projectionCamera.pixelRect;
+        int width=Mathf.Max(1,Mathf.RoundToInt(viewport.width));
+        int height=Mathf.Max(1,Mathf.RoundToInt(viewport.height));
+        if (!fieldPage || fieldPage.width!=width || fieldPage.height!=height)
+        {
+            if (fieldPage) Destroy(fieldPage);
+            fieldPage = new RenderTexture(width,height,0,RenderTextureFormat.ARGB32) {
+                name="Camp thought field", hideFlags=HideFlags.DontSave, wrapMode=TextureWrapMode.Clamp
+            };
+        }
+        var previous = RenderTexture.active;
+        bool srgb = GL.sRGBWrite;
+        GL.PushMatrix();
+        try
+        {
+            RenderTexture.active = fieldPage;
+            GL.sRGBWrite = fieldPage.sRGB;
+            GL.Clear(false,true,Color.black);
+            Vector2 half = Reference*(.5f/paperScale);
+            GL.LoadPixelMatrix(-half.x,half.x,-half.y,half.y);
+            if (!fieldInk.SetPass(0)) return false;
+            Graphics.DrawMeshNow(fieldMesh,Matrix4x4.identity);
+        }
+        finally
+        {
+            GL.PopMatrix();
+            RenderTexture.active = previous;
+            GL.sRGBWrite = srgb;
+        }
+        GUI.color = new Color(1,1,1,opacity);
+        GUI.DrawTexture(page,fieldPage,ScaleMode.StretchToFill,opacity<1);
+        GUI.color = Color.white;
+        return true;
+    }
+
+
     private void UpdateSceneMaterials(float now)
     {
         float age = now - phaseStarted;
@@ -679,8 +886,11 @@ internal sealed partial class CampChapter : MonoBehaviour
         {
             if (enterFromSorting)
             {
-                DrawAmbient(now);
-                DrawChoices();
+                if (!PaintChoiceField(full,arrivalMix))
+                {
+                    DrawAmbient(now);
+                    DrawChoices();
+                }
                 return;
             }
             if (arrivalLandscape?.Texture != null)
@@ -695,7 +905,9 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         float coverage = phase == Phase.Gathering ? ThoughtFringe.PictureOpacity(now-formationStarted) : 1;
         // Keep the white dust behind the first amber grains until they cover the page.
-        if (upperScene != null && (colourFormation == null || coverage < 1))
+        bool choosing = phase==Phase.Looking || phase==Phase.Interrupted || phase==Phase.Gathering;
+        bool sharedField = choosing && PaintChoiceField(full,1);
+        if (!sharedField && upperScene != null && (colourFormation == null || coverage < 1))
         {
             upperScene.SetFloat("_SculptureInk",formation?.Surface != null ? coverage : 0);
             if (formation?.Surface != null) upperScene.SetTexture("_SculptureMap",formation.Surface);
@@ -727,14 +939,20 @@ internal sealed partial class CampChapter : MonoBehaviour
             GUI.color = Color.white;
             GUI.matrix = layout;
         }
-        else if (upperScene == null && formation?.Surface != null)
+        else if ((sharedField || upperScene == null) && formation?.Surface != null)
         {
             GUI.color = new Color(1,1,1,coverage);
             GUI.DrawTexture(full,formation.Surface,ScaleMode.StretchToFill,true);
             GUI.color = Color.white;
         }
 
-        if (phase == Phase.Looking || phase == Phase.Interrupted || phase == Phase.Gathering)
+        if (sharedField)
+        {
+            if (phase==Phase.Looking) preview.Paint(now);
+            else if (phase==Phase.Interrupted) passingThoughts.Paint(age);
+            return;
+        }
+        if (choosing)
         {
             float exit=phase==Phase.Gathering ? Ease(GatheringAge(now)) : 0;
             if (ShowChoiceWave) campEntrance.Paint(projectionCamera,DisperseSeconds+now-selectionStarted,exit,overThoughts:true);
@@ -745,7 +963,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             case Phase.Looking:
                 DrawAmbient(now);
                 DrawChoices();
-                preview.Paint(now, ChoiceDwellSeconds-focusAge);
+                preview.Paint(now);
                 break;
             case Phase.Interrupted:
                 float burst = Ease((age - .12f) / .46f) * (1 - Ease((age - 1.53f) / .66f));
@@ -832,29 +1050,34 @@ internal sealed partial class CampChapter : MonoBehaviour
     private void DrawAmbient(float now, float brightness = 1)
     {
         float t = now - began;
+        float blur = BackdropBlur(PlaybackTime);
         for (int i = 0; i < CampThoughts.Ambient.Length; i++)
         {
             float sway = Mathf.Sin(t * .49f + i * 2.26f);
             Vector2 place = AmbientPosition(i,now);
             float flicker = Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.71f+i*2.1f)),11);
-            float backing = AmbientVisibility(place, .27f)*brightness;
+            float backing = AmbientVisibility(place, .27f,blur)*brightness;
             float arrival = MarketEntrance ? 1 : Ease((now-selectionStarted-i*.42f)/1.20f);
-            Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival,phrase:CampThoughts.Main.Length+i);
+            Write(CampThoughts.Ambient[i],place,33,468,(.74f + .12f*sway) * backing * arrival,.58f*flicker * backing * arrival,phrase:CampThoughts.Main.Length+i,blur:blur);
         }
         Vector2 personal = new(.343f,.763f);
-        float visibility = AmbientVisibility(personal, .33f)*(MarketEntrance ? 1 : Ease((now-selectionStarted)/1.2f))*brightness;
+        float visibility = AmbientVisibility(personal, .33f,blur)*(MarketEntrance ? 1 : Ease((now-selectionStarted)/1.2f))*brightness;
         Write(personalThought,personal,32,560,.92f * visibility,
-            .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility,phrase:PhraseCount-1);
+            .42f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*.64f)),10) * visibility,phrase:PhraseCount-1,blur:blur);
     }
 
-    private float TailReturn => Ease(1f-(ChoiceDwellSeconds-focusAge)/ThoughtFringe.ReturnSeconds);
+    private float BackdropBlur(float now)
+    {
+        if (phase == Phase.Gathering) return 1-Ease((now-phaseStarted)/.65f);
+        if (phase != Phase.Looking || focus < 0) return 0f;
+        return preview.Defocus(focusAge/ChoiceDwellSeconds);
+    }
 
-    private float AmbientVisibility(Vector2 position, float width)
+    private float AmbientVisibility(Vector2 position, float width, float blur)
     {
         var shown=preview.Active;
-        if (shown == null) return 1;
-        float back=shown.Covers(ThoughtFringe.Centered(position, new Vector2(width, .07f))) ? .035f : .51f;
-        return Mathf.Lerp(back,1,TailReturn);
+        bool covered=shown!=null && shown.Covers(ThoughtFringe.Centered(position, new Vector2(width, .07f)));
+        return Mathf.Lerp(1,covered ? 0f : .012f,blur);
     }
 
     private Vector2 AmbientPosition(int i, float now) => CampThoughts.AmbientPositions[i] +
@@ -865,27 +1088,26 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void DrawChoices(float brightness = 1)
     {
+        float blur=BackdropBlur(PlaybackTime);
         for (int i = 0; i < CampThoughts.MainPositions.Length; i++)
         {
             float visible = MarketEntrance ? 1 : ChoiceArrival(i);
             float progress = focus == i ? Mathf.Clamp01(focusAge / ChoiceDwellSeconds) : 0;
-            float shade = 1;
-            var shown=preview.Active;
-            if (shown!=null && i!=mainIndex && i!=focus)
-                shade=shown.Covers(MainBounds(i)) ? .035f : .60f;
+            float swell = phase==Phase.Gathering && i==mainIndex ? 1-Ease((PlaybackTime-phaseStarted)/.40f) : focus==i ? preview.Inflation(progress,PlaybackTime) : 0;
+            float soft = (i == mainIndex || i == focus) ? 0 : blur;
+            float shade = Mathf.Lerp(1, preview.Active!=null && preview.Active.Covers(MainBounds(i)) ? 0 : .012f, soft);
             if (focus >= 0 && focus != i && MainBounds(focus).Overlaps(MainBounds(i)))
                 shade *= 1-.55f*Ease(focusAge/.7f);
             float echo = campAssociations.Signal(i), memory = campAssociations.Memory(i);
             if (focus >= 0) shade *= 1-.36f*campAssociations.Memory(focus)*(1-Mathf.Clamp01(echo+memory));
-            if (shown!=null) shade=Mathf.Lerp(shade,1,TailReturn);
             float transmitted = (.76f*echo+.24f*memory)*(1-progress);
             float drift = .82f*(1-visible);
             Write(CampThoughts.Main[i].Words,MainPosition(i),mainEm[i],mainWidth,
-                brightness * shade * visible * (.91f + .09f * progress), drift * visible,progress,transmitted,i);
+                brightness * shade * visible * (.91f + .09f * progress), drift * visible,progress,transmitted,i,soft,swell);
         }
     }
 
-    private void Write(string words, Vector2 at, int size, int maxWidth, float alpha, float motion, float reading = 0, float transmitted = 0, int phrase=-1)
+    private void Write(string words, Vector2 at, int size, int maxWidth, float alpha, float motion, float reading = 0, float transmitted = 0, int phrase=-1, float blur=0, float swell=0)
     {
         Vector4 flight=default;
         if (phase==Phase.Gathering && phrase>=0)
@@ -902,13 +1124,28 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (localAge<BloomSeconds) flight=new Vector4(paperScale,phrase,3,localAge);
         }
         if (alpha <= .002f && motion <= .002f) return;
+        if (flight.z==0 && blur>0) flight=new Vector4(0,0,4,blur);
+        if (flight.z==0 && swell>0) flight=new Vector4(0,0,5,swell);
         CampDotType.Label art = dots.Get(words,size,maxWidth);
+        if (phrase>=0 && phrase==mainIndex)
+        {
+            if (phase==Phase.Gathering) at=ThoughtFringe.Hub;
+            if (preview.Active!=null)
+            {
+                float seconds=PlaybackTime-preview.Since;
+                float travel=Ease((seconds-.22f)/.74f);
+                at=Vector2.Lerp(at,ThoughtFringe.Hub,travel);
+                if (travel<1) flight=new Vector4(paperScale,phrase,2,2*seconds*(1-travel));
+                swell*=1-.55f*travel;
+            }
+        }
         Vector2 center = Vector2.Scale(at,Reference);
-        Vector2 start = center - art.Size * .5f;
+        Rect image = ThoughtFringe.Centered(center,art.Size*((1+MainSwell*swell)*(1-.78f*blur)));
         float settle = 1-.46f*Mathf.Clamp01(motion);
         float buoyancy = phase==Phase.Arrival ? Ease((PlaybackTime-phaseStarted-1.15f)/.85f) :
             phase==Phase.Gathering ? 1-Ease(GatheringAge(PlaybackTime)) : 1;
-        if (art.PaintFloating(new Rect(start,art.Size),settle,alpha,reading,transmitted,buoyancy,flight)) return;
+        if (art.PaintFloating(image,settle,alpha,reading,transmitted,buoyancy,flight)) return;
+        motion=Mathf.Max(motion,blur*.62f);
         if (flight.z==2) alpha*=1-Ease(flight.w/.62f);
         if (flight.z==3)
         {
@@ -920,10 +1157,10 @@ internal sealed partial class CampChapter : MonoBehaviour
         if ((motion > .04f || reading > 0 || transmitted > .025f) && tailMaterial != null)
         {
             GUI.color = Color.white;
-            ThoughtFringe.PaintInk(tailMaterial,new Rect(start,art.Size),art.Texture,
+            ThoughtFringe.PaintInk(tailMaterial,image,art.Texture,
                 new Vector4(1-.46f*Mathf.Clamp01(motion),PlaybackTime-began,words.Length*.73f,reading),alpha,transmitted);
         }
-        else GUI.DrawTexture(new Rect(start,art.Size),art.Texture);
+        else GUI.DrawTexture(image,art.Texture);
         if (motion < .018f) return;
 
         float time = PlaybackTime - began;
@@ -958,6 +1195,9 @@ internal sealed partial class CampChapter : MonoBehaviour
         arrivalLandscape = null;
         campEntrance.Release();
         StopResult();
+        if (fieldInk) Destroy(fieldInk);
+        if (fieldMesh) Destroy(fieldMesh);
+        if (fieldPage) Destroy(fieldPage);
         if (upperScene != null) Destroy(upperScene);
         if (tailMaterial != null) Destroy(tailMaterial);
         campWeave?.Dispose();

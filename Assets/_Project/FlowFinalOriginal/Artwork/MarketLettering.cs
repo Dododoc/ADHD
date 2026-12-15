@@ -53,6 +53,18 @@ internal sealed class MarketLettering : IDisposable
     }
     // Keyed by the original stroke sample, also used when building a branch transfer mesh.
     internal readonly Dictionary<Vector2,(Vector4 landing, Vector4 ports)> Routes = new();
+    // Share the sampled face and carrier bank, but never write the camp's
+    // glyph coordinates or visual threads into the market's stored routes.
+    internal MarketLettering NewFieldLayout() => new MarketLettering(this);
+    private MarketLettering(MarketLettering source)
+    {
+        font=source.font;
+        fieldStrokes=source.fieldStrokes;
+        advances=source.advances;
+        Opening=source.Opening;
+        WordAreas=Array.Empty<Rect>();
+    }
+
     public MarketLettering(MarketThoughtChat chat)
     {
         string A(int i) => chat != null ? chat.Answer(i) : new[]{"치약","파워레인저","푸앙이","별 보기"}[i];

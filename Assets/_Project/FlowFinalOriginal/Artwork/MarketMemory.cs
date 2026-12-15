@@ -75,24 +75,31 @@ public sealed partial class UpperProjectionParticles
         MarketMemoryKind.Meat,MarketMemoryKind.Memo,MarketMemoryKind.Bricks,MarketMemoryKind.Sale,
         MarketMemoryKind.Ramen,MarketMemoryKind.Phone,MarketMemoryKind.Photos,MarketMemoryKind.Tent,
         MarketMemoryKind.Music,MarketMemoryKind.Crowd,MarketMemoryKind.Outing,MarketMemoryKind.Checkout,
-        MarketMemoryKind.Baby,MarketMemoryKind.Character
+        MarketMemoryKind.Baby,MarketMemoryKind.Beer
     };
 
     internal MarketMemory MarketWordMemory(int word) =>
         new(CompanionMainText(word),WordKinds[word],word);
 
-    internal MarketMemory MarketStoryMemory(int word, int branch)
+    internal MarketMemory MarketStoryMemory(int word)
     {
-        // The caption here is the exact phrase that LowerScreen.Land is displaying.
-        MarketMemoryKind kind = branch switch {
-            0 => MarketMemoryKind.Meat, 1 => MarketMemoryKind.Memo,
-            2 => word==13 ? MarketMemoryKind.Character : MarketMemoryKind.Bricks,
-            3 => MarketMemoryKind.CoolerBag, 4 => MarketMemoryKind.Sample,
-            5 => MarketMemoryKind.Chat, 6 => MarketMemoryKind.Photos,
-            7 => MarketMemoryKind.Marshmallow,
-            _ => throw new System.ArgumentOutOfRangeException(nameof(branch))
+        // A keepsake follows the selected sentence, even when several parents share it.
+        var kind=SelectedMarketTail switch {
+            "m_color" or "m_plenty" or "m_howmuch" => MarketMemoryKind.Meat,
+            "m_list" => MarketMemoryKind.Memo,
+            "m_pricey" or "m_kids" or "m_s2" => MarketMemoryKind.Bricks,
+            "m_catdoll" => MarketMemoryKind.Cat,
+            "m_bag" => MarketMemoryKind.CoolerBag,
+            "m_cute" or "m_dmart" => MarketMemoryKind.Beer,
+            "m_smell" or "m_put" => MarketMemoryKind.Ramen,
+            "m_taste" or "m_yum" => MarketMemoryKind.Sample,
+            "m_shop" => MarketMemoryKind.Basket,
+            "m_katalk" or "m_team" or "m_homework" or "m_notice" => MarketMemoryKind.Chat,
+            "m_where" or "m_longtime" => MarketMemoryKind.Photos,
+            "m_mallow" => MarketMemoryKind.Marshmallow,
+            _ => WordKinds[word]
         };
-        return new MarketMemory(CompanionStory(branch),kind,word);
+        return new MarketMemory(CompanionStory(word),kind,word);
     }
 
     internal bool ObserveLower(MarketMemory hit, bool afterChoice)

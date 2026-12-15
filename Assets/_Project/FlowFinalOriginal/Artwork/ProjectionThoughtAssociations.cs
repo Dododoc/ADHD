@@ -32,7 +32,7 @@ public sealed partial class UpperProjectionParticles
             marketAssociations.Place(i, uv, new Vector2(range.x/Mathf.Max(.01f,uvRight.magnitude),
                 range.y/Mathf.Max(.01f,uvUp.magnitude)),ThoughtViewportBounds(FieldBounds(i)).size*.5f);
             for (int j = 0; j < i; j++)
-                if (BranchForWord(i) == BranchForWord(j)) marketAssociations.Relate(i,j,1);
+                if (i != BeerWord && BranchForWord(i) == BranchForWord(j)) marketAssociations.Relate(i,j,1);
         }
         // Additional associations between main sentences: grilling/sampling, shopping/list,
         // toy/plush cat, phone/photos and the previous camping trip.
@@ -44,6 +44,7 @@ public sealed partial class UpperProjectionParticles
         marketAssociations.Relate(5,6,.85f);
         marketAssociations.Relate(6,7,.71f);
         marketAssociations.Relate(3,4,.63f);
+        marketAssociations.Relate(3,BeerWord,.73f);
     }
 
     private Vector2 MarketPaper(Vector2 uv) => uvOrigin + uvRight*uv.x + uvUp*uv.y;
@@ -62,7 +63,7 @@ public sealed partial class UpperProjectionParticles
         float peak = 0;
         var tails = marketPreview.Active;
         float rise = tails == null ? 0 : Mathf.SmoothStep(0,1,(PlaybackNow-marketPreview.Since)/.36f);
-        float emphasis = rise * Mathf.SmoothStep(0,1,(DwellDuration-(PlaybackNow-dwellStart))/ThoughtFringe.ReturnSeconds);
+        float emphasis = marketPreview.LockBlend(PlaybackNow);
         marketAssociations.Step(Time.unscaledDeltaTime,age,dwellWord,-1,arrival,gazeFlow);
         for (int i = 0; i < thoughtNodes.Length; i++)
         {
@@ -112,8 +113,8 @@ internal sealed partial class CampChapter
             for (int j = 0; j < i; j++)
             {
                 int shared = 0;
-                foreach (int tail in CampThoughts.Main[i].Connections)
-                    if (System.Array.IndexOf(CampThoughts.Main[j].Connections,tail) >= 0) shared++;
+                foreach (int tail in Links(i))
+                    if (System.Array.IndexOf(Links(j),tail) >= 0) shared++;
                 if (shared > 0) campAssociations.Relate(i,j,Mathf.Min(1,.64f+.18f*shared));
             }
         }

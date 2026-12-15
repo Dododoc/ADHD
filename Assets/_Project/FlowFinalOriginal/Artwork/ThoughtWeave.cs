@@ -13,6 +13,30 @@ internal sealed class ThoughtWeave : System.IDisposable
     static readonly string[] Camp = {"가족","불씨","연기","내일","음악","식탁","밤"};
     static readonly string[] MarketWords = {"삼겹살","장바구니","장난감","보냉백","냄새","단톡","주차장","마시멜로","노래","사람","바람","계산","웃음소리","캠핑"};
     static readonly string[] CampWords = {"웃음소리","장작","별자리","웹툰","스피커","캠핑","졸업"};
+    // Captions belong to the exhibition's tail IDs, independent of wrapping,
+    // question order and the chapter's wording of the same thought.
+    static readonly Dictionary<string,string> LinkNames = new()
+    {
+        ["m_color"]="때깔", ["m_howmuch"]="계산", ["m_list"]="장보기", ["m_plenty"]="넉넉히",
+        ["m_smell"]="냄새", ["m_taste"]="시식", ["m_yum"]="궁합", ["m_put"]="망설임",
+        ["m_shop"]="장바구니", ["m_katalk"]="카톡", ["m_homework"]="과제", ["m_team"]="답장",
+        ["m_notice"]="성적", ["m_mallow"]="마시멜로", ["m_where"]="사진첩", ["m_longtime"]="추억",
+        ["m_pricey"]="가격표", ["m_kids"]="캐릭터", ["m_catdoll"]="닮은꼴", ["m_s2"]="블록",
+        ["m_bag"]="보냉백", ["m_dmart"]="오늘만", ["m_cute"]="귀여움",
+        ["c_warm"]="화력", ["c_wood"]="도끼질", ["c_family"]="가족여행", ["c_grad"]="졸업",
+        ["c_future"]="앞날", ["c_laugh"]="웃음소리", ["c_child"]="어린 날", ["c_asmr"]="모닥불",
+        ["c_webtoon"]="제목", ["c_tomorrow"]="내일", ["c_star"]="별자리", ["c_space"]="우주",
+        ["c_pop"]="팝송", ["c_insta"]="저장함", ["c_table"]="테이블", ["c_angry"]="지각",
+        ["c_speaker"]="스피커", ["c_minsu"]="민수"
+    };
+    internal static string CampLinkId(int tail)
+    {
+        foreach (string id in LinkNames.Keys)
+            if (tail>=0 && OriginalMediaArtFlow.CampIndex(id)==tail) return id;
+        return string.Empty;
+    }
+    readonly Dictionary<string,int> linkTiles = new();
+    bool showingTails;
     readonly Vector2 tileSize;
     readonly List<Vector3> vertices = new(18000);
     readonly List<Color32> colors = new(18000);
@@ -59,15 +83,23 @@ internal sealed class ThoughtWeave : System.IDisposable
             }
         const int tile=128, h=48;
         var satelliteWords=camp ? CampWords : MarketWords;
-        int rows=(words.Length*2+3)/4;
+        var tiles=new List<string>(words);
+        tiles.AddRange(satelliteWords);
+        foreach(var link in LinkNames)
+        {
+            if ((link.Key[0]=='c')!=camp) continue;
+            linkTiles.Add(link.Key,tiles.Count);
+            tiles.Add(link.Value);
+        }
+        int rows=(tiles.Count+3)/4;
         int width=tile*4, height=h*rows;
         tileSize=new Vector2(.25f,1f/rows);
         var pixels=new byte[width*height];
-        font.Cache(string.Concat(words)+string.Concat(satelliteWords));
-        for (int i=0;i<words.Length*2;i++)
+        font.Cache(string.Concat(tiles));
+        for (int i=0;i<tiles.Count;i++)
         {
             int offset=(i%4)*tile+(i/4)*h*width;
-            var word=i<words.Length ? words[i] : satelliteWords[i-words.Length];
+            var word=tiles[i];
             font.Typeset(null,word,Vector2.zero,32,116,0,(c,x,y,size)=>
                 font.StampGlyph(pixels,offset,width,tile,h,new Rect(-64,-24,128,48),c,x,y,size));
         }
@@ -86,11 +118,20 @@ internal sealed class ThoughtWeave : System.IDisposable
         Surface.Create();
     }
 
-    internal void Render(float time,UpperProjectionFlowField flow,Vector2 eye,bool inside,int selected,float release,ThoughtFringe tails=null,float tailAge=0)
+    internal void Render(float time,UpperProjectionFlowField flow,Vector2 eye,bool inside,int selected,float release,ThoughtFringe.Preview preview)
     {
-        if (!inside) connected=false;
-        if (time<nextDraw) return;
+        bool reading=preview.Active!=null;
+        if (!inside || reading) connected=false;
+        if (time<nextDraw && showingTails==reading) return;
+        showingTails=reading;
         nextDraw=time+1f/30f;
+        vertices.Clear(); uvs.Clear(); colors.Clear(); indices.Clear();
+        if (reading)
+        {
+            DrawLinks(preview.Active,time-preview.Since,preview.ReturnProgress(time));
+            Flush(0,0);
+            return;
+        }
         Vector2 cursor=Vector2.Scale(eye,Canvas);
         if (inside)
         {
@@ -103,7 +144,6 @@ internal sealed class ThoughtWeave : System.IDisposable
                 connected=true;
             }
         }
-        vertices.Clear(); uvs.Clear(); colors.Clear(); indices.Clear();
         for(int i=0;i<hubs.Length;i++)
         {
             var uv=graph.Position(i);
@@ -138,28 +178,6 @@ internal sealed class ThoughtWeave : System.IDisposable
             float echo=Mathf.Max(graph.Memory(e.x)*graph.Signal(e.y),graph.Memory(e.y)*graph.Signal(e.x));
             if (echo>.055f) DrawEdge(e.x,e.y,time,release,Mathf.SmoothStep(0,1,(echo-.055f)*4));
         }
-        if(tails!=null && selected>=0)
-        {
-            for(int row=0;row<tails.Count;row++)
-            {
-                Vector2 end=tails.CenterAt(row);
-                end=Vector2.Scale(new Vector2(end.x,1-end.y),Canvas);
-                Vector2 start=hubs[selected], delta=end-start;
-                Vector2 side=new Vector2(-delta.y,delta.x).normalized;
-                Vector2 prev=start;
-                for(int k=1;k<=28;k++)
-                {
-                    float u=k/28f;
-                    if(u>tails.Arrival(row,tailAge)) break;
-                    float arch=Mathf.Sin(u*Mathf.PI);
-                    Vector2 pt=start+delta*u+side*(arch*(16+row*7)*Mathf.Sin(u*4+time*.41f+row));
-                    pt+=currents[selected]*arch*.33f;
-                    if(k%6!=0) Segment(prev,pt,1.05f,.38f*arch);
-                    if(k%4==0) Dot(pt,1.6f,.54f*arch);
-                    prev=pt;
-                }
-            }
-        }
         for(int i=0;i<hubs.Length;i++) DrawNest(i,time,release);
         for(int n=0;n<trace.Length;n++)
         {
@@ -190,15 +208,89 @@ internal sealed class ThoughtWeave : System.IDisposable
             Segment(trace[j]+curl*(age*6),trace[i]+curl*(age*6.4f),.85f,.48f*weight);
             Dot(trace[i]+curl*(age*10),1.35f,.62f*weight);
         }
+        Flush(hubs.Length,1-release);
+    }
+
+    void Flush(int wordCount,float clearance)
+    {
         mesh.Clear();mesh.SetVertices(vertices);mesh.SetColors(colors);mesh.SetUVs(0,uvs);
         mesh.SetTriangles(indices,0,false);mesh.bounds=new Bounds((Vector3)(Canvas*.5f),new Vector3(3600,2200,10));
         material.SetVectorArray("_Clearances",clearances);
-        material.SetInt("_WordCount",hubs.Length);
-        material.SetFloat("_ClearanceWeight",1-release);
+        material.SetInt("_WordCount",wordCount);
+        material.SetFloat("_ClearanceWeight",clearance);
         var prior=RenderTexture.active;
         try{RenderTexture.active=Surface;GL.Clear(false,true,Color.black);
-            if(material.SetPass(0)) Graphics.DrawMeshNow(mesh,Matrix4x4.identity);}
+            if(indices.Count>0 && material.SetPass(0)) Graphics.DrawMeshNow(mesh,Matrix4x4.identity);}
         finally{RenderTexture.active=prior;}
+    }
+
+    // The old graph and the reading graph share one 30 Hz mesh and one atlas.
+    // Stop at the edge of the actual typeset boxes, even as a tail swells.
+    static float Border(Vector2 half, Vector2 axis) =>
+        Mathf.Min(half.x/Mathf.Max(.001f,Mathf.Abs(axis.x)),half.y/Mathf.Max(.001f,Mathf.Abs(axis.y)));
+
+    void DrawLinks(ThoughtFringe tails,float age,float returning)
+    {
+        Vector2 hub=ThoughtFringe.Hub*Canvas;
+        float fade=1-Mathf.SmoothStep(0,1,returning);
+        float focus=Mathf.SmoothStep(0,1,tails.FocusProgress);
+        for(int row=0;row<tails.Count;row++)
+        {
+            float arrival=tails.Arrival(row,age);
+            if (arrival<=0) continue;
+            var box=tails.BoundsAt(row);
+            Vector2 end=new Vector2(box.center.x,1-box.center.y)*Canvas;
+            Vector2 axis=(end-hub).normalized;
+            Vector2 normal=new(-axis.y,axis.x);
+            Vector2 a=hub+axis*(Border(tails.ParentSize*Canvas*.5f,axis)+10);
+            Vector2 b=end-axis*(Border(box.size*Canvas*.59f,axis)+9);
+            Vector2 chord=b-a;
+            float length=chord.magnitude;
+            bool active=tails.FocusedRow==row;
+            float strength=fade*(active ? 1+.64f*focus : 1-.80f*focus);
+            float grow=Mathf.SmoothStep(0,1,arrival*1.25f);
+            float phase=2.39996f*row;
+            float bend=Mathf.Min(44,length*.14f);
+            float turn=Mathf.Sin(phase+age*.35f)*.48f+(row%2==0 ? .64f : -.64f);
+            float wave=Mathf.Sin(age*.52f+phase);
+            float wave2=Mathf.Cos(age*.38f-phase);
+            Vector2 knot=a+chord*.52f+normal*(turn*bend);
+            float labelInk=Mathf.SmoothStep(0,1,(arrival-.45f)/.48f)*strength;
+            bool label=linkTiles.TryGetValue(tails.LinkId(row),out int tile);
+            // A pair of fine filaments and one broken strand. Keep a quiet gap
+            // around the small word rather than painting over the strokes.
+            for(int strand=0;strand<3;strand++)
+            {
+                Vector2 prev=a;
+                float arc=bend*(turn+(strand-1)*(.33f+.15f*wave));
+                float pulse=Mathf.Repeat(age*.32f+phase+strand*.29f,1);
+                const int steps=48;
+                for(int k=1;k<=steps;k++)
+                {
+                    float u=k/(float)steps;
+                    if(u>grow)break;
+                    float taper=Mathf.Sin(u*Mathf.PI);
+                    float curl=bend*(.24f+.07f*wave2)*Mathf.Sin(u*6.283f+strand*.87f+phase+age*.4f);
+                    Vector2 p=a+chord*u+normal*((arc+curl)*taper);
+                    Vector2 d=(p+prev)*.5f-knot;
+                    float clearance=label ? Mathf.SmoothStep(0,1,Mathf.Max(Mathf.Abs(d.x)-36,Mathf.Abs(d.y)-12)/9) : 1;
+                    float spark=Mathf.Clamp01(1-Mathf.Abs(pulse-u)*14);
+                    float ink=strength*clearance*(.68f+.32f*taper);
+                    if (strand!=2 || (k+row)%7>=2)
+                        Segment(prev,p,strand==1 ? 1.07f : .82f,ink*((strand==1 ? .46f : .21f)+.31f*spark));
+                    if (spark>.81f || (k+row*3+strand)%13==0)
+                        Dot(p,1.12f+.88f*spark,ink*(.48f+.38f*spark));
+                    prev=p;
+                }
+            }
+            Dot(a,1.65f,strength*grow*.74f);
+            Dot(b,1.85f,labelInk*.64f);
+            if(label)
+            {
+                Vector2 span=new(77,29);
+                Word(knot-span*.5f,span,tile,labelInk*.74f);
+            }
+        }
     }
 
     // A reader can sew two unrelated sentences together. Keep the winding of

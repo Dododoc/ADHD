@@ -332,26 +332,40 @@ public sealed class FlowRehearsal
     double displayTime=double.NegativeInfinity;
     float displayedSeconds;
 
-    internal bool ReadThought(int hit,ThoughtFringe.Preview preview,Vector2 pointer,float time,
-                              float seconds,out int owner,out float held)
+    internal void ResetMain()
+    {
+        thought.Clear();
+        displayedOwner=-1;
+        displayedSeconds=0;
+    }
+
+    internal bool ReadMain(int hit,out int owner,out float held) =>
+        ReadChoice(hit, ThoughtFringe.ExhibitionDwell, false, out owner, out held);
+
+    internal bool ReadTail(int hit,out int owner,out float held) =>
+        ReadChoice(hit, ThoughtFringe.TailDwell, true, out owner, out held);
+
+    // A new stage always starts with an empty clock. Camera samples, not render
+    // frames, determine dwell. Looking back at the parent cannot select a tail.
+    bool ReadChoice(int hit,float seconds,bool tail,out int owner,out float held)
     {
         double now=Now;
-        int row=preview.GazeRow(pointer,time);
-        bool wasLocked=thought.Locked;
-        thought.Step(now,displayId,displayTime,displayGood,displayRelease,hit,preview.Word,row,seconds);
+        thought.Step(now,displayId,displayTime,displayGood,displayRelease,hit,-1,-1,seconds);
         owner=thought.Owner;
-        bool done=thought.Present(now,seconds,out float shown);
-        if(owner!=displayedOwner || shown<displayedSeconds || thought.Locked || !displayGood)
+        bool done=thought.Locked;
+        float shown=(float)thought.Held;
+        if(owner!=displayedOwner || shown<displayedSeconds || done || !displayGood)
             displayedSeconds=shown;
         else
             displayedSeconds=Mathf.MoveTowards(displayedSeconds,shown,Time.unscaledDeltaTime);
         held=displayedSeconds;
         displayedOwner=owner;
-        if(!Exhibition && !wasLocked && (lastTrace!=displayId || thought.Locked))
+        if(!Exhibition && (lastTrace!=displayId || done))
         {
             lastTrace=displayId;
-            Note(System.FormattableString.Invariant($"HOLD {displayId} {phase} hit={hit} owner={owner} tail={row>=0} fresh={displayGood} clear={displayRelease} held={thought.Held:F3} commit={thought.Locked} preview={preview.Word} row={row}"));
+            Note(System.FormattableString.Invariant($"HOLD {displayId} {phase} hit={hit} owner={owner} tail={tail} fresh={displayGood} clear={displayRelease} held={thought.Held:F3} commit={done}"));
         }
+        if(done)ResetMain();
         return done;
     }
     int lastTrace=-1;

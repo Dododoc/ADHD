@@ -10,9 +10,12 @@ internal sealed class ThoughtFringe
     // Keep the same 900-unit type grid vertically. Only the page width changes.
     internal const float WidthRatio = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.FilmWidth;
     internal static readonly Vector2 CanvasSize = new(1600 * WidthRatio, 900);
-    internal const float ReadSeconds = 7.2f;
-    internal const float ExhibitionDwell = 5f;
-    internal const float ShowAfter = .70f;
+    internal const float ExhibitionDwell = 4f;
+    internal const float TailDwell = 1.15f;
+    // Fallback scale for the GUI lettering when the shared shader is unavailable.
+    internal const float MainSwell = .62f;
+    private const float TailSwell = .18f;
+    internal const float ShowAfter = ExhibitionDwell;
     internal const float ReturnSeconds = .72f;
     internal const float SparkLife = 3.30f;
     internal static float Echo(int rank) => .65f + rank * .53f;
@@ -54,45 +57,45 @@ internal sealed class ThoughtFringe
     private const int TypeSize = 29;
     private const int TypeWidth = 318;
     private const float Margin = .036f;
-    private static readonly float[] ArcSpans = { 1, .79f, .63f, .50f };
+    internal static readonly Vector2 Hub = new(.5f,.5f);
+    internal readonly Vector2 ParentSize;
+    private readonly IReadOnlyList<string> linkIds;
+    internal string LinkId(int row) => linkIds[row];
     private readonly CampDotType.Label[] labels;
     private readonly Rect[] bounds;
-    private readonly Vector2 anchor;
     private readonly float[] starts, durations;
     private readonly Material dotMaterial;
-    private readonly UpperProjectionFlowField field;
     private readonly Vector2[] drift;
     private int focus = -1;
     private float held;
-    private readonly float readSeconds;
 
-    internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, Vector2 anchor,
-        IReadOnlyList<Rect> nearby, Material dotMaterial, UpperProjectionFlowField field = null, float readSeconds = ReadSeconds)
+    internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, IReadOnlyList<string> ids,
+        Rect original, Material dotMaterial)
     {
-        this.anchor = anchor;
-        this.readSeconds = readSeconds;
-        this.dotMaterial = dotMaterial;
-        this.field = field;
+        linkIds = ids;
         drift = new Vector2[words.Count];
+        ParentSize = original.size * 1.34f;
+        this.dotMaterial = dotMaterial;
         labels = new CampDotType.Label[words.Count];
         bounds = new Rect[words.Count];
         starts = new float[words.Count];
         durations = new float[words.Count];
-        float next = 0;
-        Vector2 largest = Vector2.zero;
+        // First the original letterburst. Start unfolding the new thoughts as
+        // the central strokes re-form. Arrival also gates the hit test.
+        float next = .65f;
         for (int i = 0; i < words.Count; i++)
         {
             CampDotType.Label label = Label(dots, words[i]);
             labels[i] = label;
             Vector2 size = new(label.Size.x / CanvasSize.x, label.Size.y / CanvasSize.y);
             bounds[i] = new Rect(Vector2.zero, size);
-            largest = Vector2.Max(largest, size);
-            float rhythm = Mathf.Repeat(words[i].Length*.137f + anchor.x*3.71f + i*.618f, 1);
+            float rhythm = Mathf.Repeat(words[i].Length*.137f + original.center.x*3.71f + i*.618f, 1);
             starts[i] = next;
-            durations[i] = .91f + .14f * rhythm;
-            next += .56f + .10f * rhythm;
+            durations[i] = .72f + .12f * rhythm;
+            // Keep the stagger, including on the six-line fire branch.
+            next += Mathf.Min(.32f, 1.05f / Mathf.Max(1, words.Count-1)) + .04f * rhythm;
         }
-        PlaceOnArc(nearby, largest);
+        PlaceAroundHub(original);
     }
 
     internal static Material CreateMaterial(bool paper = false)
@@ -112,39 +115,35 @@ internal sealed class ThoughtFringe
     private static CampDotType.Label Label(CampDotType dots, string words) =>
         dots.Get(dots.WrapAtSize(words, TypeSize, TypeWidth), TypeSize, TypeWidth);
 
-    private void PlaceOnArc(IReadOnlyList<Rect> nearby, Vector2 largest)
+    private void PlaceAroundHub(Rect original)
     {
-        Rect parent = nearby[0];
-        var candidates = new Rect[bounds.Length];
-        float best = float.PositiveInfinity;
-        for (int scale = 0; scale < 6; scale++)
-        foreach (float arc in ArcSpans)
-        for (int rotation = 0; rotation < 24; rotation++)
+        // Choose the orientation once, avoiding a new tail at the old fixation.
+        // Row order, label sizes and gaze rectangles are shared by both chapters.
+        Rect parent=Centered(Hub,ParentSize);
+        Rect previous=Padded(original,.022f,.035f);
+        var candidates=new Rect[Count];
+        float best=float.PositiveInfinity;
+        for(int r=0;r<24;r++)
         {
-            Vector2 radius = (parent.size + largest)*.5f+new Vector2(.040f/WidthRatio,.106f);
-            // Both chapters move the captions and dim background words instead of shrinking type.
-            float cost = (1 - arc) * .075f + scale * .047f;
-            for (int i = 0; i < bounds.Length; i++)
+            float turn=2*Mathf.PI/Count;
+            float angle=(Count%2==1 ? -Mathf.PI*.5f : Count==4 ? turn*.5f : 0)+r*turn/24;
+            float cost=.005f*Mathf.Min(r,24-r);
+            for(int i=0;i<Count;i++)
             {
-                float step = arc == 1 ? (float)i / bounds.Length : ((float)i / Mathf.Max(1, bounds.Length - 1) - .5f) * arc;
-                float angle = (rotation / 24f + step) * Mathf.PI * 2;
-                Vector2 direction = new(Mathf.Cos(angle), Mathf.Sin(angle));
-                Vector2 destination = anchor + Vector2.Scale(direction, radius) * (1 + scale * .16f);
-                Vector2 size = labels[i].Size / CanvasSize;
-                Vector2 half = size*.5f;
-                Vector2 center = new(Mathf.Clamp(destination.x, Margin + half.x, 1 - Margin - half.x),
-                    Mathf.Clamp(destination.y, Margin + half.y, 1 - Margin - half.y));
-                Rect box = Centered(center,size);
-                candidates[i] = box;
-                cost += Vector2.Distance(center, destination) * 3.8f;
-                cost += Overlap(Padded(box, .018f, .025f), parent) * 32000;
-                for (int j = 0; j < i; j++) cost += Overlap(Padded(box, .012f, .020f), candidates[j]) * 32000;
-                for (int j = 1; j < nearby.Count; j++)
-                    cost += Overlap(Padded(box,.010f,.015f),nearby[j])*280;
+                float a=angle+i*turn;
+                Vector2 center=Hub+new Vector2(.343f*Mathf.Cos(a),.346f*Mathf.Sin(a));
+                Vector2 size=labels[i].Size/CanvasSize;
+                Rect reading=Centered(center,size*(1+TailSwell));
+                candidates[i]=reading;
+                cost+=Overlap(previous,reading)*36;
+                cost+=Overlap(Padded(reading,.028f,.042f),parent)*32000;
+                if(reading.xMin<Margin || reading.xMax>1-Margin ||
+                    reading.yMin<Margin || reading.yMax>1-Margin) cost+=1000;
+                for(int j=0;j<i;j++)cost+=Overlap(Padded(reading,.016f,.027f),candidates[j])*32000;
             }
-            if (cost >= best) continue;
-            best = cost;
-            Array.Copy(candidates, bounds, bounds.Length);
+            if(cost>=best)continue;
+            best=cost;
+            for(int i=0;i<Count;i++)bounds[i]=Centered(candidates[i].center,labels[i].Size/CanvasSize);
         }
     }
 
@@ -169,32 +168,8 @@ internal sealed class ThoughtFringe
         held = 0;
     }
 
-    internal int Track(Vector2 pointer, float age, float dt)
-    {
-        int next = -1;
-        for (int i = 0; i < bounds.Length; i++)
-        {
-            if (i != focus && field != null)
-            {
-                Vector2 rest = bounds[i].center;
-                Vector4 flow = field.Sample(new Vector2(rest.x,1-rest.y));
-                Vector2 offset = Vector2.ClampMagnitude(new Vector2(flow.x,-flow.y)*.13f,.010f);
-                drift[i] = Vector2.Lerp(drift[i],offset,1-Mathf.Exp(-dt*1.3f));
-            }
-            // Follow the ink as it becomes visible. This margin retains a preview only.
-            if (age < starts[i] + durations[i]*.18f || !Padded(BoundsAt(i), .012f, .018f).Contains(pointer)) continue;
-            next = i;
-            break;
-        }
-        if (next != focus) held = 0;
-        focus = next;
-        if (focus >= 0) held += Mathf.Min(dt, .10f);
-        return focus;
-    }
-
-    internal bool Confirmed => focus >= 0 && held >= readSeconds;
     internal int FocusedRow => focus;
-    internal float FocusProgress => Mathf.Clamp01(held / readSeconds);
+    internal float FocusProgress => Mathf.Clamp01(held / TailDwell);
 
     internal CampDotType.Label LabelAt(int row) => labels[row];
     internal int Count => labels.Length;
@@ -211,91 +186,121 @@ internal sealed class ThoughtFringe
             .61f*Mathf.Cos(.79f*t+1.17f*a) + .30f*Mathf.Sin(.39f*t-a) + .09f*Mathf.Cos(1.48f*t+a));
     }
 
-    // Both chapters share the positions used for drawing and reading a preview.
+    // Both chapters share one set of fixed reading targets until a tail is chosen.
     internal sealed class Preview
     {
         internal int Word { get; private set; } = -1;
         internal ThoughtFringe Active { get; private set; }
         internal float Since { get; private set; }
-        private ThoughtFringe fading;
-        private float stopped, ageAtStop;
-        private float pausedAt = -1, lastTail = -1;
-
+        int selected = -1;
+        float confirmedAt, previous;
+        bool delivered, usingEyes;
         internal const int NearTail = -2;
-        // The padded hover region can hold the layout open, never earn dwell.
+
+        // The candidate is strictly inside a single, fully formed label.
+        // The open parent never changes while exploring or briefly losing gaze.
         internal int GazeRow(Vector2 pointer, float now)
         {
             if (Active == null || Word < 0) return -1;
-            float age = now - Since;
-            int hover = Active.Track(pointer, age, Time.unscaledDeltaTime);
-            if (hover < 0) return -1;
-            int row = -1;
-            for (int i=0; i<Active.Count; i++)
+            int row=-1;
+            bool near=false;
+            for(int i=0;i<Active.Count;i++)
             {
-                if (!Active.BoundsAt(i).Contains(pointer)) continue;
-                if (row >= 0 || Active.Arrival(i,age) < 1) return NearTail;
-                row = i;
+                Rect box=Active.BoundsAt(i);
+                near |= Padded(box,.012f,.018f).Contains(pointer);
+                if(!box.Contains(pointer)) continue;
+                if(row>=0 || Active.Arrival(i,now-Since)<1) return NearTail;
+                row=i;
             }
-            return row < 0 ? NearTail : row;
+            return row<0 && near ? NearTail : row;
         }
 
-        // A glance from a sentence to its satellites suspends only the parent clock.
-        // The preview's own timeline keeps running so later lines can still arrive.
-        internal bool PauseForReading(int owner, int hit, Vector2 pointer, float now,
-            float lastParent, ref float started)
+        internal float ReturnProgress(float now) => selected<0 ? 0 :
+            Mathf.Clamp01((now-confirmedAt)/ReturnSeconds);
+
+        // Local visual cue only. Never advance the chapter for the first burst.
+        internal float BloomAge(float now) => Active==null ? -1f : Mathf.Max(0,now-Since);
+
+        internal float LockBlend(float now) => Active == null ? 0 :
+            Mathf.SmoothStep(0,1,(now-Since)/.55f) * (selected<0 ? 1 :
+            1-Mathf.SmoothStep(0,1,(now-confirmedAt)/ReturnSeconds));
+
+        // Defocus is held through the return: as the parent exhales, only
+        // the selected tail travels back, with no flash of the other labels.
+        internal float Defocus(float progress) => Active!=null ? 1 :
+            Mathf.SmoothStep(0,1,Mathf.InverseLerp(.07f,.98f,progress));
+        internal float Inflation(float progress,float now)
         {
-            if (Active == null || owner != Word) return false;
-            bool onTail = Active.Track(pointer,now-Since,Time.unscaledDeltaTime) >= 0;
-            if (onTail) lastTail = now;
-            float away = now - Mathf.Max(lastParent,lastTail);
-            bool crossing = hit != owner && away <= (hit < 0 ? .46f : .22f);
-            if (onTail || crossing)
-            {
-                started += Mathf.Max(0,now-(pausedAt >= 0 ? pausedAt : lastParent));
-                // A late glance can reopen the dots. Leave time for the return animation.
-                if (onTail) started = Mathf.Max(started,now-Active.readSeconds+ReturnSeconds);
-                pausedAt = now;
-                return true;
-            }
-            if (pausedAt >= 0 && hit == owner) started += Mathf.Max(0,now-pausedAt);
-            pausedAt = -1;
-            return false;
+            if (Active!=null)
+                return selected<0 ? 1 : 1-Mathf.SmoothStep(0,1,(now-confirmedAt)/ReturnSeconds);
+            float t=Mathf.Clamp01(progress);
+            return Mathf.Lerp(t,Mathf.SmoothStep(0,1,t),.50f);
         }
 
-        internal bool Needs(int word, float heldFor, float now)
-        {
-            if (word != Word && Active != null)
-            {
-                fading = Active;
-                ageAtStop = now-Since;
-                stopped = now;
-                Active = null;
-                Word = -1;
-            }
-            return word >= 0 && heldFor >= ShowAfter && Active == null;
-        }
         internal void Start(int word, ThoughtFringe value, float now)
         {
-            pausedAt = lastTail = -1;
-            Word = word;
-            Active = value;
-            Since = now;
+            Word=word;
+            Active=value;
+            Since=now;
+            selected=-1;
+            delivered=false;
+            ResetTail();
         }
-        internal void Paint(float now, float remaining = float.PositiveInfinity)
+
+        internal void ResetTail()
         {
-            if (fading != null)
+            if(selected>=0) return;
+            Active?.ResetFocus();
+            previous=-1;
+            usingEyes=FlowRehearsal.UsingEyes;
+            FlowRehearsal.Current?.ResetMain();
+        }
+
+        internal bool ReadTail(Vector2 pointer,float now,out int row)
+        {
+            row=-1;
+            if(Active==null || delivered) return false;
+            if(selected>=0)
             {
-                float left = 1-Mathf.SmoothStep(0,1,(now-stopped)/.34f);
-                if (left > .001f) fading.Paint(ageAtStop,left);
-                else fading = null;
+                if(now-confirmedAt<ReturnSeconds) return false;
+                row=selected;
+                delivered=true;
+                return true;
             }
-            Active?.Paint(now-Since,remaining:remaining);
+            if(usingEyes!=FlowRehearsal.UsingEyes) ResetTail();
+            int hit=GazeRow(pointer,now);
+            if(hit<0)hit=-1;
+            bool done;
+            if(usingEyes)
+            {
+                done=FlowRehearsal.Current.ReadTail(hit,out Active.focus,out Active.held);
+            }
+            else
+            {
+                float dt=now-previous;
+                if(hit<0 || hit!=Active.focus || dt<0 || dt>.25f)Active.held=0;
+                else Active.held+=Mathf.Min(.1f,dt);
+                Active.focus=hit;
+                previous=now;
+                done=hit>=0 && Active.held>=TailDwell;
+            }
+            if(done && Active.focus>=0)
+            {
+                selected=Active.focus;
+                confirmedAt=now;
+            }
+            return false;
+        }
+        internal void Paint(float now)
+        {
+            if(Active!=null) Active.Paint(now-Since,remaining:selected<0 ?
+                float.PositiveInfinity : ReturnSeconds-(now-confirmedAt));
         }
         internal void Clear()
         {
-            pausedAt = lastTail = -1;
-            Word = -1;
-            Active = fading = null;
+            if(Active!=null) FlowRehearsal.Current?.ResetMain();
+            Word=selected=-1;
+            Active=null;
         }
     }
 
@@ -309,15 +314,19 @@ internal sealed class ThoughtFringe
             float assembly=Arrival(i,age);
             if (assembly<=0) continue;
             float progress=i==focus ? FocusProgress : 0;
-            Vector2 offset=(anchor-CenterAt(i))*CanvasSize;
-            var flight=new Vector4(offset.x,-offset.y,1,collapse);
-            Rect image=Centered(CenterAt(i)*CanvasSize,labels[i].Size);
-            float opacity=fade*Mathf.Lerp(.84f,1,progress);
+            float swell=1+TailSwell*Mathf.SmoothStep(0,1,progress)*(1-collapse);
+            float returning=i==focus ? collapse : 0;
+            Vector2 offset=(Hub-CenterAt(i))*CanvasSize/swell;
+            var flight=new Vector4(offset.x,-offset.y,1,returning);
+            Rect image=Centered(CenterAt(i)*CanvasSize,labels[i].Size*swell);
+            float opacity=fade*Mathf.Lerp(.9f,1,progress);
+            if(focus>=0 && i!=focus)
+                opacity*=(1-.88f*Mathf.SmoothStep(0,1,FocusProgress))*(1-Mathf.SmoothStep(0,1,collapse));
             GUI.color=Color.white;
             if (!labels[i].PaintFloating(image,assembly,opacity,progress,0,1,flight))
             {
-                float u=Mathf.SmoothStep(0,1,collapse);
-                image.center=Vector2.Lerp(image.center,anchor*CanvasSize,u);
+                float u=Mathf.SmoothStep(0,1,returning);
+                image.center=Vector2.Lerp(image.center,Hub*CanvasSize,u);
                 PaintInk(dotMaterial,image,labels[i].Texture,new Vector4(assembly,age,i*17.3f,progress),opacity*(1-u));
             }
         }

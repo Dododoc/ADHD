@@ -14,6 +14,11 @@ Shader "Hidden/FlowFinal/Market"
         [HideInInspector] _GlyphOpacity ("Glyph opacity", Float) = 0.11
         [HideInInspector] _ThoughtColor ("Thought color", Vector) = (1,1,1,1)
         [HideInInspector] _Reveal ("Visibility", Float) = 1
+        [HideInInspector] _ReadMain ("Reading word", Float) = -1
+        [HideInInspector] _ReadCenter ("Reading origin", Vector) = (0,0,0,0)
+        [HideInInspector] _ReadInflate ("Reading lift", Float) = 0
+        [HideInInspector] _ReadBlur ("Reading defocus", Float) = 0
+        [HideInInspector] _TailBloomAge ("Seconds since opening the tails", Float) = -1
     }
     SubShader
     {
@@ -81,6 +86,9 @@ Shader "Hidden/FlowFinal/Market"
             float4 _OpeningFlow;
             float4 _ThoughtOffsets[14], _ThoughtNodes[14], _ThoughtPeers[14];
             float _PassingShade, _PassingSettle, _SourceBlend;
+            float4 _ReadCenter;
+            float _ReadMain, _ReadInflate, _ReadBlur;
+            float _TailBloomAge;
             CBUFFER_END
 
             struct Attributes
@@ -104,6 +112,7 @@ Shader "Hidden/FlowFinal/Market"
                 nointerpolation float rune : TEXCOORD3;
                 half3 tint : TEXCOORD4;
                 float2 viewport : TEXCOORD5;
+                nointerpolation half defocus : TEXCOORD6;
             };
 
             float CampBank(float2 uv);
@@ -458,6 +467,15 @@ Shader "Hidden/FlowFinal/Market"
                     entry=lerp(.26,1,smoothstep(0,.9,u));
                 }
                 float dispersal;
+                // Once the tail is actually confirmed the first burst continues
+                // from the reading hub. Subsequent words still use their own origins.
+                if (_LocalMarketBloom>.5 && _WordCascade.w>.5 &&
+                    _WordBursts[word].w>0 && _WordBursts[word].z==0)
+                {
+                    float2 shift=_WordBursts[word].xy-node.xy;
+                    glyph+=shift;
+                    motion+=shift;
+                }
                 float2 dust = CascadeGlyph(glyph,group,dispersal);
                 float2 position = dust + (motion+anchor-glyph+grainJitter+breathing*gather)*(1-dispersal);
                 // A small cohort actually leaves each written stroke, travels sideways to
@@ -479,19 +497,96 @@ Shader "Hidden/FlowFinal/Market"
                 position = lerp(position,glyph+.25*lift+grainJitter+.24*breathing,.92*parent);
                 float glint = smoothstep(.972,.999,seed);
                 radius = lerp(radius,.0049+.0075*seed+.010*glint,dispersal);
-                output.positionCS = TransformObjectToHClip(float3(position+input.corner*radius,0));
+                // Inflate the undrifted ink around its own centre. The floating offset
+                // stays unchanged and the departing grains keep their burst paths.
+                float liftZ = 0, inflate = 0, blur = 0, sparkle = 0;
+                if (_ReadMain >= 0 && _WordCascade.w < .5)
+                {
+                    if (abs(group-_ReadMain) < .5)
+                    {
+                        inflate = saturate(_ReadInflate);
+                        float2 fromCentre = anchor-_ReadCenter.xy;
+                        // A soft dome scaled to the actual lettering, including long phrases.
+                        float2 extent = max(_ReadCenter.zw,float2(.15,.12));
+                        float2 arc = fromCentre/extent;
+                        float dome = exp2(-1.15*dot(arc,arc));
+                        float breath = sin(_Time.y*2.15+.36*dome);
+                        float2 home = _ReadCenter.xy+_ThoughtOffsets[word].xy;
+                        float2 room = min(home-_OpeningFrame.xy,_OpeningFrame.zw-home)-float2(.10,.16);
+                        float2 growth = min(max(0,room/extent-1),float2(.435,.49)+.105*dome+.016*breath);
+                        position = lerp(position,glyph+.28*lift+grainJitter+.28*breathing,
+                            .80*smoothstep(.30,1,inflate));
+                        position += fromCentre*inflate*growth;
+                        liftZ = -inflate*dome*(.20+.035*breath);
+                        radius *= 1+inflate*(.36+.18*dome);
+                        if (_TailBloomAge>=0)
+                        {
+                            // Reuse the market firework on the swollen strokes.
+                            // Each grain follows a slightly different flight before
+                            // it settles into the same sentence at the centre.
+                            float t=_TailBloomAge;
+                            float2 hub=.5*(_OpeningFrame.xy+_OpeningFrame.zw);
+                            float2 localInk=fromCentre*(1+inflate*(.235+.062*dome+.012*breath));
+                            float2 finalInk=hub+localInk+grainJitter+.18*breathing+.14*lift;
+                            float landed=1;
+                            if(t<1.42)
+                            {
+                                float scattered;
+                                float2 start=home+fromCentre*(1+growth);
+                                float2 spray=MarketLetterBurst(start,group,home,t*2.12,scattered);
+                                // Ease outward flight close to the page edge without
+                                // piling grains on a hard horizontal cutoff.
+                                float2 delta=spray-start;
+                                float2 reach=max(.025,lerp(start-_OpeningFrame.xy,
+                                    _OpeningFrame.zw-start,step(0,delta))-.09);
+                                float2 ratio=delta/reach;
+                                spray=start+delta*rsqrt(1+ratio*ratio)
+                                    +.11*(hub-home)*smoothstep(.08,.55,t);
+                                float lag=frac(phase*.31831+seed*8.37);
+                                float fly=smoothstep(.19+.26*lag,.79+.44*lag,t);
+                                float2 path=hub-home;
+                                float2 arcSide=float2(-path.y,path.x);
+                                float2 curl=arcSide*(.12*sin(phase+fly*2))+.38*float2(cos(phase),sin(phase));
+                                position=lerp(position,spray,smoothstep(0,.12,t));
+                                position=lerp(position,finalInk,fly)+curl*(4*fly*(1-fly));
+                                sparkle=scattered*(1-fly);
+                                landed=fly;
+                                transferLight*=1-.34*sparkle;
+                            }
+                            else position=finalInk;
+                            liftZ*=1-landed;
+                            radius*=1-.15*landed;
+                            radius=lerp(radius,.005+.008*seed+.011*glint,sparkle);
+                        }
+                    }
+                    else
+                    {
+                        // Pull each neighbouring phrase inward around its own
+                        // floating centre, not towards the selected word.
+                        blur=saturate(_ReadBlur);
+                        position=lerp(position,node.xy,.80*blur);
+                        radius*=1-.57*blur;
+                    }
+                }
+                // Broaden the grains into soft discs, preserving the existing shade
+                // and compensating for the area of the wider Gaussian footprint.
+                float haze=smoothstep(.18,.96,blur);
+                float spread = 1+2.9*haze;
+                output.defocus = saturate(2*haze);
+                output.positionCS = TransformObjectToHClip(float3(position+input.corner*radius*spread,liftZ));
                 output.corner = input.corner;
                 output.opacity = transferLight*births*entry*(1-leave);
                 output.opacity *= 1-.36*_FocusPeak*(1-saturate(node.z+node.w))*(1-dispersal);
                 output.opacity *= 1+.23*_MarketPhoneCue*(1-step(.25,abs(group-5)));
                 output.opacity = lerp(output.opacity,.19+.60*seed,dispersal)*_Reveal;
                 float shade = 1-saturate(_ThoughtOffsets[word].w)*(1-dispersal);
-                output.opacity *= shade;
-                // Keep the words in place and only lower their brightness once.
+                output.opacity *= shade*(1+.08*inflate)/(spread*spread*lerp(1,.34,output.defocus));
+                // Let the surrounding letters dissolve completely before the tails arrive.
+                output.opacity *= (1-blur)*(1-.84*blur);
                 float dim = 1-.53*hush*(1-saturate(node.z+node.w));
                 output.isPaper = 4;
-                output.rune = glint*dispersal;
-                float tint = lerp(1,.84,ambient);
+                output.rune = glint*max(dispersal,sparkle);
+                float tint = lerp(1,.84,ambient*(1-inflate));
                 if (passingCaption)
                 {
                     // Background thoughts should remain subordinate even when acknowledged.
@@ -504,6 +599,8 @@ Shader "Hidden/FlowFinal/Market"
                 {
                     float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
                     output.opacity*=MarketLetterFade(clock,seed);
+                    // Only release free grains from a hidden word, never rebuild its strokes.
+                    if (_WordBursts[word].z>0) output.opacity*=smoothstep(.09,.52,dispersal);
                 }
                 return output;
             }
@@ -1336,8 +1433,10 @@ Shader "Hidden/FlowFinal/Market"
                 {
                     float profile = PersonalizedThoughts(position)*_Reveal;
                     float shade = max(Surround(position),profile);
+                    float threads=0;
                     if (_WeaveInk > .001)
-                        shade = max(shade,.55*_WeaveInk*SAMPLE_TEXTURE2D(_WeaveMap,sampler_WeaveMap,FrameUV(position)).r);
+                        threads=.55*_WeaveInk*SAMPLE_TEXTURE2D(_WeaveMap,sampler_WeaveMap,FrameUV(position)).r;
+                    if (_TailBloomAge<0) shade=max(shade,threads);
                     // Composite in the paper layer, before any lettering is drawn.
                     if (_SideMemoryBox.w > 0 && _ThoughtAge >= 0 && _WordCascade.w < .5)
                     {
@@ -1349,6 +1448,11 @@ Shader "Hidden/FlowFinal/Market"
                         }
                     }
                     shade *= 1-.34*_PassingShade;
+                    float quiet = _ReadMain>=0 ? saturate(_ReadBlur) : 0;
+                    if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
+                        quiet = 1; // The previous graph stays quiet through the final cascade.
+                    shade *= 1-.975*quiet;
+                    if (_TailBloomAge>=0) shade=threads;
                     float scene = smoothstep(.66,.99,_MorphProgress);
                     if (scene > .001 && _Branch >= 0 && _Branch < 8)
                         shade = lerp(shade, _ImageDotFormation > .5 ? 0 : _Reveal *
@@ -1460,6 +1564,8 @@ Shader "Hidden/FlowFinal/Market"
                 float d = length(input.corner);
                 float aa = clamp(fwidth(d)*0.5,0.07,0.52);
                 half edge = 1.0 - smoothstep(0.83-aa,0.83+aa,d);
+                if (input.defocus > 0)
+                    edge = lerp(edge,exp2(-6*d*d)*(1-smoothstep(.84,1,d)),input.defocus);
                 if (input.isPaper == 4 && input.rune > .001)
                 {
                     // Only the rare large grains have a pearl core and a wider, faint halo.

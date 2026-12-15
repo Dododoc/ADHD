@@ -16,7 +16,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
             // Assembly, opacity, reading progress and attention from a nearby thought.
             float4 _Ink;
             float4 _Rhythm; // time, phrase phase, motion weight, reserved
-            float4 _Flight; // Tail: parent offset, 1, collapse. Main: scale, group, 2 burst or 3 entrance, age.
+            float4 _Flight; // z: 1 tail, 2 burst, 3 entrance, 4 defocus, 5 reading lift. w: age or amount.
             float4 _Page;
 
             struct Grain
@@ -33,6 +33,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 float opacity : TEXCOORD1;
                 float glint : TEXCOORD2;
                 float2 edge : TEXCOORD3;
+                half defocus : TEXCOORD4;
             };
 
             Varyings Vert(Grain grain)
@@ -109,6 +110,24 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                     glint*=amount;
                     alpha=lerp(alpha,.19+.60*seed,amount)*MarketLetterFade(_Flight.w,seed);
                 }
+                if (_Flight.z==5)
+                {
+                    // The label's transform supplies the overall scale. Curve the
+                    // strokes slightly at its centre without shifting the text.
+                    float inflate=saturate(_Flight.w);
+                    float2 arc=grain.position.xy*float2(.28,.58)/em;
+                    float dome=exp2(-dot(arc,arc));
+                    float breath=sin(t*2.15+.28*dome);
+                    xy+=grain.position.xy*inflate*(.028*(dome-.64)+.009*breath);
+                    alpha*=1+.08*inflate;
+                }
+                // Match the market grain's Gaussian footprint and energy at each
+                // width. C# applies the separate fade for covered phrases.
+                float blur=_Flight.z==4 ? saturate(_Flight.w) : 0;
+                float spread=1+3.8*blur;
+                float defocus=saturate(3*blur);
+                radius*=spread;
+                alpha/=spread*spread*lerp(1,.34,defocus);
                 float4 p=float4(xy+grain.corner*radius,0,1);
                 float2 pixel=mul(unity_ObjectToWorld,p).xy;
                 Varyings o;
@@ -117,6 +136,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 o.corner=grain.corner;
                 o.opacity=alpha;
                 o.glint=glint;
+                o.defocus=defocus;
                 return o;
             }
             half4 Frag(Varyings input) : SV_Target
@@ -127,6 +147,8 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 float edge=1-smoothstep(.83-aa,.83+aa,r);
                 float halo=.78*exp2(-22*r*r)+.20*exp2(-4.8*r*r);
                 edge=lerp(edge,halo*(1-smoothstep(.85,1,r)),input.glint);
+                if (input.defocus>0)
+                    edge=lerp(edge,exp2(-6*r*r)*(1-smoothstep(.84,1,r)),input.defocus);
                 return half4(1,1,1,edge*saturate(1.18*input.opacity));
             }
             ENDHLSL
