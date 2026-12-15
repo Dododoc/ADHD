@@ -12,6 +12,7 @@ Shader "Hidden/Capstone/CampBuoyantType"
             #include "UnityCG.cginc"
 
             // Assembly, opacity, reading progress and attention from a nearby thought.
+            // Survey only: the last component selects the wall style, negative for its underprint.
             float4 _Ink;
             float4 _Rhythm; // time, phrase phase, motion weight, release phase (-1 at rest)
             float _ScatterRadius;
@@ -53,7 +54,7 @@ Shader "Hidden/Capstone/CampBuoyantType"
                 drift+=float2(cos(curl),sin(curl*1.13+angle))*(.008+.014*loose);
                 float turn=angle+pulse*(1.27+.39*sin(angle));
                 float2 plume=float2(cos(turn),.82*sin(turn));
-                drift+=(pulse+.20*_Ink.w)*loose*(1-.65*_Ink.z)*(plume*(.22+.14*seed)+local*.12);
+                drift+=(pulse+(_SurveyInk>.5 ? 0 : .20*_Ink.w))*loose*(1-.65*_Ink.z)*(plume*(.22+.14*seed)+local*.12);
                 float landed=smoothstep(seed*.20,.70+.22*seed,_Ink.x);
                 float2 xy=grain.position.xy+em*((wordLift+drift)*_Rhythm.z+plume*(1-landed)*(.24+.78*seed));
                 float radius=clamp(em*.031,.65,1.85)*(.86+.29*seed);
@@ -71,7 +72,15 @@ Shader "Hidden/Capstone/CampBuoyantType"
                     xy=grain.position.xy+em*(jitter+offset+_Rhythm.z*(wordLift+drift));
                     radius=em*lerp(.014,.025,grain.noise.y);
                     o.color=lerp(half3(1,.98,.94),half3(.83,.65,.50),.12*seed+.76*arc);
-                    if (_ChoiceBounds.z > _ChoiceBounds.x && _ChoiceBounds.w > _ChoiceBounds.y)
+                    if (_Ink.w < 0)
+                    {
+                        // Attenuate bright scenery directly behind the strokes.
+                        // No field texture or rectangular backdrop.
+                        radius=em*.114;
+                        o.color=0;
+                        fieldOpacity=.22;
+                    }
+                    else if (_ChoiceBounds.z > _ChoiceBounds.x && _ChoiceBounds.w > _ChoiceBounds.y)
                     {
                         // Keep a readable spine. The other grains drift in nested eddies,
                         // arriving in small waves rather than shrinking a rectangular grid.
@@ -79,7 +88,10 @@ Shader "Hidden/Capstone/CampBuoyantType"
                         float entropy=frac(17.37*grain.noise.y+9.83*seed);
                         float pull=smoothstep(.14*entropy,.76+.23*scatter,_Ink.z);
                         float free=1-pull;
-                        float halo=smoothstep(.69,.75,seed);
+                        // Wall choices reserve a larger share of grains for the
+                        // Hangul strokes, without moving the gaze target.
+                        float clarity=saturate(_Ink.w);
+                        float halo=smoothstep(.69+.17*clarity,.75+.20*clarity,seed);
                         float breeze=t*(.28+.38*entropy)+key;
                         float phase=angle+.39*sin(breeze+angle)+.17*cos(breeze*.59-angle);
                         float2 ray=float2(cos(phase),sin(phase));
@@ -93,13 +105,30 @@ Shader "Hidden/Capstone/CampBuoyantType"
                         cloud.x+=.135*sin(cloud.y*4.6+key+t*.45)*(1-abs(cloud.x));
                         cloud.y+=.085*cos(cloud.x*3.1-key+t*.32)*(1-abs(cloud.y));
                         cloud+=tangent*(.07*cos(breeze*1.17+angle)+.64*pull*free);
-                        float2 home=lerp(lo,hi,.5+.5*cloud);
-                        xy=lerp(xy,home,halo*free);
                         float mist=.51+.33*entropy+.14*sin(breeze*2+angle);
-                        mist*=.57+.43*smoothstep(.09,.46,abs(cloud.y));
-                        fieldOpacity=lerp(1,mist,halo*free);
-                        o.color=lerp(o.color,half3(1,.89,.68),pull*(.18+.35*halo));
-                        xy=clamp(xy,lo,hi);
+                        if (clarity>0)
+                        {
+                            // Small irregular arcs of amber drift at the perimeter.
+                            // They light up in the visitor's gaze and flow into the
+                            // word while its strokes retain their natural spacing.
+                            float sweep=.5+.5*cos(2*phase-1.37*t+key+.59*sin(phase*3+.57*t));
+                            float distanceToWord=.62+.28*scatter+.055*sin(breeze+3*phase);
+                            float2 orbit=ray*distanceToWord+tangent*(.08*cos(breeze)+.55*pull*free);
+                            float2 home=lerp(lo,hi,.5+.5*orbit);
+                            xy=lerp(xy,home,halo*free);
+                            float lit=(.24+.50*sweep*sweep)+.49*smoothstep(.02,.39,_Ink.z);
+                            fieldOpacity=lerp(1,mist*lit,halo*free);
+                            o.color=lerp(o.color,half3(1,.83,.54),halo*free*(.41+.43*sweep)+.23*pull);
+                        }
+                        else
+                        {
+                            float2 home=lerp(lo,hi,.5+.5*cloud);
+                            xy=lerp(xy,home,halo*free);
+                            mist*=.57+.43*smoothstep(.09,.46,abs(cloud.y));
+                            fieldOpacity=lerp(1,mist,halo*free);
+                            o.color=lerp(o.color,half3(1,.89,.68),pull*(.18+.35*halo));
+                            xy=clamp(xy,lo,hi);
+                        }
 
                         // After confirmation only. Compress the actual glyph, then release
                         // fast sparks and a slower core. The drawing never changes a hit test.
@@ -130,6 +159,11 @@ Shader "Hidden/Capstone/CampBuoyantType"
             half4 Frag(Varyings input) : SV_Target
             {
                 float r=length(input.corner);
+                if (_SurveyInk>.5 && _Ink.w<0)
+                {
+                    float fade=saturate(1-r*r);
+                    return half4(0,0,0,input.opacity*fade*fade*fade);
+                }
                 float aa=clamp(fwidth(r)*.5,.07,.48);
                 return half4(input.color,(1-smoothstep(.88-aa,.88+aa,r))*input.opacity);
             }

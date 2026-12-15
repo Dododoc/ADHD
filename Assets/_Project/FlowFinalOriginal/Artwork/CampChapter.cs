@@ -103,6 +103,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     private readonly int[] mainEm = new int[CampThoughts.Main.Length];
     private int mainWidth;
     private readonly Vector2[] mainHitSizes = new Vector2[CampThoughts.Main.Length];
+    private static readonly Vector2 MainPadding = new(.024f,.023f);
+    private readonly Vector2[] backgroundSizes = new Vector2[CampThoughts.Ambient.Length+1];
     private UpperProjectionFlowField gazeFlow;
     private Shader formationShader;
     private VideoClip[] resultClips;
@@ -111,7 +113,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     private int upperDisplay;
 
     internal void Begin(string wish, int previousThought, VideoClip[] clips, Camera upperCamera,
-        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default, bool enterFromSorting = false)
+        MarketLettering lettering, bool allowMouse, UpperProjectionFlowField sharedFlow, int spaceRoute, MindSpaceProfile profile = default,
+        bool enterFromSorting = false, RenderTexture scenery = null)
     {
         arrivalRoute = spaceRoute;
         arrivalProfile = profile;
@@ -148,11 +151,14 @@ internal sealed partial class CampChapter : MonoBehaviour
             Vector2 center = CampThoughts.MainPositions[i];
             Vector2 size = dots.Get(CampThoughts.Main[i].Words,mainEm[i],mainWidth).Size;
             fieldExtents[i]=size*(.5f/paperScale);
-            mainHitSizes[i] = new Vector2(size.x/Reference.x+.024f,size.y/Reference.y+.023f);
+            mainHitSizes[i] = size/Reference + MainPadding;
             float roomX = Mathf.Min(center.x,1-center.x)-size.x/(2*Reference.x)-.025f;
             float roomY = Mathf.Min(center.y,1-center.y)-size.y/(2*Reference.y)-.025f;
             driftTravel[i] = new Vector2(Mathf.Clamp(roomX,0,.106f),Mathf.Clamp(roomY,0,.079f));
         }
+        for (int i=0;i<CampThoughts.Ambient.Length;i++)
+            backgroundSizes[i]=dots.Get(CampThoughts.Ambient[i],33,468).Size/Reference;
+        backgroundSizes[CampThoughts.Ambient.Length]=dots.Get(personalThought,32,560).Size/Reference;
         // Reserve at least one separating axis between neighbouring selectable labels.
         for (int i=0;i<driftTravel.Length;i++)
         for (int j=0;j<i;j++)
@@ -169,7 +175,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         BuildCampAssociations();
         BuildChoiceField();
-        campWeave = new ThoughtWeave(campAssociations,lettering,true);
+        campWeave = new ThoughtWeave(campAssociations,lettering,true) { Scenery=scenery };
         ThoughtFringe.Warm(dots, CampThoughts.Tail);
         dots.Get(PassingThoughts.CampCaption(interruption),42,466);
         tailMaterial = ThoughtFringe.CreateMaterial();
@@ -382,7 +388,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (upperScene) upperScene.SetFloat("_WeaveInk",fieldInkAmount);
             if (ink > .001f)
             {
-                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview);
+                campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview,arrivalProfile);
                 if (upperScene) upperScene.SetTexture("_WeaveMap",campWeave.Surface);
             }
         }
@@ -500,21 +506,57 @@ internal sealed partial class CampChapter : MonoBehaviour
     private Rect MainBounds(int i) =>
         ThoughtFringe.Centered(MainPosition(i), mainHitSizes[i]);
 
+    // The camera sees the enlarged word. Keep the authored layout and mouse
+    // boxes unchanged, and reserve dead space between adjacent gaze targets.
+    private int GazeThoughtAt(Vector2 pointer)
+    {
+        if (!(pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1) ||
+            preview.Active!=null) return -1;
+        float now=PlaybackTime;
+        int direct=-1, margin=-1;
+        bool overlap=false;
+        for(int i=0;i<mainHitSizes.Length;i++)
+        {
+            Vector2 ink=mainHitSizes[i]-MainPadding;
+            if(i==mainIndex || ink.x<=0 || ink.y<=0) continue;
+            bool readable=MarketEntrance ? now-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
+            if(!readable) continue;
+            Vector2 d=pointer-MainPosition(i);
+            d=new Vector2(Mathf.Abs(d.x),Mathf.Abs(d.y));
+            if(d.x<=ink.x*.5f && d.y<=ink.y*.5f)
+            {
+                if(direct>=0) return -1;
+                direct=i;
+                continue;
+            }
+            // Match the dome in FlowFinalMarket. Apply tracking tolerance
+            // around the live silhouette, with rounded rather than square corners.
+            float swell=i==focus ? preview.Inflation(focusAge/ChoiceDwellSeconds,now) : 0f;
+            Vector2 half=Vector2.Scale(ink*.5f,Vector2.one+new Vector2(.45f,.51f)*swell);
+            Vector2 pad=Vector2.Max(new Vector2(.026f,.042f),new Vector2(.080f,.083f)-half);
+            if(swell>0) pad+=new Vector2(.009f,.014f)*Mathf.Clamp01(swell*5);
+            Vector2 delta=Vector2.Max(Vector2.zero,d-half)/pad;
+            if(delta.sqrMagnitude>1f) continue;
+            if(margin>=0) overlap=true;
+            margin=i;
+        }
+        if(direct>=0) return direct;
+        if(margin<0 || overlap) return -1;
+        for(int j=0;j<backgroundSizes.Length;j++)
+            if(ThoughtFringe.Centered(PhrasePosition(mainHitSizes.Length+j,now),
+                backgroundSizes[j]+new Vector2(.012f,.024f)).Contains(pointer)) return -1;
+        return margin;
+    }
+
     private int ThoughtAt(Vector2 pointer)
     {
+        if (FlowRehearsal.UsingEyes) return GazeThoughtAt(pointer);
         int nearest = -1;
         float best = float.PositiveInfinity;
         for (int i = 0; i < CampThoughts.Main.Length; i++)
         {
             bool readable=MarketEntrance ? PlaybackTime-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
             if (i == mainIndex || !readable || !MainBounds(i).Contains(pointer)) continue;
-            if (FlowRehearsal.UsingEyes)
-            {
-                if (i!=focus && preview.Active!=null && preview.Active.Covers(MainBounds(i))) continue;
-                if (nearest>=0) return -1;
-                nearest=i;
-                continue;
-            }
             if (i == focus) return i;
             if (preview.Active != null && preview.Active.Covers(MainBounds(i))) continue;
             float distance = (pointer-MainPosition(i)).sqrMagnitude;
@@ -789,6 +831,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         }
         fieldInk.SetFloat("_WeaveInk",fieldInkAmount);
         if (fieldInkAmount>0) fieldInk.SetTexture("_WeaveMap",campWeave.Surface);
+        if (campWeave.Room) fieldInk.SetTexture("_RoomLight",campWeave.Room);
         float interruption = phase==Phase.Interrupted ? Ease((since-.12f)/.46f)*(1-Ease((since-1.53f)/.66f)) : 0;
         fieldInk.SetFloat("_PassingShade",interruption);
         Vector2 pointer = FieldPoint(cursor);
@@ -1006,9 +1049,9 @@ internal sealed partial class CampChapter : MonoBehaviour
                 dots.Get(CampThoughts.Main[i].Words,mainEm[i],mainWidth).Size/Reference);
         for(int i=0;i<CampThoughts.Ambient.Length;i++)
             occupied[slot++]=ThoughtFringe.Centered(AmbientPosition(i,now),
-                dots.Get(CampThoughts.Ambient[i],33,468).Size/Reference);
+                backgroundSizes[i]);
         occupied[slot]=ThoughtFringe.Centered(new Vector2(.343f,.763f),
-            dots.Get(personalThought,32,560).Size/Reference);
+            backgroundSizes[CampThoughts.Ambient.Length]);
         passingThoughts.Arrange(true,interruption,dots,occupied);
         CompanionInterruption?.Invoke(interruption);   // 12/15 소리용
     }

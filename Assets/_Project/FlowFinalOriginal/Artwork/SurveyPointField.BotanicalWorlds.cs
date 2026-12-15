@@ -44,7 +44,7 @@ internal sealed partial class SurveyPointField
     {
         float offset=x-CreekPath(z),d=Mathf.Max(0,Mathf.Abs(offset)-CreekWidth(z,spread));
         float rise=1-Mathf.Exp(-.34f*d);
-        return CreekLevel(offset,z)-.085f+rise*(1.45f+.56f*S(z*.38f+x*.27f)+.62f*Mathf.PerlinNoise(x*.37f+11,z*.39f));
+        return CreekLevel(offset,z)+rise*(1.45f+.56f*S(z*.38f+x*.27f)+.62f*Mathf.PerlinNoise(x*.37f+11,z*.39f));
     }
 
     void MossCreek(float end,float spread)
@@ -484,6 +484,16 @@ internal sealed partial class SurveyPointField
         for(int i=0;i<31700;i++){
             float z=Range(-4,end),offset=Signed()*width, x=WaterCourse(z)+offset;
             float line=.5f+.5f*C(z*11f+1.7f*S(x*1.8f)+.24f*x);
+            if(i%5==0)
+            {
+                // The channel used to end at a hard luminous cut. Keep the
+                // base of each bank continuous through to the first reeds.
+                float side=offset<0?-1:1;
+                float shore=WaterCourse(z)+side*(width-.055f+2.25f*Mathf.Abs(offset)/width);
+                Fleck(new Vector3(shore,-1.73f+.023f*line,z),Color.Lerp(Olive,DryReed,line),
+                    .19f+.26f*line,Motion.Ground,0,0,.88f);
+                continue;
+            }
             Fleck(new Vector3(x,-1.74f+.018f*S(z*3+x),z),Color.Lerp(Brook,Silk,.34f*line),
                 .045f+.60f*Mathf.Pow(line,9),Motion.Surface,0,0,.71f);
         }
@@ -491,7 +501,7 @@ internal sealed partial class SurveyPointField
         for(int i=0;i<clumps;i++){
             float z=Range(-2,end),side=i%2==0?1:-1;
             float bank=width+.12f+Mathf.Pow(R(),1.4f)*8.9f;
-            var foot=new Vector3(WaterCourse(z)+side*bank,-1.69f+Range(-.13f,.13f),z);
+            var foot=new Vector3(WaterCourse(z)+side*bank,-1.73f+Range(-.036f,.005f),z);
             int stalks=4+(int)(R()*3);
             for(int j=0;j<stalks;j++){
                 var baseP=foot+new Vector3(Signed()*.54f,0,Signed()*.53f);
@@ -529,7 +539,7 @@ internal sealed partial class SurveyPointField
     void FlowerHills(float end,float spread)
     {
         for(int i=0;i<43200;i++){
-            float z=Range(-3,end),x=Signed()*Range(6,21), y=FlowerSlope(x,z);
+            float z=Range(-3,end),x=SurveyFlightPath.At(Place.Marsh,z).x+Signed()*Range(4,15), y=FlowerSlope(x,z);
             float bands=.5f+.5f*S(x*2.18f+.77f*z+.6f*S(z*.34f));
             Fleck(new Vector3(x,y,z),Color.Lerp(Moss,FernGreen,.56f*bands),.15f+.24f*bands,Motion.Ground,0,0,.79f);
         }

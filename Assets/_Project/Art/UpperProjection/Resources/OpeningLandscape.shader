@@ -16,7 +16,7 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
         float3 _TravelEye, _TravelRight, _TravelUp, _TravelForward;
         float4 _RootTrail[25], _Growth, _ShootRoot;
         float3 _ShootAxis, _ShootSide;
-        float _HabitatReveal, _RadialArbor, _RadialPixel, _RadialFront[24];
+        float _HabitatReveal, _RadialArbor, _RadialPixel, _RadialFront[24], _WholeWall;
         float2 PathOffset(float z)
         {
             float f=saturate(z/_Growth.z)*_Growth.w;
@@ -127,7 +127,8 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
             float3 ray=p-_TravelEye;
             float z=dot(ray,_TravelForward);
             float2 plane=float2(dot(ray,_TravelRight),dot(ray,_TravelUp));
-            float2 guess=.5+.89*plane/(max(.16,z)*metric);
+            float focal=.89*lerp(1,.68,_WholeWall);
+            float2 guess=.5+focal*plane/(max(.16,z)*metric);
             float2 gap=(guess-_Eye.xy)*metric;
             float nearby=(1-smoothstep(.025,.37,length(gap)))*_Eye.z*step(.1,z);
             bool radialLimb=layer==5 && _RadialArbor>.5;
@@ -193,7 +194,7 @@ Shader "Hidden/UpperProjection/OpeningLandscape"
             }
             ray=p-_TravelEye;
             z=dot(ray,_TravelForward);
-            float lens=.89/max(.12,z);
+            float lens=focal/max(.12,z);
             float2 uv=.5+lens*float2(dot(ray,_TravelRight),dot(ray,_TravelUp))/metric;
             if(layer==4)
             {

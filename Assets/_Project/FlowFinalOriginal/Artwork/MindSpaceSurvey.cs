@@ -52,10 +52,11 @@ internal sealed class MindSpaceSurvey
 
         internal Question(string prompt, params string[] options)
         {
-            GazePage = new global::MindSpaceSurvey.Question(prompt, options);
+            GazePage = new global::MindSpaceSurvey.Question(prompt, options, wall: true);
         }
 
-        internal Vector2 Center(int i) => GazePage.Center(i, FlowRehearsal.UsingEyes);
+        // Keep the exhibition row fixed through calibration, mouse handoff and recovery.
+        internal Vector2 Center(int i) => GazePage.Center(i, gaze: true);
     }
 
     static readonly Question landscapes = new Question("지금 마음을 풍경으로 그리면 어디에 가까울까요?",
@@ -82,8 +83,6 @@ internal sealed class MindSpaceSurvey
         new Question("들판을 걷다가 어디에서 쉬고 싶나요?", "바람 부는 풀밭", "갈대밭", "들꽃 언덕")
     };
 
-    internal const string Instruction = "마음이 가는 답 위에 커서를 잠시 두세요";
-    internal const string PreviewInstruction = "답 위에 커서를 올려 풍경을 살펴보세요. 그대로 머물면 선택돼요";
     internal static IEnumerable<Question> Questions
     {
         get
@@ -148,14 +147,12 @@ internal sealed class MindSpaceSurvey
     internal int Hit(Vector2 cursor, int previous)
     {
         if (Completed) return -1;
+        // Keep the same entry and stay regions through an input handoff.
+        var page = Page.GazePage;
+        var hit = default(global::GazeChoiceHit);
         for (int i = 0; i < Count; i++)
-        {
-            Vector2 delta = cursor - Center(i);
-            float margin = previous == i ? .014f : 0f;
-            if (Mathf.Abs(delta.x) <= .135f + margin && Mathf.Abs(delta.y) <= .059f + margin)
-                return i;
-        }
-        return -1;
+            hit.Include(i, cursor, page.EntryRegion(i, gaze: true, reviewed: true), page.GazeMargin, previous);
+        return hit.InCurrentMargin ? previous : hit.Id;
     }
 }
 }

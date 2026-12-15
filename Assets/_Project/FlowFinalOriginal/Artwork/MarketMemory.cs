@@ -8,7 +8,9 @@ internal enum MarketMemoryKind { Meat, Memo, Bricks, Sale, Ramen, Phone, Photos,
     Music, Crowd, Outing, Baby, Character, CoolerBag, Marshmallow, CampItem,
     ParkedCar, Cabbage, WaterBottle, Clock, Chiller, ShoppingBag, Rabbit,
     Campfire, Firewood, StringLights, Constellation, Smoke, CampTable, CampChair, CharredMeat, Grill,
-    Tongs, Lantern, Tarp, Plates, PaperCup, Lettuce, Pine }
+    Tongs, Lantern, Tarp, Plates, PaperCup, Lettuce, Pine,
+    MeatCounter, TastingStand, ToyShelf, BottleShelf, NoodleBoxes, PlushCat, CatCan, Shopper,
+    Family, Friends, Camper, Sunset, CampPrint, Knees, Spill, Speaker, NoodlePot, Alert, MeatPack }
 
 internal readonly struct MarketMemory
 {

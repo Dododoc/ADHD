@@ -66,6 +66,7 @@ internal sealed class MarketWordGathering : IDisposable
         internal Vector2 anchor;
         internal float born;
         internal Vector2 origin, destination;
+        internal Vector4 glyphAxes;
         internal bool live;
         internal float age, strength;
         internal int paintedFrame = -1;
@@ -156,6 +157,7 @@ internal sealed class MarketWordGathering : IDisposable
                 riseInk=new Material(shader){hideFlags=HideFlags.DontSave};
             }
             riseInk.SetVector("_Ends",new Vector4(c.origin.x,c.origin.y,c.destination.x,c.destination.y));
+            riseInk.SetVector("_GlyphAxes",c.glyphAxes);
             riseInk.SetVector("_Pulse",new Vector4(c.age/LiftSeconds,c.reading*1.756f,c.strength,Screen.height));
             riseInk.SetBuffer("_Grains",c.glyph.particles);
             riseInk.SetInt("_Count",c.glyph.particles.count);
@@ -369,8 +371,16 @@ internal sealed class MarketWordGathering : IDisposable
                 *(1f-Ease((progress-.84f)/.16f));
             if(word.live && seconds<LiftSeconds && word.glyph.particles!=null)
             {
-                Vector3 screen=camera.WorldToScreenPoint(cameraFrame.MultiplyPoint3x4(local));
-                word.destination=new Vector2(screen.x/Screen.width,screen.y/Screen.height);
+                // Use the same moving projection as the point lettering. The
+                // last few grains land on their own letter even at the sides.
+                Vector2 Project(Vector3 v)
+                {
+                    Vector3 screen=camera.WorldToScreenPoint(frame.MultiplyPoint3x4(v));
+                    return new Vector2(screen.x/Screen.width,screen.y/Screen.height);
+                }
+                word.destination=Project(Vector3.zero);
+                Vector2 x=Project(Vector3.right)-word.destination, y=Project(Vector3.up)-word.destination;
+                word.glyphAxes=new Vector4(x.x,x.y,y.x,y.y);
                 word.paintedFrame=Time.frameCount;
                 word.age=seconds;
                 word.strength=opacity;

@@ -185,9 +185,13 @@ internal sealed class PlaceQuestionPrint : IDisposable
     {
         float rest = 1f - Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.08f,.79f,release));
         GUI.color = new Color(0, 0, 0, stage == 1 || stage == 2 ? .28f : .54f);
-        GUI.DrawTexture(view, Texture2D.whiteTexture);
-        DrawBranchLine(page.Prompt, Anchor(view, new Vector2(.5f, .74f)), view.height * .056f,
-            view.width * .86f, 1f, .91f * fade * rest, 0f, 0f);
+        // The FlowFinal landscape continues below the calibrated question area.
+        var backdrop = view;
+        if (rehearsal) backdrop.yMax = Screen.height;
+        GUI.DrawTexture(backdrop, Texture2D.whiteTexture);
+        Vector2 prompt = Anchor(view, new Vector2(.5f, page.PromptY));
+        DrawBranchLine(page.Prompt, prompt, view.height * (page.Wall ? .069f : .056f),
+            view.width * .86f, 1f, .91f * fade * rest, 0f, 0f, clarity: page.Wall ? 1f : 0f);
 
         bool six = page.Options.Length == 6;
         for (int i = 0; i < page.Options.Length; i++)
@@ -200,25 +204,29 @@ internal sealed class PlaceQuestionPrint : IDisposable
             gathered[i] = releasing ? 1f : Mathf.Lerp(gathered[i],target,1f-Mathf.Exp(-rate*Time.unscaledDeltaTime));
             float settle = gathered[i];
             float em = view.height * (six ? .074f : .060f);
+            if (page.Wall) em *= 1.18f;
             float width = view.width * (six && gaze ? .138f : .268f);
             // Most grains already define the word. The same outer grains settle as dwell accrues.
-            float assembly = Mathf.Lerp(.47f, 1f, settle);
+            float assembly = Mathf.Lerp(page.Wall ? (six ? .942f : .967f) : .47f, 1f, settle);
             float opacity = Mathf.Lerp(.86f,1f,settle) * (releasing ? 1f : rest);
             Rect area = page.EntryRegion(i,gaze,reviewed);
             Rect field = new Rect(Anchor(view,new Vector2(area.xMin,area.yMax)),Vector2.Scale(area.size,view.size));
             Vector2 center = Anchor(view,page.Center(i,gaze));
+            // Fit the complete typeset line inside the entry area. Its edges
+            // guide the drifting specks only. They must never cut a syllable.
             width = Mathf.Min(width,field.width * .95f);
             float scatter = Mathf.Min(view.height*.21f,.94f*Mathf.Min(center.x-view.xMin,view.xMax-center.x));
             DrawBranchLine(page.Options[i],center,em,width,assembly,opacity*fade,settle,
-                Mathf.Lerp(.30f,.05f,settle),field,releasing ? release : -1f,scatter);
+                Mathf.Lerp(.30f,.05f,settle),field,releasing ? release : -1f,scatter,page.Wall ? (six ? .72f : 1f) : 0f);
         }
+        if (rehearsal) return;
         hint ??= new GUIStyle(GUI.skin.label) { font = MarketLettering.GetFont(),
             alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip, wordWrap = true };
         hint.fontSize = Mathf.Max(11, Mathf.RoundToInt(view.height * .027f));
         hint.normal.textColor = new Color(.81f, .79f, .74f, .88f * rest * fade);
         GUI.color = Color.white;
         GUI.Label(new Rect(view.x + view.width * .08f, view.y + view.height * .81f,
-            view.width * .84f, view.height * .10f), reviewed && !rehearsal ? MindSpaceSurvey.ReviewInstruction(gaze) :
+            view.width * .84f, view.height * .10f), reviewed ? MindSpaceSurvey.ReviewInstruction(gaze) :
             MindSpaceSurvey.Instruction(gaze, stage == 1 || stage == 2), hint);
     }
 
@@ -233,7 +241,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
     }
 
     void DrawBranchLine(string text, Vector2 center, float emPixels, float maxWidth,
-        float assembly, float alpha, float focus, float motion, Rect? field = null, float burst=-1f, float scatter=0f)
+        float assembly, float alpha, float focus, float motion, Rect? field = null, float burst=-1f, float scatter=0f, float clarity=0f)
     {
         if (alpha <= 0f) return;
         // Both the in-place word and its confirmation reuse one cached, resolution-independent mesh.
@@ -242,7 +250,11 @@ internal sealed class PlaceQuestionPrint : IDisposable
         float scale = Mathf.Min(emPixels / em, maxWidth / label.Size.x);
         Vector2 size = label.Size * scale;
         var rect = new Rect(center - size * .5f, size);
-        if (label.PaintFloating(rect,assembly,alpha,focus,0f,motion,field,burst,scatter)) return;
+        // A negative survey signal draws a soft underprint from the cached
+        // glyph points. The landscape stays visible between words and letters.
+        if (clarity > 0 && burst < 0)
+            label.PaintFloating(rect,assembly,alpha,focus,-clarity,motion,field);
+        if (label.PaintFloating(rect,assembly,alpha,focus,clarity,motion,field,burst,scatter)) return;
         if (burst >= 0f)
         {
             float u=Mathf.SmoothStep(0,1,burst);

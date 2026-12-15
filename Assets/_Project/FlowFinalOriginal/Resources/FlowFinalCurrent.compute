@@ -1,0 +1,58 @@
+// xy = velocity (cells/s), z = pressure, w = divergence. Semi-Lagrangian
+// advection, explicit viscosity, then a pressure projection on a staggered grid.
+#pragma kernel Carry
+#pragma kernel Divergence
+#pragma kernel Relax
+#pragma kernel Project
+
+Texture2D<float4> _Source;
+SamplerState sampler_Source;
+RWTexture2D<float4> _Target;
+float4 _Step, _Wake;
+float _Signal;
+float4 cell(int2 p) { return _Source.Load(int3(clamp(p,0,int2(round(1/_Step.xy))-1),0)); }
+
+[numthreads(8,8,1)]
+void Carry(uint3 id:SV_DispatchThreadID)
+{
+    int2 p=id.xy;
+    if(_Signal<0) { _Target[p]=0; return; }
+    float4 v=cell(p);
+    float2 uv=(p+.5)*_Step.xy;
+    float dt=_Step.z,t=_Step.w;
+    float2 vel=_Source.SampleLevel(sampler_Source,uv-v.xy*dt*_Step.xy,0).xy;
+    float2 laplacian=cell(p+int2(1,0)).xy+cell(p-int2(1,0)).xy
+        +cell(p+int2(0,1)).xy+cell(p-int2(0,1)).xy-4*v.xy;
+    float2 d=(uv-_Wake.xy)/_Step.xy;
+    float2 push=_Signal*exp(-dot(d,d)/92)*(56*_Wake.zw+4.8*float2(-d.y,d.x));
+    float2 a=uv*float2(16.33333,14)+float2(-.29*t,.42*t);
+    float2 tide=4*float2(sin(a.x)*cos(a.y),-cos(a.x)*sin(a.y));
+    vel=(vel+dt*(push+tide+1.12*laplacian))*exp(-1.04*dt);
+    vel*=smoothstep(0,.061,min(uv,1-uv));
+    _Target[p]=float4(clamp(vel,-22,22),.91*v.z,0);
+}
+[numthreads(8,8,1)]
+void Divergence(uint3 id:SV_DispatchThreadID)
+{
+    int2 p=id.xy;
+    float4 c=cell(p);
+    c.w=c.x-cell(p-int2(1,0)).x+c.y-cell(p-int2(0,1)).y;
+    _Target[p]=c;
+}
+[numthreads(8,8,1)]
+void Relax(uint3 id:SV_DispatchThreadID)
+{
+    int2 p=id.xy;
+    float4 c=cell(p);
+    c.z=.25*(cell(p-int2(1,0)).z+cell(p+int2(1,0)).z+
+        cell(p-int2(0,1)).z+cell(p+int2(0,1)).z-c.w);
+    _Target[p]=c;
+}
+[numthreads(8,8,1)]
+void Project(uint3 id:SV_DispatchThreadID)
+{
+    int2 p=id.xy;
+    float4 c=cell(p);
+    c.xy-=float2(cell(p+int2(1,0)).z,cell(p+int2(0,1)).z)-c.zz;
+    _Target[p]=c;
+}

@@ -14,6 +14,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #include "../ThoughtFormationInk.hlsl"
 
             StructuredBuffer<uint> _Grains;
             StructuredBuffer<float2> _Sources;
@@ -117,7 +118,8 @@ Shader "UpperProjection/ThoughtGrainFormation"
             // cross sections in strand coordinates, so furniture never enters the flow.
             float4 channelSample(float x,float y)
             {
-                float2 cell=float2(_Plate%4,_Plate/4);
+                uint plate=(uint)max(0,_Plate);
+                float2 cell=float2(plate&3u,plate>>2);
                 float2 pixel=cell*float2(384,416)+float2(x,y);
                 return tex2Dlod(_RibbonChannels,float4(pixel.x/1536,1-pixel.y/1664,0,0));
             }
@@ -420,15 +422,6 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             return hidden;
                         }
                         if (role >= 129u && role <= 145u) light /= max(.5,_ThoughtGradeGain);
-                        if(wide && mask.x>.18 && mask.x<.24 &&
-                           (_Plate==7 || _Plate==13 || _Plate==14))
-                        {
-                            // Open up shaded surfaces on the figure studies. Keep
-                            // contour grain and limb poses, not dense photographic fill.
-                            float contourWeight=smoothstep(.045,.59,mask.w);
-                            light*=lerp(.42,1.37,contourWeight)*(.68+.59*seed.y);
-                        }
-
                         if (_Plate == 14 && (role == 129u || role == 130u))
                         {
                             float weight = ((rig >> 8) & 255u)/255.0;
@@ -626,6 +619,33 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 #else
                 radius *= flightSize;
                 #endif
+                // The gallery beer rig stores animation weights in the same
+                // channel as the GRN3 rim. Derive its stroke from light instead.
+                float3 ink=colour.rgb;
+                bool stippled=false;
+                #if defined(EXHIBITION_COMPOSITION)
+                    float gain=_ThoughtGradeGain;
+                    stippled=wide && gain>0;
+                    bool illustration=!horizon && !trail && !splinter;
+                #else
+                    float gain=.78;
+                    stippled=wide && _Plate==6;
+                    bool illustration=!horizon && objectRole!=256u;
+                #endif
+                if(stippled)
+                {
+                    float value=dot(ink,float3(.2126,.7152,.0722));
+                    float ridge=smoothstep(.065,.68,mask.w);
+                    if(_Plate==6 && objectRole!=156u) ridge=smoothstep(.17,.74,value);
+                    if(illustration)
+                    {
+                        float keep=formationStipple(value,ridge,random01(mixBits(bits+1861u)));
+                        light*=keep*(.99+.27*ridge);
+                        radius=lerp(radius,formationRadius(ridge,seed.y)*flightSize,.64);
+                        radius*=.78+.22*keep;
+                    }
+                    ink=formationInk(value*(1.20*gain));
+                }
                 if(wide && _ThoughtFlight.x>0){
                     // Leave some black paper between the light grains, including
                     // on very dense silhouettes and lit glass.
@@ -653,7 +673,8 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     o.pos.y = -o.pos.y;
                 #endif
                 o.disk=disk;
-                o.ink=saturate(colour.rgb*(.91+.18*seed.x)*light)*reveal;
+                ink*=max(0,(.91+.18*seed.x)*light);
+                o.ink=(stippled ? formationShoulder(ink) : saturate(ink))*reveal;
                 return o;
             }
 
@@ -680,15 +701,12 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 float glow=.24*pow(saturate(1-r),1.55);
                 float3 c=i.ink*max(core,glow*float3(1,.83,.62));
                 #else
-                float coverage=1-smoothstep(.43,1,r);
+                float coverage=_SheetScale>0 && _SheetScale<.999 ? formationDisc(i.disk) : 1-smoothstep(.43,1,r);
                 float3 c=i.ink*coverage;
                 #endif
                 #if defined(EXHIBITION_COMPOSITION)
-                    // The prior composition format can still render without a grade.
-                    if (_ThoughtGradeGain > 0) c=gradeThought(c,_ThoughtGradeGain);
-                #else
-                    if (_Plate==6 && _SheetScale>0 && _SheetScale<.999)
-                        c=gradeThought(c,.78);
+                    if (_ThoughtGradeGain > 0 && !(_SheetScale>0 && _SheetScale<.999))
+                        c=gradeThought(c,_ThoughtGradeGain);
                 #endif
                 #ifndef UNITY_COLORSPACE_GAMMA
                     c=GammaToLinearSpace(c);

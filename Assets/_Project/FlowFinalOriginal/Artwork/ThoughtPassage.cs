@@ -28,6 +28,11 @@ namespace FlowFinalOriginal
         internal static int TailSlot(string key) => Array.IndexOf(Tails,key switch
         {
             "m_catdoll_q" => "m_catdoll",
+            // Reuse the matching relief only. The film, sound and diary keep
+            // the original MA-6 tail id throughout the visit.
+            "m_catbeer_q" => "m_cute",
+            "m_catcamp" => "m_longtime",
+            "m_catsend" => "m_katalk",
             "m_longtime_n" => "m_longtime",
             "m_katalk_memo" => "m_katalk", "m_notice_memo" => "m_notice",   // 12/15 밤 폰 메모 쪽 새 키 (Dododoc)
             _ => key

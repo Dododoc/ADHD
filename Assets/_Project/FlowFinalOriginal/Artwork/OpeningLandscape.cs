@@ -46,6 +46,7 @@ internal sealed class OpeningLandscape : IDisposable
     internal static Vector2 FocusPoint(int route) => ThoughtHabitat.Center(route);
     internal int RouteAt(Vector2 eye,float aspect,int previous) => ThoughtHabitat.Hit(eye,previous);
     ThoughtHabitat habitat, familyPreview, fadingPreview;
+    internal RenderTexture TakeScenery() => habitat?.TakeScenery();
     readonly ThoughtHabitat[] previewRooms = new ThoughtHabitat[3];
     float changeAt = -10f, fadingAge;
     MindSpaceProfile previewProfile;
@@ -276,7 +277,7 @@ internal sealed class OpeningLandscape : IDisposable
         int width=Mathf.Clamp(camera.pixelWidth,640,2560);
         int height=Mathf.Clamp(Mathf.RoundToInt(width/aspect),180,2160);
         // Faint shafts and cloud interiors accumulate in linear light below one 8-bit step.
-        var format=(habitat?.UsesSurveyDots == true || familyPreview?.UsesSurveyDots == true) && SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+        var format=(habitat?.NeedsHalfPlate == true || familyPreview?.NeedsHalfPlate == true) && SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
             ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32;
         if(!plate || plate.format!=format || plate.width!=width || plate.height!=height || !plate.IsCreated())
         {
@@ -308,9 +309,11 @@ internal sealed class OpeningLandscape : IDisposable
             memory[i]=Mathf.Lerp(memory[i],inside && route==i ? 1 : 0,1-Mathf.Exp(-Time.unscaledDeltaTime*2));
         float aspect=plateAspect>0 ? plateAspect : Mathf.Max(.25f,camera.pixelRect.width/Mathf.Max(1,camera.pixelRect.height));
         bool resized=PreparePlate(camera,aspect);
+        bool wall = plateAspect > 0 && liveArbor && face != null;
+        ink.SetFloat("_WholeWall",wall ? 1 : 0);
         int height=plate.height;
-        // A 45 Hz interval skips every other frame on a 60 Hz output.
-        float step=liveArbor && elapsed<RevealTime ? 1f/90f : 1f/45f;
+        // Avoid quantising a 60 Hz forward glide to every other display frame.
+        float step=liveArbor && (elapsed<RevealTime || (wall && release>=0)) ? 1f/90f : 1f/45f;
         if(!resized && elapsed>=lastDraw && elapsed-lastDraw<step) return;
         float previousPace=response.x;
         if(liveArbor){
@@ -363,7 +366,7 @@ internal sealed class OpeningLandscape : IDisposable
         float blend = Ease(0,.58f,elapsed-changeAt);
         float phase=previewPhase+Mathf.Max(0,release)*MindSpaceProfile.MotionRate(previewProfile.Pace);
         if (fadingPreview != null && blend < 1f)
-            fadingPreview.Draw(draw,fadingAge,-1,aspect,eye,inside,height,1f-blend,phase,response.y,true,response.x);
+            fadingPreview.Draw(draw,fadingAge,-1,aspect,eye,inside,height,1f-blend,phase,response.y,true,response.x,wall);
         else if (fadingPreview != null && habitat != null)
         {
             fadingPreview.Dispose();
@@ -374,14 +377,20 @@ internal sealed class OpeningLandscape : IDisposable
             float dwell = Mathf.Max(0,previewPhase-roomStartPhase);
             // Stay near the entrance while the viewer considers the next question.
             previewAge = PreviewEntryAge+1.6f*(1-Mathf.Exp(-.15f*dwell));
-            familyPreview.Draw(draw,previewAge,-1,aspect,eye,inside,height,blend,previewPhase,response.y,true,response.x);
+            familyPreview.Draw(draw,previewAge,-1,aspect,eye,inside,height,blend,previewPhase,response.y,true,response.x,wall);
         }
         if(habitat!=null && release>=0)
         {
             if (carriedAge>0)
-                habitat.Draw(draw,release+carriedAge,dispersal,aspect,eye,inside,height,blend,phase,-1,true);
+            {
+                // Match the preview's derivative and accelerate continuously.
+                // Dwell time, the dissolve and the lower player keep their own clocks.
+                float speed=.15f*(PreviewEntryAge+1.6f-carriedAge)*MindSpaceProfile.MotionRate(previewProfile.Pace);
+                float glide=release-.88f*(1-speed)*(1-Mathf.Exp(-release/.88f));
+                habitat.Draw(draw,carriedAge+glide,dispersal,aspect,eye,inside,height,blend,phase,-1,true,wall:wall);
+            }
             else
-                habitat.Draw(draw,release,dispersal,aspect,eye,inside,height,blend);
+                habitat.Draw(draw,release,dispersal,aspect,eye,inside,height,blend,wall:wall);
         }
         Graphics.ExecuteCommandBuffer(draw);
         scene.SetTexture("_OpeningThreads",plate);
