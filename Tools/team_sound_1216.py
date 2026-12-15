@@ -85,11 +85,11 @@ def plan(team):
     out += [
         S("t16_grill_C01", "C0-1", 1.62, F("sfx16_grill_sizzle_strong"), 0.34),
         S("t16_cart_K0a1_a", "K0a-1", 7.24, f"{AMB}/amb15_cart_roll.wav", 0.45, 0.05, 0.15),
-        S("t16_cart_K0a1_b", "K0a-1", 16.81, f"{AMB}/amb15_cart_roll.wav", 0.45, 0.15, 0),
+        # t16_cart_K0a1_b: 12/16 오후 뺌 (카트 파일 10초라 첫 카트 소리와 8초 두 겹, Art/Review/sound_audit_1216)
         S("t16_steps_K2a1", "K2a-1", 2.11, F("sfx16_steps_out"), 0.8, note="팀원: 발소리 길이 맞게 자르기 → 2.6초(1초 페이드)"),
         S("t16_steps_K2b1", "K2b-1", 0.31, F("sfx16_steps_out"), 0.8),
         S("t16_click_K32s", "K3-2s", 9.85, F("sfx16_car_click"), 0.8, 0.2, 0, note="팀원 10.09초는 컷(10초)이 끝난 뒤라 안 울려서 9.85초로"),
-        S("t16_chair_K42", "K4-2", 5.93, F("sfx16_chair_sit"), 0.27),
+        S("t16_chair_C01", "C0-1", 0.6, F("sfx16_chair_sit"), 0.27),   # 12/16 오후: K4-2 꼬리를 잘라 앉는 그림은 C0-1 0.6초 (카메라가 내려감)
         S("t16_steps_M51", "M5-1", 2.21, F("sfx16_steps_fast_m51"), 0.89),
         S("t16_toy_M52", "M5-2", 4.9, F("sfx16_toy_rattle"), 0.46, note="팀원: 괜찮은 소리 하나만 → 1.3초 한 번"),
         S("t16_meow_O4", "O-4", 1.23, F("sfx16_cat_meow"), 0.1, 0.5, 0.3),
@@ -128,17 +128,18 @@ def plan(team):
 
 
 # 팀원 바탕 변경 중 받는 것 (나머지는 지금 것 그대로 — 보고에 적음)
+STANDING = {"K0k-1", "K0k-1k", "K0l-1", "K0m-1"}   # 12/16 오후 소리 점검: 서서 보다 폰을 드는 컷 → 걷는 발소리 · 카트 바퀴 없음
 def amb_update(cur, team):
     ta = {a["id"]: a for a in team["amb"]}
     A = {a["id"]: a for a in cur["amb"]}
     A["amb_mart"]["vol"] = ta["amb_mart"]["vol"]                                  # 마트 바탕 줄임 0.4
     A["amb_night"]["vol"], A["amb_night"]["fade"] = ta["amb_night"]["vol"], ta["amb_night"]["fade"]
     A["amb_grill"]["cuts"] = sorted(set(A["amb_grill"]["cuts"]) | {"C3-1", "E1-1", "E1-1d"})   # 그릴 보이는 컷
-    A["amb_cart"]["cuts"] = sorted(set(A["amb_cart"]["cuts"]) - {"K0a-1", "K2-1a"})           # K0a-1은 사건 두 개로
+    A["amb_cart"]["cuts"] = sorted(set(A["amb_cart"]["cuts"]) - {"K0a-1", "K2-1a"} - STANDING)   # K0a-1은 사건으로. 12/16 오후: 서 있는 컷 뺌
     A["amb_car"]["cuts"] = sorted(set(A["amb_car"]["cuts"]) | {"O-4"})
     A["amb_car"]["file"] = f"{AMB}/amb16_car_idle.wav"                                        # O-2 메모: 차 소리 더 크게 (+6dB)
-    A["amb_parking"]["cuts"] = ["K3-1b"]; A["amb_parking"]["vol"] = 0.6                       # 팀원은 다 뺌 → 밖에서 트렁크 싣는 컷만 작게
-    walk = sorted(set(A["amb_cart"]["cuts"]))
+    A["amb_parking"]["cuts"] = ["K3-1b", "K3-1c"]; A["amb_parking"]["vol"] = 0.6              # 팀원은 다 뺌 → 밖에서 트렁크 싣는 컷 · 차에 타는 컷(12/16 오후, 조용하던 2.6초)
+    walk = sorted(set(A["amb_cart"]["cuts"]) - {"M5-1"})   # 12/16 오후: M5-1은 급한 발소리 사건과 두 겹
     A["amb_steps"] = {"id": "amb_steps", "file": f"{AMB}/amb16_steps_mart.wav", "cuts": walk, "vol": 0.5, "fade": 0.6}   # MA-1 메모: 카트 소리랑 걷는 소리
     k2 = [c for c in sorted(n[:-4] for n in os.listdir(P("Art", "Video", "play")) if n.endswith(".mp4")) if c.startswith("K2")]
     A["amb_checkout"] = {"id": "amb_checkout", "file": f"{AMB}/amb16_checkout.wav", "cuts": k2, "vol": 0.45, "fade": 1.0}

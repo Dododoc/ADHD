@@ -5,7 +5,7 @@ sound_cues.json의 v_ 사건(대사) 하나 = 영상 하나. 같은 대사가 �
 - 'cue>X' 대사(컷 시계 밖, cue_before 멈춤 동안): 앞 컷 끝 2초 + 멈춤(hold초, 끝 화면 정지) + X 컷.
   앞 컷은 그 멈춤이 실제로 걸리는 경로 하나를 골라요 (탄 고기 = 캠프 꼬리의 마지막 컷).
 - 소리: Tools/sound_path_preview.py와 같은 방식 (바탕 반복 + 사건 · 대사, vol/fin/fout/prev 반영, 덕킹 · 분기 대기 시간은 뺌).
-- 위에 작은 자막: 번호 · 대사 파일 · 컷 · 초 · 대사 글. 대사가 나오는 동안 아래에 대사 글을 크게.
+- 위에 작은 자막: 번호 · 대사 파일 · 컷 · 초 · 대사 글. (12/16 오후: 아래 큰 대사 글은 뺌)
 쓰는 법: python Tools/voice_scene_review.py [--only V05] [--jobs 4]
 결과: Art/Review/voice_scenes_1216/index.html, clips/<번호>_<대사파일>_<컷>.mp4
 """
@@ -251,9 +251,7 @@ def render(n, cue, pl, line, amb, sfx, out_path):
         fp.write(esc_txt(line))
     vt0, vt1 = pl["voice_t"], pl["voice_t"] + pl["vlen"]
     draw = (f"drawtext=fontfile='{FONT}':textfile=top_{n:03d}.txt:fontsize=20:fontcolor=white:line_spacing=6:"
-            f"box=1:boxcolor=black@0.6:boxborderw=8:x=12:y=12,"
-            f"drawtext=fontfile='{FONT}':textfile=line_{n:03d}.txt:fontsize=34:fontcolor=yellow:"
-            f"box=1:boxcolor=black@0.65:boxborderw=12:x=(w-text_w)/2:y=h-text_h-40:enable='between(t,{vt0:.2f},{vt1:.2f})'")
+            f"box=1:boxcolor=black@0.6:boxborderw=8:x=12:y=12")   # 12/16 오후 사용자 "자막 없애줘": 아래 큰 대사 글은 뺌 (게임 자막도 꺼져 있음)
     vf = ";".join(vparts) + ";" + "".join(f"[v{k}]" for k in range(nv)) + f"concat=n={nv}:v=1:a=0,{draw}[v]"
     if labels:
         mix = "".join(f"[{l}]" for l in labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,apad,atrim=0:{total:.3f},alimiter=limit=0.95[a]"

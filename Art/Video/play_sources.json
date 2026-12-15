@@ -375,8 +375,8 @@
   "K0a-1": {
    "file": "Art/Video/A_1211/pace1216/K0a-1_pace.mp4",
    "from": 0,
-   "frames": 302,
-   "note": "12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4"
+   "frames": 273,
+   "note": "12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4 + 12/16 손잡이 잡기 전 110~139 뺌 (Tools/pace_1216b.py)"
   },
   "K1-1a": {
    "file": "Art/Video/A_1211/pace1215/K1-1a_pace.mp4",
@@ -822,6 +822,18 @@
    "from": 0,
    "frames": 60,
    "note": "12/16 속도 손질 [(0, 36, 'head')] (Tools/pace_1216.py). 예전: units"
+  },
+  "T-1b": {
+   "file": "Art/Video/A_1211/pace1216/T-1b_whip.mp4",
+   "from": 0,
+   "frames": 68,
+   "note": "12/16 오후 휙 돌아보기: 앞 12 + 돌기 36~96 3배속(평균 흐림) + 끝 96~132 (Tools/whip_turn_1216.py). 예전: units"
+  },
+  "T-1c": {
+   "file": "Art/Video/A_1211/pace1216/T-1c_whip.mp4",
+   "from": 0,
+   "frames": 66,
+   "note": "12/16 오후 휙 돌아보기: 앞 12 + 돌기 30~84 3배속(평균 흐림) + 끝 84~120 (Tools/whip_turn_1216.py). 예전: units"
   }
  }
 }

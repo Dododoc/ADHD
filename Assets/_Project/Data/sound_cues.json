@@ -26,7 +26,8 @@
    "id": "amb_parking",
    "file": "Assets/_Project/Audio/Ambience/amb15_parking.wav",
    "cuts": [
-    "K3-1b"
+    "K3-1b",
+    "K3-1c"
    ],
    "vol": 0.6,
    "fade": 2.0
@@ -144,13 +145,9 @@
    "file": "Assets/_Project/Audio/Ambience/amb16_steps_mart.wav",
    "cuts": [
     "K0b-1",
-    "K0k-1",
-    "K0k-1k",
     "K0k-2",
     "K0k-3",
-    "K0l-1",
     "K0l-2",
-    "K0m-1",
     "K0m-2",
     "K1-1",
     "K1-1f",
@@ -159,7 +156,6 @@
     "K2-1k",
     "K2-1m",
     "K2-1n",
-    "M5-1",
     "M6-1w",
     "MA-1",
     "MA-3",
@@ -175,13 +171,9 @@
    "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
    "cuts": [
     "K0b-1",
-    "K0k-1",
-    "K0k-1k",
     "K0k-2",
     "K0k-3",
-    "K0l-1",
     "K0l-2",
-    "K0m-1",
     "K0m-2",
     "K1-1",
     "K1-1f",
@@ -582,706 +574,6 @@
    "prev": null
   },
   {
-   "id": "v_V01_car_plan_O-3",
-   "file": "Art/Audio/voice/V01_car_plan.mp3",
-   "cut": "O-3",
-   "at": 1.7,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V02_butcher_call_S0-2",
-   "file": "Art/Audio/voice/V02_butcher_call.mp3",
-   "cut": "S0-2",
-   "at": 1.43,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V03_sampler_offer_M2-1",
-   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
-   "cut": "M2-1",
-   "at": 5.0,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V03_sampler_offer_M2-1m",
-   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
-   "cut": "M2-1m",
-   "at": 5.3,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V03_sampler_offer_M2-1s",
-   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
-   "cut": "M2-1s",
-   "at": 4.0,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V04_sampler_sale_M2-1c",
-   "file": "Art/Audio/voice/V04_sampler_sale.mp3",
-   "cut": "M2-1c",
-   "at": 1.9,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0a-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0a-1",
-   "at": 9.6,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0b-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0b-1",
-   "at": 6.66,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0c-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0c-1",
-   "at": 6.81,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0d-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0d-1",
-   "at": 8.89,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0e-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0e-1",
-   "at": 8.45,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0g-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0g-1",
-   "at": 7.84,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0i-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0i-1",
-   "at": 7.4,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0j-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0j-1",
-   "at": 8.42,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0k-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0k-1",
-   "at": 4.51,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0k-1k",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0k-1k",
-   "at": 2.88,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0l-1",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0l-1",
-   "at": 4.36,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K0m-2",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K0m-2",
-   "at": 1.73,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V05_call_where_K1-1f",
-   "file": "Art/Audio/voice/V05_call_where.mp3",
-   "cut": "K1-1f",
-   "at": 1.0,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V07_cashier_next_K1-1",
-   "file": "Art/Audio/voice/V07_cashier_next.mp3",
-   "cut": "K1-1",
-   "at": 3.5,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V07_cashier_next_K1-1a",
-   "file": "Art/Audio/voice/V07_cashier_next.mp3",
-   "cut": "K1-1a",
-   "at": 3.5,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V07_cashier_next_K1-1k",
-   "file": "Art/Audio/voice/V07_cashier_next.mp3",
-   "cut": "K1-1k",
-   "at": 3.5,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V07_cashier_next_K1-1m",
-   "file": "Art/Audio/voice/V07_cashier_next.mp3",
-   "cut": "K1-1m",
-   "at": 3.5,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V07_cashier_next_K1-1n",
-   "file": "Art/Audio/voice/V07_cashier_next.mp3",
-   "cut": "K1-1n",
-   "at": 3.5,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V08_minsu_wheremeat_K2-1",
-   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
-   "cut": "K2-1",
-   "at": 1.65,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V08_minsu_wheremeat_K2-1n",
-   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
-   "cut": "K2-1n",
-   "at": 1.65,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V08_minsu_wheremeat_K2h-1m",
-   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
-   "cut": "K2h-1m",
-   "at": 0.67,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V09_minsu_illget_K2h-1",
-   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
-   "cut": "K2h-1",
-   "at": 4.59,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V09_minsu_illget_K2h-1m",
-   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
-   "cut": "K2h-1m",
-   "at": 4.59,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V09_minsu_illget_K2h-1n",
-   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
-   "cut": "K2h-1n",
-   "at": 4.59,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V10_minsu_ramen_K2b-1",
-   "file": "Art/Audio/voice/V10_minsu_ramen.mp3",
-   "cut": "K2b-1",
-   "at": 0.75,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V11_minsu_beer_K2d-1",
-   "file": "Art/Audio/voice/V11_minsu_beer.mp3",
-   "cut": "K2d-1",
-   "at": 0.65,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V12_minsu_getin_K3-1b",
-   "file": "Art/Audio/voice/V12_minsu_getin.mp3",
-   "cut": "K3-1b",
-   "at": 1.92,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V34_minsu_yougrill_K3-3",
-   "file": "Art/Audio/voice/V34_minsu_yougrill.mp3",
-   "cut": "K3-3",
-   "at": 8.7,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V13_M_late_K4-1",
-   "file": "Art/Audio/voice/V13_M_late.mp3",
-   "cut": "K4-1",
-   "at": 2.16,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V14_minsu_sorry_K4-1",
-   "file": "Art/Audio/voice/V14_minsu_sorry.mp3",
-   "cut": "K4-1",
-   "at": 3.9,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V16_B_burning_cue>T-1b",
-   "file": "Art/Audio/voice/V16_B_burning.mp3",
-   "cut": "cue>T-1b",
-   "at": 0.0,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V16_B_burning_cue>T-1c",
-   "file": "Art/Audio/voice/V16_B_burning.mp3",
-   "cut": "cue>T-1c",
-   "at": 0.0,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V16_B_burning_cue>T-3",
-   "file": "Art/Audio/voice/V16_B_burning.mp3",
-   "cut": "cue>T-3",
-   "at": 0.0,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V17_B_newbatch_T-3",
-   "file": "Art/Audio/voice/V17_B_newbatch.mp3",
-   "cut": "T-3",
-   "at": 0.3,
-   "vol": 1.0,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V17s_B_sigh_T-3",
-   "file": "Art/Audio/voice/V17s_B_sigh.mp3",
-   "cut": "T-3",
-   "at": 4.9,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V18_B_askedthing_E1-1",
-   "file": "Art/Audio/voice/V18_B_askedthing.mp3",
-   "cut": "E1-1",
-   "at": 1.05,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V18_B_askedthing_E1-1d",
-   "file": "Art/Audio/voice/V18_B_askedthing.mp3",
-   "cut": "E1-1d",
-   "at": 1.05,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V19_B_memory_blank_E1-2",
-   "file": "Art/Audio/voice/V19_B_memory_blank.mp3",
-   "cut": "E1-2",
-   "at": 0.2,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V19_B_memory_blank_E1-2d",
-   "file": "Art/Audio/voice/V19_B_memory_blank.mp3",
-   "cut": "E1-2d",
-   "at": 0.2,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V20_B_lookaround_E2-2",
-   "file": "Art/Audio/voice/V20_B_lookaround.mp3",
-   "cut": "E2-2",
-   "at": 2.45,
-   "vol": 0.72,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V20_B_lookaround_E2-2b",
-   "file": "Art/Audio/voice/V20_B_lookaround.mp3",
-   "cut": "E2-2b",
-   "at": 2.45,
-   "vol": 0.72,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V21_hero_newramen_E3-1",
-   "file": "Art/Audio/voice/V21_hero_newramen.mp3",
-   "cut": "E3-1",
-   "at": 0.36,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V22_hero_newbeer_E3-1b",
-   "file": "Art/Audio/voice/V22_hero_newbeer.mp3",
-   "cut": "E3-1b",
-   "at": 0.36,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V23_hero_movie_E3-1",
-   "file": "Art/Audio/voice/V23_hero_movie.mp3",
-   "cut": "E3-1",
-   "at": 1.74,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V23_hero_movie_E3-1b",
-   "file": "Art/Audio/voice/V23_hero_movie.mp3",
-   "cut": "E3-1b",
-   "at": 1.74,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V24_B_uhhuh_E3-1",
-   "file": "Art/Audio/voice/V24_B_uhhuh.mp3",
-   "cut": "E3-1",
-   "at": 2.25,
-   "vol": 0.75,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V24_B_uhhuh_E3-1b",
-   "file": "Art/Audio/voice/V24_B_uhhuh.mp3",
-   "cut": "E3-1b",
-   "at": 2.25,
-   "vol": 0.75,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V25_hero_breakfast_E3-2",
-   "file": "Art/Audio/voice/V25_hero_breakfast.mp3",
-   "cut": "E3-2",
-   "at": 0.35,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V25_hero_breakfast_E3-2b",
-   "file": "Art/Audio/voice/V25_hero_breakfast.mp3",
-   "cut": "E3-2b",
-   "at": 0.35,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V26_B_wasntmovie_E3-2",
-   "file": "Art/Audio/voice/V26_B_wasntmovie.mp3",
-   "cut": "E3-2",
-   "at": 1.05,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V26_B_wasntmovie_E3-2b",
-   "file": "Art/Audio/voice/V26_B_wasntmovie.mp3",
-   "cut": "E3-2b",
-   "at": 1.05,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V27_hero_lasttime_E3-2",
-   "file": "Art/Audio/voice/V27_hero_lasttime.mp3",
-   "cut": "E3-2",
-   "at": 1.93,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V27_hero_lasttime_E3-2b",
-   "file": "Art/Audio/voice/V27_hero_lasttime.mp3",
-   "cut": "E3-2b",
-   "at": 1.93,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V28_B_breathe_E3-2",
-   "file": "Art/Audio/voice/V28_B_breathe.mp3",
-   "cut": "E3-2",
-   "at": 2.73,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V28_B_breathe_E3-2b",
-   "file": "Art/Audio/voice/V28_B_breathe.mp3",
-   "cut": "E3-2b",
-   "at": 2.73,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V29_B_busy_E4-3",
-   "file": "Art/Audio/voice/V29_B_busy.mp3",
-   "cut": "E4-3",
-   "at": 0.8,
-   "vol": 0.8,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V30_minsu_whatdoing_E5-2",
-   "file": "Art/Audio/voice/V30_minsu_whatdoing.mp3",
-   "cut": "E5-2",
-   "at": 1.05,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V30_minsu_whatdoing_E5-2b",
-   "file": "Art/Audio/voice/V30_minsu_whatdoing.mp3",
-   "cut": "E5-2b",
-   "at": 0.0,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V31_minsu_stop_E5-2c",
-   "file": "Art/Audio/voice/V31_minsu_stop.mp3",
-   "cut": "E5-2c",
-   "at": 0.6,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V31_minsu_stop_E5-2b",
-   "file": "Art/Audio/voice/V31_minsu_stop.mp3",
-   "cut": "E5-2b",
-   "at": 1.9,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V32_M_plate_E6-1",
-   "file": "Art/Audio/voice/V32_M_plate.mp3",
-   "cut": "E6-1",
-   "at": 0.3,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V32_M_plate_E6-1d",
-   "file": "Art/Audio/voice/V32_M_plate.mp3",
-   "cut": "E6-1d",
-   "at": 0.3,
-   "vol": 0.85,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V33_M_plate2_E6-2",
-   "file": "Art/Audio/voice/V33_M_plate2.mp3",
-   "cut": "E6-2",
-   "at": 1.35,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "v_V33_M_plate2_E6-2d",
-   "file": "Art/Audio/voice/V33_M_plate2.mp3",
-   "cut": "E6-2d",
-   "at": 1.35,
-   "vol": 0.9,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
    "id": "t16_grill_C01",
    "file": "Assets/_Project/Audio/SFX/sfx16_grill_sizzle_strong.wav",
    "cut": "C0-1",
@@ -1295,20 +587,10 @@
    "id": "t16_cart_K0a1_a",
    "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
    "cut": "K0a-1",
-   "at": 4.99,
+   "at": 4.58,
    "vol": 0.45,
    "fin": 0.05,
    "fout": 0.15,
-   "prev": null
-  },
-  {
-   "id": "t16_cart_K0a1_b",
-   "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
-   "cut": "K0a-1",
-   "at": 7.6,
-   "vol": 0.45,
-   "fin": 0.15,
-   "fout": 0,
    "prev": null
   },
   {
@@ -1344,10 +626,10 @@
    "note": "팀원 10.09초는 컷(10초)이 끝난 뒤라 안 울려서 9.85초로"
   },
   {
-   "id": "t16_chair_K42",
+   "id": "t16_chair_C01",
    "file": "Assets/_Project/Audio/SFX/sfx16_chair_sit.wav",
-   "cut": "K4-2",
-   "at": 5.21,
+   "cut": "C0-1",
+   "at": 0.6,
    "vol": 0.27,
    "fin": 0,
    "fout": 0,
@@ -1844,6 +1126,636 @@
    "vol": 0.15,
    "fin": 0,
    "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "v_V01_car_plan_O-3",
+   "file": "Art/Audio/voice/V01_car_plan.mp3",
+   "cut": "O-3",
+   "at": 1.7,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V02_butcher_call_S0-2",
+   "file": "Art/Audio/voice/V02_butcher_call.mp3",
+   "cut": "S0-2",
+   "at": 1.43,
+   "vol": 0.7,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V03_sampler_offer_M2-1",
+   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
+   "cut": "M2-1",
+   "at": 5.0,
+   "vol": 0.7,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V03_sampler_offer_M2-1m",
+   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
+   "cut": "M2-1m",
+   "at": 5.3,
+   "vol": 0.7,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V03_sampler_offer_M2-1s",
+   "file": "Art/Audio/voice/V03_sampler_offer.mp3",
+   "cut": "M2-1s",
+   "at": 4.0,
+   "vol": 0.7,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V04_sampler_sale_M2-1c",
+   "file": "Art/Audio/voice/V04_sampler_sale.mp3",
+   "cut": "M2-1c",
+   "at": 1.9,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0a-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0a-1",
+   "at": 8.39,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0b-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0b-1",
+   "at": 6.66,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0c-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0c-1",
+   "at": 6.81,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0d-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0d-1",
+   "at": 8.89,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0e-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0e-1",
+   "at": 8.45,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0g-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0g-1",
+   "at": 7.84,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0i-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0i-1",
+   "at": 7.4,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0j-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0j-1",
+   "at": 8.42,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0k-1",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0k-1",
+   "at": 4.51,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0k-1k",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0k-1k",
+   "at": 2.88,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K0k-3",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0k-3",
+   "at": 0.3,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": "K0l-1"
+  },
+  {
+   "id": "v_V05_call_where_K0m-2",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K0m-2",
+   "at": 1.73,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V05_call_where_K1-1f",
+   "file": "Art/Audio/voice/V05_call_where.mp3",
+   "cut": "K1-1f",
+   "at": 1.0,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V08_minsu_wheremeat_K2h-1",
+   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
+   "cut": "K2h-1",
+   "at": 4.0,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V08_minsu_wheremeat_K2h-1m",
+   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
+   "cut": "K2h-1m",
+   "at": 5.2,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V08_minsu_wheremeat_K2h-1n",
+   "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
+   "cut": "K2h-1n",
+   "at": 5.33,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V09_minsu_illget_K2h-1",
+   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
+   "cut": "K2h-1",
+   "at": 5.95,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V09_minsu_illget_K2h-1m",
+   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
+   "cut": "K2h-1m",
+   "at": 6.1,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V09_minsu_illget_K2h-1n",
+   "file": "Art/Audio/voice/V09_minsu_illget.mp3",
+   "cut": "K2h-1n",
+   "at": 6.1,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V10_minsu_ramen_K2b-1",
+   "file": "Art/Audio/voice/V10_minsu_ramen.mp3",
+   "cut": "K2b-1",
+   "at": 0.75,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V11_minsu_beer_K2d-1",
+   "file": "Art/Audio/voice/V11_minsu_beer.mp3",
+   "cut": "K2d-1",
+   "at": 0.65,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V12_minsu_getin_K3-1c",
+   "file": "Art/Audio/voice/V12_minsu_getin.mp3",
+   "cut": "K3-1c",
+   "at": 5.0,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V34_minsu_yougrill_K3-3",
+   "file": "Art/Audio/voice/V34_minsu_yougrill.mp3",
+   "cut": "K3-3",
+   "at": 8.7,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V13_M_late_K4-1",
+   "file": "Art/Audio/voice/V13_M_late.mp3",
+   "cut": "K4-1",
+   "at": 2.16,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V14_minsu_sorry_K4-1",
+   "file": "Art/Audio/voice/V14_minsu_sorry.mp3",
+   "cut": "K4-1",
+   "at": 3.9,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V16_B_burning_cue>T-1b",
+   "file": "Art/Audio/voice/V16_B_burning.mp3",
+   "cut": "cue>T-1b",
+   "at": 0.0,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V16_B_burning_cue>T-1c",
+   "file": "Art/Audio/voice/V16_B_burning.mp3",
+   "cut": "cue>T-1c",
+   "at": 0.0,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V16_B_burning_cue>T-3",
+   "file": "Art/Audio/voice/V16_B_burning.mp3",
+   "cut": "cue>T-3",
+   "at": 0.0,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V17_B_newbatch_T-3",
+   "file": "Art/Audio/voice/V17_B_newbatch.mp3",
+   "cut": "T-3",
+   "at": 0.3,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V17s_B_sigh_T-3",
+   "file": "Art/Audio/voice/V17s_B_sigh.mp3",
+   "cut": "T-3",
+   "at": 5.38,
+   "vol": 0.7,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V18_B_askedthing_E1-1",
+   "file": "Art/Audio/voice/V18_B_askedthing.mp3",
+   "cut": "E1-1",
+   "at": 1.05,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V18_B_askedthing_E1-1d",
+   "file": "Art/Audio/voice/V18_B_askedthing.mp3",
+   "cut": "E1-1d",
+   "at": 1.05,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V20_B_lookaround_E2-2",
+   "file": "Art/Audio/voice/V20_B_lookaround.mp3",
+   "cut": "E2-2",
+   "at": 2.45,
+   "vol": 0.72,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V20_B_lookaround_E2-2b",
+   "file": "Art/Audio/voice/V20_B_lookaround.mp3",
+   "cut": "E2-2b",
+   "at": 2.45,
+   "vol": 0.72,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V21_hero_newramen_E3-1",
+   "file": "Art/Audio/voice/V21_hero_newramen.mp3",
+   "cut": "E3-1",
+   "at": 0.36,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V22_hero_newbeer_E3-1b",
+   "file": "Art/Audio/voice/V22_hero_newbeer.mp3",
+   "cut": "E3-1b",
+   "at": 0.36,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V23_hero_movie_E3-1",
+   "file": "Art/Audio/voice/V23_hero_movie.mp3",
+   "cut": "E3-1",
+   "at": 1.74,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V23b_hero_movie_beer_E3-1b",
+   "file": "Art/Audio/voice/V23_hero_movie.mp3",
+   "cut": "E3-1b",
+   "at": 1.74,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V24_B_uhhuh_E3-1",
+   "file": "Art/Audio/voice/V24_B_uhhuh.mp3",
+   "cut": "E3-1",
+   "at": 2.25,
+   "vol": 0.75,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V24_B_uhhuh_E3-1b",
+   "file": "Art/Audio/voice/V24_B_uhhuh.mp3",
+   "cut": "E3-1b",
+   "at": 2.25,
+   "vol": 0.75,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V25_hero_breakfast_E3-2",
+   "file": "Art/Audio/voice/V25_hero_breakfast.mp3",
+   "cut": "E3-2",
+   "at": 0.35,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V25_hero_breakfast_E3-2b",
+   "file": "Art/Audio/voice/V25_hero_breakfast.mp3",
+   "cut": "E3-2b",
+   "at": 0.35,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V26_B_wasntmovie_E3-2",
+   "file": "Art/Audio/voice/V26_B_wasntmovie.mp3",
+   "cut": "E3-2",
+   "at": 1.05,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V26_B_wasntmovie_E3-2b",
+   "file": "Art/Audio/voice/V26_B_wasntmovie.mp3",
+   "cut": "E3-2b",
+   "at": 1.05,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V27_hero_lasttime_E3-2",
+   "file": "Art/Audio/voice/V27_hero_lasttime.mp3",
+   "cut": "E3-2",
+   "at": 1.93,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V27_hero_lasttime_E3-2b",
+   "file": "Art/Audio/voice/V27_hero_lasttime.mp3",
+   "cut": "E3-2b",
+   "at": 1.93,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V28_B_breathe_E3-2",
+   "file": "Art/Audio/voice/V28_B_breathe.mp3",
+   "cut": "E3-2",
+   "at": 2.73,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V28_B_breathe_E3-2b",
+   "file": "Art/Audio/voice/V28_B_breathe.mp3",
+   "cut": "E3-2b",
+   "at": 2.73,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V29_B_busy_E4-3",
+   "file": "Art/Audio/voice/V29_B_busy.mp3",
+   "cut": "E4-3",
+   "at": 0.8,
+   "vol": 0.8,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V30_minsu_whatdoing_E5-2",
+   "file": "Art/Audio/voice/V30_minsu_whatdoing.mp3",
+   "cut": "E5-2",
+   "at": 2.7,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V30_minsu_whatdoing_E5-2b",
+   "file": "Art/Audio/voice/V30_minsu_whatdoing.mp3",
+   "cut": "E5-2b",
+   "at": 0.36,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V31_minsu_stop_E5-2c",
+   "file": "Art/Audio/voice/V31_minsu_stop.mp3",
+   "cut": "E5-2c",
+   "at": 1.25,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V31_minsu_stop_E5-2b",
+   "file": "Art/Audio/voice/V31_minsu_stop.mp3",
+   "cut": "E5-2b",
+   "at": 2.25,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V32_M_plate_E6-1",
+   "file": "Art/Audio/voice/V32_M_plate.mp3",
+   "cut": "E6-1",
+   "at": 0.3,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V32_M_plate_E6-1d",
+   "file": "Art/Audio/voice/V32_M_plate.mp3",
+   "cut": "E6-1d",
+   "at": 0.3,
+   "vol": 0.85,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V33_M_plate2_E6-2",
+   "file": "Art/Audio/voice/V33_M_plate2.mp3",
+   "cut": "E6-2",
+   "at": 1.35,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "v_V33_M_plate2_E6-2d",
+   "file": "Art/Audio/voice/V33_M_plate2.mp3",
+   "cut": "E6-2d",
+   "at": 1.35,
+   "vol": 0.9,
+   "fin": 0.0,
+   "fout": 0.0,
    "prev": null
   }
  ]

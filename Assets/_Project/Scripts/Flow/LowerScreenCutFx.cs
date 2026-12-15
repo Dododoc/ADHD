@@ -53,6 +53,8 @@ namespace ADHD.Flow
         [SerializeField] Vector4 quickBlinkSeconds = new Vector4(0.05f, 0.09f, 0.03f, 0.17f);
         [Tooltip("짧은 깜빡임: 뜬 뒤 흐림이 걷히는 초")]
         [SerializeField] float quickBlurAfter = 0.22f;
+        [Tooltip("12/16 컷 안 이음(flow.json mid_blink)도 짧은 깜빡임으로")]
+        [SerializeField] bool midBlinkQuick = true;
 
         [Header("눈꺼풀 모양 (12/14)")]
         [Tooltip("눈꺼풀 끝이 둥근 정도: 가운데가 양 끝보다 이만큼(화면 높이 비율) 더 열려 있음. 0 = 일자")]
@@ -244,16 +246,19 @@ namespace ADHD.Flow
             }
             if (midBlink?[cutId] is JArray mids && lidTop != null && HasVideo(cutId))     // blinkEnabled와 상관없는 편집 이음 (다 감긴 순간 = 잘라 붙인 초)
             {
-                float lead = blurSeconds.x + seamBlinkSeconds.x;     // 영상도 Speed배로 돌아서 영상 초로 같음
+                // 12/16 사용자: "모든 깜빡임을 큰 장면 전환 아니면 짧은 깜빡임으로" → 컷 안 이음은 짧은 깜빡임 (midBlinkQuick)
+                float lead = midBlinkQuick ? quickBlinkSeconds.x + quickBlinkSeconds.y : blurSeconds.x + seamBlinkSeconds.x;     // 영상도 Speed배로 돌아서 영상 초로 같음
                 foreach (var m in mids)
                 {
                     float at = (float)m;
                     while (shownCut == cutId && (videoCut != cutId || video.time < at - lead)) yield return null;
                     if (shownCut != cutId) break;
-                    yield return CloseEyes(seamBlinkSeconds.x);
+                    if (midBlinkQuick) yield return CloseEyes(quickBlinkSeconds.y, quickBlinkSeconds.x);
+                    else yield return CloseEyes(seamBlinkSeconds.x);
                     eyeHold = true;      // 이음 뒤 첫 프레임에서 멈춘 채 뜨고, 다 뜨면 이어서 재생
                     if (videoCut == cutId) { video.Pause(); video.time = at; }
-                    yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
+                    if (midBlinkQuick) yield return OpenEyes(quickBlinkSeconds.z, quickBlinkSeconds.w, quickBlurAfter, true);
+                    else yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
                     eyeHold = false;
                 }
             }

@@ -241,3 +241,29 @@ ElevenLabs 공유 목소리 목록(언어 ko · 남성)을 API로 읽어 **`free
 - V28 '야'가 0.5초로 조금 긺(쉼은 없어짐).
 - V17 지시 → 한숨 순서(8-4).
 - V05는 짧은 K0 컷(K0c-1 등)에서 컷 끝을 1초쯤 넘김(예전부터, 전화라 다음 컷까지 이어져도 됨).
+
+## 9. 12/16 오후 사용자 메모 — 다시 뽑을 14줄 (이 장이 위보다 앞섬)
+
+- 방법은 8장과 같음: ElevenLabs **웹사이트**, 모델 Eleven v4, **stability 0.40**, 줄마다 2테이크(억양이 안 맞으면 다른 글로 한 번 더).
+- 받은 파일 이름: `Art/Audio/work/voice_raw/<줄 전체 id>_t1.mp3`, `_t2.mp3` (전체 id = 아래 표 왼쪽 번호로 시작하는 voice_lines.json의 id, 예: V01_car_plan_t1.mp3, V23b_hero_movie_beer_t1.mp3). 예전 테이크는 `voice_raw/_old1216pm/`로 옮겨 둠.
+- 받으면 Claude가 받아 적기 · 끝 억양 · 길이로 고르고 후처리 → 시각 맞춤 (E3 엔딩은 새 길이로 영상 늘리기와 함께).
+- 억양 메모: V05는 '와?' 끝을 물결 없이 올리기, V09는 끝 '게'를 올리기, V22는 '맥주'에서 내리고 '콜라보래'의 '래'를 올리기, V34는 빠르게 장난치듯.
+
+| 줄 | 목소리 | 글 | 붙여 넣을 글 (첫째) | 다른 글 |
+|---|---|---|---|---|
+| V01 | Taek | 다 고르고 세 시 반에 계산대에서 봐. | `[casually, cheerful] 다 고르고 세 시 반에 계산대에서 봐!` | `[casually] 다 고르고, 세 시 반에 계산대에서 봐~` |
+| V02 | Sammy | 삼겹살 세일합니다~! | `[calling out, cheerfully] 삼겹살 세일합니다~!` | `[calling out loudly] 삼겹살~ 세일합니다~!` |
+| V03 | Jini | 라면 드셔 보세요~ | `[casually, calling out] 라면 드셔보세요~` | `[busy, casual] 라면 드셔보세요!` |
+| V04 | Jini | 맛있죠? 이거 오늘 원쁠원이에요~ | `[casually, chatty] 맛있죠? 이거 오늘 원쁠원이에요~` | `[friendly, quick] 맛있죠~ 오늘 원쁠원이에요.` |
+| V05 | Taek | 어디야? 왜 이렇게 안 와? | `[annoyed, short, questioning] 어디야? 왜 이렇게 안 와?` | `[impatient] 어디야?? 왜 이렇게 안 와??` / `[annoyed] 야 어디야? 왜 안 와?` |
+| V09 | Taek | 내가 갈게. | `[brisk, upbeat] 내가 갈게!` | `[quickly, cheerful] 내가 갈게~!` |
+| V10 | Taek | 라면은 뭐야? ㅋㅋ | `[laughs] 라면은 뭐야?` | `[amused, chuckling] 아 라면은 뭐야?` |
+| V12 | Taek | 애들 기다리겠다. | `[casually, slightly worried] 애들 기다리겠다.` | `[sighs lightly] 애들 기다리겠다~` |
+| V21 | Jinho | 이 라면 신상이라서 샀어. | `[casually, a bit proud] 이 라면 신상이라서 샀어.` | `[fast, chatty] 이 라면, 신상이라서 샀어.` |
+| V22 | Jinho | 근데 이 맥주는 콜라보래. | `[casually, telling news] 근데 이 맥주는… 콜라보래?` | `[excited] 근데 이 맥주는, 콜라보래!` |
+| V23 | Jinho | 이거 광고에 그 배우 나오던데, 그 영화 봤어? | `[fast, chatty, jumping topics] 이거 광고에 그 배우 나오던데, 그 영화 봤어?` | `[casually, fast] 광고에 그 배우 나오더라, 그 영화 봤어?` |
+| V23b | Jinho | 이 고양이 나오는 영화 봤어? | `[fast, chatty, jumping topics] 이 고양이 나오는 영화 봤어?` | `[casually, fast] 근데 이 고양이, 영화 나온 거 봤어?` |
+| V29 | Yeonmi | 왜 가만히 있질 못해? | `[puzzled, casual] 왜 가만히 있질 못해?` | `[teasing] 너 왜 가만히 있질 못해?` |
+| V34 | Taek | 고긴 너가 구워라? ㅋㅋ | `[playfully, fast, teasing] 고긴 너가 구워라~ [laughs]` | `[teasing, quick] 고긴 너가 구워라?` |
+
+- 뺀 줄: V07 "다음 분 오세요"(사용자), V19 기억 속 "＿＿＿ 좀 갖다줘" → E1-2 생각으로. 주인공 전화 대답 V06은 12/16 전부터 뺀 상태.

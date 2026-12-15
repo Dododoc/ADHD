@@ -55,7 +55,7 @@ E6-2	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	72	72	12/15 바닥 얼�
 E6-2d	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	72	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
 E6-3	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52)
 E6-3d	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52), 술 캔 없는 판도 같은 영상
-K0a-1	gen	Art/Video/A_1211/pace1216/K0a-1_pace.mp4	0	302	12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4
+K0a-1	gen	Art/Video/A_1211/pace1216/K0a-1_pace.mp4	0	273	12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4 + 12/16 손잡이 잡기 전 110~139 뺌 (Tools/pace_1216b.py)
 K0b-1	gen	Art/Video/A_1211/pace1216/K0b-1_pace.mp4	0	276	12/16 속도 손질 [(84, 156, 'blink')] (Tools/pace_1216.py). 예전: units
 K0c-1	gen	Art/Video/A_1211/gen/K0c-1_dm25draft_n6_24.mp4	0	192	12/14 시식 뒤 계산대로 가며 전화 (M2-2+K0c-1 단위가 먼저 잡혀 cuts로)
 K0d-1	gen	Art/Video/A_1211/gen/K0d-1_dm25draft_n8_24.mp4	0	348	12/14 고기 쪽 길 전화 받고 계산대로
@@ -156,6 +156,6 @@ S0-1	gen	Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4	36	61	12/16 팀원 메모
 S0-2	gen	Art/Video/A_1211/memo1216/S0-2_fasthead_24.mp4	0	72	12/16 팀원 메모: 폰 내리고 고개 드는 30~53프레임 2배속 (84 → 72). 예전: units S0-2
 S1-1	gen	Art/Video/A_1211/gen/S1-1_sd25_v1.mp4	0	204	12/13 밤 이어 뽑기. 흠: 끝 3초 여자 손님이 오른쪽에서 걸어 나옴
 S1-3	gen	Art/Video/A_1211/gen/S1-3_sd25_v1.mp4	0	72	카메라 거의 멈춤 (생각 고르는 화면)
-T-1b	gen	Art/Video/A_1211/gen/T-1b_sd25_v1.mp4	0	132	
-T-1c	gen	Art/Video/A_1211/gen/T-1c_sd25_v1.mp4	0	120	
+T-1b	gen	Art/Video/A_1211/pace1216/T-1b_whip.mp4	0	68	12/16 오후 휙 돌아보기: 앞 12 + 돌기 36~96 3배속(평균 흐림) + 끝 96~132 (Tools/whip_turn_1216.py). 예전: units
+T-1c	gen	Art/Video/A_1211/pace1216/T-1c_whip.mp4	0	66	12/16 오후 휙 돌아보기: 앞 12 + 돌기 30~84 3배속(평균 흐림) + 끝 84~120 (Tools/whip_turn_1216.py). 예전: units
 T-3	gen	Art/Video/A_1211/gen/T-3_dm25draft_p1_24.mp4	0	168	
