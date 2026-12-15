@@ -7,7 +7,6 @@ Shader "Hidden/FlowFinal/PassageDots"
             Cull Off ZTest Always ZWrite Off
             Blend One One
             BlendOp Max
-            ColorMask RGB
             HLSLPROGRAM
             #pragma target 4.5
             #pragma vertex vert
@@ -17,7 +16,7 @@ Shader "Hidden/FlowFinal/PassageDots"
             StructuredBuffer<uint> _Reliefs;
             uint _GrainCount;
             float4 _View, _Path[7];
-            float _Seconds, _TailSide;
+            float _Seconds, _TailSide, _Fields;
             struct Dot { float4 pos:SV_POSITION; float2 disc:TEXCOORD0; float level:TEXCOORD1; };
 
             float3 noise3(uint id)
@@ -33,9 +32,19 @@ Shader "Hidden/FlowFinal/PassageDots"
                 o.pos=float4(3,3,0,1);
                 uint layer=id/_GrainCount;
                 float4 path=_Path[layer];
+                // Path stamps use a 13-unit clock. Dust continues in real seconds.
                 float t=_Seconds*13/_View.w;
-                float offsetTime=t-path.w;
-                if (offsetTime < -3.65 || offsetTime>1.45) return o;
+                float elapsed=t-path.w;
+                if (elapsed < -3.65) return o;
+                // A fraction of the actual object points part company with the
+                // rest before the camera passes them. Their depth and drift are
+                // analytic so the same remnants survive a seek or a target swap.
+                float3 wind=noise3(id+575279u);
+                bool ember=wind.x<.19;
+                if (!ember && elapsed>1.45) return o;
+                float since=max(0,elapsed-(.08+.48*wind.y));
+                float driftAge=ember ? since : 0;
+                float offsetTime=elapsed-driftAge+.17*(1-exp(-driftAge*5.88));
 
                 uint grain=_Reliefs[id];
                 float2 local=float2(grain&1023u, (grain>>10)&1023u)/1023.0-.5;
@@ -77,6 +86,20 @@ Shader "Hidden/FlowFinal/PassageDots"
                 p.xy+=.0027*sin(t*1.5+seed.yx*6.28+local*5.7);
                 p.xy+=drift*(.32*axis+.15*float2(-local.y,local.x));
                 p.z+=dust.z*(.48*loosen+.21*haze);
+                float floatOff=smoothstep(0,.83,driftAge);
+                if (ember)
+                {
+                    // The near-plane velocity damps out into a slow, curved
+                    // current. Keep separate depths instead of a flat trail.
+                    float windPhase=wind.z*6.283+.43*t+.8*axis.x;
+                    float2 curl=float2(.085*cos(windPhase),.051*sin(windPhase+axis.x*2));
+                    p.xy+=floatOff*(curl+.14*(seed.xy-.5));
+                    p.z+=floatOff*(.30+.67*wind.z)+.047*driftAge;
+                    // Ease into the depth current without turning the whole field.
+                    float pull=smoothstep(-2.10,.26,_Seconds-_View.w+(.5-wind.y)*.68);
+                    p.z+=floatOff*pull*(.24+1.15*wind.z*wind.z);
+                    p.y+=floatOff*pull*(seed.y-.5)*.095;
+                }
                 if (p.z<.15) return o;
                 float2 view=p.xy/p.z;
                 view.x*=_View.y/_View.x;
@@ -89,8 +112,18 @@ Shader "Hidden/FlowFinal/PassageDots"
                 float grade=layer<3u ? .86 : layer==6u ? 1.19 : 1.03;
                 o.level=light*(.64+.39*seed.x)*nearLight*reveal*clear*grade*(1-.57*drift);
                 float radius=(1.24+.71*seed.y)*clamp(rsqrt(p.z),.70,1.44);
+                if (ember)
+                {
+                    float emberLight=(.145+.37*light)*(.72+.28*sin(2.32*t+6.283*seed.x));
+                    float fade=(1-smoothstep(2.3,8.8,driftAge))*(1-smoothstep(13.85,16.28,_Seconds));
+                    fade*=1-.51*smoothstep(-1.05,.20,_Seconds-_View.w);
+                    o.level=lerp(o.level,emberLight*fade,floatOff);
+                    radius=lerp(radius,.86+.94*seed.z,floatOff);
+                }
+                if (o.level<.006) return o;
                 o.disc=float2(vertex==1u||vertex==2u||vertex==4u?1:-1,vertex==2u||vertex==4u||vertex==5u?1:-1);
-                o.pos=float4(2*(view+o.disc*radius/_View.xy),0,1);
+                view.y=.5+(view.y-.5)/_Fields;
+                o.pos=float4(2*(view+o.disc*radius/float2(_View.x,_View.y*_Fields)),0,1);
                 #if UNITY_UV_STARTS_AT_TOP
                     o.pos.y=-o.pos.y;
                 #endif
@@ -103,7 +136,31 @@ Shader "Hidden/FlowFinal/PassageDots"
                 #ifndef UNITY_COLORSPACE_GAMMA
                     colour=GammaToLinearSpace(colour);
                 #endif
-                return float4(colour,1);
+                return float4(colour,falloff*saturate(dotIn.level*7));
+            }
+            ENDHLSL
+        }
+        // Only the primary image is on the target at this point. Some relief
+        // plates have delayed trails even at the final authored flight stamp.
+        Pass
+        {
+            Cull Off ZTest Always ZWrite Off
+            ColorMask RGB
+            Blend Zero OneMinusSrcAlpha
+            HLSLPROGRAM
+            #pragma target 4.5
+            #pragma vertex fadePlane
+            #pragma fragment fadeHero
+            float _Seconds;
+            float4 _View;
+            float4 fadePlane(uint v:SV_VertexID):SV_POSITION
+            {
+                if (_Seconds <= _View.w-.84) return float4(3,3,0,1);
+                return float4(2*float2((v<<1)&2,v&2)-1,0,1);
+            }
+            float4 fadeHero():SV_Target
+            {
+                return float4(0,0,0,smoothstep(-.84,0,_Seconds-_View.w));
             }
             ENDHLSL
         }

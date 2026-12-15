@@ -90,9 +90,12 @@ namespace FlowFinalOriginal
             material.SetInt("_GrainCount",GrainCount);
             material.SetVectorArray("_Path",Path);
             material.SetFloat("_TailSide",TailSide((ThoughtPlate)motif));
-            material.SetVector("_View",new Vector4(target.width,target.height,motif,ThoughtTiming.FlightSeconds));
+            material.SetVector("_View",new Vector4(target.width,target.height,motif,ThoughtTiming.SubjectEnd));
             commands=new CommandBuffer { name="생각 사이를 지나가는 입자" };
             commands.SetRenderTarget(target,RenderBufferLoadAction.Load,RenderBufferStoreAction.Store);
+            // Fade the hero and its baked trails first. Released dust and the
+            // steady centre remain visible through the pause and surface swap.
+            commands.DrawProcedural(Matrix4x4.identity,material,1,MeshTopology.Triangles,3);
             commands.DrawProcedural(Matrix4x4.identity,material,0,MeshTopology.Triangles,6,grains.count);
 
             var skyShader=Resources.Load<Shader>("FlowFinalStarfall");
@@ -104,18 +107,34 @@ namespace FlowFinalOriginal
             }
             sky=new Material(skyShader) { hideFlags=HideFlags.DontSave };
             sky.SetTexture("_Spiral",spiral);
-            sky.SetVector("_Frame",new Vector4(target.width,target.height,ThoughtTiming.FilmDelay,
+            sky.SetFloat("_Hold",ThoughtTiming.StarHoldSeconds);
+            sky.SetVector("_Frame",new Vector4(target.width,target.height,ThoughtTiming.StarFallSeconds,
                 ThoughtTiming.DropSeconds-ThoughtTiming.FilmDelay));
-            // Maximum blending leaves the warmer silhouettes above the dim sky.
-            commands.DrawProcedural(Matrix4x4.identity,sky,0,MeshTopology.Triangles,3);
-            commands.DrawProcedural(Matrix4x4.identity,sky,1,MeshTopology.Triangles,6,36864);
+            AppendSky(commands, false);
+        }
+
+        void AppendSky(CommandBuffer buffer, bool joined)
+        {
+            buffer.DrawProcedural(Matrix4x4.identity,sky,0,MeshTopology.Triangles,3);
+            buffer.DrawProcedural(Matrix4x4.identity,sky,1,MeshTopology.Triangles,6,36864);
+            // Only the star's trail is visible on the upper-only target.
+            buffer.DrawProcedural(Matrix4x4.identity,sky,2,MeshTopology.Triangles,6,joined ? 18432 : 1536);
+        }
+
+        // Both targets use one absolute clock, including when seeking.
+        void SetTime(float age, float fields)
+        {
+            material.SetFloat("_Seconds",age);
+            material.SetFloat("_Fields",fields);
+            if (!sky) return;
+            sky.SetFloat("_Impact",age-ThoughtTiming.FilmAt);
+            sky.SetFloat("_Fields",fields);
         }
 
         internal void Draw(float age)
         {
             if (!surface || age<=.48f || age>=ThoughtTiming.FlightSeconds) return;
-            material.SetFloat("_Seconds",age);
-            if (sky) sky.SetFloat("_ToDrop",ThoughtTiming.FlightSeconds-age);
+            SetTime(age,1);
             Graphics.ExecuteCommandBuffer(commands);
         }
 
@@ -131,11 +150,11 @@ namespace FlowFinalOriginal
                 descent=new CommandBuffer { name="소실점에서 떨어지는 별" };
                 descent.SetRenderTarget(joined,RenderBufferLoadAction.DontCare,RenderBufferStoreAction.Store);
                 descent.ClearRenderTarget(false,true,Color.clear);
-                descent.DrawProcedural(Matrix4x4.identity,sky,2,MeshTopology.Triangles,3);
-                descent.DrawProcedural(Matrix4x4.identity,sky,3,MeshTopology.Triangles,6,13824);
+                // Continue the released grains on the upper half during the fall.
+                descent.DrawProcedural(Matrix4x4.identity,material,0,MeshTopology.Triangles,6,grains.count);
+                AppendSky(descent,true);
             }
-            // Zero coincides with the film switch, including on a seek.
-            sky.SetFloat("_Impact",(Mathf.Clamp01(progress)-ThoughtGrainFormation.FilmContact)*ThoughtTiming.DropSeconds);
+            SetTime(ThoughtTiming.FlightSeconds+Mathf.Clamp01(progress)*ThoughtTiming.DropSeconds,2);
             Graphics.ExecuteCommandBuffer(descent);
             return true;
         }
