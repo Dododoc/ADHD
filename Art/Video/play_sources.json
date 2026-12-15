@@ -338,9 +338,9 @@
   },
   "S0-1": {
    "file": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4",
-   "from": 0,
-   "frames": 97,
-   "note": "12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
+   "from": 36,
+   "frames": 61,
+   "note": "12/16 팀원 메모: 앞 멍때리기 36프레임 버림. 12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
   },
   "K0h-1": {
    "file": "Art/Video/A_1211/clock_fix/K0h-1.mp4",
@@ -592,8 +592,8 @@
   "O-3": {
    "file": "Art/Video/A_1211/still_phone/O-3.mp4",
    "from": 0,
-   "frames": 192,
-   "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+   "frames": 120,
+   "note": "12/16 팀원 메모: 5초로 (192 → 120). 12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
   },
   "E1-2": {
    "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
@@ -680,10 +680,10 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 103~210프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
   },
   "D-0": {
-   "file": "Art/Video/A_1211/gen/D-0_hold6_24.mp4",
+   "file": "Art/Video/A_1211/memo1216/D-0_fast4_24.mp4",
    "from": 0,
-   "frames": 241,
-   "note": "12/14 일기장에서 6초(144프레임) 멈춤(Unity가 이미 쓴 일기, 가운데 줄은 번진 잉크) → 사진 속으로 4초 (D-0_pf_v1_24.mp4)"
+   "frames": 96,
+   "note": "12/16 팀원 메모: 일기장 2초 + 곡선 줌 2초, 끝 1초 O-3으로 디졸브 (Tools/opening_memo_1216.py). 예전: Art/Video/A_1211/gen/D-0_hold6_24.mp4"
   },
   "D-0r": {
    "file": "Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4",
@@ -774,6 +774,12 @@
    "from": 0,
    "frames": 140,
    "note": "12/15 속도 2차: 원본(play/_prev) 140~431프레임 뺌, 통화 끝난 뒤 걷기 버림 (다음 컷 앞 깜빡임 그대로)"
+  },
+  "S0-2": {
+   "file": "Art/Video/A_1211/memo1216/S0-2_fasthead_24.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 팀원 메모: 폰 내리고 고개 드는 30~53프레임 2배속 (84 → 72). 예전: units S0-2"
   }
  }
 }

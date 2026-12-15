@@ -93,7 +93,7 @@ def plan(team):
         S("t16_steps_M51", "M5-1", 2.21, F("sfx16_steps_fast_m51"), 0.89),
         S("t16_toy_M52", "M5-2", 4.9, F("sfx16_toy_rattle"), 0.46, note="팀원: 괜찮은 소리 하나만 → 1.3초 한 번"),
         S("t16_meow_O4", "O-4", 1.23, F("sfx16_cat_meow"), 0.1, 0.5, 0.3),
-        S("t16_steps_S02", "S0-2", 1.68, F("sfx16_steps_s02"), 0.9, note="팀원: 걷는 소리 앞뒤 자르고 길이 맞추기 → 2.3초"),
+        S("t16_steps_S02", "S0-2", 1.47, F("sfx16_steps_s02"), 0.9, note="팀원: 걷는 소리 앞뒤 자르고 길이 맞추기 → 2.3초"),
         S("t16_gravel_T3", "T-3", 0.57, f"{SFX}/sfx15_gravel_steps_5s.wav", 0.68, 0.9, 0),
     ]
     # 화면에 보이는 순간에 맞춰 옮긴 것

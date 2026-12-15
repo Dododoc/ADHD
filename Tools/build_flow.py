@@ -173,7 +173,7 @@ TAIL_ONLY_SEAMS = [
 ]
 ANY_TAIL_BLINK = {k: {"hold": 0, "blink": True} for k in TAIL_ONLY_SEAMS}
 CUE_BEFORE = {
-    "D-0>O-3": {"hold": 0, "blink": True}, "D-0r": {"hold": 0, "blink": True},   # 12/14 일기장 들어가고 나오기
+    "D-0r": {"hold": 0, "blink": True},   # 12/14 일기장 들어가고 나오기. 12/16 팀원 메모: D-0>O-3은 깜빡임 대신 영상 안 디졸브(D-0 끝 1초)
     "K0f-1>K1-1f": {"hold": 0, "blink": True}, "K0h-1>K1-1f": {"hold": 0, "blink": True},   # 12/14: 폰이 갑자기 올라와 있는 이음새
     "M2-1s>M2-1b": {"hold": 0, "blink": True},   # 12/14 (사용자 승인): M2-1s 끝 2초(은색 냄비 근접)를 잘랐음
     "T-3": {"hold": 1.7, "who": "친구", "text": "야, 고기 타!", "blink": True},   # 12/15: T-1을 빼서 외침이 T-3 앞으로 (T-1b · T-1c 경로는 아래 "T-1b>T-3"이 먼저 걸림)
@@ -256,7 +256,7 @@ for _c in ("M3-2", "M3-2p", "M4-2", "M4-2p", "M4-2t"):
 # 12/9 사용자 (메모 M1-1m "이 생각은 왜 고기만 담는 행동으로"): 목록을 떠올린 뒤 고기부터 담으러 가서 고기 고르기에 빠짐 → 음료를 빼먹음 (일기 M1)
 FLOWING["M1-1mr"] = {"at": 0.35, "sec": 2.0, "text": "일단 고기부터…"}
 FLOWING["O-2"] = [{"at": 0.2, "sec": 2.2, "text": "오늘 재밌겠다"}, {"at": 0.65, "sec": 2.0, "text": "다들 벌써 / 와 있으려나"}]
-FLOWING["O-3"] = [{"at": 0.12, "sec": 3.2, "text": "맞다, 급하게 나오느라 / 오늘 약을 못 먹었네"}, {"at": 0.62, "sec": 2.2, "text": "어쩔 수 없지..."}]
+FLOWING["O-3"] = [{"at": 0.06, "sec": 2.3, "text": "맞다, 급하게 나오느라 / 오늘 약을 못 먹었네"}, {"at": 0.62, "sec": 1.8, "text": "어쩔 수 없지..."}]   # 12/16 O-3 8 → 5초(팀원 메모)
 # 12/7: 엔딩의 흐르는 생각. E1은 엔딩 이름 그대로, E3는 말하는 화제가 계속 바뀌는 것 (주인공 목소리는 없으므로 화제를 위 화면에). 문구는 초안
 FLOWING["E1-2"] = {"at": 0.55, "sec": 2.6, "text": "뭐였더라?"}
 FLOWING["E3-1"] = [{"at": 0.12, "sec": 2.0, "text": "이 라면 / 신상이래"}, {"at": 0.58, "sec": 2.0, "text": "아 맞다, / 그 영화 봤어?"}]
@@ -374,7 +374,11 @@ DIARY_ZOOM = None
 if os.path.exists(_ZT):
     _z = json.load(open(_ZT, encoding="utf-8"))
     DIARY_ZOOM = {"crop": _z["crop"], "D-0": [0.0] * 144 + _z["e"], "D-0r": list(reversed(_z["e"]))}
-LINES["O-3"] = [{"at": 0.4, "sec": 3.2, "who": "친구", "text": "넌 고기랑 쌈이랑 음료. / 3시 반까지 계산대에서 봐!"}]
+    # 12/16 팀원 메모: D-0 4초판(일기장 2초 + 곡선 줌, 끝 1초 디졸브) — Tools/opening_memo_1216.py가 만든 표
+    _ZN = os.path.join(ROOT, "Art", "Video", "A_1211", "memo1216", "D-0_zoom.json")
+    if os.path.exists(_ZN):
+        _zn = json.load(open(_ZN, encoding="utf-8")); DIARY_ZOOM["D-0"] = _zn["e"]; DIARY_ZOOM["D-0_fade"] = _zn["fade"]
+LINES["O-3"] = [{"at": 0.34, "sec": 3.0, "who": "친구", "text": "넌 고기랑 쌈이랑 음료. / 3시 반까지 계산대에서 봐!"}]
 
 
 # 12/14 (사용자 승인): K0f-1 · K0h-1은 폰이 끝 0.2초에야 올라오는데 통화가 6초쯤부터 들렸음 → 이 두 출발 컷에선 통화를 빼고,
@@ -421,10 +425,10 @@ def hub_start():
 # 대사(voice_lines.json)와 겹치는 말은 넣지 않음. 문구 · 이유: Docs/UPPER_FLOW_THOUGHTS_1215.md. "ER" = Docs/ENDING_REVIEW_1215.md 제안
 def _ut(*rows): return [dict(zip(("t", "dur", "text", "pos"), r)) if len(r) == 4 else dict(zip(("t", "dur", "text"), r)) for r in rows]
 UPPER_THOUGHTS = {
- "D-0": _ut((2.0, 3.0, "그날 캠핑…\n시작은 좋았는데")),
- "O-3": _ut((0.6, 3.0, "맞다, 급하게 나오느라\n약을 못 먹었네"), (6.2, 2.4, "어쩔 수 없지…")),
+ "D-0": _ut((0.4, 3.0, "그날 캠핑…\n시작은 좋았는데")),   # 12/16 D-0 10 → 4초
+ "O-3": _ut((0.3, 2.3, "맞다, 급하게 나오느라\n약을 못 먹었네"), (3.1, 1.8, "어쩔 수 없지…")),   # 12/16 O-3 8 → 5초
  "O-4": _ut((2.4, 2.2, "어, 고양이다")),
- "S0-1": _ut((0.8, 3.0, "고기, 쌈, 음료.\n3시 반까지 계산대")),
+ "S0-1": _ut((0.6, 3.0, "고기, 쌈, 음료.\n3시 반까지 계산대")),   # 12/16 앞 1.5초 버림, 폰은 1초쯤
  "S1-1": _ut((5.2, 2.6, "근데 뭐부터\n담으러 가지?")),
  "M1-1": _ut((2.5, 2.6, "이것도 좋고\n저것도 좋고…")),
  "M1-1mr": _ut((2.6, 2.0, "일단 고기부터…")),

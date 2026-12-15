@@ -187,7 +187,8 @@
       "O-3",
       0
      ],
-     "t": 3.2
+     "t": 1.7,
+     "note_1216": "O-3 8 → 5초(팀원 메모), flow at 0.34"
     }
    ],
    "record_by_teammate": false,
@@ -220,8 +221,9 @@
    "cuts": [
     {
      "cut": "S0-2",
-     "t": 1.6,
-     "note": "정육 직원이 가운데 보이는 1.5초 (PEOPLE_mart.md)"
+     "t": 1.43,
+     "note": "정육 직원이 가운데 보이는 1.5초 (PEOPLE_mart.md)",
+     "note_1216": "S0-2 고개 들기 2배속: 1.6 → 1.43초"
     }
    ],
    "record_by_teammate": false,

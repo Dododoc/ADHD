@@ -19,6 +19,7 @@ namespace ADHD.Flow
         [SerializeField] string diaryClip = "D-0r", diaryIntroClip = "D-0";
         [SerializeField] Vector2 diaryPageMin = new Vector2(0.522f, 0.08f), diaryPageMax = new Vector2(0.832f, 0.668f);   // 오른쪽 면 안쪽 (멈춘 일기장 화면 비율, 아래가 0)
         [SerializeField] int diaryInkSize = 40;
+        [SerializeField] bool diaryBold = true;
         [SerializeField] Color32 diaryInk = new Color32(52, 44, 60, 255);
         [Tooltip("번진 잉크: 겹쳐 그리는 장 수 · 퍼진 반경(px)")]
         [SerializeField] int diaryBlurCopies = 14;
@@ -37,6 +38,7 @@ namespace ADHD.Flow
         Text diaryQuestionInk;
         CanvasGroup diaryQuestionGroup;
         RectTransform diaryScaleRt, diaryZoomRt;
+        CanvasGroup diaryFadeGroup;   // 12/16: D-0 끝 디졸브(차 안으로) 동안 손글씨도 같이 흐려짐 (flow.json diary.zoom["D-0_fade"] = [시작, 끝] 컷 비율)
         CanvasGroup diaryInkGroup;
         Text diaryInkText;
         readonly List<Text> diaryBlurTexts = new();
@@ -54,8 +56,10 @@ namespace ADHD.Flow
             diaryInkGroup = diaryScaleRt.gameObject.AddComponent<CanvasGroup>(); diaryInkGroup.alpha = 0; diaryInkGroup.blocksRaycasts = false;
             diaryZoomRt = UiKit.Rect("DiaryZoom", diaryScaleRt, Vector2.zero, Vector2.one);
             diaryZoomRt.pivot = new Vector2(0f, 1f);
+            diaryFadeGroup = diaryZoomRt.gameObject.AddComponent<CanvasGroup>(); diaryFadeGroup.blocksRaycasts = false;
             var page = UiKit.Rect("DiaryInk", diaryZoomRt, diaryPageMin, diaryPageMax);
-            var hand = Resources.Load<Font>("DiaryFonts/Gaegu-Regular");
+            // 12/16 사용자: 일기 글자가 프로젝터 화면에서 잘 안 보임 → 굵은 손글씨
+            var hand = Resources.Load<Font>(diaryBold ? "DiaryFonts/Gaegu-Bold" : "DiaryFonts/Gaegu-Regular");
             Text Make(string n)
             {
                 var t = UiKit.Label(n, UiKit.Rect(n + "Box", page, Vector2.zero, Vector2.one), diaryInkSize, TextAnchor.UpperLeft, diaryInk);
@@ -158,6 +162,10 @@ namespace ADHD.Flow
             float e = 0f;
             if ((shownCut == diaryIntroClip || shownCut == diaryClip) && diaryData?["zoom"] is JObject z && z[shownCut] is JArray es && es.Count > 0)
                 e = (float)es[Mathf.Clamp(Mathf.RoundToInt(CutTime01 * (es.Count - 1)), 0, es.Count - 1)];
+            float fade = 1f;
+            if (diaryData?["zoom"]?[shownCut + "_fade"] is JArray fa && fa.Count == 2)
+                fade = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp((float)fa[0], (float)fa[1], CutTime01));
+            diaryFadeGroup.alpha = fade;
             var crop = diaryData?["zoom"]?["crop"] as JArray;
             if (crop == null || e <= 0f) { diaryZoomRt.localScale = Vector3.one; diaryZoomRt.anchoredPosition = Vector2.zero; return; }
             float x0 = (float)crop[0] * e, y0 = (float)crop[1] * e, x1 = 1920f + ((float)crop[2] - 1920f) * e;
