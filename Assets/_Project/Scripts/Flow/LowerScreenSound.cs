@@ -34,9 +34,9 @@ namespace ADHD.Flow
         // ---- 12/15 생각 고르기 소리 (Docs/MEDIAART_SOUND_1215.md) ----
         // 파일을 바꾸려면 아래 경로 한 줄만 고친다. 빈 문자열 = 그 소리 없음. 저장소 경로 그대로 실행 중에 읽음.
         public const string MediaArtPadFile = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";   // 고르는 동안 바탕 판 (루프, -30 LUFS)
-        public const string MediaArtGazeFile = "";      // 응시 소리: 파일 초 = 바라본 초 (4초 응시에 맞춘 파일). 사용자가 고르면 넣음
-        public const string MediaArtSelectFile = "";    // 고르는 소리: 처음 생각이 정해진 순간(응시 4초) 한 번. 알갱이가 가운데로 날아가 1.2초에 내려앉음. 사용자가 고르면 넣음
-        public const string MediaArtCommitFile = "";    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 사용자가 고르면 넣음
+        public const string MediaArtGazeFile = "Assets/_Project/Audio/MediaArt/ma_gaze_air.wav";      // 응시 소리: 파일 초 = 바라본 초 (4초 응시에 맞춘 파일). 12/15 사용자: 경험치 느낌(ma_gaze_xp)은 버리고 바람 차오름 gz1_air_swell (끄려면 "")
+        public const string MediaArtSelectFile = "Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav";    // 고르는 소리: 처음 생각이 정해진 순간(응시 4초) 한 번. 알갱이가 가운데로 날아가 1.2초에 내려앉음. 12/15 사용자 승인: 공기 휙 selw1_strainer (Freesound 742833, CC0)
+        public const string MediaArtCommitFile = "Assets/_Project/Audio/MediaArt/ma_commit_burst.wav";    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 12/15 사용자 승인: 바깥으로 퍼짐 cm1_burst_out
         const float MediaArtLockSeconds = 4f;           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
 
         [Header("생각 고르기 (12/15): 아래 소리 줄이기 · 바탕 판")]
@@ -238,7 +238,13 @@ namespace ADHD.Flow
             float master = soundOn ? soundMaster : 0f;
             if (key == 0)
             {
-                if (gazeKey != 0) { gazeLeaving = true; gazeKey = 0; if (soundLog) Debug.Log("SOUND gaze leave"); }
+                if (gazeKey != 0)
+                {
+                    // 정해진 직후 떠남(위 화면이 다음으로 넘어감): 끝 굴림 꼬리는 끝까지 울리고 저절로 멈춤
+                    bool justLocked = gazeLastAge >= MediaArtLockSeconds - 0.02f;
+                    gazeLeaving = !justLocked; gazeKey = 0;
+                    if (soundLog) Debug.Log(justLocked ? "SOUND gaze leave (정해진 뒤, 꼬리 울림)" : "SOUND gaze leave");
+                }
                 if (gazeLeaving)
                 {
                     gazeVolNow = Mathf.MoveTowards(gazeVolNow, 0f, dt / 0.2f);
@@ -250,6 +256,8 @@ namespace ADHD.Flow
             if (!clipCache.TryGetValue(MediaArtGazeFile, out var clip)) { RequestClip(MediaArtGazeFile); return; }
             if (key != gazeKey || age < gazeLastAge - 0.08f)
             {
+                // 이미 정해진 생각이 다시 잡힘(age가 4 그대로): 응시 소리를 다시 틀지 않음
+                if (age >= MediaArtLockSeconds - 0.02f) { gazeKey = key; gazeLastAge = age; gazeLeaving = false; return; }
                 gazeKey = key; gazeLastAge = age; gazePaused = false; gazeLeaving = false; gazeVolNow = 0f;
                 gazeSrc.clip = clip; gazeSrc.time = Mathf.Min(age, clip.length - 0.01f); gazeSrc.volume = 0f; gazeSrc.Play();
                 if (soundLog) Debug.Log($"SOUND gaze start key={key} age={age:0.00}");
@@ -257,7 +265,11 @@ namespace ADHD.Flow
             }
             bool reading = age <= gazeLastAge;       // 꼬리 생각을 읽는 동안 응시 시계가 멈춤 → 소리도 잠깐 멈춤
             gazeLastAge = age;
-            if (reading)
+            if (reading && age >= MediaArtLockSeconds - 0.02f)
+            {
+                // 정해진 뒤(age가 4에 머묾): 끝 굴림 꼬리가 끝까지 울리게 둠 (떠나면 위 key == 0 쪽에서 0.2초에 빠짐)
+            }
+            else if (reading)
             {
                 gazeVolNow = Mathf.MoveTowards(gazeVolNow, 0f, dt / 0.1f);
                 if (gazeVolNow <= 0f && !gazePaused) { gazeSrc.Pause(); gazePaused = true; }

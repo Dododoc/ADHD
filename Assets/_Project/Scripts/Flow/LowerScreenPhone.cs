@@ -55,7 +55,7 @@ namespace ADHD.Flow
         Sprite phRound;
         readonly Dictionary<string, PhScreen> phScreens = new();
         readonly List<Text> phClocks = new();
-        PhScreen phCur; float phLocal; string phPlanCut; int phStep = -1; float phLastT; bool phFresh; string phTime = "2:47";
+        PhScreen phCur; float phLocal; string phPlanCut, cutBeforeShown; int phStep = -1; float phLastT; bool phFresh; string phTime = "2:47";
 
         class PhScreen { public RectTransform root; public System.Action<float> tick; public System.Action enter; }
 
@@ -95,9 +95,14 @@ namespace ADHD.Flow
             ["CA-5"] = new[] { (0f, "lock_table") }, ["E2-2"] = new[] { (0f, "lock_table") }, ["E2-2b"] = new[] { (0f, "lock_table") },
         };
 
+        static readonly (float at, string scr)[] PhonePlanCatCamp = { (0f, "photo_catcamp") };
+
         (float at, string scr)[] PlanFor(string cut)
         {
             if (cut == null) return null;
+            // 12/16 고양이 사진 분기의 꼬리 "저번 캠핑 때도 고양이 왔었는데"(m_catcamp)만: 고양이 사진(MA-6)에서 바로 M4-1로 옴
+            //       → 고양이 사진에서 시작해 지난 캠핑 사진으로 넘김 (다른 꼬리의 M4-1은 그대로 마시멜로 사진 묶음)
+            if (cut == "M4-1" && (cutBeforeShown == "MA-6" || cutBeforeShown == "MA-6r")) return PhonePlanCatCamp;
             if (PhonePlan.TryGetValue(cut, out var p)) return p;
             if (cut.StartsWith("M3-2") || cut.StartsWith("M4-2")) return new[] { (0f, "keep") };
             if (cut.StartsWith("K0") || cut.StartsWith("K1")) return new[] { (0f, "call") };
@@ -161,6 +166,7 @@ namespace ADHD.Flow
             BuildChats(); BuildGroup(); BuildNotice(); BuildShop();
             BuildGrid(); BuildPhoto("photo_cat", new[] { "cat" }, 0); BuildPhoto("photo_mallow", new[] { "tent", "fire", "mallow" }, 2.2f);
             BuildPhoto("photo_browse", new[] { "fire", "mallow", "friends", "tent" }, 1.1f);
+            BuildPhoto("photo_catcamp", new[] { "cat", "tent", "fire" }, 1.2f);   // 12/16 m_catcamp: 고양이 사진 → 지난 캠핑 사진
             BuildMusic(); BuildSaved(); BuildSearch(); BuildCallScreen();
             foreach (var s in phScreens.Values) s.root.gameObject.SetActive(false);
         }
@@ -201,11 +207,12 @@ namespace ADHD.Flow
             if (cut == null) return;
             // 같은 컷을 처음부터 다시 틂. 12/15: 컷이 넘어가는 순간 위치가 잠깐 0으로 읽혀 O-3 끝에 잠금 화면이 다시 번쩍였음 → 0은 무시
             float ct = CutTime01;
-            bool restart = cut == phPlanCut && ct > 0.001f && ct < phLastT - 0.2f;
-            if (ct > 0.001f || cut != phPlanCut) phLastT = ct;
-            if (cut != phPlanCut || restart)
+            string planKey = PlanFor(cut) == PhonePlanCatCamp ? cut + "#cat" : cut;   // 12/16 같은 M4-1이라도 꼬리(앞 컷)가 다르면 새 화면
+            bool restart = planKey == phPlanCut && ct > 0.001f && ct < phLastT - 0.2f;
+            if (ct > 0.001f || planKey != phPlanCut) phLastT = ct;
+            if (planKey != phPlanCut || restart)
             {
-                phPlanCut = cut; phStep = -1; phFresh = restart;   // 다음 컷이 같은 화면이면 이어서 (통화 · 쇼핑 · 테이블 알림)
+                phPlanCut = planKey; phStep = -1; phFresh = restart;   // 다음 컷이 같은 화면이면 이어서 (통화 · 쇼핑 · 테이블 알림)
                 var tm = TimeFor(cut); if (tm != null) phTime = tm;
             }
             if ((cut.StartsWith("M3-2") || cut.StartsWith("M4-2")) && CutTime01 > 0.3f) phTime = phoneTimeLate;   // 고개를 드는 사이 한 시간이 지남

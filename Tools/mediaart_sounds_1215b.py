@@ -317,7 +317,7 @@ def page():
 
 
 # ---- 실제 화면 + ★ 소리 영상 (rec/<name>/f_*.jpg 8 fps + rec/log.txt → rec/<name>_rec.mp4) ----
-def video(name, amb, amb2=None):
+def video(name, amb, amb2=None, tag="rec"):
     import re
     rec = os.path.join(W, "rec"); lines = open(os.path.join(rec, "log.txt"), encoding="utf-8").read().splitlines()
     t_cap = next(float(l.split("\t")[0]) for l in lines if f"CAP {name} start" in l)
@@ -346,8 +346,8 @@ def video(name, amb, amb2=None):
     if com_t is not None: put(mix, REC_CM, com_t)
     pk = np.abs(mix).max()
     if pk > 0.9: mix *= 0.9 / pk
-    wav = os.path.join(rec, f"_{name}.wav"); sf.write(wav, mix, SR, subtype="PCM_16")
-    out = os.path.join(rec, f"{name}_rec.mp4")
+    wav = os.path.join(rec, f"_{name}_{tag}.wav"); sf.write(wav, mix, SR, subtype="PCM_16")
+    out = os.path.join(rec, f"{name}_{tag}.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "8", "-i", os.path.join(rec, name, "f_%05d.jpg"), "-i", wav,
                     "-vf", "scale=480:540:out_range=tv,fps=24,format=yuv420p", "-pix_fmt", "yuv420p", "-color_range", "tv", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k",
                     "-shortest", out], check=True)

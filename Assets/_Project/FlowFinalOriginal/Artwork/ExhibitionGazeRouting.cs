@@ -1101,6 +1101,7 @@ public sealed class FlowRehearsal
         if (flow && flow.Artwork && flow.Artwork.AssistingChoice) assistQuietUntil=Now+10;
         if (Now<assistQuietUntil && Now>=refreshHint) return;
         if (!returning.Waiting && Now>=hintUntil && Now>=refreshHint) return;
+        if (!global::ADHD.Ops.ExhibitOps.ShowOperatorHints) return;   // 12/16 전시 빌드에선 입력 방식 토스트 숨김 (운영 화면에 표시)
         var style=new GUIStyle(GUI.skin.label) {alignment=TextAnchor.MiddleCenter,
             font=global::MarketLettering.GetFont(),fontSize=Mathf.RoundToInt(Screen.height*.016f)};
         string fallback=source && source.IsCalibrated ? "마우스   ·   1 시선   ·   3 자세 보정" :

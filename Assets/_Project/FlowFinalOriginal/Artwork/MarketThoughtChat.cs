@@ -34,7 +34,9 @@ public sealed partial class MarketThoughtChat : MonoBehaviour
     string activeKeys = "", activeText = "";
     int activeStart;
     int compositionEnded = -100;
-    public string Answer(int i) => !surveyEnabled ? NoSurvey[i] : i < answers.Count ? answers[i] : Examples[i];
+    // 12/16: 위 화면 문구는 늘 화면 속 물건으로 고정 (설문 답을 끌어오지 않음)
+    public string Answer(int i) => NoSurveyAnswer(i);
+    internal static string NoSurveyAnswer(int i) => NoSurvey[i];
 
     void Awake()
     {

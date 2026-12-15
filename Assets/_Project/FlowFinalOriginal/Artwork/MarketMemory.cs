@@ -95,12 +95,12 @@ public sealed partial class UpperProjectionParticles
             "m_list" => MarketMemoryKind.Memo,
             "m_pricey" or "m_kids" or "m_s2" => MarketMemoryKind.Bricks,
             "m_catdoll" or "m_catdoll_q" => MarketMemoryKind.Cat,
-            "m_bag" => MarketMemoryKind.CoolerBag,
+            "m_bag" => MarketMemoryKind.Beer,   // 12/15 밤 문구가 "1+1이면 두 캔 사야지"로 (보냉백이 화면에 없음, Dododoc, Docs/COLLAB.md). 예전 CoolerBag
             "m_cute" or "m_dmart" => MarketMemoryKind.Beer,
             "m_smell" or "m_put" => MarketMemoryKind.Ramen,
             "m_taste" or "m_yum" => MarketMemoryKind.Sample,
             "m_shop" => MarketMemoryKind.Basket,
-            "m_katalk" or "m_team" or "m_homework" or "m_notice" => MarketMemoryKind.Chat,
+            "m_katalk" or "m_team" or "m_homework" or "m_notice" or "m_katalk_memo" or "m_notice_memo" => MarketMemoryKind.Chat,   // 12/15 밤 _memo = 폰 메모 쪽 문구 (Dododoc)
             "m_where" or "m_longtime" or "m_longtime_n" => MarketMemoryKind.Photos,
             "m_mallow" => MarketMemoryKind.Marshmallow,
             "m_catbeer_q" => MarketMemoryKind.Beer, "m_catcamp" => MarketMemoryKind.Photos, "m_catsend" => MarketMemoryKind.Chat,   // 12/15 고양이 사진 쪽 새 꼬리 (Dododoc, Docs/COLLAB.md)
