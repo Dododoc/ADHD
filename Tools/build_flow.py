@@ -39,6 +39,10 @@ MART_TAILS = {
  "m_bag": ("맥주 사면 고양이 보냉백 주는 거야?", "M6", ["M6-1", "M6-2"]),
  "m_dmart": ("앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지", "M6", ["M6-1", "M6-2"]),
  "m_cute": ("아 귀엽다.. 맥주 살 겸 이걸로 하나 살까", "M6", ["M6-1", "M6-2"]),
+ # 12/15 사용자 승인: 고양이 사진 쪽 꼬리는 멈춘 화면(폰 속 고양이 사진)에서 떠오르는 생각만 (Docs/TAIL_REVIEW_1215.md)
+ "m_catbeer_q": ("아까 고양이 그려진 캔맥주 있던데!", "M6", ["M6-1", "M6-2"]),   # 캔맥주 쪽 (결과는 m_cute와 같음)
+ "m_catcamp": ("저번 캠핑 때도 고양이 왔었는데", "M4", ["M4-1", "M4-2"]),   # 캠핑 사진 쪽 (폰을 이미 들고 있어 m_longtime과 같은 컷)
+ "m_catsend": ("이 사진 애들한테도 보내 줘야지", "M3", ["M3-1c", "M3-2"]),   # 카톡 쪽 (m_katalk과 같은 컷)
 }
 # 꼬리 생각에 따라 계산대 카트가 달라지는 경우 (없으면 결과의 cart를 쓴다)
 TAIL_CART = {"m_plenty": ["K2-1k", "K2k-1"]}   # 12/9: 넉넉히 = 고기 네 팩 (M1-3 · M1-3b · M1-3c), 계산대 카트에도 네 팩
@@ -48,7 +52,9 @@ MART_INITIAL = [
  ("저기 라면 1+1 행사하네?", ["m_smell", "m_taste", "m_put", "m_shop"]),
  ("저기는 라면 시식행사 중인가?", ["m_smell", "m_taste", "m_yum", "m_put"]),
  ("(진동) 뭐지 연락왔나", ["m_katalk", "m_homework", "m_team", "m_notice", "m_longtime_n"]),
- ("아까 주차장에서 본 고양이 사진...", ["m_where", "m_longtime", "m_catdoll_q", "m_katalk", "m_notice"]),
+ # 12/15 사용자 메모(MA-6 "분기가 이상해… 다른 생각들이 모두 사진을 보고 나서 드는 꼬리 생각"): 처음 생각 = 사진을 다시 보려는 마음 (예전 "아까 주차장에서 본 고양이 사진..."),
+ # 고르면 폰으로 고양이 사진을 보는 영상(MA-6)이 먼저 나오고, 사진이 뜬 뒤에 꼬리 생각을 고름 (APPROACH_FIRST)
+ ("아까 그 고양이 사진 다시 볼까?", ["m_catdoll_q", "m_catbeer_q", "m_catcamp", "m_catsend"]),   # 12/15 사용자 승인: 사진에서 떠오르는 넷만 (m_where · m_longtime · m_katalk · m_notice 뺌)
  ("오 레고 코너다", ["m_pricey", "m_kids", "m_catdoll", "m_s2"]),   # 12/15 사용자 승인: 사진 어디 있지(m_where) 뺌
  ("지난번 캠핑 진짜 재밌었는데", ["m_mallow", "m_where", "m_plenty"]),   # 12/15 사용자 승인: 이 사진 오랜만이다(m_longtime) 뺌
  ("어? 고양이 캔맥주다!", ["m_bag", "m_dmart", "m_cute", "m_kids"]),
@@ -85,13 +91,13 @@ CAMP_INITIAL = [
 # 두 단계 구조: 초기 생각 → 다가가는 컷(approach) → 그 자리에서 꼬리 생각 → 결과 컷
 APPROACH = {
  "일단 고기 담으러 가볼까": ["MA-1"], "아까 사려던 게 뭐였더라 (폰 메모)": ["MA-2"], "저기 라면 1+1 행사하네?": ["MA-3"],
- "저기는 라면 시식행사 중인가?": ["M2-1"], "(진동) 뭐지 연락왔나": ["MA-5"], "아까 주차장에서 본 고양이 사진...": ["MA-6"],
+ "저기는 라면 시식행사 중인가?": ["M2-1"], "(진동) 뭐지 연락왔나": ["MA-5"], "아까 그 고양이 사진 다시 볼까?": ["MA-6"],
  "오 레고 코너다": ["M5-1"], "지난번 캠핑 진짜 재밌었는데": ["MA-8"], "어? 고양이 캔맥주다!": ["M6-1"],
  "날씨가 좋아서 그런가 다른 가족들도 많이 왔네": ["C1c-1"], "타닥타닥 불 소리 좋다": ["C1-1"], "연기 엄청 나오네.. (하늘로 시선 이동)": ["C4-1"],
  "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?": ["CA-4"], "노래 좀 틀까?": ["CA-5", "CA-5r"], "테이블 세팅해놓으니까 캠핑 기분 나네": ["CA-6", "CA-6r"], "후... 하루하루 쉽지 않네": ["CA-7", "CA-7r"],
 }
 # 다가가는 컷이 폰을 든 자세로 끝나면, 결과가 허브 화면에서 시작할 때만 이 컷을 먼저 재생한다
-RETURN = {"아까 사려던 게 뭐였더라 (폰 메모)": "MA-2r", "(진동) 뭐지 연락왔나": "MA-5r", "아까 주차장에서 본 고양이 사진...": "MA-6r",
+RETURN = {"아까 사려던 게 뭐였더라 (폰 메모)": "MA-2r", "(진동) 뭐지 연락왔나": "MA-5r", "아까 그 고양이 사진 다시 볼까?": "MA-6r",
           "아 오늘 웹툰 못 봤는데. 오늘 무슨 요일이더라?": "CA-4r",
           # 12/9 캠핑 이음새: 옆(가족) · 위(하늘)를 본 채 끝나 허브 정면에서 시작하는 결과 컷과 끊기던 것. 가족 근접 · 하늘 근접처럼 계속 보는 결과에는 안 붙음
           "날씨가 좋아서 그런가 다른 가족들도 많이 왔네": "C1c-1r", "연기 엄청 나오네.. (하늘로 시선 이동)": "C4-1r"}
@@ -136,6 +142,9 @@ ROUTES = {
  _LEGO: {},   # 12/15 m_where 뺌 (예전: M4-0gt, M4-1gt, M4-1t, M4-2t)                                                     # 12/8: 장난감 섬 앞에서 폰을 봄 (배경이 그 자리)
  _S3: {"m_kids": ["M6-1w", "M5-2k"]},   # 12/15부터 캔맥주는 m_cute(PICK)로 가서 이 길은 안 씀                                                                    # 안내판 앞 → 장난감 섬까지 걸어감
 }
+# 12/15 (사용자 메모 MA-6): 처음 생각을 고르면 다가가는 컷을 먼저 틀고 그 끝 화면(폰 속 고양이 사진)이 뜬 뒤에 꼬리 생각을 띄우는 처음 생각.
+# Unity: OriginalMediaArtFlow.MarketTailGate가 위 화면(UpperProjectionParticles.CompanionTailGate)의 꼬리 띄우기를 그때까지 미룸. 꼬리를 고른 뒤엔 그 컷을 다시 틀지 않음
+APPROACH_FIRST = {"아까 그 고양이 사진 다시 볼까?"}
 # 12/15 (사용자 결정): 위 화면이 고른 꼬리를 알려 주지 않는 초기 생각(캔맥주)에서 아래가 고를 꼬리. 예전엔 코드에 m_kids(장난감)
 PICK = {_S3: "m_cute"}
 # 12/15 사용자 메모(MA-2 "여기서 메모를 확인하는데 뒤에서 또 메모를 확인해"): 전시 흐름(OriginalMediaArtFlow)은 routes를 안 쓰고
@@ -153,7 +162,7 @@ TAIL_ONLY_SEAMS = [
     "M1-1m>M1-1mr", "M1-1mr>M1-1", "M3-1>M3-2", "M3-1c>M3-2", "M3-1n>M3-2", "M3-1s>M3-2", "M5-1>M4-1g", "M5-1>M5-2k",
     "M5-1>M5-3", "M5-2k>K0k-1k", "M5-3>K0l-1", "MA-1>M1-1m", "MA-1>M2-1", "MA-2>M3-1", "MA-2>M3-1c", "MA-2>M3-1n",
     "MA-3>M2-1", "MA-3>M3-1s", "MA-5>M3-1", "MA-5>M3-1c", "MA-5>M3-1n", "MA-5>M4-1", "MA-6>M3-1c", "MA-6>M3-1n",
-    "MA-6>M4-1", "MA-6>MA-6r", "MA-6r>M5-1", "MA-8>M1-1", "MA-8>M4-1g",
+    "MA-6>M4-1", "MA-6>MA-6r", "MA-6r>M5-1", "MA-6r>M6-1", "MA-8>M1-1", "MA-8>M4-1g",   # 12/15 MA-6r>M6-1: 고양이 사진 → 캔맥주 꼬리(m_catbeer_q)
     "C1-1>C3-1", "C1c-1>C1c-1r", "C1c-1>C5-1s", "C1c-1r>C1-1", "C1c-1r>C2b-1", "C4-1>C4-1r", "C4-1r>C2-1", "CA-4>C5-1i",
     "CA-4>C5-1m", "CA-4>CA-4r", "CA-4r>C2-1", "CA-4r>C4-1", "CA-5r>C5-1i", "CA-5r>C5-1s", "CA-6r>C5-1m", "CA-6r>C6a-1",
     "CA-6r>C6b-1", "CA-6r>C6c-1", "CA-7r>C4-1", "CA-7r>C6a-1",
@@ -197,6 +206,24 @@ CUE_BEFORE = {
     **ANY_TAIL_BLINK,   # 12/15: 위 화면이 아무 꼬리나 고를 때만 나오는 이음새 (아래 표)
     **{f"T-3>{e}": {"hold": 0, "blink": True, "shut": 1.2} for e in ("E1-1", "E2-1", "E2-1b", "E3-1", "E3-1b", "E4-0", "E5-1", "E5-1b", "E6-1")},   # 탄 고기 → 시간이 지나 엔딩 (12/15 엔딩 점검 승인: shut 1.2초 더 감음 → 새 고기를 다시 굽는 시간)
 }
+# 12/15 사용자 메모(S0-2 2.0초 "이런 이음새가 작은거는 짧고 빠르게 깜빡이자 너무 길어", S1-3 5.7초 "여기도 너무 길어 이음새"):
+# 그림이 조금만 튀는 이음새(같은 자리 · 카메라가 조금 움직임)는 짧은 깜빡임 (LowerScreenCutFx quick: 새 영상이 준비된 뒤 빨리 감고 · 바꾸고 · 빨리 뜸, 약 0.35초).
+# 판단: 앞 컷 끝 프레임과 뒤 컷 첫 프레임을 60×34로 줄여 흐린 PSNR 19.5 이상 (12/15 재생 영상 기준, 시트로 눈으로도 확인).
+# 긴 깜빡임은 그대로: 자리 · 시간이 바뀌는 곳(일기장, 차 안 → 마트, 잠듦, 탄 고기 → 엔딩, 라면 → 냄비, 정육 → 시식대 등 PSNR 17 미만) + 아래 둘
+#  M6-1>M6-2 (PSNR 24.5지만 사용자 메모 "공간이 갑자기 생김"), T-1>T-3 (고기가 타는 시간이 지남)
+QUICK_BLINK = [
+    "S0-2>S1-1", "S1-1>S1-3", "MA-1>M1-1", "MA-1>M1-1m", "M1-1m>M1-1mr", "M1-1mr>M1-1", "M1-2>M1-3", "M1-3b>M1-3c",
+    "M3-1>M3-2", "M3-1c>M3-2", "M3-1n>M3-2", "M3-1s>M3-2", "M3-2>K0f-1", "M5-1>M5-2", "M5-1>M5-3", "M5-2>K0k-1",
+    "M5-2k>K0k-1k", "M5-3>K0l-1", "MA-2>M3-1", "MA-2>M3-1c", "MA-2>M3-1n", "MA-5>M3-1", "MA-5>M3-1c", "MA-5>M3-1n",
+    "MA-5>M4-1", "MA-6>M3-1c", "MA-6>M3-1n", "MA-6>M4-1", "MA-6>MA-6r", "MA-6r>M5-1", "MA-6r>M6-1",
+    "K0a-1>K1-1a", "K1-1>K2-1", "K1-1f>K2-1", "K1-1a>K2-1a", "K1-1k>K2-1k", "K2-1a>K2a-1", "K2h-1>K2f-1", "K3-1b>K3-1c", "K4-2>C0-1",
+    "C1-1>C3-1", "C1c-1>C1c-1r", "C1c-1r>C1-1", "C1c-1r>C2b-1", "C4-1>C4-1r", "C4-1r>C2-1", "CA-4>CA-4r", "CA-4>C5-1i", "CA-4>C5-1m",
+    "CA-4r>C2-1", "CA-4r>C4-1", "CA-6r>C6a-1", "CA-6r>C6b-1", "CA-6r>C6c-1", "CA-7r>C4-1", "CA-7r>C6a-1",
+    "E6-2>E6-3", "E6-2d>E6-3d",
+]
+for _k in QUICK_BLINK:
+    assert _k in CUE_BEFORE and CUE_BEFORE[_k].get("blink") and not CUE_BEFORE[_k].get("text"), _k
+    CUE_BEFORE[_k] = dict(CUE_BEFORE[_k], quick=True)
 # 12/15 (사용자 승인): 컷 안에서 잘라 붙인 자리(영상 초)에 눈 깜빡임. 다 감긴 순간 = 이 초 (LowerScreenCutFx mid_blink)
 # K0a-1: 휘는 카트 돌리기(turnfix 193~233프레임)를 빼고 이어 붙임 → 이음 193프레임 = 8.04초. 폰 자리 표 · CALL_AT도 41프레임 당김
 MID_BLINK = {"K0a-1": [round(193 / 24, 3)]}   # K3-1c: 12/15 2차 — m2v 끝 → 원래 영상 이음은 깜빡임 대신 문 쪽으로 고개 돌리는 중 크로스페이드 (PACE)
@@ -451,7 +478,7 @@ def build():
         "tutorial": {"approach": ["O-2"]},
         "diary": dict(DIARY, **({"zoom": DIARY_ZOOM} if DIARY_ZOOM else {})),
         "sequences": SEQ,
-        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {}), **({"pick": PICK[t]} if t in PICK else {}), **({"skip": SKIP[t]} if t in SKIP else {})) for t, ts in MART_INITIAL],
+        "mart": {"hub": "S1-3", "initial": [dict({"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts}, **({"routes": ROUTES[t]} if t in ROUTES else {}), **({"pick": PICK[t]} if t in PICK else {}), **({"skip": SKIP[t]} if t in SKIP else {}), **({"approach_first": True} if t in APPROACH_FIRST else {})) for t, ts in MART_INITIAL],
                  "keep_numbers": KEEP_NUMBERS,
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],

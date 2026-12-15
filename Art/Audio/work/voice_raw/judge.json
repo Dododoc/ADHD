@@ -1,0 +1,380 @@
+{
+ "V01_car_plan_t1.mp3": {
+  "heard": "정한 거 다 담고 3시 반까지 계산대로 와",
+  "speech": 2.96,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V01_car_plan_t2.mp3": {
+  "heard": "정한거 다 담고 3시 반까지 계산대로 와",
+  "speech": 2.51,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V02_butcher_call_t1.mp3": {
+  "heard": "오늘 삼겹살 세일이에요. 도고 가세요.",
+  "speech": 3.02,
+  "lead": 0.07,
+  "note": "whisper-small이 '도고 가세요'로 들음 (turbo는 바르게) · 3.3초로 김"
+ },
+ "V02_butcher_call_t2.mp3": {
+  "heard": "오늘은 삼겹살 세일이에요. 보고 가세요.",
+  "speech": 2.79,
+  "lead": 0.06,
+  "note": "whisper-small '오늘은'(조사 하나 더 들림, turbo는 바르게)"
+ },
+ "V03_sampler_offer_t1.mp3": {
+  "heard": "라면 시식 한번 해보세요.",
+  "speech": 2.27,
+  "lead": 0.16,
+  "note": ""
+ },
+ "V03_sampler_offer_t2.mp3": {
+  "heard": "라면 시식 한번 해보세요.",
+  "speech": 2.0,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V04_sampler_sale_t1.mp3": {
+  "heard": "맛있죠? 이거 오늘 원플러스 원이에요",
+  "speech": 3.04,
+  "lead": 0.09,
+  "note": ""
+ },
+ "V04_sampler_sale_t2.mp3": {
+  "heard": "맛있죠? 이거 오늘 원플러스 원이에요",
+  "speech": 3.32,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V05_call_where_t1.mp3": {
+  "heard": "어디야? 왜 이렇게 안 와?",
+  "speech": 2.39,
+  "lead": 0.09,
+  "note": "'어디야?' 뒤 0.21초 멈춤(글의 …), 더 센 목소리"
+ },
+ "V05_call_where_t2.mp3": {
+  "heard": "어디야? 왜 이렇게 안 와?",
+  "speech": 2.06,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V07_cashier_next_t1.mp3": {
+  "heard": "다음 분 계산 도와드릴게요.",
+  "speech": 1.91,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V07_cashier_next_t2.mp3": {
+  "heard": "다음 분, 계산 도와드릴게요.",
+  "speech": 2.26,
+  "lead": 0.07,
+  "note": "'다음 분,' 뒤 0.36초 쉼 (글의 쉼표대로)"
+ },
+ "V08_minsu_wheremeat_t1.mp3": {
+  "heard": "어? 고기 어딨어?",
+  "speech": 1.57,
+  "lead": 0.0,
+  "note": ""
+ },
+ "V08_minsu_wheremeat_t2.mp3": {
+  "heard": "어? 거기 어디 있어?",
+  "speech": 1.35,
+  "lead": 0.08,
+  "note": "'거기 어디 있어'로 들림 → 뺌. '어?' 뒤 0.33초 멈춤"
+ },
+ "V09_minsu_illget_t1.mp3": {
+  "heard": "기다려봐! 내가 가져올게!",
+  "speech": 1.58,
+  "lead": 0.0,
+  "note": "'기다려봐! 내가 가져올게!' 급한 말투"
+ },
+ "V09_minsu_illget_t2.mp3": {
+  "heard": "기다려봐 내가 가져올게",
+  "speech": 1.5,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V10_minsu_ramen_t1.mp3": {
+  "heard": "라면은 또 언제 담았어?",
+  "speech": 1.77,
+  "lead": 0.05,
+  "note": ""
+ },
+ "V10_minsu_ramen_t2.mp3": {
+  "heard": "라면은 또 언제 담았어?",
+  "speech": 1.49,
+  "lead": 0.0,
+  "note": ""
+ },
+ "V11_minsu_beer_t1.mp3": {
+  "heard": "맥주? 우리 이거 안 마시잖아",
+  "speech": 2.42,
+  "lead": 0.0,
+  "note": "'맥주?' 뒤 0.42초 멈춤, 2.5초 · AudioSet Gasp 0.118"
+ },
+ "V11_minsu_beer_t2.mp3": {
+  "heard": "맥주? 우리 이거 안 마시잖아",
+  "speech": 2.19,
+  "lead": 0.0,
+  "note": ""
+ },
+ "V12_minsu_getin_t1.mp3": {
+  "heard": "얼른 타 늦었어",
+  "speech": 1.29,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V12_minsu_getin_t2.mp3": {
+  "heard": "얼른 타! 늦었어!",
+  "speech": 1.44,
+  "lead": 0.08,
+  "note": "'얼른 타! 늦었어!' 급한 말투"
+ },
+ "V13_M_late_t1.mp3": {
+  "heard": "왜 이렇게 늦었어?",
+  "speech": 1.67,
+  "lead": 0.06,
+  "note": "AudioSet Speech synthesizer 0.118"
+ },
+ "V13_M_late_t2.mp3": {
+  "heard": "왜 이렇게 늦었어?",
+  "speech": 1.47,
+  "lead": 0.0,
+  "note": ""
+ },
+ "V14_minsu_sorry_t1.mp3": {
+  "heard": "하, bien bien.",
+  "speech": 1.74,
+  "lead": 0.06,
+  "note": "웃음(숨) 뒤 '미안미안'이 'bien bien'처럼 뭉개짐 (AudioSet Gasp 0.57) — 웃음은 이쪽이 더 있음 · AudioSet Gasp 0.572"
+ },
+ "V14_minsu_sorry_t2.mp3": {
+  "heard": "미안 미안",
+  "speech": 1.87,
+  "lead": 0.09,
+  "note": "AudioSet Gasp 0.19"
+ },
+ "V16_B_burning_t1.mp3": {
+  "heard": "야! 고기 타!",
+  "speech": 1.13,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V16_B_burning_t2.mp3": {
+  "heard": "야! 고기 타!",
+  "speech": 1.15,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V17_B_newbatch_t1.mp3": {
+  "heard": "야! 버리고 다른 줄 굽자! 키친타월 좀 갖다 줘!",
+  "speech": 3.94,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V17_B_newbatch_t2.mp3": {
+  "heard": "야! 버리고 다른 줄 굽자! 키친타월 좀 갖다 줘!",
+  "speech": 3.86,
+  "lead": 0.15,
+  "note": ""
+ },
+ "V17s_B_sigh_t1.mp3": {
+  "heard": "하...",
+  "speech": 0.82,
+  "lead": 0.09,
+  "note": "AudioSet Sigh 0.892, Gasp 0.274"
+ },
+ "V17s_B_sigh_t2.mp3": {
+  "heard": "하... 하...",
+  "speech": 1.87,
+  "lead": 0.12,
+  "note": "한숨 두 번 (2.2초) — 입 모양(5.0~5.5초)은 한 번 · AudioSet Sigh 0.869, Gasp 0.188"
+ },
+ "V18_B_askedthing_t1.mp3": {
+  "heard": "아까 부탁한 건?",
+  "speech": 1.47,
+  "lead": 0.14,
+  "note": "중간 0.3초 끊김, AudioSet 헛기침 0.18"
+ },
+ "V18_B_askedthing_t2.mp3": {
+  "heard": "아까 부탁한 건?",
+  "speech": 1.18,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V20_B_lookaround_t1.mp3": {
+  "heard": "왜 이렇게 둘이 번거려?",
+  "speech": 1.81,
+  "lead": 0.12,
+  "note": "whisper '둘이 번거려' (두리번거려를 small 모델이 잘못 나눔, t2도 같음)"
+ },
+ "V20_B_lookaround_t2.mp3": {
+  "heard": "왜 이렇게 둘이 번거려?",
+  "speech": 1.45,
+  "lead": 0.09,
+  "note": "whisper '둘이 번거려' (모델 쪽 실수로 봄)"
+ },
+ "V21_hero_newramen_t1.mp3": {
+  "heard": "이 라면 신상이래",
+  "speech": 1.18,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V21_hero_newramen_t2.mp3": {
+  "heard": "이 라면 신상이래",
+  "speech": 1.36,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V22_hero_newbeer_t1.mp3": {
+  "heard": "이 맥주! 콜라보래!",
+  "speech": 1.71,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V22_hero_newbeer_t2.mp3": {
+  "heard": "이 맥주 콜라보래!",
+  "speech": 1.22,
+  "lead": 0.06,
+  "note": ""
+ },
+ "V23_hero_movie_t1.mp3": {
+  "heard": "아 맞다! 그 영화 봤어?",
+  "speech": 1.61,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V24_B_uhhuh_t1.mp3": {
+  "heard": "으음 으음",
+  "speech": 1.41,
+  "lead": 0.12,
+  "note": "'으음 으음' · AudioSet 'Wail, moan' 0.47 (신음처럼 들릴 수 있음)"
+ },
+ "V24_B_uhhuh_t2.mp3": {
+  "heard": "으음 으음",
+  "speech": 1.29,
+  "lead": 0.14,
+  "note": "'으음 으음' 콧소리 맞장구 (Babbling 0.44) · AudioSet Babbling 0.444"
+ },
+ "V25_hero_breakfast_t1.mp3": {
+  "heard": "근데 내일 아침은 뭐 먹지?",
+  "speech": 1.65,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V25_hero_breakfast_t2.mp3": {
+  "heard": "근데 내일 아침은 뭐 먹지?",
+  "speech": 1.27,
+  "lead": 0.11,
+  "note": ""
+ },
+ "V26_B_wasntmovie_t1.mp3": {
+  "heard": "방금 영화 얘기 아니었어?",
+  "speech": 1.68,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V26_B_wasntmovie_t2.mp3": {
+  "heard": "방금 영화 얘기 아니었어?",
+  "speech": 2.39,
+  "lead": 0.07,
+  "note": "AudioSet Gasp 0.184"
+ },
+ "V27_hero_lasttime_t1.mp3": {
+  "heard": "아 그리고 저번에 말이야",
+  "speech": 1.62,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V27_hero_lasttime_t2.mp3": {
+  "heard": "아 그리고 저번에 말이야",
+  "speech": 1.77,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V28_B_breathe_t1.mp3": {
+  "heard": "야, 순 좀 쉬어.",
+  "speech": 2.61,
+  "lead": 0.09,
+  "note": "'순 좀 쉬어'로 들림 · 웃음 섞임(Sigh/Gasp) · 2.9초로 김 · AudioSet Sigh 0.188, Gasp 0.237"
+ },
+ "V28_B_breathe_t2.mp3": {
+  "heard": "야, 숨 좀 쉬어.",
+  "speech": 1.97,
+  "lead": 0.09,
+  "note": "AudioSet Gasp 0.101"
+ },
+ "V29_B_busy_t1.mp3": {
+  "heard": "왜 이렇게 바빠?",
+  "speech": 1.31,
+  "lead": 0.15,
+  "note": "조용하고 부드러움 (gently)"
+ },
+ "V29_B_busy_t2.mp3": {
+  "heard": "왜 이렇게 바빠?",
+  "speech": 1.15,
+  "lead": 0.07,
+  "note": ""
+ },
+ "V30_minsu_whatdoing_t1.mp3": {
+  "heard": "야, 고기 굽다 말고 뭐해?",
+  "speech": 2.23,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V30_minsu_whatdoing_t2.mp3": {
+  "heard": "야, 고기 굳다 말고 뭐해?",
+  "speech": 2.0,
+  "lead": 0.13,
+  "note": "'굳다'로 들림 → 뺌"
+ },
+ "V31_minsu_stop_t1.mp3": {
+  "heard": "그만해 고기부터 굽자니까",
+  "speech": 2.12,
+  "lead": 0.0,
+  "note": ""
+ },
+ "V31_minsu_stop_t2.mp3": {
+  "heard": "그만해! 고기부터 굽자니까!",
+  "speech": 2.34,
+  "lead": 0.06,
+  "note": "'그만해!' 외침에 가까움, 2.6초"
+ },
+ "V32_M_plate_t1.mp3": {
+  "heard": "접시 좀 갖다 줘",
+  "speech": 1.03,
+  "lead": 0.08,
+  "note": ""
+ },
+ "V32_M_plate_t2.mp3": {
+  "heard": "접시 좀 갖다 줘",
+  "speech": 0.93,
+  "lead": 0.08,
+  "note": "AudioSet Speech synthesizer 0.18 (기계 느낌 쪽) · AudioSet Speech synthesizer 0.184"
+ },
+ "V33_M_plate2_t1.mp3": {
+  "heard": "접시는?",
+  "speech": 0.58,
+  "lead": 0.16,
+  "note": ""
+ },
+ "V33_M_plate2_t2.mp3": {
+  "heard": "접시는?",
+  "speech": 0.64,
+  "lead": 0.17,
+  "note": "앞 숨(Sigh/Gasp) — 재촉하는 느낌 · AudioSet Gasp 0.113"
+ },
+ "V34_minsu_yougrill_t1.mp3": {
+  "heard": "고기는 너가 구워라",
+  "speech": 2.13,
+  "lead": 0.06,
+  "note": "'너가 구워라'로 들림 (구어로는 괜찮음)"
+ },
+ "V34_minsu_yougrill_t2.mp3": {
+  "heard": "고기는 네가 구워라!",
+  "speech": 2.71,
+  "lead": 0.0,
+  "note": "1.6초에 0.2초 쉼(웃음 자리) · 끝 '~' 늘임"
+ }
+}

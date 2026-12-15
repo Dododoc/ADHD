@@ -402,6 +402,7 @@ namespace ADHD.Flow
             for (int j = 0; j < tr.Count; j++) { if ((float)tr[j][0] <= t) ia = j; else break; }
             JArray a = ia >= 0 ? (JArray)tr[ia] : null, b = ia >= 0 && ia + 1 < tr.Count ? (JArray)tr[ia + 1] : null;
             bool seen = a != null && (b == null ? t - (float)a[0] < 0.03f : (float)b[0] - (float)a[0] < 0.05f);   // 표본 사이가 벌어지면 폰이 안 보이던 구간
+            if (seen && phWake < 0.09f && PhoneExiting(shownCut)) seen = false;   // 12/15 S0-2: 내리는 중 다 꺼진 판(검은 판)은 숨김 — 영상 속 폰도 검은 화면이라 티 안 남, 판이 영상보다 늦게 내려가 아래로 삐져나가지 않게
             callPhone.gameObject.SetActive(seen);
             if (!seen) return;
             float k = b == null ? 0f : Mathf.InverseLerp((float)a[0], (float)b[0], t);
@@ -737,6 +738,7 @@ namespace ADHD.Flow
                 if (played) yield break;
             }
             videoCut = null;
+            yield return QuickClose();      // 12/15 짧은 깜빡임 (콘티 그림 컷 · 영상 열기 실패)
             SetPhotoMark(true);
             dur /= Mathf.Max(0.1f, photoSpeed);
             KeepScreen();
@@ -816,6 +818,7 @@ namespace ADHD.Flow
             KeepScreen();      // 영상을 여는 동안에도 앞 화면이 그대로 보이게 (열기에 실패하면 콘티 그림 쪽에서 다시 잡음)
             yield return OpenVideo(VideoPath(cutId), false, r => ok = r);
             if (!ok) { done(false); yield break; }
+            yield return QuickClose();      // 12/15 짧은 깜빡임: 새 영상이 첫 프레임에 멈춰 준비된 뒤, 앞 화면 위에서 빨리 감고 바꿈
             bool ended = false;
             VideoPlayer.EventHandler onEnd = _ => ended = true;
             video.loopPointReached += onEnd;

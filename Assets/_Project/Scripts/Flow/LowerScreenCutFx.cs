@@ -49,6 +49,10 @@ namespace ADHD.Flow
         [SerializeField] string[] blinkSeams = { };
         [Tooltip("이음새 깜빡임: 감기 (앞 컷 끝 화면 위) · 감은 채 · 뜨기 (새 컷 위) 초")]
         [SerializeField] Vector3 seamBlinkSeconds = new Vector3(0.24f, 0.14f, 0.62f);   // 12/14 사용자 "딱딱함" → 느리게 감고 · 잠깐 감은 채 · 천천히 뜸
+        [Tooltip("12/15 짧은 깜빡임(cue_before의 quick): 흐려지기 · 감기 · 감은 채 · 뜨기 (초). 그림이 조금만 튀는 이음새용 (사용자: 길다)")]
+        [SerializeField] Vector4 quickBlinkSeconds = new Vector4(0.05f, 0.09f, 0.03f, 0.17f);
+        [Tooltip("짧은 깜빡임: 뜬 뒤 흐림이 걷히는 초")]
+        [SerializeField] float quickBlurAfter = 0.22f;
 
         [Header("눈꺼풀 모양 (12/14)")]
         [Tooltip("눈꺼풀 끝이 둥근 정도: 가운데가 양 끝보다 이만큼(화면 높이 비율) 더 열려 있음. 0 = 일자")]
@@ -71,6 +75,7 @@ namespace ADHD.Flow
         Coroutine fxRoutine;
         bool dipped, lidsClosed;
         float shutExtra;        // 12/15 cue_before의 shut: 감은 채 더 있는 초 (잠드는 이음새 K3-2s>K3-3)
+        bool quickPending, blinkQuick;      // 12/15 짧은 깜빡임: 새 영상이 준비된 뒤(앞 컷 끝 화면 위)에 빨리 감고 → 바꾸고 → 빨리 뜸 (감은 채 영상 여는 시간을 기다리지 않게)
         string prevFxCut;
         float lidNow, blurNow;          // 지금 눈꺼풀이 닫힌 정도 · 흐림 정도 (0~1, 확인용)
         const int LidRows = 128;        // 눈꺼풀 끝 띠 그림의 세로 픽셀 (띠만 그리고 나머지는 까만 판을 늘림)
@@ -183,6 +188,13 @@ namespace ADHD.Flow
                     SoundCue("cue>" + cutId);              // 12/15 sound_cues.json의 cut "cue>T-3" 같은 대사 (Docs/VOICE_LINES.md 4장)
                 }
                 for (float t = 0; t < hold && !SkipRequested; t += Time.deltaTime) yield return null;
+                if (((bool?)cue["blink"] ?? false) && ((bool?)cue["quick"] ?? false) && !lidsClosed)
+                {
+                    // 12/15 짧은 깜빡임: 여기서는 감지 않고, 새 영상의 첫 프레임이 준비되면(PlayVideo · 콘티 그림 쪽) QuickClose로 감음.
+                    // eyeHold는 지금 켜서 새 영상이 첫 프레임에 멈춘 채 열리게 함 (다 뜬 순간 재생 = 12/15 규칙 그대로)
+                    quickPending = true; blinkQuick = true; eyeHold = true;
+                    yield break;
+                }
                 if ((bool?)cue["blink"] ?? false)
                 {
                     shutExtra = ((float?)cue["shut"] ?? 0f) / csp;
@@ -220,7 +232,8 @@ namespace ADHD.Flow
             if (lidsClosed)     // 이음새: 새 컷이 화면에 붙은 뒤 잠깐 감은 채 있다가 천천히 뜨고 흐림이 걷힘
             {
                 float shut = shutExtra; shutExtra = 0f;
-                yield return OpenEyes(seamBlinkSeconds.y + shut, seamBlinkSeconds.z * (shut > 0 ? 1.8f : 1f));
+                if (blinkQuick) { blinkQuick = false; yield return OpenEyes(quickBlinkSeconds.z, quickBlinkSeconds.w, quickBlurAfter, true); }   // 12/15 짧은 깜빡임
+                else yield return OpenEyes(seamBlinkSeconds.y + shut, seamBlinkSeconds.z * (shut > 0 ? 1.8f : 1f));
                 lidsClosed = false; eyeHold = false;
             }
             if (dipped)
@@ -262,10 +275,20 @@ namespace ADHD.Flow
             fxRoutine = null;
         }
 
-        /// 눈 감기: 먼저 살짝 흐려지고(blurSeconds.x) → 흐림이 짙어지며 둥근 눈꺼풀이 닫힘(close초)
-        IEnumerator CloseEyes(float close)
+        /// 12/15 짧은 깜빡임: 새 영상 첫 프레임이 준비된 뒤 부름 (PlayVideo · 콘티 그림). 앞 컷 끝 화면 위에서 빨리 감음
+        IEnumerator QuickClose()
         {
-            float sp = Mathf.Max(1f, Speed), pre = blurSeconds.x / sp;
+            if (!quickPending) yield break;
+            quickPending = false;
+            if (lidTop == null) { blinkQuick = false; eyeHold = false; yield break; }
+            yield return CloseEyes(quickBlinkSeconds.y, quickBlinkSeconds.x);
+            lidsClosed = true;
+        }
+
+        /// 눈 감기: 먼저 살짝 흐려지고(blurSeconds.x, preBlur를 주면 그 초) → 흐림이 짙어지며 둥근 눈꺼풀이 닫힘(close초)
+        IEnumerator CloseEyes(float close, float preBlur = -1f)
+        {
+            float sp = Mathf.Max(1f, Speed), pre = (preBlur >= 0f ? preBlur : blurSeconds.x) / sp;
             close /= sp;
             for (float t = 0; t < pre; t += Time.deltaTime) { SetBlur(0.5f * t / pre); yield return null; }
             for (float t = 0; t < close; t += Time.deltaTime)
@@ -277,16 +300,17 @@ namespace ADHD.Flow
             SetLids(1f); SetBlur(1f);
         }
 
-        /// 눈 뜨기: 감은 채 hold초 → open초에 걸쳐 천천히 뜨고 → 흐림이 blurSeconds.y초에 걸쳐 걷힘
-        IEnumerator OpenEyes(float hold, float open)
+        /// 눈 뜨기: 감은 채 hold초 → open초에 걸쳐 천천히 뜨고 → 흐림이 blurSeconds.y초(postBlur를 주면 그 초)에 걸쳐 걷힘.
+        /// quick = 짧은 깜빡임: 반쯤 떴다 다시 내려오는 모양 없이 한 번에 뜸
+        IEnumerator OpenEyes(float hold, float open, float postBlur = -1f, bool quick = false)
         {
-            float sp = Mathf.Max(1f, Speed), post = blurSeconds.y / sp;
+            float sp = Mathf.Max(1f, Speed), post = (postBlur >= 0f ? postBlur : blurSeconds.y) / sp;
             hold /= sp; open /= sp;
             for (float t = 0; t < hold; t += Time.deltaTime) { SetBlur(1f); yield return null; }
             for (float t = 0; t < open; t += Time.deltaTime)
             {
                 float k = t / open;
-                SetLids(OpenCurve(k)); SetBlur(Mathf.Lerp(1f, 0.55f, Mathf.SmoothStep(0f, 1f, k)));
+                SetLids(quick ? 1f - Mathf.SmoothStep(0f, 1f, k) : OpenCurve(k)); SetBlur(Mathf.Lerp(1f, 0.55f, Mathf.SmoothStep(0f, 1f, k)));
                 yield return null;
             }
             SetLids(0f);
@@ -328,6 +352,8 @@ namespace ADHD.Flow
             if (phRT != null) phRT.mipMapBias = blurNow * blinkBlur * 5.5f;   // 12/14: 폰 화면 판은 흐림 위에 있어 혼자 또렷했음 → 폰 화면 그림의 밉맵을 흐리게 읽음
             if (blurImg == null) return;
             var src = imgStart.texture;
+            // 12/15 짧은 깜빡임은 새 영상을 연 뒤(앞 화면을 imgFade에 붙잡아 둔 채) 감음 → 그동안은 붙잡아 둔 앞 화면을 흐림 (새 화면이 흐림으로 먼저 비치지 않게)
+            if (imgFade != null && imgFade.texture != null && imgFade.color.a >= 0.99f && !fading) src = imgFade.texture;
             if (blurNow * blinkBlur <= 0.001f || src == null || imgStart.color.a <= 0f) { blurImg.color = blurHeavyImg.color = new Color(1, 1, 1, 0); return; }
             if (blurA == null)
             {
@@ -352,7 +378,7 @@ namespace ADHD.Flow
         {
             if (fxRoutine != null) { StopCoroutine(fxRoutine); fxRoutine = null; }
             if (lidTop == null) return;
-            if (!keepLids) { SetLids(0f); SetBlur(0f); lidsClosed = false; }
+            if (!keepLids) { SetLids(0f); SetBlur(0f); lidsClosed = false; quickPending = blinkQuick = false; }
             if (priceLabel != null) priceLabel.text = "";
             if (!dipped) SetDip(0f);
         }

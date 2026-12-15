@@ -56,6 +56,7 @@ public sealed partial class OriginalMediaArtFlow
     void UpdateWordSound()
     {
         int word = SoundFocus(out float age);
+        if (lower) lower.GazeFocus(word, age);   // 12/15 (아래 화면 담당): 응시 소리는 LowerScreenSound가 틂. 원래 소리는 Awake에서 끔 (파일은 그대로)
         if (word == 0 || !wordSound) { StopWordSound(); return; }
         if (word != soundingWord || age < previousAge - .08f)
         {
@@ -105,8 +106,9 @@ public sealed partial class OriginalMediaArtFlow
         if (gatherWordsAfterLandscape)
         {
             lower.HideDevelopmentLabels();
-            marketGlass = Resources.Load<AudioClip>("FlowFinalMarketGlass");
-            campEmbers = Resources.Load<AudioClip>("FlowFinalCampEmbers");
+            // 12/15 (아래 화면 담당, 사용자 결정): 원래 응시 소리 끔. 되살리려면 아래 두 줄의 // 를 지움
+            // marketGlass = Resources.Load<AudioClip>("FlowFinalMarketGlass");
+            // campEmbers = Resources.Load<AudioClip>("FlowFinalCampEmbers");
             wordSound = gameObject.AddComponent<AudioSource>();
             wordSound.playOnAwake = false;
             wordSound.loop = false;

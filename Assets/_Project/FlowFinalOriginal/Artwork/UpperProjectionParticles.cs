@@ -224,7 +224,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void ResetSequence()
     {
         rehearsalBurst=default;
-        marketPreview.Clear();
+        marketPreview.Clear(); pendingTailWord=-1;
         stage = Stage.Main;
         playbackOffset = 0;
         inkStart = -1f;
@@ -574,6 +574,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         int word=dwellWord;
         if(word<0 || marketLabels[word]==null || marketPreview.Active!=null)return;
+        if(pendingTailWord<0 && CompanionTailGate!=null && !CompanionTailGate(word)){pendingTailWord=word;dwellStart=now-DwellDuration;FlowRehearsal.Current?.ResetMain();return;}   // 12/15 MA-6: 꼬리 생각은 아래 화면이 먼저 보여 준 뒤
         dwellStart=now-DwellDuration;
         FlowRehearsal.Current?.ResetMain();
         EnsureMarketType();
@@ -1351,7 +1352,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void RestoreMainMesh(float now)
     {
         rehearsalBurst=default;
-        marketPreview.Clear();
+        marketPreview.Clear(); pendingTailWord=-1;
         FlowRehearsal.Current?.ResetMain();
         ClosePicture();
         if (marketResult != null) Destroy(marketResult.gameObject);
@@ -1985,6 +1986,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void UpdateDwell(float now)
     {
         int word = -1;
+        if(pendingTailWord>=0){ if(CompanionTailGate==null || CompanionTailGate(pendingTailWord)){dwellWord=pendingTailWord;pendingTailWord=-1;LockMarketMain(now);} return; }   // 12/15 MA-6: 사진을 본 뒤 꼬리 생각을 띄움
         bool inside = ReadPointer(out Vector3 position);
         if(marketPreview.Active!=null)
         {

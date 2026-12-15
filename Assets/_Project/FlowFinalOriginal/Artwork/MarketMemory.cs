@@ -101,6 +101,7 @@ public sealed partial class UpperProjectionParticles
             "m_katalk" or "m_team" or "m_homework" or "m_notice" => MarketMemoryKind.Chat,
             "m_where" or "m_longtime" or "m_longtime_n" => MarketMemoryKind.Photos,
             "m_mallow" => MarketMemoryKind.Marshmallow,
+            "m_catbeer_q" => MarketMemoryKind.Beer, "m_catcamp" => MarketMemoryKind.Photos, "m_catsend" => MarketMemoryKind.Chat,   // 12/15 고양이 사진 쪽 새 꼬리 (Dododoc, Docs/COLLAB.md)
             _ => WordKinds[word]
         };
         return new MarketMemory(CompanionStory(word),kind,word);
