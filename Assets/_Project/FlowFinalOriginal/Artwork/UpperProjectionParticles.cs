@@ -1041,8 +1041,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     internal void FinishOpeningVideo()
     {
         lowerComplete = true;
-        if (wordGathering != null && gatheringClosingAt < 0)
-            gatheringClosingAt = Mathf.Max(PlaybackNow, gatheringStartedAt + wordGathering.ReadyAt);
+        // Apply the closing clock in UpdateWordGathering, after the last
+        // LateUpdate fixation has been ingested by Paint.
     }
 
     private void BeginWordGathering(float now)
@@ -1079,6 +1079,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (close < 1f)
         {
             wordGathering.Paint(now - gatheringStartedAt, lowerBeforeChoice.Readings, close);
+            if (lowerComplete && gatheringClosingAt < 0)
+                gatheringClosingAt = Mathf.Max(now, gatheringStartedAt + wordGathering.ReadyAt);
             return;
         }
 
@@ -1534,10 +1536,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 else DrawPicture(now,progress);
             }
             FillVisitMemories(filmReadings);
-            if (CompanionCampAllowed && filmClosingAt < 0)
-                filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
             float close = filmClosingAt < 0 ? 0 : Mathf.Clamp01((now-filmClosingAt)/branchFilm.ClosingSeconds);
             branchFilm.Paint(now-stageStart,filmReadings,close,now-descentStarted);
+            if (CompanionCampAllowed && filmClosingAt < 0)
+                filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
             if (close >= 1)
             {
                 CloseBranchFilm();
@@ -1888,6 +1890,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool focused = stage==Stage.Main && dwellWord>=0;
         properties.SetFloat("_ReadMain",focused ? dwellWord : -1);
         properties.SetFloat("_TailBloomAge",marketPreview.BloomAge(now));
+        properties.SetFloat("_ReadingHubScale",ThoughtFringe.HubScale);
         float reading=focused ? ReadingProgress(now) : 0;
         properties.SetFloat("_ReadInflate",focused ? marketPreview.Inflation(reading,now) : 0);
         properties.SetFloat("_ReadBlur",focused ? marketPreview.Defocus(reading) : 0);
@@ -1900,9 +1903,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat("_MarketPhoneCue", phoneCue);
         int focusGroup = marketPreview.Active==null ? dwellWord : -1;
         float progress = 0f;
-        if (dwellWord >= 0)
+        if (focusGroup >= 0)
         {
-            if (cursorWasInside && marketPreview.Active==null) starTarget = MarketGazePoint(ThoughtViewportBounds(DriftingBounds(dwellWord)), cursorPosition);
+            if (cursorWasInside) starTarget = MarketGazePoint(ThoughtViewportBounds(DriftingBounds(dwellWord)), cursorPosition);
             progress = ReadingProgress(now);
         }
         if (focusGroup != starGazeGroup) starCharge = 0f;

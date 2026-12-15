@@ -351,7 +351,9 @@ public sealed class UniGazeTracker : MonoBehaviour
         StartCamera(cameras[cameraIndex].name);
     }
 
-    public void StartCamera(string deviceName)
+    public void StartCamera(string deviceName) => StartPreparedCamera(deviceName, null);
+
+    public void StartPreparedCamera(string deviceName, WebCamTexture preview)
     {
         if (webcam != null || Phase != Stage.Idle) StopCamera();
         try
@@ -366,7 +368,15 @@ public sealed class UniGazeTracker : MonoBehaviour
             {
                 firstCaptureWidth = 1920;
                 triedAlternateSize = true; // No automatic switch to a different camera resolution.
-                OpenCapture(1920, 1080);
+                if (preview)
+                {
+                    // Reuse the invitation stream. Opening a second Kiyo stream
+                    // while the first is closing can leave both without frames.
+                    webcam = preview;
+                    lastCameraUpdate = Now;
+                    Status = "웹캠 준비 중";
+                }
+                else OpenCapture(1920, 1080);
                 return;
             }
             firstCaptureWidth = logi ? 640 : 1280;

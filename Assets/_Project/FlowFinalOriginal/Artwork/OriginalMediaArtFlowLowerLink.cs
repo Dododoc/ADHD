@@ -242,6 +242,12 @@ public sealed partial class OriginalMediaArtFlow
         if (Event.current.type == EventType.Repaint)
         {
             DrawEndingCurrent();
+            if(art)
+            {
+                art.OpeningFilm?.DrawRises();
+                art.CampArrivalFilm?.DrawRises();
+            }
+            campFilmWords?.DrawRises();
             if (wall) PaintWall(wall,Screen.width,Screen.height);
             if (camp) camp.PaintAsidesOverlay();   // 12/15 짧은 생각 · 마지막 질문 (벽 그림 위)
             PaintFlowThoughts();   // 12/15 흐르는 생각 (OriginalMediaArtFlowThoughts.cs)

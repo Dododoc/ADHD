@@ -13,7 +13,11 @@ using Grain = FlowFinalOriginal.CampThoughtPuzzle.Grain;
 internal sealed class MarketWordGathering : IDisposable
 {
     const float PassageSeconds = 5.6f;
-    const float RestSeconds = .45f;
+    const float GalleryStep = 1.95f;
+    const float LiftSeconds = 1.38f;
+    Material riseInk;
+    readonly Dictionary<(MarketMemoryKind,string),Vector2> launches = new();
+    float lastReplay = float.NegativeInfinity;
     readonly Camera camera;
     readonly MarketLettering lettering;
     readonly CommandBuffer draw;
@@ -24,7 +28,8 @@ internal sealed class MarketWordGathering : IDisposable
     readonly Material light;
     readonly bool withObjects;
     float lastRise = float.NegativeInfinity;
-    internal float ReadyAt => captions.Count == 0 ? 0f : lastRise + PassageSeconds;
+    internal float ReadyAt => Mathf.Max(captions.Count == 0 ? 0f : lastRise + PassageSeconds,
+        arrival?.ReadyAt ?? 0f);
     internal float ClosingSeconds => .9f;
     readonly List<Caption> captions = new();
     RenderTexture depthPlate;
@@ -58,6 +63,10 @@ internal sealed class MarketWordGathering : IDisposable
         internal bool sourceRelief;
         internal Vector2 anchor;
         internal float born;
+        internal Vector2 origin, destination;
+        internal bool live;
+        internal float age, strength;
+        internal int paintedFrame = -1;
         internal int reading;
     }
 
@@ -71,10 +80,11 @@ internal sealed class MarketWordGathering : IDisposable
         new(.235f,.68f), new(.755f,.56f), new(.55f,.83f), new(.30f,.35f)
     };
 
-    // Caption-only passes reuse their host's sky, command buffer and render target.
+    // Camp reuses the host's sky, command buffer and render target.
     internal MarketWordGathering(Camera upper, MarketLettering lettering)
     {
         camera = upper;
+        withObjects = true;
         this.lettering = lettering;
         Shader shader = Resources.Load<Shader>("CampThoughtPuzzle");
         if (!shader || !shader.isSupported)
@@ -118,6 +128,40 @@ internal sealed class MarketWordGathering : IDisposable
 
     static float Ease(float x) => Mathf.SmoothStep(0, 1, Mathf.Clamp01(x));
 
+    internal void Lift(MarketMemory item,Vector2 from,bool campsite)
+    {
+        if(campsite)
+        {
+            arrival ??= new MarketWordGathering(camera,lettering);
+            arrival.Lift(item,from,false);
+            return;
+        }
+        launches[(item.Kind,item.Text)]=from;
+    }
+
+    // OnGUI composites the ascending strokes over both cameras. The host
+    // camera still owns every glyph and relief and clips them to the sky.
+    internal void DrawRises()
+    {
+        arrival?.DrawRises();
+        foreach(var c in captions)
+        {
+            if(c.paintedFrame!=Time.frameCount || !c.live || c.age<0 || c.age>=LiftSeconds || c.strength<=0) continue;
+            if(!riseInk)
+            {
+                var shader=Resources.Load<Shader>("FlowFinalWordRise");
+                if(!shader || !shader.isSupported) return;
+                riseInk=new Material(shader){hideFlags=HideFlags.DontSave};
+            }
+            riseInk.SetVector("_Ends",new Vector4(c.origin.x,c.origin.y,c.destination.x,c.destination.y));
+            riseInk.SetVector("_Pulse",new Vector4(c.age/LiftSeconds,c.reading*1.756f,c.strength,Screen.height));
+            riseInk.SetBuffer("_Grains",c.glyph.particles);
+            riseInk.SetInt("_Count",c.glyph.particles.count);
+            if(riseInk.SetPass(0))
+                Graphics.DrawProceduralNow(MeshTopology.Triangles,6,Mathf.Min(960,c.glyph.particles.count));
+        }
+    }
+
     void Collect(MarketMemory memory, int index, float age)
     {
         if (string.IsNullOrWhiteSpace(memory.Text)) return;
@@ -142,12 +186,21 @@ internal sealed class MarketWordGathering : IDisposable
             g.destination = new Vector3(radius * Mathf.Cos(angle), radius * .65f * Mathf.Sin(angle), 2f * U());
             grains.Add(g);
         }
-        // Camping does not extend the running film to drain a queue.
-        lastRise = draw == null ? age : Mathf.Max(age, lastRise + PassageSeconds + RestSeconds);
+        // Historical keepsakes pass on staggered lanes. A live fixation
+        // bypasses that queue so the object and the response stay connected.
+        bool live=launches.TryGetValue((memory.Kind,memory.Text),out Vector2 from);
+        float born=age;
+        if(!live && draw!=null)
+        {
+            born=Mathf.Max(age,lastReplay+GalleryStep);
+            lastReplay=born;
+        }
+        lastRise=Mathf.Max(lastRise,born);
+        var kind=MemoryKeepsakes.FormKind(memory);
         List<Grain> sculpture = null;
-        bool sourceRelief = withObjects && GalleryReliefs.TryGet(memory.Kind, out sculpture);
-        if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(memory.Kind);
-        captions.Add(new Caption { glyph = new Batch(grains), born = lastRise, reading = index,
+        bool sourceRelief = withObjects && GalleryReliefs.TryGet(kind, out sculpture);
+        if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(kind);
+        captions.Add(new Caption { glyph = new Batch(grains), born = born, reading = index, live=live, origin=from,
             sourceRelief = sourceRelief, form = withObjects ? new Batch(sculpture) : null,
             anchor = Pocket(captions.Count) });
     }
@@ -182,7 +235,7 @@ internal sealed class MarketWordGathering : IDisposable
         if (previousAge > elapsed || observed > readings.Count)
         {
             ClearCaptions();
-            lastRise = float.NegativeInfinity;
+            lastRise = lastReplay = float.NegativeInfinity;
             observed = 0;
             previousAge = -1f;
         }
@@ -190,6 +243,25 @@ internal sealed class MarketWordGathering : IDisposable
         {
             Collect(readings[observed], observed, elapsed);
             observed++;
+        }
+        if (launches.Count!=0)
+        {
+            // Returning to an earlier object animates the same entry without
+            // duplicating it in the visitor's final collection.
+            foreach(var c in captions)
+            {
+                var memory=readings[c.reading];
+                if(!launches.TryGetValue((memory.Kind,memory.Text),out var from)) continue;
+                if(!c.live || elapsed-c.born>=PassageSeconds)
+                {
+                    c.live=true;
+                    c.origin=from;
+                    c.born=elapsed;
+                }
+            }
+            launches.Clear();
+            lastRise=float.NegativeInfinity;
+            foreach(var c in captions)lastRise=Mathf.Max(lastRise,c.born);
         }
         previousAge = elapsed;
     }
@@ -268,7 +340,7 @@ internal sealed class MarketWordGathering : IDisposable
             if (age < 0f || age >= PassageSeconds) continue;
             float progress = age / PassageSeconds;
             float rise = Ease(age / 1.95f);
-            float open = Ease(age / 1.65f);
+            float open = word.live ? Ease((age-.58f)/1.12f) : Ease(age / 1.65f);
             float bloom = .30f * Ease((progress-.82f)/.18f);
             float phase = i * 2.13f;
             // Every reading crosses the same depth landmarks exactly once, in reading order.
@@ -290,7 +362,16 @@ internal sealed class MarketWordGathering : IDisposable
                 10f*Mathf.Sin(.12f*run+phase), .18f*bend);
             var frame = Place(local,tilt,scale);
             float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
-            float visibility = Ease(age/(withObjects ? 1.40f : .75f))*(1f-Ease((progress-.84f)/.16f));
+            float visibility = (word.live ? Ease((age-.65f)/.74f) : Ease(age/(withObjects ? 1.40f : .75f)))
+                *(1f-Ease((progress-.84f)/.16f));
+            if(word.live && age<LiftSeconds && word.glyph.particles!=null)
+            {
+                Vector3 screen=camera.WorldToScreenPoint(cameraFrame.MultiplyPoint3x4(local));
+                word.destination=new Vector2(screen.x/Screen.width,screen.y/Screen.height);
+                word.paintedFrame=Time.frameCount;
+                word.age=age;
+                word.strength=opacity;
+            }
             // A landing sentence may have been queued before the drive. Only
             // landmark readings (Word == -1) can travel on into the campsite.
             if(withObjects && readings[word.reading].Word>=0 && elapsed>=arrivalAt)
@@ -325,6 +406,7 @@ internal sealed class MarketWordGathering : IDisposable
         CampTrail.Clear();
         ClearCaptions();
         if (light) UnityEngine.Object.Destroy(light);
+        if (riseInk) UnityEngine.Object.Destroy(riseInk);
         draw?.Release();
         if (canvasObject) { canvasObject.SetActive(false); UnityEngine.Object.Destroy(canvasObject); }
         if (depthPlate) { depthPlate.Release(); UnityEngine.Object.Destroy(depthPlate); }

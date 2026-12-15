@@ -256,6 +256,9 @@ public sealed class FlowRehearsal
         internal double Held {get;private set;}
         double lastHit=double.NegativeInfinity, lastFresh=double.NegativeInfinity;
         double previous=double.NegativeInfinity, switchAt, lockedAt;
+        // Several fresh observations distinguish a deliberate change of tail
+        // from a saccade. Never credit a blink or transfer time to another row.
+        internal bool ReadingTails;
         int previousId, previousRow=-1, other=-1;
         bool consecutive,delivered;
         internal bool Locked {get;private set;}
@@ -294,13 +297,15 @@ public sealed class FlowRehearsal
                 hit=Owner;
             }
             if(hit<0){other=-1;return;}
-            if(open && hit!=Owner)
+            double newHold=0;
+            if((open || (ReadingTails && Owner>=0)) && hit!=Owner)
             {
                 if(!linked || hit!=other){other=hit;switchAt=t;}
-                if(t-switchAt<SwitchSeconds)return;
+                if(t-switchAt<(ReadingTails ? .18 : SwitchSeconds))return;
+                if(ReadingTails)newHold=t-switchAt;
             }
             other=-1;
-            if(Owner!=hit){Owner=hit;Held=0;}
+            if(Owner!=hit){Owner=hit;Held=newHold;}
             else if(count)Held+=delta;
             lastHit=t;
             previousRow=row;
@@ -350,6 +355,7 @@ public sealed class FlowRehearsal
     bool ReadChoice(int hit,float seconds,bool tail,out int owner,out float held)
     {
         double now=Now;
+        thought.ReadingTails=tail;
         thought.Step(now,displayId,displayTime,displayGood,displayRelease,hit,-1,-1,seconds);
         owner=thought.Owner;
         bool done=thought.Locked;

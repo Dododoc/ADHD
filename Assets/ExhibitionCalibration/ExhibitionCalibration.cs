@@ -159,8 +159,45 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         StartPassage();
     }
 
+    HeadStart gesture;
+    bool gestureUnavailable;
+
+    void CloseGesture()
+    {
+        gesture?.Dispose();
+        gesture = null;
+    }
+
+    void OnDisable() => CloseGesture();
+
+    void WatchInvitation(double now)
+    {
+        // No preview on experiment screens, in a posture overlay or in mouse mode.
+        if (passage != Passage.Invitation || Application.isBatchMode ||
+            !IsFlowCalibration || !Tracker.FullVisit || returnToArtwork != null ||
+            mode != PointerMode.EyeTracking || ShowingWarmup || gestureUnavailable) return;
+        if (panel) { CloseGesture(); return; }
+        try
+        {
+            if (gesture == null)
+            {
+                RefreshCameras();
+                if (cameras.Length == 0) { gestureUnavailable = true; return; }
+                gesture = new HeadStart(Tracker.modelRoot, preferredCamera, now);
+            }
+            if (gesture.Tick(now)) StartPassage();
+        }
+        catch (Exception e)
+        {
+            CloseGesture();
+            gestureUnavailable = true;
+            Debug.LogWarning("[FlowFinal] 손동작 시작을 사용할 수 없습니다. 시작 입자 클릭은 유지합니다. " + e.Message);
+        }
+    }
+
     void OnDestroy()
     {
+        CloseGesture();
         if (Tracker)
         {
             if (passage != Passage.Complete) EndTrial("cancelled");
@@ -250,6 +287,9 @@ public sealed class ExhibitionCalibration : MonoBehaviour
     void OpenSelectedCamera()
     {
         RefreshCameras();
+        var preview = cameras.Length > 0 && UniGazeTracker.FriendTrial
+            ? gesture?.TakeCamera(preferredCamera, Now) : null;
+        CloseGesture();
         if (cameras.Length == 0)
         {
             details = "연결된 웹캠이 없습니다.";
@@ -258,7 +298,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
         }
         else
         {
-            Tracker.StartCamera(preferredCamera);
+            Tracker.StartPreparedCamera(preferredCamera, preview);
             Tracker.SetVisitDeadline(TimedMode ? visitStarted + 30 : 0, refineDimFaceLandmarks, preserveDarkFrameDetail);
         }
     }
@@ -357,6 +397,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
                 retryHint = "시선 추적 준비가 지연되어 마우스로 전환했어요. 1번으로 다시 시도할 수 있어요.";
             }
         }
+        WatchInvitation(now);
         bool trackingReady = Tracker.CalibrationFinished &&
             (!TimedMode || Tracker.IsWordComparison || Tracker.GazeCoverage != "full" || Tracker.DecisionGaze.HasValue);
 #if UNITY_EDITOR
@@ -576,6 +617,18 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void AllowRetry(string outcome = "unavailable")
     {
+        // A failed first calibration must not silently launch the artwork
+        // for the next visitor. Operator-requested mouse mode remains available.
+        if (FlowFinalOriginal.FlowRehearsal.Exhibition && IsFlowCalibration &&
+            returnToArtwork == null && visitStarted >= 0)
+        {
+            Debug.LogWarning($"[FlowCalibrationTrial] {details ?? Tracker.Status}");
+            EndTrial(outcome);
+            ReturnToInvitation();
+            retryHint = "시선 보정을 마치지 못했어요. 다시 시작해 주세요.";
+            retryAt = Now;
+            return;
+        }
 #if UNITY_EDITOR
         // A rehearsal without a stream cannot measure gaze. Leave the invitation
         // available, keeping the normal exhibition and explicit mouse paths intact.
@@ -624,6 +677,8 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void ReturnToInvitation(bool warm = true)
     {
+        CloseGesture();
+        gestureUnavailable = false;
         CancelTransition();
         startAfterWarmup = false;
         EndTrial("cancelled");
@@ -679,6 +734,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
 
     void Complete(PointerMode input)
     {
+        CloseGesture();
         CancelTransition();
         if (returnToArtwork == null) skippedScene = input == PointerMode.Mouse ? nextScene : null;
         passage = Passage.Complete;
@@ -795,8 +851,19 @@ public sealed class ExhibitionCalibration : MonoBehaviour
                     words.Draw((float)(Now - warmStarted));
                 }
             }
-            else particles.DrawTarget(IsMouseInvitation ? invitationCenter : center, InvitationRadius,
+            else
+            {
+                float progress = gesture?.Progress ?? 0f;
+                particles.DrawTarget(IsMouseInvitation ? invitationCenter : center, InvitationRadius * (1f + .22f * progress),
                     IsMouseInvitation ? mouseHold / MouseStartHold : 1f);
+                if (passage == Passage.Invitation && !IsMouseInvitation && retryHint != null && Now - retryAt < 2.5)
+                    DrawStatus(retryHint, .8f);
+                else if (gesture != null && gesture.Ready && passage == Passage.Invitation && !panel)
+                    DrawStatus(gesture.LowerHand ? "손을 잠깐 내렸다가 다시 머리 옆에 대 주세요." :
+                        "한 손을 머리 옆에 잠시 대거나, 가운데 빛을 눌러 주세요.", .8f);
+                else if (gestureUnavailable && !IsMouseInvitation && passage == Passage.Invitation)
+                    DrawStatus("가운데 빛을 눌러 시작해 주세요.", .8f);
+            }
             if (passage == Passage.Retry) DrawStatus(retryHint, Mathf.Clamp01((float)(Now - retryAt) / .25f));
             else if (IsMouseInvitation && !string.IsNullOrEmpty(retryHint)) DrawStatus(retryHint);
         }

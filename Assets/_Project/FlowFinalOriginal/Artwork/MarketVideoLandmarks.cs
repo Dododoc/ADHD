@@ -128,6 +128,97 @@ internal static partial class MarketVideoLandmarks
         Prop("장작",.712f,.168f,.828f,.275f), Prop("캠핑 테이블",.186f,.348f,.357f,.443f)
     };
 
+    // Film only. These boxes are in the rendered lower image (top-left origin),
+    // never the upper artwork or the side gutters. Keep the intervals inside
+    // stable framings; the storyboard uses the original A/B patches above.
+    static MarketMemory ParkingMovie(float t, Vector2 point)
+    {
+        // O-4: the SUV and the cat first enter during a whip pan. Follow the
+        // second pan, measured at frames 65, 72 and 82 of the 96-frame clip.
+        if (!float.IsFinite(t) || t < .46f || t > 1f) return default;
+        float pan = Mathf.SmoothStep(0,1,Mathf.InverseLerp(.676f,.85f,t));
+        float x = Mathf.Lerp(.754f,.576f,pan);
+        float y = Mathf.Lerp(.679f,.629f,pan);
+        if (Rect.MinMaxRect(x-.032f,y-.047f,x+.032f,y+.05f).Contains(point))
+            return CatNear[0].memory;
+        if (Rect.MinMaxRect(x-.208f,.46f,x+.255f,.527f).Contains(point) ||
+            Rect.MinMaxRect(x-.016f,.321f,x+.209f,.46f).Contains(point))
+            return new MarketMemory("자동차",MarketMemoryKind.ParkedCar);
+        return default;
+    }
+
+    // Fill empty regions only. An explicit JSON track, including a deliberately
+    // empty key, and all pre-existing non-parking landmarks take precedence.
+    static MarketMemory MarketDetail(string cut, float t, Vector2 point)
+    {
+        bool At(float x0,float y0,float x1,float y1) => Rect.MinMaxRect(x0,y0,x1,y1).Contains(point);
+        switch (cut)
+        {
+            case "S0-1" when t >= .63f && t <= .99f:
+            case "S0-2" when t >= .01f && t <= .31f:
+                if (At(.636f,.658f,.674f,.777f)) return new MarketMemory("생수병",MarketMemoryKind.WaterBottle);
+                break;
+            case "S1-3" when t >= .17f && t <= .98f:
+                if (At(.502f,.091f,.571f,.14f)) return new MarketMemory("시계",MarketMemoryKind.Clock);
+                break;
+            case "M5-3" when t >= .45f && t <= .85f:
+                // Pink rabbit just to the right of the bear, behind the cat.
+                float x = Mathf.Lerp(.651f,.694f,Mathf.InverseLerp(.52f,.82f,t));
+                if (At(x-.026f,.306f,x+.026f,.449f)) return new MarketMemory("토끼 인형",MarketMemoryKind.Rabbit);
+                break;
+            case "M6-1" when t >= .51f && t <= .88f:
+                if (At(.46f,.265f,.642f,.504f)) return new MarketMemory("냉장고",MarketMemoryKind.Chiller);
+                break;
+            case "K3-1c" when t >= .47f && t <= .603f:
+            case "K3-1c" when t >= .94f && t <= .99f:
+                // Two stationary passages separated by a look out of the car.
+                if (At(.284f,.133f,.458f,.296f)) return new MarketMemory("양배추",MarketMemoryKind.Cabbage);
+                if (At(.32f,.493f,.662f,.663f)) return new MarketMemory("종이 쇼핑백",MarketMemoryKind.ShoppingBag);
+                break;
+        }
+        return default;
+    }
+
+    static MarketMemory CampDetail(string cut, float t, Vector2 point)
+    {
+        bool At(float x0,float y0,float x1,float y1) => Rect.MinMaxRect(x0,y0,x1,y1).Contains(point);
+        MarketMemory Item(string label) => new(label,MarketMemoryKind.CampItem);
+        switch (cut)
+        {
+            case "C0-1" when t >= .245f && t <= .98f:
+            case "C0-2" when t >= .015f && t <= .26f:
+                if (At(.43f,.281f,.502f,.328f)) return Item("접시");
+                if (At(.528f,.248f,.562f,.307f)) return Item("종이컵");
+                if (At(.282f,.21f,.356f,.264f)) return Item("상추");
+                break;
+            case "C0-2" when t >= .74f && t <= .98f:
+                if (At(.137f,.078f,.323f,.19f)) return Item("타프");
+                if (At(.326f,.224f,.358f,.291f)) return Item("랜턴");
+                break;
+            case "C1c-2" when t >= .02f && t <= .98f:
+                if (At(.725f,.164f,.963f,.458f)) return Item("소나무");
+                break;
+            case "C3-1" when t >= .02f && t <= .98f:
+                if (At(.117f,.221f,.159f,.303f)) return Item("랜턴");
+                break;
+            case "C5-1i" or "C5-1m" or "C5-1s" when t >= .26f && t <= .98f:
+                // Use a diagonal band along the tongs to avoid the phone/hand.
+                if (point.x >= .678f && point.x <= .911f &&
+                    Mathf.Abs(point.y - (.339f + (point.x-.678f)*1.15f)) < .036f) return Item("집게");
+                if (At(.327f,.143f,.403f,.197f)) return Item("상추");
+                break;
+            case "T-3" when t >= .015f && t <= .22f:
+                if (At(.441f,.36f,.502f,.402f)) return Item("접시");
+                if (At(.533f,.334f,.561f,.39f)) return Item("종이컵");
+                if (At(.306f,.297f,.384f,.345f)) return Item("상추");
+                break;
+            case "T-3" when t >= .445f && t <= .58f:
+                if (At(.561f,.367f,.655f,.448f)) return Item("타프");
+                break;
+        }
+        return default;
+    }
+
     internal static MarketMemory CampHit(string cut,float t,Vector2 uv,bool movie)
     {
         if(!float.IsFinite(t)||t<0 || t>1)return default;
@@ -157,10 +248,10 @@ internal static partial class MarketVideoLandmarks
             "T-3" => t<=.22f?BurntTable:null,
             _ => null
         };
-        if(view==null)return default;
         var point=new Vector2(uv.x,1f-uv.y);
-        foreach(var patch in view)if(patch.bounds.Contains(point))return patch.memory;
-        return default;
+        if(view!=null)
+            foreach(var patch in view)if(patch.bounds.Contains(point))return patch.memory;
+        return movie ? CampDetail(cut,t,point) : default;
     }
 
     static (Patch[] start,Patch[] end) Views(string cut,bool includeArrival) => cut switch

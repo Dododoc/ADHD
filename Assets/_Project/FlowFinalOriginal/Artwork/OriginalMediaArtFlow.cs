@@ -463,9 +463,20 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     public void Restart()
     {
-        // A new visitor starts with a fresh fit, even after a mouse fallback or diary.
-        if (FlowRehearsal.Exhibition && TryGetComponent<ExhibitionGazeRouting>(out var exhibition))
+        // The diary timer, Right from the diary and R all end this visit.
+        // A rehearsal has its own prelude and report. Both paths must release
+        // the previous viewer, including after a switch to mouse input.
+        if (FlowRehearsal.Enabled || gameObject.scene.path == FlowRehearsal.ArtworkScene)
         {
+            FlowRehearsal.ClearPre();
+            var tracker = FindAnyObjectByType<global::UniGazeTracker>();
+            if (tracker) tracker.StopCamera();
+            if (!TryGetComponent<ExhibitionGazeRouting>(out var exhibition))
+            {
+                Debug.LogError("FlowFinal cannot start the next visit without its calibration router.", this);
+                return;
+            }
+            FlowRehearsal.Note("VISIT_END " + Phase);
             exhibition.OpenCalibration();
             return;
         }
