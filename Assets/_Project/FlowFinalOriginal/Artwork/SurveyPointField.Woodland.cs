@@ -138,8 +138,9 @@ internal sealed partial class SurveyPointField
             float y = Ground(x,z) + Range(.004f,.047f);
             Color tint = wet ? Color.Lerp(Brook, Ice, R()) :
                 Color.Lerp(forest ? FernGreen : Olive, forest ? SunMoss : Straw, streak * R());
+            bool creek=forest && wet;
             VistaDot(new Vector3(x,y,z), tint, Range(.13f,.29f) * (.65f+.93f*streak),
-                Range(.68f,1.03f), 25, wet ? 1 : 0, .45f*z);
+                Range(.68f,1.03f), creek ? 31 : 25, creek ? 35 : wet ? 1 : 0, .45f*z);
         }
 
         // Stagger small groups at uneven intervals. Alternate banks at bends
@@ -161,7 +162,7 @@ internal sealed partial class SurveyPointField
             if (forest)
             {
                 if (variant == 0) TrailFerns(root,phase);
-                else if (variant == 1) PoolLilies(root,phase);
+                else if (variant == 1) CreekPads(root,phase,spread);
                 else GladeBells(root,phase);
             }
             else
@@ -207,10 +208,11 @@ internal sealed partial class SurveyPointField
                     float z=z1+v*length+.072f*Bell();
                     float x=Axis(z)+side*(off+turn*v+.37f*S(5*u+seed)+.17f*Bell());
                     bool wet=water && Mathf.Abs(x-Axis(z))<Width(z);
-                    float y=Ground(x,z)+Range(.022f,.094f);
+                    bool creek=forest && wet;
+                    float y=Ground(x,z)+(creek ? .014f : Range(.022f,.094f));
                     Color c=wet ? Color.Lerp(Teal,Ice,R()) : Color.Lerp(cool,warm,.5f+.44f*C(seed));
                     VistaDot(new Vector3(x,y,z),c,(1-v*v)*Range(.22f,.51f),Range(.64f,1.13f),
-                        31,30,seed,new Vector2(wet?1:0,u));
+                        31,creek?35:30,seed,new Vector2(wet?1:0,u));
                 }
             }
 
@@ -219,7 +221,7 @@ internal sealed partial class SurveyPointField
             float x0=Axis(z0)+side*(width+Range(.35f,1.6f));
             float yaw=Range(-.62f,.62f);
             float baseY=Ground(x0,z0)+(forest ? Range(2.6f,4.8f) : Range(1.83f,2.99f));
-            for(int k=0;k<598;k++)
+            for(int k=0;k<(forest?104:598);k++)
             {
                 float u=R(), v=u*2-1, a=phase+u*5.7f;
                 float r=.23f+.37f*u, loose=.032f+.16f*u*u;
@@ -227,7 +229,7 @@ internal sealed partial class SurveyPointField
                 float x=x0+v*yaw+r*side*S(a)+.84f*side*v*v+loose*Bell();
                 float y=baseY+.88f*C(a+.3f)+.32f*S(2*a)+.29f*v+loose*Bell();
                 var c=Color.Lerp(water ? Teal : warm,tip,.5f+.5f*S(2.2f*a));
-                VistaDot(new Vector3(x,y,z),c,(1-v*v)*Range(.24f,.68f),Range(.67f,1.14f),
+                VistaDot(new Vector3(x,y,z),c,(1-v*v)*(forest?Range(.12f,.36f):Range(.24f,.68f)),Range(.67f,1.14f),
                     31,31,phase,new Vector2(u,r));
             }
             if(forest)
@@ -313,40 +315,33 @@ internal sealed partial class SurveyPointField
         }
     }
 
-    // Quiet eddies on the inside of the creek. The pads, petals and broken
-    // reflection move on one water phase, with separate heights for each cup.
-    void PoolLilies(Vector3 root,float phase)
+    // Small, notched pads follow the quiet margin. Sample the water height
+    // under every point so no part of a pad floats over a change of level.
+    void CreekPads(Vector3 root,float phase,float spread)
     {
-        root.y+=.047f;
-        for(int i=0;i<3;i++)
+        float side=Mathf.Sign(root.x-CreekPath(root.z));
+        for(int i=0;i<4;i++)
         {
             float a=phase+i*2.4f;
-            var p=root+new Vector3(C(a)*.31f,.03f*i,S(a)*.36f);
-            for(int j=0;j<195;j++)
+            float z=root.z+.34f*S(a);
+            float offset=side*(CreekWidth(z,spread)-.51f+.24f*C(a));
+            float step=Mathf.Repeat(ShelfPosition(offset,z),1f);
+            if(step>.405f && step<.50f) continue;
+            float x=CreekPath(z)+offset;
+            float radius=Range(.11f,.19f);
+            for(int j=0;j<120;j++)
             {
-                float b=a+Range(.25f,Tau-.25f), r=.47f*(j%3==0?1:Mathf.Sqrt(R()));
-                VistaDot(p+new Vector3(r*C(b),.16f*r*r,r*S(b)),Color.Lerp(Brook,FernSilver,r),
-                    .24f+.42f*r,.77f,25,1,phase);
-            }
-            for(int j=0;j<145;j++)
-            {
-                float b=Range(0,Tau), r=.61f+i*.25f+.014f*Bell();
-                VistaDot(root+new Vector3(r*C(b),.025f,r*S(b)),Ice,.40f,.81f,25,1,phase);
-            }
-        }
-        for(int j=0;j<15;j++)
-        {
-            float a=phase+j*2.4f, tilt=.29f+j*.069f;
-            Vector3 axis=new Vector3(C(a),0,S(a)), side=new Vector3(-S(a),0,C(a));
-            for(int k=0;k<96;k++)
-            {
-                float u=R(), v=S(u*3.14f)*Signed();
-                var p=root+axis*(.53f*C(tilt)*u)+side*(.126f*v)+Vector3.up*(.115f+.49f*S(tilt)*u*u+.054f*v*v);
-                VistaDot(p,Color.Lerp(Rose,Pearl,u),.38f+.47f*u,.80f,25,1,phase);
+                float b=Range(.19f,Tau-.19f);
+                float r=(j%5==0?1:Mathf.Sqrt(R()));
+                float px=x+radius*r*C(a+b), pz=z+.88f*radius*r*S(a+b);
+                float d=px-CreekPath(pz);
+                if(Mathf.Abs(d)>CreekWidth(pz,spread)) continue;
+                float vein=Mathf.Pow(Mathf.Max(0,C(10*b)),12f);
+                Color leaf=Color.Lerp(FernGreen,FernSilver,.16f+.36f*r*r+.18f*vein);
+                var p=new Vector3(px,CreekLevel(d,pz)+.016f+.009f*r*r,pz);
+                VistaDot(p,leaf,.22f+.11f*r+.08f*vein,.72f,31,33,phase);
             }
         }
-        for(int i=0;i<156;i++)
-            VistaDot(root+new Vector3(.078f*Bell(),Range(.15f,.31f),.069f*Bell()),Straw,.82f,.76f,25,1,phase);
     }
 
     // Nodding bells hang beneath the curved stems in sunlit openings.

@@ -89,29 +89,22 @@ internal sealed class ThoughtHabitat : IDisposable
         material=new Material(Resources.Load<Shader>("ThoughtHabitat")){hideFlags=HideFlags.DontSave};
         layers.BindGrains(material);
     }
-    // Called once just before disposal. Keep the actual terrain and the visitor's
-    // chosen width, with a neutral lens and no foreground subjects or text.
-    internal RenderTexture TakeScenery()
+    // Hand off only the visitor's own field and camera. No actor buffers,
+    // interactive current, or old gaze sample are needed for the reading pass.
+    internal BranchLandscape TakeScenery()
     {
         if (!profile.Valid || !(pointView?.CanIsolateScenery ?? false) && !shoreSky) return null;
-        const int w=1664, h=720;
-        var format=SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
-            ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32;
-        var target=new RenderTexture(w,h,0,format,RenderTextureReadWrite.Linear) {
-            name="FlowFinal | selected landscape",filterMode=FilterMode.Bilinear,
-            wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave };
-        if (!target.Create()) { UnityEngine.Object.Destroy(target); return null; }
-        using var cmd=new CommandBuffer { name="FlowFinal | retain landscape" };
-        cmd.SetRenderTarget(target);
-        cmd.ClearRenderTarget(false,true,Color.black);
+        apparition?.Dispose(); apparition=null;
+        jelly?.Dispose(); jelly=null;
+        turtle?.Dispose(); turtle=null;
+        detail?.Dispose(); detail=null;
+        pointView?.ReleaseCurrent();
         float age=place switch {
             Place.Forest => 9.4f, Place.Sea => 7.6f, Place.Cosmos => 11f,
             Place.Sky => 10.5f, Place.Grotto => 10f, _ => 9f
         };
         gaze=Vector2.one*.5f;
-        Draw(cmd,age,-1,(float)w/h,gaze,false,h,wall:true,sceneryOnly:true);
-        Graphics.ExecuteCommandBuffer(cmd);
-        return target;
+        return new BranchLandscape(this,age,profile.Pace);
     }
 
     internal void Draw(CommandBuffer draw,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false)
@@ -119,7 +112,7 @@ internal sealed class ThoughtHabitat : IDisposable
         float pace=previewPace>=0 ? previewPace : profile.Pace;
         float absoluteAge=motionAge>=0 ? motionAge : age;
         float phase=resolvedPhase ? absoluteAge : absoluteAge*(profile.Valid ? MindSpaceProfile.MotionRate(pace) : 1.035f);
-        if(wall && profile.Valid && apparition==null && !sceneryOnly)
+        if(wall && profile.Valid && place!=Place.Shallows && apparition==null && !sceneryOnly)
         {
             apparition=new VistaApparition(profile);
             if(DetailFor(profile) is VistaApparition.Subject secondary)
@@ -165,7 +158,10 @@ internal sealed class ThoughtHabitat : IDisposable
                 draw.DrawProcedural(Matrix4x4.identity,shoreSky,1,MeshTopology.Triangles,3,1,settings);
             }
             draw.DrawMesh(field,Matrix4x4.identity,material,0,0,settings);
-            if(wall && !sceneryOnly) apparition?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity);
+            // Draw the sloop over its own stretch of sea. The camera and phase
+            // must match the water exactly, including during the pace preview.
+            if(wall && profile.Valid && !sceneryOnly && shoreSky && release<7.9f)
+                draw.DrawProcedural(Matrix4x4.identity,shoreSky,4,MeshTopology.Triangles,6,13312,settings);
             return;
         }
         settings.SetFloat("_Place",(int)place);
@@ -189,6 +185,85 @@ internal sealed class ThoughtHabitat : IDisposable
         if(field)UnityEngine.Object.Destroy(field);
         if(material)UnityEngine.Object.Destroy(material);
         if(shoreSky)UnityEngine.Object.Destroy(shoreSky);
+    }
+}
+
+// A single clock is shared by market/camp and their main/tail pages. Only
+// visible reading frames advance it. The two cameras at a wrap both travel
+// forward; there is no reverse zoom or pause at the end of the authored path.
+internal sealed class BranchLandscape : IDisposable
+{
+    const float Entry=6.8f, Span=11.5f, Overlap=1.35f;
+    const int Width=1664, Height=720;
+    readonly CommandBuffer draw=new() { name="FlowFinal | reading landscape" };
+    readonly ThoughtHabitat field;
+    readonly float speed;
+    float age, phase, lastTime=float.NaN;
+    int lastFrame=-1;
+    internal RenderTexture Frame { get; private set; }
+    internal RenderTexture Next { get; private set; }
+    internal float Blend { get; private set; }
+    bool disposed;
+
+    internal BranchLandscape(ThoughtHabitat field,float entry,float pace)
+    {
+        this.field=field;
+        age=phase=entry;
+        speed=Mathf.Lerp(.32f,.48f,pace);
+    }
+    static RenderTexture View()
+    {
+        var format=SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
+            ? RenderTextureFormat.ARGBHalf : RenderTextureFormat.ARGB32;
+        return new RenderTexture(Width,Height,0,format,RenderTextureReadWrite.Linear) {
+            name="FlowFinal | travelling landscape",filterMode=FilterMode.Bilinear,
+            wrapMode=TextureWrapMode.Clamp,hideFlags=HideFlags.HideAndDontSave };
+    }
+    void Project(RenderTexture target,float distance)
+    {
+        draw.SetRenderTarget(target);
+        draw.ClearRenderTarget(false,true,Color.black);
+        field.Draw(draw,distance,-1,(float)Width/Height,Vector2.one*.5f,false,Height,
+            motionAge:phase,wall:true,sceneryOnly:true);
+    }
+    internal bool Advance(float time)
+    {
+        if(disposed) return false;
+        // The weave already updates at 30 Hz. Do not submit additional draws
+        // for duplicate GUI passes or skip ahead during a film or recalibration.
+        if(lastFrame==Time.frameCount && Frame && Frame.IsCreated()) return true;
+        float dt=time-lastTime;
+        lastTime=time;
+        lastFrame=Time.frameCount;
+        if(dt>0 && dt<.5f)
+        {
+            float step=Mathf.Min(.10f,dt);
+            age+=step*speed;
+            phase+=step*.83f;
+        }
+        if(age>=Entry+Span+Overlap) age-=Span;
+        if(!Frame) Frame=View();
+        if(!Frame.IsCreated() && !Frame.Create()) return false;
+        Blend=Mathf.SmoothStep(0,1,(age-Entry-Span)/Overlap);
+        draw.Clear();
+        Project(Frame,age);
+        if(Blend>0)
+        {
+            if(!Next) Next=View();
+            if(Next.IsCreated() || Next.Create()) Project(Next,age-Span);
+            else Blend=0;
+        }
+        Graphics.ExecuteCommandBuffer(draw);
+        return true;
+    }
+    public void Dispose()
+    {
+        if(disposed) return;
+        disposed=true;
+        draw.Release();
+        if(Frame){ Frame.Release(); UnityEngine.Object.Destroy(Frame); }
+        if(Next){ Next.Release(); UnityEngine.Object.Destroy(Next); }
+        field.Dispose();
     }
 }
 }

@@ -27,15 +27,15 @@ internal sealed class MarketLettering : IDisposable
         "어제 다있소에서\n뭐 사려고 했더라…"
     };
     static readonly Vector2[] MainCenters = {
-        new(-4.78f,2.35f),new(-1.13f,2.05f),new(1.04f,.96f),new(4.53f,2.80f),
-        new(-4.57f,-.08f),new(3.97f,-.50f),new(-1.67f,-1.93f),new(4.04f,-2.55f),new(-4.78f,-3.09f)
+        new(-4.91f,2.27f),new(-.54f,2.49f),new(.52f,.28f),new(4.51f,2.27f),
+        new(-4.48f,-.16f),new(4.92f,-.10f),new(-.64f,-2.02f),new(4.21f,-2.38f),new(-5.10f,-2.62f)
     };
     static readonly float[] MainEm = {.52f,.33f,.48f,.34f,.37f,.46f,.53f,.41f};
     const float MainWidth = 3.92f;
     internal static int ProjectedEm(int style,float pixelsPerUnit) => Mathf.RoundToInt(MainEm[style]*pixelsPerUnit);
     internal static int ProjectedWidth(float pixelsPerUnit) => Mathf.RoundToInt(MainWidth*pixelsPerUnit)+8;
     static readonly Vector2[] SideCenters = {new(-4.1f,3.81f),new(1.18f,3.77f),
-        new(-2.83f,-3.85f),new(2.57f,-3.83f),new(-.32f,-3.13f)};
+        new(-4.0f,-3.85f),new(4.11f,-3.83f),new(.15f,-3.64f)};
     static MarketLettering()
     {
         // Re-space the anchors only. Typesetting, masks and interaction all use these centres.

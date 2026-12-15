@@ -125,6 +125,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     internal void SetCalibrationPaused(bool paused)
     {
+        if (paused) CancelMarketAssist();
         if (paused && calibrationPauseAt < 0f) calibrationPauseAt = Time.unscaledTime;
         else if (!paused && calibrationPauseAt >= 0f)
         {
@@ -151,6 +152,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     internal void SetMouseSuppressedForGaze(bool suppress)
     {
         if (suppressMouseForGaze == suppress) return;
+        CancelMarketAssist();
         suppressMouseForGaze = suppress;
         if (marketPreview.Active!=null) marketPreview.ResetTail();
         else { dwellWord=-1; dwellStart=-1f; }
@@ -260,10 +262,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private ThoughtWeave marketWeave;
     // Both chapters borrow this view. It belongs to this visit, not to a
     // static cache or the lower player. A rewind to the film retains it.
-    private RenderTexture selectedScenery;
+    private BranchLandscape selectedScenery;
     private void ClearScenery()
     {
-        if (selectedScenery) { selectedScenery.Release(); Destroy(selectedScenery); }
+        selectedScenery?.Dispose();
         selectedScenery=null;
         if (marketWeave!=null) marketWeave.Scenery=null;
     }
@@ -385,8 +387,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 Bounds a = FieldBounds(i), b = FieldBounds(j);
                 if (a.size.x <= 0 || b.size.x <= 0) continue;
                 Vector3 gap = a.center-b.center;
-                float x = Mathf.Abs(gap.x)-a.extents.x-b.extents.x-.08f;
-                float y = Mathf.Abs(gap.y)-a.extents.y-b.extents.y-.08f;
+                bool choices=IsMarketChoice(i) && IsMarketChoice(j);
+                float x = Mathf.Abs(gap.x)-a.extents.x-b.extents.x-
+                    (choices ? .060f : .038f)/Mathf.Max(.001f,unitX);
+                float y = Mathf.Abs(gap.y)-a.extents.y-b.extents.y-
+                    (choices ? .095f : .055f)/Mathf.Max(.001f,unitY);
                 Vector2 span = thoughtTravel[i]+thoughtTravel[j];
                 if (x >= span.x || y >= span.y) continue;
                 int axis = x/Mathf.Max(.001f,span.x) > y/Mathf.Max(.001f,span.y) ? 0 : 1;
@@ -1596,6 +1601,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (inkStart < 0f)
             inkStart = now;
         float duration = OpeningDuration;
+        if (CompanionMode && CompanionMarketChoiceReady && pendingTailWord<0)
+            MarketAssist(BranchAssist.ReadKey(false),now);
         UpdateMarketPointer();
         if (stage == Stage.FallingToFilm)
         {
@@ -2036,7 +2043,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private bool ReadingMarketThought()
     {
-        if (dwellWord >= 0 || marketPreview.Active != null) return true;
+        if (dwellWord >= 0 || marketPreview.Active != null || marketPreview.Assist.Active) return true;
         // The event clock runs before UpdateDwell. Protect a new gaze landing
         // this frame too, including the five non-selectable captions.
         if (!cursorWasInside) return false;
@@ -2070,13 +2077,48 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float shade=active ? Mathf.SmoothStep(0,1,t/.47f)*Mathf.SmoothStep(0,1,(PassingThoughts.MarketDuration-t)/1.06f) : 0;
         properties.SetFloat("_PassingShade",shade);
         properties.SetFloat("_PassingSettle",allowed ? Mathf.SmoothStep(0,1,(t+.57f)/1.31f) : 0);
-        float hit=t-(marketEvent==0 ? .82f : .18f);
         // Do not begin a new dwell in the few frames before the impact.
-        return active && hit<1.48f;
+        return active && MarketImpact;
     }
+
+    private bool MarketImpact => marketEvent>=0 && marketEventAge<(marketEvent==0 ? .82f : .18f)+1.48f;
 
     private float DwellDuration => WordGatheringEnabled ? ThoughtFringe.ExhibitionDwell : Mathf.Max(7.2f, dwellSeconds);
     private float ReadingProgress(float now) => dwellStart < 0 ? 0 : Mathf.Clamp01((now-dwellStart)/DwellDuration);
+
+    private readonly Rect[] marketInk=new Rect[BranchCount+6];
+    private void MeasureMarketChoices()
+    {
+        for(int i=0;i<marketInk.Length;i++)
+            marketInk[i]=IsMarketChoice(i) ? ThoughtViewportBounds(DriftingBounds(i)) : default;
+    }
+
+    private ThoughtFringe.MainTarget MarketTarget(int i,bool eyes,float now)
+    {
+        float swell=eyes && i==dwellWord ? marketPreview.Inflation(ReadingProgress(now),now) : 0;
+        float radius=dwellRadius+(i==dwellWord ? .22f : .10f);
+        var mousePad=new Vector2(radius/Mathf.Max(.01f,uvRight.magnitude),radius/Mathf.Max(.01f,uvUp.magnitude));
+        return new ThoughtFringe.MainTarget(marketInk,i,swell,eyes,mousePad);
+    }
+
+    internal bool AssistingChoice => campChapter ? campChapter.AssistingChoice : marketPreview.Assist.Active;
+
+    private void CancelMarketAssist()
+    {
+        if (!marketPreview.CancelAssist()) return;
+        dwellWord=-1;
+        dwellStart=dwellLastSeen=-1;
+    }
+
+    private void MarketAssist(Key key,float now)
+    {
+        if (key==Key.Backspace) { CancelMarketAssist(); return; }
+        if (key==Key.None || pendingTailWord>=0 || !CompanionMarketChoiceReady || MarketImpact) return;
+        if (marketPreview.Active!=null) { marketPreview.AssistTail(key,now,false); return; }
+        int word=BranchAssist.Main(key,false,dwellWord);
+        if (!IsMarketChoice(word) || !MarketReadable(word) || marketLabels[word]==null) return;
+        marketPreview.Assist.Start(word,dwellWord,ReadingProgress(now)*DwellDuration,now,false,false);
+    }
 
     private void UpdateDwell(float now)
     {
@@ -2090,24 +2132,32 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 CommitMarketTail(row,now);
             return;
         }
+        var assist=marketPreview.Assist;
+        if (assist.Active)
+        {
+            bool changed=dwellWord!=assist.Target;
+            dwellWord=assist.Target;
+            bool done=assist.Advance(now,DwellDuration);
+            dwellStart=now-assist.Held;
+            if (changed) CompanionMartHover?.Invoke(dwellWord,BranchForWord(dwellWord));
+            if (done)
+            {
+                assist.Clear();
+                LockMarketMain(now);
+            }
+            return;
+        }
         // A readable caption takes priority over a nearby choice's padded hit area.
         if (inside && AmbientAt(position) < 0)
         {
-            float nearest = float.PositiveInfinity;
-            for (int i = 0; i < thoughtOffsets.Length; i++)
+            MeasureMarketChoices();
+            Vector2 pointer=ThoughtViewport(position);
+            for (int i = 0; i < marketInk.Length; i++)
             {
-                if (!IsMarketChoice(i) || FieldBounds(i).size.x <= 0 || !MarketReadable(i)) continue;
-                float distance = DriftingBounds(i).SqrDistance(position);
-                float margin = dwellRadius + (i == dwellWord ? .22f : .10f);
-                if (FlowRehearsal.UsingEyes && distance<=margin*margin && word>=0)
-                {
-                    word=-1; // Overlapping gaze targets never resolve to the nearest thought.
-                    break;
-                }
-                if (distance > margin * margin || distance >= nearest)
-                    continue;
-                word = i;
-                nearest = distance;
+                if (marketInk[i].width<=0 || !MarketReadable(i)) continue;
+                if (!MarketTarget(i,FlowRehearsal.UsingEyes,now).Contains(pointer)) continue;
+                word=i;
+                break;
             }
         }
 
@@ -2200,6 +2250,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         position = default;
         if (!projectionCamera) return false;
+        if (marketPreview.Assist.Active)
+        {
+            int target=marketPreview.Assist.Target;
+            if (marketPreview.Active==null) { position=DriftingBounds(target).center; return true; }
+            Vector2 at=marketPreview.Active.CenterAt(target);
+            return ViewportOnPaper(new Vector2(at.x,1-at.y),out position);
+        }
         Vector2 viewport = externalViewport;
         if (!externalValid && useMouse && !suppressMouseForGaze)
         {

@@ -329,11 +329,18 @@ Shader "Hidden/FlowFinal/Living Vista"
                 float veil=gauze(p*float2(3.5,6.2)+float2(-.066*t,.023*t));
                 if(f==0)
                 {
-                    q-=at(float3(v==1?-31:26,42,182));
-                    float ray=column(q,t)*smoothstep(.12,.49,-q.y+.20);
-                    float3 lime=lerp(float3(.46,1,.72),float3(1,.86,.36),saturate(.5+q.x*1.64+.32*veil));
-                    glow=lime*(.143+.82*ray)*exp(-3.75*length(q));
-                    glow+=float3(.27,.68,.58)*(.038+.172*veil)*exp(-length(p*float2(2.6,9)));
+                    // A canopy opening projected with the camera. Filter on
+                    // the angle from the opening to keep the beams continuous.
+                    q-=at(float3(v==1?-31:26,v==2?54:48,182));
+                    float fall=max(0,.065-q.y);
+                    float slope=(q.x+(v==1?-.36:.33)*fall)/(.19+fall);
+                    float gaps=folds(float2(4.7*slope+.055*t,.23+.074*t));
+                    float slits=folds(float2(19*slope+.16*t,.7+.25*fall+.037*t));
+                    float beam=smoothstep(.0,.13,fall)*exp(-2.76*slope*slope-1.63*fall);
+                    beam*=(.22+.78*smoothstep(.17,.83,gaps))*(.53+.47*slits);
+                    float3 sun=v==1?float3(.74,1,.90):float3(1,.93,.67);
+                    glow=sun*(.21*exp(-5.6*length(q))+.57*beam*(.77+.43*veil));
+                    glow+=float3(.29,.63,.56)*(.045+.15*veil)*exp(-length(p*float2(2.6,8)));
                 }
                 else if(f==1 && v<2)
                 {
@@ -503,6 +510,19 @@ Shader "Hidden/FlowFinal/Living Vista"
             #pragma fragment refractPoint
             #include "UnityCG.cginc"
             #include "FlowFinalSurf.hlsl"
+            ENDCG
+        }
+        Pass
+        {
+            // The first strips put the water in shadow under the boat.
+            // The remaining instances add luminous, individually lit grains.
+            Blend One OneMinusSrcAlpha
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex sailGrain
+            #pragma fragment sailLight
+            #include "UnityCG.cginc"
+            #include "FlowFinalSail.hlsl"
             ENDCG
         }
     }

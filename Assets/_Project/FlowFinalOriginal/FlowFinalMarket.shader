@@ -311,8 +311,10 @@ Shader "Hidden/FlowFinal/Market"
                 float key=group*1.87+word*2.39996;
                 float rate=.90+.27*frac(key*.713);
                 float beat=clock*rate+key;
-                float height=group<8 ? .122 : .073;
-                return float2(.053*sin(beat*.77+key)+.017*cos(clock*.51-key),
+                // Preserve the moving phrase as a whole. Individual words have
+                // less than a line's worth of leading between adjacent rows.
+                float height=group<8 ? .045 : .033;
+                return float2(.023*sin(beat*.77+key)+.008*cos(clock*.51-key),
                               height*(cos(beat)+.15*sin(beat*1.57-key)));
             }
 
@@ -326,7 +328,7 @@ Shader "Hidden/FlowFinal/Market"
                 float key=group*1.87+word*2.40;
                 float syllable=key+frame.w*.74;
                 float swell=clock*(.93+.23*frac(syllable*.37))+syllable;
-                float2 buoyancy=float2(.029*sin(swell*.87),.078*cos(swell));
+                float2 buoyancy=float2(.016*sin(swell*.87),.043*cos(swell));
                 buoyancy+=float2(-local.y,local.x)*(.037*sin(swell*.83));
 
                 float cadence=3.65+.60*frac(key*.31+.29);

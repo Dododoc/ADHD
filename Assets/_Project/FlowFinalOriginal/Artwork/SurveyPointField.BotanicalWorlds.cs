@@ -58,7 +58,7 @@ internal sealed partial class SurveyPointField
             float x=CreekPath(z)+o,level=CreekLevel(o,z);
             float mirror=Mathf.PerlinNoise(94+.55f*x,.48f*z)*.65f+.35f*Mathf.PerlinNoise(27+x*1.5f,z*.84f);
             float light=.10f+.47f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.38f,.72f,mirror));
-            Fleck(new Vector3(x,level+.012f*S(2.3f*z+1.2f*x),z),Color.Lerp(deep,reflected,mirror),light,Motion.Surface,0,0,.70f);
+            CreekSurface(new Vector3(x,level,z),Color.Lerp(deep,reflected,mirror),light,.70f);
         }
         // Reflections break into ragged wavelets, picking up the pale canopy and the grey sky.
         for(int i=0;i<Mathf.CeilToInt(end*14);i++){
@@ -70,8 +70,8 @@ internal sealed partial class SurveyPointField
                 float offset=px-CreekPath(pz);
                 if(Mathf.Abs(offset)>CreekWidth(pz,spread))continue;
                 float brightness=shine*(1-1.9f*u*u)*Range(.50f,1);
-                Fleck(new Vector3(px,CreekLevel(offset,pz)+.018f,pz),
-                    Color.Lerp(reflected,foam,.39f+.31f*C(phase)),brightness,Motion.Surface,phase,0,.63f);
+                CreekSurface(new Vector3(px,CreekLevel(offset,pz)+.009f,pz),
+                    Color.Lerp(reflected,foam,.39f+.31f*C(phase)),brightness,.63f);
             }
         }
         for(int n=0;n<37200;n++){
@@ -114,9 +114,7 @@ internal sealed partial class SurveyPointField
             }
             for(int n=0;n<940;n++){
                 float o=Signed()*CreekWidth(z,spread)*.93f,pz=z-.48f*S(1.10f*o+.25f*z)-.24f*o+Bell()*.32f;
-                Vector3 crest=new Vector3(CreekPath(pz)+o,CreekLevel(o,pz)+.09f,pz);
-                Fleck(crest,Color.Lerp(reflected,foam,R()),Range(.35f,.84f),Motion.CreekCurrent,
-                    CreekHeading(pz),.14f,.64f);
+                CreekGlint(o,pz,spread,Color.Lerp(reflected,foam,R()),Range(.31f,.64f));
             }
         }
         for(float z=.6f;z<end+5;z+=Range(2.2f,3.8f)){
@@ -162,20 +160,39 @@ internal sealed partial class SurveyPointField
         }
     }
 
-    static float CreekHeading(float z) => Mathf.Atan2(CreekPath(z-.15f)-CreekPath(z+.15f),-.30f);
+    // Keep the bed and reflections in metre-space. The woodland shader bends
+    // them together, independent of gusts moving the canopy above the water.
+    void CreekSurface(Vector3 p,Color hue,float light,float size)
+    {
+        float r=Range(.008f,.015f)*size;
+        grains.Add(new Grain {position=p,radius=-1,
+            ink=new Vector4(hue.r,hue.g,hue.b,light*Range(.68f,1)),
+            behaviour=new Vector4(31,35,R(),0),ellipse=new Vector4(r,r,1,0)});
+    }
+
+    // Advect across a short stretch of the actual shelf, holding the same
+    // fraction of the channel width through a bend. Never launch droplets.
+    void CreekGlint(float offset,float z,float spread,Color hue,float light)
+    {
+        float distance=Range(.31f,.53f);
+        float nextZ=z-distance;
+        float nextOffset=offset*CreekWidth(nextZ,spread)/CreekWidth(z,spread);
+        Vector3 p=new Vector3(CreekPath(z)+offset,CreekLevel(offset,z)+.014f,z);
+        Vector2 drift=new Vector2(CreekPath(nextZ)+nextOffset-p.x,CreekLevel(nextOffset,nextZ)+.014f-p.y);
+        VistaDot(p,hue,light,Range(.68f,.96f),31,34,distance,drift);
+    }
 
     void CreekWake(Vector3 foot,float radius,float spread,Color water,Color foam)
     {
-        float phase=Range(0,Tau);
         for(int arc=0;arc<3;arc++){
             float w=radius*(1.10f+.22f*arc);
             for(int j=0;j<56;j++){
                 float a=Range(.15f,3.0f),px=foot.x+w*C(a),pz=foot.z-w*(.49f+.13f*arc)*S(a)-.20f*arc*radius;
                 float offset=px-CreekPath(pz);
                 if(Mathf.Abs(offset)>CreekWidth(pz,spread))continue;
-                Vector3 p=new Vector3(px,CreekLevel(offset,pz)+.036f,pz);
-                Fleck(p,Color.Lerp(water,foam,.29f+.46f*S(a)),.28f+.34f*S(a),Motion.Surface,phase,0,.62f);
-                if(j%3==0)Fleck(p,foam,.53f,Motion.CreekCurrent,CreekHeading(pz)+.25f*C(a),.015f,.65f);
+                Vector3 p=new Vector3(px,CreekLevel(offset,pz)+.011f,pz);
+                CreekSurface(p,Color.Lerp(water,foam,.29f+.46f*S(a)),.25f+.31f*S(a),.62f);
+                if(j%3==0)CreekGlint(offset,pz,spread,foam,.46f);
             }
         }
     }
@@ -294,13 +311,6 @@ internal sealed partial class SurveyPointField
                         FernFrond(foot,foot+Vector3.up*h,foot+new Vector3(C(az)*.8f,.57f,S(az)*.8f)*h,at,.15f*h,false);
                     }
                 }
-            }
-            // Grains collect on a tilted shaft under a canopy opening; the upper half
-            // is almost invisible and individual glints persist above the sunlit moss.
-            for(int n=0;n<2700;n++){
-                float u=R(),cross=Bell()*(.22f+.48f*u),along=Bell()*(.25f+.72f*u);
-                var p=new Vector3(x-3.8f+3.8f*u+cross,5f-6.95f*u,z-.5f+1.5f*u+along);
-                Fleck(p,Silk,.034f+.14f*u*u,Motion.Shaft,phase,0,.65f);
             }
         }
     }

@@ -46,7 +46,18 @@ internal sealed class OpeningLandscape : IDisposable
     internal static Vector2 FocusPoint(int route) => ThoughtHabitat.Center(route);
     internal int RouteAt(Vector2 eye,float aspect,int previous) => ThoughtHabitat.Hit(eye,previous);
     ThoughtHabitat habitat, familyPreview, fadingPreview;
-    internal RenderTexture TakeScenery() => habitat?.TakeScenery();
+    internal BranchLandscape TakeScenery()
+    {
+        var scene=habitat?.TakeScenery();
+        if(scene!=null)
+        {
+            // The selected field survives the opening. Unselected previews do not.
+            fadingPreview?.Dispose();
+            fadingPreview=null;
+            habitat=null;
+        }
+        return scene;
+    }
     readonly ThoughtHabitat[] previewRooms = new ThoughtHabitat[3];
     float changeAt = -10f, fadingAge;
     MindSpaceProfile previewProfile;

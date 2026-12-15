@@ -4,6 +4,7 @@ namespace FlowFinalOriginal
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 internal sealed class ThoughtFringe
 {
@@ -136,7 +137,7 @@ internal sealed class ThoughtFringe
             for(int i=0;i<Count;i++)
             {
                 float a=angle+i*turn;
-                Vector2 center=Hub+new Vector2(.320f*Mathf.Cos(a),.320f*Mathf.Sin(a));
+                Vector2 center=Hub+new Vector2(.336f*Mathf.Cos(a),.341f*Mathf.Sin(a));
                 Vector2 size=labels[i].Size/CanvasSize;
                 Rect reading=Centered(center,size*(1+TailSwell));
                 candidates[i]=reading;
@@ -144,7 +145,7 @@ internal sealed class ThoughtFringe
                 cost+=Overlap(Padded(reading,.028f,.042f),parent)*32000;
                 if(reading.xMin<Margin || reading.xMax>1-Margin ||
                     reading.yMin<Margin || reading.yMax>1-Margin) cost+=1000;
-                for(int j=0;j<i;j++)cost+=Overlap(Padded(reading,.016f,.027f),candidates[j])*32000;
+                for(int j=0;j<i;j++)cost+=Overlap(Padded(reading,.086f,.137f),candidates[j])*32000;
             }
             if(cost>=best)continue;
             best=cost;
@@ -153,6 +154,57 @@ internal sealed class ThoughtFringe
     }
 
     internal static Rect Centered(Vector2 location, Vector2 size) => new(location - size * .5f, size);
+    // Compute the same dividing line from either side, using the two unstressed
+    // labels. Inflation, tracking tolerance and arrival timing cannot move it.
+    // Both sides give up half the clearance. Keep the gap even for mouse input.
+    internal static Rect Exclusive(Rect area, Rect[] ink, int index)
+    {
+        Rect own=ink[index];
+        Vector2 lo=Vector2.Max(area.min,Vector2.zero), hi=Vector2.Min(area.max,Vector2.one);
+        for(int i=0;i<ink.Length;i++)
+        {
+            if(i==index || ink[i].width<=0) continue;
+            var other=ink[i];
+            Vector2 d=other.center-own.center;
+            if(d.sqrMagnitude<1e-8f) return default;
+            Vector2 space=new Vector2(Mathf.Abs(d.x),Mathf.Abs(d.y))-(own.size+other.size)*.5f;
+            int axis=space.x*CanvasSize.x>=space.y*CanvasSize.y ? 0 : 1;
+            if(Mathf.Abs(d[axis])<.0001f) axis=1-axis;
+            float width=Mathf.Abs(d[axis]);
+            // Clamp for extraordinarily long phrases, so each centre remains reachable.
+            float clearance=Mathf.Min(16f/CanvasSize[axis],width*.13f);
+            float mid=(own.center[axis]+other.center[axis])*.5f;
+            float bias=Mathf.Clamp((own.size[axis]-other.size[axis])*.25f,-width*.28f,width*.28f);
+            if(d[axis]>0) hi[axis]=Mathf.Min(hi[axis],mid+bias-clearance);
+            else lo[axis]=Mathf.Max(lo[axis],mid-bias+clearance);
+        }
+        return Rect.MinMaxRect(lo.x,lo.y,Mathf.Max(lo.x,hi.x),Mathf.Max(lo.y,hi.y));
+    }
+
+    internal readonly struct MainTarget
+    {
+        internal readonly Rect Area;
+        private readonly Vector2 center, half, pad;
+        internal MainTarget(Rect[] ink,int index,float swell,bool eyes,Vector2 mousePad)
+        {
+            center=ink[index].center;
+            half=Vector2.Scale(ink[index].size*.5f,Vector2.one+new Vector2(.45f,.51f)*swell);
+            // Reserve a little more height for vertical gaze noise. The rounded
+            // corners and physical separators stay in effect while following a word.
+            pad=eyes ? Vector2.Max(new Vector2(.026f,.042f),new Vector2(.080f,.083f)-half)
+                +new Vector2(.009f,.014f)*Mathf.Clamp01(swell*5) : mousePad;
+            Area=Exclusive(Centered(center,(half+pad)*2),ink,index);
+        }
+        internal bool Contains(Vector2 point)
+        {
+            if(!Area.Contains(point)) return false;
+            if(pad.x<=0 || pad.y<=0) return true;
+            Vector2 d=point-center;
+            var outside=Vector2.Max(Vector2.zero,new Vector2(Mathf.Abs(d.x),Mathf.Abs(d.y))-half);
+            return (outside/pad).sqrMagnitude<=1;
+        }
+    }
+
     private static Rect Padded(Rect box, float x, float y) =>
         Rect.MinMaxRect(box.xMin - x, box.yMin - y, box.xMax + x, box.yMax + y);
 
@@ -243,11 +295,11 @@ internal sealed class ThoughtFringe
     internal Rect Target(int row, bool eyes)
     {
         Rect ink=VisibleBounds(row);
-        if (!eyes) return ink;
+        if (!eyes) return Exclusive(ink,bounds,row);
         bool following = row==focus && held>0;
         Vector2 size = Vector2.Max(ink.size+new Vector2(.052f,.082f),new Vector2(.153f,.163f));
         if (following) size+=new Vector2(.024f,.034f);
-        return Centered(ink.center,size);
+        return Exclusive(Centered(ink.center,size),bounds,row);
     }
 
     internal CampDotType.Label LabelAt(int row) => labels[row];
@@ -268,6 +320,7 @@ internal sealed class ThoughtFringe
     // Both chapters share one set of fixed reading targets until a tail is chosen.
     internal sealed class Preview
     {
+        internal readonly BranchAssist Assist = new();
         internal int Word { get; private set; } = -1;
         internal ThoughtFringe Active { get; private set; }
         internal float Since { get; private set; }
@@ -349,11 +402,43 @@ internal sealed class ThoughtFringe
 
         internal void ResetTail()
         {
+            Assist.Clear();
             if(selected>=0) return;
             Active?.ResetFocus();
             previous=-1;
             usingEyes=FlowRehearsal.UsingEyes;
             FlowRehearsal.Current?.ResetMain();
+        }
+
+        internal int TailForKey(Key key,float now)
+        {
+            if (Active==null || selected>=0 || delivered) return -1;
+            int match=-1;
+            for (int i=0;i<Active.Count;i++)
+            {
+                if (key==Key.Enter ? Active.focus!=i : BranchAssist.Direction(Active.bounds[i].center)!=key) continue;
+                // Never resolve a collision or an empty direction to a different answer.
+                if (match>=0 || Active.Arrival(i,now-Since)<1) return -1;
+                match=i;
+            }
+            return match;
+        }
+
+        // Returns true only when the caller also needs to release its main word.
+        internal bool CancelAssist()
+        {
+            if (!Assist.Active) return false;
+            Assist.Clear();
+            FlowRehearsal.Current?.ResetMain();
+            if (Active==null) return true;
+            ResetTail();
+            return false;
+        }
+
+        internal void AssistTail(Key key,float now,bool camp)
+        {
+            int row=TailForKey(key,now);
+            if (row>=0) Assist.Start(row,Active.focus,Active.held,now,camp,true);
         }
 
         internal bool ReadTail(Vector2 pointer,float now,out int row)
@@ -372,7 +457,13 @@ internal sealed class ThoughtFringe
             int hit=GazeRow(pointer,now);
             if(hit<0)hit=-1;
             bool done;
-            if(usingEyes)
+            if(Assist.Active)
+            {
+                done=Assist.Advance(now,TailDwell);
+                Active.focus=Assist.Target;
+                Active.held=Assist.Held;
+            }
+            else if(usingEyes)
             {
                 done=FlowRehearsal.Current.ReadTail(hit,out Active.focus,out Active.held);
             }
@@ -387,6 +478,7 @@ internal sealed class ThoughtFringe
             }
             if(done && Active.focus>=0)
             {
+                Assist.Clear();
                 selected=Active.focus;
                 confirmedAt=now;
             }
@@ -399,6 +491,7 @@ internal sealed class ThoughtFringe
         }
         internal void Clear()
         {
+            Assist.Clear();
             if(Active!=null) FlowRehearsal.Current?.ResetMain();
             Word=selected=-1;
             Active=null;

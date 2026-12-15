@@ -109,7 +109,7 @@ internal sealed partial class CampChapter
         campAssociations = new ThoughtAssociations(CampThoughts.Main.Length);
         for (int i = 0; i < CampThoughts.Main.Length; i++)
         {
-            campAssociations.Place(i,CampUV(CampThoughts.MainPositions[i]),driftTravel[i],mainHitSizes[i]*.45f);
+            campAssociations.Place(i,CampUV(ChoiceCenters[i]),driftTravel[i],mainHitSizes[i]*.45f);
             for (int j = 0; j < i; j++)
             {
                 int shared = 0;
