@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -37,6 +38,28 @@ namespace ADHD.Ops
             if (SceneManager.GetActiveScene().name != "FlowFinal") return;   // 보정 화면은 이미 대기 상태
             var flow = UnityEngine.Object.FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>();
             if (flow) flow.Restart();
+        }
+
+        /// 시선 추적 폴더 상태 (운영 화면 · 로그용). 빌드에서 exe 옆 unigaze_path.txt(시선폴더_찾기.bat이 적음)를 읽어
+        /// UNIGAZE_MODEL_ROOT로 넘긴다 — UniGaze 코드(FindModelRoot)는 고치지 않음.
+        public static string UniGazeNote { get; private set; } = "";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        static void UseUniGazePathFile()
+        {
+            if (Application.isEditor) return;
+            var env = Environment.GetEnvironmentVariable("UNIGAZE_MODEL_ROOT");
+            if (!string.IsNullOrWhiteSpace(env)) { UniGazeNote = "환경 변수: " + env; return; }
+            var file = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "unigaze_path.txt");
+            if (!File.Exists(file)) { UniGazeNote = "unigaze_path.txt 없음 (시선폴더_찾기.bat 먼저)"; Debug.LogWarning("[Ops] " + UniGazeNote); return; }
+            var root = File.ReadAllText(file).Trim().Trim('\uFEFF').Trim();
+            if (File.Exists(Path.Combine(root, "unity_worker.py")))
+            {
+                Environment.SetEnvironmentVariable("UNIGAZE_MODEL_ROOT", root);
+                UniGazeNote = "시선 폴더: " + root;
+                Debug.Log("[Ops] " + UniGazeNote);
+            }
+            else { UniGazeNote = "unigaze_path.txt의 폴더에 unity_worker.py 없음: " + root; Debug.LogWarning("[Ops] " + UniGazeNote); }
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
