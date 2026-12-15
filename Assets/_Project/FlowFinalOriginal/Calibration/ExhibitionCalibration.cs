@@ -525,7 +525,7 @@ public sealed class ExhibitionCalibration : MonoBehaviour
             else if (Tracker.Phase == UniGazeTracker.Stage.Resetting)
                 particles.DrawTarget(ToPixels(Tracker.FirstCalibrationTarget), radius, 0f);
         }
-        if (IsFlowCalibration) DrawModeHint();
+        if (IsFlowCalibration && global::ADHD.Ops.ExhibitOps.ShowOperatorHints) DrawModeHint();   // 12/16 전시 빌드에선 운영 글자 숨김 (운영 화면에 표시)
         if (Now < cameraHintUntil) DrawHint(CameraMissing, 4f - (float)(cameraHintUntil - Now));
         if (panel) DrawOperatorPanel();
     }

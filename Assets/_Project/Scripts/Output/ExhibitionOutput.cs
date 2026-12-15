@@ -71,6 +71,8 @@ namespace ADHD.Output
                     limitedRate = true;
                 }
             }
+            // 12/16 전시 빌드: 60fps · vSync로 고정 (제한 없으면 4K에서 렉 · 발열, 웹캠 갱신이 밀림)
+            if (ADHD.Ops.ExhibitOps.ExhibitMode && !Application.isEditor) { QualitySettings.vSyncCount = 1; Application.targetFrameRate = 60; }
             if (sender) sender.spoutName = spoutName;
             if (!Application.isEditor) Cursor.visible = false;
             Debug.Log($"[Output] Spout '{spoutName}' 보냄 {Screen.width}×{Screen.height}");
@@ -145,6 +147,9 @@ namespace ADHD.Output
             }
             else { HLine(by + ov, 2, yellow); HLine(by - ov, 2, yellow); }
             HLine(by, 5, new Color32(255, 40, 40, 255));
+            // 12/16 바깥 테두리 (현장에서 스크린 가장자리 · 프로젝터 줌 맞추기)
+            var edge = new Color32(255, 0, 255, 255);
+            HLine(1, 3, edge); HLine(h - 2, 3, edge); VLine(1, 3, edge); VLine(w - 2, 3, edge);
             var green = new Color32(0, 255, 90, 255);
             int arm = Mathf.RoundToInt(160 * sy);
             for (int d = 0; d < 6; d++)
