@@ -8,11 +8,12 @@
   python Tools/make_voice_lines.py gen --only V05_call_where --alt 0 --go   # alts[0] 문구로 뽑기
   python Tools/make_voice_lines.py post --only V05_call_where --take 1      # 고른 테이크 → 필터 · 음량 → Art/Audio/voice/V05_call_where.mp3
   python Tools/make_voice_lines.py derive --only V19_B_memory_blank          # V17에서 단어 무음 (derive.mute 초를 json에 적은 뒤)
+  python Tools/make_voice_lines.py ir                                        # 12/16 공간 울림 IR(Tools/voice_ir/) 다시 만들기
 
 키: 환경변수 ELEVENLABS_API_KEY, 없으면 ~/.claude.json의 elevenlabs MCP 설정 (Tools/voice_lines.py와 같은 방식, 화면에 찍지 않음).
 speakers의 voice_id가 비어 있으면 뽑지 않는다. 무료 요금제 = 비상업 + 출처 표기 → Docs/CREDITS.md에 elevenlabs.io
 """
-import argparse, json, os, subprocess, sys, time, urllib.request, urllib.error
+import argparse, json, math, os, subprocess, sys, tempfile, time, urllib.request, urllib.error
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPEC = os.path.join(R, "Art", "Audio", "voice", "voice_lines.json")
@@ -75,9 +76,118 @@ def ff(args):
     subprocess.run([FFMPEG, "-v", "error", "-y", *args], check=True)
 
 
+# ---- 12/16 후처리 다시 짬 ("마이크 소리 같다" 메모) ----------------------------------------------
+# 예전: 필터 끝의 loudnorm(한 번에 걸면 말마다 음량을 계속 밀고 당기는 자동 음량 = 방송 · 마이크 느낌)
+#       + aecho 짧은 메아리(25~140 ms, 통 · 확성기 같은 울림) + 120~200 Hz 고역 통과(얇은 소리).
+# 지금: 필터 = {"eq": 고르게 깎는 EQ만, "room": 공간 울림 IR 이름, "wet": 울림 비율, "lufs": 목표 음량}
+#       → 울림은 합성 임펄스 응답(Tools/voice_ir/*.wav, `make_voice_lines.py ir`로 다시 만듦)을 afir로 섞고,
+#       음량은 다 만든 뒤 한 번 재서 그만큼 고정으로 올리고 내림(정적 이득). 압축은 전화(phone)에만.
+#       끝에 봉우리만 막는 리미터(-1.5 dBFS). 필터가 문자열이면 예전 방식 그대로 (filters_before_1216).
+IR_DIR = os.path.join(R, "Tools", "voice_ir")      # 소리 목록(타임라인)에 안 뜨게 Tools 아래
+IR_SPEC = {   # 이름: (앞 지연 ms, 이른 반사 [(ms, 크기)], 고음 잔향 RT60 초, 저음 잔향 RT60 초, 잔향 저역통과 Hz)
+    "mart": (6, [(9, .45), (14, .35), (21, .30), (29, .22), (37, .18), (48, .12)], 0.45, 0.80, 4500),   # 마트: 넓지만 진열대가 소리를 먹는 실내
+    "camp": (14, [], 0.25, 0.45, 3000),                                                            # 야외 캠핑장: 벽 없음, 나무 · 텐트에 아주 옅은 꼬리만
+    "car": (1, [(2.5, .5), (4.1, .4), (6.3, .3), (8.8, .2)], 0.10, 0.16, 5000),                     # 차 안: 아주 작은 방
+}
+
+
+def make_ir(name, force=False):
+    import numpy as np, wave
+    p = os.path.join(IR_DIR, name + ".wav")
+    if os.path.exists(p) and not force:
+        return p
+    from scipy.signal import butter, lfilter
+    sr = 44100; pre, taps, rt_hi, rt_lo, lp = IR_SPEC[name]
+    n = int(sr * (max(rt_lo, rt_hi) * 1.2 + 0.06))
+    rng = np.random.default_rng(1216)
+    t = np.arange(n) / sr
+    hi = rng.standard_normal(n) * np.exp(-6.91 * t / rt_hi)
+    lo = lfilter(*butter(2, lp / (sr / 2)), rng.standard_normal(n)) * np.exp(-6.91 * t / rt_lo)
+    tail = (0.5 * hi + lo) * np.clip(t / 0.012, 0, 1)           # 꼬리는 12 ms에 걸쳐 차오름
+    ir = np.zeros(n + int(sr * 0.06))
+    d0 = int(sr * pre / 1000)
+    ir[d0:d0 + n] += tail / np.sqrt(np.sum(tail ** 2)) * 0.8
+    for ms, g in taps:                                         # 이른 반사: 조금 번진 점(짧은 저역통과 노이즈 덩어리)
+        k = d0 + int(sr * ms / 1000)
+        blip = lfilter(*butter(2, 6000 / (sr / 2)), np.r_[1.0, np.zeros(63)])
+        ir[k:k + 64] += g * blip
+    ir = lfilter(*butter(2, 150 / (sr / 2), "high"), ir)         # 웅웅거림 방지
+    ir /= np.sqrt(np.sum(ir ** 2))                             # 에너지 1 = 울림만 들었을 때 원래 소리와 비슷한 크기
+    os.makedirs(IR_DIR, exist_ok=True)
+    pcm = (ir / max(1.0, np.abs(ir).max()) * 32000).astype("<i2")
+    with wave.open(p, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+    with open(p + ".scale", "w") as f:                          # 16비트로 줄이며 바꾼 크기 (afir에서 되돌림)
+        f.write(str(max(1.0, float(np.abs(ir).max()))))
+    return p
+
+
+def lufs(path):
+    o = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    i = o.rfind("Integrated loudness:")
+    import re
+    m = re.search(r"I:\s+(-?[\d.]+) LUFS", o[i:]) if i >= 0 else None
+    return float(m.group(1)) if m else -70.0
+
+
+def source_wav(src, l, td):
+    """테이크 → 손질한 원본 wav: squeeze(말 사이 쉼 줄이기) → trim_start → tempo(빠르기, 음높이 그대로) → 앞뒤 무음 자르기."""
+    cur = src
+    # 12/16: squeeze = [[시작초, 끝초, 남길초], ...] (테이크 원본 기준 초) → 그 구간(말 사이 쉼)을 남길초만 남기고 줄임.
+    if l.get("squeeze"):
+        cuts, t = [], 0.0
+        for s0, s1, keep in sorted(l["squeeze"]):
+            h = float(keep) / 2
+            cuts.append((t, float(s0) + h)); t = float(s1) - h
+        parts = "".join(f"[0:a]atrim=start={a0}" + (f":end={a1}" if a1 is not None else "") + f",asetpts=PTS-STARTPTS[p{i}];"
+                        for i, (a0, a1) in enumerate(cuts + [(t, None)]))
+        n = len(cuts) + 1
+        out = os.path.join(td, "sq.wav")
+        ff(["-i", cur, "-filter_complex", parts + "".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[o]",
+            "-map", "[o]", "-ar", "44100", "-ac", "1", out])
+        cur = out
+    pre = f"atrim=start={l['trim_start']},asetpts=PTS-STARTPTS," if l.get("trim_start") else ""
+    tempo = f"atempo={l['tempo']}," if l.get("tempo") else ""
+    out = os.path.join(td, "src.wav")
+    ff(["-i", cur, "-af", pre + tempo + "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+        "silenceremove=start_periods=1:start_threshold=-45dB,areverse", "-ar", "44100", "-ac", "1", out])
+    return out
+
+
+def render_chain(src, f, out):
+    """거리 · 공간 필터 하나를 걸고 목표 음량(f.lufs)에 정적으로 맞춤. f가 문자열이면 예전 방식(-af 그대로)."""
+    if isinstance(f, str):
+        ff(["-i", src, "-af", f, "-ar", "44100", "-ac", "1", out])
+        return out
+    tmp = out[:-4] + "_raw.wav"
+    eq = f.get("eq") or "anull"
+    if f.get("room") and f.get("wet", 0) > 0:
+        ir = make_ir(f["room"]); sc = float(open(ir + ".scale").read())
+        # 울림 꼬리가 잘리지 않게 뒤에 여유를 붙인 뒤 [원래 소리] + wet × [울림]
+        fc = (f"[0:a]{eq},apad=pad_dur=0.8,asplit=2[d][w];[1:a]volume={sc}[ir];"
+              f"[w][ir]afir=dry=1:wet=1:irnorm=-1:irgain=1:gtype=none[r];"
+              f"[d][r]amix=inputs=2:weights='1 {f['wet']}':normalize=0:duration=first[o]")
+        ff(["-i", src, "-i", ir, "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-ac", "1", tmp])
+    else:
+        ff(["-i", src, "-af", eq, "-ar", "44100", "-ac", "1", tmp])
+    g = float(f.get("lufs", -20)) - lufs(tmp)
+    ff(["-i", tmp, "-af", f"volume={g:.2f}dB", "-ar", "44100", "-ac", "1", "-c:a", "pcm_f32le", out])
+    return out
+
+
+def finish(src, dst, post_af=None, fade_in=True):
+    """봉우리만 막는 리미터(-1.5 dBFS) + 끝 무음 자르기 + 짧은 페이드 → mp3."""
+    pa = (post_af + ",") if post_af else ""
+    af = (pa + "alimiter=limit=0.84:attack=3:release=60:level=disabled,"
+          "areverse,silenceremove=start_periods=1:start_threshold=-60dB,areverse,"
+          + ("afade=t=in:d=0.01," if fade_in else "") + "areverse,afade=t=in:d=0.15,areverse,apad=pad_dur=0.15")
+    ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", default="plan", choices=["plan", "gen", "post", "derive", "webgen"])
+    ap.add_argument("cmd", nargs="?", default="plan", choices=["plan", "gen", "post", "derive", "webgen", "ir"])
     ap.add_argument("--only", help="줄 id 하나 (gen은 반드시)")
     ap.add_argument("--alt", type=int, help="alts[번호] 문구로 뽑기")
     ap.add_argument("--take", type=int, default=1, help="post: 쓸 테이크 번호")
@@ -132,6 +242,11 @@ def main():
         print("WEB_GEN.md", total, "글자")
         return
 
+    if a.cmd == "ir":
+        for n in IR_SPEC:
+            print("IR", make_ir(n, force=True))
+        return
+
     if not a.only or a.only not in lines:
         sys.exit("--only <줄 id>가 필요함 (한 번에 한 줄)")
     l = lines[a.only]; sp = S[l["speaker"]]
@@ -158,44 +273,26 @@ def main():
         if not os.path.exists(src):
             sys.exit("테이크 없음: " + os.path.relpath(src, R))
         dst = os.path.join(R, *l["file"].split("/"))
-        # 12/16: squeeze = [[시작초, 끝초, 남길초], ...] (테이크 원본 기준 초) → 그 구간(말 사이 쉼)을 남길초만 남기고 줄임.
-        #        구간 앞쪽 절반 · 뒤쪽 절반을 남겨 이어 붙임 (쉼 안이라 이음매 소리 없음). trim_start보다 먼저 적용
-        if l.get("squeeze"):
-            import tempfile
-            cuts, t = [], 0.0
-            for s0, s1, keep in sorted(l["squeeze"]):
-                h = float(keep) / 2
-                cuts.append((t, float(s0) + h)); t = float(s1) - h
-            parts = "".join(f"[0:a]atrim=start={a0}" + (f":end={a1}" if a1 is not None else "") + f",asetpts=PTS-STARTPTS[p{i}];"
-                            for i, (a0, a1) in enumerate(cuts + [(t, None)]))
-            n = len(cuts) + 1
-            tmp = os.path.join(tempfile.gettempdir(), f"_sq_{l['id']}.wav")
-            ff(["-i", src, "-filter_complex", parts + "".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[o]",
-                "-map", "[o]", "-ar", "44100", "-ac", "1", tmp])
-            src = tmp
-        # 12/16: post_af = 거리 필터 뒤에 더 거는 ffmpeg 필터 (V09: 압축 + 음량 올림 + 리미터. Unity vol은 1.0이 끝이라)
-        post_af = ("," + l["post_af"]) if l.get("post_af") else ""
-        # 앞뒤 무음 자르기 → 거리 · 전화 필터 → 음량 맞춤. 끝에 0.15초 페이드아웃 (클릭 방지)
-        # 12/15: trim_start = 테이크 앞 N초 버림 (앞 웃음 숨 등), filter_split = {"at": 초, "to": 필터, "xf": 교차초}
-        #        → at초까지 filter, 그 뒤 to 필터로 xf초 교차 (V17: 멀리서 외치다 가까워짐 far → mid)
-        pre = f"atrim=start={l['trim_start']},asetpts=PTS-STARTPTS," if l.get("trim_start") else ""
-        trim = pre + "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-        tail = "afade=t=in:d=0.01,areverse,afade=t=in:d=0.15,areverse,apad=pad_dur=0.15"
-        sp_ = l.get("filter_split")
-        if sp_:
-            t0 = float(sp_["at"]); t1 = t0 + float(sp_.get("xf", 0.3))
-            fa = f"volume='if(lt(t,{t0}),1,if(lt(t,{t1}),({t1}-t)/{t1 - t0},0))':eval=frame"
-            fb = f"volume='if(lt(t,{t0}),0,if(lt(t,{t1}),(t-{t0})/{t1 - t0},1))':eval=frame"
-            fc = (f"[0:a]{trim},asplit=2[a][b];[a]{F[l['filter']]},aresample=44100,{fa}[x];"
-                  f"[b]{F[sp_['to']]},aresample=44100,{fb}[y];[x][y]amix=inputs=2:normalize=0{post_af},{tail}[o]")
-            ff(["-i", src, "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
-        else:
-            af = f"{trim},{F[l['filter']]}{post_af},{tail}"
-            ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
+        with tempfile.TemporaryDirectory() as td:
+            s = source_wav(src, l, td)
+            # filter_split = {"at": 초, "to": 필터, "xf": 교차초} → at초까지 filter, 그 뒤 to 필터로 xf초 교차 (V17: 멀리서 외치다 가까워짐)
+            sp_ = l.get("filter_split")
+            if sp_:
+                wa = render_chain(s, F[l["filter"]], os.path.join(td, "a.wav"))
+                wb = render_chain(s, F[sp_["to"]], os.path.join(td, "b.wav"))
+                t0 = float(sp_["at"]); t1 = t0 + float(sp_.get("xf", 0.3))
+                fa = f"volume='if(lt(t,{t0}),1,if(lt(t,{t1}),({t1}-t)/{t1 - t0},0))':eval=frame"
+                fb = f"volume='if(lt(t,{t0}),0,if(lt(t,{t1}),(t-{t0})/{t1 - t0},1))':eval=frame"
+                mixed = os.path.join(td, "m.wav")
+                ff(["-i", wa, "-i", wb, "-filter_complex", f"[0:a]{fa}[x];[1:a]{fb}[y];[x][y]amix=inputs=2:normalize=0:duration=longest[o]",
+                    "-map", "[o]", "-ar", "44100", "-ac", "1", mixed])
+            else:
+                mixed = render_chain(s, F[l["filter"]], os.path.join(td, "a.wav"))
+            finish(mixed, dst, l.get("post_af"))
         if l.get("take") != a.take:     # 12/15: 고른 테이크를 json에 남김 (듣기 페이지 Tools/build_voice_listen.py가 ★로 표시)
             l["take"] = a.take
             open(SPEC, "w", encoding="utf-8").write(json.dumps(spec, ensure_ascii=False, indent=1))
-        print("후처리", l["filter"], f"t{a.take} →", l["file"])
+        print("후처리", l["filter"] + (f"→{sp_['to']}" if sp_ else ""), f"t{a.take} →", l["file"], f"(파일 {lufs(dst):.1f} LUFS, 게임 vol {l['gain']} → 실효 {lufs(dst) + 20 * math.log10(l['gain']):.1f})")
 
     elif a.cmd == "derive":
         d = l.get("derive") or sys.exit("derive 줄이 아님")
@@ -205,10 +302,13 @@ def main():
         if not d.get("mute"):
             sys.exit("derive.mute = [시작초, 끝초] ('키친타월' 구간)을 voice_lines.json에 적은 뒤 다시")
         s0, s1 = d["mute"]; st = d.get("keep_from") or 0
-        af = f"volume=enable='between(t,{s0},{s1})':volume=0,atrim=start={st},asetpts=PTS-STARTPTS,{F[l['filter']]}"
         dst = os.path.join(R, *l["file"].split("/"))
-        ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
-        print("derive", d["from"], f"무음 {s0}~{s1}초 →", l["file"])
+        with tempfile.TemporaryDirectory() as td:
+            m = os.path.join(td, "mute.wav")
+            ff(["-i", src, "-af", f"volume=enable='between(t,{s0},{s1})':volume=0,atrim=start={st},asetpts=PTS-STARTPTS",
+                "-ar", "44100", "-ac", "1", m])
+            finish(render_chain(m, F[l["filter"]], os.path.join(td, "a.wav")), dst, None, fade_in=False)
+        print("derive", d["from"], f"무음 {s0}~{s1}초 →", l["file"], f"({lufs(dst):.1f} LUFS)")
 
 
 if __name__ == "__main__":

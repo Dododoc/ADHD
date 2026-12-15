@@ -544,7 +544,7 @@
    "file": "Art/Audio/voice/V03_sampler_offer.mp3",
    "cut": "M2-1",
    "at": 5.0,
-   "vol": 0.6,
+   "vol": 0.7,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -554,7 +554,7 @@
    "file": "Art/Audio/voice/V03_sampler_offer.mp3",
    "cut": "M2-1m",
    "at": 5.3,
-   "vol": 0.6,
+   "vol": 0.7,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -564,7 +564,7 @@
    "file": "Art/Audio/voice/V03_sampler_offer.mp3",
    "cut": "M2-1s",
    "at": 4.0,
-   "vol": 0.6,
+   "vol": 0.7,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -574,7 +574,7 @@
    "file": "Art/Audio/voice/V04_sampler_sale.mp3",
    "cut": "M2-1c",
    "at": 1.9,
-   "vol": 0.7,
+   "vol": 0.85,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -713,8 +713,8 @@
    "id": "v_V07_cashier_next_K1-1",
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cut": "K1-1",
-   "at": 1.0,
-   "vol": 0.55,
+   "at": 3.5,
+   "vol": 0.6,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -723,8 +723,8 @@
    "id": "v_V07_cashier_next_K1-1a",
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cut": "K1-1a",
-   "at": 1.0,
-   "vol": 0.55,
+   "at": 3.5,
+   "vol": 0.6,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -733,8 +733,8 @@
    "id": "v_V07_cashier_next_K1-1k",
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cut": "K1-1k",
-   "at": 1.0,
-   "vol": 0.55,
+   "at": 3.5,
+   "vol": 0.6,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -743,8 +743,8 @@
    "id": "v_V07_cashier_next_K1-1m",
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cut": "K1-1m",
-   "at": 1.0,
-   "vol": 0.55,
+   "at": 3.5,
+   "vol": 0.6,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -753,8 +753,8 @@
    "id": "v_V07_cashier_next_K1-1n",
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cut": "K1-1n",
-   "at": 1.0,
-   "vol": 0.55,
+   "at": 3.5,
+   "vol": 0.6,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
@@ -853,7 +853,7 @@
    "id": "v_V34_minsu_yougrill_K3-3",
    "file": "Art/Audio/voice/V34_minsu_yougrill.mp3",
    "cut": "K3-3",
-   "at": 9.8,
+   "at": 10.2,
    "vol": 0.85,
    "fin": 0.0,
    "fout": 0.0,
@@ -864,7 +864,7 @@
    "file": "Art/Audio/voice/V13_M_late.mp3",
    "cut": "K4-1",
    "at": 2.16,
-   "vol": 0.85,
+   "vol": 0.9,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
