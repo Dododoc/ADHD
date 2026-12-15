@@ -88,7 +88,7 @@ Shader "Hidden/FlowFinal/Market"
             float _PassingShade, _PassingSettle, _SourceBlend;
             float4 _ReadCenter;
             float _ReadMain, _ReadInflate, _ReadBlur;
-            float _TailBloomAge;
+            float _TailBloomAge, _ReadingHubScale;
             CBUFFER_END
 
             struct Attributes
@@ -526,7 +526,7 @@ Shader "Hidden/FlowFinal/Market"
                             // it settles into the same sentence at the centre.
                             float t=_TailBloomAge;
                             float2 hub=.5*(_OpeningFrame.xy+_OpeningFrame.zw);
-                            float2 localInk=fromCentre*(1+inflate*(.235+.062*dome+.012*breath));
+                            float2 localInk=fromCentre*lerp(1,_ReadingHubScale+.022*dome+.006*breath,inflate);
                             float2 finalInk=hub+localInk+grainJitter+.18*breathing+.14*lift;
                             float landed=1;
                             if(t<1.42)
@@ -555,7 +555,7 @@ Shader "Hidden/FlowFinal/Market"
                             }
                             else position=finalInk;
                             liftZ*=1-landed;
-                            radius*=1-.15*landed;
+                            radius*=lerp(1,.94-.38*inflate,landed);
                             radius=lerp(radius,.005+.008*seed+.011*glint,sparkle);
                         }
                     }

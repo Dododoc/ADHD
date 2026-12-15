@@ -99,18 +99,20 @@ internal static partial class MarketVideoLandmarks
     }
 
     internal static MarketMemory Hit(string cut, float t01, Vector2 videoUv, bool includeArrival = false,
-        bool storyboardOverlap = false)
+        bool storyboardOverlap = false, bool movie = false)
     {
         if (string.IsNullOrEmpty(cut) || videoUv.x < 0 || videoUv.x > 1 || videoUv.y < 0 || videoUv.y > 1)
             return default;
         if (Tracks().TryGetValue(cut, out var track))
             return HitTrack(track, Mathf.Clamp01(t01), videoUv);
 
+        var point = new Vector2(videoUv.x, 1f-videoUv.y);
+        if (movie && includeArrival && cut == "O-4") return ParkingMovie(t01,point);
         bool useEnd = t01 >= .5f;
         var hit = Hit(cut, useEnd, videoUv, includeArrival);
         if (storyboardOverlap && t01 > .36f && t01 < .64f &&
             Hit(cut, !useEnd, videoUv, includeArrival).Text != hit.Text) return default;
-        return hit;
+        return movie && hit.Text == null ? MarketDetail(cut,t01,point) : hit;
     }
 
     static MarketMemory HitTrack(Key[] track, float time, Vector2 uv)

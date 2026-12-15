@@ -54,8 +54,10 @@ internal sealed class ThoughtFringe
         }
         return origins.ToArray();
     }
-    private const int TypeSize = 29;
-    private const int TypeWidth = 318;
+    // The hub is a reminder; the surrounding dots are the readable choices.
+    internal const float HubScale = .64f;
+    private const int TypeSize = 40;
+    private const int TypeWidth = 430;
     private const float Margin = .036f;
     internal static readonly Vector2 Hub = new(.5f,.5f);
     internal readonly Vector2 ParentSize;
@@ -74,7 +76,7 @@ internal sealed class ThoughtFringe
     {
         linkIds = ids;
         drift = new Vector2[words.Count];
-        ParentSize = original.size * 1.34f;
+        ParentSize = original.size * (HubScale + .05f);
         this.dotMaterial = dotMaterial;
         labels = new CampDotType.Label[words.Count];
         bounds = new Rect[words.Count];
@@ -131,7 +133,7 @@ internal sealed class ThoughtFringe
             for(int i=0;i<Count;i++)
             {
                 float a=angle+i*turn;
-                Vector2 center=Hub+new Vector2(.343f*Mathf.Cos(a),.346f*Mathf.Sin(a));
+                Vector2 center=Hub+new Vector2(.320f*Mathf.Cos(a),.320f*Mathf.Sin(a));
                 Vector2 size=labels[i].Size/CanvasSize;
                 Rect reading=Centered(center,size*(1+TailSwell));
                 candidates[i]=reading;
@@ -162,6 +164,24 @@ internal sealed class ThoughtFringe
         return false;
     }
 
+    static float Border(Vector2 half, Vector2 axis) =>
+        Mathf.Min(half.x/Mathf.Max(.001f,Mathf.Abs(axis.x)),half.y/Mathf.Max(.001f,Mathf.Abs(axis.y)));
+
+    // Shared drawing and exclusion geometry, in bottom-origin paper coordinates.
+    internal (Vector2 a,Vector2 b,Vector2 knot,float bend,float turn) Link(int row,float age)
+    {
+        Vector2 hub=Hub*CanvasSize;
+        Rect box=VisibleBounds(row);
+        Vector2 end=new Vector2(box.center.x,1-box.center.y)*CanvasSize;
+        Vector2 axis=(end-hub).normalized;
+        Vector2 normal=new(-axis.y,axis.x);
+        Vector2 a=hub+axis*(Border(ParentSize*CanvasSize*.5f,axis)+10);
+        Vector2 b=end-axis*(Border(box.size*CanvasSize*.5f,axis)+9);
+        float bend=Mathf.Min(44,(b-a).magnitude*.14f);
+        float turn=Mathf.Sin(2.39996f*row+age*.35f)*.48f+(row%2==0 ? .64f : -.64f);
+        return (a,b,Vector2.Lerp(a,b,.48f)+normal*(turn*bend),bend,turn);
+    }
+
     internal void ResetFocus()
     {
         focus = -1;
@@ -170,6 +190,21 @@ internal sealed class ThoughtFringe
 
     internal int FocusedRow => focus;
     internal float FocusProgress => Mathf.Clamp01(held / TailDwell);
+
+    internal Rect VisibleBounds(int row) => Centered(CenterAt(row),
+        bounds[row].size*(1+TailSwell*(row==focus ? Mathf.SmoothStep(0,1,FocusProgress) : 0)));
+
+    // Keep the target fixed in the same coordinates as the glyphs. Allow for
+    // vertical tracking noise and for the dots moving past the edge of the ink.
+    internal Rect Target(int row, bool eyes)
+    {
+        Rect ink=VisibleBounds(row);
+        if (!eyes) return ink;
+        bool following = row==focus && held>0;
+        Vector2 size = Vector2.Max(ink.size+new Vector2(.052f,.082f),new Vector2(.153f,.163f));
+        if (following) size+=new Vector2(.024f,.034f);
+        return Centered(ink.center,size);
+    }
 
     internal CampDotType.Label LabelAt(int row) => labels[row];
     internal int Count => labels.Length;
@@ -197,20 +232,41 @@ internal sealed class ThoughtFringe
         bool delivered, usingEyes;
         internal const int NearTail = -2;
 
-        // The candidate is strictly inside a single, fully formed label.
-        // The open parent never changes while exploring or briefly losing gaze.
-        internal int GazeRow(Vector2 pointer, float now)
+        internal int GazeRow(Vector2 pointer, float now) =>
+            PickRow(pointer,now,FlowRehearsal.UsingEyes);
+
+        internal int PickRow(Vector2 pointer, float now, bool eyes)
         {
-            if (Active == null || Word < 0) return -1;
+            if (Active==null || Word<0 || !float.IsFinite(pointer.x) || !float.IsFinite(pointer.y)
+                || pointer.x<0 || pointer.x>1 || pointer.y<0 || pointer.y>1) return -1;
+            if (Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer)) return -1;
             int row=-1;
             bool near=false;
-            for(int i=0;i<Active.Count;i++)
+            for (int i=0;i<Active.Count;i++)
             {
-                Rect box=Active.BoundsAt(i);
-                near |= Padded(box,.012f,.018f).Contains(pointer);
-                if(!box.Contains(pointer)) continue;
-                if(row>=0 || Active.Arrival(i,now-Since)<1) return NearTail;
+                Rect box = Active.Target(i,eyes);
+                if (!box.Contains(pointer))
+                {
+                    // Preserve the neutral margin around mouse targets: this
+                    // is still reading space, but never a confirmed answer.
+                    if (!eyes && Padded(box,.012f,.018f).Contains(pointer)) near=true;
+                    continue;
+                }
+                if (row>=0 || Active.Arrival(i,now-Since)<1) return NearTail;
                 row=i;
+            }
+            // A relationship caption is a reading aid, never a selectable word.
+            if (eyes && row>=0)
+            {
+                Vector2 axis=Active.CenterAt(row)-Hub;
+                if (Vector2.Dot(pointer-Hub,axis)<.54f*axis.sqrMagnitude &&
+                    !Active.VisibleBounds(row).Contains(pointer)) return NearTail;
+                Vector2 point=new Vector2(pointer.x,1-pointer.y)*CanvasSize;
+                for(int i=0;i<Active.Count;i++)
+                {
+                    Vector2 delta=point-Active.Link(i,now-Since).knot;
+                    if(Mathf.Abs(delta.x)<43 && Mathf.Abs(delta.y)<19) return NearTail;
+                }
             }
             return row<0 && near ? NearTail : row;
         }

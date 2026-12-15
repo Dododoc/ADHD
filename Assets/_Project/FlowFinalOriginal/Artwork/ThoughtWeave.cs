@@ -121,17 +121,18 @@ internal sealed class ThoughtWeave : System.IDisposable
     internal void Render(float time,UpperProjectionFlowField flow,Vector2 eye,bool inside,int selected,float release,ThoughtFringe.Preview preview)
     {
         bool reading=preview.Active!=null;
-        if (!inside || reading) connected=false;
+        if (!inside) connected=false;
+        if (showingTails!=reading)
+        {
+            // Never bridge the preceding bank of words to the new orbit.
+            System.Array.Clear(joined,0,joined.Length);
+            connected=false;
+            next=0;
+        }
         if (time<nextDraw && showingTails==reading) return;
         showingTails=reading;
         nextDraw=time+1f/30f;
         vertices.Clear(); uvs.Clear(); colors.Clear(); indices.Clear();
-        if (reading)
-        {
-            DrawLinks(preview.Active,time-preview.Since,preview.ReturnProgress(time));
-            Flush(0,0);
-            return;
-        }
         Vector2 cursor=Vector2.Scale(eye,Canvas);
         if (inside)
         {
@@ -143,6 +144,25 @@ internal sealed class ThoughtWeave : System.IDisposable
                 next=(next+1)%trace.Length;
                 connected=true;
             }
+        }
+        if (reading)
+        {
+            var tails=preview.Active;
+            float returning=preview.ReturnProgress(time);
+            float age=time-preview.Since;
+            DrawLinks(tails,age,returning);
+            Vector2 hub=ThoughtFringe.Hub;
+            clearances[0]=new Vector4(hub.x,hub.y,tails.ParentSize.x*.5f,tails.ParentSize.y*.5f);
+            for(int i=0;i<tails.Count;i++)
+            {
+                Rect area=tails.VisibleBounds(i);
+                clearances[i+1]=new Vector4(area.center.x,1-area.center.y,area.width*.5f,area.height*.5f);
+            }
+            // Keep the same hand-drawn path, even in the spaces between
+            // captions. No pen stroke participates in the dwell decision.
+            DrawTrace(time,Mathf.SmoothStep(0,1,(age-.42f)/.62f)*(1-returning),tails);
+            Flush(tails.Count+1,1);
+            return;
         }
         for(int i=0;i<hubs.Length;i++)
         {
@@ -179,15 +199,22 @@ internal sealed class ThoughtWeave : System.IDisposable
             if (echo>.055f) DrawEdge(e.x,e.y,time,release,Mathf.SmoothStep(0,1,(echo-.055f)*4));
         }
         for(int i=0;i<hubs.Length;i++) DrawNest(i,time,release);
+        DrawTrace(time,1,null);
+        Flush(hubs.Length,1-release);
+    }
+
+    void DrawTrace(float time,float opacity,ThoughtFringe tails)
+    {
+        if (opacity<=0) return;
         for(int n=0;n<trace.Length;n++)
         {
             int i=(next+n)%trace.Length, j=(i+31)%32;
             float age=time-stamped[i];
             if(n==0 || !joined[i] || age>2.6f) continue;
-            float weight=Mathf.Pow(1-age/2.6f,2);
+            float weight=opacity*Mathf.Pow(1-age/2.6f,2);
             Vector2 curl=new(Mathf.Sin(i*.7f+age),Mathf.Cos(i*.44f+age));
             // An afterimage splits towards a nearby thought and loosens as the eye moves on.
-            if ((i%3)==0)
+            if (tails==null && (i%3)==0)
             {
                 int nearest=0;
                 for (int h=1;h<hubs.Length;h++)
@@ -205,10 +232,17 @@ internal sealed class ThoughtWeave : System.IDisposable
                     foot=tip;
                 }
             }
-            Segment(trace[j]+curl*(age*6),trace[i]+curl*(age*6.4f),.85f,.48f*weight);
+            Vector2 start=trace[j]+curl*(age*6), tipAt=trace[i]+curl*(age*6.4f);
+            if(tails!=null)
+            {
+                Vector2 side=new Vector2(start.y-tipAt.y,tipAt.x-start.x).normalized;
+                Vector2 mid=(start+tipAt)*.5f+side*(1.8f+age*2.4f);
+                Segment(start,mid,.82f,.38f*weight);
+                Segment(mid,tipAt,.82f,.38f*weight);
+            }
+            Segment(start,tipAt,tails!=null?1.24f:.85f,(tails!=null?.82f:.48f)*weight);
             Dot(trace[i]+curl*(age*10),1.35f,.62f*weight);
         }
-        Flush(hubs.Length,1-release);
     }
 
     void Flush(int wordCount,float clearance)
@@ -226,35 +260,23 @@ internal sealed class ThoughtWeave : System.IDisposable
 
     // The old graph and the reading graph share one 30 Hz mesh and one atlas.
     // Stop at the edge of the actual typeset boxes, even as a tail swells.
-    static float Border(Vector2 half, Vector2 axis) =>
-        Mathf.Min(half.x/Mathf.Max(.001f,Mathf.Abs(axis.x)),half.y/Mathf.Max(.001f,Mathf.Abs(axis.y)));
-
     void DrawLinks(ThoughtFringe tails,float age,float returning)
     {
-        Vector2 hub=ThoughtFringe.Hub*Canvas;
         float fade=1-Mathf.SmoothStep(0,1,returning);
         float focus=Mathf.SmoothStep(0,1,tails.FocusProgress);
         for(int row=0;row<tails.Count;row++)
         {
             float arrival=tails.Arrival(row,age);
             if (arrival<=0) continue;
-            var box=tails.BoundsAt(row);
-            Vector2 end=new Vector2(box.center.x,1-box.center.y)*Canvas;
-            Vector2 axis=(end-hub).normalized;
-            Vector2 normal=new(-axis.y,axis.x);
-            Vector2 a=hub+axis*(Border(tails.ParentSize*Canvas*.5f,axis)+10);
-            Vector2 b=end-axis*(Border(box.size*Canvas*.59f,axis)+9);
+            var (a,b,knot,bend,turn)=tails.Link(row,age);
             Vector2 chord=b-a;
-            float length=chord.magnitude;
+            Vector2 normal=new Vector2(-chord.y,chord.x).normalized;
             bool active=tails.FocusedRow==row;
             float strength=fade*(active ? 1+.64f*focus : 1-.80f*focus);
             float grow=Mathf.SmoothStep(0,1,arrival*1.25f);
             float phase=2.39996f*row;
-            float bend=Mathf.Min(44,length*.14f);
-            float turn=Mathf.Sin(phase+age*.35f)*.48f+(row%2==0 ? .64f : -.64f);
             float wave=Mathf.Sin(age*.52f+phase);
             float wave2=Mathf.Cos(age*.38f-phase);
-            Vector2 knot=a+chord*.52f+normal*(turn*bend);
             float labelInk=Mathf.SmoothStep(0,1,(arrival-.45f)/.48f)*strength;
             bool label=linkTiles.TryGetValue(tails.LinkId(row),out int tile);
             // A pair of fine filaments and one broken strand. Keep a quiet gap

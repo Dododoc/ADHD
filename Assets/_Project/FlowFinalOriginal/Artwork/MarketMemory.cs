@@ -5,7 +5,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 internal enum MarketMemoryKind { Meat, Memo, Bricks, Sale, Ramen, Phone, Photos, Chat, Tent, Beer, Basket, Checkout, Cat, Sample,
-    Music, Crowd, Outing, Baby, Character, CoolerBag, Marshmallow, CampItem }
+    Music, Crowd, Outing, Baby, Character, CoolerBag, Marshmallow, CampItem,
+    ParkedCar, Cabbage, WaterBottle, Clock, Chiller, ShoppingBag, Rabbit,
+    Campfire, Firewood, StringLights, Constellation, Smoke, CampTable, CampChair, CharredMeat, Grill,
+    Tongs, Lantern, Tarp, Plates, PaperCup, Lettuce, Pine }
 
 internal readonly struct MarketMemory
 {
@@ -66,6 +69,7 @@ public sealed partial class UpperProjectionParticles
     // The arrival plays inside MarketFilm, the later camping cuts share the ending sky.
     // Neither list is a market keepsake or a source for a narrative choice.
     internal MarketWordGathering CampArrivalFilm => branchFilm;
+    internal MarketWordGathering OpeningFilm => wordGathering;
     internal MarketWordGathering StartCampReadings() => new(projectionCamera,lettering);
     readonly MarketMemoryTrail marketWordReads = new();
     readonly MarketMemoryTrail lowerBeforeChoice = new();

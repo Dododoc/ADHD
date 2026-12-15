@@ -38,6 +38,19 @@ public sealed partial class OriginalMediaArtFlow
         lowerSampleValid=false;
     }
 
+    // Only particles traverse the film. No text or input target is added to
+    // the lower canvas. Convert its actual displayed frame, not the source UV.
+    void Lift(MarketWordGathering film, MarketMemory item, Vector2 viewport, bool arrival)
+    {
+        if(film==null || !lower.LandTarget) return;
+        var frame=(RectTransform)lower.LandTarget.parent;
+        var canvas=frame.GetComponentInParent<Canvas>().rootCanvas;
+        var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var pixel=RectTransformUtility.WorldToScreenPoint(camera,
+            frame.TransformPoint(Rect.NormalizedToPoint(frame.rect,viewport)));
+        film.Lift(item,new Vector2(pixel.x/Screen.width,pixel.y/Screen.height),arrival);
+    }
+
     void LateUpdate()
     {
         if (CalibrationPaused || !art || !lower) return;
@@ -73,7 +86,7 @@ public sealed partial class OriginalMediaArtFlow
             }
             if(campMovie && film==null)film=campFilmWords=art.StartCampReadings();
             if(film!=null && film.CampTrail.Observe(item,Time.unscaledDeltaTime))
-                lower.ShowMemoryCue(item.Text,at);
+                Lift(film,item,at,arrival);
             return;
         }
         bool afterChoice=Phase=="mart/approach" || Phase=="mart/result";
@@ -81,7 +94,8 @@ public sealed partial class OriginalMediaArtFlow
         if (!afterChoice && !recording) return;
         if (afterChoice && gatherWordsAfterLandscape && art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
             return;
-        if (!TryReadLowerPointer(out var viewport, out var videoUv))
+        if ((gatherWordsAfterLandscape && (!playingCuts || lower.IsHolding)) ||
+            !TryReadLowerPointer(out var viewport, out var videoUv) || lower.CampCaptionCovers(viewport))
         {
             art.ObserveLower(default,afterChoice);
             return;
@@ -89,11 +103,12 @@ public sealed partial class OriginalMediaArtFlow
         var caption = afterChoice ? liveMarketCaption : default;
         bool onCaption = lower.IsOverMemoryCaption(viewport, caption.Text);
         var hit = onCaption ? caption : LandmarkAt(videoUv);
-        if (art.ObserveLower(hit,afterChoice) && !onCaption) lower.ShowMemoryCue(hit.Text,viewport);
+        if (art.ObserveLower(hit,afterChoice) && !onCaption)
+            Lift(afterChoice ? art.CampArrivalFilm : art.OpeningFilm, hit, viewport, false);
     }
 
     MarketMemory LandmarkAt(Vector2 videoUv) => MarketVideoLandmarks.Hit(lower.CurrentCut, lower.CutTime01, videoUv,
-        gatherWordsAfterLandscape, !lower.IsVideo && !lower.IsHolding);
+        gatherWordsAfterLandscape, !lower.IsVideo && !lower.IsHolding, movie:lower.IsVideo);
 
     bool TryReadLowerPointer(out Vector2 viewport, out Vector2 videoUv)
     {

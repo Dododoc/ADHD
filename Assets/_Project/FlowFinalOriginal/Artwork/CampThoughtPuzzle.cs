@@ -113,10 +113,11 @@ internal sealed class CampThoughtPuzzle : IDisposable
             for (int i=0; i<ranked.Count; i++)
             {
                 var memory=ranked[i];
-                if (!forms.TryGetValue(memory.Kind,out var form))
+                var kind=MemoryKeepsakes.FormKind(memory);
+                if (!forms.TryGetValue(kind,out var form))
                 {
-                    form=Add(MemoryKeepsakes.Create(memory.Kind));
-                    forms.Add(memory.Kind,form);
+                    form=Add(MemoryKeepsakes.Create(kind));
+                    forms.Add(kind,form);
                 }
                 var letters=Words(lettering,Wrap(memory.Text),i<2 ? .55f : .45f,
                     i<2 ? 5.6f : 4.7f,i<2 ? goal : null,i);

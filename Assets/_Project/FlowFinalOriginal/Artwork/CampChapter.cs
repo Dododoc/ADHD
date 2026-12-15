@@ -773,6 +773,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         fieldInk.SetFloat("_ThoughtAge",age);
         fieldInk.SetFloat("_ReadMain",focused ? focus : -1);
         fieldInk.SetFloat("_TailBloomAge",preview.BloomAge(now));
+        fieldInk.SetFloat("_ReadingHubScale",ThoughtFringe.HubScale);
         fieldInk.SetFloat("_ReadInflate",focused ? preview.Inflation(attention,now) : 0);
         fieldInk.SetFloat("_ReadBlur",focused ? preview.Defocus(attention) : 0);
         if (focused)
@@ -1136,7 +1137,8 @@ internal sealed partial class CampChapter : MonoBehaviour
                 float travel=Ease((seconds-.22f)/.74f);
                 at=Vector2.Lerp(at,ThoughtFringe.Hub,travel);
                 if (travel<1) flight=new Vector4(paperScale,phrase,2,2*seconds*(1-travel));
-                swell*=1-.55f*travel;
+                swell=Mathf.Lerp(swell,(ThoughtFringe.HubScale-1)/MainSwell,
+                    travel*(1-Ease(preview.ReturnProgress(PlaybackTime))));
             }
         }
         Vector2 center = Vector2.Scale(at,Reference);
