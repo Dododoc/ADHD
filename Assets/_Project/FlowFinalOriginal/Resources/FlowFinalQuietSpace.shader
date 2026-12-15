@@ -129,10 +129,10 @@ Shader "Hidden/FlowFinal/QuietSpace"
             float d2=9;
             [loop] for (int n=0;n<_WordCount;n++)
             {
-                float2 d=(i.uv-_Clearances[n].xy)/(_Clearances[n].zw*1.23+float2(.022,.038));
+                float2 d=(i.uv-_Clearances[n].xy)/(_Clearances[n].zw*1.12+float2(.016,.029));
                 d2=min(d2,dot(d,d));
             }
-            float quiet=lerp(.20,1,smoothstep(.36,2.50,d2));
+            float reading=1-smoothstep(.26,2.40,d2);
             float grains=dust(p*313+float2(-.17*t,1.4*t),t,.52);
             float3 light=a*(.021*veil+.078*edge*glint)+b*(edge*(.009+.123*glint)+.057*salt);
             light+=lerp(a,b,plume)*grains*(.036*veil+.089*edge);
@@ -141,15 +141,19 @@ Shader "Hidden/FlowFinal/QuietSpace"
                 // Relight the actual particles in place. The rock face and canopy
                 // stay still while tide, cloud light and stardust move through them.
                 float3 scene=max(0,tex2D(_Scenery,i.uv).rgb);
-                float exposure=f==1 && v!=2 ? .39 : f==3 ? .81 : f==2 ? .69 : .74;
+                // Lift the coloured midtones, with a shoulder for the brightest points.
+                float exposure=f==1 && v!=2 ? 1.18 : f==3 ? 1.76 : f==2 ? 1.66 : 1.82;
                 float peak=max(scene.r,max(scene.g,scene.b));
                 float envelope=.93+.23*(plume-.46)+.12*sin(x*6.3+y*4.7+t*.62+mist);
                 float rim=smoothstep(.13,.58,length(p*float2(.79,1.55)));
-                float3 detail=scene*exposure/(1+peak*(exposure*5.4));
-                light=detail*envelope*(.79+.39*rim)+light*.57;
+                float3 detail=scene*exposure/(1+peak*(exposure*2.65));
+                light=detail*envelope*(.94+.29*rim)+light*.88;
             }
-            light*=quiet*(.91+.17*openness);
-            return half4(min(light,.154),1);
+            // Compress highlights near the strokes without stamping a dark
+            // ellipse into an otherwise continuous sky or surface.
+            float crest=max(light.r,max(light.g,light.b));
+            light*=(.91+.17*openness)*lerp(1,.67/(1+6*crest),reading);
+            return half4(min(light,.34),1);
         }
         ENDHLSL
     } }

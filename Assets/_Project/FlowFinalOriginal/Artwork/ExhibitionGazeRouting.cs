@@ -262,6 +262,16 @@ public sealed class FlowRehearsal
         int previousId, previousRow=-1, other=-1;
         bool consecutive,delivered;
         internal bool Locked {get;private set;}
+        internal void PauseForMotion()
+        {
+            if(Locked) return;
+            consecutive=false;
+            other=-1;
+            // Keep a short excursion recoverable, but a nearly finished
+            // choice must be confirmed on the new, settled head pose.
+            double duration=ReadingTails ? ThoughtFringe.TailDwell : ThoughtFringe.ExhibitionDwell;
+            Held=System.Math.Min(Held,duration-.35);
+        }
         public void Clear()
         {
             Owner=other=previousRow=-1; Held=0;
@@ -342,7 +352,7 @@ public sealed class FlowRehearsal
         public int mainHits,tailHits;
         public bool mainDone,tailDone;
         public float mainHold,tailHold;
-        public double started;
+        public double started, lastInput;
         public int lastSample;
     }
     InputSummary stats;
@@ -354,11 +364,12 @@ public sealed class FlowRehearsal
         stats=default;
     }
     string FormattableStringInvariant(InputSummary s,string tag) => System.FormattableString.Invariant(
-        $"[FlowInput] {phase} {tag} dt={Now-s.started:F2} upper={s.upper} lower={s.lower} missing={s.visitor} eyesClosed={s.blink} invalid={s.invalid} stale={s.stale} moving={s.motion} away={s.away} waiting={s.wait} blocked={s.blocked} mainHits={s.mainHits} mainMax={s.mainHold:F2} mainCommit={s.mainDone} tailHits={s.tailHits} tailMax={s.tailHold:F2} tailCommit={s.tailDone}");
+        $"[FlowInput] {phase} {tag} dt={s.lastInput-s.started:F2} upper={s.upper} lower={s.lower} missing={s.visitor} eyesClosed={s.blink} invalid={s.invalid} stale={s.stale} moving={s.motion} away={s.away} waiting={s.wait} blocked={s.blocked} mainHits={s.mainHits} mainMax={s.mainHold:F2} mainCommit={s.mainDone} tailHits={s.tailHits} tailMax={s.tailHold:F2} tailCommit={s.tailDone}");
     void CountInput(global::UniGazeReply r, bool waiting)
     {
         if(!Exhibition) return;
         if(stats.started<=0) stats.started=Now;
+        stats.lastInput=Now;
         if(waiting)stats.wait++;
         if(!r.HasViewer)stats.visitor++;
         else if(r.reason=="eyes-closed")stats.blink++;
@@ -768,6 +779,7 @@ public sealed class FlowRehearsal
             if(motion.Pause(r)){ok=false;isLower=below;}
             if(wasMoving!=motion.Moving)
             {
+                if(motion.Moving) thought.PauseForMotion();
                 stream.Recenter();
                 posture.Clear();
                 correction.Clear();

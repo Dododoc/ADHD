@@ -617,6 +617,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private void LockMarketMain(float now)
     {
+        // A repeat key press must not skip a companion's photo sequence.
+        if (pendingTailWord >= 0) return;
         int word=dwellWord;
         if(word<0 || marketLabels[word]==null || marketPreview.Active!=null)return;
         if(pendingTailWord<0 && CompanionTailGate!=null && !CompanionTailGate(word)){pendingTailWord=word;dwellStart=now-DwellDuration;FlowRehearsal.Current?.ResetMain();return;}   // 12/15 MA-6: 꼬리 생각은 아래 화면이 먼저 보여 준 뒤
@@ -1355,7 +1357,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             case Stage.Main:
                 if (properties.GetFloat("_WashPhase") >= 1)
                 {
-                    if (!replayChoice) return false;
+                    if (!replayChoice || pendingTailWord >= 0) return false;
                     if(marketPreview.Active!=null)
                     {
                         if(!ReadPointer(out Vector3 at))return false;
