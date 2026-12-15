@@ -13,10 +13,11 @@
   },
   {
    "id": "amb_car",
-   "file": "Assets/_Project/Audio/Ambience/amb15_car_idle.wav",
+   "file": "Assets/_Project/Audio/Ambience/amb16_car_idle.wav",
    "cuts": [
     "O-2",
-    "O-3"
+    "O-3",
+    "O-4"
    ],
    "vol": 1.0,
    "fade": 1.0
@@ -25,11 +26,9 @@
    "id": "amb_parking",
    "file": "Assets/_Project/Audio/Ambience/amb15_parking.wav",
    "cuts": [
-    "O-4",
-    "K3-1b",
-    "K3-1c"
+    "K3-1b"
    ],
-   "vol": 1.0,
+   "vol": 0.6,
    "fade": 2.0
   },
   {
@@ -137,14 +136,13 @@
     "S1-1",
     "S1-3"
    ],
-   "vol": 1.0,
+   "vol": 0.4,
    "fade": 1.5
   },
   {
-   "id": "amb_cart",
-   "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
+   "id": "amb_steps",
+   "file": "Assets/_Project/Audio/Ambience/amb16_steps_mart.wav",
    "cuts": [
-    "K0a-1",
     "K0b-1",
     "K0k-1",
     "K0k-1k",
@@ -158,7 +156,37 @@
     "K1-1f",
     "K1-1k",
     "K2-1",
-    "K2-1a",
+    "K2-1k",
+    "K2-1m",
+    "K2-1n",
+    "M5-1",
+    "M6-1w",
+    "MA-1",
+    "MA-3",
+    "MA-8",
+    "MA-8w",
+    "S1-1"
+   ],
+   "vol": 0.5,
+   "fade": 0.6
+  },
+  {
+   "id": "amb_cart",
+   "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
+   "cuts": [
+    "K0b-1",
+    "K0k-1",
+    "K0k-1k",
+    "K0k-2",
+    "K0k-3",
+    "K0l-1",
+    "K0l-2",
+    "K0m-1",
+    "K0m-2",
+    "K1-1",
+    "K1-1f",
+    "K1-1k",
+    "K2-1",
     "K2-1k",
     "K2-1m",
     "K2-1n",
@@ -172,6 +200,30 @@
    ],
    "vol": 0.45,
    "fade": 0.6
+  },
+  {
+   "id": "amb_checkout",
+   "file": "Assets/_Project/Audio/Ambience/amb16_checkout.wav",
+   "cuts": [
+    "K2-1",
+    "K2-1a",
+    "K2-1k",
+    "K2-1m",
+    "K2-1n",
+    "K2a-1",
+    "K2b-1",
+    "K2d-1",
+    "K2e-1",
+    "K2f-1",
+    "K2f-1m",
+    "K2f-1n",
+    "K2h-1",
+    "K2h-1m",
+    "K2h-1n",
+    "K2k-1"
+   ],
+   "vol": 0.45,
+   "fade": 1.0
   },
   {
    "id": "amb_drive",
@@ -253,7 +305,24 @@
     "T-2",
     "T-3"
    ],
-   "vol": 1.0,
+   "vol": 0.58,
+   "fade": 3.05
+  },
+  {
+   "id": "amb_family",
+   "file": "Assets/_Project/Audio/Ambience/amb16_family.wav",
+   "cuts": [
+    "C0-2",
+    "C1-1",
+    "C1b-1",
+    "C1c-1",
+    "C1c-2",
+    "C3-1",
+    "E1-1",
+    "E1-1d",
+    "T-1"
+   ],
+   "vol": 0.62,
    "fade": 2.0
   },
   {
@@ -333,6 +402,9 @@
    "cuts": [
     "C0-1",
     "C0-2",
+    "C3-1",
+    "E1-1",
+    "E1-1d",
     "E5-1",
     "E5-1b",
     "E5-2",
@@ -440,16 +512,6 @@
    "prev": null
   },
   {
-   "id": "s_trunk_K31b",
-   "file": "Assets/_Project/Audio/SFX/sfx15_trunk_close.wav",
-   "cut": "K3-1b",
-   "at": 2.3,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
    "id": "s_door_close_K31c",
    "file": "Assets/_Project/Audio/SFX/sfx15_car_door_close.wav",
    "cut": "K3-1c",
@@ -463,10 +525,10 @@
    "id": "s_engine_K31c",
    "file": "Assets/_Project/Audio/SFX/sfx15_engine_start.wav",
    "cut": "K3-1c",
-   "at": 6.2,
+   "at": 5.75,
    "vol": 0.5,
    "fin": 0.0,
-   "fout": 0.0,
+   "fout": 2.25,
    "prev": null
   },
   {
@@ -1217,6 +1279,571 @@
    "vol": 0.9,
    "fin": 0.0,
    "fout": 0.0,
+   "prev": null
+  },
+  {
+   "id": "t16_grill_C01",
+   "file": "Assets/_Project/Audio/SFX/sfx16_grill_sizzle_strong.wav",
+   "cut": "C0-1",
+   "at": 1.62,
+   "vol": 0.34,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_cart_K0a1_a",
+   "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
+   "cut": "K0a-1",
+   "at": 7.24,
+   "vol": 0.45,
+   "fin": 0.05,
+   "fout": 0.15,
+   "prev": null
+  },
+  {
+   "id": "t16_cart_K0a1_b",
+   "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
+   "cut": "K0a-1",
+   "at": 16.81,
+   "vol": 0.45,
+   "fin": 0.15,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_K2a1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_out.wav",
+   "cut": "K2a-1",
+   "at": 2.11,
+   "vol": 0.8,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "팀원: 발소리 길이 맞게 자르기 → 2.6초(1초 페이드)"
+  },
+  {
+   "id": "t16_steps_K2b1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_out.wav",
+   "cut": "K2b-1",
+   "at": 0.31,
+   "vol": 0.8,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_click_K32s",
+   "file": "Assets/_Project/Audio/SFX/sfx16_car_click.wav",
+   "cut": "K3-2s",
+   "at": 9.85,
+   "vol": 0.8,
+   "fin": 0.2,
+   "fout": 0,
+   "prev": null,
+   "note": "팀원 10.09초는 컷(10초)이 끝난 뒤라 안 울려서 9.85초로"
+  },
+  {
+   "id": "t16_chair_K42",
+   "file": "Assets/_Project/Audio/SFX/sfx16_chair_sit.wav",
+   "cut": "K4-2",
+   "at": 5.93,
+   "vol": 0.27,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_M51",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_fast_m51.wav",
+   "cut": "M5-1",
+   "at": 2.21,
+   "vol": 0.89,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_toy_M52",
+   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
+   "cut": "M5-2",
+   "at": 4.9,
+   "vol": 0.46,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "팀원: 괜찮은 소리 하나만 → 1.3초 한 번"
+  },
+  {
+   "id": "t16_meow_O4",
+   "file": "Assets/_Project/Audio/SFX/sfx16_cat_meow.wav",
+   "cut": "O-4",
+   "at": 1.23,
+   "vol": 0.1,
+   "fin": 0.5,
+   "fout": 0.3,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_S02",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_s02.wav",
+   "cut": "S0-2",
+   "at": 1.68,
+   "vol": 0.9,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "팀원: 걷는 소리 앞뒤 자르고 길이 맞추기 → 2.3초"
+  },
+  {
+   "id": "t16_gravel_T3",
+   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
+   "cut": "T-3",
+   "at": 0.57,
+   "vol": 0.68,
+   "fin": 0.9,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_trunk_K31b",
+   "file": "Assets/_Project/Audio/SFX/sfx16_trunk_slam.wav",
+   "cut": "K3-1b",
+   "at": 1.85,
+   "vol": 0.65,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "팀원 트렁크 소리(계산대 K2-1a · K2b-1)를 트렁크가 닫히는 K3-1b 2.25초에 맞춤 — 모든 분기가 지나는 컷"
+  },
+  {
+   "id": "t16_sip_M2-2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
+   "cut": "M2-2",
+   "at": 0.15,
+   "vol": 0.6,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_pack_M2-2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2",
+   "at": 5.75,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_sip_M2-2m",
+   "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
+   "cut": "M2-2m",
+   "at": 0.15,
+   "vol": 0.6,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_pack_M2-2m",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2m",
+   "at": 5.75,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_sip_M2-2s",
+   "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
+   "cut": "M2-2s",
+   "at": 0.15,
+   "vol": 0.6,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_pack_M2-2s",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2s",
+   "at": 5.75,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_K2f-1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_out.wav",
+   "cut": "K2f-1",
+   "at": 4.6,
+   "vol": 0.8,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_K2d-1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_out.wav",
+   "cut": "K2d-1",
+   "at": 2.1,
+   "vol": 0.8,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_steps_K2k-1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_steps_out.wav",
+   "cut": "K2k-1",
+   "at": 2.1,
+   "vol": 0.8,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1a_a",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1a",
+   "at": 0.8,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1a_b",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1a",
+   "at": 2.2,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1k_a",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1k",
+   "at": 0.8,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1k_b",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1k",
+   "at": 2.2,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1m_a",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1m",
+   "at": 0.8,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1m_b",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1m",
+   "at": 2.2,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1n_a",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1n",
+   "at": 0.8,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_beep_K2-1n_b",
+   "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
+   "cut": "K2-1n",
+   "at": 2.2,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_K0a-1_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "K0a-1",
+   "at": 3.6,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-1_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-1",
+   "at": 4.6,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-1_1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-1",
+   "at": 6.4,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-2_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-2",
+   "at": 0.1,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-2_1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-2",
+   "at": 2.4,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-3_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-3",
+   "at": 2.4,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-3b_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-3b",
+   "at": 6.9,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-3b_1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-3b",
+   "at": 8.1,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-3c_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-3c",
+   "at": 1.9,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_M1-3c_1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-3c",
+   "at": 2.4,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_K2f-1_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "K2f-1",
+   "at": 2.15,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_K2f-1m_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "K2f-1m",
+   "at": 2.15,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_meat_K2f-1n_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "K2f-1n",
+   "at": 2.15,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_pack_M23s",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-3s",
+   "at": 8.3,
+   "vol": 0.45,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_pack_E52",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "E5-2",
+   "at": 2.3,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_toy_K0k1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
+   "cut": "K0k-1",
+   "at": 0.8,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_toy_M52k",
+   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
+   "cut": "M5-2k",
+   "at": 7.4,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_toy_K0k2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
+   "cut": "K0k-2",
+   "at": 4.4,
+   "vol": 0.22,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_can_M62_b",
+   "file": "Assets/_Project/Audio/SFX/sfx16_can_set.wav",
+   "cut": "M6-2",
+   "at": 10.9,
+   "vol": 0.3,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_can_K0m1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_can_set.wav",
+   "cut": "K0m-1",
+   "at": 4.15,
+   "vol": 0.45,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_cloth_M53",
+   "file": "Assets/_Project/Audio/SFX/sfx16_cloth_rustle.wav",
+   "cut": "M5-3",
+   "at": 7.9,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_cloth_K0l1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_cloth_rustle.wav",
+   "cut": "K0l-1",
+   "at": 1.4,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_cloth_E43",
+   "file": "Assets/_Project/Audio/SFX/sfx16_cloth_rustle.wav",
+   "cut": "E4-3",
+   "at": 1.4,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null
+  },
+  {
+   "id": "t16_gravel_C6b1",
+   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
+   "cut": "C6b-1",
+   "at": 0.5,
+   "vol": 0.6,
+   "fin": 0,
+   "fout": 0.5,
+   "prev": null
+  },
+  {
+   "id": "t16_gravel_C6c1",
+   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
+   "cut": "C6c-1",
+   "at": 0.5,
+   "vol": 0.6,
+   "fin": 0,
+   "fout": 0.5,
+   "prev": null
+  },
+  {
+   "id": "t16_child_C1c2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_child_run.wav",
+   "cut": "C1c-2",
+   "at": 1.7,
+   "vol": 0.15,
+   "fin": 0,
+   "fout": 0,
    "prev": null
   }
  ]
