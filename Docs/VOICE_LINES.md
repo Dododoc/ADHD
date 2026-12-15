@@ -2,6 +2,14 @@
 
 ## 00. 12/15 생성 결과 (이 장이 아래 모든 장보다 앞섬)
 
+- **12/15 밤 다시 뽑기 (이 줄이 아래보다 앞섬)**: 사용자 메모("민수가 전체적으로 느끼해" · V03 · V07 · V08 · V09) → `Docs/VOICE_REVIEW_1215.md` 4장 글 그대로, 모두 stability 0.5, 웹 Eleven v4 2테이크씩.
+  - **민수 목소리 = Taek - Conversational, Engaging, Friendly `rCm09Tf1yMYbOyCRLDyB`** (예전 Lij `u5V9D9qTP25lmjepYOSC`). 같은 줄(V01)을 Taek · Evan Song `2h4eTlLviIpVQSb95hLA`으로 2테이크씩 뽑아 잼: 억양 출렁임(사분위 폭) Taek 4.6~4.7반음 · Evan 5.2~6.1반음 → 더 평평한 Taek. 둘 다 무료 요금제 가능. 시험 파일 `Art/Audio/work/voice_raw/_voicetest1215/` (듣기 페이지 맨 위).
+  - 다시 뽑은 줄: 민수 V01 · V05 · V08 · V09 · V10 · V11 · V12 · V34 · V14 · V30 · V31, 시식 V03 · V04, 계산원 V07(stability 1.0 → 0.5), 친구(여) V17("야 그거 버리고 새로 굽자! 키친타월 좀 갖다줘."). 예전 테이크는 `Art/Audio/work/voice_raw/_old1215/`.
+  - 필터: 새 `outdoor_mid`(V12 · V34) · `counter`(V07, gain 0.55), V08 · V31 near → mid, V17은 파일 1.7초(컷 2.0초)부터 far → mid 0.3초 교차(json `filter_split`), V20 gain 0.9 → 0.72(-2 dB). V10은 앞 숨 0.45초 자름(json `trim_start`). V34 K3-3 10.1 → 9.8초. V09 · V11 · V14는 후처리 뒤 3~4 dB 작아 gain 올림.
+  - V19: 새 V17 후처리 파일에서 '키친타월' 2.5~3.13초 무음, 2.3초부터.
+  - 줄마다 고른 테이크와 까닭은 json `take` · `take_note`, 듣기 `Art/Audio/work/voice_raw/listen.html`.
+  - 플레이 확인(FlowFinal 점검 모드, soundLog): V07 K1-1 1.00 · V08 K2-1 1.65 · V09 K2h-1 4.59 · V34 K3-3 9.80 · V17 T-3 0.32(4.44에 끝, 한숨 4.90 전) 모두 제때 남, 말하는 동안 바탕 -6 dB 덕킹 → 0.6초에 돌아옴. 기록 `Art/Review/check_1215/voice_play_log_1215b.txt`
+
 - **목소리 다시 정함(사용자)**: 주인공 = **Jinho** `nrHAD53jYEGsNyVoQiv6` · 민수 = **Lij** `u5V9D9qTP25lmjepYOSC` (서로 바뀜) · 친구(여) Yeonmi `QibK7gjlNpN82Hv6VOSk` · 정육 Sammy `hp3u3xWyyDK3Zr5h8Ltt`. 유료 전용 목소리는 무료로 바꿈: 친구(남) Jaewon → **JW - Natural Korean Male** `lQodrB6PLYwso8Z9bccJ`, 시식 Bella → **Jini - Warm & Intelligent Korean Female** `0oqpliV6dVSr9XomngOW`, 계산원 Suri → **Yona - Natural, Warm & Clear** `Ke7lBQC9SLN4LTm3dcNO`. 아래 장의 목소리 이름은 모두 이것으로 바뀜.
 - 사용자가 ElevenLabs **웹사이트(Eleven v4, 무료 = 비상업 + 출처 표기)**에서 줄마다 2테이크(V23만 1) → `Art/Audio/work/voice_raw/<id>_t1·t2.mp3` 63개.
 - 고르기: whisper-small로 받아 적어 글과 대조(틀린 · 빠진 말 = 뺌), 다음 대사 · 컷 끝까지 남은 초, 태그를 읽었는지(없음), 클리핑(없음, 최대 -0.7 dBFS), 앞 무음, AudioSet 분류(웃음 · 한숨 · 신음). 고른 테이크 = json `take`, 까닭 = `take_note`, 약한 줄 = `weak`.

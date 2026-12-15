@@ -29,6 +29,7 @@ namespace FlowFinalOriginal
         {
             "m_catdoll_q" => "m_catdoll",
             "m_longtime_n" => "m_longtime",
+            "m_katalk_memo" => "m_katalk", "m_notice_memo" => "m_notice",   // 12/15 밤 폰 메모 쪽 새 키 (Dododoc)
             _ => key
         });
         // x,y in screen heights, scale, time when this group meets the viewer.

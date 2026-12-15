@@ -55,6 +55,15 @@ def main():
 {''.join(rows)}{fin}{derive}
 <div class="why">{'★ t' + str(pick) + ' — ' + e(l.get('take_note', '')) if pick else e(l.get('take_note', ''))}</div>
 <code>python Tools/make_voice_lines.py post --only {e(l['id'])} --take N</code></section>""")
+    # 12/15 밤: 민수 새 목소리 시험(같은 줄 V01을 Taek · Evan Song으로) — voice_raw/_voicetest1215/
+    tdir = os.path.join(RAW, "_voicetest1215")
+    if os.path.isdir(tdir):
+        tj = os.path.join(tdir, "measure.json")
+        tm = json.load(open(tj, encoding="utf-8")) if os.path.exists(tj) else {}
+        rows = "".join(f"<div class='take'><span class='tn'>{e(n[:-4])}</span><audio controls preload='none' src='_voicetest1215/{e(n)}'></audio>"
+                       f"<span class='inf'>{e(tm.get(n, ''))}</span></div>" for n in sorted(os.listdir(tdir)) if n.endswith(".mp3"))
+        cards.insert(0, f"<section id='voicetest'><h2>민수 목소리 시험 <small>같은 줄(V01)을 두 목소리로 2테이크씩 · Eleven v4 · stability 0.5</small></h2>{rows}"
+                        f"<div class='why'>{e(tm.get('_pick', ''))}</div></section>")
     page = f"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>대사 테이크 듣기</title>
 <style>body{{font:15px/1.5 system-ui,sans-serif;background:#16181c;color:#ddd;max-width:980px;margin:24px auto;padding:0 16px}}
 h1{{font-size:20px}} h2{{font-size:16px;margin:0 0 4px}} small{{color:#8a8f98;font-weight:400}}

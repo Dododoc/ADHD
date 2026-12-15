@@ -4,15 +4,16 @@
  "speakers": {
   "minsu": {
    "name": "민수",
-   "voice_id": "u5V9D9qTP25lmjepYOSC",
+   "voice_id": "rCm09Tf1yMYbOyCRLDyB",
    "search": "Korean male 20s casual conversational",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Lij - Conversational, Calm & Clear (12/15 사용자 다시 정함: 민수)",
-   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
+   "library_voice": "Taek - Conversational, Engaging, Friendly (12/15 밤 Lij에서 바꿈: '느끼하다' 메모. Evan Song과 같은 줄로 시험해 억양 출렁임이 더 작은 Taek)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)",
+   "voice_before_1215b": "Lij u5V9D9qTP25lmjepYOSC"
   },
   "friendB": {
    "name": "친구 (여) — 초록 옷, 앉아 있는 친구",
@@ -67,7 +68,7 @@
    "voice_id": "Ke7lBQC9SLN4LTm3dcNO",
    "search": "Korean female 30s polite service",
    "model": "eleven_v3",
-   "stability": 1.0,
+   "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
@@ -93,7 +94,9 @@
   "mid": "highpass=f=120,lowpass=f=7000,aecho=0.8:0.6:40|75:0.18|0.10,loudnorm=I=-21:TP=-2:LRA=7",
   "far": "highpass=f=200,lowpass=f=4500,aecho=0.8:0.7:70|140:0.28|0.16,loudnorm=I=-25:TP=-3:LRA=7",
   "phone": "highpass=f=320,lowpass=f=3300,acompressor=threshold=-20dB:ratio=4:attack=5:release=80,aresample=8000,aresample=44100,volume=1.5,loudnorm=I=-20:TP=-2:LRA=5",
-  "memory": "highpass=f=250,lowpass=f=2600,aecho=0.8:0.8:180|320:0.35|0.22,loudnorm=I=-24:TP=-3:LRA=7"
+  "memory": "highpass=f=250,lowpass=f=2600,aecho=0.8:0.8:180|320:0.35|0.22,loudnorm=I=-24:TP=-3:LRA=7",
+  "outdoor_mid": "highpass=f=120,lowpass=f=7000,aecho=0.8:0.3:25:0.06,loudnorm=I=-22:TP=-2:LRA=7",
+  "counter": "highpass=f=150,lowpass=f=6000,aecho=0.8:0.7:30|55:0.22|0.12,loudnorm=I=-23:TP=-2:LRA=7"
  },
  "lines": [
   {
@@ -101,8 +104,8 @@
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "정한 거 다 담고, 세 시 반까지 계산대로 와!",
-   "text_tts": "[casually] 정한 거 다 담고, 세 시 반까지 계산대로 와!",
+   "text": "정한 거 다 담고 세 시 반까지 계산대로 와.",
+   "text_tts": "[casually] 정한 거 다 담고 세 시 반까지 계산대로 와.",
    "tone": "밝게, 운전하며 툭 던지듯",
    "alts": [
     "[casually] 메모한 거 다 담고, 세 시 반에 계산대에서 보자."
@@ -122,8 +125,9 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "둘 다 글대로. 2.5초로 짧아 '툭 던지듯'에 가깝고 O-3 안에 여유 있게 끝남"
+   "take": 1,
+   "take_note": "12/15 밤 Taek. t1 2.3초 쉼 없이 한 번에(t2는 '담고' 뒤 0.3초 멈춤 · 2.9초)",
+   "web_take_1215b": true
   },
   {
    "id": "V02_butcher_call",
@@ -157,7 +161,7 @@
    "status": "script",
    "priority": "must",
    "text": "라면 시식 한번 해 보세요~",
-   "text_tts": "[warmly, calling out] 라면, 시식 한번 해 보세요~",
+   "text_tts": "[friendly] 라면 시식 한번 해 보세요~",
    "tone": "친절, 약간 높은 톤",
    "alts": [
     "[warmly] 따끈할 때 하나 드셔 보세요~"
@@ -183,8 +187,9 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "둘 다 글대로. 2.1초라 세 컷(M2-1 · m · s) 모두 컷 안에서 끝남"
+   "take": 1,
+   "take_note": "12/15 밤 다시 뽑음. t1 1.6초 '라면' 뒤 멈춤 없이 한 번에(t2는 1.9초)",
+   "web_take_1215b": true
   },
   {
    "id": "V04_sampler_sale",
@@ -192,7 +197,7 @@
    "status": "script",
    "priority": "must",
    "text": "맛있죠? 오늘 원 플러스 원이에요.",
-   "text_tts": "[warmly] 맛있죠? 이거 오늘 원 플러스 원이에요.",
+   "text_tts": "[warmly] 맛있죠? 오늘 원 플러스 원이에요.",
    "tone": "웃으며 권함",
    "alts": [
     "[warmly] 오늘 하나 더 드려요~"
@@ -209,8 +214,8 @@
    ],
    "record_by_teammate": false,
    "take": 1,
-   "take_note": "둘 다 글대로('이거' 포함). 더 짧은 쪽(3.1초) — 그래도 M2-1c 끝을 1.3초 넘김",
-   "weak": "3.1초로 M2-1c(4.5초) 끝을 1.3초 넘김 — '이거'를 빼고 다시 뽑으면 짧아짐"
+   "take_note": "12/15 밤 다시 뽑음('이거' 뺌). t1 2.7초(t2 3.1초). '맛있죠?' 뒤 0.3초 쉼은 물음표 자리",
+   "web_take_1215b": true
   },
   {
    "id": "V05_call_where",
@@ -218,7 +223,7 @@
    "status": "script",
    "priority": "must",
    "text": "어디야? 왜 이렇게 안 와?",
-   "text_tts": "[impatient] 어디야? … 왜 이렇게 안 와?",
+   "text_tts": "[annoyed] 어디야? 왜 이렇게 안 와?",
    "tone": "짜증 반 걱정 반, 빠르게",
    "alts": [
     "[impatient, slightly annoyed] 야, 어디야? 왜 이렇게 안 와.",
@@ -347,8 +352,9 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "둘 다 글대로. 글의 '…' 자리 0.2초 멈춤과 더 센 재촉. 짧은 K0 컷 몇 개에서 1.1~1.3초 넘기지만 통화가 이어지는 장면"
+   "take": 2,
+   "take_note": "12/15 밤 Taek. t2 1.8초, '어디야?' 뒤 0.15초만 쉼(t1은 0.3초 · 2.3초)",
+   "web_take_1215b": true
   },
   {
    "id": "V06_hero_callreply",
@@ -504,13 +510,13 @@
    "status": "script",
    "priority": "must",
    "text": "다음 분 계산 도와드릴게요~",
-   "text_tts": "다음 분, 계산 도와드릴게요~",
+   "text_tts": "[casually, relaxed] 다음 분 계산 도와드릴게요~",
    "tone": "사무적이지만 친절, 반복된 말투",
    "alts": [
     "봉투 필요하세요?"
    ],
-   "filter": "far",
-   "gain": 0.65,
+   "filter": "counter",
+   "gain": 0.55,
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cuts": [
     {
@@ -537,20 +543,23 @@
    "record_by_teammate": false,
    "take": 2,
    "gain_before_1215": 0.4,
-   "take_note": "둘 다 글대로. '다음 분,' 뒤 쉼이 있어 멀리서도 또렷. K1-1 안에 끝남"
+   "take_note": "12/15 밤 다시 뽑음(stability 1.0 → 0.5). t2 1.9초 '다음 분' 뒤 쉼 없이 한 숨에(t1은 2.2초). counter 필터, gain 0.55",
+   "filter_before_1215b": "far",
+   "gain_before_1215b": 0.65,
+   "web_take_1215b": true
   },
   {
    "id": "V08_minsu_wheremeat",
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "어? 고기 어딨어?",
-   "text_tts": "[surprised] 어? … 고기 어딨어?",
+   "text": "고기는?",
+   "text_tts": "[casually, smiling] 고기는?",
    "tone": "황당, 카트를 들여다보며",
    "alts": [
     "[surprised] 야, 고기는?"
    ],
-   "filter": "near",
+   "filter": "mid",
    "gain": 0.9,
    "file": "Art/Audio/voice/V08_minsu_wheremeat.mp3",
    "cuts": [
@@ -583,22 +592,24 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "t2는 '거기 어디 있어'로 들림 → t1 (1.6초, K2-1 안)"
+   "take": 2,
+   "take_note": "12/15 밤 Taek. t2 0.5초 짧게 툭(t1은 앞 웃음 숨 + 0.2초 멈춤으로 1.3초). 5 m 거리라 near → mid",
+   "filter_before_1215b": "near",
+   "web_take_1215b": true
   },
   {
    "id": "V09_minsu_illget",
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "기다려 봐, 내가 가져올게",
-   "text_tts": "[hurriedly] 기다려 봐, 내가 가져올게.",
+   "text": "내가 갈게.",
+   "text_tts": "[calmly] 내가 갈게.",
    "tone": "한숨 섞인 체념 + 급함, 말하며 돌아섬",
    "alts": [
     "[sighs] 됐어, 내가 갖고 올게."
    ],
    "filter": "near",
-   "gain": 0.9,
+   "gain": 1.0,
    "file": "Art/Audio/voice/V09_minsu_illget.mp3",
    "cuts": [
     {
@@ -631,7 +642,9 @@
    ],
    "record_by_teammate": false,
    "take": 1,
-   "take_note": "둘 다 글대로. t1이 급한 말투(hurriedly)에 맞음"
+   "take_note": "12/15 밤 Taek. t1 0.6초 차분하게, 손짓(4.1~5.0초) 안에 끝남 (t2 0.8초도 비슷) · 후처리 뒤 음량이 다른 가까운 줄보다 3~4 dB 작아(첫소리 피크 제한) gain 0.9 → 1.0",
+   "web_take_1215b": true,
+   "gain_before_1215b": 0.9
   },
   {
    "id": "V10_minsu_ramen",
@@ -639,7 +652,7 @@
    "status": "script",
    "priority": "must",
    "text": "라면은 또 언제 담았어?",
-   "text_tts": "[amused, disbelieving] 라면은 또 언제 담았어?",
+   "text_tts": "[laughs softly] 라면은 또 언제 담았어?",
    "tone": "어이없어 웃음",
    "alts": [
     "[laughs] 아니, 라면은 언제 담았냐?"
@@ -659,8 +672,10 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "둘 다 글대로. 1.5초라 K2b-1(2.5초) 안에 끝남"
+   "take": 1,
+   "take_note": "12/15 밤 Taek. t1: 옅은 웃음 뒤 말 1.3초. 앞 0.45초(숨)를 잘라 말이 컷 안(약 2.5초)에 끝나게. t2는 쉼 두 번 · 2.9초",
+   "trim_start": 0.45,
+   "web_take_1215b": true
   },
   {
    "id": "V11_minsu_beer",
@@ -668,13 +683,13 @@
    "status": "script",
    "priority": "must",
    "text": "맥주? 우리 이거 안 마시잖아",
-   "text_tts": "[amused, disbelieving] 맥주? 우리 이거 안 마시잖아.",
+   "text_tts": "[puzzled] 맥주? 우리 이거 안 마시잖아.",
    "tone": "어이없음",
    "alts": [
     "[laughs] 맥주는 왜? 우리 안 마시잖아."
    ],
    "filter": "near",
-   "gain": 0.9,
+   "gain": 1.0,
    "file": "Art/Audio/voice/V11_minsu_beer.mp3",
    "cuts": [
     {
@@ -689,20 +704,22 @@
    ],
    "record_by_teammate": false,
    "take": 2,
-   "take_note": "둘 다 글대로. 짧은 쪽(2.1초) — t1은 '맥주?' 뒤 0.4초 멈춰 컷을 더 넘김"
+   "take_note": "12/15 밤 Taek. t2가 더 짧음(2.1초, '맥주?' 뒤 0.5초 쉼). t1은 2.4초 · 후처리 뒤 음량이 다른 가까운 줄보다 3~4 dB 작아(첫소리 피크 제한) gain 0.9 → 1.0",
+   "web_take_1215b": true,
+   "gain_before_1215b": 0.9
   },
   {
    "id": "V12_minsu_getin",
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "얼른 타, 늦었어",
-   "text_tts": "[hurriedly] 얼른 타, 늦었어.",
+   "text": "얼른 타 늦었어.",
+   "text_tts": "[casually, a bit rushed] 얼른 타 늦었어.",
    "tone": "재촉, 차 문 쪽에서",
    "alts": [
     "[hurriedly] 빨리 타, 늦었다."
    ],
-   "filter": "near",
+   "filter": "outdoor_mid",
    "gain": 0.9,
    "file": "Art/Audio/voice/V12_minsu_getin.mp3",
    "cuts": [
@@ -717,33 +734,37 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "둘 다 글대로. t2가 '얼른 타! 늦었어!' 급한 말투"
+   "take": 1,
+   "take_note": "12/15 밤 Taek. t1 1.2초 외치지 않음(t2는 '얼른 타! 늦었어!' 외침). 야외 5 m라 outdoor_mid",
+   "filter_before_1215b": "near",
+   "web_take_1215b": true
   },
   {
    "id": "V34_minsu_yougrill",
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "고기는 네가 구워라",
-   "text_tts": "[laughing] 고기는, 네가 구워라~",
+   "text": "고기는 네가 구워.",
+   "text_tts": "[grinning] 고기는 네가 구워.",
    "tone": "차에서 내린 뒤 걸어가다 팻말 앞에서 돌아보며 웃고 엄지 척",
    "alts": [
     "[laughs] 늦었으니까 고기는 네가 굽는 거다~"
    ],
-   "filter": "near",
+   "filter": "outdoor_mid",
    "gain": 0.85,
    "file": "Art/Audio/voice/V34_minsu_yougrill.mp3",
    "record_by_teammate": false,
    "cuts": [
     {
      "cut": "K3-3",
-     "t": 10.1,
-     "note": "프레임(0.2초 간격): 13.1초 돌아봄, 13.5초 엄지 척 시작, 13.7~14.3초 입 벌림, 14.5~15.0초 웃음, 15.3초 돌아섬 → 13.6초 시작, 1.2초 안팎. 다음 컷 K4-1의 '왜 이렇게 늦었어~!'(2.16초) · '미안미안~'(3.26초)과 안 겹침"
+     "t": 9.8,
+     "note": "12/15 밤 10.1 → 9.8: 새 테이크(Taek t2)의 말이 10.4~11.4초 = 엄지 척 · 입 벌림(10.6) 안, 돌아섬(11.6) 전"
     }
    ],
    "take": 2,
-   "take_note": "t2가 '네가 구워라!' 글대로 + 1.6초 쉼 · 끝 늘임(웃으며). K3-3 남은 3.4초 안에 끝남"
+   "take_note": "12/15 밤 Taek. t2: 짧은 '흐' 0.1초 뒤 말 1.0초. t1은 낱말마다 0.2초씩 끊김(2.4초). 9.8초 시작 → 말이 10.4~11.4초(입 벌림 10.6 · 돌아섬 11.6 전)",
+   "filter_before_1215b": "near",
+   "web_take_1215b": true
   },
   {
    "id": "V13_M_late",
@@ -780,14 +801,14 @@
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "미안미안~",
-   "text_tts": "[laughs, apologetic] 미안미안~",
+   "text": "미안 미안.",
+   "text_tts": "[chuckles] 미안 미안.",
    "tone": "앞서 걸으며 웃으며 사과, 친구 외침에 대답",
    "alts": [
     "[laughs] 아 미안, 미안!"
    ],
    "filter": "mid",
-   "gain": 0.75,
+   "gain": 0.85,
    "file": "Art/Audio/voice/V14_minsu_sorry.mp3",
    "cuts": [
     {
@@ -803,9 +824,10 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "t1은 웃음은 좋지만 '미안미안'이 뭉개짐 → 또렷한 t2. 시작을 3.9초로 늦춰 '왜 이렇게 늦었어~' 뒤에 대답",
-   "weak": "웃음 섞인 '미안미안'은 t1만 있고 발음이 뭉개짐 — 웃음이 필요하면 다시 뽑거나 팀원 녹음"
+   "take": 1,
+   "take_note": "12/15 밤 Taek. t1: 짧은 웃음(0.2초) 뒤 '미안 미안' → 3.9초 시작이면 말이 4.4초(컷 끝 4.79초 전)부터. t2는 웃음 뒤 0.25초 더 늦음 · 후처리 뒤 음량이 다른 가까운 줄보다 3~4 dB 작아(첫소리 피크 제한) gain 0.75 → 0.85",
+   "web_take_1215b": true,
+   "gain_before_1215b": 0.75
   },
   {
    "id": "V15_B_yougrill",
@@ -872,8 +894,8 @@
    "speaker": "friendB",
    "status": "script",
    "priority": "must",
-   "text": "버리고 다른 줄 굽자. 키친타월 좀 갖다줘",
-   "text_tts": "[shouting] 야, 버리고 다른 줄 굽자! … 키친타월 좀 갖다줘!",
+   "text": "야 그거 버리고 새로 굽자! 키친타월 좀 갖다줘.",
+   "text_tts": "[shouting] 야 그거 버리고 새로 굽자! [calmer] 키친타월 좀 갖다줘.",
    "tone": "멀리서 걸어오며 크게 (얼굴 안 보임)",
    "alts": [
     "[shouting] 할 수 없지, 다른 거 굽자! 키친타월 좀 줘!"
@@ -897,7 +919,13 @@
    "record_by_teammate": false,
    "take": 2,
    "gain_before_1215": 0.85,
-   "take_note": "둘 다 글대로. t2는 '키친타월' 앞에 쉼이 있어 V19(단어 빠진 기억)를 깨끗하게 만들 수 있음. 4.1초라 0.3초 시작으로 당김(한숨 4.9초와 안 겹침)"
+   "take_note": "12/15 밤 다시 뽑음. t2 3.8초(외침 0~2.1 · 쉼 0.55 · '키친타월 좀 갖다줘' 2.6~3.8) → 0.3초 시작이면 4.1초에 끝나 한숨(4.9초) 전. t1은 4.2초. 받아 적기(small)는 '굳자'로 들음 — 귀로 확인. 컷 2.0초(파일 1.7초)부터 far → mid 0.3초 교차",
+   "filter_split": {
+    "at": 1.7,
+    "to": "mid",
+    "xf": 0.3
+   },
+   "web_take_1215b": true
   },
   {
    "id": "V17s_B_sigh",
@@ -979,11 +1007,11 @@
     "from": "V17_B_newbatch",
     "keep_from": 2.3,
     "mute": [
-     2.42,
-     3.12
+     2.5,
+     3.13
     ],
     "how": "V17 뽑은 뒤 '키친타월' 구간 초를 적으면 그 부분만 무음 + 기억 필터",
-    "note": "12/15 V17 t2 후처리 파일 기준: '굽자!' 끝 2.04 · 무음 · '키친타월' 2.44~3.12 · '좀' 3.14~ (RMS 골짜기로 잼). 2.3초부터 써서 약 0.8초 빈자리 → '좀 갖다줘'"
+    "note": "12/15 밤 새 V17(t2) 후처리 파일 기준: '굽자!' 끝 2.15 · 무음 · '키친타월' 2.57~3.12 · '좀' 3.13~ (RMS 골짜기 + whisper 낱말 초). 2.3초부터 써서 약 0.8초 빈자리 → '좀 갖다줘'"
    },
    "cuts": [
     {
@@ -1008,7 +1036,7 @@
    ],
    "record_by_teammate": false,
    "gain_before_1215": 0.7,
-   "take_note": "V17 t2에서 '키친타월'(2.44~3.12초)만 지우고 2.3초부터 씀 → 약 0.8초 빈자리 + '좀 갖다줘', 기억 필터"
+   "take_note": "12/15 밤 새 V17 t2에서 '키친타월'(2.57~3.12초)만 지우고 2.3초부터 씀 → 약 0.8초 빈자리 + '좀 갖다줘', 기억 필터"
   },
   {
    "id": "V20_B_lookaround",
@@ -1022,7 +1050,7 @@
     "[puzzled] 뭘 그렇게 두리번거려?"
    ],
    "filter": "near",
-   "gain": 0.9,
+   "gain": 0.72,
    "file": "Art/Audio/voice/V20_B_lookaround.mp3",
    "cuts": [
     {
@@ -1047,7 +1075,8 @@
    "record_by_teammate": false,
    "take": 2,
    "take_note": "둘 다 같은 받아 적기('두리번'을 모델이 잘못 나눔). 짧은 t2(1.6초)가 E2-2 남은 2초 안에 끝남",
-   "weak": "자동 받아 적기가 두 테이크 모두 '둘이 번거려' — 사람 귀로 먼저 확인"
+   "weak": "자동 받아 적기가 두 테이크 모두 '둘이 번거려' — 사람 귀로 먼저 확인",
+   "gain_before_1215b": 0.9
   },
   {
    "id": "V21_hero_newramen",
@@ -1361,8 +1390,8 @@
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "야, 고기 굽다 말고 뭐 해",
-   "text_tts": "[annoyed] 야, 고기 굽다 말고 뭐 해?",
+   "text": "야 고기 굽다 말고 뭐 해",
+   "text_tts": "[annoyed] 야 고기 굽다 말고 뭐 해.",
    "tone": "짜증 살짝, 웃음 없이",
    "alts": [
     "[annoyed] 야, 고기는 어쩌고?"
@@ -1393,21 +1422,22 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "t2는 '굽다'가 '굳다'로 들림 → t1. E5-2b에서는 0.16초로 당김"
+   "take": 2,
+   "take_note": "12/15 밤 Taek. t2 1.8초, '야' 뒤 0.1초만 쉼. 받아 적기 '굽다' 바르게. t1은 2.2초",
+   "web_take_1215b": true
   },
   {
    "id": "V31_minsu_stop",
    "speaker": "minsu",
    "status": "script",
    "priority": "must",
-   "text": "그만해, 고기부터 굽자니까",
-   "text_tts": "[firmly] 그만해, 고기부터 굽자니까.",
+   "text": "고기부터 굽자니까",
+   "text_tts": "[flatly, firm] 고기부터 굽자니까.",
    "tone": "단호, 한 박자 끊어서",
    "alts": [
     "[firmly] 그만하라니까, 고기부터 굽자."
    ],
-   "filter": "near",
+   "filter": "mid",
    "gain": 0.9,
    "file": "Art/Audio/voice/V31_minsu_stop.mp3",
    "cuts": [
@@ -1433,8 +1463,10 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "둘 다 글대로. t1이 단호하지만 외치지 않음, E5-2c 안에 끝남. E5-2b는 V30과 안 겹치게 2.65초"
+   "take": 2,
+   "take_note": "12/15 밤 Taek. t2 1.0초 단호하지만 낮게(억양 폭도 t1보다 작음). 화면 밖 그릴 건너편이라 near → mid. E5-2b 자리는 그대로(사용자 결정 대기)",
+   "filter_before_1215b": "near",
+   "web_take_1215b": true
   },
   {
    "id": "V32_M_plate",

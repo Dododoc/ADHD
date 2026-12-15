@@ -443,7 +443,8 @@
       "K0d-1",
       "K1-1m"
      ]
-    }
+    },
+    "approach_first": true
    },
    {
     "text": "아까 사려던 게 뭐였더라 (폰 메모)",
@@ -454,9 +455,9 @@
     "tails": [
      "m_howmuch",
      "m_list",
-     "m_katalk",
+     "m_katalk_memo",
      "m_homework",
-     "m_notice"
+     "m_notice_memo"
     ],
     "routes": {
      "m_howmuch": [
@@ -479,7 +480,8 @@
     "skip": [
      "M1-1m",
      "M1-1mr"
-    ]
+    ],
+    "approach_first": true
    },
    {
     "text": "저기 라면 1+1 행사하네?",
@@ -523,7 +525,8 @@
       "K0e-1",
       "K1-1m"
      ]
-    }
+    },
+    "approach_first": true
    },
    {
     "text": "저기는 라면 시식행사 중인가?",
@@ -536,7 +539,8 @@
      "m_taste",
      "m_yum",
      "m_put"
-    ]
+    ],
+    "approach_first": true
    },
    {
     "text": "(진동) 뭐지 연락왔나",
@@ -550,7 +554,8 @@
      "m_team",
      "m_notice",
      "m_longtime_n"
-    ]
+    ],
+    "approach_first": true
    },
    {
     "text": "아까 그 고양이 사진 다시 볼까?",
@@ -578,7 +583,8 @@
      "m_catdoll",
      "m_s2"
     ],
-    "routes": {}
+    "routes": {},
+    "approach_first": true
    },
    {
     "text": "지난번 캠핑 진짜 재밌었는데",
@@ -618,7 +624,8 @@
       "K0b-1",
       "K1-1k"
      ]
-    }
+    },
+    "approach_first": true
    },
    {
     "text": "어? 고양이 캔맥주다!",
@@ -641,7 +648,8 @@
       "K1-1"
      ]
     },
-    "pick": "m_cute"
+    "pick": "m_cute",
+    "approach_first": true
    }
   ],
   "keep_numbers": [
@@ -836,7 +844,7 @@
     ]
    },
    "m_longtime_n": {
-    "text": "어? 몇 년 전 오늘 사진 알림이네",
+    "text": "저번 캠핑 사진이나 볼까",
     "result": "M4",
     "clips": [
      "M4-1",
@@ -901,7 +909,7 @@
     ]
    },
    "m_bag": {
-    "text": "맥주 사면 고양이 보냉백 주는 거야?",
+    "text": "1+1이면 두 캔 사야지",
     "result": "M6",
     "clips": [
      "M6-1",
@@ -912,7 +920,7 @@
     ]
    },
    "m_dmart": {
-    "text": "앞으로 d마트 올 일 없는데.. 아 오늘 아니면 못 사는데 어쩌지",
+    "text": "한정판 같은데..",
     "result": "M6",
     "clips": [
      "M6-1",
@@ -959,6 +967,26 @@
     "result": "M3",
     "clips": [
      "M3-1c",
+     "M3-2",
+     "K0f-1",
+     "K1-1f"
+    ]
+   },
+   "m_katalk_memo": {
+    "text": "카톡 뭐 온 거 없나?",
+    "result": "M3",
+    "clips": [
+     "M3-1c",
+     "M3-2",
+     "K0f-1",
+     "K1-1f"
+    ]
+   },
+   "m_notice_memo": {
+    "text": "맞다, 학교 공지 올라온 거 없나?",
+    "result": "M3",
+    "clips": [
+     "M3-1n",
      "M3-2",
      "K0f-1",
      "K1-1f"

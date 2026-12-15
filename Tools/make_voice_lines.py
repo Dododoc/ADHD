@@ -159,9 +159,22 @@ def main():
             sys.exit("테이크 없음: " + os.path.relpath(src, R))
         dst = os.path.join(R, *l["file"].split("/"))
         # 앞뒤 무음 자르기 → 거리 · 전화 필터 → 음량 맞춤. 끝에 0.15초 페이드아웃 (클릭 방지)
-        trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-        af = f"{trim},{F[l['filter']]},afade=t=in:d=0.01,areverse,afade=t=in:d=0.15,areverse,apad=pad_dur=0.15"
-        ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
+        # 12/15: trim_start = 테이크 앞 N초 버림 (앞 웃음 숨 등), filter_split = {"at": 초, "to": 필터, "xf": 교차초}
+        #        → at초까지 filter, 그 뒤 to 필터로 xf초 교차 (V17: 멀리서 외치다 가까워짐 far → mid)
+        pre = f"atrim=start={l['trim_start']},asetpts=PTS-STARTPTS," if l.get("trim_start") else ""
+        trim = pre + "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+        tail = "afade=t=in:d=0.01,areverse,afade=t=in:d=0.15,areverse,apad=pad_dur=0.15"
+        sp_ = l.get("filter_split")
+        if sp_:
+            t0 = float(sp_["at"]); t1 = t0 + float(sp_.get("xf", 0.3))
+            fa = f"volume='if(lt(t,{t0}),1,if(lt(t,{t1}),({t1}-t)/{t1 - t0},0))':eval=frame"
+            fb = f"volume='if(lt(t,{t0}),0,if(lt(t,{t1}),(t-{t0})/{t1 - t0},1))':eval=frame"
+            fc = (f"[0:a]{trim},asplit=2[a][b];[a]{F[l['filter']]},aresample=44100,{fa}[x];"
+                  f"[b]{F[sp_['to']]},aresample=44100,{fb}[y];[x][y]amix=inputs=2:normalize=0,{tail}[o]")
+            ff(["-i", src, "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
+        else:
+            af = f"{trim},{F[l['filter']]},{tail}"
+            ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
         if l.get("take") != a.take:     # 12/15: 고른 테이크를 json에 남김 (듣기 페이지 Tools/build_voice_listen.py가 ★로 표시)
             l["take"] = a.take
             open(SPEC, "w", encoding="utf-8").write(json.dumps(spec, ensure_ascii=False, indent=1))
