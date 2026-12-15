@@ -68,6 +68,8 @@ internal sealed class ThoughtFringe
     private readonly float[] starts, durations;
     private readonly Material dotMaterial;
     private readonly Vector2[] drift;
+    private readonly Stroke[] strokes;
+    private float sampledAt = -1;
     private int focus = -1;
     private float held;
 
@@ -76,6 +78,7 @@ internal sealed class ThoughtFringe
     {
         linkIds = ids;
         drift = new Vector2[words.Count];
+        strokes = new Stroke[words.Count];
         ParentSize = original.size * (HubScale + .05f);
         this.dotMaterial = dotMaterial;
         labels = new CampDotType.Label[words.Count];
@@ -186,6 +189,47 @@ internal sealed class ThoughtFringe
     {
         focus = -1;
         held = 0;
+        sampledAt = -1;
+        Array.Clear(strokes,0,strokes.Length);
+    }
+
+    // Render-only fingertip and wake. Keeping one per caption lets the first
+    // phrase settle even if the eye jumps straight to a different phrase.
+    private struct Stroke
+    {
+        public Vector2 tip, wake;
+        public float strength;
+
+        public void Sample(Vector2 point, bool near, float dt, bool eyes)
+        {
+            if (near)
+            {
+                if (strength < .003f || (point-tip).sqrMagnitude > 260*260)
+                {
+                    tip = wake = point;
+                    strength = 0;
+                }
+                Vector2 last = tip;
+                tip = Vector2.Lerp(tip,point,1-Mathf.Exp(-dt*(eyes ? 19f : 44f)));
+                wake = Vector2.Lerp(wake,last,1-Mathf.Exp(-dt*9f));
+            }
+            strength = Mathf.Lerp(strength,near ? 1 : 0,1-Mathf.Exp(-dt*(near ? 20 : 8)));
+        }
+    }
+
+    private void SampleStrokes(Vector2 pointer, float now, bool eyes)
+    {
+        float dt = sampledAt<0 ? 0 : Mathf.Clamp(now-sampledAt,0,.1f);
+        sampledAt = now;
+        bool valid = pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1;
+        for (int i=0;i<Count;i++)
+        {
+            Rect box = VisibleBounds(i);
+            Vector2 point = (pointer-box.center)*CanvasSize;
+            Vector2 reach = box.size*CanvasSize*.5f + Vector2.one*154;
+            bool near = valid && Mathf.Abs(point.x)<reach.x && Mathf.Abs(point.y)<reach.y;
+            strokes[i].Sample(point,near,dt,eyes);
+        }
     }
 
     internal int FocusedRow => focus;
@@ -324,6 +368,7 @@ internal sealed class ThoughtFringe
                 return true;
             }
             if(usingEyes!=FlowRehearsal.UsingEyes) ResetTail();
+            Active.SampleStrokes(pointer,now,usingEyes);
             int hit=GazeRow(pointer,now);
             if(hit<0)hit=-1;
             bool done;
@@ -379,9 +424,22 @@ internal sealed class ThoughtFringe
             if(focus>=0 && i!=focus)
                 opacity*=(1-.88f*Mathf.SmoothStep(0,1,FocusProgress))*(1-Mathf.SmoothStep(0,1,collapse));
             GUI.color=Color.white;
+            // The mesh is y-up in unswollen glyph units. Only move its ink,
+            // leaving the link anchors and dwell rectangles on the paper.
+            Stroke stroke=strokes[i];
+            Vector2 tip=stroke.tip/swell;
+            Vector2 wake=Vector2.ClampMagnitude((stroke.wake-stroke.tip)/swell,130);
+            float touch=stroke.strength*Mathf.SmoothStep(0,1,(assembly-.68f)/.32f)
+                *(1-Mathf.SmoothStep(0,1,collapse*3))*(1-.82f*Mathf.SmoothStep(0,1,progress));
+            if (labels[i].Ink!=null)
+            {
+                labels[i].Ink.SetVector("_TailBrush",new Vector4(tip.x,-tip.y,wake.x,-wake.y));
+                labels[i].Ink.SetFloat("_TailTouch",touch);
+            }
             if (!labels[i].PaintFloating(image,assembly,opacity,progress,0,1,flight))
             {
                 float u=Mathf.SmoothStep(0,1,returning);
+                image.center-=Vector2.ClampMagnitude(wake*.10f+tip*.018f,7)*touch;
                 image.center=Vector2.Lerp(image.center,Hub*CanvasSize,u);
                 PaintInk(dotMaterial,image,labels[i].Texture,new Vector4(assembly,age,i*17.3f,progress),opacity*(1-u));
             }

@@ -168,7 +168,7 @@ public sealed partial class OriginalMediaArtFlow
     {
         // Keep the same quiet current across the change from held hub to film.
         bool dissolving = camp && (Phase == "camp/choose" || Phase == "camp/approach" || Phase == "camp/result")
-            && camp.ResultFormationAge >= ThoughtGrainFormation.WallFlightSeconds;
+            && camp.ResultFormationAge >= ThoughtTiming.FlightSeconds;
         if (!dissolving && Phase != "ending" && Phase != "diary")
         {
             if (endingField) ReleaseEndingField();
@@ -176,7 +176,7 @@ public sealed partial class OriginalMediaArtFlow
             return;
         }
         // One animation clock across the paused shot, contact, film and diary.
-        currentAge = dissolving ? camp.ResultFormationAge - ThoughtGrainFormation.WallFlightSeconds
+        currentAge = dissolving ? camp.ResultFormationAge - ThoughtTiming.FlightSeconds
                                 : currentAge + Time.deltaTime;
         float light = Phase == "diary" ? .09f : .43f;
         currentLight = Mathf.MoveTowards(currentLight, light, Time.deltaTime * .4f);
@@ -218,7 +218,7 @@ public sealed partial class OriginalMediaArtFlow
         var previous = GUI.color;
         // Keep the air transparent over the falling grains. After contact
         // ease back to the original GUI exposure used by the ending and diary.
-        float blend = Mathf.SmoothStep(0,1,Mathf.InverseLerp(ThoughtGrainFormation.FilmDelay,
+        float blend = Mathf.SmoothStep(0,1,Mathf.InverseLerp(ThoughtTiming.FilmDelay,
             MarketWordGathering.UnfoldSeconds,currentAge));
         var area = new Rect(0,0,width,height);
         if (blend < 1f)

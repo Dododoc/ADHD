@@ -12,9 +12,11 @@ using Grain = FlowFinalOriginal.CampThoughtPuzzle.Grain;
 // post-sculpture passage has keepsakes. Both use the same perspective grain ink.
 internal sealed class MarketWordGathering : IDisposable
 {
-    const float PassageSeconds = 5.6f;
-    const float GalleryStep = 1.95f;
-    const float LiftSeconds = 1.38f;
+    // Keep input dwell and the lower film on real time. Only the upper
+    // flight, glyph opening and the gaps between keepsakes speed up.
+    const float PassageSeconds = 5.6f / ThoughtTiming.CollectionRate;
+    const float GalleryStep = 1.95f / ThoughtTiming.CollectionRate;
+    const float LiftSeconds = 1.38f / ThoughtTiming.CollectionRate;
     Material riseInk;
     readonly Dictionary<(MarketMemoryKind,string),Vector2> launches = new();
     float lastReplay = float.NegativeInfinity;
@@ -30,7 +32,7 @@ internal sealed class MarketWordGathering : IDisposable
     float lastRise = float.NegativeInfinity;
     internal float ReadyAt => Mathf.Max(captions.Count == 0 ? 0f : lastRise + PassageSeconds,
         arrival?.ReadyAt ?? 0f);
-    internal float ClosingSeconds => .9f;
+    internal float ClosingSeconds => .9f / ThoughtTiming.CollectionRate;
     readonly List<Caption> captions = new();
     RenderTexture depthPlate;
     float previousAge = -1f;
@@ -336,9 +338,10 @@ internal sealed class MarketWordGathering : IDisposable
         for (int i = 0; i < captions.Count; i++)
         {
             Caption word = captions[i];
-            float age = elapsed - word.born;
-            if (age < 0f || age >= PassageSeconds) continue;
-            float progress = age / PassageSeconds;
+            float seconds = elapsed - word.born;
+            if (seconds < 0f || seconds >= PassageSeconds) continue;
+            float progress = seconds / PassageSeconds;
+            float age = seconds * ThoughtTiming.CollectionRate;
             float rise = Ease(age / 1.95f);
             float open = word.live ? Ease((age-.58f)/1.12f) : Ease(age / 1.65f);
             float bloom = .30f * Ease((progress-.82f)/.18f);
@@ -364,12 +367,12 @@ internal sealed class MarketWordGathering : IDisposable
             float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
             float visibility = (word.live ? Ease((age-.65f)/.74f) : Ease(age/(withObjects ? 1.40f : .75f)))
                 *(1f-Ease((progress-.84f)/.16f));
-            if(word.live && age<LiftSeconds && word.glyph.particles!=null)
+            if(word.live && seconds<LiftSeconds && word.glyph.particles!=null)
             {
                 Vector3 screen=camera.WorldToScreenPoint(cameraFrame.MultiplyPoint3x4(local));
                 word.destination=new Vector2(screen.x/Screen.width,screen.y/Screen.height);
                 word.paintedFrame=Time.frameCount;
-                word.age=age;
+                word.age=seconds;
                 word.strength=opacity;
             }
             // A landing sentence may have been queued before the drive. Only

@@ -18,6 +18,8 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
             float4 _Rhythm; // time, phrase phase, motion weight, reserved
             float4 _Flight; // z: 1 tail, 2 burst, 3 entrance, 4 defocus, 5 reading lift. w: age or amount.
             float4 _Page;
+            float4 _TailBrush; // tip xy, trailing displacement zw in label coordinates
+            float _TailTouch;
 
             struct Grain
             {
@@ -90,6 +92,30 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 }
                 if (_Flight.z==1)
                 {
+                    // Bend the strokes around the swept segment. A minority of
+                    // grains peel off and curl downstream, then return with the wake.
+                    if (_TailTouch>.002)
+                    {
+                        float2 trail=_TailBrush.zw;
+                        float2 delta=xy-_TailBrush.xy;
+                        float along=saturate(dot(delta,trail)/max(1,dot(trail,trail)));
+                        float2 offset=delta-trail*along;
+                        float dist=length(offset)/em;
+                        float speed=saturate(length(trail)/82);
+                        float contact=(1-smoothstep(.12,1.95+1.15*speed,dist))
+                            *(1-.48*along)*_TailTouch;
+                        float2 radial=offset/max(em*.28,length(offset));
+                        float2 tangent=float2(-radial.y,radial.x);
+                        float wave=sin(dist*5-t*7+.28*syllable);
+                        float2 flutter=float2(cos(angle+t*4.8),sin(angle-t*4.1));
+                        float peel=smoothstep(.56,.96,seed);
+                        float2 ripple=radial*(.095+.10*speed+.035*wave)
+                            +tangent*(.057*wave)-trail*.0016;
+                        float2 flurry=radial*(.28+.22*speed)+flutter*(.23+.17*speed)
+                            +tangent*(.18*sin(curl))-trail*.0017;
+                        xy+=em*contact*(ripple+flurry*peel);
+                        radius*=1+.16*contact*peel;
+                    }
                     float2 home=_Flight.xy;
                     float arrival=smoothstep(seed*.24,.68+.32*seed,_Ink.x);
                     float returning=smoothstep(seed*.25,1,_Flight.w);
