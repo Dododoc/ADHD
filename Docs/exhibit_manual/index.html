@@ -157,13 +157,18 @@ table.tight td, table.tight th { padding: 0.9mm 2mm; }
 
 img.full { width: 100%; display: block; }
 .cap { font-size: 11pt; color: #333; margin: 1mm 0 3mm; }
+table.sit-t td { vertical-align: top; }
+table.sit-t .sn { display: block; font-size: 12.5pt; font-weight: 700; line-height: 1.3; margin-bottom: 0.8mm; }
+table.sit-t td:first-child { font-size: 11pt; }
+table.sit-t ol.steps { margin: 0; }
+table.sit-t ol.steps li { margin-bottom: 0.6mm; }
 </style>
 </head>
 <body>
 
 <!-- ============ 1. 혼자일 때 한 장 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">1 · 혼자일 때 이 한 장</span>
+  <span class="kicker">혼자일 때 이 한 장</span>
   <h1>ADHD 전시 운영 카드</h1>
   <p class="lead">12/18(목) 9–17시 · 12/19(금) 9–14시 · 관객 한 명씩 · 운영자는 관객 <b>뒤</b>에서, 차분하게.</p>
 
@@ -177,49 +182,48 @@ img.full { width: 100%; display: block; }
       <div class="kc"><div class="keys"><b class="k g">F2</b></div><div class="what"><b>카메라 바꾸기</b><span>보정 화면의 운영 판</span></div></div>
       <div class="kc"><div class="keys"><b class="k">3</b></div><div class="what"><b>자세 다시 맞추기</b><span>생각을 고르는 장면에서만</span></div></div>
       <div class="kc"><div class="keys"><b class="k g">G</b></div><div class="what"><b>화면 맞춤 격자</b><span>설치 · 아침 점검 때만</span></div></div>
-      <div class="kc"><div class="keys"><b class="k">R</b> <span class="hold" style="font-size:12pt">1초 꾹</span></div><div class="what"><b>다음 관객</b><span>이번 체험 끝 → 처음(보정 대기)</span></div></div>
+      <div class="kc"><div class="keys"><b class="k">R</b> <span class="hold" style="font-size:12pt">1초 꾹</span></div><div class="what"><b>다음 관객</b><span>언제든 처음(보정 대기)으로</span></div></div>
       <div class="kc"><div class="keys"><b class="k g">M</b></div><div class="what"><b>커서 보이기</b><span>설치 · 점검 때만</span></div></div>
-      <div class="kc" style="grid-column:1 / -1;grid-template-columns:62mm 1fr;border-bottom:0"><div class="keys" style="font-size:14pt;white-space:nowrap"><b class="k h"><span>Ctrl</span></b>+<b class="k h"><span>Shift</span></b>+<b class="k h"><span>Q</span></b></div><div class="what"><b>2초 꾹 = 프로그램 끄기</b> &nbsp;<span style="display:inline">하루 끝 · 다시 켤 때</span></div></div>
+      <div class="kc" style="grid-column:1 / -1;grid-template-columns:62mm 1fr;border-bottom:0"><div class="keys" style="font-size:14pt;white-space:nowrap"><b class="k h"><span>Ctrl</span></b>+<b class="k h"><span>Shift</span></b>+<b class="k h"><span>Q</span></b></div><div class="what"><b>2초 꾹 = 프로그램 끄기</b> &nbsp;<span style="display:inline">하루 끝 · 완전히 멈췄을 때</span></div></div>
     </div>
     <p class="small" style="margin:2mm 0 0">다른 키는 막혀 있지만 <b>누르지 않아요.</b> 관객이 떠나도 자동으로 넘어가지 않아요 → <b class="k">R</b> <span class="hold">1초 꾹</span>.</p>
   </div>
 
-  <h2>가장 흔한 3가지</h2>
+  <div class="box gray small" style="margin:0 0 3mm"><b>관객이 시작하는 법</b> — 보정 대기 화면(가운데 빛)에서 관객이 <b>한 손으로 주먹을 쥐고 턱을 받치면</b> “손을 내리고 고리 가운데를 바라봐 주세요.” → 시선 추적이 준비되면 시선 맞추기가 시작돼요.
+  손동작이 안 되면 운영자가 <b>운영 화면 미리보기의 가운데 빛을 눌러</b> 시작해요.</div>
+
+  <h2 style="margin-top:2mm">가장 흔한 3가지</h2>
   <div class="cols3">
     <div class="sit">
       <h3><span class="n">A</span>시선이 안 잡혀요</h3>
       <ol class="steps">
-        <li>관객에게 <span class="say in">“제가 같이 골라 드릴게요.”</span></li>
+        <li><span class="say in">“제가 같이 골라 드릴게요.”</span></li>
         <li><b class="k">2</b> 누르기</li>
         <li><span class="say in">“마음 가는 생각을 말해 주세요.”</span></li>
-        <li>운영 화면 미리보기에서 그 생각을 클릭 (끝까지 이 방식으로 OK)</li>
+        <li>미리보기에서 그 생각을 클릭(또는 누르고 있기). 끝까지 이 방식으로 OK</li>
       </ol>
     </div>
     <div class="sit">
       <h3><span class="n">B</span>관객이 중간에 떠났어요</h3>
       <ol class="steps">
         <li>붙잡지 않기 <span class="say in">“편하게 일어나셔도 돼요.”</span></li>
-        <li><b class="k">R</b> <span class="hold">1초 꾹</span></li>
-        <li>보정 대기 화면이 떴는지 보기</li>
-        <li>다음 분 안내</li>
+        <li><b class="k">R</b> <span class="hold">1초 꾹</span> (시선 맞추기 도중에도)</li>
+        <li>보정 대기 화면 확인 → 다음 분</li>
       </ol>
     </div>
     <div class="sit">
       <h3><span class="n">C</span>화면이 멈췄어요</h3>
       <ol class="steps">
         <li><span class="say in">“잠깐만요, 다시 켤게요.”</span></li>
-        <li>운영 화면 <b>“프로그램 다시 켜기”</b> <span class="hold">2초 누르기</span> → <b>약 30초</b> 뒤 보정 대기 화면</li>
+        <li>운영 화면 <b>“프로그램 다시 켜기”</b> <span class="hold">2초 누르기</span> → <b>약 30초</b></li>
         <li>완전히 멈췄으면 <b>Ctrl+Shift+Q</b> <span class="hold">2초</span> (또는 Alt+F4) → <b>ADHD.exe</b> 더블클릭</li>
       </ol>
     </div>
   </div>
-
-  <div class="box gray small" style="margin:3mm 0 2mm"><b>관객이 시작하는 법</b> — 보정 대기 화면(가운데 빛)에서 관객이 <b>한 손을 머리 옆에 잠깐 대면</b> 빛이 차오르며 시선 맞추기가 시작돼요.
-  손동작이 안 되면 운영자가 <b>운영 화면 미리보기의 가운데 빛을 클릭</b>해 시작해요.</div>
-  <p class="note" style="margin-top:2mm">로그 파일: <b>%USERPROFILE%\AppData\LocalLow\DefaultCompany\ADHD\Player.log</b> — 문제가 생기면 시각 · 장면을 적고 이 파일을 팀원에게 보내요.</p>
+  <p class="note" style="margin-top:3mm">로그: <b>%USERPROFILE%\AppData\LocalLow\DefaultCompany\ADHD\Player.log</b> — 문제가 생기면 시각 · 장면을 적고 이 파일을 팀원에게 보내요.</p>
 </div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>1</span></div></section>
 
-<!-- ============ 2. 한눈에: 관객 한 명 + 키보드 ============ -->
+<!-- ============ 2. 흐름 + 키보드 ============ -->
 <section class="page"><div class="body">
   <span class="kicker">한눈에 보기</span>
   <h1>관객 한 명의 흐름 <small>전체 약 5~7분</small></h1>
@@ -230,14 +234,14 @@ img.full { width: 100%; display: block; }
     <span><i></i>가는 선 = 준비 · 마무리</span>
   </div>
   <div class="tl">
-    <div class="stp"><span class="no">0</span><b>보정 대기 화면</b><span>가운데 빛 · 앉기</span><span>관객이 <b style="display:inline;font-size:11pt">한 손을 머리 옆에</b> 잠깐 → 빛이 차오르면 시작</span></div>
-    <div class="stp"><span class="no">1</span><b>시선 맞추기</b><span>빛 9점을 눈으로 따라 보기</span><span>손동작이 안 되면 운영자가 가운데 빛 클릭</span></div>
+    <div class="stp"><span class="no">0</span><b>보정 대기 화면</b><span>가운데 빛 · 앉기</span><span>관객이 <b style="display:inline;font-size:11pt">주먹으로 턱 받치기</b> → 손 내리고 고리 가운데 보기</span></div>
+    <div class="stp"><span class="no">1</span><b>시선 맞추기</b><span>빛 9점을 눈으로 따라 보기</span><span>손동작이 안 되면 운영자가 가운데 빛 누르기</span></div>
     <div class="stp pick"><span class="no">2</span><b>풍경 질문 세 개</b><span>시선으로 고르기 연습</span></div>
     <div class="stp watch"><span class="no">3</span><span class="tm">약 40초</span><b>차 안 오프닝</b><span>영상만 봐요</span></div>
     <div class="stp pick"><span class="no">4</span><b>마트</b><span>위 화면 생각을 <b style="display:inline;font-size:11pt">4초</b> 바라보면 골라짐</span><span>아래 화면 = 1인칭 영상</span></div>
     <div class="stp pick"><span class="no">5</span><b>캠핑장</b><span>같은 방식으로 고르기</span></div>
     <div class="stp watch"><span class="no">6</span><b>엔딩</b><span>보기만</span></div>
-    <div class="stp watch"><span class="no">7</span><b>일기장</b><span><b style="display:inline;font-size:11pt">6초 뒤</b> 자동으로 0번 화면</span><span>운영자는 아무것도 안 눌러도 돼요</span></div>
+    <div class="stp watch"><span class="no">7</span><b>일기장</b><span><b style="display:inline;font-size:11pt">6초 뒤</b> 자동으로 0번 화면</span><span>운영자는 안 눌러도 돼요</span></div>
   </div>
   <div class="box gray small" style="padding:2mm 4mm">
     <b>언제나:</b> 시선이 안 되면 <b class="k">2</b> · 관객이 떠나면 <b class="k">R</b> <span class="hold">1초 꾹</span> · 고르는 장면에서 자세가 틀어졌으면 <b class="k">3</b>.
@@ -245,410 +249,158 @@ img.full { width: 100%; display: block; }
   </div>
 
   <h2>쓰는 키만 칠한 키보드</h2>
-  <img class="full" src="img/keyboard.svg" alt="쓰는 키만 칠한 키보드" style="width:60%;margin:0 auto">
-  <div class="legend" style="margin-top:2mm">
-    <span><b class="k">1</b> 검정 = 체험 중 쓰는 키 (1 · 2 · 3 · R)</span>
-    <span><b class="k g">G</b> 회색 = 준비 · 점검 키 (F2 · G · M · O)</span>
-    <span><b class="k h"><span>Q</span></b> 빗금 = 끄기 (왼쪽 Ctrl + Shift + Q, 2초)</span>
+  <div style="display:grid;grid-template-columns:52% 1fr;gap:5mm;align-items:center">
+    <img class="full" src="img/keyboard.svg" alt="쓰는 키만 칠한 키보드">
+    <div class="small">
+      <p><b class="k">1</b> 검정 = 체험 중 (1 · 2 · 3 · R)</p>
+      <p><b class="k g">G</b> 회색 = 준비 · 점검 (F2 · G · M · O)</p>
+      <p><b class="k h"><span>Q</span></b> 빗금 = 끄기 (Ctrl+Shift+Q 2초)</p>
+      <p class="note">흰 키는 막혀 있어 눌러도 아무 일도 없어요.</p>
+    </div>
   </div>
-  <p class="note">흰 키는 빌드에서 막혀 있어서 눌러도 아무 일도 없어요 (F1, F3~F12, 스페이스, 화살표, N, B, Page Up/Down, [ ] 등).</p>
+  <p class="note" style="margin-top:2mm;border:1pt dashed #111;padding:1.2mm 2.5mm"><b>선택 기능 (기본은 꺼짐)</b> — ADHD.exe를 <b>-branchkeys</b>로 켰을 때만 마트 · 캠핑 고르기를 키보드 Q W E / A S D / Z X C(화면 위치 순서) + Enter(이어서) · Backspace(취소)로 할 수 있어요. 자세한 표: Docs/MEDIA_ART_FLOWFINAL_KEYS.html</p>
 </div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>2</span></div></section>
 
-<!-- ============ 3. 부스 배치 ============ -->
+<!-- ============ 3. 켜기 · 끄기 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">한눈에 보기</span>
-  <h1>부스 배치 <small>누가 어디에 있나</small></h1>
-  <img class="full" src="img/booth_side.svg" alt="부스 옆모습 개략도" style="width:90%;margin:0 auto">
-  <p class="cap">옆에서 본 개략도 (크기는 대략). 스피커 · 케이블 자리는 현장에서 정한 대로. 운영자는 관객 시야 밖, 뒤에서 조작해요.</p>
-  <h2>스크린 나누기</h2>
-  <img class="full" src="img/booth_layout_final_1213.png" alt="스크린 나누기 (12/13 확정)" style="width:90%;margin:0 auto">
-  <p class="cap">12/13 확정 그림. 벽 173×205cm 안에 프로젝터 화면 173×149cm: 위 화면(생각) 173×74cm, 아래 영상 132×74cm, 경계는 앉은 눈높이(약 120cm).</p>
-  <div class="box gray small">
-    <b>빌드에서 화면이 뜨는 방식</b> — 프로젝터(3840×2160) 전체 화면에 작품을 <b>가운데 2496×2160</b>으로 그리고 양옆은 검게 둬요(늘리거나 흐리게 하지 않음).
-    <b class="k g">G</b> 격자를 켜면 <b>자홍 테두리 = 화면 가장자리</b>, <b>빨간 선 = 위아래 경계</b>, 노란 선 = 아래 영상 양 끝. 테두리가 스크린 가장자리와 맞아야 해요.
+  <span class="kicker">켜기 · 끄기</span>
+  <h1>아침 켜기 · 저녁 끄기</h1>
+  <h2 style="margin-top:2mm">아침 (개장 30분 전)</h2>
+  <ul class="check">
+    <li><b class="t">프로젝터 켜기</b> — 리모컨으로. 몸체 · 위치는 건드리지 않아요. 리모컨 자리 <span class="blank" style="min-width:22mm"></span></li>
+    <li><b class="t">PC · 운영 모니터 켜기</b> — 디스플레이: 프로젝터 = <b>주 디스플레이 · 3840×2160</b>, 운영 모니터 = <b>확장</b></li>
+    <li><b class="t">알림 · 절전</b> — 방해 금지 켜짐 · 절전 “안 함” · Windows 업데이트 일시 중지</li>
+    <li><b class="t">웹캠 · 조명 · 의자 · 케이블</b> — 웹캠 자리 · 각도가 표시 그대로, 의자는 바닥 표시 위, 케이블 테이프</li>
+    <li><b class="t">스피커 · 음량</b> — Windows <span class="blank" style="min-width:14mm"></span> % · 스피커 손잡이 <span class="blank" style="min-width:14mm"></span></li>
+    <li><b class="t">블루투스 키보드 · 마우스 켜기</b> — 마우스만 움직여 확인. 예비 유선 자리 <span class="blank" style="min-width:22mm"></span></li>
+    <li><b class="t">ADHD.exe 더블클릭</b> — <b>약 30초</b> 뒤 보정 대기 화면 · 운영 화면이 운영 모니터에 (안 뜨면 <b class="k g">O</b>)</li>
+    <li><b class="t">화면 맞춤</b> <b class="k g">G</b> — 자홍 테두리 = 스크린 가장자리, 빨간 선 = 위아래 경계 → 다시 <b class="k g">G</b>. 어긋나면 프로젝터 줌 · 위치</li>
+    <li><b class="t">한 바퀴 점검 (팀원이 관객 역할)</b> — 주먹으로 턱 받치기 → 고리 → 빛 9점 → 풍경 질문 → 오프닝 → 마트에서 하나 고르기 → 소리 확인 → <b class="k">R</b> <span class="hold">1초 꾹</span></li>
+    <li><b class="t">운영 화면 확인</b> — “대기 · 얼굴 보임”, 경고 칸 비어 있음, FPS 60 근처</li>
+  </ul>
+  <h2>저녁 (목 17시 · 금 14시)</h2>
+  <ul class="check">
+    <li><b class="t">마감 10분 전 줄 닫기</b> — 목 16:50, 금 13:50쯤</li>
+    <li><b class="t">마지막 관객 뒤 대기 화면</b> — 오늘 관객 <span class="blank" style="min-width:16mm"></span> 명 (운영 화면)</li>
+    <li><b class="t">프로그램 끄기</b> — <b>Ctrl+Shift+Q 2초</b> (안 되면 Alt+F4). 문제 있던 날은 Player.log를 날짜 이름으로 복사</li>
+    <li><b class="t">스피커 → 프로젝터 → PC 끄기</b> — 프로젝터 팬이 멈출 때까지 코드는 뽑지 않아요</li>
+    <li><b class="t">키보드 · 마우스 끄기 · 충전</b> — 웹캠 · 프로젝터 · 의자는 그대로 두기</li>
+  </ul>
+  <div class="box thick small" style="margin-top:3mm">
+    <b>처음 한 번만 (빌드를 새로 옮겼을 때)</b> — ① 폴더를 통째로 <b>D:\ADHD_Build\</b>에 (안의 Art · Assets 지우지 않기) ② <b>BUILD_CHECK.txt</b> “빠짐 0” ③ <b>시선폴더_찾기.bat</b> → 초록 “찾음: …” ④ ADHD.exe 바로가기를 바탕화면에 ⑤ 첫 실행 때 방화벽 창은 <b>“허용”</b>
   </div>
 </div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>3</span></div></section>
 
-<!-- ============ 4. 아침 켜기 ============ -->
+<!-- ============ 4. 안내 말 + 역할 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">2 · 아침 켜기</span>
-  <h1>아침 켜기 체크리스트 <small>개장 30분 전 시작</small></h1>
-  <ul class="check">
-    <li><b class="t">프로젝터 켜기</b> (LG HU715QW)<span class="sub">리모컨으로 전원 → 화면이 밝아질 때까지 기다리기. 프로젝터 몸체 · 위치는 건드리지 않아요. 리모컨 자리 <span class="blank"></span></span></li>
-    <li><b class="t">전시 PC 켜기 · 로그인</b><span class="sub">운영 모니터도 켜기.</span></li>
-    <li><b class="t">디스플레이 배치 확인</b> (설정 → 시스템 → 디스플레이)<span class="sub">프로젝터 = <b>주 디스플레이</b> · 해상도 <b>3840×2160</b> · 배율은 그대로 / 운영 모니터 = <b>디스플레이 확장</b></span></li>
-    <li><b class="t">알림 · 절전 확인</b><span class="sub">방해 금지(알림 끄기) 켜짐 · 화면 끄기와 절전 “안 함” · Windows 업데이트 일시 중지</span></li>
-    <li><b class="t">웹캠 · 조명</b><span class="sub">웹캠이 꽂혀 있고 자리 · 각도가 표시 그대로인지, 렌즈가 깨끗한지. 보조 조명이 있으면 켜기.</span></li>
-    <li><b class="t">의자 · 케이블</b><span class="sub">관객 의자가 바닥 표시 위에 있는지. 바닥 케이블 테이프가 떨어지지 않았는지.</span></li>
-    <li><b class="t">스피커 켜기 · 음량</b><span class="sub">Windows 음량 <span class="blank" style="min-width:16mm"></span> % · 스피커 손잡이 <span class="blank" style="min-width:16mm"></span> (첫날 현장에서 정한 값을 적어 두기)</span></li>
-    <li><b class="t">블루투스 키보드 · 마우스 켜기</b><span class="sub">마우스를 움직여 반응 확인 (글자 키는 아직 누르지 않기). 예비 유선 키보드 · 마우스 자리 <span class="blank"></span></span></li>
-    <li><b class="t">ADHD.exe 더블클릭</b><span class="sub">시선 추적까지 켜지는 데 <b>약 30초</b> → 보정 대기 화면이 뜨면 성공. 운영 화면이 운영 모니터에 뜨는지 (안 뜨면 <b class="k g">O</b>).</span></li>
-    <li><b class="t">화면 맞춤 점검</b> <b class="k g">G</b><span class="sub">자홍 테두리 = 스크린 가장자리, 빨간 선 = 위아래 경계에 맞는지 → 다시 <b class="k g">G</b>로 끄기. 어긋났으면 프로젝터 줌 · 위치를 테두리에 맞춰요.</span></li>
-    <li><b class="t">한 바퀴 점검 (팀원 한 명이 관객 역할)</b><span class="sub">한 손을 머리 옆에 잠깐 → 가운데 빛이 차오르는지 → 빛 9점 → 풍경 질문 → 오프닝 → 마트에서 생각 하나 고르기 → 소리(대사 · 효과음 · 바탕음) 들리는지 → <b class="k">R</b> <span class="hold">1초 꾹</span> → 보정 대기 화면으로 돌아오면 끝</span></li>
-    <li><b class="t">운영 화면 확인</b><span class="sub">입력 · 카메라 · 얼굴 잡힘 표시, 경고 칸 비어 있음, FPS 60 근처. 마우스 커서는 운영 모니터 쪽에 두기.</span></li>
-  </ul>
-
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>4</span></div></section>
-
-<!-- ============ 5. 저녁 끄기 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">2 · 저녁 끄기</span>
-  <h1>저녁 끄기 체크리스트 <small>목 17시 · 금 14시</small></h1>
-  <ul class="check">
-    <li><b class="t">마지막 입장 정하기</b><span class="sub">체험이 5~7분이라 마감 약 10분 전에 줄을 닫아요 (목 16:50, 금 13:50쯤 — 현장 상황에 맞춰).</span></li>
-    <li><b class="t">마지막 관객이 끝나면 보정 대기 화면 확인</b><span class="sub">일기장 뒤 6초면 자동으로 돌아와요. 중간에 끝났으면 <b class="k">R</b> <span class="hold">1초 꾹</span>.</span></li>
-    <li><b class="t">오늘 관객 수 적기</b><span class="sub">운영 화면의 “오늘 관객 · 평균 시간”: <span class="blank"></span> 명 · 평균 <span class="blank" style="min-width:20mm"></span></span></li>
-    <li><b class="t">프로그램 끄기</b> <b class="k h"><span>Ctrl</span></b>+<b class="k h"><span>Shift</span></b>+<b class="k h"><span>Q</span></b> <span class="hold">2초 꾹</span><span class="sub">안 꺼지면 <b class="k w">Alt</b>+<b class="k w">F4</b>.</span></li>
-    <li><b class="t">문제가 있었던 날은 로그 복사</b><span class="sub">%USERPROFILE%\AppData\LocalLow\DefaultCompany\ADHD\Player.log 를 날짜 이름으로 복사해 두기. 다시 켜면 새 로그로 바뀌어요.</span></li>
-    <li><b class="t">스피커 끄기</b></li>
-    <li><b class="t">프로젝터 끄기</b><span class="sub">리모컨으로 끄고 팬이 멈출 때까지 전원 코드는 뽑지 않아요.</span></li>
-    <li><b class="t">PC 끄기 · 운영 모니터 끄기</b></li>
-    <li><b class="t">블루투스 키보드 · 마우스 끄기</b><span class="sub">배터리 · 충전 확인. 내일 쓸 예비 건전지 <span class="blank"></span></span></li>
-    <li><b class="t">웹캠 · 프로젝터 · 의자는 그대로</b><span class="sub">위치를 옮기면 내일 아침 격자를 다시 맞춰야 해요.</span></li>
-    <li><b class="t">오늘 있었던 문제 적기</b><span class="sub">시각 · 장면 · 한 일. 다음 날 담당에게 전달.</span></li>
-  </ul>
-
-  <div class="box thick" style="margin-top:3mm">
-    <h3>처음 한 번만 (전시 PC에 빌드를 새로 옮겼을 때)</h3>
-    <ol class="steps">
-      <li>빌드 폴더를 통째로 <b>D:\ADHD_Build\</b> 같은 짧은 경로에 둬요. 안의 <b>Art</b>, <b>Assets</b> 폴더(영상 · 소리)도 지우면 안 돼요.</li>
-      <li><b>BUILD_CHECK.txt</b>가 “빠짐 0”인지 확인.</li>
-      <li><b>시선폴더_찾기.bat</b> 더블클릭 → 초록 글 “찾음: …”이 뜨는지 (unigaze_path.txt가 생겨요).</li>
-      <li>4쪽 아침 체크리스트의 디스플레이 · 알림 · 절전 · 업데이트 설정. ADHD.exe 바로가기를 바탕화면에 만들어 두기 (다시 켤 때 빨리).</li>
-      <li>ADHD.exe 처음 실행 때 방화벽 창이 뜨면 <b>“허용”</b> (시선 추적 프로그램이 같은 PC 안에서 통신해요).</li>
-    </ol>
-  </div>
-
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>5</span></div></section>
-
-<!-- ============ 6. 역할 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">3 · 역할 나누기</span>
-  <h1>안내 담당 · 조작 담당</h1>
-  <p class="lead">두 명 이상이면 앞뒤로 나눠요. 관객에게는 안내 담당만 말을 걸고, 조작 담당은 조용히 뒤에서.</p>
-  <div class="cols">
-    <div class="box thick">
-      <h3>안내 담당 (앞 · 관객 곁)</h3>
-      <ol class="steps">
-        <li>줄 안내 · 기다리는 시간 알려 주기</li>
-        <li>의자에 앉히고 카메라 · 자세 안내</li>
-        <li><span class="say in">“준비되면 한 손을 머리 옆에 잠깐 대 주세요.”</span></li>
-        <li>시선 맞추기 동안 옆에서 짧게 도와주기</li>
-        <li>막히면 부드럽게 한마디 (7쪽 말)</li>
-        <li>시선이 안 될 때 관객이 고른 생각을 조작 담당에게 들리게 따라 말하기</li>
-        <li>끝나면 인사 · 다음 분 모시기</li>
-      </ol>
-    </div>
-    <div class="box thick">
-      <h3>조작 담당 (뒤 · 운영 책상)</h3>
-      <ol class="steps">
-        <li>운영 화면을 계속 보기 (단계 · 입력 · 경고)</li>
-        <li>관객이 손동작으로 시작하는지 보기. 안 되면 미리보기의 가운데 빛 클릭</li>
-        <li>경고가 뜨면 8~12쪽 순서대로</li>
-        <li>마우스 모드(<b class="k">2</b>): 관객 말을 듣고 미리보기에서 그 생각을 클릭(또는 누르고 있기)</li>
-        <li>관객이 떠나면 <b class="k">R</b> <span class="hold">1초 꾹</span></li>
-        <li>다른 프로그램은 열지 않기</li>
-        <li>문제 · 시각을 메모</li>
-      </ol>
-    </div>
-  </div>
-
-  <h2>둘이 미리 맞춰 둘 신호 (예시 — 팀이 정해서 써요)</h2>
-  <table>
-    <tr><th style="width:40%">신호</th><th>뜻</th></tr>
-    <tr><td>안내 담당이 조작 담당 쪽으로 고개 끄덕</td><td>관객 준비 끝 → 손동작으로 시작 (안 되면 가운데 빛 클릭)</td></tr>
-    <tr><td>손바닥을 살짝 보임</td><td>잠깐 기다려 줘요 (관객이 자세를 고치는 중)</td></tr>
-    <tr><td>관객이 고른 생각을 안내 담당이 또박또박 따라 말함</td><td>그 생각을 미리보기에서 클릭</td></tr>
-  </table>
-
-  <h2>혼자일 때 순서</h2>
-  <ol class="steps">
-    <li>줄 서 있는 분께 짧게: <span class="say in">“한 분씩 5~7분 걸려요.”</span></li>
-    <li>관객을 앉히고 카메라 · 자세 안내 (7쪽).</li>
-    <li>뒤 운영 책상으로 가서 <span class="say in">“준비되면 한 손을 머리 옆에 잠깐 대 주세요.”</span> 이제부터는 뒤에서, 작은 목소리로 차분하게.</li>
-    <li>운영 화면을 보며 진행. 막히면 뒤에서 한마디, 시선이 안 되면 <b class="k">2</b>로 대신 고르기.</li>
-    <li>일기장이 끝나면(6초 뒤 자동) 앞으로 나와 인사하고 다음 분을 모셔요.</li>
-    <li>화장실 · 식사로 자리를 비울 때는 관객이 없을 때만, 프로그램은 켜 둔 채로 (보정 대기 화면).</li>
-  </ol>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>6</span></div></section>
-
-<!-- ============ 7. 관객 안내 말 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">4 · 관객 안내 말</span>
+  <span class="kicker">관객 안내</span>
   <h1>이렇게 말해요 <small>짧게 · 천천히 · 해요체</small></h1>
-  <p class="lead">설명하거나 가르치지 않아요. 진단 · 병 이야기는 하지 않아요. 관객이 하루를 겪어 보게 두면 돼요.</p>
+  <div class="cols3 small" style="margin-bottom:3mm">
+    <div class="box" style="margin:0"><b>안내 담당 (앞)</b><br>줄 안내 · 앉히기 · 시작 동작 안내 · 끝나면 인사</div>
+    <div class="box" style="margin:0"><b>조작 담당 (뒤)</b><br>운영 화면 보기 · 키 · 시선이 안 되면 대신 고르기</div>
+    <div class="box" style="margin:0"><b>혼자면</b><br>앉히고 시작 동작까지 말한 뒤, 뒤로 가서 조용히 진행</div>
+  </div>
   <div class="cols">
     <div>
       <h3>줄 서 있을 때</h3>
-      <span class="say">“한 분씩 체험해요. 한 분에 5분에서 7분쯤 걸려요.”</span>
-      <span class="say">“앞에 두 분 계셔서 10분 조금 넘게 기다리실 것 같아요.”</span>
-      <span class="say">“눈으로 고르는 체험이에요. 카메라가 눈 방향만 읽고, 얼굴 영상은 저장하지 않아요.”</span>
-
-      <h3>앉은 뒤 (카메라 · 자세)</h3>
-      <span class="say">“이 의자에 편하게 앉아 주세요. 의자는 이 자리 그대로 둘게요.”</span>
-      <span class="say">“앞의 카메라가 눈이 어디를 보는지 읽어요. 얼굴을 가리지 않게만 해 주세요.”</span>
-      <span class="say">“고개는 편하게 두시고, 눈으로만 따라가 주세요.”</span>
-      <span class="say">“준비되면 한 손을 머리 옆에 잠깐 대 주세요. 가운데 빛이 차오르면 시작해요.”</span>
-      <span class="say">“손을 잠깐 내렸다가 다시 대 주세요.” <span class="note">(빛이 안 차오를 때)</span></span>
-
+      <span class="say">“한 분씩, 한 분에 5~7분쯤 걸려요.”</span>
+      <span class="say">“카메라는 눈 방향만 읽고, 얼굴 영상은 저장하지 않아요.”</span>
+      <h3>앉은 뒤</h3>
+      <span class="say">“이 의자에 편하게 앉아 주세요. 얼굴을 가리지 않게만 해 주세요.”</span>
+      <span class="say">“준비되면 한 손으로 주먹을 쥐고 턱을 받쳐 주세요.”</span>
+      <h3>동작이 잡힌 뒤</h3>
+      <span class="say">“이제 손 내리고 가운데 고리를 보세요.”</span>
+      <span class="say">“옆에 계신 분은 한 걸음 뒤로 와 주실래요?” <span class="note">(“가운데 한 분만 앉아 주세요.”가 뜰 때)</span></span>
       <h3>시선 맞추기 중</h3>
-      <span class="say">“화면의 빛을 눈으로 따라가 주세요. 금방 끝나요.”</span>
-      <span class="say">“잘하고 계세요. 고개는 그대로요.”</span>
+      <span class="say">“빛을 눈으로 따라가 주세요. 고개는 그대로요.”</span>
     </div>
     <div>
       <h3>풍경 질문 (연습)</h3>
-      <span class="say">“마음이 가는 풍경을 잠깐 바라보시면 골라져요. 연습이니까 편하게요.”</span>
-
+      <span class="say">“마음 가는 풍경을 잠깐 바라보시면 골라져요.”</span>
       <h3>체험 중 막혔을 때</h3>
       <span class="say">“위 화면에서 마음에 드는 생각을 잠깐 바라보세요.”</span>
-      <span class="say">“글자 하나를 4초쯤 보고 계시면 골라져요.”</span>
       <span class="say">“정답은 없어요. 눈길 가는 걸 고르시면 돼요.”</span>
-
-      <h3>시선이 잘 안 될 때 (자연스럽게)</h3>
-      <span class="say">“이번엔 제가 같이 골라 드릴게요. 위 화면에서 마음 가는 생각을 말로 알려 주세요.”</span>
-      <span class="say">“어떤 생각이 끌리세요? … 네, 그걸로 갈게요.”</span>
-
+      <h3>시선이 잘 안 될 때</h3>
+      <span class="say">“이번엔 제가 같이 골라 드릴게요. 마음 가는 생각을 말로 알려 주세요.”</span>
       <h3>끝난 뒤</h3>
       <span class="say">“끝났어요. 함께해 주셔서 고마워요.”</span>
       <span class="say">“생각이 여기저기 옮겨 다니는 하루를 겪어 보는 작품이에요.” <span class="note">(물어보시면)</span></span>
     </div>
   </div>
-  <p class="note" style="margin-top:3mm"><b>하지 않을 말</b> — 진단 · 판정(“ADHD 있으세요?”), 고장 탓(“인식이 안 되네요”), 훈계(“이렇게 살면 안 되겠죠?”). 대신 <span class="say in">“정답은 없어요.”</span> <span class="say in">“이번엔 제가 같이 골라 드릴게요.”</span> <span class="say in">“함께해 주셔서 고마워요.”</span></p>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>7</span></div></section>
+  <div class="box gray small" style="margin-top:3mm"><b>하지 않을 말</b> — 진단 · 판정(“ADHD 있으세요?”), 고장 탓(“인식이 안 되네요”), 훈계(“이렇게 살면 안 되겠죠?”), 당황(“어? 왜 이러지”).
+  대신 “정답은 없어요” · “이번엔 제가 같이 골라 드릴게요” · “잠깐만요”.</div>
+</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>4</span></div></section>
 
-<!-- ============ 상황 1/5 ============ -->
+<!-- ============ 5. 자주 나는 상황 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">5 · 상황별 대응 (1/5)</span>
-  <h1>상황별 대응 11가지</h1>
-  <div class="legend" style="margin-bottom:2.5mm">
-    <span><i></i>할 일</span>
-    <span><i style="border-style:dashed"></i>확인 (?)</span>
-    <span><i style="border:3.5pt double #111"></i>끝</span>
-    <span><i style="background:#e6e6e6"></i>다른 길</span>
-  </div>
+  <span class="kicker">상황별 대응 (1/2)</span>
+  <h1>자주 나는 상황</h1>
+  <p class="lead">관객에게 먼저 한마디 하고 나서 손을 움직여요. 모르겠으면 <b>R 1초 꾹</b>(처음으로), 그래도 안 되면 <b>“프로그램 다시 켜기”</b>.</p>
+  <table class="sit-t">
+    <tr><th style="width:27%">상황 · 신호</th><th>할 일</th></tr>
+    <tr><td><span class="sn">① 처음부터 시선이 안 잡혀요</span>주먹으로 턱을 받쳐도 반응 없음 · 운영 화면 “얼굴 안 보임” / “손동작 못 씀” / 카메라 끊김</td><td><ol class="steps">
+      <li>자세: 의자가 표시 위인지, 얼굴이 카메라 정면인지, 손 · 머리카락 · 모자가 눈을 가리지 않는지. 카메라 끊김이면 웹캠 USB → 보정 화면에서 <b class="k g">F2</b></li>
+      <li>미리보기의 <b>가운데 빛을 눌러</b>(누르고 있기) 시작</li>
+      <li>그래도 안 넘어가면 <span class="say in">“제가 같이 골라 드릴게요.”</span> → <b class="k">2</b> → 미리보기에서 클릭</li></ol></td></tr>
+    <tr><td><span class="sn">② 체험 중 시선이 끊겼어요</span>바라봐도 안 골라짐 · “30초째 시선 없음” (자동으로 마우스로 바뀜)</td><td><ol class="steps">
+      <li><span class="say in">“화면 쪽을 편하게 봐 주세요.”</span></li>
+      <li>고르는 장면이면 <b class="k">3</b> 자세 맞추기 → <b class="k">1</b> 시선으로</li>
+      <li>안 되면 <b class="k">2</b> → 미리보기에서 대신 고르기, 끝까지 이 방식으로</li></ol></td></tr>
+    <tr><td><span class="sn">③ 관객이 떠나요 · 그만하고 싶어 해요</span>일어나려 함 · 불편해 보임</td><td><ol class="steps">
+      <li>붙잡지 않기 <span class="say in">“편하게 일어나셔도 돼요. 고마워요.”</span></li>
+      <li><b class="k">R</b> <span class="hold">1초 꾹</span> (시선 맞추기 도중에도) → 대기 화면 확인 → 다음 분</li></ol></td></tr>
+    <tr><td><span class="sn">④ 고르기가 오래 걸려요</span>아래 영상만 봄 · 두리번 · “고르는 단계 2분 넘음”</td><td><ol class="steps">
+      <li><span class="say in">“위 화면에서 마음에 드는 생각을 잠깐 바라보세요.”</span></li>
+      <li><span class="say in">“글자 하나를 4초쯤 보시면 골라져요.”</span></li>
+      <li>그래도 어려우면 말로 듣고 <b class="k">2</b> → 미리보기에서 클릭</li></ol></td></tr>
+    <tr><td><span class="sn">⑤ 화면이 멈췄어요 · 꺼졌어요</span>영상 · 글자가 멈춤 · 검은 화면이 계속 · 창이 사라짐</td><td><ol class="steps">
+      <li><span class="say in">“잠깐만요, 다시 켤게요. 30초쯤 걸려요.”</span></li>
+      <li>운영 화면 <b>“프로그램 다시 켜기”</b> <span class="hold">2초 누르기</span> → 약 30초 뒤 보정 대기 화면</li>
+      <li>버튼도 안 되면 <b>Ctrl+Shift+Q 2초</b> → Alt+F4 → 작업 관리자(Ctrl+Shift+Esc) 순서로 끄고 <b>ADHD.exe</b> 더블클릭. 두 번 넘게 반복되면 팀원에게 알리기</li></ol></td></tr>
+    <tr><td><span class="sn">⑥ 소리가 안 나요 · 너무 커요</span></td><td><ol class="steps">
+      <li>스피커 전원 · 손잡이 · 케이블</li>
+      <li>Windows 음량 · 음소거 · 출력 장치가 스피커인지</li>
+      <li>크기는 운영 화면 <b>소리 − / +</b>로 아침 값 근처. 그래도 안 나면 관객이 끝난 뒤 “프로그램 다시 켜기”</li></ol></td></tr>
+  </table>
+</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>5</span></div></section>
 
-  <div class="flow">
-    <h3><span class="n">1</span>처음부터 시선이 안 잡혀요</h3>
-    <div class="when"><b>이럴 때</b>손을 대도 빛이 안 차오름 · 빛을 따라 봐도 안 넘어감 · 운영 화면 “손동작 못 씀” / “카메라 끊김”</div>
-    <div class="lad">
-      <div class="st full">자세 보기: 의자가 표시 위인지, 얼굴이 카메라 정면인지, 손 · 머리카락 · 모자가 눈을 가리지 않는지</div>
-      <div class="dn">▼</div>
-      <div class="q">운영 화면에 카메라 끊김 · 빨간 글?</div><div class="yes">예</div><div class="alt">웹캠 USB 확인 → 보정 화면에서 <b class="k g">F2</b> 카메라 바꾸기 → 그래도 안 되면 상황 6 (다시 켜기)</div>
-      <div class="dn">▼ 아니요</div>
-      <div class="q">손동작으로 빛이 차오르나요?</div><div class="yes">예</div><div class="end">시선 맞추기 진행</div>
-      <div class="dn">▼ 아니요 (“가운데 빛을 눌러 시작해 주세요.”가 뜸)</div>
-      <div class="st full">운영 화면 미리보기의 <b>가운데 빛을 클릭</b>(또는 누르고 있기)해 시작 → 빛 9점</div>
-      <div class="dn">▼ 그래도 넘어가지 않으면</div>
-      <div class="end full"><span class="say in">“이번엔 제가 같이 골라 드릴게요.”</span> → <b class="k">2</b> → 미리보기에서 가운데 빛 · 생각을 클릭</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">2</span>체험 중에 시선이 끊겼어요</h3>
-    <div class="when"><b>이럴 때</b>바라봐도 안 골라짐 · 운영 화면 “30초째 시선 없음” (끊기면 프로그램이 알아서 마우스로 바뀌어요)</div>
-    <div class="lad">
-      <div class="q">관객이 고개를 돌렸거나 몸이 옆으로 갔나요?</div><div class="yes">예</div><div class="alt"><span class="say in">“화면 쪽을 편하게 봐 주세요.”</span> → 고르는 장면이면 <b class="k">3</b> 자세 맞추기 → <b class="k">1</b> 시선으로</div>
-      <div class="dn">▼ 아니요 · 그래도 안 됨</div>
-      <div class="end full"><b class="k">2</b> → 미리보기에서 클릭(또는 누르고 있기)해 대신 고르기. 남은 체험은 끝까지 이 방식으로</div>
-    </div>
-  </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>8</span></div></section>
-
-<!-- ============ 상황 2/5 ============ -->
+<!-- ============ 6. 가끔 나는 상황 + 하지 않을 것 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">5 · 상황별 대응 (2/5)</span>
-  <div class="flow">
-    <h3><span class="n">3</span>관객이 나가려 해요 · 그만하고 싶어 해요</h3>
-    <div class="when"><b>이럴 때</b>일어나려 함 · “이제 됐어요” · 불편해 보임</div>
-    <div class="lad">
-      <div class="st full">붙잡지 않기 <span class="say in">“네, 편하게 일어나셔도 돼요. 함께해 주셔서 고마워요.”</span></div>
-      <div class="dn">▼ 관객이 자리를 뜬 뒤</div>
-      <div class="end full"><b class="k">R</b> <span class="hold">1초 꾹</span> (시선 맞추기 도중에도) → 보정 대기 화면 확인 → 다음 분 (자동으로 넘어가지 않아요)</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">4</span>어디를 봐야 할지 몰라요</h3>
-    <div class="when"><b>이럴 때</b>아래 영상만 보고 있음 · 두리번거림 · 운영 화면 “고르는 단계 2분 넘음”</div>
-    <div class="lad">
-      <div class="st full"><span class="say in">“위 화면에서 마음에 드는 생각을 잠깐 바라보세요.”</span></div>
-      <div class="dn">▼ 10초쯤 기다리기</div>
-      <div class="q">골라졌나요?</div><div class="yes">예</div><div class="end">그대로 진행</div>
-      <div class="dn">▼ 아니요</div>
-      <div class="st full"><span class="say in">“글자 하나를 4초쯤 보고 계시면 골라져요. 정답은 없어요.”</span></div>
-      <div class="dn">▼ 그래도 어려워하면</div>
-      <div class="end full"><span class="say in">“어떤 생각이 끌리세요? 말해 주시면 같이 골라 드릴게요.”</span> → <b class="k">2</b> → 미리보기에서 클릭</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">5</span>줄이 길어요</h3>
-    <div class="when"><b>이럴 때</b>기다리는 분이 3명 넘게 · 마감이 가까움</div>
-    <div class="lad">
-      <div class="st full">기다리는 시간 알려 주기: <b>앞 사람 수 × 약 6분</b> <span class="say in">“20분쯤 걸릴 것 같아요. 다른 작품 먼저 보고 오셔도 돼요.”</span></div>
-      <div class="dn">▼</div>
-      <div class="st full">체험을 줄이거나 건너뛰지 않아요 (건너뛰는 키는 막혀 있어요). 다음 분은 미리 의자 옆에서 대기</div>
-      <div class="dn">▼ 마감 10분 전</div>
-      <div class="end full">줄 닫기 <span class="say in">“오늘 체험은 여기까지예요. 죄송해요.”</span></div>
-    </div>
-  </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>9</span></div></section>
-
-<!-- ============ 상황 3/5 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">5 · 상황별 대응 (3/5)</span>
-  <div class="flow">
-    <h3><span class="n">6</span>화면이 멈췄어요 · 프로그램이 꺼졌어요</h3>
-    <div class="when"><b>이럴 때</b>영상 · 글자가 멈춤 · 검은 화면이 계속 · 창이 사라지고 바탕화면이 보임</div>
-    <div class="lad">
-      <div class="st full">시각 · 장면 메모하고 <span class="say in">“잠깐만요, 다시 켤게요. 30초쯤 걸려요.”</span></div>
-      <div class="dn">▼</div>
-      <div class="q">운영 화면 버튼이 눌리나요?</div><div class="yes">예</div><div class="alt"><b>“프로그램 다시 켜기”</b> <span class="hold">2초 누르기</span> → 저절로 껐다 켜짐 → <b>약 30초</b> 뒤 보정 대기 화면</div>
-      <div class="dn">▼ 아니요 (완전히 멈춤 · 창이 사라짐)</div>
-      <div class="st full"><b class="k h"><span>Ctrl</span></b>+<b class="k h"><span>Shift</span></b>+<b class="k h"><span>Q</span></b> <span class="hold">2초</span> → 안 되면 <b class="k w">Alt</b>+<b class="k w">F4</b> → 그래도 안 되면 <b class="k w">Ctrl</b>+<b class="k w">Shift</b>+<b class="k w">Esc</b> 작업 관리자에서 ADHD 끝내기 (창이 이미 없으면 건너뛰기)</div>
-      <div class="dn">▼</div>
-      <div class="st full">바탕화면 <b>ADHD.exe</b> 더블클릭 → <b>약 30초</b> → 보정 대기 화면</div>
-      <div class="dn">▼</div>
-      <div class="end full">관객이 원하면 처음부터 (손을 머리 옆에). 두 번 넘게 반복되면 팀원에게 알리기 (Player.log)</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">7</span>블루투스 키보드 · 마우스가 안 먹어요</h3>
-    <div class="when"><b>이럴 때</b>키를 눌러도 반응 없음 · 커서가 안 움직임</div>
-    <div class="lad">
-      <div class="st full">전원 스위치 · 배터리 확인 → 마우스를 움직여 보기 (다른 키를 연달아 누르지 않기)</div>
-      <div class="dn">▼</div>
-      <div class="q">살아났나요?</div><div class="yes">예</div><div class="end">그대로 진행</div>
-      <div class="dn">▼ 아니요</div>
-      <div class="st full">예비 <b>유선</b> 키보드 · 마우스를 PC USB에 꽂기 (자리 <span class="blank" style="min-width:24mm"></span>). 키는 똑같이 써요</div>
-      <div class="dn">▼</div>
-      <div class="end full">블루투스 다시 연결은 관객이 끝난 뒤. 설정 창을 닫고 운영 화면을 한 번 클릭해 ADHD로 돌아오기</div>
-    </div>
-  </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>10</span></div></section>
-
-<!-- ============ 상황 4/5 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">5 · 상황별 대응 (4/5)</span>
-  <div class="flow">
-    <h3><span class="n">8</span>화면이 어긋났어요 · 프로젝터가 꺼졌어요</h3>
-    <div class="when"><b>이럴 때</b>그림이 스크린 밖으로 나감 · 기울어짐 · 스크린이 깜깜함 · 작품이 운영 모니터에 뜸</div>
-    <div class="lad">
-      <div class="q">프로젝터가 꺼졌나요?</div><div class="yes">예</div><div class="alt">리모컨으로 켜기 → 밝아질 때까지 기다리기 → 작품 창이 제자리가 아니면 상황 6 (다시 켜기)</div>
-      <div class="dn">▼ 아니요 (켜져 있는데 어긋남)</div>
-      <div class="q">작품이 운영 모니터에 떴나요?</div><div class="yes">예</div><div class="alt">디스플레이 설정에서 프로젝터 = 주 디스플레이 확인 → 상황 6 (다시 켜기)</div>
-      <div class="dn">▼ 아니요</div>
-      <div class="end full">관객이 끝난 뒤 <b class="k g">G</b> 격자 → 자홍 테두리를 스크린 가장자리에 맞게 프로젝터 줌 · 위치 조정 → <b class="k g">G</b>로 끄기</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">9</span>소리가 안 나요 · 너무 커요</h3>
-    <div class="when"><b>이럴 때</b>대사 · 효과음이 안 들림 · 옆 부스까지 울림</div>
-    <div class="lad">
-      <div class="q">소리가 아예 안 나나요?</div><div class="yes">예</div><div class="alt">스피커 전원 · 손잡이 · 케이블 → Windows 음량이 음소거인지, 출력 장치가 스피커인지 → 바꿔도 안 나면 관객이 끝난 뒤 상황 6</div>
-      <div class="dn">▼ 너무 크거나 작아요</div>
-      <div class="end full">운영 화면 음량이나 스피커 손잡이로 조절 → 아침에 적은 값 근처로 (4쪽)</div>
-    </div>
-  </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>11</span></div></section>
-
-<!-- ============ 상황 5/5 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">5 · 상황별 대응 (5/5)</span>
-  <div class="flow">
-    <h3><span class="n">10</span>윈도우 알림 · 업데이트 창이 떴어요</h3>
-    <div class="when"><b>이럴 때</b>화면 구석에 알림 · “업데이트 / 다시 시작” 창 · 작업 표시줄이 보임</div>
-    <div class="lad">
-      <div class="q">작은 알림인가요?</div><div class="yes">예</div><div class="alt">건드리지 않고 기다리면 사라져요. 관객이 끝난 뒤 방해 금지 켜기</div>
-      <div class="dn">▼ 아니요 (창 · 다시 시작 안내)</div>
-      <div class="st full">절대 “지금 다시 시작”을 누르지 않아요. 관객이 끝날 때까지 그대로</div>
-      <div class="dn">▼ 관객이 끝난 뒤</div>
-      <div class="end full">“나중에” · 닫기 → 업데이트 일시 중지 · 방해 금지 확인 → 운영 화면을 한 번 클릭해 ADHD로 (키가 안 먹으면 상황 6)</div>
-    </div>
-  </div>
-
-  <div class="flow">
-    <h3><span class="n">11</span>하루 운영 (점심 교대 · 마감)</h3>
-    <div class="when"><b>이럴 때</b>교대 · 식사 · 하루 끝</div>
-    <div class="lad">
-      <div class="st full"><b>교대</b>는 관객이 끝난 뒤에. 넘겨줄 것 세 가지: 지금까지 있었던 문제 · 음량 값 · 예비 유선 키보드 자리</div>
-      <div class="dn">▼</div>
-      <div class="q">혼자 남나요?</div><div class="yes">예</div><div class="alt">1쪽 카드를 운영 책상 위에 펼쳐 두기 · 6쪽 “혼자일 때 순서”</div>
-      <div class="dn">▼</div>
-      <div class="st full"><b>자리를 비울 때</b>는 관객이 없을 때만, 프로그램은 켜 둔 채로 (보정 대기 화면)</div>
-      <div class="dn">▼ 목 16:50 · 금 13:50쯤</div>
-      <div class="end full">줄 닫기 → 마지막 관객 → 5쪽 저녁 끄기 체크리스트</div>
-    </div>
-  </div>
-
-  <div class="box gray">
-    <h3>어떤 상황이든</h3>
-    <ul>
-      <li>먼저 관객에게 한마디 하고 나서 손을 움직여요. 말없이 키보드를 두드리면 관객이 불안해해요.</li>
-      <li>“어? 왜 이러지” 같은 혼잣말은 하지 않아요. <span class="say in">“잠깐만요.”</span>면 충분해요.</li>
-      <li>모르겠으면 <b>R 1초 꾹</b>으로 처음으로 돌리고, 그래도 안 되면 다시 켜기(상황 6). 둘 다 전시를 망가뜨리지 않아요.</li>
-    </ul>
-  </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>12</span></div></section>
-
-<!-- ============ 12. 하면 안 되는 것 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">6 · 하면 안 되는 것</span>
-  <h1>전시 중에 하지 않아요</h1>
-  <p class="lead">대부분 “키가 안 먹게 되거나 화면이 어긋나는” 일로 이어져요.</p>
-
-  <div class="dont"><div class="x"></div><div><b>다른 프로그램 클릭 · 열기</b><br><span class="small">탐색기 · 브라우저 · 메신저 등. ADHD 창에서 포커스가 빠지면 키가 안 먹어요.</span></div><div class="instead">운영 모니터에는 운영 화면만. 개인 일은 휴대폰으로</div></div>
-  <div class="dont"><div class="x"></div><div><b>Alt+Tab · 창 크기 바꾸기 · 창 끌기</b><br><span class="small">작품 창이 프로젝터 밖으로 밀리거나 비율이 틀어져요.</span></div><div class="instead">문제가 생기면 끄고 다시 켜기 (상황 6)</div></div>
-  <div class="dont"><div class="x"></div><div><b>키보드 아무 키나 누르기</b><br><span class="small">막혀 있지만 습관이 되면 실수해요.</span></div><div class="instead">1쪽 카드의 키만</div></div>
-  <div class="dont"><div class="x"></div><div><b>웹캠 · 프로젝터 · 의자 옮기기</b><br><span class="small">시선 맞추기와 화면 격자가 다 틀어져요.</span></div><div class="instead">옮겨졌으면 관객이 끝난 뒤 G 격자로 다시 맞추기</div></div>
-  <div class="dont"><div class="x"></div><div><b>케이블 밟기 · 당기기 · 위로 지나가게 두기</b></div><div class="instead">바닥 테이프 확인, 관객 동선에서 치우기</div></div>
-  <div class="dont"><div class="x"></div><div><b>관객 촬영하기</b><br><span class="small">체험 중인 관객 얼굴 · 모습을 찍지 않아요.</span></div><div class="instead">기록 사진은 관객이 없을 때 빈 부스만</div></div>
-  <div class="dont"><div class="x"></div><div><b>진단처럼 말하기 · 훈계하기</b><br><span class="small">“ADHD 있으세요?”, “이렇게 하면 안 돼요” 같은 말.</span></div><div class="instead">“정답은 없어요” · “함께해 주셔서 고마워요”</div></div>
-  <div class="dont"><div class="x"></div><div><b>관객 개인 정보 받기</b><br><span class="small">이름 · 연락처를 묻거나 적지 않아요. 프로그램은 관객 수 · 시간만 남기고 얼굴은 저장하지 않아요.</span></div><div class="instead">“저장하지 않아요”라고 안심시키기</div></div>
-  <div class="dont"><div class="x"></div><div><b>관객이 떠났는데 대신 골라 끝까지 보내기</b></div><div class="instead"><b>R</b> 1초 꾹으로 처음으로</div></div>
-  <div class="dont"><div class="x"></div><div><b>Windows 업데이트 “지금 다시 시작”</b></div><div class="instead">“나중에” (상황 10)</div></div>
-  <div class="dont"><div class="x"></div><div><b>관객 앞에서 당황한 티 내기</b><br><span class="small">“망했다”, “어? 왜 이래” 같은 말.</span></div><div class="instead">“잠깐만요” 한마디 뒤 순서대로</div></div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>13</span></div></section>
-
-<!-- ============ 13. 고장 대처표 ============ -->
-<section class="page"><div class="body">
-  <span class="kicker">7 · 고장 대처표</span>
-  <h1>증상별로 찾기</h1>
-  <table class="tight">
-    <tr><th style="width:27%">증상</th><th style="width:40%">먼저 할 것</th><th>안 되면</th></tr>
-    <tr><td class="sym">ADHD.exe를 눌러도 안 뜸</td><td>30초 기다리기 (시선 추적이 같이 켜져요). 작업 표시줄에 떠 있는지</td><td>PC 다시 시작 → 다시 실행. 그래도 안 되면 팀원에게 알리기</td></tr>
-    <tr><td class="sym">작품이 운영 모니터에 뜸 · 반만 보임</td><td>디스플레이 설정: 프로젝터 = 주 디스플레이, 3840×2160</td><td>Ctrl+Shift+Q 2초로 끄고 ADHD.exe 다시 실행</td></tr>
-    <tr><td class="sym">운영 화면이 안 보임</td><td><b class="k g">O</b> 누르기. 운영 모니터 전원 · 케이블 · “확장” 설정</td><td>키로 운영해도 전시는 그대로 돼요 (1쪽 카드)</td></tr>
-    <tr><td class="sym">손을 대도 빛이 안 차오름</td><td>운영 화면 미리보기의 가운데 빛 클릭(또는 누르고 있기)으로 시작</td><td>웹캠 · 시선 추적 문제일 수 있어요 → 아래 줄</td></tr>
-    <tr><td class="sym">시선이 아무에게도 안 잡힘</td><td>웹캠 연결 · 조명 · 운영 화면의 카메라 표시. 보정 화면에서 <b class="k g">F2</b> 카메라 확인</td><td><b class="k">2</b>로 운영하고 쉬는 시간에 다시 켜기. “시선 폴더 못 찾음” 빨간 글이면 <b>시선폴더_찾기.bat</b></td></tr>
-    <tr><td class="sym">영상이 끊기거나 느림 · FPS 40 아래 경고</td><td>관객이 끝날 때까지 그대로</td><td>관객이 끝난 뒤 “프로그램 다시 켜기”. 계속되면 팀원에게 알리기 (Player.log)</td></tr>
-    <tr><td class="sym">“파일 없음” 경고 · 영상 대신 검은 화면</td><td>BUILD_CHECK.txt가 “빠짐 0”인지</td><td>팀원에게 알리기 (빌드 다시 복사가 필요할 수 있어요)</td></tr>
-    <tr><td class="sym">키가 안 먹음</td><td>운영 화면을 한 번 클릭해 ADHD로 포커스. 키보드 전원</td><td>예비 유선 키보드 (상황 7) → 그래도 안 되면 운영 화면 “프로그램 다시 켜기”</td></tr>
-    <tr><td class="sym">R을 눌렀는데 처음으로 안 감</td><td>짧게 누르면 아무 일도 없어요. <b>1초 넘게</b> 꾹</td><td>운영 화면 “프로그램 다시 켜기”</td></tr>
-    <tr><td class="sym">화면이 멈춤 · 프로그램 꺼짐</td><td>운영 화면 “프로그램 다시 켜기” 2초 (상황 6)</td><td>Ctrl+Shift+Q 2초 / Alt+F4 → ADHD.exe. 두 번 넘게 반복되면 팀원에게 알리기</td></tr>
+  <span class="kicker">상황별 대응 (2/2)</span>
+  <h1>가끔 나는 상황</h1>
+  <table class="sit-t tight">
+    <tr><th style="width:27%">상황</th><th>할 일</th></tr>
+    <tr><td><span class="sn">키보드 · 마우스가 안 먹어요</span></td><td>전원 · 배터리 → 예비 <b>유선</b> 키보드 · 마우스를 USB에 (키는 똑같이) → 블루투스 다시 연결은 관객이 끝난 뒤, 설정 창을 닫고 운영 화면을 한 번 클릭해 ADHD로</td></tr>
+    <tr><td><span class="sn">화면이 어긋났어요 · 프로젝터가 꺼졌어요</span></td><td>꺼졌으면 리모컨으로 켜기. 작품이 운영 모니터에 뜨면 주 디스플레이 = 프로젝터 확인 → 다시 켜기. 어긋났으면 관객이 끝난 뒤 <b class="k g">G</b> 격자로 프로젝터 줌 · 위치 맞추기</td></tr>
+    <tr><td><span class="sn">윈도우 알림 · 업데이트 창</span></td><td>작은 알림은 두면 사라져요. <b>“지금 다시 시작”은 누르지 않기</b> → 관객이 끝난 뒤 “나중에” → 운영 화면 한 번 클릭해 ADHD로</td></tr>
+    <tr><td><span class="sn">운영 화면이 안 보여요 · 이상해요</span></td><td><b class="k g">O</b> · 모니터 전원 · “확장” 설정. 고장이면 <b>O</b>로 숨기고 프로젝터 화면에서 마우스로 직접 (커서가 안 보이면 <b>M</b>). 키는 그대로 돼요</td></tr>
+    <tr><td><span class="sn">ADHD.exe가 안 떠요</span></td><td>30초 기다리기 → PC 다시 시작 → 다시 실행 → 안 되면 팀원에게 알리기</td></tr>
+    <tr><td><span class="sn">“파일 없음” · FPS 40 아래 · 영상 끊김</span></td><td>관객이 끝날 때까지 그대로 → “프로그램 다시 켜기”. 파일 없음이면 BUILD_CHECK.txt “빠짐 0” 확인 후 팀원에게 알리기. “시선 폴더 못 찾음” 빨간 글이면 시선폴더_찾기.bat</td></tr>
+    <tr><td><span class="sn">줄이 길어요</span></td><td>기다리는 시간 = 앞 사람 수 × 약 6분 → <span class="say in">“20분쯤 걸릴 것 같아요.”</span> 체험을 건너뛰지 않아요. 마감 10분 전 줄 닫기</td></tr>
+    <tr><td><span class="sn">교대 · 자리 비움</span></td><td>관객이 끝난 뒤 교대 (지금까지의 문제 · 음량 값 · 예비 키보드 자리 넘기기). 자리를 비울 땐 대기 화면 그대로 켜 두기</td></tr>
   </table>
 
-  <div class="cols" style="margin-top:4mm">
-    <div class="box thick">
-      <h3>다시 켜는 데 걸리는 시간</h3>
-      <p>① 운영 화면 <b>“프로그램 다시 켜기” 2초 누르기</b> → 저절로 껐다 켜짐 → <b style="font-size:15pt">약 30초</b>.</p>
-      <p class="small">② 완전히 멈췄으면 <b>Ctrl+Shift+Q 2초</b>(또는 <b>Alt+F4</b>) → <b>ADHD.exe</b> 더블클릭 → 약 30초.</p>
-      <p class="small">관객에게: <span class="say in">“잠깐만요, 다시 켤게요. 30초쯤 걸려요.”</span></p>
-    </div>
-    <div class="box thick">
-      <h3>로그 · 점검 파일</h3>
-      <p class="small"><b>로그</b><br>%USERPROFILE%\AppData\LocalLow\<br>DefaultCompany\ADHD\Player.log</p>
-      <p class="small">다시 켜면 새 로그로 바뀌니, 문제가 난 직후 복사해 두면 좋아요. 사진 대신 이 파일을 보내 주세요.</p>
-      <p class="small"><b>BUILD_CHECK.txt</b> (빌드 폴더) — “빠짐 0”이어야 정상</p>
-    </div>
+  <h2>전시 중 하지 않아요</h2>
+  <div class="cols small">
+    <ul>
+      <li>다른 프로그램 클릭 · Alt+Tab · 창 크기 바꾸기 (키가 안 먹어요)</li>
+      <li>키보드 아무 키나 누르기</li>
+      <li>웹캠 · 프로젝터 · 의자 옮기기, 케이블 밟기</li>
+      <li>관객이 떠났는데 대신 골라 끝까지 보내기 (→ R 1초)</li>
+    </ul>
+    <ul>
+      <li>관객 촬영 · 이름이나 연락처 묻기</li>
+      <li>진단처럼 말하기 · 훈계하기</li>
+      <li>Windows “지금 다시 시작”</li>
+      <li>관객 앞에서 당황한 티 내기</li>
+    </ul>
   </div>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>14</span></div></section>
+  <p class="note">프로그램은 관객 수 · 시간만 남기고 얼굴은 저장하지 않아요. 로그: %USERPROFILE%\AppData\LocalLow\DefaultCompany\ADHD\Player.log (다시 켜면 새로 바뀌니 문제 직후 복사)</p>
+</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>6</span></div></section>
 
-<!-- ============ 14. 운영 화면 ============ -->
+<!-- ============ 7. 운영 화면 ============ -->
 <section class="page"><div class="body">
-  <span class="kicker">8 · 운영 화면 읽는 법</span>
+  <span class="kicker">운영 화면 읽는 법</span>
   <h1>운영 화면 <small>두 번째 모니터 · <b class="k g">O</b>로 켜고 끄기</small></h1>
   <p class="lead"><span class="stamp">설계 스케치 — 화면 캡처는 12/17에 교체</span> 운영 화면이 고장 나도 전시는 그대로 — 1쪽 키로 운영.</p>
 
@@ -680,16 +432,16 @@ img.full { width: 100%; display: block; }
 
   <table class="tight" style="margin-top:3mm">
     <tr><th style="width:19%">번호</th><th>읽는 법</th></tr>
-    <tr><td><span class="call">2</span>미리보기</td><td>관객이 보는 화면. <b>누르고 있을 때만</b> 관객 화면에 전달돼요(커서를 올려만 두면 아무 일 없음). 대기 화면에서는 <b>가운데 빛</b>을 클릭해 시작, 마우스 모드(<b class="k">2</b>)에서는 관객이 말한 생각을 클릭 — 관객 화면에는 커서 없이, 시선으로 고를 때처럼 골라져요.</td></tr>
-    <tr><td><span class="call">3</span>단계 · 시간</td><td>지금 장면(쉬운 이름)과 체험이 얼마나 지났는지. 보통 5~7분. 대기 화면에서는 “대기 · 손동작 기다림 (차오름 n%)” 또는 “손동작 못 씀 — 미리보기에서 가운데 빛 클릭”.</td></tr>
-    <tr><td><span class="call">4</span>입력</td><td>시선 / 마우스 중 무엇으로 진행 중인지, 카메라가 붙어 있는지, 얼굴이 잡히는지, 시선 추적 프로그램이 살아 있는지.</td></tr>
-    <tr><td><span class="call">5</span>경고</td><td>시선 30초 없음 → 상황 2 · 고르는 단계 2분 넘음 → 상황 4 · 카메라 끊김 → 상황 1 · 파일 없음 → 팀원에게 알리기 · FPS 40 아래 → 관객 끝난 뒤 “프로그램 다시 켜기” · 시선 폴더 못 찾음(빨간 글) → 시선폴더_찾기.bat</td></tr>
-    <tr><td><span class="call">6</span>버튼</td><td>다음 관객(1초 누르기 = <b>R</b>) · 마우스로(= <b>2</b>) · 시선 다시(= <b>1</b>) · 자세 맞추기(= <b>3</b>) · 소리 − / + · 화면 격자(= <b>G</b>) · <b>프로그램 다시 켜기(2초 누르기)</b> = 스스로 껐다 켜짐, 약 30초 뒤 보정 대기 화면.</td></tr>
-    <tr><td><span class="call">7</span>음량 · 관객</td><td>소리 크기(± 10%씩). 오늘 관객 수 · 평균 시간 (관객 수와 시간만 기록, 얼굴은 저장 안 함).</td></tr>
-    <tr><td><span class="call">1</span><span class="call">8</span>시각 · 상태</td><td>지금 시각(메모할 때 적기). FPS 60 근처가 정상. 에러는 경고 칸에 떠요 → 로그(1쪽).</td></tr>
+    <tr><td><span class="call">2</span>미리보기</td><td>관객이 보는 화면. <b>누르고 있을 때만</b> 관객 화면에 전달돼요(커서를 올려만 두면 아무 일 없음). 대기 화면에서는 <b>가운데 빛</b>을 눌러 시작, 마우스 모드(<b class="k">2</b>)에서는 관객이 말한 생각을 클릭 — 관객 화면에는 커서 없이, 시선으로 고를 때처럼 골라져요.</td></tr>
+    <tr><td><span class="call">3</span>단계 · 시간</td><td>지금 장면과 체험 시간(보통 5~7분). 대기 화면에서는 “대기 · 얼굴 보임 — 주먹으로 턱을 받치면 시작” / “대기 · 얼굴 안 보임 — 관객이 카메라 앞에 앉으면” / “대기 · 카메라 준비 중” / “대기 · 손동작 못 씀 → 미리보기에서 가운데 빛 누르기”. 시작하면 “시선 맞추기 중 (빛 따라 보기)”.</td></tr>
+    <tr><td><span class="call">4</span>입력</td><td>시선 / 마우스, 카메라 연결, 얼굴 잡힘, 시선 추적 프로그램이 살아 있는지.</td></tr>
+    <tr><td><span class="call">5</span>경고</td><td>시선 30초 없음 → 상황 ② · 고르는 단계 2분 넘음 → ④ · 카메라 끊김 → ① · 파일 없음 · FPS 40 아래 → 6쪽 · 시선 폴더 못 찾음(빨간 글) → 시선폴더_찾기.bat</td></tr>
+    <tr><td><span class="call">6</span>버튼</td><td>다음 관객(1초 = <b>R</b>) · 마우스로(= <b>2</b>) · 시선 다시(= <b>1</b>) · 자세 맞추기(= <b>3</b>) · 소리 − / + · 화면 격자(= <b>G</b>) · <b>프로그램 다시 켜기(2초 누르기)</b> = 스스로 껐다 켜짐, 약 30초 뒤 보정 대기 화면.</td></tr>
+    <tr><td><span class="call">7</span>음량 · 관객</td><td>소리 크기(± 10%씩). 오늘 관객 수 · 평균 시간 (관객 수와 시간만 기록).</td></tr>
+    <tr><td><span class="call">1</span><span class="call">8</span>시각 · 상태</td><td>지금 시각(메모할 때 적기). FPS 60 근처가 정상. 에러는 경고 칸에 떠요.</td></tr>
   </table>
   <p class="note" style="margin-top:2mm">운영 모니터에서 다른 프로그램을 열지 않아요. 운영 화면이 이상하면 <b>O</b>로 숨겨요 → 그때는 마우스가 <b>프로젝터 화면에서 바로</b> 움직여요. 프로젝터 화면의 생각에 커서를 올려 골라요(커서가 안 보이면 <b>M</b>).</p>
-</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>15</span></div></section>
+</div><div class="foot"><span>ADHD 전시 운영 매뉴얼 · 12/16 판</span><span>7</span></div></section>
 
 <script>
 window.addEventListener('load', function () {
