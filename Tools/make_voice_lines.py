@@ -158,6 +158,23 @@ def main():
         if not os.path.exists(src):
             sys.exit("테이크 없음: " + os.path.relpath(src, R))
         dst = os.path.join(R, *l["file"].split("/"))
+        # 12/16: squeeze = [[시작초, 끝초, 남길초], ...] (테이크 원본 기준 초) → 그 구간(말 사이 쉼)을 남길초만 남기고 줄임.
+        #        구간 앞쪽 절반 · 뒤쪽 절반을 남겨 이어 붙임 (쉼 안이라 이음매 소리 없음). trim_start보다 먼저 적용
+        if l.get("squeeze"):
+            import tempfile
+            cuts, t = [], 0.0
+            for s0, s1, keep in sorted(l["squeeze"]):
+                h = float(keep) / 2
+                cuts.append((t, float(s0) + h)); t = float(s1) - h
+            parts = "".join(f"[0:a]atrim=start={a0}" + (f":end={a1}" if a1 is not None else "") + f",asetpts=PTS-STARTPTS[p{i}];"
+                            for i, (a0, a1) in enumerate(cuts + [(t, None)]))
+            n = len(cuts) + 1
+            tmp = os.path.join(tempfile.gettempdir(), f"_sq_{l['id']}.wav")
+            ff(["-i", src, "-filter_complex", parts + "".join(f"[p{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[o]",
+                "-map", "[o]", "-ar", "44100", "-ac", "1", tmp])
+            src = tmp
+        # 12/16: post_af = 거리 필터 뒤에 더 거는 ffmpeg 필터 (V09: 압축 + 음량 올림 + 리미터. Unity vol은 1.0이 끝이라)
+        post_af = ("," + l["post_af"]) if l.get("post_af") else ""
         # 앞뒤 무음 자르기 → 거리 · 전화 필터 → 음량 맞춤. 끝에 0.15초 페이드아웃 (클릭 방지)
         # 12/15: trim_start = 테이크 앞 N초 버림 (앞 웃음 숨 등), filter_split = {"at": 초, "to": 필터, "xf": 교차초}
         #        → at초까지 filter, 그 뒤 to 필터로 xf초 교차 (V17: 멀리서 외치다 가까워짐 far → mid)
@@ -170,10 +187,10 @@ def main():
             fa = f"volume='if(lt(t,{t0}),1,if(lt(t,{t1}),({t1}-t)/{t1 - t0},0))':eval=frame"
             fb = f"volume='if(lt(t,{t0}),0,if(lt(t,{t1}),(t-{t0})/{t1 - t0},1))':eval=frame"
             fc = (f"[0:a]{trim},asplit=2[a][b];[a]{F[l['filter']]},aresample=44100,{fa}[x];"
-                  f"[b]{F[sp_['to']]},aresample=44100,{fb}[y];[x][y]amix=inputs=2:normalize=0,{tail}[o]")
+                  f"[b]{F[sp_['to']]},aresample=44100,{fb}[y];[x][y]amix=inputs=2:normalize=0{post_af},{tail}[o]")
             ff(["-i", src, "-filter_complex", fc, "-map", "[o]", "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
         else:
-            af = f"{trim},{F[l['filter']]},{tail}"
+            af = f"{trim},{F[l['filter']]}{post_af},{tail}"
             ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
         if l.get("take") != a.take:     # 12/15: 고른 테이크를 json에 남김 (듣기 페이지 Tools/build_voice_listen.py가 ★로 표시)
             l["take"] = a.take

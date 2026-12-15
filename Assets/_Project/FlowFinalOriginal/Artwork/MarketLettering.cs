@@ -67,7 +67,7 @@ internal sealed class MarketLettering : IDisposable
 
     public MarketLettering(MarketThoughtChat chat)
     {
-        string A(int i) => chat != null ? chat.Answer(i) : new[]{"치약","파워레인저","푸앙이","별 보기"}[i];
+        string A(int i) => MarketThoughtChat.NoSurveyAnswer(i);   // 12/16: 설문 답 · 설문 예시를 쓰지 않고 화면 속 물건으로 고정
         Main = new[]{ "일단 고기\n담으러 가볼까", "아까 사려던 게\n뭐였더라", "오 레고 코너다",
             "저기 "+A(0)+"\n행사하네?", "저기는 라면\n시식행사 중인가?",
             "뭐지,\n연락 왔나?", "아까 그 고양이\n사진 다시 볼까?", "지난번 캠핑\n진짜 재밌었는데", "어? "+A(2)+"다!" };   // 12/15 고양이 사진: 사진을 다시 보려는 마음으로 (사용자 메모 MA-6, Docs/COLLAB.md)

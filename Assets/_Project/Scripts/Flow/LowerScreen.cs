@@ -942,6 +942,7 @@ namespace ADHD.Flow
 
         void SetLabel(string id, string note)
         {
+            if (id != shownCut) cutBeforeShown = shownCut;   // 12/16 바로 앞에 보인 컷 (지우면 null부터) — 폰 화면이 꼬리별로 다를 때 (LowerScreenPhone m_catcamp)
             shownCut = id; labelText = $"{id}  {note}"; label.text = showCutLabel ? labelText : "";
             if (!callOn && callGroup != null && !IsCallCut(id)) callGroup.alpha = 0f;     // 12/15: 폰 없는 컷이 뜨는 그 프레임부터 폰 화면 끔 (한 프레임 남던 것)
         }
