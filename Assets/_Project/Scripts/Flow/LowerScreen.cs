@@ -168,6 +168,7 @@ namespace ADHD.Flow
         int callShownSecond = -2;
         RectTransform callPhone;               // 폰 화면 판 (callScreen 자리, 또는 phone_track을 따라 움직임)
         Text callClockSmall, callClockBig, callMissedText;
+        float phWakeSeen;                      // 12/15 지난 프레임의 phWake (꺼지는 중인지)
         JObject phoneTrack;                    // flow.json phone_track: 컷 → [[t, cx, cy, w, h, rot], ...] (Tools/blender_phone_track.py)
 
         /// 떨어진 생각이 내려앉는 자리 (위쪽 1/4). ThoughtScreen이 떨어뜨릴 목표로 씀
@@ -397,13 +398,21 @@ namespace ADHD.Flow
                 callPhone.localScale = Vector3.one; callPhone.localRotation = Quaternion.identity; callPhone.gameObject.SetActive(true);
                 return;
             }
-            float t = CutTime01; JArray a = null, b = null;
-            foreach (var row in tr.OfType<JArray>()) { if ((float)row[0] <= t) a = row; else { b = row; break; } }
+            float t = CutTime01; int ia = -1;
+            for (int j = 0; j < tr.Count; j++) { if ((float)tr[j][0] <= t) ia = j; else break; }
+            JArray a = ia >= 0 ? (JArray)tr[ia] : null, b = ia >= 0 && ia + 1 < tr.Count ? (JArray)tr[ia + 1] : null;
             bool seen = a != null && (b == null ? t - (float)a[0] < 0.03f : (float)b[0] - (float)a[0] < 0.05f);   // 표본 사이가 벌어지면 폰이 안 보이던 구간
             callPhone.gameObject.SetActive(seen);
             if (!seen) return;
             float k = b == null ? 0f : Mathf.InverseLerp((float)a[0], (float)b[0], t);
-            float V(int i) => Mathf.Lerp((float)a[i], (float)(b ?? a)[i], k);
+            // 12/15: 표본 사이를 직선으로 이으면 표본마다 꺾여 떨려 보였음 → 같은 구간 안의 앞뒤 표본까지 보는 Catmull-Rom (표는 Tools/phone_track_smooth.py로 미리 부드럽게 함)
+            JArray a0 = ia > 0 && (float)a[0] - (float)tr[ia - 1][0] < 0.05f ? (JArray)tr[ia - 1] : a;
+            JArray b1 = b != null && ia + 2 < tr.Count && (float)tr[ia + 2][0] - (float)b[0] < 0.05f ? (JArray)tr[ia + 2] : (b ?? a);
+            float V(int i)
+            {
+                float p0 = (float)a0[i], p1 = (float)a[i], p2 = (float)(b ?? a)[i], p3 = (float)b1[i];
+                return 0.5f * (2f * p1 + (-p0 + p2) * k + (2f * p0 - 5f * p1 + 4f * p2 - p3) * k * k + (-p0 + 3f * p1 - 3f * p2 + p3) * k * k * k);
+            }
             var c = new Vector2(V(1), V(2));
             callPhone.anchorMin = callPhone.anchorMax = c; callPhone.anchoredPosition = Vector2.zero;
             var size = frame.rect.size; var fr0 = size;
@@ -411,8 +420,11 @@ namespace ADHD.Flow
             // 12/15: 잰 자리는 테두리 포함 → 한쪽씩 폭의 phoneBezel만큼 안으로 (세로는 같은 픽셀 수 = 화면 비율로 바꿈)
             // 12/15 점검: 폰이 올라오거나 움직이는 동안은 잰 자리와 영상이 조금 어긋나 테두리 안쪽에 영상의 하얀 화면이 가는 선으로 보였음(S0-1) →
             // 움직이는 동안은 안쪽 여백을 거의 0으로(검은 판이 하얀 화면 끝까지 덮음), 멈추면 원래 여백으로 천천히
-            float wantBezel = PhoneSteady(shownCut) ? phoneBezel : phoneBezelMoving;
-            bezelNow = bezelNow < 0f ? wantBezel : Mathf.MoveTowards(bezelNow, wantBezel, Time.deltaTime * 0.08f);
+            // 12/15: 예전엔 PhoneSteady가 깜빡일 때마다 여백 목표가 바뀌어 켜진 화면이 천천히 커졌다 작아졌다 함 →
+            // 켜져 있는 동안은 늘 같은 여백, 꺼지며 어두워지는 동안만 넓게 덮고, 다 꺼지면(판이 안 보일 때) 원래 여백으로 바로 돌림
+            bool fading = phWake < phWakeSeen - 1e-5f; phWakeSeen = phWake;
+            float wantBezel = fading ? phoneBezelMoving : phoneBezel;
+            bezelNow = bezelNow < 0f || phWake <= 0.001f ? phoneBezel : Mathf.MoveTowards(bezelNow, wantBezel, Time.deltaTime * 0.08f);
             float bw = V(3) * bezelNow, bh = bw * (fr0.x / Mathf.Max(1f, fr0.y));
             callPhone.localScale = new Vector3(Mathf.Max(0.001f, V(3) - 2f * bw) / callScreen.width, Mathf.Max(0.001f, V(4) - 2f * bh) / callScreen.height, 1f);
             callPhone.localRotation = Quaternion.Euler(0f, 0f, V(5));

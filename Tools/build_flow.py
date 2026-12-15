@@ -486,6 +486,13 @@ def build():
         if _c in flow.get("phone_track", {}) and _c not in _video_cuts:
             _n, _rm = PACE[_c]
             flow["phone_track"][_c] = [[_pace_at(_c, r[0])] + r[1:] for r in flow["phone_track"][_c] if not any(_a <= r[0] * _n < _b for _a, _b in _rm)]
+    # 12/15 폰 화면이 늘었다 줄었다 · 떨림: 컷마다 세로/가로 비율 하나로, 튀는 표본 빼고, 앞뒤로 같이 보는 부드럽게 하기 (Tools/phone_track_smooth.py)
+    import phone_track_smooth as _pts
+    for _c, _rows in list(flow.get("phone_track", {}).items()):
+        _mp4 = os.path.join(ROOT, "Art", "Video", "play", _c + ".mp4")
+        try: _w, _h, _n, _fps = _pts.probe(_mp4); _sec = _n / _fps
+        except Exception: _sec = 5.0
+        flow["phone_track"][_c] = _pts.stabilize(_rows, _sec, cut=_c)
     # 12/11: 화면이 이어지는 컷 쌍 "앞>뒤" (Tools/build_oneshot_groups.py). 따로 뽑은 영상의 이음새라 Unity가 눈 깜빡임으로 넘김
     seams = []
     for _sc in ("mart", "camp"):

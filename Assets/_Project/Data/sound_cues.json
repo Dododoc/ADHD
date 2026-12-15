@@ -420,16 +420,6 @@
    "prev": null
   },
   {
-   "id": "s_vibrate_MA5",
-   "file": "Assets/_Project/Audio/SFX/sfx15_phone_vibrate.wav",
-   "cut": "MA-5",
-   "at": 0.0,
-   "vol": 0.45,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
    "id": "s_beep_K21_a",
    "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
    "cut": "K2-1",

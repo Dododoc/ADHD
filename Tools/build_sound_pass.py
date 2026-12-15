@@ -133,7 +133,7 @@ def main():
         ("s_rustle_E40", s_rustle, "E4-0", 0.2, 0.5),         # 다리 떨기 옷 스침 (E4-0 흔들림과 같이)
         ("s_can_open_E52b", s_can, "E5-2b", 2.1, 0.6),        # 캔을 내밀 때 칙 (엔딩 검토 E5 맥주)
         ("s_door_open_O4", s_door_o, "O-4", 1.3, 0.7),
-        ("s_vibrate_MA5", s_vib, "MA-5", 0.0, 0.45),
+        # 12/15: MA-5 진동은 LowerScreenPhone(lock_buzz, PhoneSounds/buzz)이 이미 냄 → 겹쳐서 뺌
         ("s_beep_K21_a", s_beep, "K2-1", 0.8, 0.25),
         ("s_beep_K21_b", s_beep, "K2-1", 2.2, 0.25),
         ("s_trunk_K31b", s_trunk, "K3-1b", 2.3, 0.7),

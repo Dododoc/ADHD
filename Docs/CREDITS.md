@@ -10,3 +10,5 @@
 - 폰 속 사진 (마시멜로 · 지난번 캠핑 · 인별 저장 · 앨범 표지 'Golden Hour Drive'): ChatGPT로 만든 그림 (12/14, `Art/Concept/phone_photos_1214/`)
 
 - 12/15 첫 소리 패스 (모두 Freesound CC0, 표 `Docs/SOUND_PASS_1215.md`): kyles #451181, Nox_Sound #522223, felix.blume #689715, elricadavis #764617, gecop #521767, LukaCafuka #750874 · #783813, HECKFRICKER #729395, NachtmahrTV #556689, metaxis #708216, #144418 (C-17), jackthemurray #433591, producerdan #333320, tec_studio #98491 (Walking1_gravel), nicoproson #642773, bevibeldesign #316643, WasabiWielder #334218, MarviinR #523322
+
+- 12/15 폰 소리 (iPhone 느낌, Apple 소리는 쓰지 않음 · 후보 `Art/Audio/work/phone_1215/`, 스크립트 `Tools/phone_sounds_1215.py`): 진동 `PhoneSounds/buzz.wav` — mobaudio #384485 "cell phone vibrate wood table_loopable" (CC0), 벨소리 `PhoneSounds/ring.wav` — pogmothoin #351284 "Incoming call - Marimba ringtone sound" (CC BY 4.0, https://freesound.org/people/pogmothoin/sounds/351284/), 문자음 `message.wav` · 알림음 `notify.wav` — 직접 합성 (numpy)
