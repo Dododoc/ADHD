@@ -1,0 +1,347 @@
+using System;
+using System.Reflection;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace ADHD.Ops
+{
+    /// 운영자 화면 (2번 모니터). 관객 화면 미리보기 + 지금 단계 · 체험 시간 · 시선 상태 · 경고 + 버튼.
+    /// 미리보기를 클릭하면 그 자리를 관객 화면에서 마우스로 고른 것처럼 넘긴다 (ExhibitInputGuard가 마우스 이벤트를 바꿈).
+    /// 모니터가 하나면 켜지지 않고, 관객 화면 마우스는 예전처럼 그대로 쓴다. O 키로 숨기기/보이기.
+    /// 이 화면의 코드가 에러를 내도 전시 흐름에는 영향이 없게 Update 전체를 감싼다.
+    /// 설계: Docs/superpowers/specs/2026-12-16-exhibit-ops-design.md 4-5, 6-3
+    public sealed class OperatorScreen : MonoBehaviour
+    {
+        /// 에디터 시험용: 2번 모니터 대신 관객 화면(0번) 위에 덮어 그림
+        public static bool EditorPreviewOnMain;
+        public static OperatorScreen Instance { get; private set; }
+        /// 운영 화면이 떠 있어 관객 화면 마우스를 미리보기 클릭으로만 받는 중인지
+        public static bool Active => Instance && Instance.shown;
+
+        const float RefW = 1920f, RefH = 1080f;
+        const float NoGazeWarn = 30f, ChooseWarn = 120f, LowFps = 40f;
+
+        int display = 1;
+        bool shown = true;
+        Canvas canvas;
+        RectTransform previewRt;
+        RawImage preview;
+        RenderTexture shot;
+        Text title, status, warn, footer;
+        readonly (string label, Action act, bool hold)[] buttonDefs = new (string, Action, bool)[6];
+        RectTransform[] buttons = new RectTransform[6];
+        Image[] buttonFill = new Image[6];
+        Font font;
+
+        // 운영 화면 쪽 실제 커서 (ExhibitInputGuard가 채움)
+        public static int RawDisplay { get; private set; } = -1;
+        public static Vector2 RawPos { get; private set; }
+        static bool rawLeft;
+        int heldButton = -1; float heldTime; bool prevLeft;
+
+        float visitStart = -1, lastGaze, chooseSince = -1, fps = 60f, nextShot;
+        int errors; string lastError = "";
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (Instance || !ExhibitOps.ExhibitMode) return;
+            bool second = !Application.isEditor && Display.displays.Length > 1;
+            if (!second && !(Application.isEditor && EditorPreviewOnMain))
+            {
+                Debug.Log($"[Ops] 운영 화면 없음 (디스플레이 {Display.displays.Length}개) — 관객 화면 마우스 그대로");
+                return;
+            }
+            var go = new GameObject("Operator Screen");
+            DontDestroyOnLoad(go);
+            go.AddComponent<OperatorScreen>();
+        }
+
+        void Awake()
+        {
+            Instance = this;
+            display = Application.isEditor && EditorPreviewOnMain ? 0 : 1;
+            if (display == 1) Display.displays[1].Activate();
+            font = Font.CreateDynamicFontFromOSFont(new[] { "Malgun Gothic", "맑은 고딕", "Arial" }, 28);
+            Build();
+            Application.logMessageReceived += OnLog;
+            SceneManager.activeSceneChanged += (_, s) => { if (s.name == "FlowFinal") visitStart = Time.unscaledTime; else visitStart = -1; chooseSince = -1; };
+            Debug.Log($"[Ops] 운영 화면 켬 (디스플레이 {display}, {Display.displays.Length}개)");
+        }
+
+        void OnDestroy() { Application.logMessageReceived -= OnLog; if (shot) shot.Release(); if (Instance == this) Instance = null; }
+
+        void OnLog(string msg, string stack, LogType type)
+        {
+            if (type != LogType.Error && type != LogType.Exception) return;
+            errors++; lastError = msg.Length > 80 ? msg.Substring(0, 80) : msg;
+        }
+
+        // ---------- UI ----------
+        void Build()
+        {
+            if (display == 1)
+            {
+                var cam = new GameObject("Operator Camera").AddComponent<Camera>();
+                cam.transform.SetParent(transform);
+                cam.targetDisplay = 1; cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = new Color(.06f, .06f, .07f); cam.cullingMask = 0; cam.depth = 100;
+            }
+            canvas = new GameObject("Operator Canvas").AddComponent<Canvas>();
+            canvas.transform.SetParent(transform);
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.targetDisplay = display; canvas.sortingOrder = 32000;
+            var scaler = canvas.gameObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(RefW, RefH); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;   // 어떤 모니터 비율이든 1920×1080 배치가 통째로 들어감
+            var root = (RectTransform)canvas.transform;
+            Box(root, new Rect(0, 0, RefW, RefH), new Color(.06f, .06f, .07f, display == 0 ? .92f : 1f));
+
+            // 왼쪽: 관객 화면 미리보기 (2496×2160 비율 그대로)
+            float ph = RefH - 80, pw = ph * ExhibitionWallAspect;
+            previewRt = Box(root, new Rect(20, 60, pw, ph), Color.black).rectTransform;
+            preview = new GameObject("Preview").AddComponent<RawImage>();
+            preview.transform.SetParent(previewRt, false);
+            Fill((RectTransform)preview.transform);
+            preview.raycastTarget = false;
+            var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
+            hint.text = "↑ 여기를 클릭하면 관객 화면에서 고르기 (마우스 모드)";
+            hint.color = new Color(.6f, .6f, .65f);
+
+            // 오른쪽: 상태 · 경고 · 버튼
+            float x = 40 + pw, w = RefW - x - 20;
+            title = Label(root, new Rect(x, RefH - 70, w, 50), 34, TextAnchor.MiddleLeft);
+            status = Label(root, new Rect(x, RefH - 400, w, 320), 24, TextAnchor.UpperLeft);
+            warn = Label(root, new Rect(x, RefH - 560, w, 150), 26, TextAnchor.UpperLeft);
+            warn.color = new Color(1f, .45f, .35f);
+
+            buttonDefs[0] = ("다음 관객 (1초 누르기)", ExhibitOps.RequestNextVisitor, true);
+            buttonDefs[1] = ("마우스로 (2)", () => TapKey(Key.Digit2), false);
+            buttonDefs[2] = ("시선 다시 (1)", () => TapKey(Key.Digit1), false);
+            buttonDefs[3] = ("자세 맞추기 (3)", () => TapKey(Key.Digit3), false);
+            buttonDefs[4] = ("소리 −", () => Volume(-.1f), false);
+            buttonDefs[5] = ("소리 +", () => Volume(+.1f), false);
+            float bw = (w - 20) / 2, bh = 84, by = RefH - 680;
+            for (int i = 0; i < 6; i++)
+            {
+                var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 18), bw, bh);
+                var bg = Box(root, r, i == 0 ? new Color(.35f, .12f, .12f) : new Color(.18f, .19f, .22f));
+                buttons[i] = bg.rectTransform;
+                buttonFill[i] = Box(bg.rectTransform, new Rect(0, 0, 0, bh), new Color(.9f, .3f, .25f, .8f));
+                var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
+                t.text = buttonDefs[i].label;
+            }
+            footer = Label(root, new Rect(x, 20, w, 120), 20, TextAnchor.LowerLeft);
+            footer.color = new Color(.6f, .6f, .65f);
+            AudioListener.volume = PlayerPrefs.GetFloat("ops.volume", 1f);
+        }
+
+        const float ExhibitionWallAspect = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.WallHeight;
+
+        Image Box(RectTransform parent, Rect r, Color c)
+        {
+            var img = new GameObject("Box").AddComponent<Image>();
+            img.transform.SetParent(parent, false);
+            Place((RectTransform)img.transform, r);
+            img.color = c; img.raycastTarget = false;
+            return img;
+        }
+
+        Text Label(RectTransform parent, Rect r, int size, TextAnchor a)
+        {
+            var t = new GameObject("Text").AddComponent<Text>();
+            t.transform.SetParent(parent, false);
+            Place((RectTransform)t.transform, r);
+            t.font = font; t.fontSize = size; t.alignment = a; t.color = new Color(.92f, .92f, .94f);
+            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+            t.raycastTarget = false;
+            return t;
+        }
+
+        static void Place(RectTransform rt, Rect r)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = Vector2.zero;
+            rt.anchoredPosition = r.position; rt.sizeDelta = r.size;
+        }
+
+        static void Fill(RectTransform rt) { rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero; }
+
+        // ---------- 좌표 ----------
+        /// 운영 화면 픽셀 → 기준 1920×1080 좌표 (왼쪽 아래 원점)
+        Vector2 ToRef(Vector2 px) => px / Mathf.Max(.0001f, canvas.scaleFactor);
+
+        Rect RefRect(RectTransform rt) => new Rect(rt.anchoredPosition, rt.sizeDelta);
+
+        /// 운영 화면 위 커서를 관객 화면 좌표로. 미리보기 밖이면 false
+        public bool MapToVisitor(Vector2 operatorPx, out Vector2 visitorPx)
+        {
+            var p = ToRef(operatorPx);
+            var r = RefRect(previewRt);
+            visitorPx = default;
+            if (!r.Contains(p)) return false;
+            var uv = new Vector2((p.x - r.x) / r.width, (p.y - r.y) / r.height);
+            visitorPx = new Vector2(uv.x * Screen.width, uv.y * Screen.height);
+            return true;
+        }
+
+        /// ExhibitInputGuard → 운영 화면 커서 (어느 디스플레이인지 정한 뒤)
+        public static void SetRaw(int disp, Vector2 pos, bool left) { RawDisplay = disp; RawPos = pos; rawLeft = left; }
+        public int OperatorDisplay => display;
+
+        // ---------- 동작 ----------
+        static void TapKey(Key key)
+        {
+            var kb = Keyboard.current; if (kb == null) return;
+            InputSystem.QueueStateEvent(kb, new KeyboardState(key));
+            InputSystem.QueueStateEvent(kb, new KeyboardState(), InputState.currentTime + .05);
+        }
+
+        static void Volume(float d)
+        {
+            AudioListener.volume = Mathf.Clamp01(Mathf.Round((AudioListener.volume + d) * 10f) / 10f);
+            PlayerPrefs.SetFloat("ops.volume", AudioListener.volume); PlayerPrefs.Save();
+        }
+
+        void Update()
+        {
+            try { Tick(); }
+            catch (Exception e) { if (Time.frameCount % 300 == 0) Debug.LogWarning("[Ops] 운영 화면: " + e.Message); }
+        }
+
+        void Tick()
+        {
+            var kb = Keyboard.current;
+            if (kb != null && kb.oKey.wasPressedThisFrame) { shown = !shown; canvas.enabled = shown; }
+            if (!shown) return;
+            float dt = Time.unscaledDeltaTime;
+            if (dt > 0) fps = Mathf.Lerp(fps, 1f / dt, .05f);
+
+            // 버튼 (운영 화면 위 커서만)
+            bool onOp = RawDisplay == display;
+            int over = -1;
+            if (onOp)
+            {
+                var p = ToRef(RawPos);
+                for (int i = 0; i < buttons.Length; i++) if (RefRect(buttons[i]).Contains(p)) over = i;
+            }
+            bool down = onOp && rawLeft;
+            if (down && !prevLeft && over >= 0) { heldButton = over; heldTime = 0; if (!buttonDefs[over].hold) buttonDefs[over].act(); }
+            if (down && heldButton >= 0 && buttonDefs[heldButton].hold)
+            {
+                heldTime += dt;
+                if (heldTime >= ExhibitInputGuard.NextVisitorHold && heldTime - dt < ExhibitInputGuard.NextVisitorHold) buttonDefs[heldButton].act();
+            }
+            if (!down) heldButton = -1;
+            prevLeft = down;
+            float rProg = Mathf.Max(ExhibitInputGuard.RHoldProgress, heldButton == 0 ? Mathf.Clamp01(heldTime / ExhibitInputGuard.NextVisitorHold) : 0f);
+            buttonFill[0].rectTransform.sizeDelta = new Vector2(buttons[0].sizeDelta.x * rProg, buttons[0].sizeDelta.y);
+            for (int i = 1; i < buttons.Length; i++)
+                buttons[i].GetComponent<Image>().color = i == over ? new Color(.28f, .3f, .36f) : new Color(.18f, .19f, .22f);
+
+            UpdateStatus();
+        }
+
+        void LateUpdate()
+        {
+            if (!shown || display == 0 || Time.unscaledTime < nextShot) return;   // 에디터 시험(관객 화면 위에 덮음)에선 자기 자신을 비추므로 캡처 안 함
+            nextShot = Time.unscaledTime + .1f;
+            StartCoroutine(Capture());
+        }
+
+        System.Collections.IEnumerator Capture()
+        {
+            yield return new WaitForEndOfFrame();
+            int w = Screen.width, h = Screen.height;
+            if (!shot || shot.width != w || shot.height != h)
+            {
+                if (shot) shot.Release();
+                shot = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32);
+                preview.texture = shot;
+                preview.uvRect = SystemInfo.graphicsUVStartsAtTop ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
+            }
+            ScreenCapture.CaptureScreenshotIntoRenderTexture(shot);
+        }
+
+        // ---------- 상태 ----------
+        static readonly (string key, string text)[] PhaseNames =
+        {
+            ("survey", "풍경 질문 (시선 익히기)"), ("opening", "오프닝 (차 안)"), ("mart/choose", "마트 · 생각 고르는 중"),
+            ("mart", "마트 영상"), ("camp/choose", "캠핑장 · 생각 고르는 중"), ("camp", "캠핑장 영상"),
+            ("burnt", "탄 고기"), ("ending", "엔딩"), ("diary", "일기장 (곧 처음으로)"),
+        };
+
+        static string Friendly(string phase)
+        {
+            if (string.IsNullOrEmpty(phase)) return "-";
+            foreach (var (k, t) in PhaseNames) if (phase.StartsWith(k)) return t;
+            return phase;
+        }
+
+        FlowFinalOriginal.OriginalMediaArtFlow flow;
+        UniGazeTracker tracker;
+        MonoBehaviour routing;
+        float nextFind;
+
+        void UpdateStatus()
+        {
+            if (Time.unscaledTime >= nextFind)
+            {
+                nextFind = Time.unscaledTime + 1f;
+                if (!flow) flow = FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>();
+                if (!tracker) tracker = FindAnyObjectByType<UniGazeTracker>();
+                if (!routing) routing = FindAnyObjectByType<global::ExhibitionGazeRouting>();
+            }
+            string scene = SceneManager.GetActiveScene().name;
+            string phase = scene == "FlowFinal" && flow ? flow.Phase : null;
+            VisitLog.NotePhase(phase);
+            bool eyes = EyesOn();
+            if (eyes && tracker && tracker.FaceReady) lastGaze = Time.unscaledTime;
+            bool choosing = phase != null && phase.EndsWith("/choose");
+            if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
+
+            title.text = scene == "FlowFinal" ? Friendly(phase) : "시선 맞추기 · 다음 관객 대기";
+            var sb = new System.Text.StringBuilder();
+            if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
+            sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
+            if (tracker)
+                sb.AppendLine($"카메라: {(tracker.HasCameraFrame ? "정상" : "영상 없음")} {tracker.ActiveCameraName}  ·  얼굴 {(tracker.FaceReady ? "잡힘" : "없음")}  ·  모델 {(tracker.ModelReady ? "준비" : "준비 중")}");
+            else sb.AppendLine("시선 추적: 없음");
+            sb.AppendLine($"오늘 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
+            sb.AppendLine($"소리 {Mathf.RoundToInt(AudioListener.volume * 100)}%");
+            status.text = sb.ToString();
+
+            var w = new System.Text.StringBuilder();
+            if (scene == "FlowFinal" && eyes && Time.unscaledTime - lastGaze > NoGazeWarn) w.AppendLine($"⚠ {Time.unscaledTime - lastGaze:F0}초째 얼굴 없음 — 관객 확인 / 2 마우스");
+            if (chooseSince >= 0 && Time.unscaledTime - chooseSince > ChooseWarn) w.AppendLine($"⚠ 고르는 단계 {Time.unscaledTime - chooseSince:F0}초 — 관객이 떠났으면 다음 관객");
+            if (tracker && !tracker.HasCameraFrame && scene != "FlowFinal") w.AppendLine("⚠ 웹캠 영상 없음 — 연결 확인 · F2 카메라 바꾸기");
+            if (!string.IsNullOrEmpty(ExhibitOps.UniGazeNote) && !ExhibitOps.UniGazeNote.StartsWith("시선 폴더") && !ExhibitOps.UniGazeNote.StartsWith("환경")) w.AppendLine("⚠ " + ExhibitOps.UniGazeNote);
+            if (fps < LowFps) w.AppendLine($"⚠ 화면이 느림 {fps:F0} fps");
+            var d0 = Display.displays[0];
+            if (!Application.isEditor && (d0.systemWidth != 3840 || d0.systemHeight != 2160)) w.AppendLine($"⚠ 주 디스플레이 {d0.systemWidth}×{d0.systemHeight} — 프로젝터를 주 디스플레이 · 3840×2160으로");
+            if (errors > 0) w.AppendLine($"에러 {errors}개: {lastError}");
+            warn.text = w.ToString();
+
+            footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
+        }
+
+        static FieldInfo visitField, eyesField;
+        bool EyesOn()
+        {
+            if (!routing) return false;
+            try
+            {
+                visitField ??= routing.GetType().GetField("visit", BindingFlags.Instance | BindingFlags.NonPublic);
+                var visit = visitField?.GetValue(routing);
+                if (visit == null) return false;
+                eyesField ??= visit.GetType().GetField("eyes", BindingFlags.Instance | BindingFlags.NonPublic);
+                return eyesField != null && (bool)eyesField.GetValue(visit);
+            }
+            catch { return false; }
+        }
+
+        static string Clock(float s) => s < 0 ? "-" : $"{(int)(s / 60)}:{(int)(s % 60):00}";
+    }
+}

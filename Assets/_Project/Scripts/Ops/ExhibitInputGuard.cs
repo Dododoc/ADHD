@@ -45,6 +45,7 @@ namespace ADHD.Ops
 
         void OnEvent(InputEventPtr ev, InputDevice device)
         {
+            if (device is Mouse mouse) { if (ExhibitOps.ExhibitMode && (ev.IsA<StateEvent>() || ev.IsA<DeltaStateEvent>())) OnMouse(ev, mouse); return; }
             if (ExhibitOps.DebugKeys || device is not Keyboard kb) return;
             if (!ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>()) return;
             if (kb.rKey.ReadValueFromEvent(ev, out float r)) rDown = r > .5f;
@@ -53,6 +54,35 @@ namespace ADHD.Ops
                 if (key == null || Allowed(key.keyCode)) continue;
                 if (key.ReadValueFromEvent(ev, out float v) && v > 0f) key.WriteValueIntoEvent(0f, ev);
             }
+        }
+
+        /// 운영 화면이 떠 있으면 관객 화면 마우스는 미리보기 클릭으로만 (운영 화면 위 버튼 클릭 · 프로젝터 쪽 커서가 작품을 건드리지 않게)
+        static readonly Vector2 Parked = new Vector2(-10000f, -10000f);
+        void OnMouse(InputEventPtr ev, Mouse mouse)
+        {
+            var op = OperatorScreen.Instance;
+            if (!OperatorScreen.Active || op == null) return;
+            if (!mouse.position.ReadValueFromEvent(ev, out Vector2 pos)) return;
+            int disp = mouse.displayIndex.ReadValueFromEvent(ev, out int d) ? d : 0;
+            // 디스플레이 번호가 안 오는 환경: 주 화면 밖 좌표면 Display.RelativeMouseAt으로 판별
+            if (disp == 0 && (pos.x < 0 || pos.y < 0 || pos.x > Screen.width || pos.y > Screen.height))
+            {
+                var rel = Display.RelativeMouseAt(new Vector3(pos.x, pos.y, 0));
+                if (rel != Vector3.zero) { disp = (int)rel.z; pos = rel; }
+            }
+            bool left = mouse.leftButton.ReadValueFromEvent(ev, out float l) && l > .5f;
+            OperatorScreen.SetRaw(disp, pos, left);
+            if (disp == op.OperatorDisplay && op.MapToVisitor(pos, out var visitor))
+            {
+                mouse.position.WriteValueIntoEvent(visitor, ev);
+                mouse.displayIndex.WriteValueIntoEvent(0, ev);
+                return;
+            }
+            mouse.position.WriteValueIntoEvent(Parked, ev);
+            mouse.delta.WriteValueIntoEvent(Vector2.zero, ev);
+            mouse.leftButton.WriteValueIntoEvent(0f, ev);
+            mouse.rightButton.WriteValueIntoEvent(0f, ev);
+            mouse.scroll.WriteValueIntoEvent(Vector2.zero, ev);
         }
 
         void Update()
