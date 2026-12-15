@@ -1,17 +1,18 @@
 {
  "version": 1,
- "note": "대사 목록 (12/15 설계). t = 그 컷이 뜬 순간부터 초. flow가 있으면 Tools/voice_to_cues.py가 flow.json at x 영상 길이 (+offset)로 다시 계산. cut 'cue>X' = X 앞 cue_before 멈춤 동안(C# 연결 필요, Docs/VOICE_LINES.md 4장). 생성: Tools/make_voice_lines.py (--dry-run 기본). 12/15 사용자 결정 반영. voice_id는 Voice Library 한국어 원어민 목소리 — 무료 요금제는 API로 못 씀(402 paid_plan_required).",
+ "note": "대사 목록 (12/15 설계). t = 그 컷이 뜬 순간부터 초. flow가 있으면 Tools/voice_to_cues.py가 flow.json at x 영상 길이 (+offset)로 다시 계산. cut 'cue>X' = X 앞 cue_before 멈춤 동안(C# 연결 필요, Docs/VOICE_LINES.md 4장). 생성: Tools/make_voice_lines.py (--dry-run 기본). 12/15 사용자 결정 반영. voice_id는 Voice Library 한국어 원어민 목소리 — 무료 요금제는 API로 못 씀(402 paid_plan_required) → 12/15 웹사이트(Eleven v4)에서 2테이크씩 뽑아 Art/Audio/work/voice_raw/<id>_t1·t2.mp3. 고른 테이크는 lines[].take, 듣기 페이지 Art/Audio/work/voice_raw/listen.html.",
  "speakers": {
   "minsu": {
    "name": "민수",
-   "voice_id": "nrHAD53jYEGsNyVoQiv6",
+   "voice_id": "u5V9D9qTP25lmjepYOSC",
    "search": "Korean male 20s casual conversational",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Jinho - Natural Korean Friend (12/15 사용자 확정)"
+   "library_voice": "Lij - Conversational, Calm & Clear (12/15 사용자 다시 정함: 민수)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "friendB": {
    "name": "친구 (여) — 초록 옷, 앉아 있는 친구",
@@ -22,18 +23,20 @@
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Yeonmi - Young & Bright (12/15 사용자 확정)"
+   "library_voice": "Yeonmi - Young & Bright (12/15 사용자 확정)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "hero": {
    "name": "주인공 (남 20대, E3 엔딩에서만 말함)",
-   "voice_id": "u5V9D9qTP25lmjepYOSC",
+   "voice_id": "nrHAD53jYEGsNyVoQiv6",
    "search": "Korean young male soft fast-talking",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.05,
-   "library_voice": "Lij - Conversational, Calm & Clear (12/15 사용자 확정)"
+   "library_voice": "Jinho - Natural Korean Friend (12/15 사용자 다시 정함: 주인공)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "butcher": {
    "name": "정육 직원 (남 40대)",
@@ -44,40 +47,44 @@
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Sammy - Bright & Friendly Korean Male (12/15 사용자 확정)"
+   "library_voice": "Sammy - Bright & Friendly Korean Male (12/15 사용자 확정)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "sampler": {
    "name": "시식 직원 (여 50대)",
-   "voice_id": "9Ku8C93VEwiWE32xE45h",
+   "voice_id": "0oqpliV6dVSr9XomngOW",
    "search": "Korean middle-aged female warm friendly",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Bella - Korean Female, Warm & Natural (12/15 사용자 확정)"
+   "library_voice": "Jini - Warm & Intelligent Korean Female (12/15 무료 목소리로 바꿈, Bella는 유료 전용)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "cashier": {
    "name": "계산원 (여 30대)",
-   "voice_id": "6yh8zsNIy3q3oI4ztsmm",
+   "voice_id": "Ke7lBQC9SLN4LTm3dcNO",
    "search": "Korean female 30s polite service",
    "model": "eleven_v3",
    "stability": 1.0,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Suri - Conversational (12/15 사용자 확정)"
+   "library_voice": "Yona - Natural, Warm & Clear (12/15 무료 목소리로 바꿈, Suri는 유료 전용)",
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   },
   "friendM": {
    "name": "친구 (남) — 불가 앞 빨간 옷",
    "search": "",
-   "voice_id": "CcEnHvRQWqsfDDMt24RK",
-   "library_voice": "Jaewon - Korean Male Realistic & Natural (12/15 사용자 확정)",
+   "voice_id": "lQodrB6PLYwso8Z9bccJ",
+   "library_voice": "JW - Natural Korean Male (12/15 무료 목소리로 바꿈, Jaewon은 유료 전용)",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
-   "speed": 1.0
+   "speed": 1.0,
+   "web_model": "Eleven v4 (웹사이트, 12/15 실제 생성 · 무료 = 비상업 + 출처 표기)"
   }
  },
  "filters": {
@@ -114,7 +121,9 @@
      "t": 3.2
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 2.5초로 짧아 '툭 던지듯'에 가깝고 O-3 안에 여유 있게 끝남"
   },
   {
    "id": "V02_butcher_call",
@@ -128,7 +137,7 @@
     "[calling out] 고기 좋아요~ 한번 보고 가세요~"
    ],
    "filter": "far",
-   "gain": 0.45,
+   "gain": 0.7,
    "file": "Art/Audio/voice/V02_butcher_call.mp3",
    "cuts": [
     {
@@ -137,7 +146,10 @@
      "note": "정육 직원이 가운데 보이는 1.5초 (PEOPLE_mart.md)"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "gain_before_1215": 0.45,
+   "take_note": "t1은 '보고'가 '도고'로 들림(small 모델), t2가 더 짧음(2.9초). 컷(3.5초) 끝을 0.9초 넘지만 같은 마트라 괜찮음"
   },
   {
    "id": "V03_sampler_offer",
@@ -170,7 +182,9 @@
      "note": "비율로 추정, 확인 필요"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 2.1초라 세 컷(M2-1 · m · s) 모두 컷 안에서 끝남"
   },
   {
    "id": "V04_sampler_sale",
@@ -193,7 +207,10 @@
      "note": "주인공 생각 '맛있네'(0.45=2.0초) 바로 뒤"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로('이거' 포함). 더 짧은 쪽(3.1초) — 그래도 M2-1c 끝을 1.3초 넘김",
+   "weak": "3.1초로 M2-1c(4.5초) 끝을 1.3초 넘김 — '이거'를 빼고 다시 뽑으면 짧아짐"
   },
   {
    "id": "V05_call_where",
@@ -329,7 +346,9 @@
      "t": 1.0
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. 글의 '…' 자리 0.2초 멈춤과 더 센 재촉. 짧은 K0 컷 몇 개에서 1.1~1.3초 넘기지만 통화가 이어지는 장면"
   },
   {
    "id": "V06_hero_callreply",
@@ -491,7 +510,7 @@
     "봉투 필요하세요?"
    ],
    "filter": "far",
-   "gain": 0.4,
+   "gain": 0.65,
    "file": "Art/Audio/voice/V07_cashier_next.mp3",
    "cuts": [
     {
@@ -515,7 +534,10 @@
      "t": 1.0
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "gain_before_1215": 0.4,
+   "take_note": "둘 다 글대로. '다음 분,' 뒤 쉼이 있어 멀리서도 또렷. K1-1 안에 끝남"
   },
   {
    "id": "V08_minsu_wheremeat",
@@ -560,7 +582,9 @@
      "t": 0.68
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "t2는 '거기 어디 있어'로 들림 → t1 (1.6초, K2-1 안)"
   },
   {
    "id": "V09_minsu_illget",
@@ -605,7 +629,9 @@
      "t": 4.59
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. t1이 급한 말투(hurriedly)에 맞음"
   },
   {
    "id": "V10_minsu_ramen",
@@ -632,7 +658,9 @@
      "t": 0.75
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 1.5초라 K2b-1(2.5초) 안에 끝남"
   },
   {
    "id": "V11_minsu_beer",
@@ -659,7 +687,9 @@
      "t": 0.75
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 짧은 쪽(2.1초) — t1은 '맥주?' 뒤 0.4초 멈춰 컷을 더 넘김"
   },
   {
    "id": "V12_minsu_getin",
@@ -686,7 +716,9 @@
      "t": 1.92
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. t2가 '얼른 타! 늦었어!' 급한 말투"
   },
   {
    "id": "V34_minsu_yougrill",
@@ -709,7 +741,9 @@
      "t": 10.1,
      "note": "프레임(0.2초 간격): 13.1초 돌아봄, 13.5초 엄지 척 시작, 13.7~14.3초 입 벌림, 14.5~15.0초 웃음, 15.3초 돌아섬 → 13.6초 시작, 1.2초 안팎. 다음 컷 K4-1의 '왜 이렇게 늦었어~!'(2.16초) · '미안미안~'(3.26초)과 안 겹침"
     }
-   ]
+   ],
+   "take": 2,
+   "take_note": "t2가 '네가 구워라!' 글대로 + 1.6초 쉼 · 끝 늘임(웃으며). K3-3 남은 3.4초 안에 끝남"
   },
   {
    "id": "V13_M_late",
@@ -723,7 +757,7 @@
     "[shouting] 야, 늦었잖아~!"
    ],
    "filter": "far",
-   "gain": 0.7,
+   "gain": 0.85,
    "file": "Art/Audio/voice/V13_M_late.mp3",
    "cuts": [
     {
@@ -736,7 +770,10 @@
      "t": 2.16
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "gain_before_1215": 0.7,
+   "take_note": "둘 다 들림('늦었어?'). t2가 더 짧고(1.6초) 센 외침 → 다음 '미안미안'과 안 겹침"
   },
   {
    "id": "V14_minsu_sorry",
@@ -760,12 +797,15 @@
       "K4-1",
       0
      ],
-     "offset": 1.1,
-     "t": 3.26,
-     "note": "민수가 앞서 걸어 들어가며 친구(멀리)와 주고받음. 얼굴 보이는 장면 없음 → 걸으며 하는 화면 밖 대화"
+     "offset": 1.74,
+     "t": 3.9,
+     "note": "12/15 3.26 → 3.9: '왜 이렇게 늦었어~'(2.16초, 1.7초 길이)가 끝난 뒤 대답"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "t1은 웃음은 좋지만 '미안미안'이 뭉개짐 → 또렷한 t2. 시작을 3.9초로 늦춰 '왜 이렇게 늦었어~' 뒤에 대답",
+   "weak": "웃음 섞인 '미안미안'은 t1만 있고 발음이 뭉개짐 — 웃음이 필요하면 다시 뽑거나 팀원 녹음"
   },
   {
    "id": "V15_B_yougrill",
@@ -806,7 +846,7 @@
     "[shouting] 야야, 고기 탄다!"
    ],
    "filter": "far",
-   "gain": 0.85,
+   "gain": 1.0,
    "file": "Art/Audio/voice/V16_B_burning.mp3",
    "cuts": [
     {
@@ -822,7 +862,10 @@
      "t": 0.0
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "gain_before_1215": 0.85,
+   "take_note": "둘 다 글대로, 길이 같음. t2가 더 센 외침(원본 음량 +1.4 LU)"
   },
   {
    "id": "V17_B_newbatch",
@@ -836,7 +879,7 @@
     "[shouting] 할 수 없지, 다른 거 굽자! 키친타월 좀 줘!"
    ],
    "filter": "far",
-   "gain": 0.85,
+   "gain": 1.0,
    "file": "Art/Audio/voice/V17_B_newbatch.mp3",
    "cuts": [
     {
@@ -847,10 +890,14 @@
       0
      ],
      "t": 2.1,
-     "note": "0~3.5초 친구가 멀리서 다가옴, 얼굴 안 보임 → 외침"
+     "note": "12/15 테이크 4.1초 → 자막 시점(2.1초)에 두면 4.9초 한숨과 겹침. 멀리서 걸어오는 0~3.5초에 외치도록 0.3초 시작",
+     "offset": -1.8
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "gain_before_1215": 0.85,
+   "take_note": "둘 다 글대로. t2는 '키친타월' 앞에 쉼이 있어 V19(단어 빠진 기억)를 깨끗하게 만들 수 있음. 4.1초라 0.3초 시작으로 당김(한숨 4.9초와 안 겹침)"
   },
   {
    "id": "V17s_B_sigh",
@@ -873,7 +920,9 @@
      "t": 4.9,
      "note": "프레임: 4.75초 입이 열리기 시작, 5.0~5.25초 눈 감고 입 벌림, 5.5초 입 닫힘 → 4.9초 시작, 0.7초 안팎"
     }
-   ]
+   ],
+   "take": 1,
+   "take_note": "한숨 한 번(0.8초) — 입 모양 5.0~5.5초에 맞음. t2는 두 번"
   },
   {
    "id": "V18_B_askedthing",
@@ -910,7 +959,9 @@
      "note": "flow.json lines에 E1-1d 없음 → 같은 비율"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. t2가 끊김 없이 깨끗(t1은 중간 끊김 · 헛기침 기운)"
   },
   {
    "id": "V19_B_memory_blank",
@@ -922,13 +973,17 @@
    "tone": "V17을 잘라 '키친타월'만 무음",
    "alts": [],
    "filter": "memory",
-   "gain": 0.7,
+   "gain": 0.9,
    "file": "Art/Audio/voice/V19_B_memory_blank.mp3",
    "derive": {
     "from": "V17_B_newbatch",
-    "keep_from": null,
-    "mute": null,
-    "how": "V17 뽑은 뒤 '키친타월' 구간 초를 적으면 그 부분만 무음 + 기억 필터"
+    "keep_from": 2.3,
+    "mute": [
+     2.42,
+     3.12
+    ],
+    "how": "V17 뽑은 뒤 '키친타월' 구간 초를 적으면 그 부분만 무음 + 기억 필터",
+    "note": "12/15 V17 t2 후처리 파일 기준: '굽자!' 끝 2.04 · 무음 · '키친타월' 2.44~3.12 · '좀' 3.14~ (RMS 골짜기로 잼). 2.3초부터 써서 약 0.8초 빈자리 → '좀 갖다줘'"
    },
    "cuts": [
     {
@@ -951,7 +1006,9 @@
      "note": "flow.json lines에 E1-2d 없음"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "gain_before_1215": 0.7,
+   "take_note": "V17 t2에서 '키친타월'(2.44~3.12초)만 지우고 2.3초부터 씀 → 약 0.8초 빈자리 + '좀 갖다줘', 기억 필터"
   },
   {
    "id": "V20_B_lookaround",
@@ -987,7 +1044,10 @@
      "t": 1.65
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 같은 받아 적기('두리번'을 모델이 잘못 나눔). 짧은 t2(1.6초)가 E2-2 남은 2초 안에 끝남",
+   "weak": "자동 받아 적기가 두 테이크 모두 '둘이 번거려' — 사람 귀로 먼저 확인"
   },
   {
    "id": "V21_hero_newramen",
@@ -1012,7 +1072,9 @@
      "t": 0.36
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. 짧은 t1(1.3초) — t2면 같은 주인공의 '그 영화 봤어?'(1.74초)와 겹침"
   },
   {
    "id": "V22_hero_newbeer",
@@ -1037,7 +1099,9 @@
      "t": 0.36
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 짧은 t2(1.3초) — t1(2.1초)은 '그 영화 봤어?'와 0.8초 겹침"
   },
   {
    "id": "V23_hero_movie",
@@ -1071,7 +1135,10 @@
      "t": 1.74
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "테이크 하나뿐. 글대로",
+   "weak": "테이크 하나뿐이고 E3-1에서 친구 '응, 응'과 1초 겹침"
   },
   {
    "id": "V24_B_uhhuh",
@@ -1107,7 +1174,10 @@
      "t": 2.25
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 '으음 으음'. t1은 신음(moan)처럼 분류됨 → 콧소리 맞장구 t2, 더 짧음",
+   "weak": "'응, 응…'이 '으음 으음' 콧소리로 나옴 — 글자 '응'이 안 들림"
   },
   {
    "id": "V25_hero_breakfast",
@@ -1141,7 +1211,9 @@
      "t": 0.35
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. 짧은 t2(1.4초) — t1이면 같은 주인공의 '아 그리고'(1.93초)와 겹침"
   },
   {
    "id": "V26_B_wasntmovie",
@@ -1177,7 +1249,9 @@
      "t": 1.05
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. 짧은 t1(1.8초) — t2는 2.7초"
   },
   {
    "id": "V27_hero_lasttime",
@@ -1211,7 +1285,9 @@
      "t": 1.93
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. 짧은 t1(1.7초)"
   },
   {
    "id": "V28_B_breathe",
@@ -1247,7 +1323,9 @@
      "t": 2.73
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "t1은 '순 좀 쉬어'로 들리고 2.9초로 김 → t2(2.1초, 글대로). 웃음은 t1이 더 있음"
   },
   {
    "id": "V29_B_busy",
@@ -1274,7 +1352,9 @@
      "t": 0.8
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. t1이 조용하고 부드러움(gently), E4-3 안에 끝남"
   },
   {
    "id": "V30_minsu_whatdoing",
@@ -1307,10 +1387,14 @@
       "E5-2b",
       0
      ],
-     "t": 0.36
+     "t": 0.36,
+     "offset": -0.2,
+     "note": "12/15 V31과 안 겹치게 0.2초 당김"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "t2는 '굽다'가 '굳다'로 들림 → t1. E5-2b에서는 0.16초로 당김"
   },
   {
    "id": "V31_minsu_stop",
@@ -1343,10 +1427,14 @@
       "E5-2b",
       1
      ],
-     "t": 1.8
+     "t": 1.8,
+     "offset": 0.85,
+     "note": "12/15 같은 민수의 V30(0.16초 시작, 2.4초 길이)과 겹쳐서 0.85초 늦춤 → 2.65초. 컷(3초) 끝을 약 1.9초 넘김"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. t1이 단호하지만 외치지 않음, E5-2c 안에 끝남. E5-2b는 V30과 안 겹치게 2.65초"
   },
   {
    "id": "V32_M_plate",
@@ -1383,7 +1471,9 @@
      "note": "flow.json lines에 E6-1d 없음"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 1,
+   "take_note": "둘 다 글대로. t2는 기계 느낌(Speech synthesizer) 점수가 더 높음 → t1"
   },
   {
    "id": "V33_M_plate2",
@@ -1420,7 +1510,9 @@
      "note": "flow.json lines에 E6-2d 없음"
     }
    ],
-   "record_by_teammate": false
+   "record_by_teammate": false,
+   "take": 2,
+   "take_note": "둘 다 글대로. t2는 앞 숨이 있어 재촉(impatient)에 맞음"
   }
  ],
  "speaker_order": [

@@ -21,12 +21,35 @@ namespace ADHD.Flow
         [SerializeField] bool soundOn = true;
         [Range(0f, 1f)] [SerializeField] float soundMaster = 1f;
         [SerializeField] bool soundLog = false;
+        [Tooltip("12/15 대사(Art/Audio/voice/)가 나는 동안 바탕(amb)을 이만큼 줄임 (dB). 0이면 끔. 생각 고르기 덕킹(duckDb)과 곱해짐")]
+        [Range(-18f, 0f)] [SerializeField] float voiceDuckDb = -6f;
+        float voiceDuckGain = 1f; bool voiceDuckLogged;
 
         const string SoundCuesPath = "Assets/_Project/Data/sound_cues.json";
 
         class Sfx { public string id, file, cut, prev; public float at, vol = 1f, fin, fout; }
         class Amb { public string id, file; public HashSet<string> cuts = new(); public float vol = 1f, fade = 1.5f; public AudioSource src; public float cur; }
-        class Voice { public AudioSource src; public float vol, fin, fout, t, len; public bool on; }
+        class Voice { public AudioSource src; public float vol, fin, fout, t, len; public bool on, external, talk; }   // external = PlaySfxNow (위 화면 사건, 덕킹 안 함) · talk = 대사 파일(Art/Audio/voice/) → 바탕을 voiceDuckDb만큼 줄임
+
+        // ---- 12/15 생각 고르기 소리 (Docs/MEDIAART_SOUND_1215.md) ----
+        // 파일을 바꾸려면 아래 경로 한 줄만 고친다. 빈 문자열 = 그 소리 없음. 저장소 경로 그대로 실행 중에 읽음.
+        public const string MediaArtPadFile = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";   // 고르는 동안 바탕 판 (루프, -30 LUFS)
+        public const string MediaArtGazeFile = "";      // 응시 소리: 파일 초 = 바라본 초 (4초 응시에 맞춘 파일). 사용자가 고르면 넣음
+        public const string MediaArtSelectFile = "";    // 고르는 소리: 처음 생각이 정해진 순간(응시 4초) 한 번. 알갱이가 가운데로 날아가 1.2초에 내려앉음. 사용자가 고르면 넣음
+        public const string MediaArtCommitFile = "";    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 사용자가 고르면 넣음
+        const float MediaArtLockSeconds = 4f;           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
+
+        [Header("생각 고르기 (12/15): 아래 소리 줄이기 · 바탕 판")]
+        [SerializeField] float duckDb = -10f;           // 고르는 동안 아래 화면 바탕 · 컷 소리
+        [SerializeField] float duckDownSeconds = 1f, duckUpSeconds = 1f;
+        [Range(0f, 1f)] [SerializeField] float mediaPadVol = 1f, mediaGazeVol = 1f, mediaSelectVol = 1f;
+
+        float duckT;            // 0 = 평소, 1 = 다 줄어든 상태. 곡선은 0.5-0.5cos (S자)
+        float duckGain = 1f;    // 지금 아래 소리에 곱하는 값
+        AudioSource padSrc, gazeSrc;
+        bool duckLogged;
+        int gazeKey; float gazeLastAge, gazeVolNow; bool gazePaused, gazeLeaving;
+        int lockKey; float lockPrevAge = -1f;   // 처음 생각이 정해지는 순간(age가 4에 닿음)을 찾는 데 씀
 
         readonly List<Sfx> sfxAll = new();
         readonly List<Amb> ambAll = new();
@@ -67,6 +90,7 @@ namespace ADHD.Flow
                 ambAll.Add(a); RequestClip(a.file);
             }
             if (soundCut != null) PrepareSfx();
+            foreach (var f in new[] { MediaArtPadFile, MediaArtGazeFile, MediaArtSelectFile, MediaArtCommitFile }) if (!string.IsNullOrEmpty(f)) RequestClip(f);
             if (soundLog) Debug.Log($"[소리] 읽음: 사건 {sfxAll.Count} · 바탕 {ambAll.Count}");
         }
 
@@ -133,6 +157,7 @@ namespace ADHD.Flow
             float dt = Time.deltaTime * Mathf.Max(0.05f, Speed);
             if (soundCut != null && !calibrationPaused && !eyeHold) soundClock += dt;   // 12/15: 눈 감은 채 첫 프레임에 멈춘 동안은 소리 시계도 멈춤 (영상 초에 맞춤)
             float master = soundOn ? soundMaster : 0f;
+            UpdateMediaArtDuck(master);
             for (int i = sfxPending.Count - 1; i >= 0; i--)
             {
                 var s = sfxPending[i];
@@ -150,8 +175,13 @@ namespace ADHD.Flow
                 float g = 1f;
                 if (v.fin > 0f) g *= Mathf.Clamp01(v.t / v.fin);
                 if (v.fout > 0f) g *= Mathf.Clamp01((v.len - v.t) / v.fout);
-                v.src.volume = v.vol * g * master;
+                v.src.volume = v.vol * g * master * (v.external ? 1f : duckGain);
             }
+            bool talking = false;
+            foreach (var v in voices) if (v.on && v.talk) { talking = true; break; }
+            float vMin = Mathf.Pow(10f, Mathf.Min(0f, voiceDuckDb) / 20f);   // 말이 시작되면 0.15초에 내리고, 끝나면 0.6초에 돌아옴
+            voiceDuckGain = Mathf.MoveTowards(voiceDuckGain, talking ? vMin : 1f, Time.deltaTime * (1f - vMin) / (talking ? 0.15f : 0.6f));
+            if (soundLog && talking != voiceDuckLogged) { voiceDuckLogged = talking; Debug.Log($"SOUND voice duck {(talking ? "down" : "up")} cut={soundCut} clock={soundClock:0.00}"); }
             foreach (var a in ambAll)
             {
                 float target = soundCut != null && a.cuts.Contains(soundCut) ? a.vol : 0f;
@@ -162,8 +192,97 @@ namespace ADHD.Flow
                     if (soundLog) Debug.Log($"SOUND amb {a.file} cut={soundCut}");
                 }
                 if (a.cur <= 0f && a.src.isPlaying) a.src.Stop();
-                a.src.volume = a.cur * master;
+                a.src.volume = a.cur * master * duckGain * voiceDuckGain;
             }
+        }
+
+        /// 12/15 생각 고르기: SetDim(true) + 끝 화면에 멈춤(IsHolding)일 때만 = 마트 첫 생각 · 마트 꼬리 생각 · 캠핑 고르기.
+        /// 맨 처음 설문 화면은 아래 컷이 없어(IsHolding 거짓) 해당 없음. 열리면 duckDownSeconds 동안 S자로 duckDb까지,
+        /// SetDim(false)(고른 뒤 영상 시작) 뒤 duckUpSeconds 동안 돌아옴. 바탕 판은 같은 곡선으로 0 → mediaPadVol.
+        void UpdateMediaArtDuck(float master)
+        {
+            bool branch = dimOn && IsHolding;
+            duckT = Mathf.MoveTowards(duckT, branch ? 1f : 0f, Time.deltaTime / Mathf.Max(0.05f, branch ? duckDownSeconds : duckUpSeconds));
+            float s = 0.5f - 0.5f * Mathf.Cos(Mathf.PI * duckT);
+            duckGain = Mathf.Pow(10f, duckDb * s / 20f);
+            if (soundLog && branch != duckLogged)
+            {
+                duckLogged = branch;
+                Debug.Log($"SOUND duck {(branch ? "down" : "up")} cut={CurrentCut} t={Time.time:0.00}");
+            }
+            if (string.IsNullOrEmpty(MediaArtPadFile)) return;
+            if (!clipCache.ContainsKey(MediaArtPadFile)) RequestClip(MediaArtPadFile);
+            if (padSrc == null) { padSrc = gameObject.AddComponent<AudioSource>(); padSrc.playOnAwake = false; padSrc.loop = true; padSrc.spatialBlend = 0f; padSrc.volume = 0f; }
+            if (s > 0f && !padSrc.isPlaying && clipCache.TryGetValue(MediaArtPadFile, out var clip))
+            {
+                padSrc.clip = clip; padSrc.time = Random.Range(0f, clip.length * 0.9f); padSrc.Play();
+                if (soundLog) Debug.Log($"SOUND pad start {MediaArtPadFile} cut={CurrentCut}");
+            }
+            padSrc.volume = mediaPadVol * s * master;
+            if (s <= 0f && padSrc.isPlaying) { padSrc.Stop(); if (soundLog) Debug.Log("SOUND pad stop"); }
+        }
+
+        /// 12/15 응시 소리. 위 화면 코드가 매 프레임 부름 (OriginalMediaArtFlow.UpdateWordSound의 SoundFocus 값 그대로):
+        /// key = 0이면 아무것도 안 봄, 양수 = 마트 생각, 음수 = 캠핑 생각. age = 그 생각을 바라본 초(꼬리 생각을 읽는 동안은 멈춤).
+        /// 파일 초 = age로 맞춰 틂 → 4초 응시에 맞춘 파일이 응시와 같이 차오름. 떠나면 0.2초에 빠지고, 꼬리를 읽는 동안은 잠깐 멈춤.
+        public void GazeFocus(int key, float age)
+        {
+            // 처음 생각이 정해진 순간: 위 화면엔 이벤트가 없어서, 같은 생각의 age가 4 아래에서 4로 올라서는 프레임을 잡음
+            // (정해진 뒤 꼬리 생각을 고르는 동안 age는 4에 머묾 → 다시 울리지 않음)
+            if (key != 0 && key == lockKey && lockPrevAge >= 0f && lockPrevAge < MediaArtLockSeconds - 0.02f && age >= MediaArtLockSeconds - 0.02f)
+                MediaArtSelected(key > 0 ? "mart" : "camp");
+            lockKey = key; lockPrevAge = key != 0 ? age : -1f;
+            if (string.IsNullOrEmpty(MediaArtGazeFile)) return;
+            float dt = Time.unscaledDeltaTime;
+            if (gazeSrc == null) { gazeSrc = gameObject.AddComponent<AudioSource>(); gazeSrc.playOnAwake = false; gazeSrc.loop = false; gazeSrc.spatialBlend = 0f; }
+            float master = soundOn ? soundMaster : 0f;
+            if (key == 0)
+            {
+                if (gazeKey != 0) { gazeLeaving = true; gazeKey = 0; if (soundLog) Debug.Log("SOUND gaze leave"); }
+                if (gazeLeaving)
+                {
+                    gazeVolNow = Mathf.MoveTowards(gazeVolNow, 0f, dt / 0.2f);
+                    gazeSrc.volume = gazeVolNow * mediaGazeVol * master;
+                    if (gazeVolNow <= 0f) { gazeSrc.Stop(); gazeLeaving = false; }
+                }
+                return;
+            }
+            if (!clipCache.TryGetValue(MediaArtGazeFile, out var clip)) { RequestClip(MediaArtGazeFile); return; }
+            if (key != gazeKey || age < gazeLastAge - 0.08f)
+            {
+                gazeKey = key; gazeLastAge = age; gazePaused = false; gazeLeaving = false; gazeVolNow = 0f;
+                gazeSrc.clip = clip; gazeSrc.time = Mathf.Min(age, clip.length - 0.01f); gazeSrc.volume = 0f; gazeSrc.Play();
+                if (soundLog) Debug.Log($"SOUND gaze start key={key} age={age:0.00}");
+                return;
+            }
+            bool reading = age <= gazeLastAge;       // 꼬리 생각을 읽는 동안 응시 시계가 멈춤 → 소리도 잠깐 멈춤
+            gazeLastAge = age;
+            if (reading)
+            {
+                gazeVolNow = Mathf.MoveTowards(gazeVolNow, 0f, dt / 0.1f);
+                if (gazeVolNow <= 0f && !gazePaused) { gazeSrc.Pause(); gazePaused = true; }
+            }
+            else
+            {
+                if (gazePaused) { gazeSrc.time = Mathf.Min(age, clip.length - 0.01f); gazeSrc.UnPause(); gazePaused = false; }
+                gazeVolNow = Mathf.MoveTowards(gazeVolNow, 1f, dt / 0.06f);
+            }
+            gazeSrc.volume = gazeVolNow * mediaGazeVol * master;
+        }
+
+        /// 12/15 고르는 소리: 처음 생각이 정해진 순간 (GazeFocus가 age 4를 잡아 부름, where = "mart" · "camp"). 덕킹하지 않음 (위 화면 사건)
+        public void MediaArtSelected(string where)
+        {
+            if (soundLog) Debug.Log($"SOUND select {where} file={(string.IsNullOrEmpty(MediaArtSelectFile) ? "(빈 자리)" : MediaArtSelectFile)} t={Time.time:0.00}");
+            if (!string.IsNullOrEmpty(MediaArtSelectFile)) PlaySfxNow(MediaArtSelectFile, mediaSelectVol);
+        }
+
+        /// 12/15 확정 소리: 꼬리까지 정해져 위 화면 생각이 터지는 순간. 위 화면 코드가 부름
+        /// (OriginalMediaArtFlow.Bind의 CompanionMartSelected · camp.CompanionCommitted, where = "mart" · "camp")
+        public void MediaArtCommitted(string where)
+        {
+            if (soundLog) Debug.Log($"SOUND commit {where} file={(string.IsNullOrEmpty(MediaArtCommitFile) ? "(빈 자리)" : MediaArtCommitFile)} t={Time.time:0.00}");
+            if (!string.IsNullOrEmpty(MediaArtCommitFile)) PlaySfxNow(MediaArtCommitFile, mediaSelectVol);
         }
 
         /// 12/15: 컷 시계와 상관없이 지금 한 번 틂 (위 화면 끼어드는 생각 소리). start · len 초로 파일의 한 부분만
@@ -173,6 +292,7 @@ namespace ADHD.Flow
             if (string.IsNullOrEmpty(relFile)) return;
             if (!clipCache.TryGetValue(relFile, out var clip)) { RequestClip(relFile); Debug.Log("[소리] 아직 못 읽어 건너뜀 " + relFile); return; }
             var v = PlayVoice(clip, new Sfx { file = relFile, vol = vol, fin = fin, fout = fout }, start);
+            v.external = true; v.src.volume = fin > 0f ? 0f : vol * (soundOn ? soundMaster : 0f);
             if (len > 0f) v.len = Mathf.Min(clip.length, start + len);
             if (soundLog) Debug.Log($"SOUND now {relFile} start={start:0.00} len={len:0.00}");
         }
@@ -187,7 +307,8 @@ namespace ADHD.Flow
                 v.src.playOnAwake = false; v.src.spatialBlend = 0f; voices.Add(v);
             }
             v.src.clip = clip; v.vol = s.vol; v.fin = s.fin; v.fout = s.fout; v.len = clip.length; v.t = Mathf.Clamp(late, 0f, clip.length);
-            v.src.time = v.t; v.src.volume = s.fin > 0f ? 0f : s.vol * (soundOn ? soundMaster : 0f); v.on = true;
+            v.external = false; v.talk = s.file != null && s.file.StartsWith("Art/Audio/voice/");
+            v.src.time = v.t; v.src.volume = s.fin > 0f ? 0f : s.vol * (soundOn ? soundMaster : 0f) * duckGain; v.on = true;
             v.src.Play();
             return v;
         }

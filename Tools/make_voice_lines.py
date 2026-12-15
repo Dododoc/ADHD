@@ -108,7 +108,7 @@ def main():
         out = ["# 웹에서 대사 뽑기 (ElevenLabs 무료, 12/15)", "",
                "`python Tools/make_voice_lines.py webgen`으로 다시 만듦 (기준 `Art/Audio/voice/voice_lines.json`). 필수(must) 줄만.", "",
                "1. elevenlabs.io → Voices → Library에서 아래 voice id로 찾아 **Add to my voices**. 무료는 내 목소리 **3칸**이라 묶음 1(주인공 · 민수 · 여자 친구)을 다 뽑은 뒤 지우고 묶음 2(남자 친구 · 정육 · 시식), 묶음 3(계산원) 순서로 바꿔 넣기",
-               "2. Text to Speech → 모델 **Eleven v3**, Stability는 표의 값. Speed · Style 칸은 기본값",
+               "2. Text to Speech → 모델 **Eleven v4** (12/15 실제로 쓴 모델), Stability는 표의 값. Speed · Style 칸은 기본값",
                "3. 글을 [ ] 태그까지 그대로 붙여 넣고 2~3번 뽑아 제일 자연스러운 것을 `Art/Audio/work/voice_raw/<id>_t1.mp3`로 저장(다음은 _t2 …)",
                "4. `python Tools/make_voice_lines.py post --only <id> --take 1` → `Art/Audio/voice/<id>.mp3`",
                "5. 다 되면 `python Tools/voice_to_cues.py --write` → `python Tools/build_sound_timeline.py`",
@@ -162,7 +162,10 @@ def main():
         trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
         af = f"{trim},{F[l['filter']]},afade=t=in:d=0.01,areverse,afade=t=in:d=0.15,areverse,apad=pad_dur=0.15"
         ff(["-i", src, "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "160k", dst])
-        print("후처리", l["filter"], "→", l["file"])
+        if l.get("take") != a.take:     # 12/15: 고른 테이크를 json에 남김 (듣기 페이지 Tools/build_voice_listen.py가 ★로 표시)
+            l["take"] = a.take
+            open(SPEC, "w", encoding="utf-8").write(json.dumps(spec, ensure_ascii=False, indent=1))
+        print("후처리", l["filter"], f"t{a.take} →", l["file"])
 
     elif a.cmd == "derive":
         d = l.get("derive") or sys.exit("derive 줄이 아님")

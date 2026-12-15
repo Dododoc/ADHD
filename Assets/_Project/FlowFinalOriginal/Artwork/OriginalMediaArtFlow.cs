@@ -89,6 +89,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         art.CompanionCampAllowed=false;
         art.CompanionOpeningActivated+=()=>opening=true;
         art.CompanionMartHover += PreloadMarketApproach;
+        art.CompanionTailGate = MarketTailGate;   // 12/15 MA-6: 고양이 사진은 사진을 본 뒤 꼬리 생각
         art.CompanionMartSelected+=(word,branch)=>
         {
             var id = art.SelectedMarketTail;
@@ -102,6 +103,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             // Keep the exact choice through rewind and the diary, even when
             // the upper artwork releases its preview or starts the next scene.
             martWord=word;martBranch=branch;martTailId=id;
+            lower.MediaArtCommitted("mart");   // 12/15 (아래 화면 담당): 꼬리까지 정해진 순간 소리 (LowerScreenSound)
             PreloadMarketApproach(word,branch);
             Say("원본 마트 선택: "+art.CompanionMainText(word).Replace('\n',' '));
         };
@@ -124,6 +126,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                 if(camp != value || !ValidCampChoice(main,tail)) return;
                 if(campMain!=main){campMain=main;campVersion++;}
                 campTail=tail;
+                lower.MediaArtCommitted("camp");   // 12/15 (아래 화면 담당): 꼬리까지 정해진 순간 소리 (LowerScreenSound)
             };
             camp.CompanionResult+=(main,tail)=>
             {
@@ -253,6 +256,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         StopAllCoroutines();
         cutSequence++;
         playingCuts = false;
+        preWord = -1; preReady = false;   // 12/15 MA-6: 되감으면 다가가는 컷을 처음부터 다시
         lower.StopAllCoroutines();
         lower.Clear();
         lower.SkipRequested = false;
@@ -260,6 +264,28 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         if (resume == StoryPart.MarketPuzzle)
             WaitScreen(Sequence("to_camp").Last());
         StartCoroutine(Run(resume));
+    }
+
+    // 12/15 (사용자 메모 MA-6 "다른 생각들이 모두 사진을 보고 나서 드는 꼬리 생각"): flow.json initial의 approach_first = true인 처음 생각은
+    // 처음 생각을 고르면 아래 화면이 다가가는 컷(폰으로 고양이 사진 보기, MA-6)을 먼저 틀고, 사진이 화면에 뜬 뒤에 위 화면이 꼬리 생각을 띄운다.
+    // 꼬리를 고른 뒤에는 그 컷을 다시 틀지 않고 사진 화면에서 결과로 감. 다른 처음 생각은 그대로 (바로 꼬리 생각)
+    int preWord = -1; bool preReady; Coroutine preRoutine;
+    bool MarketTailGate(int word)
+    {
+        int index = MarketInitialIndex(word);
+        if (Phase != "mart/choose" || index < 0 || !((bool?)data["mart"]["initial"][index]["approach_first"] ?? false)) return true;
+        if (preWord == word) return preReady;
+        if (preRoutine != null) StopCoroutine(preRoutine);
+        preWord = word; preReady = false;
+        preRoutine = StartCoroutine(ApproachFirst(word));
+        return false;
+    }
+    IEnumerator ApproachFirst(int word)
+    {
+        yield return Play(Items(MarketInitialFor(word, -1)["approach"]));
+        for (float t = 0; t < 1.2f; t += Time.deltaTime) yield return null;   // 사진을 또렷이 본 채 잠깐 (폰 화면이 켜지는 데 약 0.5초)
+        lower.SetDim(true);
+        preReady = true; preRoutine = null;
     }
 
     JToken MarketInitialNode => MarketInitialFor(martWord, martBranch);
@@ -319,15 +345,16 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                     break;
                 case StoryPart.MarketApproach:
                     Phase="mart/approach";
+                    bool shownFirst = preReady && preWord == martWord;   // 12/15 MA-6: 다가가는 컷(고양이 사진)을 꼬리 생각 전에 이미 보여 줌 → 그 끝 화면(사진) 그대로
                     if (gatherWordsAfterLandscape)
                     {
-                        WaitScreen((string)data["mart"]["hub"]);
+                        if (shownFirst) lower.SetDim(true); else WaitScreen((string)data["mart"]["hub"]);
                         while (art.CurrentNavigationBeat != UpperProjectionParticles.NavigationBeat.MarketFilm)
                             yield return null;
                     }
                     liveMarketCaption=art.MarketWordMemory(martWord);
                     lower.Land(liveMarketCaption.Text);
-                    yield return Play(Items(MarketInitialNode["approach"]));
+                    if (!shownFirst) yield return Play(Items(MarketInitialNode["approach"]));
                     lower.SetDim(true);
                     while (!martReady) yield return null;
                     break;
@@ -488,7 +515,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         opening=martReady=campReady=false;
         asideResultShown=false;currentEndingClips=null;
         martWord=martBranch=campMain=campTail=-1;campVersion=0;camp=null;
-        martTailId=null;
+        martTailId=null; preWord=-1; preReady=false;
         liveMarketCaption=default;
         Log.Clear();Bind();StartCoroutine(Run());
     }

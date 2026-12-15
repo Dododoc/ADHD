@@ -42,6 +42,8 @@ namespace ADHD.Flow
         [Range(0f, 0.15f)] [SerializeField] float phoneBezel = 0.05f;
         [Tooltip("12/15: 폰이 움직이는 동안의 안쪽 여백 (하얀 화면 끝이 안 보이게 작게)")]
         [Range(-0.05f, 0.15f)] [SerializeField] float phoneBezelMoving = -0.02f;   // 음수 = 잰 자리보다 조금 크게 (움직일 때 흐린 하얀 끝까지 덮음)
+        [Tooltip("12/15 (S0-2 메모 '폰화면이 아래 화면을 벗어나'): 폰을 내려 화면 밖으로 나가는 컷(자리 표가 컷 끝 전에 끝남)에서 표 끝 이만큼(초) 전부터 화면을 바로 끄고, 다 꺼지면 판을 숨김")]
+        [SerializeField] float phoneExitLead = 0.45f;
         float bezelNow = -1f;
         float phWake;       // 0 = 꺼진 화면, 1 = 켜진 화면
         float phSteadyFor, phMovingFor; RectTransform phOut; float phOutT;
@@ -228,6 +230,7 @@ namespace ADHD.Flow
             // 12/15 S0-1: 자리 표의 작은 흔들림에 켜졌다 꺼졌다 깜빡이고, 다 올라오기 전에 켜져 흰 화면이 삐져나옴 → 켜기 · 끄기에 머무름
             bool steady = phWake > 0.5f ? phMovingFor < phoneSteadyHold.y : phSteadyFor >= phoneSteadyHold.x;
             bool want = plan[0].scr == "lock_table" || steady;   // 12/14: 테이블 위에 놓인 폰은 카메라가 움직여도 늘 켜짐(알림이 와서 켜진 화면)
+            if (PhoneExiting(cut)) want = false;   // 12/15: 내리는 중엔 머무름(phoneSteadyHold) 없이 바로 끔 — 켜진 판이 영상 속 폰보다 늦게 따라 내려가 아래로 삐져나갔음
             if (plan[step].scr == "call" && callTalking && Time.time - callTalkStart > callScreenAfterAnswer) want = false;
             if (cut.StartsWith("K1") && cut != "K1-1f") want = false;      // 앞 컷에서 이어지는 통화 = 이미 받은 뒤 (K1-1f는 여기서 울리고 받음, 12/14)
             float wk = want ? phoneWakeSeconds.x : phoneWakeSeconds.y;
@@ -244,6 +247,14 @@ namespace ADHD.Flow
                 if (phOutT >= 0.55f) { phOut.gameObject.SetActive(false); phOut.anchoredPosition = Vector2.zero; phOut = null; }
             }
             if (!on && phLoop.isPlaying) phLoop.Stop();
+        }
+
+        /// 12/15: 폰을 내려 화면 밖으로 나가는 구간인지 (자리 표가 컷 끝 전에 끝나고, 지금이 표 끝 phoneExitLead초 전 이후)
+        bool PhoneExiting(string cut)
+        {
+            if (cut == null || phoneTrack?[cut] is not JArray tr || tr.Count < 2) return false;
+            float last = (float)tr[tr.Count - 1][0];
+            return last < 0.95f && CutTime01 > last - phoneExitLead / Mathf.Max(0.1f, CutLengthSeconds);
         }
 
         /// 폰 자리 표에서 지금 앞뒤(phoneSteadyWindow초) 동안 폰이 거의 안 움직이는지. 표가 없는 컷은 늘 멈춤으로 봄

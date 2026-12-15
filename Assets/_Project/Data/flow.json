@@ -553,18 +553,18 @@
     ]
    },
    {
-    "text": "아까 주차장에서 본 고양이 사진...",
+    "text": "아까 그 고양이 사진 다시 볼까?",
     "approach": [
      "MA-6"
     ],
     "return": "MA-6r",
     "tails": [
-     "m_where",
-     "m_longtime",
      "m_catdoll_q",
-     "m_katalk",
-     "m_notice"
-    ]
+     "m_catbeer_q",
+     "m_catcamp",
+     "m_catsend"
+    ],
+    "approach_first": true
    },
    {
     "text": "오 레고 코너다",
@@ -931,6 +931,37 @@
      "K0m-1",
      "K0m-2",
      "K1-1n"
+    ]
+   },
+   "m_catbeer_q": {
+    "text": "아까 고양이 그려진 캔맥주 있던데!",
+    "result": "M6",
+    "clips": [
+     "M6-1",
+     "M6-2",
+     "K0m-1",
+     "K0m-2",
+     "K1-1n"
+    ]
+   },
+   "m_catcamp": {
+    "text": "저번 캠핑 때도 고양이 왔었는데",
+    "result": "M4",
+    "clips": [
+     "M4-1",
+     "M4-2",
+     "K0h-1",
+     "K1-1f"
+    ]
+   },
+   "m_catsend": {
+    "text": "이 사진 애들한테도 보내 줘야지",
+    "result": "M3",
+    "clips": [
+     "M3-1c",
+     "M3-2",
+     "K0f-1",
+     "K1-1f"
     ]
    }
   },
@@ -2373,15 +2404,18 @@
   },
   "E6-2>E6-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "E6-2d>E6-3d": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M5-1>M5-2": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-1b>T-3": {
    "hold": 0,
@@ -2497,27 +2531,33 @@
   },
   "S0-2>S1-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "S1-1>S1-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M3-2>K0f-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K1-1f>K2-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K2h-1>K2f-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K3-1b>K3-1c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K3-1c>K3-2": {
    "hold": 0,
@@ -2529,35 +2569,43 @@
   },
   "K4-2>C0-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-1>M1-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M1-2>M1-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M1-3b>M1-3c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K1-1k>K2-1k": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K0a-1>K1-1a": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K1-1a>K2-1a": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K2-1a>K2a-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K2a-1>K3-1b": {
    "hold": 0,
@@ -2565,11 +2613,13 @@
   },
   "M5-2>K0k-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K1-1>K2-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M6-1>M6-2": {
    "hold": 0,
@@ -2593,27 +2643,33 @@
   },
   "M1-1m>M1-1mr": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M1-1mr>M1-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M3-1>M3-2": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M3-1c>M3-2": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M3-1n>M3-2": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M3-1s>M3-2": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M5-1>M4-1g": {
    "hold": 0,
@@ -2625,19 +2681,23 @@
   },
   "M5-1>M5-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M5-2k>K0k-1k": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M5-3>K0l-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-1>M1-1m": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-1>M2-1": {
    "hold": 0,
@@ -2645,15 +2705,18 @@
   },
   "MA-2>M3-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-2>M3-1c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-2>M3-1n": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-3>M2-1": {
    "hold": 0,
@@ -2665,39 +2728,53 @@
   },
   "MA-5>M3-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-5>M3-1c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-5>M3-1n": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-5>M4-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-6>M3-1c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-6>M3-1n": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-6>M4-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-6>MA-6r": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "MA-6r>M5-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
+  },
+  "MA-6r>M6-1": {
+   "hold": 0,
+   "blink": true,
+   "quick": true
   },
   "MA-8>M1-1": {
    "hold": 0,
@@ -2709,11 +2786,13 @@
   },
   "C1-1>C3-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C1c-1>C1c-1r": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C1c-1>C5-1s": {
    "hold": 0,
@@ -2721,39 +2800,48 @@
   },
   "C1c-1r>C1-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C1c-1r>C2b-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C4-1>C4-1r": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C4-1r>C2-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-4>C5-1i": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-4>C5-1m": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-4>CA-4r": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-4r>C2-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-4r>C4-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-5r>C5-1i": {
    "hold": 0,
@@ -2769,23 +2857,28 @@
   },
   "CA-6r>C6a-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-6r>C6b-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-6r>C6c-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-7r>C4-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "CA-7r>C6a-1": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-3>E1-1": {
    "hold": 0,

@@ -1,4 +1,14 @@
-# 대사 목소리 설계 (12/15, 준비만 · 아직 생성 안 함)
+# 대사 목소리 설계 (12/15 설계 → 12/15 생성 · 게임에 넣음)
+
+## 00. 12/15 생성 결과 (이 장이 아래 모든 장보다 앞섬)
+
+- **목소리 다시 정함(사용자)**: 주인공 = **Jinho** `nrHAD53jYEGsNyVoQiv6` · 민수 = **Lij** `u5V9D9qTP25lmjepYOSC` (서로 바뀜) · 친구(여) Yeonmi `QibK7gjlNpN82Hv6VOSk` · 정육 Sammy `hp3u3xWyyDK3Zr5h8Ltt`. 유료 전용 목소리는 무료로 바꿈: 친구(남) Jaewon → **JW - Natural Korean Male** `lQodrB6PLYwso8Z9bccJ`, 시식 Bella → **Jini - Warm & Intelligent Korean Female** `0oqpliV6dVSr9XomngOW`, 계산원 Suri → **Yona - Natural, Warm & Clear** `Ke7lBQC9SLN4LTm3dcNO`. 아래 장의 목소리 이름은 모두 이것으로 바뀜.
+- 사용자가 ElevenLabs **웹사이트(Eleven v4, 무료 = 비상업 + 출처 표기)**에서 줄마다 2테이크(V23만 1) → `Art/Audio/work/voice_raw/<id>_t1·t2.mp3` 63개.
+- 고르기: whisper-small로 받아 적어 글과 대조(틀린 · 빠진 말 = 뺌), 다음 대사 · 컷 끝까지 남은 초, 태그를 읽었는지(없음), 클리핑(없음, 최대 -0.7 dBFS), 앞 무음, AudioSet 분류(웃음 · 한숨 · 신음). 고른 테이크 = json `take`, 까닭 = `take_note`, 약한 줄 = `weak`.
+- **듣기 페이지 `Art/Audio/work/voice_raw/listen.html`**: 줄마다 글 · 누구 · 컷과 초 · 모든 테이크(★ = 고른 것 + 까닭) · 후처리 결과. 바꾸기 = `python Tools/make_voice_lines.py post --only <id> --take N` → `python Tools/voice_to_cues.py --write --reset` → `python Tools/build_sound_timeline.py` (+ `--bundle`) → `python Tools/build_voice_listen.py`. V17을 바꾸면 `derive --only V19_B_memory_blank`도 (derive.mute 초는 V17 t2 기준이라 다시 재야 함).
+- 초 손질 (같은 사람 목소리가 겹쳐서): V17 T-3 0.3초 시작(4.1초 외침이 한숨 4.9초와 겹침) · V14 K4-1 3.9초(V13 끝난 뒤) · V30 E5-2b 0.16초 · V31 E5-2b 2.65초. **E3 엔딩(E3-1 · E3-2)은 다른 사람끼리 0.5~1초씩 겹침** — 3~3.5초 컷에 대사 4줄(약 6.5초)이라 테이크로는 못 풂, 사용자 결정 필요.
+- 음량: 멀리서 외치는 줄이 바탕에 묻혀(-3~-4 dB) gain을 올림 (V02 0.45→0.7, V07 0.4→0.65, V13 0.7→0.85, V16 · V17 0.85→1.0, V19 0.7→0.9, 예전 값은 `gain_before_1215`). 그리고 `LowerScreenSound.cs`에 **대사 덕킹**: `Art/Audio/voice/` 파일이 나는 동안 바탕(amb)을 `voiceDuckDb`(-6 dB)만큼, 0.15초에 내리고 0.6초에 돌림. 결과: 대사 - 바탕 = 멀리 +5.8~+10, 가까이 +13~+16 dB.
+- V19(기억 속 부탁): V17 t2 후처리 파일에서 '키친타월'(2.44~3.12초)만 지우고 2.3초부터 → 약 0.8초 빈자리 + '좀 갖다줘'.
 
 - 기계용 목록: `Art/Audio/voice/voice_lines.json` (이 문서의 표와 같은 내용. 고칠 때는 json을 고치고 이 표를 맞춘다)
 - 뽑기: `Tools/make_voice_lines.py` (기본 미리보기, `gen --only <id> --go`로 한 줄씩) · 후처리 `post` · 단어 지우기 `derive`

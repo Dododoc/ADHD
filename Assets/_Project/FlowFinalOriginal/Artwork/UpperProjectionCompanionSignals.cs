@@ -30,6 +30,11 @@ public sealed partial class UpperProjectionParticles
     // The eight sculpture slots do not identify the nine market thoughts.
     // Resolve the text and its ID together, in the order supplied by flow.json.
     internal string SelectedMarketTail { get; private set; }
+    // 12/15 (사용자 메모 MA-6): 처음 생각을 고른 뒤 꼬리 생각을 바로 띄우지 않고, 아래 화면이 먼저 보여 줄 때까지 기다림 (고양이 사진).
+    // 흐름이 false를 돌려주는 동안은 그 처음 생각에 머문 채(다른 생각 고르기 없음) 기다림. null = 늘 바로 띄움 (원래 동작)
+    internal Func<int,bool> CompanionTailGate;
+    int pendingTailWord=-1;
+    internal int PendingTailWord => pendingTailWord;
     readonly string[][] marketTailIds = new string[14][];
     readonly string[][] marketLabels = new string[14][];
     int[][] campLinks;
