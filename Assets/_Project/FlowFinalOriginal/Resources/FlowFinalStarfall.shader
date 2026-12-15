@@ -60,6 +60,12 @@ Shader "Hidden/FlowFinal/Starfall"
             q*=float2(.395,.758)/(1+.07*r);
             return float2(.5,.549)+q;
         }
+        // Match the bronze reliefs and the current that follows the cut.
+        // Preserve the plate's tonal detail and give its two ribbons distinct hues.
+        static const float3 Copper = float3(1,.63,.46);
+        static const float3 Gold = float3(1,.837,.686);
+        static const float3 Ivory = float3(1,.94,.84);
+
         float3 mist(float2 uv)
         {
             float2 edge=min(uv,1-uv);
@@ -68,7 +74,10 @@ Shader "Hidden/FlowFinal/Starfall"
             #ifndef UNITY_COLORSPACE_GAMMA
                 col=LinearToGammaSpace(col);
             #endif
-            return col*frame;
+            float value=dot(col,float3(.2126,.7152,.0722));
+            float3 hue=lerp(Copper,Gold,saturate(.34+2.6*(col.g-col.r)));
+            hue=lerp(hue,Ivory,smoothstep(.52,.96,value));
+            return hue*(value*frame/max(.01,dot(hue,float3(.2126,.7152,.0722))));
         }
         float reach()
         {
@@ -89,7 +98,7 @@ Shader "Hidden/FlowFinal/Starfall"
             float3 bg=mist(skyUV(plane));
             float power=(.53+.27*converge)*smoothstep(.07,.53,_ToDrop)*(1-smoothstep(10.48,12.50,_ToDrop));
             float core=radiance(p)*(1-smoothstep(.14,1.24,_ToDrop));
-            return float4(tint(bg*power+core*float3(.74,.93,1)),1);
+            return float4(tint(bg*power+core*Ivory),1);
         }
 
         Spark particle(uint v,float2 p,float2 halfSize,float2 dir,float4 col,float height)
@@ -123,7 +132,7 @@ Shader "Hidden/FlowFinal/Starfall"
             float size=(.55+1.34*b.z*b.z)*rsqrt(volumePos.z);
             float fly=smoothstep(.06,.69,_ToDrop)*(1-smoothstep(10.88,12.49,_ToDrop));
             float shimmer=.72+.28*sin(6.28*b.y-_ToDrop*2.4);
-            float3 dust=lerp(float3(.27,.80,.96),float3(.72,.52,.95),b.x);
+            float3 dust=lerp(Gold*.83,Copper*.79,b.x);
             float3 c=(.29*dust+.6*slope)*shimmer*fly*(.52+.72*b.y)*(.7+1.1*collapse);
             float2 tangent=float2(-sin(angle),cos(angle));
             float scale=lerp(reach(),sqrt(reach()),b.z*.68);
@@ -151,7 +160,7 @@ Shader "Hidden/FlowFinal/Starfall"
             float flash=smoothstep(-.018,.034,_Impact)*(1-smoothstep(.04,.49,_Impact));
             float splash=flash*(1.74*exp(-length(p*float2(1,1.58))*8.4)+
                 .55*exp(-abs(p.y)*70-abs(p.x)*3.2));
-            float3 c=light*float3(.74,.93,1)+wakeLight*float3(.49,.83,1)+splash*float3(.64,.8,1);
+            float3 c=light*Ivory+wakeLight*Gold*.91+splash*Gold*.94;
             float opacity=saturate(3.9*(light+wakeLight+splash));
             return float4(tint(c),opacity);
         }
@@ -170,7 +179,7 @@ Shader "Hidden/FlowFinal/Starfall"
                 float l=smoothstep(.04,.29,t)*(1-smoothstep(.01,.34,lag))
                     *(1-smoothstep(.01,.26,_Impact))*smoothstep(.0,.13,u);
                 if (l<=.001) return (Spark)0;
-                float3 c=lerp(float3(.44,.64,1),float3(.9,1,1),b.y);
+                float3 c=lerp(Copper*.83,Ivory,b.y);
                 return particle(v,p,float2(1+4*u,1)*(.58+1.13*a.z),float2(0,1),float4(tint(c),l),2);
             }
 
@@ -194,8 +203,8 @@ Shader "Hidden/FlowFinal/Starfall"
                 *(1-smoothstep(_Frame.w-.44,_Frame.w,_Impact))
                 *smoothstep(-.08,.012,p.y);
             if (alpha<=.001) return (Spark)0;
-            float3 c=lerp(float3(.30,.91,1),float3(.82,.61,1),fan.z);
-            c=lerp(c,float3(.99,1,1),.77*b.z*b.z);
+            float3 c=lerp(Gold*.91,Copper*.91,fan.z);
+            c=lerp(c,Ivory,.77*b.z*b.z);
             float brightness=(.66+.34*a.y)*(.89+.11*cos(11*t+a.x*6.28));
             float size=(.79+1.54*b.z*b.z)/sqrt(z);
             float streak=1+5*length(vel)*exp(-t*4.3);
