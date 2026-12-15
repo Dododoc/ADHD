@@ -78,10 +78,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private int burstPhrases = BranchCount+6;
     private float MarketPictureAt => ThoughtFringe.PictureAt(burstPhrases);
     private float MarketBurstSeconds => WordGatheringEnabled ? MarketPictureAt + ThoughtFringe.OverlapSeconds : 3.65f;
+    private float FormSeconds => (formationSeconds + 2.2f) /
+        (WordGatheringEnabled ? ThoughtTiming.FlightRate : 1f);
     private float SculptureHold => WordGatheringEnabled
-        ? (picture is ProjectedGrainPicture grains && grains.UsesSpatialFlight ? 6.8f : 4.8f)
+        ? (picture is ProjectedGrainPicture grains && grains.UsesSpatialFlight
+            ? Mathf.Max(0f, ThoughtTiming.FlightSeconds - FormSeconds) : 4.8f / ThoughtTiming.FlightRate)
         : Mathf.Max(15f, 4f * displaySeconds);
-    private const float DescentSeconds = ThoughtGrainFormation.DropSeconds;
+    private const float DescentSeconds = ThoughtTiming.DropSeconds;
     private float descentStarted;
     internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
     private MarketWordGathering branchFilm;
@@ -470,9 +473,18 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private sealed class MarketPicture : ProjectedGrainPicture
     {
         readonly CanvasGroup arrival;
-        internal MarketPicture(Camera camera, Transform owner, float born, ThoughtPlate plate, Vector2[] source, bool blend)
+        readonly bool wall;
+        readonly ThoughtPassage passage;
+        readonly UnityEngine.UI.RawImage pageView;
+        internal MarketPicture(Camera camera, Transform owner, float born, ThoughtPlate plate, Vector2[] source, bool blend, bool wall, string tail)
             : base(camera, owner, born, plate, source, ADHD.Output.ExhibitionOutput.WallWidth)
         {
+            this.wall = wall;
+            if (Ready && wall && UsesSpatialFlight)
+            {
+                pageView = Page.GetComponent<UnityEngine.UI.RawImage>();
+                passage = ThoughtPassage.Create(plate,tail,pageView.texture as RenderTexture);
+            }
             if (!Ready || !blend) return;
             arrival = Page.gameObject.AddComponent<CanvasGroup>();
             arrival.blocksRaycasts = false;
@@ -482,7 +494,17 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             Vector2 eye, Vector2 look, float attention, float release)
         {
             if (arrival) arrival.alpha = ThoughtFringe.PictureOpacity(age);
-            base.Render(age,dt,point,onImage,eye,look,attention,release);
+            if (pageView && passage?.DrawDescent(pageView.texture as RenderTexture,release)==true)
+                return;
+            // Opacity follows the actual word sparks. Only the flight is retimed.
+            float stamp = !wall ? age : UsesSpatialFlight ? ThoughtTiming.FlightAge(age) : age * ThoughtTiming.FlightRate;
+            base.Render(stamp,dt,point,onImage,eye,look,attention,release);
+            if (release <= 0) passage?.Draw(age);
+        }
+        protected override void Release()
+        {
+            passage?.Dispose();
+            base.Release();
         }
     }
 
@@ -506,7 +528,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 i => wordBursts[i].w > 0 ? wordBursts[i].z : -100f, aspect, unit, MarketPictureAt);
         }
         picture = new MarketPicture(projectionCamera,transform,born,motif,
-            origins == null || origins.Length == 0 ? MarketGlyphSource(lastWord) : origins,blend);
+            origins == null || origins.Length == 0 ? MarketGlyphSource(lastWord) : origins,blend,WordGatheringEnabled,SelectedMarketTail);
     }
 
     private void ShowBranch(int word, float born)
@@ -1301,7 +1323,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 return SeekPlayback(stageStart + WashSeconds);
             case Stage.InkSpreading: return SeekPlayback(stageStart + WashSeconds);
             case Stage.Bursting: return SeekPlayback(stageStart + MarketBurstSeconds);
-            case Stage.Forming: return SeekPlayback(stageStart + formationSeconds + 2.2f);
+            case Stage.Forming: return SeekPlayback(stageStart + FormSeconds);
             case Stage.HoldingObject: return SeekPlayback(stageStart + SculptureHold);
             case Stage.FallingToFilm: return SeekPlayback(stageStart + DescentSeconds);
             case Stage.BranchFilm: return filmClosingAt >= 0 && SeekPlayback(filmClosingAt + branchFilm.ClosingSeconds);
@@ -1418,7 +1440,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void RestoreMarketObject(float now)
     {
         ClosePicture();
-        ShowBranch(BranchForWord(lastWord), now - formationSeconds - 2.2f);
+        ShowBranch(BranchForWord(lastWord), now - FormSeconds);
         if (stage != Stage.Forming) return;
         properties.SetFloat(ProgressProperty, 1);
         Advance(Stage.HoldingObject, now);
@@ -1635,7 +1657,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 break;
             case Stage.Forming:
-                float formation=Mathf.Clamp01(age/(formationSeconds+2.2f));
+                float formation=Mathf.Clamp01(age/FormSeconds);
                 if(picture!=null)
                 {
                     properties.SetFloat(ProgressProperty,formation);
@@ -1647,10 +1669,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                     properties.SetFloat("_TransferThoughtAge",transferThoughtAge+age);
                     Apply(formation,1f,RelatedColor,branchPointCount);
                 }
-                if (age >= formationSeconds + 2.2f)
+                if (age >= FormSeconds)
                 {
                     PlayMarketResult();
-                    Advance(Stage.HoldingObject, now);
+                    Advance(Stage.HoldingObject, stageStart + FormSeconds);
                 }
                 break;
             case Stage.HoldingObject:
@@ -1658,7 +1680,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if(picture!=null) DrawPicture(now,0);
                 else
                 {
-                    SetCascade(MarketBurstSeconds+formationSeconds+2.2f,true);
+                    SetCascade(MarketBurstSeconds+FormSeconds,true);
                     properties.SetFloat("_Shed",Mathf.Clamp01(age/hold));
                     Apply(1f,1f,RelatedColor,branchPointCount);
                 }

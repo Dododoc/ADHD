@@ -47,7 +47,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private bool fallingToFilm;
     private bool HasWallFlight => WaitForFullFlight && colourFormation != null && colourFormation.UsesSpatialFlight;
     private float ShapeSeconds => HasWallFlight
-        ? (FilmScreen ? ThoughtGrainFormation.FilmAt : ThoughtGrainFormation.WallFlightSeconds) : 6.35f;
+        ? (FilmScreen ? ThoughtTiming.FilmAt : ThoughtTiming.FlightSeconds) : 6.35f;
     private static readonly Vector2 Reference = ThoughtFringe.CanvasSize;
     private const float MainSwell = ThoughtFringe.MainSwell;
 
@@ -95,6 +95,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private CampDotType dots;
     private CampFormation formation;
     private ThoughtGrainFormation colourFormation;
+    private ThoughtPassage passage;
     private OpeningLandscape arrivalLandscape;
     private ThoughtWeave campWeave;
     // Match market styles for equivalent short and long phrases.
@@ -571,6 +572,8 @@ internal sealed partial class CampChapter : MonoBehaviour
             i => ignitionAt[i], aspect, paperScale/Reference.y, PictureAt);
         ReleaseFormation();
         colourFormation = plate.HasValue ? ThoughtGrainFormation.Create(plate.Value, glyph, ADHD.Output.ExhibitionOutput.WallWidth) : null;
+        if (HasWallFlight && plate.HasValue)
+            passage = ThoughtPassage.Create(plate.Value,ThoughtWeave.CampLinkId(tail),colourFormation.Surface);
         if (colourFormation == null)
         {
             int neighbour = campAssociations.Neighbour(cluster);
@@ -598,7 +601,7 @@ internal sealed partial class CampChapter : MonoBehaviour
 
     private void UpdateDescent(float age)
     {
-        float progress = (age - ThoughtGrainFormation.WallFlightSeconds)/ThoughtGrainFormation.DropSeconds;
+        float progress = (age - ThoughtTiming.FlightSeconds)/ThoughtTiming.DropSeconds;
         if (progress < 0f) return;
         if (progress >= 1f)
         {
@@ -612,7 +615,8 @@ internal sealed partial class CampChapter : MonoBehaviour
             fallingToFilm = true;
         }
         // Render once before either display draws, so the two halves share a frame.
-        colourFormation.RenderDescent(progress,Time.unscaledDeltaTime);
+        if (passage?.DrawDescent(colourFormation.Surface,progress)!=true)
+            colourFormation.RenderDescent(progress,Time.unscaledDeltaTime);
     }
 
     private void EndDescent()
@@ -625,6 +629,8 @@ internal sealed partial class CampChapter : MonoBehaviour
     private void ReleaseFormation()
     {
         EndDescent();
+        passage?.Dispose();
+        passage = null;
         colourFormation?.Dispose();
         colourFormation = null;
         formation?.Dispose();
@@ -925,10 +931,21 @@ internal sealed partial class CampChapter : MonoBehaviour
             bool inside = cursor.x >= 0 && cursor.x <= 1 && cursor.y >= 0 && cursor.y <= 1;
             if (!fallingToFilm)
             {
-                if (HasWallFlight && FilmScreen && now - formationStarted >= ThoughtGrainFormation.WallFlightSeconds)
+                if (HasWallFlight && FilmScreen && now - formationStarted >= ThoughtTiming.FlightSeconds)
                     return;
                 colourFormation.SetSurface(false);
-                colourFormation.Render(now - formationStarted, Time.unscaledDeltaTime, uv, inside);
+                float flight = now - formationStarted;
+                // IMGUI enters Repaint with a different write state from the market
+                // camera. Preserve the same linear-to-sRGB conversion for both passes.
+                bool previousGamma = GL.sRGBWrite;
+                try
+                {
+                    if (passage!=null) GL.sRGBWrite = colourFormation.Surface.sRGB;
+                    colourFormation.Render(HasWallFlight ? ThoughtTiming.FlightAge(flight) : flight,
+                        Time.unscaledDeltaTime, uv, inside);
+                    if (HasWallFlight) passage?.Draw(flight);
+                }
+                finally { GL.sRGBWrite = previousGamma; }
             }
             Rect area = new(viewport.x, Screen.height - viewport.yMax, viewport.width, viewport.height);
             Matrix4x4 layout = GUI.matrix;
