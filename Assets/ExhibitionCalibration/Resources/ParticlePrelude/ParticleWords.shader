@@ -28,11 +28,17 @@ Shader "Hidden/ParticlePrelude/ParticleWords"
                 float2 drift = float2(sin(_Motion.x * .92 + tau * v.seed.r),
                                       cos(_Motion.x * .74 + tau * v.seed.b));
                 float2 pos = _Layout.xy + width * (v.position.xy + drift * (.00025 + .0022 * (1.0 - visible)));
+                // The entry captions gather out of loose dust. Keep the calibration
+                // instruction and its fixed target completely still in screen space.
+                float loose = _Motion.z * (1 - visible);
+                pos += width * loose * loose * (.018 * drift + float2(0, -.006 * v.seed.a));
                 float radius = max(.76, width * (.0011 + .00044 * v.seed.g));
+                radius = lerp(radius, max(1.03, radius * 1.24), _Motion.z);
                 Varyings o;
                 o.pos = mul(_PixelToClip, float4(pos + radius * v.corner, 0, 1));
                 o.corner = v.corner;
                 o.light = (.82 + .16 * v.seed.a) * visible;
+                o.light *= 1.0 + _Motion.z * .08 * sin(2.6 * _Motion.x + 8 * v.position.x + 3 * v.seed.g);
                 return o;
             }
 

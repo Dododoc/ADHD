@@ -10,38 +10,18 @@ public sealed class HeadStart : IDisposable
 {
     public sealed class Hold
     {
-        double last = -1, began = -1;
-        int clear, samples;
-        bool fired;
-        public float Progress { get; private set; }
-        public bool LowerHand { get; private set; }
+        double last = -1;
+        public bool Fired { get; private set; }
 
         public bool Observe(string state, double time)
         {
-            if (fired) return false;
-            if (time - last > .34 || time <= last || (state != "CLEAR" && state != "NEAR"))
-            {
-                clear = samples = 0;
-                began = -1;
-                Progress = 0;
-            }
+            if (Fired || !double.IsFinite(time) || time < 0 || time <= last) return false;
             last = time;
-            LowerHand = clear < 2 && state == "NEAR";
-            if (state == "CLEAR")
-            {
-                clear = Math.Min(2, clear + 1);
-                samples = 0;
-                began = -1;
-                Progress = 0;
-            }
-            if (state != "NEAR" || clear < 2) return false;
-            if (began < 0) began = time;
-            Progress = Mathf.Clamp01((float)((time - began) / .55));
-            fired = ++samples >= 5 && Progress >= 1f;
-            return fired;
+            // A single supported chin is the start event, independent of gaze readiness.
+            Fired = state == "CHIN";
+            return Fired;
         }
     }
-
     readonly UniGazeCameraSampler sampler = new() { LaptopMode = true };
     readonly Hold hold = new();
     readonly string device;
@@ -51,8 +31,9 @@ public sealed class HeadStart : IDisposable
     double sent, lastFrame;
     bool booting = true;
     public bool Ready { get; private set; }
-    public float Progress => Ready ? hold.Progress : 0;
-    public bool LowerHand => hold.LowerHand;
+    public double CaptureTime => sent;
+    double lastFace = -1;
+    public bool FaceVisible(double now) => lastFace >= 0 && now - lastFace < .4;
 
     public HeadStart(string root, string selected, double now)
     {
@@ -112,13 +93,17 @@ public sealed class HeadStart : IDisposable
             else
             {
                 Ready = true;
-                if (hold.Observe(now - sent < .4 ? reply : "NONE", sent)) return true;
+                if (now - sent >= .34) reply = "NONE";
+                // Both CLEAR and CHIN require a face. Keep observing the preview
+                // after the start event if the gaze worker is still loading.
+                lastFace = reply == "CLEAR" || reply == "CHIN" ? sent : -1;
+                if (hold.Observe(reply, sent)) return true;
             }
         }
         if (now - lastFrame > 8) throw new TimeoutException("시작 화면 카메라 응답 지연");
         // One job at a time. Capture upright pixels on Unity's thread and
         // encode off-thread. Never accumulate a queue of old gesture frames.
-        if (now - sent >= .1 && sampler.TryBorrow(preview, out var frame, false))
+        if (now - sent >= (hold.Fired ? .10 : .04) && sampler.TryBorrow(preview, out var frame, false))
         {
             sent = lastFrame = now;
             var pipe = worker;
