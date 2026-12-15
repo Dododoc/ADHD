@@ -782,6 +782,7 @@ namespace ADHD.Flow
                     yield return null;
                     if (!calibrationPaused) t += Time.unscaledDeltaTime;
                 }   // 첫 프레임이 그려진 뒤에 화면을 바꿈
+                if (eyeHold && video.frame >= 0) { video.Pause(); video.frame = 0; }   // 12/15: 눈을 감은 사이엔 첫 프레임에 멈춤 (PlayVideo가 다 뜬 뒤 재생)
             }
             while (calibrationPaused) yield return null;
             video.errorReceived -= onError;
@@ -815,10 +816,17 @@ namespace ADHD.Flow
             LinkBegin(cutId);
             SkipRequested = StopRequested = false;
             bool skipped = false, stoppedVideo = false;
+            bool heldForEyes = false;
             while (!ended && !loopShown)
             {
                 if (calibrationPaused) { yield return null; continue; }
-                if (StopRequested) { ClearSubtitle(); videoCut = null; stoppedVideo = true; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
+                if (eyeHold && !StopRequested && !SkipRequested)      // 12/15: 눈을 다 뜰 때까지 첫 프레임(이음 뒤 첫 프레임)에서 멈춤
+                {
+                    if (video.isPlaying) video.Pause();
+                    heldForEyes = true; yield return null; continue;
+                }
+                if (heldForEyes) { heldForEyes = false; eyeHold = false; video.Play(); }
+                if (StopRequested) { eyeHold = false; ClearSubtitle(); videoCut = null; stoppedVideo = true; break; }      // 돌아가기: 보던 프레임에서 끊고 앞 컷과 겹쳐 넘어감
                 if (SkipRequested && !skipped)      // 한 번만 (넘기기 신호가 매 프레임 다시 들어와도 끝 프레임으로 가는 것을 방해하지 않게)
                 {
                     video.Pause(); video.frame = (long)video.frameCount - 1; video.Play();   // 건너뛰어도 마지막 프레임에서 끝나게

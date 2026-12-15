@@ -8,3 +8,5 @@
 - 폰 속 사진 — 우리 영상 프레임 (`Tools/make_phone_photos.py`)
 
 - 폰 속 사진 (마시멜로 · 지난번 캠핑 · 인별 저장 · 앨범 표지 'Golden Hour Drive'): ChatGPT로 만든 그림 (12/14, `Art/Concept/phone_photos_1214/`)
+
+- 12/15 첫 소리 패스 (모두 Freesound CC0, 표 `Docs/SOUND_PASS_1215.md`): kyles #451181, Nox_Sound #522223, felix.blume #689715, elricadavis #764617, gecop #521767, LukaCafuka #750874 · #783813, HECKFRICKER #729395, NachtmahrTV #556689, metaxis #708216, #144418 (C-17), jackthemurray #433591, producerdan #333320, tec_studio #98491 (Walking1_gravel), nicoproson #642773, bevibeldesign #316643, WasabiWielder #334218, MarviinR #523322

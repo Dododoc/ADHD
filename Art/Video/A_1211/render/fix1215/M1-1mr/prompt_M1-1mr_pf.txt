@@ -2,10 +2,14 @@
 [준비] CHATGPT_CARDS.md 카드 3(꼭) · 4(권장, 처음 그림 맨 위 왼쪽 주황 조각 → first_M1-1mr_1.0s_clean.png). 끝 그림에서 정육 쇼케이스 뒤 왼쪽의 달걀 머리 마네킹(주황 받침)을 ChatGPT로 지워 _clean.png로 (뒤 벽 · 쇼케이스 그대로). 4초 결과를 재생 1.0~3.5초 자리에 길이 맞춰 끼움 (gen/M1-1mr_pf_joined.mp4).
 
 Prompt:
-First-person view in a supermarket meat section. The person is lowering a phone with a black, switched-off screen out of view at the bottom, then both hands go back to the red cart handle, and the person looks ahead at the refrigerated meat counter and the butcher behind it. Slow, natural motion, slight breathing sway, no cuts, no zoom.
+First-person view in a supermarket meat section. At the start the person holds a phone with both hands in front of the red cart handle; the phone screen is black and switched off. The person lowers the phone down and out of the bottom of the frame, the hands go down with it and leave the frame, and the head slowly lifts to look across the refrigerated meat showcase at the butcher behind the counter. Slow, natural head motion with a slight breathing sway, no cuts, no zoom.
 
-Hands: two hands in grey sleeves. The right hand holds the black phone and lowers it down and out of the frame within the first second; the phone screen stays black the whole time. Then both hands rest on the red cart handle at the bottom of the frame and do not move much. Five fingers each, natural size.
+Hands: two hands in grey hoodie sleeves, five fingers each, natural size. From 0 to 1 second both hands lower the black phone together and move down out of the frame. From 1 second to the end no hands, arms or phone are visible; the cart stays in front with nobody touching it.
 
-People: only ONE person behind the counter — the butcher in a white cap and navy apron, wiping the counter. There is NO other figure, mannequin, egg-shaped head or orange post to the left of the butcher; that area is empty grey wall.
+Phone: plain black rectangle, screen switched off and black the whole time, nothing lights up.
 
-Scene: rows of red meat trays in the showcase, grey floor, shopping cart with a green cabbage and a white bottle. Keep everything exactly as in the frames. Stylized 3D animation look.
+Camera: during the hand motion the view tilts up from the meat trays to the counter, ending framed exactly like the last frame: the shopping cart at the bottom center with a green cabbage and a white bottle, the full row of red meat trays across the middle, and the grey wall above.
+
+People: exactly one person — the butcher in a white cap, white shirt and navy apron standing behind the counter at the center, calmly wiping the counter. The grey wall to the left and right of the butcher is plain and empty; on the far right edge there is only the colorful store shelf.
+
+Scene: rows of red meat trays with white labels in the showcase, grey tiled floor. Keep every object exactly as in the first and last frames. Stylized 3D animation look, same colors as the frames.

@@ -244,6 +244,7 @@ public sealed partial class OriginalMediaArtFlow
             DrawEndingCurrent();
             if (wall) PaintWall(wall,Screen.width,Screen.height);
             if (camp) camp.PaintAsidesOverlay();   // 12/15 짧은 생각 · 마지막 질문 (벽 그림 위)
+            PaintFlowThoughts();   // 12/15 흐르는 생각 (OriginalMediaArtFlowThoughts.cs)
         }
         if (!showLowerLink) return;
         string landmark = lower.TryMouseInFrame(out var uv) ? LandmarkAt(uv).Text : null;

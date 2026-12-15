@@ -77,7 +77,7 @@ def ff(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", default="plan", choices=["plan", "gen", "post", "derive"])
+    ap.add_argument("cmd", nargs="?", default="plan", choices=["plan", "gen", "post", "derive", "webgen"])
     ap.add_argument("--only", help="줄 id 하나 (gen은 반드시)")
     ap.add_argument("--alt", type=int, help="alts[번호] 문구로 뽑기")
     ap.add_argument("--take", type=int, default=1, help="post: 쓸 테이크 번호")
@@ -100,6 +100,36 @@ def main():
         miss = [k for k, v in S.items() if not v.get("voice_id")]
         if miss:
             print("voice_id 비어 있음:", ", ".join(miss), "→ 목소리를 고른 뒤 voice_lines.json speakers에 적기")
+        return
+
+    if a.cmd == "webgen":       # Art/Audio/voice/WEB_GEN.md 다시 만들기 (웹 무료 = 내 목소리 3칸 → 사람 순서대로 묶음)
+        order = spec.get("speaker_order") or list(S)
+        st = {0.0: "Creative (0)", 0.5: "Natural (0.5)", 1.0: "Robust (1)"}
+        out = ["# 웹에서 대사 뽑기 (ElevenLabs 무료, 12/15)", "",
+               "`python Tools/make_voice_lines.py webgen`으로 다시 만듦 (기준 `Art/Audio/voice/voice_lines.json`). 필수(must) 줄만.", "",
+               "1. elevenlabs.io → Voices → Library에서 아래 voice id로 찾아 **Add to my voices**. 무료는 내 목소리 **3칸**이라 묶음 1(주인공 · 민수 · 여자 친구)을 다 뽑은 뒤 지우고 묶음 2(남자 친구 · 정육 · 시식), 묶음 3(계산원) 순서로 바꿔 넣기",
+               "2. Text to Speech → 모델 **Eleven v3**, Stability는 표의 값. Speed · Style 칸은 기본값",
+               "3. 글을 [ ] 태그까지 그대로 붙여 넣고 2~3번 뽑아 제일 자연스러운 것을 `Art/Audio/work/voice_raw/<id>_t1.mp3`로 저장(다음은 _t2 …)",
+               "4. `python Tools/make_voice_lines.py post --only <id> --take 1` → `Art/Audio/voice/<id>.mp3`",
+               "5. 다 되면 `python Tools/voice_to_cues.py --write` → `python Tools/build_sound_timeline.py`",
+               "6. AI로 어색한 줄은 json의 `record_by_teammate`를 true로 → 팀원 녹음. V19(기억 속 부탁)는 V17을 post한 뒤 `derive`",
+               "", "무료 요금제는 비상업 + 출처 표기 → 쓰면 `Docs/CREDITS.md`에 elevenlabs.io 한 줄.", ""]
+        total = 0
+        for gi, grp in enumerate([order[i:i + 3] for i in range(0, len(order), 3)], 1):
+            out += [f"## 묶음 {gi}: " + " · ".join(S[k]["name"].split(" —")[0] for k in grp), "",
+                    "목소리: " + " / ".join(f"{S[k]['name'].split(' —')[0]} = {S[k]['library_voice'].split(' (')[0]} `{S[k]['voice_id']}`" for k in grp), "",
+                    "| 줄 id | 누구 | 붙여 넣을 글 | Stability | 저장 이름 | 컷 · 초 |", "|---|---|---|---|---|---|"]
+            for k in grp:
+                for l in spec["lines"]:
+                    if l["speaker"] != k or l["status"] != "script" or l.get("priority") != "must" or not l["text_tts"]:
+                        continue
+                    total += len(l["text_tts"])
+                    cuts = ", ".join(f"{c['cut']} {c['t']}초" for c in l["cuts"][:2]) + (" …" if len(l["cuts"]) > 2 else "")
+                    out.append(f"| {l['id']} | {S[k]['name'].split(' —')[0]} | {l['text_tts']} | {st.get(S[k].get('stability'), S[k].get('stability'))} | `Art/Audio/work/voice_raw/{l['id']}_t1.mp3` | {cuts} |")
+            out.append("")
+        out.append(f"합 약 {total}글자 (1번씩).")
+        open(os.path.join(R, "Art", "Audio", "voice", "WEB_GEN.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+        print("WEB_GEN.md", total, "글자")
         return
 
     if not a.only or a.only not in lines:

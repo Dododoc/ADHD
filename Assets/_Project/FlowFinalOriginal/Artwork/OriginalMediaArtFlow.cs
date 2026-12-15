@@ -137,6 +137,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     {
         UpdateWordSound();
         if (CalibrationPaused) return;
+        TickFlowThoughts();   // 12/15 흐르는 생각 (flow.json upper_thoughts)
         lower.Speed=speed;
         UpdateEndingCurrent();
         var keyboard=Keyboard.current;

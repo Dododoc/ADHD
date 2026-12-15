@@ -77,6 +77,7 @@ namespace ADHD.Flow
         readonly HashSet<string> seams = new();
         readonly HashSet<string> flowBlinkSeams = new();
         JObject cueBefore;
+        internal bool eyeHold;      // 12/15: 눈을 감은 동안 · 뜨는 동안 새 영상을 첫 프레임(이음 뒤 첫 프레임)에 멈춰 둠. 다 뜬 순간 재생 (영상 · 자막 · 위 생각 · 폰 자리 · 소리 시계 모두 이때부터)
         JObject midBlink;       // 12/15 flow.json mid_blink: 컷 안에서 잘라 붙인 자리(영상 초)에 눈 깜빡임 (K0a-1 카트 돌리기를 뺀 이음)      // 12/14 flow.json cue_before: 컷 앞에서 앞 화면을 멈춘 채 자막 · 눈 깜빡임 (탄 고기 앞 "야, 고기 타!")
 
         /// 화면이 이어지는 컷 쌍 표를 받아 둔다 (flow.json seams: "앞>뒤"). 같은 파일에 blink_seams가 있으면 그것도 읽음
@@ -170,6 +171,7 @@ namespace ADHD.Flow
             var cue = (prevFxCut != null ? cueBefore?[prevFxCut + ">" + cutId] : null) as JObject ?? cueBefore?[cutId] as JObject;
             bool seam = IsSeam(cutId);
             prevFxCut = cutId;
+            eyeHold = false;
             StopCutFx(keepLids: seam || cue != null);
             if (cue != null && lidTop != null)      // 12/14: 앞 컷 끝 화면에서 멈춘 채 자막 → (눈 감기) → 감은 사이에 이 컷으로. blinkEnabled와 상관없는 이야기 연출
             {
@@ -185,14 +187,14 @@ namespace ADHD.Flow
                 {
                     shutExtra = ((float?)cue["shut"] ?? 0f) / csp;
                     if (!lidsClosed) yield return CloseEyes(seamBlinkSeconds.x * (shutExtra > 0 ? 3f : 1.3f));
-                    lidsClosed = true;
+                    lidsClosed = true; eyeHold = true;
                 }
                 yield break;
             }
             if (seam && lidTop != null)     // 앞 컷의 마지막 화면 위에서 흐려지며 눈을 감음 → 감은 사이에 새 영상으로 바뀜
             {
                 yield return CloseEyes(seamBlinkSeconds.x);
-                lidsClosed = true;
+                lidsClosed = true; eyeHold = true;
             }
             if (!Starts(dipBeforeCuts, cutId) || dipCover == null) yield break;
             float sp = Mathf.Max(1f, Speed);
@@ -205,7 +207,7 @@ namespace ADHD.Flow
         /// 컷 그림이 화면에 붙은 뒤의 연출 (암전 풀기 · 깜빡임 · 가격)
         void StartCutFx(string cutId)
         {
-            if (dipCover == null) return;
+            if (dipCover == null) { eyeHold = false; return; }
             fxRoutine = StartCoroutine(CutFx(cutId));
         }
 
@@ -219,7 +221,7 @@ namespace ADHD.Flow
             {
                 float shut = shutExtra; shutExtra = 0f;
                 yield return OpenEyes(seamBlinkSeconds.y + shut, seamBlinkSeconds.z * (shut > 0 ? 1.8f : 1f));
-                lidsClosed = false;
+                lidsClosed = false; eyeHold = false;
             }
             if (dipped)
             {
@@ -236,7 +238,10 @@ namespace ADHD.Flow
                     while (shownCut == cutId && (videoCut != cutId || video.time < at - lead)) yield return null;
                     if (shownCut != cutId) break;
                     yield return CloseEyes(seamBlinkSeconds.x);
+                    eyeHold = true;      // 이음 뒤 첫 프레임에서 멈춘 채 뜨고, 다 뜨면 이어서 재생
+                    if (videoCut == cutId) { video.Pause(); video.time = at; }
                     yield return OpenEyes(seamBlinkSeconds.y, seamBlinkSeconds.z);
+                    eyeHold = false;
                 }
             }
             bool blink = blinkEnabled && Starts(blinkCuts, cutId), price = cutId == priceCut && !string.IsNullOrEmpty(priceText);
@@ -285,6 +290,7 @@ namespace ADHD.Flow
                 yield return null;
             }
             SetLids(0f);
+            eyeHold = false;     // 12/15: 눈꺼풀이 다 열린 순간부터 영상 재생 (흐림이 걷히는 동안은 이미 재생)
             for (float t = 0; t < post; t += Time.deltaTime) { SetBlur(0.55f * (1f - Mathf.SmoothStep(0f, 1f, t / post))); yield return null; }
             SetBlur(0f);
         }

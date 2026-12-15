@@ -18,6 +18,26 @@
 - AI로 어색하게 나온 줄은 팀원이 녹음 → 줄마다 `record_by_teammate`(지금은 모두 false, 아직 뽑지 못함).
 - 목소리: ElevenLabs Voice Library의 한국어 원어민 — 민수 Jinho(`nrHAD53jYEGsNyVoQiv6`), 친구 B Jiae(`3TIJuP53f43TXi08ZJE1`), 주인공 Ryu(`MBl9MljwhAX4ujkgRKvb`), 정육 Sammy(`hp3u3xWyyDK3Zr5h8Ltt`), 시식 Sloli(`1AVl0nPZHzFoNVfV5np9`), 계산원 Dana(`f1T2w6fo9dkW2YcmuMtF`). 설명 글로만 고른 것이라 미리 듣기 전 상태.
 
+- **12/15 두 번째 결정**: "고기는, 네가 구워라~"(V34)는 차 안 장면이 아니라 **차에서 내려 걸어가는 장면(K3-3)의 뒷부분 13.6초**로 옮김. 프레임(0.2초 간격): 13.1초 민수가 팻말 앞에서 돌아봄, 13.5초 엄지 척, 13.7~14.3초 입 벌림, 14.5~15.0초 웃음, 15.3초 돌아섬 → 13.6초 시작, 1.2초 안팎, near. 다음 컷(K4-1)의 "왜 이렇게 늦었어~!"(2.16초) · "미안미안~"(3.26초)과 겹치지 않음. 위의 '1.95초 · 손 흔들기' 내용은 이것으로 바뀜.
+- 그릴 앞 장면(K4-2)의 "늦었으니까 네가 구워"(V15)는 뺌 — `Tools/build_flow.py` LINES에서 지우고 flow.json을 다시 만듦(바뀐 것은 lines.K4-2 하나).
+- 웹 생성 표: `Art/Audio/voice/WEB_GEN.md`, 목소리 고르기 페이지: `Art/Audio/work/voice_previews/index.html`.
+
+- **12/15 목소리 확정(사용자)**: 주인공 Lij `u5V9D9qTP25lmjepYOSC` · 민수 Jinho `nrHAD53jYEGsNyVoQiv6` · 친구(여) Yeonmi `QibK7gjlNpN82Hv6VOSk` · **새 친구(남) Jaewon `CcEnHvRQWqsfDDMt24RK`** · 정육 Sammy `hp3u3xWyyDK3Zr5h8Ltt` · 시식 Bella `9Ku8C93VEwiWE32xE45h` · 계산원 Suri `6yh8zsNIy3q3oI4ztsmm`. 위 표의 다른 목소리 이름은 이것으로 바뀜.
+- 친구 대사 나누기 (프레임으로 본 친구: 초록 옷 여자 = 의자에 앉아 있거나 탄 고기 때 다가옴, 빨간 옷 남자 = 멀리 모닥불 옆, 파란 옷 = 민수):
+
+| 줄 | 누구 | 까닭 |
+|---|---|---|
+| V13 캠핑장 들어설 때 "왜 이렇게 늦었어~!" (K4-1) | 친구(남) Jaewon | 멀리 모닥불 쪽 남자가 외침. 민수 "미안미안~"과 남자끼리 주고받음 |
+| V16 "야, 고기 타!" · V17 멀리서 "버리고 다른 줄 굽자…" · V17s 한숨 (T-3) | 친구(여) Yeonmi | T-3에서 다가오는 사람이 초록 옷 여자 — 탄 고기 친구는 한 사람 |
+| V18 "아까 부탁한 건?" (E1-1) · V19 기억 속 부탁 (E1-2) | 친구(여) | 키친타월을 부탁한 사람이 묻는 것. E1-1에 앉아 있는 여자가 보임 |
+| V20 "왜 이렇게 두리번거려?" (E2-2) | 친구(여) | 화면에 앉아 있는 여자, 민수는 멀리 서 있음 |
+| V24 · V26 · V28 E3 맞장구 · 대답 | 친구(여) | 옆자리에 앉아 듣는 여자가 화면에 보임 |
+| V29 "왜 이렇게 바빠?" (E4-3) | 친구(여) | 무릎에 얹는 손의 소매가 초록 |
+| V30 · V31 라면 엔딩 (E5) | 민수 | 12/15 사용자 결정 |
+| V32 "접시 좀 갖다줘" · V33 "접시는?" (E6-1 · E6-2) | 친구(남) Jaewon | 여자는 멀리 앉아 쉬고 있어 부탁하는 쪽이 아님. 고기 쪽 남자 친구의 부탁으로 |
+| 전화 "어디야? 왜 이렇게 안 와?" · 마트 계산대 대사 · 차 대사 | 민수 | 그대로 |
+- 웹 생성 표는 `python Tools/make_voice_lines.py webgen`으로 다시 만듦 → `Art/Audio/voice/WEB_GEN.md` (묶음 1 주인공 · 민수 · 여자 친구 → 묶음 2 남자 친구 · 정육 · 시식 → 묶음 3 계산원, 무료 3칸에 맞춤).
+
 ### 막힘: 무료 요금제는 API로 원어민 목소리를 못 씀
 - API 시험 1회 → `402 paid_plan_required: Free users cannot use library voices via the API`. 목소리 디자인(설명으로 새 목소리)도 `403 Creating a voice through the API is only available on a paid plan`. 그래서 **한 줄도 뽑지 않았고 크레딧도 안 씀**(쓴 글자 150/10,000은 예전 것).
 - 방법 ① ElevenLabs **웹사이트**에서 뽑기 (무료 회원도 웹에서는 Library 목소리를 씀) → 아래 표를 붙여 넣고, 받은 파일을 `Art/Audio/work/voice_raw/<id>_t1.mp3`로 저장 → `python Tools/make_voice_lines.py post --only <id> --take 1` ② Starter 유료로 올리면 `make_voice_lines.py gen --only <id> --go`가 그대로 됨 (이 계정은 첫 달 할인 대상) ③ 영어 기본 목소리(12/10 견본) — 원어민 조건에 안 맞아 권하지 않음.

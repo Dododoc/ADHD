@@ -131,7 +131,7 @@ namespace ADHD.Flow
                 if (stamp != cuesStamp) LoadSoundCues();
             }
             float dt = Time.deltaTime * Mathf.Max(0.05f, Speed);
-            if (soundCut != null && !calibrationPaused) soundClock += dt;
+            if (soundCut != null && !calibrationPaused && !eyeHold) soundClock += dt;   // 12/15: 눈 감은 채 첫 프레임에 멈춘 동안은 소리 시계도 멈춤 (영상 초에 맞춤)
             float master = soundOn ? soundMaster : 0f;
             for (int i = sfxPending.Count - 1; i >= 0; i--)
             {

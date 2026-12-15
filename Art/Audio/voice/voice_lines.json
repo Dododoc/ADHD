@@ -11,29 +11,29 @@
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Jinho - Natural Korean Friend"
+   "library_voice": "Jinho - Natural Korean Friend (12/15 사용자 확정)"
   },
   "friendB": {
-   "name": "친구 B (여)",
-   "voice_id": "3TIJuP53f43TXi08ZJE1",
+   "name": "친구 (여) — 초록 옷, 앉아 있는 친구",
+   "voice_id": "QibK7gjlNpN82Hv6VOSk",
    "search": "Korean female 20s friendly natural",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Jiae - Friendly Korean Creator"
+   "library_voice": "Yeonmi - Young & Bright (12/15 사용자 확정)"
   },
   "hero": {
    "name": "주인공 (남 20대, E3 엔딩에서만 말함)",
-   "voice_id": "MBl9MljwhAX4ujkgRKvb",
+   "voice_id": "u5V9D9qTP25lmjepYOSC",
    "search": "Korean young male soft fast-talking",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.05,
-   "library_voice": "Ryu - Lively Young Korean"
+   "library_voice": "Lij - Conversational, Calm & Clear (12/15 사용자 확정)"
   },
   "butcher": {
    "name": "정육 직원 (남 40대)",
@@ -44,29 +44,40 @@
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Sammy - Bright & Friendly Korean Male (40s)"
+   "library_voice": "Sammy - Bright & Friendly Korean Male (12/15 사용자 확정)"
   },
   "sampler": {
    "name": "시식 직원 (여 50대)",
-   "voice_id": "1AVl0nPZHzFoNVfV5np9",
+   "voice_id": "9Ku8C93VEwiWE32xE45h",
    "search": "Korean middle-aged female warm friendly",
    "model": "eleven_v3",
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Sloli - Warm & Friendly Korean"
+   "library_voice": "Bella - Korean Female, Warm & Natural (12/15 사용자 확정)"
   },
   "cashier": {
    "name": "계산원 (여 30대)",
-   "voice_id": "f1T2w6fo9dkW2YcmuMtF",
+   "voice_id": "6yh8zsNIy3q3oI4ztsmm",
    "search": "Korean female 30s polite service",
    "model": "eleven_v3",
    "stability": 1.0,
    "similarity_boost": 0.75,
    "style": 0.0,
    "speed": 1.0,
-   "library_voice": "Dana - Steady Korean Female"
+   "library_voice": "Suri - Conversational (12/15 사용자 확정)"
+  },
+  "friendM": {
+   "name": "친구 (남) — 불가 앞 빨간 옷",
+   "search": "",
+   "voice_id": "CcEnHvRQWqsfDDMt24RK",
+   "library_voice": "Jaewon - Korean Male Realistic & Natural (12/15 사용자 확정)",
+   "model": "eleven_v3",
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0.0,
+   "speed": 1.0
   }
  },
  "filters": {
@@ -684,25 +695,25 @@
    "priority": "must",
    "text": "고기는 네가 구워라",
    "text_tts": "[laughing] 고기는, 네가 구워라~",
-   "tone": "차창 밖에서 웃으며, 손 흔들기 직전",
+   "tone": "차에서 내린 뒤 걸어가다 팻말 앞에서 돌아보며 웃고 엄지 척",
    "alts": [
     "[laughs] 늦었으니까 고기는 네가 굽는 거다~"
    ],
-   "filter": "car",
+   "filter": "near",
    "gain": 0.85,
    "file": "Art/Audio/voice/V34_minsu_yougrill.mp3",
    "record_by_teammate": false,
    "cuts": [
     {
      "cut": "K3-3",
-     "t": 1.95,
-     "note": "프레임: 1.9초 운전석 창 밖에 민수 얼굴, 2.0~2.5초 웃는 얼굴, 2.5~3.0초 손 흔듦(엄지 척이 아니라 손 흔들기), 3.2초 사라짐 → 1.95초 시작, 1.3초 안에 끝나야 함"
+     "t": 10.1,
+     "note": "프레임(0.2초 간격): 13.1초 돌아봄, 13.5초 엄지 척 시작, 13.7~14.3초 입 벌림, 14.5~15.0초 웃음, 15.3초 돌아섬 → 13.6초 시작, 1.2초 안팎. 다음 컷 K4-1의 '왜 이렇게 늦었어~!'(2.16초) · '미안미안~'(3.26초)과 안 겹침"
     }
    ]
   },
   {
-   "id": "V13_group_late_B",
-   "speaker": "friendB",
+   "id": "V13_M_late",
+   "speaker": "friendM",
    "status": "script",
    "priority": "must",
    "text": "왜 이렇게 늦었어~",
@@ -713,7 +724,7 @@
    ],
    "filter": "far",
    "gain": 0.7,
-   "file": "Art/Audio/voice/V13_group_late_B.mp3",
+   "file": "Art/Audio/voice/V13_M_late.mp3",
    "cuts": [
     {
      "cut": "K4-1",
@@ -759,11 +770,11 @@
   {
    "id": "V15_B_yougrill",
    "speaker": "friendB",
-   "status": "script",
+   "status": "dropped",
    "priority": "must",
    "text": "늦었으니까 네가 구워",
    "text_tts": "[teasing] 늦었으니까, 네가 구워.",
-   "tone": "장난스럽게 집게 넘기듯",
+   "tone": "장난스럽게 집게 넘기듯 (12/15 사용자: 뺌, flow.json에서도 지움)",
    "alts": [
     "[teasing] 늦은 사람이 굽는 거다~"
    ],
@@ -1338,8 +1349,8 @@
    "record_by_teammate": false
   },
   {
-   "id": "V32_B_plate",
-   "speaker": "friendB",
+   "id": "V32_M_plate",
+   "speaker": "friendM",
    "status": "script",
    "priority": "must",
    "text": "접시 좀 갖다줘",
@@ -1350,7 +1361,7 @@
    ],
    "filter": "mid",
    "gain": 0.85,
-   "file": "Art/Audio/voice/V32_B_plate.mp3",
+   "file": "Art/Audio/voice/V32_M_plate.mp3",
    "cuts": [
     {
      "cut": "E6-1",
@@ -1375,8 +1386,8 @@
    "record_by_teammate": false
   },
   {
-   "id": "V33_B_plate2",
-   "speaker": "friendB",
+   "id": "V33_M_plate2",
+   "speaker": "friendM",
    "status": "script",
    "priority": "must",
    "text": "접시는?",
@@ -1387,7 +1398,7 @@
    ],
    "filter": "mid",
    "gain": 0.9,
-   "file": "Art/Audio/voice/V33_B_plate2.mp3",
+   "file": "Art/Audio/voice/V33_M_plate2.mp3",
    "cuts": [
     {
      "cut": "E6-2",
@@ -1411,5 +1422,14 @@
    ],
    "record_by_teammate": false
   }
+ ],
+ "speaker_order": [
+  "hero",
+  "minsu",
+  "friendB",
+  "friendM",
+  "butcher",
+  "sampler",
+  "cashier"
  ]
 }

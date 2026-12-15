@@ -408,32 +408,32 @@
   "source": "Art/Video/play/K0m-2.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 432,
+  "frames": 140,
   "fps": 24.0,
-  "mtime": "2026-12-14 06:18",
+  "mtime": "2026-12-15 11:39",
   "step": 2,
   "aspect": 2.2,
-  "samples": 155,
-  "tried": 216,
-  "clipped_bottom": 0.91,
+  "samples": 55,
+  "tried": 70,
+  "clipped_bottom": 0.982,
   "first_t": 0.0,
-  "last_t": 0.9954,
-  "note": "12/14 점검: t 0.477~0.482 튄 두 줄을 앞뒤 값으로"
+  "last_t": 0.9857
  },
  "K1-1": {
   "source": "Art/Video/play/K1-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 253,
+  "frames": 145,
   "fps": 24.0,
-  "mtime": "2026-12-14 01:25",
+  "mtime": "2026-12-15 11:39",
   "step": 2,
   "aspect": 2.201,
   "samples": 37,
   "tried": 127,
   "clipped_bottom": 0.289,
   "first_t": 0.0,
-  "last_t": 0.7826
+  "last_t": 0.7826,
+  "note": "12/15 속도 2차: 도구로 다시 재면 폰을 내린 뒤 선반을 폰으로 잘못 잡음 → 예전에 잰 값(폰 내리기 전)을 t만 253/145배로"
  },
  "M3-1": {
   "source": "Art/Video/play/M3-1.mp4",
@@ -739,9 +739,9 @@
   "source": "Art/Video/play/K1-1f.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 344,
+  "frames": 236,
   "fps": 24.0,
-  "mtime": "2026-12-14 21:06",
+  "mtime": "2026-12-15 11:39",
   "step": 2,
   "aspect": 2.201,
   "samples": 37,
@@ -749,7 +749,7 @@
   "clipped_bottom": 0.289,
   "first_t": 0.0,
   "last_t": 0.7826,
-  "note": "12/14 앞 91프레임은 K1-1 첫 줄 고정(멈춘 장면), 뒤는 K1-1 표를 옮김"
+  "note": "12/15 속도 2차: 도구로 다시 재면 폰을 내린 뒤 선반을 폰으로 잘못 잡음 → 예전에 잰 값(폰 내리기 전)을 t만 344/236배로"
  },
  "CA-5": {
   "source": "Art/Video/play/CA-5.mp4",
@@ -763,16 +763,16 @@
   "source": "Art/Video/play/E2-2.mp4",
   "width": 1280,
   "height": 720,
-  "mtime": "2026-12-13 20:35",
+  "mtime": "2026-12-15 11:32",
   "step": 2,
-  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌"
+  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌 · 12/15 두리번 편집(remix_frames_1215) 뒤: E2-1 구간은 템플릿 추적, E2-2 구간은 예전 값을 프레임 순서대로 옮김"
  },
  "E2-2b": {
   "source": "Art/Video/play/E2-2b.mp4",
   "width": 1280,
   "height": 720,
-  "mtime": "2026-12-13 20:35",
+  "mtime": "2026-12-15 11:32",
   "step": 2,
-  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌"
+  "note": "12/14 테이블 위에 누운 폰: 작은 검은 네모를 따라감(scratchpad track_table.py), 손으로 시작점 줌 · 12/15 두리번 편집(remix_frames_1215) 뒤: E2-1 구간은 템플릿 추적, E2-2 구간은 예전 값을 프레임 순서대로 옮김"
  }
 }

@@ -88,14 +88,14 @@ public sealed partial class UpperProjectionParticles
             "m_color" or "m_plenty" or "m_howmuch" => MarketMemoryKind.Meat,
             "m_list" => MarketMemoryKind.Memo,
             "m_pricey" or "m_kids" or "m_s2" => MarketMemoryKind.Bricks,
-            "m_catdoll" => MarketMemoryKind.Cat,
+            "m_catdoll" or "m_catdoll_q" => MarketMemoryKind.Cat,
             "m_bag" => MarketMemoryKind.CoolerBag,
             "m_cute" or "m_dmart" => MarketMemoryKind.Beer,
             "m_smell" or "m_put" => MarketMemoryKind.Ramen,
             "m_taste" or "m_yum" => MarketMemoryKind.Sample,
             "m_shop" => MarketMemoryKind.Basket,
             "m_katalk" or "m_team" or "m_homework" or "m_notice" => MarketMemoryKind.Chat,
-            "m_where" or "m_longtime" => MarketMemoryKind.Photos,
+            "m_where" or "m_longtime" or "m_longtime_n" => MarketMemoryKind.Photos,
             "m_mallow" => MarketMemoryKind.Marshmallow,
             _ => WordKinds[word]
         };

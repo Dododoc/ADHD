@@ -1,4 +1,4 @@
-컷 163개: gen 163
+컷 158개: gen 158
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C0-1	gen	Art/Video/A_1211/gen/C0-1_sd25_v3_joined.mp4	0	266	고기 놓기를 1.7배 느리게 한 50프레임이 첫 컷에 들어감, 뒷부분은 C0-1t v4로 이어 붙인 판
@@ -36,25 +36,25 @@ E1-2	gen	Art/Video/A_1211/still_phone/E1-2.mp4	0	60	12/14 폰 화면 컷: E1-1 �
 E1-2d	gen	Art/Video/A_1211/still_phone/E1-2d.mp4	0	60	12/14 폰 화면 컷: E1-1d 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 E2-1	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	0	72	
 E2-1b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	0	72	
-E2-2	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	72	72	
-E2-2b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	72	72	
+E2-2	gen	Art/Video/A_1211/end1215/E2-2_look.mp4	0	107	12/15 두리번: 텐트 1초 → 그릴 쪽으로 빠르게 돌아봤다(거꾸로 2배) 다시 텐트(2배) → 1초 (Tools/remix_frames_1215.py, gen/E2-1_sd25_v3.mp4 72-95,95-36:2,36-95:2,96-119)
+E2-2b	gen	Art/Video/A_1211/end1215/E2-2b_look.mp4	0	107	12/15 두리번 (E2-2와 같은 방식, gen/E2-1b_sd25_v1.mp4)
 E3-1	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	0	72	
 E3-1b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	0	72	
 E3-2	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	72	84	
 E3-2b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	72	84	
-E4-0	gen	Art/Video/A_1211/gen/E4-0_sd25_v1.mp4	0	96	
+E4-0	gen	Art/Video/A_1211/end1215/E4-0_jiggle.mp4	0	96	12/15 다리 떨기: 0.25초부터 위아래 약 3px 5.6Hz 흔들림을 구워 넣음 (원본 gen/E4-0_sd25_v1.mp4, ffmpeg crop 식은 Docs/DESIGN_LOG.md)
 E4-3	gen	Art/Video/A_1211/gen/E4-3_sd25_v1.mp4	0	96	
 E5-1	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	0	72	
 E5-1b	gen	Art/Video/A_1211/gen/E5-1b_sd25_v1.mp4	0	72	
 E5-2	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	72	84	
 E5-2b	gen	Art/Video/A_1211/gen/E5-2b_sd25_v1.mp4	0	72	
 E5-2c	gen	Art/Video/A_1211/gen/E5-2c_sd25_v1.mp4	0	72	
-E6-1	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	0	72	
-E6-1d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	0	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
-E6-2	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72	
-E6-2d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	72	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
-E6-3	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	
-E6-3d	gen	Art/Video/A_1211/gen/E6-1_sd25_v1.mp4	144	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+E6-1	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	0	72	12/15 바닥 얼룩 붉은색 → 갈색(양념) (Tools/recolor_stain_1215.py, 원본 gen/E6-1_sd25_v1.mp4)
+E6-1d	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	0	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+E6-2	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	72	72	12/15 바닥 얼룩 붉은색 → 갈색(양념) (Tools/recolor_stain_1215.py, 원본 gen/E6-1_sd25_v1.mp4)
+E6-2d	gen	Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4	72	72	술 캔 없는 판도 접시 영상 그대로 (사용자 결정)
+E6-3	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52)
+E6-3d	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52), 술 캔 없는 판도 같은 영상
 K0a-1	gen	Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4	0	523	12/15 휘는 카트 돌리기(원래 193~233프레임) 빼고 193프레임(8.04초)에서 눈 깜빡임(flow mid_blink). 그전: 앞 절반 0~167 + 카트 돌리기 4초(처음·끝 고정, 12/14) + 앞 절반 265~288 + 뒤 절반 v2 288, 끝 13프레임 버림
 K0b-1	gen	Art/Video/A_1211/gen/M1-3w+K0b-1_dm25draft_v1_24.mp4	120	348	드리미나 Draft, 구석 AI 표시 흐림 처리 (12/13)
 K0c-1	gen	Art/Video/A_1211/gen/K0c-1_dm25draft_n6_24.mp4	0	192	12/14 시식 뒤 계산대로 가며 전화 (M2-2+K0c-1 단위가 먼저 잡혀 cuts로)
@@ -64,19 +64,18 @@ K0f-1	gen	Art/Video/A_1211/clock_fix/K0f-1.mp4	0	192	12/14 벽시계 15:02 → 1
 K0g-1	gen	Art/Video/A_1211/clock_fix/K0g-1.mp4	0	264	12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0g-1.mp4)
 K0h-1	gen	Art/Video/A_1211/clock_fix/K0h-1.mp4	24	168	12/14 앞 1초(하얀 화면 폰을 든 장면) 자름 (사용자 승인) / 12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0h-1.mp4) / 예전: {"file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4", "from": 0, "frames": 192, "note": "12/11 받은 영상(손 합성), 예전 렌더 기준"}
 K0i-1	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	84	240	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
-K0j-1	gen	Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4	0	468	12/14 장난감 섬에서 전화 받고 계산대로 (캠핑 상자 대신 정육 · 시식대 쪽으로 그려짐)
 K0k-1	gen	Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4	0	132	임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남
 K0k-1k	gen	Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4	216	96	드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감
 K0k-3	gen	Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4	240	228	12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임
 K0l-1	gen	Art/Video/A_1211/gen/K0l-1+K0l-2_dm25draft_b4_24.mp4	0	132	임시(12/14): 0~5초 좋음, 뒤는 장난감 섬 옆에 없는 계산대 · 계산원이 생김
 K0m-1	gen	Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4	288	180	드리미나 Draft (12/14 2차 묶음)
-K0m-2	gen	Art/Video/A_1211/gen/K0m-2_dm25draft_b3_24.mp4	0	432	드리미나 Draft (12/14 3차), 흠: 8~13초 통로에 남색 티 남자(친구처럼 보임) · 초록 티 여자가 더해짐 → 새 계정에서 7~14초 처음·끝 고정(약 105)으로 고치기
-K1-1	gen	Art/Video/A_1211/gen/K1-1_splice_dress191+k11t62_24.mp4	0	253	12/14 꾸민 계산대: dress v1 0~190 + 이어 뽑은 영상 1~62 (생성이 2프레임 앞서 시작해 1부터)
-K1-1a	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
-K1-1f	gen	Art/Video/A_1211/call_hold/K1-1f.mp4	0	344	12/14 K1-1 첫 장면(폰을 두 손으로 든 장면)을 3.8초(91프레임) 멈춘 뒤 K1-1. K0f-1 · K0h-1 뒤에서 이 멈춘 동안 울리고 받음 (K1-1은 0.6초 만에 폰을 내림)
-K1-1k	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	0	252	드리미나 Draft (12/13)
-K1-1m	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
-K1-1n	gen	Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4	192	252	K1-1과 같은 영상 (대표 컷을 같이 씀), 12/11 받은 영상
+K0m-2	gen	Art/Video/A_1211/pace1215/K0m-2_pace.mp4	0	140	12/15 속도 2차: 원본(play/_prev) 140~431프레임 뺌, 통화 끝난 뒤 걷기 버림 (다음 컷 앞 깜빡임 그대로)
+K1-1	gen	Art/Video/A_1211/pace1215/K1-1_pace.mp4	0	145	12/15 속도 2차: 원본(play/_prev) 12~119프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K1-1a	gen	Art/Video/A_1211/pace1215/K1-1a_pace.mp4	0	144	12/15 속도 2차: 원본(play/_prev) 12~119프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K1-1f	gen	Art/Video/A_1211/pace1215/K1-1f_pace.mp4	0	236	12/15 속도 2차: 원본(play/_prev) 103~210프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K1-1k	gen	Art/Video/A_1211/pace1215/K1-1k_pace.mp4	0	144	12/15 속도 2차: 원본(play/_prev) 12~119프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K1-1m	gen	Art/Video/A_1211/pace1215/K1-1m_pace.mp4	0	144	12/15 속도 2차: 원본(play/_prev) 12~119프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K1-1n	gen	Art/Video/A_1211/pace1215/K1-1n_pace.mp4	0	144	12/15 속도 2차: 원본(play/_prev) 12~119프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 K2-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	63	72	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
 K2-1a	gen	Art/Video/A_1211/gen/K2-1a_dm25draft_b1_24.mp4	0	72	드리미나 Draft (12/14 1차 묶음)
 K2-1k	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	252	72	드리미나 Draft (12/13)
@@ -87,20 +86,20 @@ K2d-1	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	444	60	12
 K2f-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	459	120	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
 K2f-1m	gen	Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4	324	120	12/14 라면 길 계산대 친구 (팀원 렌더)
 K2f-1n	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	324	120	12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음
-K2h-1	gen	Art/Video/A_1211/gen/K1-1t+K2-1+K2h-1+K2f-1_dm25draft_v1_24.mp4	135	324	12/14 꾸민 계산대에서 이어 뽑음 (고기 없는 카트)
-K2h-1m	gen	Art/Video/A_1211/gen/K2h-1m+K2f-1m+K2b-1_dm25draft_n9_24.mp4	0	324	12/14 라면 길 계산대 친구 (팀원 렌더)
-K2h-1n	gen	Art/Video/A_1211/gen/K2h-1n+K2f-1n+K2d-1_dm25draft_n9_24.mp4	0	324	12/14 맥주 길 계산대 친구 (팀원 렌더). 14~16초 출구 앞에 친구 닮은 남자가 하나 더 서 있음
+K2h-1	gen	Art/Video/A_1211/pace1215/K2h-1_pace.mp4	0	270	12/15 속도 2차: 원본(play/_prev) 228~281프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K2h-1m	gen	Art/Video/A_1211/pace1215/K2h-1m_pace.mp4	0	270	12/15 속도 2차: 원본(play/_prev) 228~281프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+K2h-1n	gen	Art/Video/A_1211/pace1215/K2h-1n_pace.mp4	0	270	12/15 속도 2차: 원본(play/_prev) 228~281프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 K2k-1	gen	Art/Video/A_1211/gen/K1-1k+K2-1k+K2k-1_dm25draft_v1_24.mp4	324	60	드리미나 Draft (12/13)
 K3-1b	gen	Art/Video/A_1211/gen/K3-1b_sd25_v2.mp4	0	132	
-K3-1c	gen	Art/Video/A_1211/gen/K3-1c_sd25_v1.mp4	0	324	임시로 씀 (나중에 다시 뽑음)
+K3-1c	gen	Art/Video/A_1211/pace1215/K3-1c_pace.mp4	0	204	12/15 속도 2차: 원본(play/_prev) 앞 0~47 · 156~227프레임 뺌, 문 쪽으로 고개 돌리는 중 3프레임 크로스페이드(깜빡임 없음)
 K3-2	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	46	26	12/15 고개 돌릴 때 손이 같이 도는 0~45프레임 버림 → 앞 이음새(K3-1c>K3-2) 깜빡임 뒤 바로 창밖
 K3-2s	gen	Art/Video/A_1211/gen/K3-2_sd25_v1.mp4	72	240	12/15 고개 돌릴 때 손이 같이 도는 0~45프레임 버림 → 앞 이음새(K3-1c>K3-2) 깜빡임 뒤 바로 창밖
-K3-3	gen	Art/Video/A_1211/gen/K3-3_sd25_v1.mp4	0	409	
+K3-3	gen	Art/Video/A_1211/pace1215/K3-3_pace.mp4	0	325	12/15 속도 2차: 원본(play/_prev) 144~227프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 K4-1	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	65	115	앞 2.7초(65프레임) 잘라 씀
 K4-2	gen	Art/Video/A_1211/gen/K4-1_sd25_v2.mp4	180	180	앞 2.7초(65프레임) 잘라 씀
 M1-1	gen	Art/Video/A_1211/gen/M1-1_sd25_v1.mp4	0	180	
 M1-1m	gen	Art/Video/A_1211/gen/M1-1m_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
-M1-1mr	gen	Art/Video/A_1211/gen/M1-1mr_dm25draft_n5_24.mp4	0	84	12/14 메모 폰 내림
+M1-1mr	gen	Art/Video/A_1211/gen/M1-1mr_pf1215_joined.mp4	0	84	12/15 마네킹 지운 처음·끝 그림 4초(52)를 1.0~3.5초 자리에 끼움 (1.6배)
 M1-2	gen	Art/Video/A_1211/gen/M1-2_sd25_v1.mp4	0	84	
 M1-3	gen	Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4	0	96	
 M1-3b	gen	Art/Video/A_1211/gen/M1-3+M1-3b_sd25_v1.mp4	96	228	
@@ -111,9 +110,9 @@ M2-1b	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	192	108	12/1
 M2-1c	gen	Art/Video/A_1211/gen/M2-1+M2-1b+M2-1c_dm25draft_v1_24.mp4	300	108	12/14 라면 시식 본 경로 (허브 끝 프레임에서 이어 뽑음)
 M2-1m	gen	Art/Video/A_1211/gen/M2-1m_dm25draft_n1_24.mp4	0	204	임시(12/14): 시식대에 직원이 없음 → 뒤 시식 장면에서 직원이 생김, 냄비 은색. 이음새 깜빡임
 M2-1s	gen	Art/Video/A_1211/gen/M2-1s_dm25draft_n1_24.mp4	0	156	12/14 (사용자 승인) 끝 2초(은색 냄비 근접) 자르고 M2-1b 앞 깜빡임
-M2-2	gen	Art/Video/A_1211/gen/M2-2_queuefix_bob.mp4	0	408	12/14 n4 + 9~14.5초를 처음·끝 그림 6초(빈 통로)로 갈아 끼움 (78) + 걸어가는 226~302프레임에 편집 반동(Tools/add_walk_bob.py)
-M2-2m	gen	Art/Video/A_1211/gen/M2-2m_dm25draft_n6_24.mp4	0	384	12/14 고기 쪽 길 시식 뒤 라면 들고 카트로
-M2-2s	gen	Art/Video/A_1211/gen/M2-2s_dm25draft_n8_24.mp4	0	456	12/14 1+1 쪽 길 시식 뒤 라면 들고 카트로
+M2-2	gen	Art/Video/A_1211/pace1215/M2-2_pace.mp4	0	336	12/15 속도 2차: 원본(play/_prev) 216~287프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+M2-2m	gen	Art/Video/A_1211/pace1215/M2-2m_pace.mp4	0	336	12/15 속도 2차: 원본(play/_prev) 204~251프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
+M2-2s	gen	Art/Video/A_1211/pace1215/M2-2s_pace.mp4	0	384	12/15 속도 2차: 원본(play/_prev) 216~287프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 M2-3s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	0	228	드리미나 Draft (12/14 2차 묶음)
 M2-4s	gen	Art/Video/A_1211/gen/M2-3s+M2-4s_dm25draft_b2_24.mp4	228	156	드리미나 Draft (12/14 2차 묶음)
 M3-0sp	gen	Art/Video/A_1211/gen/M3-0sp_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
@@ -126,22 +125,18 @@ M3-1sp	gen	Art/Video/A_1211/still_phone/M3-1sp.mp4	0	60	12/14 폰 화면 컷: M3
 M3-2	gen	Art/Video/A_1211/clock_fix/M4-2.mp4	0	72	12/14 (사용자 승인) 첫 1.5초 손이 셋 → 같은 자리 · 같은 움직임의 M4-2 영상(시계 고친 것)을 씀. 예전: {"file": "Art/Video/A_1211/clock_fix/M3-2.mp4", "from": 0, "frames": 84, "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4\", \"from\": 0, \"frames\": 84, \"note\": \"12/12 받은 영상(손 합성)\"}"}
 M3-2p	gen	Art/Video/A_1211/clock_fix/M3-2p.mp4	0	84	12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M3-2p.mp4)
 M4-0gp	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	M4-0p와 같은 렌더(폰 화면만 다름)
-M4-0gt	gen	Art/Video/A_1211/gen/M4-0gt_dm25draft_n3_24.mp4	0	84	12/14 새 계정, 폰을 드는 짧은 컷
 M4-0p	gen	Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4	0	84	12/14 새 계정, 캠핑 선반 앞에서 폰을 듦
 M4-1	gen	Art/Video/A_1211/still_phone/M4-1.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-1g	gen	Art/Video/A_1211/still_phone/M4-1g.mp4	0	72	12/14 폰 화면 컷: MA-6 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-1gp	gen	Art/Video/A_1211/still_phone/M4-1gp.mp4	0	60	12/14 폰 화면 컷: M4-0gp 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1gt	gen	Art/Video/A_1211/still_phone/M4-1gt.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-1p	gen	Art/Video/A_1211/still_phone/M4-1p.mp4	0	60	12/14 폰 화면 컷: M4-0p 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
-M4-1t	gen	Art/Video/A_1211/still_phone/M4-1t.mp4	0	72	12/14 폰 화면 컷: M4-0gt 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 M4-2	gen	Art/Video/A_1211/clock_fix/M4-2.mp4	0	72	12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M4-2.mp4) / 예전: {"file": "Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4", "from": 18, "frames": 72, "note": "허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)"}
 M4-2p	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	0	84	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
-M4-2t	gen	Art/Video/A_1211/gen/M4-2t_dm25draft_n5_24.mp4	0	84	12/14 장난감 섬 앞 폰 내림 (렌더보다 덜 올려 봄)
-M5-1	gen	Art/Video/A_1211/gen/M5-1_dm25draft_b2_24.mp4	0	336	드리미나 Draft (12/14 2차 묶음)
+M5-1	gen	Art/Video/A_1211/pace1215/M5-1_pace.mp4	0	216	12/15 속도 2차: 원본(play/_prev) 72~191프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 M5-2	gen	Art/Video/A_1211/gen/M5-2_dm25draft_b3_24.mp4	107	133	12/14: 처음 4.5초는 1+1 매대 쪽에서 다시 걸어오는 그림이라(시작 그림 무시) 앞 영상 끝과 가장 닮은 107프레임부터(차이 9.8)
 M5-2k	gen	Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4	0	216	드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감
 M5-3	gen	Art/Video/A_1211/gen/M5-3_dm25draft_b3_24.mp4	0	216	드리미나 Draft (12/14 3차)
-M6-1	gen	Art/Video/A_1211/gen/M6-1_dm25draft_b1_24.mp4	0	300	드리미나 Draft (12/14 1차 묶음)
+M6-1	gen	Art/Video/A_1211/pace1215/M6-1_pace.mp4	0	204	12/15 속도 2차: 원본(play/_prev) 48~143프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 M6-1w	gen	Art/Video/A_1211/gen/M6-1w_dm25draft_b2_24.mp4	0	240	드리미나 Draft (12/14 2차 묶음)
 M6-2	gen	Art/Video/A_1211/gen/M6-2+K0m-1_dm25draft_b2_24.mp4	0	288	드리미나 Draft (12/14 2차 묶음)
 MA-1	gen	Art/Video/A_1211/gen/MA-1_dm25draft_w1_24.mp4	0	192	12/14 w1: 렌더 걸음 반동(smooth_cam.py) + 시식대 기둥 숨김, 시작 = S1-3 재생 끝 프레임
@@ -153,7 +148,7 @@ MA-5r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	84	12/14 새 계정. 
 MA-6	gen	Art/Video/A_1211/gen/MA-2_dm25draft_b1_24.mp4	0	96	MA-2와 렌더가 같고 폰 화면만 다름 → MA-2 결과를 같이 씀 (12/14), 화면은 Unity
 MA-6r	gen	Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4	0	96	MA-5r 결과를 같이 씀 (12/14)
 MA-8	gen	Art/Video/A_1211/gen/MA-8_dm25draft_n2_24.mp4	0	96	12/14 새 계정 다시: 왼쪽으로 돌아 선반 앞까지 (1차 b1은 덜 돌아 안 씀)
-MA-8w	gen	Art/Video/A_1211/gen/MA-8w_dm25draft_n10_24.mp4	0	240	12/14 허브에서 고기 진열대로 (기둥 숨긴 렌더)
+MA-8w	gen	Art/Video/A_1211/pace1215/MA-8w_pace.mp4	0	158	12/15 속도 2차: 원본(play/_prev) 62~143프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)
 O-2	gen	Art/Video/A_1211/gen/O-2_sd25_v2.mp4	0	144	아래 가운데 손은 나중에 처리
 O-3	gen	Art/Video/A_1211/still_phone/O-3.mp4	0	192	12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)
 O-4	gen	Art/Video/A_1211/gen/O-4_sd25_v2.mp4	0	96	

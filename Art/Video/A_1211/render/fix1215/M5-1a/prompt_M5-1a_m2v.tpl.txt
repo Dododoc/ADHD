@@ -1,0 +1,21 @@
+{{VID}} is only a crude low-poly 3D blockout of a first-person shot. Use it ONLY for the camera path, camera height, timing and where things stand. Copy its camera exactly, frame by frame: the same walking speed, the same gentle walking bob, the same gradual turn to the right past the meat counter toward the toy island; no extra camera moves, no cuts, no zoom. Do NOT copy its flat colors, blocky shapes, plain surfaces or flat lighting.
+
+START. The first frame is exactly the start image {{START}}: same objects, same people, same look, same cart; the video continues smoothly from it. Rebuild every surface in that look and in the look of {{STYLE}}: a bright, clean supermarket under white fluorescent light, soft realistic shading, detailed packaging, gentle floor reflections, shiny metal cart.
+
+END. At 7 s the view arrives exactly at the frame {{END}}: the meat showcase on the left, the toy island with bunting straight ahead in the middle distance, the dark escalator wall on the right, and the shopper in the slate-blue shirt standing on the right with his basket, looking at a toy box. The last frames of this clip look like {{END}} so that the next clip continues from it without a jump.
+
+HANDS (read carefully). {{VID}} has no hands or arms: the cart handle moves there on its own. The viewer's own two hands push the red cart handle at the bottom edge of the frame:
+- 0 s to about 2 s: the handle is just below the bottom edge; the hands are not yet visible or only the fingertips show at the very bottom corners.
+- about 2 s to 7 s: as the cart turns right, the handle and both hands rise into view at the bottom edge, left hand on the left part and right hand on the right part, the grey hoodie cuffs at the wrists, the forearms leaving the frame at the bottom edge, exactly as in {{END}}.
+- The hands keep gripping the handle the whole time and move only with the walking bob and the turn; they never let go, never lift, never wave.
+- Hands as in {{HANDS}}: adult hands with exactly five fingers, natural warm skin, short clean nails, no ring, no watch. Two hands only, never fingers merging into the handle.
+
+PEOPLE, in order:
+- The tasting stand on the left (0 s to about 2 s, then it leaves the frame on the left): the sample staff behind the stand (orange shirt, navy apron, cap) keeps working, arranging sample cups and smiling; the woman shopper with long black hair in an olive T-shirt and black trousers stands at the front of the stand and reaches for a sample. Both stay at their spots exactly as in {{START}} and slide out of the frame on the left as the camera turns; they never walk toward the camera.
+- The butcher (white cook hat, white shirt, navy apron) stands behind the long meat showcase the whole time, working with the meat trays and the glass; he slides out of the frame on the left at about 5 s.
+- The shopper in the slate-blue long-sleeve shirt and black trousers with a wire basket: from about 3 s he comes into view on the right beyond the orange-topped 1+1 box stack, standing by the escalator wall and looking at a colorful toy box in his hand; by 7 s he stands exactly where he is in {{END}}.
+- The toy island in the middle distance, the space next to it and the floor in front of the escalator wall are open and clear, with only grey floor and wall. The aisle the cart moves through stays empty. Nobody else appears.
+
+SCENE. The clock "15:02" and the "1+1" sign hang at the top early in the clip and leave the frame at the top as the camera moves; the 1+1 box stack with orange tops passes close on the right; the shelves with bottles on the right edge slide out; the meat showcase with rows of red meat trays stays on the left. Cart contents stay the same (a green cabbage and a white bottle at the bottom).
+
+No floating particles. No readable text except the clock and the 1+1 sign. No phone appears. Stylized 3D animation look matching {{START}} and {{END}}.

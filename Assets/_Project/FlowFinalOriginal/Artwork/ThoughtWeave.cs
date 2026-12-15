@@ -23,6 +23,7 @@ internal sealed class ThoughtWeave : System.IDisposable
         ["m_notice"]="성적", ["m_mallow"]="마시멜로", ["m_where"]="사진첩", ["m_longtime"]="추억",
         ["m_pricey"]="가격표", ["m_kids"]="캐릭터", ["m_catdoll"]="닮은꼴", ["m_s2"]="블록",
         ["m_bag"]="보냉백", ["m_dmart"]="오늘만", ["m_cute"]="귀여움",
+        ["m_catdoll_q"]="인형 찾기", ["m_longtime_n"]="추억 알림",   // 12/15 처음 생각별 문구 (Dododoc)
         ["c_warm"]="화력", ["c_wood"]="도끼질", ["c_family"]="가족여행", ["c_grad"]="졸업",
         ["c_future"]="앞날", ["c_laugh"]="웃음소리", ["c_child"]="어린 날", ["c_asmr"]="모닥불",
         ["c_webtoon"]="제목", ["c_tomorrow"]="내일", ["c_star"]="별자리", ["c_space"]="우주",
