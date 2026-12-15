@@ -394,3 +394,4 @@ Opening and market grains follow directional cursor trails. Word dispersal follo
 - 12/15 밤 응시 소리 (사용자 요청 "마인크래프트 경험치 또로로롱" 느낌, 직접 합성 · 원본 미사용): 응시 4초 동안 A 장조 5음계 작은 음이 I 곡선으로 잦아지고 오르다 3.6~3.95초 굴림 → ★ xp4_bubble_roll을 `MediaArtGazeFile`(ma_gaze_xp.wav)에 넣음, 정해진 뒤엔 굴림 꼬리를 끝까지 울림. 꼬리 확정 뒤 약 24초 아래 소리 줄인 채 유지(1초 S자 그대로)도 사용자 결정. Docs/MEDIAART_SOUND_1215.md 00절
 - 12/15 밤 응시 소리 다시 결정 (사용자: "별로다 버리자, 바람소리로"): 경험치 느낌(ma_gaze_xp)은 빼고 바람 차오름 gz1_air_swell → `ma_gaze_air.wav`. 고르는 소리 selw1(공기 휙) → `ma_select_whoosh.wav`, 확정 소리 cm1(바깥으로 퍼짐) → `ma_commit_burst.wav`도 사용자 승인으로 넣음. 캔맥주 보냉백 자리 문구 "1+1이면 두 캔 사야지" 사용자 승인
 - 12/15 밤 라면 엔딩(E5-2b, 3초): 민수 "고기부터 굽자니까"(새 목소리, 말 1.04초)를 1.9초에 시작해 컷 안에 끝나게, 앞 줄 "야 고기 굽다 말고 뭐 해"는 0.0초로 당김 (사용자 승인)
+- 12/15 밤 팀원 소리 타임라인: 팀원은 대사 넣기 전 zip으로 작업 중이라 새 zip을 줄 수 없음(사용자). 받은 sound_cues.json은 `python Tools/merge_team_cues.py <json> --files <팀원 소리 폴더> [--write]`로 합침 — 효과음 · 바탕은 팀원 것, 대사(v_)는 저장소 것 유지, 팀원 소리는 Art/Audio/team/로 복사
