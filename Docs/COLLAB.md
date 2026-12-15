@@ -71,3 +71,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 
 
 - 12/15 OriginalMediaArtFlow.cs (FlowFinalOriginal · UpperProjection 두 곳): 꼬리 컷 `.Except(...)`에 `.Concat(Items(MarketInitialNode["skip"]))` 한 줄 — 폰 메모 생각에서 메모 장면(M1-1m · M1-1mr)을 두 번 보지 않게 flow.json `skip`을 읽음
+- 12/15 E6-2 얼룩을 이야기로: `Art/UpperProjection/CampThoughts.cs` Asides 7번째 줄 "근데 저 얼룩은 뭐지…\n언제 생긴 거지?" 추가, `FlowFinalOriginal/Artwork/OriginalMediaArtFlow.cs` OnAsideCut에 E6-2 · E6-2d 컷 시작 +0.1초 3.2초 (.30, .877) 한 줄. 되돌리려면 두 줄 삭제. 영상 E6-2는 얼룩 메우기 전 판으로 되돌림(메운 판은 Art/Video/play/_prev/E6-2.mp4)

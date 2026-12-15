@@ -470,6 +470,8 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             if (cut == currentEndingClips[0]) StartCoroutine(Aside(2f, 3, new Vector2(.754f, .877f), 4f));
             if (cut == currentEndingClips[currentEndingClips.Count - 1]) StartCoroutine(Aside(1.5f, 4, new Vector2(.252f, .091f), 4f));
         }
+        // 12/15: 엔딩 가운데 컷 첫 1.6초 바닥 얼룩(지우지 않고 이야기로) — 얼룩이 보이는 동안 딴생각, 왼쪽 아래
+        if (cut == "E6-2" || cut == "E6-2d") StartCoroutine(Aside(.1f, 6, new Vector2(.30f, .877f), 3.2f));
         if (data?["diary"]?["clip"] != null && cut == (string)data["diary"]["clip"])
             StartCoroutine(Aside(2f, 5, new Vector2(.737f, .091f), 4f));
     }

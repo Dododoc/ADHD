@@ -6,4 +6,4 @@ one(){ C=$1; R=$2; P=$3; T0=$4; O=render/fix1215/$C
   ffmpeg -v error -y -ss $T0 -i "$P" -vf "fps=24,select='not(mod(n\,24))',scale=480:270,tile=4x2" -frames:v 1 $O/play_sheet_$C.jpg
   echo "$C $O/render_cmp_$C.mp4"; }
 one M5-1 render/fix1215/M5-1/render/M5-1_7to14.mp4 gen/M5-1_dm25draft_b2_24.mp4 7.0
-one K3-1c render/fix1215/K3-1c/render/K3-1c_2.5to9.5.mp4 gen/K3-1c_sd25_v1.mp4 2.5
+one K3-1c render/fix1215/K3-1c/render_v2/K3-1c_2.5to9.5.mp4 gen/K3-1c_sd25_v1.mp4 2.5

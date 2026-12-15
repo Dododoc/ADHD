@@ -178,6 +178,7 @@ namespace ADHD.Flow
                 {
                     Subtitle((string)cue["who"], (string)cue["text"], Mathf.Max(0.6f, hold + 0.4f / csp));     // 자막은 꺼져 있음(showSubtitles) — 목소리는 아래 알림으로
                     CutMarker?.Invoke(cutId, "cue");      // 대사 목소리 시점: 컷 ID = 곧 나올 컷 (Docs/SOUND_LIST.md)
+                    SoundCue("cue>" + cutId);              // 12/15 sound_cues.json의 cut "cue>T-3" 같은 대사 (Docs/VOICE_LINES.md 4장)
                 }
                 for (float t = 0; t < hold && !SkipRequested; t += Time.deltaTime) yield return null;
                 if ((bool?)cue["blink"] ?? false)

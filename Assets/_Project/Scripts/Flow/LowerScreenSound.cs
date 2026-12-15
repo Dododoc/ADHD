@@ -107,6 +107,13 @@ namespace ADHD.Flow
                 if (s.cut == soundCut && (string.IsNullOrEmpty(s.prev) || s.prev == soundPrevCut) && s.at >= soundClock - 0.05f) sfxPending.Add(s);
         }
 
+        /// 12/15 컷 시계 밖에서 나는 대사: cue_before 멈춤("cue>" + 다음 컷). sound_cues.json의 cut이 key와 같은 사건을 바로 튼다 (at은 무시)
+        public void SoundCue(string key)
+        {
+            foreach (var s in sfxAll)
+                if (s.cut == key && clipCache.TryGetValue(s.file, out var clip)) PlayVoice(clip, s, 0f);
+        }
+
         void SoundStop()
         {
             soundCut = soundPrevCut = null; sfxPending.Clear();

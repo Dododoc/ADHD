@@ -88,7 +88,7 @@ def main():
     lines = {l["id"]: l for l in spec["lines"]}
 
     if a.cmd == "plan":
-        tot = {"script": 0, "proposal": 0, "question": 0}
+        tot = {"script": 0, "proposal": 0, "question": 0, "dropped": 0}
         print(f"{'id':24} {'누구':8} {'상태':9} {'우선':5} 글자  컷수  문구")
         for l in spec["lines"]:
             t = l["text_tts"]; n = len(t)

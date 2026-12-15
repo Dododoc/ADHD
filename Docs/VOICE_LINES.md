@@ -6,7 +6,62 @@
 - 예전 자료: `Art/Audio/voice/script_for_web.md`(12/10 웹 붙여 넣기 표), `Tools/voice_lines.py`(12/10 견본 도구), 견본 `Art/Audio/voice/_sample/`
 - 12/15부터 아래 화면 글자(자막)는 꺼져 있다 → **말소리만으로 뜻이 전해져야 한다.** 주인공 생각은 위 화면 글자.
 
-## 1. 대사 표 (재생 순서)
+## 0. 12/15 사용자 결정 반영 (이 장이 1장 표보다 앞섬)
+
+- 주인공은 **E3 엔딩(쉬지 않고 떠듦)에서만** 말함, 남 20대 → V21~V27 확정. 전화 대답 V06은 뺌(dropped).
+- 차 안에서 폰 메모 보는 장면(O-3) V01 → "정한 거 다 담고, 세 시 반까지 계산대로 와!" (민수, 편하게)
+- 캠핑장에 걸어 들어가는 장면(K4-1): 친구 B 한 명이 멀리서 "왜 이렇게 늦었어~!"(2.16초) → **민수가 앞서 걸으며 "미안미안~"(3.26초, mid)**. 얼굴을 마주 보는 장면이 없어 걸으며 주고받는 화면 밖 대화로 둠 (V14_minsu_sorry).
+- **새 대사 V34 민수 "고기는, 네가 구워라~"(웃으며)**: 캠핑장 도착해 차에서 내리는 장면(K3-3). 프레임: 1.9초 운전석 창 밖에 민수 얼굴, 2.0~2.5초 웃음, 2.5~3.0초 손 흔들기, 3.2초 화면 밖 → **1.95초 시작, 1.3초 안에 끝나야 함**. 영상의 동작은 엄지 척이 아니라 **손 흔들기**예요. 그릴 앞에서 굽는 일을 넘겨받는 장면(K4-2)의 친구 B "늦었으니까 네가 구워"와 뜻이 겹쳐요 → K4-2 대사를 뺄지 정해야 함.
+- 탄 고기 앞, 친구가 다가오는 장면(T-3): 0~3.5초는 멀리서 걸어오고 얼굴이 안 보임 → V17을 **멀리서 외치는 말**로(far, 2.1초 그대로, [shouting]). 가까워진 뒤 4.75초 입이 열리고 5.0~5.25초 눈 감고 입 벌림, 5.5초 닫힘 → **한숨 V17s 4.9초**(near).
+- 라면 엔딩(E5) 두 줄은 민수 목소리 (V30_minsu_whatdoing · V31_minsu_stop).
+- 직원 대사 4줄(V02 · V03 · V04 · V07)도 넣음(확정).
+- AI로 어색하게 나온 줄은 팀원이 녹음 → 줄마다 `record_by_teammate`(지금은 모두 false, 아직 뽑지 못함).
+- 목소리: ElevenLabs Voice Library의 한국어 원어민 — 민수 Jinho(`nrHAD53jYEGsNyVoQiv6`), 친구 B Jiae(`3TIJuP53f43TXi08ZJE1`), 주인공 Ryu(`MBl9MljwhAX4ujkgRKvb`), 정육 Sammy(`hp3u3xWyyDK3Zr5h8Ltt`), 시식 Sloli(`1AVl0nPZHzFoNVfV5np9`), 계산원 Dana(`f1T2w6fo9dkW2YcmuMtF`). 설명 글로만 고른 것이라 미리 듣기 전 상태.
+
+### 막힘: 무료 요금제는 API로 원어민 목소리를 못 씀
+- API 시험 1회 → `402 paid_plan_required: Free users cannot use library voices via the API`. 목소리 디자인(설명으로 새 목소리)도 `403 Creating a voice through the API is only available on a paid plan`. 그래서 **한 줄도 뽑지 않았고 크레딧도 안 씀**(쓴 글자 150/10,000은 예전 것).
+- 방법 ① ElevenLabs **웹사이트**에서 뽑기 (무료 회원도 웹에서는 Library 목소리를 씀) → 아래 표를 붙여 넣고, 받은 파일을 `Art/Audio/work/voice_raw/<id>_t1.mp3`로 저장 → `python Tools/make_voice_lines.py post --only <id> --take 1` ② Starter 유료로 올리면 `make_voice_lines.py gen --only <id> --go`가 그대로 됨 (이 계정은 첫 달 할인 대상) ③ 영어 기본 목소리(12/10 견본) — 원어민 조건에 안 맞아 권하지 않음.
+
+### 웹 붙여 넣기 표 (모델 Eleven v3, 확정 줄만, 1테이크 약 867글자)
+
+| 저장 이름 | 목소리 | 붙여 넣을 글 | 필터 | 컷 · 초 |
+|---|---|---|---|---|
+| V01_car_plan.mp3 | 민수 (Jinho - Natural Korean Friend) | [casually] 정한 거 다 담고, 세 시 반까지 계산대로 와! | car | O-3 3.2초 |
+| V02_butcher_call.mp3 | 정육 직원 (남 40대) (Sammy - Bright & Friendly Korean Male (40s)) | [cheerfully, calling out] 오늘 삼겹살 세일이에요~ 보고 가세요! | far | S0-2 1.6초 |
+| V03_sampler_offer.mp3 | 시식 직원 (여 50대) (Sloli - Warm & Friendly Korean) | [warmly, calling out] 라면, 시식 한번 해 보세요~ | mid | M2-1 5.0초 · M2-1m 5.3초 · M2-1s 4.0초 |
+| V04_sampler_sale.mp3 | 시식 직원 (여 50대) (Sloli - Warm & Friendly Korean) | [warmly] 맛있죠? 이거 오늘 원 플러스 원이에요. | near | M2-1c 2.8초 |
+| V05_call_where.mp3 | 민수 (Jinho - Natural Korean Friend) | [impatient] 어디야? … 왜 이렇게 안 와? | phone | K0a-1 18.81초 · K0b-1 9.66초 · K0c-1 6.81초 … |
+| V07_cashier_next.mp3 | 계산원 (여 30대) (Dana - Steady Korean Female) | 다음 분, 계산 도와드릴게요~ | far | K1-1 1.0초 · K1-1a 1.0초 · K1-1k 1.0초 … |
+| V08_minsu_wheremeat.mp3 | 민수 (Jinho - Natural Korean Friend) | [surprised] 어? … 고기 어딨어? | near | K2-1 1.65초 · K2-1n 1.65초 · K2h-1m 0.68초 |
+| V09_minsu_illget.mp3 | 민수 (Jinho - Natural Korean Friend) | [hurriedly] 기다려 봐, 내가 가져올게. | near | K2h-1 4.59초 · K2h-1m 4.59초 · K2h-1n 4.59초 |
+| V10_minsu_ramen.mp3 | 민수 (Jinho - Natural Korean Friend) | [amused, disbelieving] 라면은 또 언제 담았어? | near | K2b-1 0.75초 |
+| V11_minsu_beer.mp3 | 민수 (Jinho - Natural Korean Friend) | [amused, disbelieving] 맥주? 우리 이거 안 마시잖아. | near | K2d-1 0.75초 |
+| V12_minsu_getin.mp3 | 민수 (Jinho - Natural Korean Friend) | [hurriedly] 얼른 타, 늦었어. | near | K3-1b 1.92초 |
+| V34_minsu_yougrill.mp3 | 민수 (Jinho - Natural Korean Friend) | [laughing] 고기는, 네가 구워라~ | car | K3-3 1.95초 |
+| V13_group_late_B.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [shouting, playful] 왜 이렇게 늦었어~! | far | K4-1 2.16초 |
+| V14_minsu_sorry.mp3 | 민수 (Jinho - Natural Korean Friend) | [laughs, apologetic] 미안미안~ | mid | K4-1 3.26초 |
+| V15_B_yougrill.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [teasing] 늦었으니까, 네가 구워. | mid | K4-2 2.25초 |
+| V16_B_burning.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [shouting, alarmed] 야, 고기 타! | far | cue>T-1b 0.0초 · cue>T-1c 0.0초 · cue>T-3 0.0초 |
+| V17_B_newbatch.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [shouting] 야, 버리고 다른 줄 굽자! … 키친타월 좀 갖다줘! | far | T-3 2.1초 |
+| V17s_B_sigh.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [sighs deeply] 하아… | near | T-3 4.9초 |
+| V18_B_askedthing.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [curious] 아까 부탁한 건? | near | E1-1 1.05초 · E1-1d 1.05초 |
+| V20_B_lookaround.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [puzzled] 왜 이렇게 두리번거려? | near | E2-2 1.65초 · E2-2b 1.65초 |
+| V21_hero_newramen.mp3 | 주인공 (남 20대, E3 엔딩에서만 말함) (Ryu - Lively Young Korean) | [excited, fast] 이 라면 신상이래! | near | E3-1 0.36초 |
+| V22_hero_newbeer.mp3 | 주인공 (남 20대, E3 엔딩에서만 말함) (Ryu - Lively Young Korean) | [excited, fast] 이 맥주 콜라보래! | near | E3-1b 0.36초 |
+| V23_hero_movie.mp3 | 주인공 (남 20대, E3 엔딩에서만 말함) (Ryu - Lively Young Korean) | [excited, fast] 아 맞다, 그 영화 봤어? | near | E3-1 1.74초 · E3-1b 1.74초 |
+| V24_B_uhhuh.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [distracted] 응, 응… | near | E3-1 2.25초 · E3-1b 2.25초 |
+| V25_hero_breakfast.mp3 | 주인공 (남 20대, E3 엔딩에서만 말함) (Ryu - Lively Young Korean) | [fast] 근데 내일 아침은 뭐 먹지? | near | E3-2 0.35초 · E3-2b 0.35초 |
+| V26_B_wasntmovie.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [amused] 방금 영화 얘기 아니었어? | near | E3-2 1.05초 · E3-2b 1.05초 |
+| V27_hero_lasttime.mp3 | 주인공 (남 20대, E3 엔딩에서만 말함) (Ryu - Lively Young Korean) | [fast] 아 그리고, 저번에 말이야… | near | E3-2 1.93초 · E3-2b 1.93초 |
+| V28_B_breathe.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [laughs] 야, 숨 좀 쉬어. | near | E3-2 2.73초 · E3-2b 2.73초 |
+| V29_B_busy.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [gently] 왜 이렇게 바빠? | near | E4-3 0.8초 |
+| V30_minsu_whatdoing.mp3 | 민수 (Jinho - Natural Korean Friend) | [annoyed] 야, 고기 굽다 말고 뭐 해? | mid | E5-2 1.05초 · E5-2b 0.36초 |
+| V31_minsu_stop.mp3 | 민수 (Jinho - Natural Korean Friend) | [firmly] 그만해, 고기부터 굽자니까. | near | E5-2c 0.6초 · E5-2b 1.8초 |
+| V32_B_plate.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [casually] 접시 좀 갖다줘. | mid | E6-1 0.3초 · E6-1d 0.3초 |
+| V33_B_plate2.mp3 | 친구 B (여) (Jiae - Friendly Korean Creator) | [impatient] 접시는? | mid | E6-2 1.35초 · E6-2d 1.35초 |
+- V19(기억 속 부탁, 단어 빠짐)는 V17을 post한 뒤 `derive`로 만듦.
+
+## 1. 대사 표 (12/15 처음 설계 — 바뀐 것은 0장) (재생 순서)
 
 초 = 그 컷이 화면에 뜬 순간부터. "flow"는 `flow.json`의 자막 시점(at × 영상 길이)과 같은 초라서 영상이 바뀌면 `voice_to_cues.py`가 다시 계산한다.
 상태: **확정** = 지금 flow.json에 있는 대사 / **제안** = 장면에 있어야 자연스러운데 지금 없는 것 / **질문** = 주인공이 소리 내 말하는지에 달림.
@@ -85,7 +140,7 @@ ElevenLabs Voice Library에서 **한국어 원어민**(Language: Korean, Accent:
 - 기본은 파일이 있는 줄 · 확정(script) 줄만 넣는다. 제안까지: `--status script,proposal`.
 - 순서: 뽑기 → post → `voice_to_cues.py --write` → `build_sound_timeline.py` (팀원 zip이면 `--bundle`)
 
-C#에서 따로 해야 하는 것 (지금은 안 고침):
+C#에서 따로 해야 하는 것 (1번은 12/15 파일에 넣음 — Unity 컴파일 · console 확인은 아직):
 1. **V16 "야, 고기 타!"** — 다음 컷(T-1b · T-1c · T-3)이 뜨기 *전* 멈춤에서 나야 해서 컷 시계로는 못 탐. `LowerScreenCutFx.cs` `BeginCutFx`의 `CutMarker?.Invoke(cutId, "cue");` 바로 뒤에 `SoundCue("cue>" + cutId);`를 넣고, `LowerScreenSound.cs`에
    ```csharp
    public void SoundCue(string key)

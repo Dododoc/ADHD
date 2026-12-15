@@ -10,13 +10,13 @@ WHAT HAPPENS (first person, a young man getting into the passenger seat):
 
 THE BASKET. One woven orange-brown basket with a handle, holding a green cabbage and a red-and-white box, the same as in {{START}}. It stays the same shape, size and contents the whole time; nothing falls out, nothing is added.
 
-HANDS (read carefully). {{VID}} has NO hands, NO arms and NO legs: the basket moves there on its own. Draw the viewer's own real hands only like this:
+HANDS (read carefully). {{VID}} has NO hands, NO arms, NO legs and NO body at all: only the basket moves there on its own. Draw the viewer's own real hands only like this:
 - 0 s to 2 s (getting in): both hands are under the basket, holding it from below, low in front of the body; they are mostly hidden by the basket and the bottom edge of the frame. They never come in from the side and never touch the door.
 - 2 s to 3.5 s (sitting down): the hands keep holding the basket level from below while it is lowered onto the lap.
 - 3.5 s to 7 s (seated): the basket rests on the lap; both hands rest relaxed on the two sides of the basket, fingers loosely curled, not side by side in a stiff pose, barely moving.
 - Hands as in {{HANDS}}: adult hands with exactly five fingers each, natural warm skin, short clean nails, no ring, no watch, a grey hoodie cuff at each wrist, the forearms leaving the frame at the bottom edge. Never a third hand, never a hand bent backward, never fingers merging into the basket, never a flat block or mitten shape.
 
-LEGS. While getting in (0 s to 3.5 s) no legs or feet are visible. Once seated, at most the tops of the thighs in dark grey trousers under the basket, still. Never extra legs, never legs coming in from the side.
+LEGS. No legs, knees, thighs, trousers or feet are visible at ANY moment, not while getting in and not after sitting down: below the basket there is only the dark car seat and the dark floor of the car. Getting in is a smooth natural step-in-and-sit, never a sideways slide; the body is never seen.
 
 PEOPLE. Nobody else appears anywhere: no one in the car, no one in the parking lot, no one walking past. There are NO columns, cylinders or mannequins anywhere.
 

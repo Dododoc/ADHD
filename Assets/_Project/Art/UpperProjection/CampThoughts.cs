@@ -76,7 +76,8 @@ internal static class CampThoughts
     // 12/15: 결과 · 탄 고기 · 엔딩 · 일기 동안 잠깐 뜨는 짧은 생각 (OriginalMediaArtFlow가 컷에 맞춰 띄움)
     internal static readonly string[] Asides = {
         "어? 내가 뭐 하고 있었지", "어디서 타는 냄새…", "아… 또 나만 딴생각했네",
-        "왜 자꾸 이러지, 나…", "오늘 왜 이렇게 다 꼬였지...", "오늘 하루, 길었다"
+        "왜 자꾸 이러지, 나…", "오늘 왜 이렇게 다 꼬였지...", "오늘 하루, 길었다",
+        "근데 저 얼룩은 뭐지…\n언제 생긴 거지?"   // 6: E6-2 바닥 얼룩 (12/15)
     };
 
     internal static readonly string[] Interruptions = {
