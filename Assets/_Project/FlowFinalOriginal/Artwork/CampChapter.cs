@@ -364,7 +364,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             case Phase.Arrival:
                 if (enterFromSorting)
                 {
-                if (age >= PuzzleHandoff) ChangePhase(Phase.Looking, now);
+                    if (age >= PuzzleHandoff) ChangePhase(Phase.Looking, now);
                     break;
                 }
                 float release=age-SurveyFlightPath.VistaTime;
@@ -414,7 +414,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             if (ink > .001f || WallPage)
             {
                 campWeave.Render(now,gazeFlow,CampUV(cursor),inside,mainIndex,release,preview,arrivalProfile,
-                    (WallChoice && IsChoosing) || (WallPage && phase==Phase.Gathering),WallPage);
+                    WallPage && phase!=Phase.Interrupted,WallPage);
                 if (upperScene) upperScene.SetTexture("_WeaveMap",campWeave.Surface);
             }
         }
@@ -422,11 +422,14 @@ internal sealed partial class CampChapter : MonoBehaviour
         UpdateSceneMaterials(now);
     }
 
+    private bool HasWallField => campWeave?.Scenery?.Aperture.Available==true && fieldMesh && fieldInk;
     internal bool WallChoice => (IsChoosing || phase==Phase.Interrupted) && FilmScreen &&
-        FilmScreen.IsHolding && campWeave?.Scenery?.Aperture.Available==true && fieldMesh && fieldInk;
-    internal bool WallPage => WallChoice || (phase==Phase.Gathering &&
-        (PlaybackTime<formationStarted || colourFormation!=null) &&
-        campWeave?.Scenery?.Aperture.Available==true && fieldMesh && fieldInk);
+        FilmScreen.IsHolding && HasWallField;
+    // Arrival already draws the future choices. Start dissolving the held
+    // campsite on the full wall now, leaving dwell disabled until Looking.
+    internal bool WallPage => WallChoice || (HasWallField &&
+        ((MarketEntrance && phase==Phase.Arrival) || (phase==Phase.Gathering &&
+        (PlaybackTime<formationStarted || colourFormation!=null))));
     // Keep formationStarted on the original result/film clock. Only the
     // projected shape and its light use the extended visual introduction.
     private float PictureAge(float now) => HasWallFlight
@@ -938,6 +941,9 @@ internal sealed partial class CampChapter : MonoBehaviour
     private void OnGUI()
     {
         if (Event.current.type != EventType.Repaint) return;
+        // LowerLink now composites the centred film and the asides. The legacy
+        // upper pass clears half of the live picture before the aperture blends it.
+        if (phase==Phase.Result && FilmScreen && FilmScreen.Centred) return;
         if (PlaybackTime >= formationStarted) formation?.Render(PlaybackTime - formationStarted, cursor);
         Matrix4x4 previousMatrix = GUI.matrix;
         Color previousColor = GUI.color;

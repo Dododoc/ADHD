@@ -34,7 +34,7 @@ internal sealed partial class SurveyPointField
             Vector3 route=SurveyFlightPath.At(Place.Sea,z);
             float floor=ReefDepth(x,z,opening);
             float caustic=.5f+.5f*C(2.3f*x+.58f*z+1.6f*S(.41f*z-.27f*x));
-            float grain=.15f+.47f*Mathf.Pow(caustic,8);
+            float grain=.125f+.39f*Mathf.Pow(caustic,8);
             Fleck(route+new Vector3(x,floor+.026f*Bell(),0),Color.Lerp(ReefGreen,Ice,.33f),grain,Motion.Ground,0,0,.94f);
         }
         int island=0;
@@ -47,7 +47,8 @@ internal sealed partial class SurveyPointField
                 Vector3 route=SurveyFlightPath.At(Place.Sea,pz);
                 float x=side*(bank==0?Range(3.25f,4.7f):Range(5.0f,7.4f))*opening;
                 Vector3 root=route+new Vector3(x,ReefDepth(x,pz,opening)-.06f,0);
-                float h=bank==0?Range(2.4f,3.5f):Range(1.35f,2.8f);
+                float h=bank==0?Range(2.1f,2.86f):Range(1.35f,2.54f);
+                h=Mathf.Min(h,Mathf.Min(.64f*Mathf.Abs(x),route.y-root.y+.42f));
                 if((island+bank)%3==0)
                     LaceFan(root,h,Color.Lerp(ReefRose,CreamCalcite,R()*.22f));
                 else if((island+bank)%3==1)
@@ -57,7 +58,10 @@ internal sealed partial class SurveyPointField
                 for(int k=0;k<3;k++)
                 {
                     float dis=Range(.7f,1.9f);
-                    Vector3 low=root+new Vector3(side*Range(-.45f,1.0f),-.1f,dis*(k-1));
+                    // The shelf curves in both directions. Anchor each colony on
+                    // its own contour, including the secondary plates downhill.
+                    float lx=x+side*Range(-.45f,1.0f),lz=pz+dis*(k-1);
+                    Vector3 low=SurveyFlightPath.At(Place.Sea,lz)+new Vector3(lx,ReefDepth(lx,lz,opening)-.038f,0);
                     RosetteCoral(low,Range(.54f,1.28f),Color.Lerp(ReefHoney,ReefGreen,R()*.75f));
                 }
             }
@@ -90,7 +94,7 @@ internal sealed partial class SurveyPointField
                 float u=(segment+R())/62f;
                 float shortWiggle=.017f*S(rib*.48f+u*17)*u;
                 Vector3 p=FanPoint(a+shortWiggle,u);
-                Fleck(p,colour,.45f+.48f*u,Motion.Coral,phase,u*.57f,.84f);
+                Fleck(p,colour,.18f+.75f*u,Motion.Coral,phase,u*.57f,.84f);
             }
             // Staggered crossbars make open, hexagonal lace between curved ribs.
             if(rib==ribs-1)continue;
@@ -99,7 +103,7 @@ internal sealed partial class SurveyPointField
                 float u=row/13f+.014f*S(rib*.9f+row);
                 float a1=a+2.84f/(ribs-1);
                 Vector3 start=FanPoint(a,u),end=FanPoint(a1,u+(rib%2==0?.025f:-.025f));
-                Fibre(start,(start+end)*.5f+.014f*height*Vector3.up,end,5,colour,.48f,Motion.Coral,phase,.45f*u);
+                Fibre(start,(start+end)*.5f+.014f*height*Vector3.up,end,5,colour,.22f+.20f*u,Motion.Coral,phase,.45f*u);
             }
         }
     }

@@ -140,35 +140,17 @@ internal sealed class SurveyHabitatView : IDisposable
         interest=Mathf.Lerp(interest,inside?1:0,1-Mathf.Exp(-dt*3.6f));
         if (sceneryOnly) { head=Vector2.zero; interest=0; }
         Move(age);
-        // Pitch only the virtual landscape lens. The film, projector and
-        // calibrated word coordinates stay in their original display planes.
+        // Keep the same full-wall projection through film, choice and flight.
+        // The aperture still drives trail lighting, never the camera.
         float film=wall && sceneryOnly ? Mathf.Clamp01(1-openAmount) : 0f;
-        if(film>0) traveller.transform.localRotation*=Quaternion.Euler(-30f*film,0,0);
         if (RingScene) properties.SetVector("_GrainEye",traveller.transform.position);
         traveller.aspect=aspect;
         // Open the lens vertically rather than stretching an upper-half image.
         float focal = wall ? (RingScene ? .79f : place==Place.Cosmos ? .69f : .61f) : 1;
-        focal*=1-.10f*film;
         traveller.fieldOfView=2*Mathf.Atan(.520567f/focal)*Mathf.Rad2Deg;
         properties.SetFloat("_FocalScale",focal);
         var view=traveller.worldToCameraMatrix;
-        var lens=traveller.projectionMatrix;
-        if (wall && sceneryOnly)
-        {
-            // Keep the canopy / horizon visible above the centred film.
-            float lift=place switch {
-                Place.Cosmos => RingScene ? .232f : .245f,
-                Place.Marsh => .266f,
-                Place.Forest => profile.Variant==0 ? .283f : .25f,
-                Place.Sea => .226f,
-                Place.Sky when profile.Variant==1 => .423f,
-                _ => .232f
-            };
-            // As the film dissolves, return the horizon to its original
-            // position in the full-height view without changing the Z path.
-            lens.m12-=2*lift*film;
-        }
-        var projection=GL.GetGPUProjectionMatrix(lens,true);
+        var projection=GL.GetGPUProjectionMatrix(traveller.projectionMatrix,true);
         LandscapeVP=projection*view;
         properties.SetMatrix("_HabitatVP",LandscapeVP);
         float absoluteAge=motionAge>=0 ? motionAge : age;

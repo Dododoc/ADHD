@@ -31,7 +31,7 @@ internal sealed class VistaApparition : IDisposable
     {
         new(Subject.Stag,      0,0,0,0xd6ad64),
         new(Subject.Mushrooms, 0,0,0,0x83b897),
-        new(Subject.Moth,      .65f,.33f,.114f,0xffda83),
+        new(Subject.Moth,      .56f,.40f,.162f,0xffdc91),
         new(Subject.Whale,     .52f,.30f,.47f,0x8bdaf1),
         new(Subject.Jelly,     .46f,.28f,.246f,0x60d5ce),
         new(Subject.Sail,      .71f,.61f,.12f,0xffd694),
@@ -85,12 +85,13 @@ internal sealed class VistaApparition : IDisposable
         if(anchored) ink.SetVector("_FootSlope",SurveyPointField.FootSlope(profile,landmark));
         var shader=Resources.Load<Shader>("FlowFinalVista");
         bool swimmer=subject==Subject.Jelly || subject==Subject.Turtle;
-        var asset=Resources.Load<TextAsset>(swimmer?"FlowFinalSwimmers":"FlowFinalApparitions");
+        bool moth=subject==Subject.Moth;
+        var asset=Resources.Load<TextAsset>(moth?"FlowFinalLuna":swimmer?"FlowFinalSwimmers":"FlowFinalApparitions");
         if(!shader || !shader.isSupported || !asset || !SystemInfo.supportsComputeShaders) return;
         var bytes=asset.GetData<byte>();
         int Count(int i)=>bytes[i*4] | bytes[i*4+1]<<8 | bytes[i*4+2]<<16 | bytes[i*4+3]<<24;
         // All studies now preserve 12 bits per axis for fine filaments.
-        int offset=swimmer?8:((int)Subject.Wisteria+1)*4;
+        int offset=moth?4:swimmer?8:((int)Subject.Wisteria+1)*4;
         if(bytes.Length<offset) return;
         int id=swimmer?(subject==Subject.Jelly?0:1):(int)subject;
         const int stride=4;

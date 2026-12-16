@@ -11,7 +11,8 @@ void PelagicMotion(Grain g,float t,float eye,inout float3 p,inout float light)
         p.x+=tip*(.27*bend+.046*twist);
         p.y-=tip*.034*bend*bend;
         p.z+=.11*tip*twist;
-        light*=1+.34*eye+.72*tip*pow(saturate(.5+.5*cos(.84*t+phase+tip*4)),4);
+        float ribbon=sin(.53*p.z+.38*p.x+.61*t+.4*phase);
+        light*=.86+.26*eye+.22*ribbon+.61*tip*pow(saturate(.5+.5*cos(.84*t+phase+tip*4)),4);
     }
     else if(mode<=6)
     {
@@ -23,14 +24,16 @@ void PelagicMotion(Grain g,float t,float eye,inout float3 p,inout float light)
         {
             p+=float3(.112*cos(a)-.066*cos(b),.228*sin(a)+.135*sin(b)+.044*sin(c),.12*cos(a)+.064*cos(b));
             float facet=.5+.5*cos(b-.96*cos(a)+.73*cos(c));
-            light*=(.38+1.70*facet*facet+.93*pow(glint,6)+eye*.67);
+            float edge=1-smoothstep(.01,.22,abs(sin(.73*c+.39*sin(b)+.23*a)));
+            light*=(.43+1.58*facet*facet+.82*pow(glint,6)+1.23*edge+.47*eye);
         }
         else
         {
             float ridge=abs(sin(1.21*a+sin(b)+.35*cos(c)));
             float lens=abs(cos(b+.46*sin(c)+.74*cos(a)));
             float filigree=1-smoothstep(0,.22,min(ridge,lens));
-            light*=.59+.55*glint+1.03*filigree+.38*eye;
+            float pool=.5+.5*cos(.58*p.x+.36*p.z+.42*sin(.84*p.z-.36*t));
+            light*=(.45+.46*glint+1.12*filigree+.34*eye)*(.64+.55*pool);
         }
     }
     else if(mode==7)

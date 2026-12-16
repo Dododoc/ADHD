@@ -13,7 +13,7 @@ void CelestialMotion(Grain g,float t,float eye,inout float3 p,inout float light)
         float crest=.5+.5*cos(a-.36*t+.53*pointUV.y);
         float sn,cs;
         sincos(a+.45*pointUV.y,sn,cs);
-        float reach=group<0 ? 1.28 : .52;
+        float reach=group<0 ? .56 : .33;
         p+=reach*float3(.55*cs,sn,.71*cs);
         float sheen=pow(saturate(crest),8);
         float spark=smoothstep(.95,1,g.behaviour.z)*sheen;
@@ -40,12 +40,12 @@ void CelestialMotion(Grain g,float t,float eye,inout float3 p,inout float light)
     else if(mode==10)
     {
         float turn=pointUV.x;
-        float tide=.85*sin(.67*t+turn)+.26*sin(.93*t+2*turn);
+        float tide=.54*sin(.32*t+turn)+.19*sin(.46*t+2*turn);
         float crest=.5+.5*cos(2*turn-.96*t+.22*sin(.72*p.z));
         p.x+=tide;
-        p.y+=.29*cos(.82*t+turn+.53*pointUV.y);
+        p.y+=.18*cos(.45*t+turn+.38*pointUV.y);
         p.z+=.79*weather;
-        light*=.44+1.52*crest*crest+.66*eye;
+        light*=(.67+1.16*crest*crest+.41*eye)*smoothstep(1.7,4.8,z);
     }
     else if(mode==11)
     {
@@ -71,7 +71,7 @@ void CelestialMotion(Grain g,float t,float eye,inout float3 p,inout float light)
         float node=pointUV.y;
         p.y+=.27*weather;
         p.x+=.47*cos(.37*t+group);
-        light*=lerp(.18+1.47*pulse,.76+.92*pulse,node)+.9*eye;
+        light*=lerp(.43+.87*pulse,.88+.74*pulse,node)+.56*eye;
         farFade=1-smoothstep(11,23,z);
     }
     else if(mode==14)

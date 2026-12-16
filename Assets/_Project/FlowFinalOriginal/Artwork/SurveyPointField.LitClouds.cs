@@ -56,28 +56,42 @@ internal sealed partial class SurveyPointField
                 float depth=z+(tower ? 3.4f : -.8f)+Range(-1.4f,1.4f);
                 float reach=Range(5.5f,6.6f)+.84f*spread;
                 float x=sign*(reach+Range(.40f,1.75f));
-                float lift=tower ? Range(5.1f,7.45f) : Range(2.8f,4.15f);
-                if(night) lift*=1.10f;
+                float lift=tower ? Range(6.15f,8.65f) : Range(2.8f,4.15f);
+                float baseY=Range(-4.9f,-3.85f);
                 if(variant==1)
                 {
-                    // Leave a lane around the balloon on its approach. Its
-                    // suspension lines should be legible against clear air.
+                    // The cloud behind a balloon can project over its basket
+                    // long before the camera reaches the balloon itself.
+                    // Shape the lower deck all along that line of sight.
                     for(int j=0;j<6;j++)
-                        if(sign==(j%2==0 ? -1 : 1) && Mathf.Abs(depth-(12+j*14.5f))<8)
-                            lift=Mathf.Min(lift,2.45f);
+                    {
+                        if(sign!=(j%2==0 ? -1 : 1)) continue;
+                        float dz=depth-(12+j*14.5f);
+                        float lane=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(7,14,Mathf.Abs(dz-5)));
+                        if(lane<=0) continue;
+                        baseY-=.68f*lane;
+                        lift=Mathf.Lerp(lift,Mathf.Min(lift,2.65f),lane);
+                        x+=sign*lane*1.15f;
+                    }
                 }
-                var at=SurveyFlightPath.At(Place.Sky,depth)+new Vector3(x,Range(-4.9f,-3.85f),0);
-                Cumulus(at,reach,lift,sign,variant,source,beams,tower ? 28900 : 20800);
+                var at=SurveyFlightPath.At(Place.Sky,depth)+new Vector3(x,baseY,0);
+                Cumulus(at,reach,lift,sign,variant,source,beams,tower ? 27300 : 18200);
             }
             // A broken lower layer crosses under the flight path. Stagger it
             // in depth so its rounded backs can be seen between the towers.
             var low=SurveyFlightPath.At(Place.Sky,z+5.7f)+new Vector3(-tallSide*Range(.3f,2.9f),-5.75f,0);
             Cumulus(low,Range(5.7f,8.2f),Range(2.15f,3.25f),tallSide,variant,source,beams,17200);
-            if((row+variant)%3==0 || (night && row%2==1))
+            // Frame the clearing with higher banks. They favour different
+            // sides on consecutive passes, leaving daylight over the path.
+            if(row%3!=2)
             {
-                float side=night ? -tallSide : tallSide;
-                var high=SurveyFlightPath.At(Place.Sky,z+7.2f)+new Vector3(side*10.5f,night ? 4.2f : 5.4f,0);
-                Cumulus(high,7.4f,night ? 4.25f : 3.15f,side,variant,source,beams,12900);
+                float side=(row%3==0 ? 1f : -1f)*(night ? -1 : 1);
+                float depth=z+(side>0 ? 6.5f : 3.1f);
+                float offset=side*(variant==1 ? 12.25f : 10.9f);
+                float y=side>0 ? 4.65f : 5.55f;
+                var high=SurveyFlightPath.At(Place.Sky,depth)+new Vector3(offset,y,0);
+                Cumulus(high,side>0 ? 6.3f : 8.3f,night ? 4.9f : 4.1f,
+                    side,variant,source,beams,14600);
             }
         }
         if(night) MoonThroughClouds();
@@ -90,30 +104,30 @@ internal sealed partial class SurveyPointField
         // The four components encode a lobe centre and its radius. The broad
         // lobes are connected near the base; the smaller ones break the rim.
         var lobes=new Vector4[24];
-        float peak=Range(-.13f,.40f);
+        float peak=Range(-.11f,.48f);
         float phase=Range(0,Tau);
         float slope=Range(-.23f,.23f);
         float totalArea=0;
         for(int j=0;j<6;j++)
         {
             float u=(j-2.5f)*.28f+.045f*Signed();
-            float v=Mathf.Clamp01(1-Mathf.Abs(u-peak));
+            float v=Mathf.Clamp01(1-1.18f*Mathf.Abs(u-peak));
             float r=Range(.82f,1.16f)*(.86f+.72f*v);
             float x=u*5*side;
-            float y=r*(.18f+.66f*v)+.15f*Signed();
+            float y=r*(.14f+.77f*v)+.15f*Signed();
             float z=Range(-.52f,.52f)+slope*x;
             int i=4*j;
             lobes[i]=new Vector4(x,y,z,r);
-            lobes[i+1]=new Vector4(x+.48f*r*side,y+.62f*r,z-.28f*r,r*Range(.42f,.66f));
-            lobes[i+2]=new Vector4(x-.56f*r*side,y+.48f*r,z-.48f*r,r*Range(.37f,.61f));
+            lobes[i+1]=new Vector4(x+.44f*r*side,y+(.51f+.26f*v)*r,z-.28f*r,r*Range(.42f,.66f));
+            lobes[i+2]=new Vector4(x-.56f*r*side,y+.43f*r,z-.53f*r,r*Range(.37f,.61f));
             lobes[i+3]=new Vector4(x+.16f*r*side,y-.31f*r,z-.87f*r,r*Range(.46f,.72f));
             for(int k=i;k<i+4;k++) totalArea+=lobes[k].w*lobes[k].w;
         }
 
         bool night=variant==2;
-        Color shadow=RGB(night ? 0x506486 : variant==1 ? 0x71859d : 0x637da5);
-        Color middle=RGB(night ? 0x9fb3d6 : variant==1 ? 0xc5cfdb : 0xc5d2df);
-        Color silver=RGB(night ? 0xd3edff : variant==1 ? 0xffefd2 : 0xfff3ed);
+        Color shadow=RGB(night ? 0x43577c : variant==1 ? 0x536d91 : 0x587393);
+        Color middle=RGB(night ? 0x9dbcdc : variant==1 ? 0xadc6df : 0xbad4df);
+        Color silver=RGB(night ? 0xe3f4ff : variant==1 ? 0xffe5b9 : 0xfff4de);
         var scale=new Vector3(width/5f,height/3.08f,1.6f);
         var sun=(source-centre).normalized;
         // Scattering near the top broadens the nearly horizontal source.
@@ -125,7 +139,11 @@ internal sealed partial class SurveyPointField
             int count=Mathf.RoundToInt(budget*l.w*l.w/totalArea);
             for(int k=0;k<count;k++)
             {
-                float angle=Range(0,Tau), nz=Range(-1,.57f);
+                // Jittered equal-area samples prevent both bald patches and
+                // noisy grain piles on the larger, sparsely sampled caps.
+                // Full azimuth jitter avoids radial spokes on the near bank.
+                float angle=phase+Tau*R();
+                float nz=-1+1.51f*(k+R())/count;
                 float ring=Mathf.Sqrt(1-nz*nz);
                 var n=new Vector3(ring*C(angle),ring*S(angle),nz);
                 var p=new Vector3(l.x,l.y,l.z)+n*l.w;
@@ -154,28 +172,31 @@ internal sealed partial class SurveyPointField
                 // Turbulence is a spatial field, never a fresh random sample
                 // per frame. It wrinkles the common hull without tearing it.
                 float a=p.x+.58f*p.z+phase, b0=p.y-.41f*p.z+phase;
-                float rough=.22f*(Mathf.PerlinNoise(2.18f*a,2.18f*b0)-.5f)
-                           +.093f*(Mathf.PerlinNoise(6.47f*a,6.47f*b0)-.5f);
-                float fleck=Bell()*(.016f+.04f*(1-top));
-                bool mist=k%6==0;
-                if(mist) fleck*=3.6f;
+                float rough=.25f*(Mathf.PerlinNoise(1.65f*a,1.65f*b0)-.5f)
+                           +.082f*(Mathf.PerlinNoise(5.16f*a,5.16f*b0)-.5f);
+                float fleck=Bell()*(.018f+.037f*(1-top));
+                bool mist=k%5==0;
+                if(mist) fleck*=2.6f;
                 p+=n*((rough+fleck)*(.44f+.56f*gap));
                 if(p.y<0) p.y*=.57f;
                 var pos=centre+Vector3.Scale(p,scale);
-                float dot=n.x*key.x+n.y*key.y+n.z*key.z;
+                // Under non-uniform scaling the surface normal transforms by
+                // the inverse transpose. Shade the actual, stretched dome.
+                var normal=new Vector3(n.x/scale.x,n.y/scale.y,n.z/scale.z).normalized;
+                float dot=Vector3.Dot(normal,key);
                 float light=Mathf.Clamp01(.47f+.62f*dot);
-                float edge=Mathf.Clamp01(1-Mathf.Abs(nz)*3.25f);
-                float rim=edge*edge*Mathf.Clamp01(.38f+.76f*n.y)*transmission;
+                float edge=Mathf.Clamp01(1-Mathf.Abs(normal.z)*3.04f);
+                float rim=edge*edge*Mathf.Clamp01(.34f+.79f*normal.y)*transmission;
                 float beam=variant==0 ? 0 : LightThroughBreaks(pos,source,beams);
-                float scatter=(.18f+.42f*top+.40f*light)*(.39f+.61f*transmission);
+                float scatter=(.21f+.34f*top+.45f*light)*(.47f+.53f*transmission);
                 var tone=Color.Lerp(shadow,middle,scatter);
-                tone=Color.Lerp(tone,silver,.65f*scatter*scatter+rim+.13f*beam);
-                float strength=bed*(.52f+.48f*gap)*(.098f+.38f*scatter+.43f*rim+.044f*beam);
-                strength*=(night ? .78f : 1)*Range(.72f,1.19f);
+                tone=Color.Lerp(tone,silver,.67f*scatter*scatter+rim+.19f*beam);
+                float strength=bed*(.62f+.38f*gap)*(.102f+.42f*scatter+.52f*rim+.079f*beam);
+                strength*=(night ? .81f : 1)*Range(.77f,1.14f);
                 // Sparse, low-energy soft grains give the shaded interior
                 // volume. The light-facing skin resolves into fine dots.
-                float radius=mist ? Range(.053f,.083f) : Range(.0075f,.0135f);
-                SkyMote(pos,tone,strength*(mist ? .086f : 1),radius,radius,0,Motion.Cloud,phase,.125f);
+                float radius=mist ? Range(.033f,.056f) : Range(.0081f,.0133f);
+                SkyMote(pos,tone,strength*(mist ? .112f : 1),radius,radius,0,Motion.Cloud,phase,.125f);
             }
         }
     }
@@ -186,13 +207,47 @@ internal sealed partial class SurveyPointField
             ellipse=new Vector4(sx,sy,C(a),S(a)),behaviour=new Vector4((int)motion,flex,R(),group)});
     }
 
+    // High ice forms ragged streamers. Three curls sit below and beside
+    // the disc rather than a luminous stripe cutting through its centre.
+    void CirrusAroundDisc(Vector3 disc, bool night)
+    {
+        Color silver=RGB(night ? 0xbfdbf4 : 0xffedcf);
+        Color shadow=RGB(night ? 0x6e88af : 0xaea4a7);
+        for(int layer=0;layer<3;layer++)
+        {
+            float side=layer==1 ? 1 : -1;
+            float z0=(night ? 114f : 145f)+layer*5.5f;
+            float width=(layer==2 ? 11 : 16)*(night ? .79f : 1);
+            float x0=disc.x*z0/disc.z+side*width*(layer==1 ? .84f : 1.09f);
+            float y0=disc.y*z0/disc.z+(layer==2 ? 4.1f : layer==0 ? -3.8f : -2.95f);
+            int count=night ? 2800 : 3650;
+            float phase=layer*2.4f;
+            for(int i=0;i<count;i++)
+            {
+                float u=Signed(), fold=Bell(), taper=1-u*u;
+                float billow=.55f+.34f*C(5*u+phase)+.17f*S(13*u-phase);
+                float x=x0+u*width;
+                float z=z0+1.12f*S(4*u+phase)+.57f*fold;
+                float curl=1.05f*S(2.9f*u+phase)+.37f*S(8*u+phase);
+                float y=y0+curl+fold*(.26f+1.4f*billow)+side*.85f*u;
+                float rim=.19f+.81f*Mathf.Pow(.5f+.5f*C(8*fold+u*4+S(7*u)),2);
+                float sigma=Range(.038f,.073f);
+                float energy=(.064f+.089f*billow)*taper*rim*(night ? .69f : 1);
+                float flex=night ? -2 : -1;
+                SkyMote(new Vector3(x,y,z),Color.Lerp(shadow,silver,rim),energy,
+                    1.74f*sigma,.69f*sigma,.21f*C(3*u+phase),Motion.Cloud,phase+.23f*u,
+                    rim>.54f ? flex-2 : flex);
+            }
+        }
+    }
+
     void SunThroughClouds(float spread)
     {
         // All shafts subtend one sun. A wide, staggered spread of endpoints makes
         // them fan out in perspective throughout the forward passage.
         var sun=SurveySun;
         const float radius=3.70f;
-        var ivory=RGB(0xffe9c5); var honey=RGB(0xf4ba79); var amber=RGB(0xdc9c5e);
+        var ivory=RGB(0xffeed4); var honey=RGB(0xf8ce92);
         for(int i=0;i<14400;i++)
         {
             bool corona=i>=10000;
@@ -206,23 +261,7 @@ internal sealed partial class SurveyPointField
             SkyMote(shell,Color.Lerp(honey,ivory,limb),light,sigma,sigma,0,Motion.Ground,sun.y,-1);
         }
 
-        // Thin cirrus immediately in front of the low sun, with silver-gold
-        // illuminated upper hems; tapered ends avoid a straight horizon stripe.
-        for(int layer=0;layer<2;layer++)
-        {
-            for(int i=0;i<6200;i++)
-            {
-                float u=Signed(),fold=Bell();
-                float x=20.8f+u*24+7*layer;
-                float z=151+6*layer+S(4*u)+.7f*fold;
-                float y=sun.y*z/sun.z-2.4f+1.9f*layer+.55f*S(7*u+layer)+.64f*S(3*u-.5f*layer)
-                         +fold*(.5f+.3f*C(6*u));
-                float rim=.19f+.81f*Mathf.Pow(.5f+.5f*C(9*fold+u*4+S(7*u)),2);
-                float sigma=Range(.039f,.078f);
-                SkyMote(new Vector3(x,y,z),Color.Lerp(amber,ivory,rim),.18f*(1-u*u)*rim,
-                    2.1f*sigma,.53f*sigma,.035f*C(3*u),Motion.Cloud,.7f+layer+.23f*u,rim>.45f ? -3 : -1);
-            }
-        }
+        CirrusAroundDisc(sun,false);
 
         for(int ray=0;ray<8;ray++)
         {
@@ -231,7 +270,7 @@ internal sealed partial class SurveyPointField
             float phase=.39f+across*5.1f;
             var foot=SunbeamFoot(ray,spread);
             var axis=foot-sun;
-            float strength=ray==3 ? 1.42f : .66f+.34f*C(2.3f*ray-.5f);
+            float strength=ray==3 ? 1.08f : .54f+.30f*C(2.3f*ray-.5f);
             for(int i=0;i<5400;i++)
             {
                 float along=R(),width=.27f+2.1f*along;
@@ -270,18 +309,7 @@ internal sealed partial class SurveyPointField
             float size=Range(.030f,.068f);
             SkyMote(centre+radius*n,Color.Lerp(slate,ivory,day*.86f),level,size,size,0,Motion.Ground,centre.y,-2);
         }
-        // Thin, advected filaments cross the moon's lower edge and extend into
-        // surrounding darkness, revealing the intervening cloud layer in parallax.
-        for(int i=0;i<8900;i++)
-        {
-            float u=Signed(),v=Bell();
-            float x=22+u*13, y=12.5f-.96f*u+.71f*S(4*u+.5f)+v*(.62f+.29f*C(3*u));
-            float z=101+1.65f*S(u*3.1f)+.49f*Bell();
-            float striation=.5f+.5f*C(13*v+u*4+.66f*S(9*u));
-            float sigma=Range(.030f,.068f);
-            SkyMote(new Vector3(x,y,z),slate,.19f*(1-u*u)*striation,
-                1.8f*sigma,.62f*sigma,-.06f,Motion.Cloud,.46f+.26f*u,striation>.57f ? -4 : -2);
-        }
+        CirrusAroundDisc(centre,true);
         var pearl=RGB(0xdce4ed); var dusk=RGB(0x929fb7);
         for(int beam=0;beam<MoonbeamEnds.Length;beam++)
         {

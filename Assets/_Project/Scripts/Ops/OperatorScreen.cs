@@ -339,9 +339,9 @@ namespace ADHD.Ops
             footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
         }
 
-        // 보정 화면: 대기(턱 받치기 동작 기다림) / 시선 맞추는 중
+        // 보정 화면: 대기(1번 키 또는 클릭) / 시선 맞추는 중
         MonoBehaviour calibration;
-        static FieldInfo passageField, gestureField, unavailableField;
+        static FieldInfo passageField;
         string CalibrationState()
         {
             try
@@ -355,14 +355,10 @@ namespace ADHD.Ops
                 if (!calibration) return "보정 화면";
                 var t = calibration.GetType();
                 const BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
-                passageField ??= t.GetField("passage", F); gestureField ??= t.GetField("gesture", F); unavailableField ??= t.GetField("gestureUnavailable", F);
+                passageField ??= t.GetField("passage", F);
                 string passage = passageField?.GetValue(calibration)?.ToString() ?? "";
                 if (passage != "Invitation") return passage == "Retry" ? "시선 맞추기 · 다시 하는 중" : "시선 맞추기 중 (빛 따라 보기)";
-                if (unavailableField != null && (bool)unavailableField.GetValue(calibration))
-                    return "대기 · 손동작 못 씀 → 미리보기에서 가운데 빛 누르기";
-                var g = gestureField?.GetValue(calibration) as global::HeadStart;
-                if (g == null || !g.Ready) return "대기 · 카메라 준비 중";
-                return g.FaceVisible(Time.realtimeSinceStartupAsDouble) ? "대기 · 얼굴 보임 — 주먹으로 턱을 받치면 시작" : "대기 · 얼굴 안 보임 — 관객이 카메라 앞에 앉으면";
+                return "대기 · 1번 키 또는 화면 클릭으로 시선 추적 시작";
             }
             catch { return "보정 화면 · 다음 관객 대기"; }
         }

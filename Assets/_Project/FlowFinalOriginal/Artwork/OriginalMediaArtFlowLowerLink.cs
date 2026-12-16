@@ -169,7 +169,6 @@ public sealed partial class OriginalMediaArtFlow
         if(gatherWordsAfterLandscape && Phase=="mart/result" && (cutId=="C0-1" || cutId=="C0-2"))
         {
             lower.ClearLand();
-            art.CampArrivalFilm?.EnterCamp();
         }
         art.CampArrivalFilm?.CampTrail.BreakFixation();
         campFilmWords?.CampTrail.BreakFixation();

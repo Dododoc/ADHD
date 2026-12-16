@@ -13,13 +13,11 @@ using Grain = FlowFinalOriginal.CampThoughtPuzzle.Grain;
 internal sealed class MarketWordGathering : IDisposable
 {
     // Keep input dwell and the lower film on real time. Only the upper
-    // flight, glyph opening and the gaps between keepsakes speed up.
+    // flight and glyph opening speed up.
     const float PassageSeconds = 5.6f / ThoughtTiming.CollectionRate;
-    const float GalleryStep = 1.95f / ThoughtTiming.CollectionRate;
     const float LiftSeconds = 1.38f / ThoughtTiming.CollectionRate;
     Material riseInk;
     readonly Dictionary<(MarketMemoryKind,string),Vector2> launches = new();
-    float lastReplay = float.NegativeInfinity;
     readonly Camera camera;
     readonly MarketLettering lettering;
     readonly CommandBuffer draw;
@@ -36,15 +34,8 @@ internal sealed class MarketWordGathering : IDisposable
     readonly List<Caption> captions = new();
     RenderTexture depthPlate;
     float previousAge = -1f;
-    int observed;
     internal readonly MarketMemoryTrail CampTrail = new();
     MarketWordGathering arrival;
-    float arrivalAt=float.PositiveInfinity;
-    internal void EnterCamp()
-    {
-        if(float.IsPositiveInfinity(arrivalAt))arrivalAt=Mathf.Max(0,previousAge);
-    }
-
     sealed class Batch : IDisposable
     {
         internal readonly ComputeBuffer particles;
@@ -67,7 +58,6 @@ internal sealed class MarketWordGathering : IDisposable
         internal float born;
         internal Vector2 origin, destination;
         internal Vector4 glyphAxes;
-        internal bool live;
         internal float age, strength;
         internal int paintedFrame = -1;
         internal int reading;
@@ -150,7 +140,7 @@ internal sealed class MarketWordGathering : IDisposable
         arrival?.DrawRises();
         foreach(var c in captions)
         {
-            if(c.paintedFrame!=Time.frameCount || !c.live || c.age<0 || c.age>=LiftSeconds || c.strength<=0) continue;
+            if(c.paintedFrame!=Time.frameCount || c.age<0 || c.age>=LiftSeconds || c.strength<=0) continue;
             if(!riseInk)
             {
                 var shader=Resources.Load<Shader>("FlowFinalWordRise");
@@ -167,7 +157,7 @@ internal sealed class MarketWordGathering : IDisposable
         }
     }
 
-    void Collect(MarketMemory memory, int index, float age)
+    void Collect(MarketMemory memory, int index, float age, Vector2 from)
     {
         if (string.IsNullOrWhiteSpace(memory.Text)) return;
         string text = memory.Text;
@@ -193,21 +183,12 @@ internal sealed class MarketWordGathering : IDisposable
             g.destination = new Vector3(radius * Mathf.Cos(angle), radius * .65f * Mathf.Sin(angle), 2f * U());
             grains.Add(g);
         }
-        // Historical keepsakes pass on staggered lanes. A live fixation
-        // bypasses that queue so the object and the response stay connected.
-        bool live=launches.TryGetValue((memory.Kind,memory.Text),out Vector2 from);
-        float born=age;
-        if(!live && draw!=null)
-        {
-            born=Mathf.Max(age,lastReplay+GalleryStep);
-            lastReplay=born;
-        }
-        lastRise=Mathf.Max(lastRise,born);
+        lastRise=Mathf.Max(lastRise,age);
         var kind=MemoryKeepsakes.FormKind(memory);
         List<Grain> sculpture = null;
         bool sourceRelief = withObjects && GalleryReliefs.TryGet(kind, out sculpture);
         if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(kind);
-        captions.Add(new Caption { glyph = new Batch(grains), born = born, reading = index, live=live, origin=from,
+        captions.Add(new Caption { glyph = new Batch(grains), born = age, reading = index, origin=from,
             sourceRelief = sourceRelief, form = withObjects ? new Batch(sculpture) : null,
             anchor = Pocket(captions.Count), width=width });
     }
@@ -244,39 +225,22 @@ internal sealed class MarketWordGathering : IDisposable
 
     void Gather(float elapsed, IReadOnlyList<MarketMemory> readings)
     {
-        if (previousAge > elapsed || observed > readings.Count)
+        if (previousAge > elapsed)
         {
             ClearCaptions();
-            lastRise = lastReplay = float.NegativeInfinity;
-            observed = 0;
-            previousAge = -1f;
-        }
-        while (observed < readings.Count)
-        {
-            Collect(readings[observed], observed, elapsed);
-            observed++;
-        }
-        if (launches.Count!=0)
-        {
-            // Returning to an earlier object animates the same entry without
-            // duplicating it in the visitor's final collection.
-            foreach(var c in captions)
-            {
-                var memory=readings[c.reading];
-                if(!launches.TryGetValue((memory.Kind,memory.Text),out var from)) continue;
-                if(!c.live || elapsed-c.born>=PassageSeconds)
-                {
-                    c.live=true;
-                    c.seat=-1;
-                    c.origin=from;
-                    c.born=elapsed;
-                }
-            }
-            launches.Clear();
-            lastRise=float.NegativeInfinity;
-            foreach(var c in captions)lastRise=Mathf.Max(lastRise,c.born);
+            lastRise = float.NegativeInfinity;
         }
         previousAge = elapsed;
+        // A reading is long-lived attention data, not a drawing request.
+        // Consume only the matching origin queued by this film's fixation.
+        if (launches.Count == 0) return;
+        for (int i = 0; i < readings.Count; i++)
+        {
+            var memory = readings[i];
+            if (memory.Word < 0 && launches.TryGetValue((memory.Kind,memory.Text),out var from))
+                Collect(memory,i,elapsed,from);
+        }
+        launches.Clear();
     }
 
     internal void AppendCampWords(CommandBuffer buffer, RenderTexture target, float elapsed, float alpha = 1f,
@@ -382,7 +346,7 @@ internal sealed class MarketWordGathering : IDisposable
             float progress = seconds / PassageSeconds;
             float age = seconds * ThoughtTiming.CollectionRate;
             float rise = Ease(age / 1.95f);
-            float open = word.live ? Ease((age-.58f)/1.12f) : Ease(age / 1.65f);
+            float open = Ease((age-.58f)/1.12f);
             float bloom = .30f * Ease((progress-.82f)/.18f);
             float phase = i * 2.13f;
             // Every reading crosses the same depth landmarks exactly once, in reading order.
@@ -404,8 +368,7 @@ internal sealed class MarketWordGathering : IDisposable
             {
                 // Keep the perspective of the glyphs, not the old vanishing
                 // point inside the movie. Anchor each lane at its own depth.
-                Vector2 from=word.live ? word.origin : word.anchor;
-                Vector2 at=surround.Reserve(ref word.seat,from,word.width<=6f);
+                Vector2 at=surround.Reserve(ref word.seat,word.origin,word.width<=6f);
                 if(word.seat<0) continue;
                 if(!bound) {surround.BeginCollection(buffer); bound=true;}
                 bool side=word.seat>=8;
@@ -423,9 +386,9 @@ internal sealed class MarketWordGathering : IDisposable
                 10f*Mathf.Sin(.12f*run+phase), .18f*bend);
             var frame = Place(local,tilt,scale);
             float attention = Mathf.Clamp01(readings[word.reading].Attention / 2f);
-            float visibility = (word.live ? Ease((age-.65f)/.74f) : Ease(age/(withObjects ? 1.40f : .75f)))
+            float visibility = Ease((age-.65f)/.74f)
                 *(1f-Ease((progress-.84f)/.16f));
-            if(word.live && seconds<LiftSeconds && word.glyph.particles!=null)
+            if(seconds<LiftSeconds && word.glyph.particles!=null)
             {
                 // Use the same moving projection as the point lettering. The
                 // last few grains land on their own letter even at the sides.
@@ -447,10 +410,6 @@ internal sealed class MarketWordGathering : IDisposable
                 word.age=seconds;
                 word.strength=opacity;
             }
-            // A landing sentence may have been queued before the drive. Only
-            // landmark readings (Word == -1) can travel on into the campsite.
-            if(withObjects && readings[word.reading].Word>=0 && elapsed>=arrivalAt)
-                visibility*=1f-Ease((elapsed-arrivalAt)/.6f);
             visibility *= Mathf.Lerp(.63f,1f,Ease(progress/.45f));
             // The launch and the last radial bloom each stay in this word's own pocket.
             word.glyph.properties.SetVector("_PocketBloom",new Vector4(open, bloom, phase, 1));

@@ -21,11 +21,38 @@ internal sealed partial class SurveyPointField
         {
             AmethystRibs(end,spread);
             SeleniteFans(end);
+            CrystalBanks(end);
         }
         else
         {
             CalciteCurtains(end,spread);
             TravertineSteps(end,spread);
+        }
+    }
+
+    // The points of each prism used to stop in empty space. Grow a low,
+    // faceted bank through their bases, with pale seams at the waterline.
+    void CrystalBanks(float end)
+    {
+        for(int j=0;j<13;j++)
+        {
+            float z0=6f+7.03f*j;
+            if(z0>end) break;
+            int side=j%2==0?1:-1;
+            Color stone=Color.Lerp(Ice,Lilac,.5f+.44f*S(.74f*j));
+            for(int i=0;i<1730;i++)
+            {
+                float u=Signed(), z=z0+2.62f*u;
+                float bank=1.88f+.17f*C(4.1f*z)+.39f*u*u;
+                float t=i%4==0?.034f*Bell():R();
+                float x=SurveyFlightPath.At(Place.Grotto,z).x+side*(bank+3.07f*t);
+                float fold=1-Mathf.Abs(2*Mathf.Repeat(4*t+.18f*S(2.6f*z)+.2f*u,1)-1);
+                float cap=.39f*(1-u*u)*S(Mathf.PI*t)*(.63f+.47f*fold);
+                float y=Floor(x,z)+cap+.016f*Bell();
+                float rim=i%4==0?.58f:.15f+.45f*fold*fold;
+                VistaDot(new Vector3(x,y,z),Color.Lerp(stone,Pearl,fold*.46f),
+                    rim*(1-u*u),1.16f,31,40,j,new Vector2(t,u));
+            }
         }
     }
 
@@ -36,18 +63,19 @@ internal sealed partial class SurveyPointField
         Color tourmaline=RGB(0x6ef5dc), opal=RGB(0xf996c2), blue=RGB(0x7984ef);
         for(int i=0;i<11;i++)
         {
-            float z=4.6f+(end-7)*i/10f+.64f*Signed(), side=i%2==0?-1:1;
+            float z=5.85f+(end-7)*i/10f+.44f*Signed(), side=i%2==0?-1:1;
             float x=SurveyFlightPath.At(Place.Grotto,z).x+side*Range(2.32f,3.16f);
-            Vector3 root=new Vector3(x,Floor(x,z)+.06f,z);
-            float phase=R()*Tau, span=Range(.74f,1.13f);
+            Vector3 root=new Vector3(x,Floor(x,z)-.034f,z);
+            float phase=R()*Tau, span=Range(.84f,1.28f);
             Color tint=i%3==0 ? opal : tourmaline;
-            for(int j=0;j<14;j++)
+            for(int j=0;j<10;j++)
             {
-                float u=(j%7-3)/3f, a=u*1.09f+.12f*Signed()-.14f*side;
-                Vector3 axis=new Vector3(S(a),C(a),j<7?.38f:-.52f).normalized;
+                float u=(j%5-2)/2f, a=u*.96f+.07f*Signed()-.08f*side;
+                Vector3 axis=new Vector3(S(a),C(a),j<5?.35f:-.62f).normalized;
                 Vector3 cross=new Vector3(C(a),-S(a),0), normal=Vector3.Cross(axis,cross);
-                float h=span*Range(1.02f,1.84f)*(1-.24f*u*u)*(j<7?1:.68f);
+                float h=span*Range(1.02f,1.84f)*(1-.24f*u*u)*(j<5?1:.53f);
                 Vector3 foot=root+cross*(.19f*u)+new Vector3(.03f*Bell(),0,.05f*Bell());
+                foot.y=Floor(foot.x,foot.z)-.043f;
                 float shift=Range(-.6f,.4f);
                 for(int k=0;k<272;k++)
                 {
@@ -56,10 +84,10 @@ internal sealed partial class SurveyPointField
                     float v=rim ? (k+R())/124 :
                         k<187 ? .39f+.14f*((k-124)%4)+.048f*s : R();
                     float cap=Mathf.Clamp01((v-.68f)/.32f);
-                    float width=.152f*(.58f+.42f*v)*(1-cap);
+                    float width=.133f*(.78f+.22f*v)*(1-cap);
                     Vector3 p=foot+h*(axis*v+cross*(width*s+.087f*shift*cap)
                                +normal*(width*.44f*(1-Mathf.Abs(s))));
-                    float strength=(rim?.72f:k<187?.42f:.23f)*(.34f+.66f*v);
+                    float strength=(rim?.84f:k<187?.43f:.32f)*(.47f+.51f*v)*(.83f+.24f*s);
                     Color pigment=Color.Lerp(blue,tint,.48f*v+.34f+.14f*s);
                     VistaDot(p,Color.Lerp(pigment,Pearl,cap*cap*.70f),strength,
                         rim?1.18f:.99f,31,40,phase+u,new Vector2(v,s));
@@ -91,19 +119,30 @@ internal sealed partial class SurveyPointField
             {
                 float offset=bank-.90f*step, level=-1.40f-.304f*step;
                 float length=span*(1+.12f*step);
-                for(int k=0;k<1360;k++)
+                for(int k=0;k<1600;k++)
                 {
                     float u=Signed(), t=R(), a=phase+2.61f*u+.34f*step;
                     float arc=Mathf.Sqrt(1-u*u);
                     float edge=arc*(1.04f+.14f*S(3*a)+.086f*S(9*a)+.028f*C(24*a));
-                    bool lip=k<490, spill=k>=490 && k<758;
+                    // Pack a porous stone skirt beneath the lip, down to the same
+                    // floor as the drips. Leave clear gaps for the spillways.
+                    if(k>=1230)
+                    {
+                        float dx=side*(offset-edge+.16f*t+.024f*Bell());
+                        float floor=-2.20f+.14f*S(.74f*dx+.22f*(z+u*length));
+                        var rock=station+new Vector3(dx,Mathf.Lerp(level,floor,t),u*length);
+                        VistaDot(rock,Color.Lerp(CreamCalcite,Ice,t),(.18f+.26f*arc)*(1-.57f*t),
+                            1.11f,31,40,phase,new Vector2(u,t));
+                        continue;
+                    }
+                    bool lip=k<391, spill=k>=391 && k<693;
                     float width=lip ? edge+.019f*Bell() : spill ? edge+.067f*t : t*edge;
                     float y=level+(lip?.026f*Bell():spill?-.338f*t:0);
                     var p=station+new Vector3(side*(offset-width),y,u*length);
                     float bright=.5f+.5f*S(2*a+.5f*S(3.7f*a));
                     Color tint=lip ? Color.Lerp(straw,Pearl,.28f+.48f*bright) :
                         Color.Lerp(water,Ice,spill?.38f:.13f);
-                    float value=lip?.51f+.36f*bright:spill?.16f+.59f*bright*bright:.36f+.19f*bright;
+                    float value=lip?.49f+.32f*bright:spill?.21f+.59f*bright*bright:.31f+.16f*bright;
                     VistaDot(p,tint,value,lip?1.26f:1.15f,31,lip?40:spill?42:41,
                         phase,new Vector2(u,t));
                 }
@@ -142,11 +181,16 @@ internal sealed partial class SurveyPointField
                 }
                 for(int k=0;k<21;k++)
                 {
-                    float v=R(), pz=z-v*6.4f;
-                    float dx=.21f*Bell()+.26f*S(pz*4.3f+angle);
-                    var p=new Vector3(x*(1-.52f*v)+dx,LakeLevel+.028f,pz);
-                    VistaDot(p,hue,(.58f-.39f*v)*(amber?1.4f:1),1.24f,
-                        31,41,angle,new Vector2(u,v));
+                    // Broken reflections track the same pulse as each hanging
+                    // strand. Reflect along the channel, not towards world X=0.
+                    float v=(k+R())/21, pz=z-v*7.3f;
+                    float dx=(.073f+.19f*v)*Bell()+.14f*S(pz*4.3f+angle);
+                    float axis=SurveyFlightPath.At(Place.Grotto,pz).x;
+                    float rx=Mathf.Lerp(x,axis,.67f*v)+dx;
+                    if(rx<LakeShore(pz,-1,spread) || rx>LakeShore(pz,1,spread))continue;
+                    var p=new Vector3(rx,LakeLevel+.014f,pz);
+                    VistaDot(p,hue,(.66f-.44f*v)*(amber?1.24f:1),1.32f,
+                        31,44,angle,new Vector2(v,length));
                 }
             }
         }
@@ -158,7 +202,7 @@ internal sealed partial class SurveyPointField
     {
         Color deep=quartz ? RGB(0x8e82c6) : RGB(0xb2855d);
         Color rim=quartz ? RGB(0x9bdfef) : CreamCalcite;
-        int count=quartz ? 31900 : 21300;
+        int count=quartz ? 36400 : 23400;
         for(int i=0;i<count;i++)
         {
             // Extra samples near the entrance maintain a floor below the
@@ -182,7 +226,7 @@ internal sealed partial class SurveyPointField
             Color pigment=Color.Lerp(deep,rim,.18f+.62f*wet);
             float intensity=seam ? (.38f+.63f*wet)*(1-.085f*band) : Range(.15f,.41f);
             VistaDot(new Vector3(x,y,z),pigment,intensity,Range(.92f,1.67f),
-                seam ? 28 : 25,seam ? .24f*band : 0,.57f*z+.47f*band+side);
+                31,40,.57f*z+.47f*band+side,new Vector2(.13f*band,dx));
         }
     }
 
@@ -240,7 +284,7 @@ internal sealed partial class SurveyPointField
                 float x=side*(width*(.57f+.09f*C(4.6f*u+phase))+.23f*C(fold));
                 float roof=VaultCeiling(x,z,width);
                 float floor=-2.20f+.14f*S(.74f*x+.22f*z);
-                float h=(roof-floor)*(.28f+.46f*S(Mathf.PI*u)+.12f*S(fold));
+                float h=(roof-floor)*(.22f+.41f*S(Mathf.PI*u)+.095f*S(fold));
                 Vector3 path=SurveyFlightPath.At(Place.Grotto,z);
                 float sheen=.5f+.5f*C(fold-.85f);
                 float lean=side*(.58f*S(3.3f*u+phase)-.19f);
@@ -250,7 +294,7 @@ internal sealed partial class SurveyPointField
                     float v=edge ? 1f-.022f*R() : R();
                     Vector3 p=path+new Vector3(x+lean*v*v,roof-v*h,.076f*S(fold)+.025f*Bell());
                     float light=(edge?.82f:.34f)*(.48f+.64f*sheen);
-                    VistaDot(p,Color.Lerp(amber,Pearl,sheen),light,.98f,28,v,phase+1.6f*u);
+                    VistaDot(p,Color.Lerp(amber,Pearl,sheen),light,1.08f,31,40,phase+1.6f*u,new Vector2(.34f*v,u));
                 }
                 if(j%13!=0) continue;
                 Vector3 impact=path+new Vector3(x+lean,floor,.076f*S(fold));

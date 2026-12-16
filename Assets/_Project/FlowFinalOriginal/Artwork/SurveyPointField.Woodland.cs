@@ -173,6 +173,7 @@ internal sealed partial class SurveyPointField
             }
         }
         WoodlandLight(place,variant,spread,end);
+        PlantStudies(place,variant,spread,end);
     }
 
     // A breeze travelling along the route is visible three times: in the

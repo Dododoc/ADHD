@@ -39,17 +39,41 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     float travel=smoothstep(5,24,age);
     float b=sin(.66*t), c=cos(.54*t);
     // Fold each pair of wings about the thorax. Downstrokes propagate to the tips.
-    if(k==0 || k==10)
+    if(k==0)
     {
-        float side=k==0 ? .03 : 0;
-        float wing=q.x-side;
-        float beat=(k==0?5.7:7.5)*t-1.56*abs(wing);
-        float bend=(k==0?1.03:.81)*sin(beat);
-        q.x=side+wing*cos(bend);
+        // In the dorsal plate the thorax sits above centre. Bank about it,
+        // leaving the antennae on the head, with a delayed hindwing stroke.
+        float width=abs(q.x), side=sign(q.x);
+        float joint=.018+.022*smoothstep(.58,.78,uv.y);
+        float wing=smoothstep(joint,joint+.03,width)*(1-smoothstep(.849,.892,uv.y));
+        float tail=1-smoothstep(.09,.44,uv.y);
+        float aft=1-smoothstep(.53,.72,uv.y+.14*width);
+        float beat=6.35*t+.49*sin(1.61*t)-.52*aft-1.74*tail;
+        float span=max(0,width-joint);
+        float bend=(.28+.73*sin(beat-.87*span))*wing;
+        float2 arc=bank(float2(span,.083*span*sin(7*span)),bend);
+        q.x+=side*(arc.x-span)*wing;
+        q.z=q.z*.12+arc.y*wing-.031*(1-wing)*smoothstep(.50,.63,uv.y);
+        q.x+=side*.037*tail*sin(beat-.7);
+        q.y+=.078*span*wing*sin(beat+.61)-.205;
+        q.yz=bank(q.yz,.61+.14*sin(.86*t));
+        float path=.42*t+.29*sin(.61*t);
+        centre+=float2(.16*sin(path),.069*sin(path*1.72)+.010*cos(beat+.47*aft+1.74*tail));
+        roll=.36*cos(path)-.11;
+        size*=.95+.22*sin(.39*t+.53);
+        colour=lerp(float3(.44,.89,.74),_Hue.rgb,smoothstep(.31,.77,l));
+        power*=.76+.42*l;
+    }
+    else if(k==10)
+    {
+        float wing=q.x;
+        float beat=7.5*t-1.56*abs(wing);
+        float bend=.81*sin(beat);
+        q.x=wing*cos(bend);
         q.z+=abs(wing)*sin(bend);
-        q.y+=abs(wing)*sin(beat+.46)*(k==0?.21:.55);
-        roll=.35*c+(k==0?-.25:.14);
-        centre+=float2(.093*sin(.46*t),.052*b)+float2(k==10?.14:-.06,.065)*travel;
+        q.y+=abs(wing)*sin(beat+.46)*.55;
+        roll=.35*c+.14;
+        centre+=float2(.093*sin(.46*t),.052*b)+float2(.14,.065)*travel;
     }
     else if(k==1)
     {
@@ -172,13 +196,33 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         if(k==17) q.y+=.026*cos(7*uv.x+1.4*t);
         if(k==4)colour=lerp(colour,float3(.84,.56,1),uv.y);
     }
-    else if(k==5 || k==19)
+    else if(k==19)
+    {
+        // A curved rachis carries paired rows of barbs. Keep the individual
+        // filaments in register as the vane twists on its way down.
+        bool shaft=(i%7u)==0u;
+        float side=h<.5 ? -1 : 1;
+        float row=shaft ? r : .125+.867*(floor(66*r)+.11*frac(h*2))/66;
+        float along=shaft ? 0 : j;
+        float breadth=pow(saturate(sin(3.141593*(row-.12)/.88)),.73);
+        float reach=along*breadth*(.134+.026*side)*(1-.31*row);
+        float u=row+.91*reach;
+        float twist=.51*sin(.93*t+2.7*u)+.46*b;
+        float mid=.16*u*u-.057*u+.014*sin(4.3*u+1.2*t);
+        q=float3(mid+side*reach*cos(twist),u-.5,.034*sin(4*u)+side*reach*sin(twist));
+        if(shaft) q.x+=(h-.5)*(.015-.011*u);
+        l=shaft ? .94 : .39+.34*along+.18*frac(3.73*floor(66*r));
+        roll=-.51+.55*sin(.84*t)+.22*sin(1.37*t+.63);
+        centre+=float2(.094*b-.05*travel,.035*c-.29*travel);
+        size*=.94;
+        power=1.14;
+    }
+    else if(k==5)
     {
         roll=.75*sin(t*.83);
         q.x+=.046*sin(uv.y*5.3+2*t);
         q.z+=q.y*.23*c;
         centre+=float2(.13*b,.084*c-.075*travel);
-        if(k==19) { centre.y-=.29*travel; q.xz=bank(q.xz,.58*b); }
     }
     else if(k==6)
     {
@@ -311,10 +355,10 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     float wisp=loose*drift*drift;
     float3 air=float3(.68*sin(9*r+drift*3+t*.22),.31+.28*cos(h*12+drift*4),.8*cos(7*r));
     float above=grounded ? smoothstep(.10,.51,uv.y) : 1;
-    q+=wisp*air*(grounded ? .19*above : k==7 ? .075 : k==18 ? .093 : ocean ? .085 : clouds ? .36 : .73);
+    q+=wisp*air*(grounded ? .19*above : k==7 ? .075 : k==18 ? .093 : (k==0 || k==19) ? .067 : ocean ? .085 : clouds ? .36 : .73);
     float detached=smoothstep(.68,.70,rank);
     power*=1-detached*(1-smoothstep(0,.11,drift)*(1-smoothstep(.62,.985,drift)));
-    q+=d*(.29*(1-arrive)+1.47*leave+(ocean?.005:.012)*(1-l));
+    q+=d*(.29*(1-arrive)+1.47*leave+(ocean || k==0 || k==19?.005:.012)*(1-l));
     q.xy=bank(q.xy,roll);
     float3 pos=float3((centre-.5)*metric+size*q.xy,1+q.z*size);
     if(!ocean) pos.z-=travel*(k==16 ? .042 : .177);
@@ -371,7 +415,7 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     else if(k==0 || k==5 || k==10 || k==19)
     {
         float slope=.5+.5*sin(t*.71+uv.x*2.8-uv.y*4.2);
-        power*=.28+.26*slope;
+        power*=k==0 ? .55+.23*slope : .28+.26*slope;
         grainScale=.86;
     }
     else if(ocean)
@@ -397,7 +441,7 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     float2 delta=projected-aim;
     float response=exp(-90*dot(delta,delta))*_Look.z;
     projected+=delta*.083*response*above;
-    projected+=(grounded?.00048:ocean?.00019:.0014)*above*float2(sin(t*1.7+6.28*r),cos(t*1.47+6.28*h));
+    projected+=(grounded?.00048:ocean || k==0 || k==19?.00019:.0014)*above*float2(sin(t*1.7+6.28*r),cos(t*1.47+6.28*h));
     float radius=lerp(.74,1.63,h)*lerp(.87,1.27,l)*_Travel.y/1450;
     radius*=grainScale*(1+(grounded?.73:ocean?.56:clouds?.85:1.35)*loose*drift);
     float coverage=min(1,radius/1.48);

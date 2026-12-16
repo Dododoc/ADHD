@@ -110,9 +110,13 @@ internal sealed partial class SurveyPointField
                 Vector3 rvec=(RingEast*C(a)+RingAway*S(a))*radial*radius;
                 float main=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.04f,.24f,u));
                 float edge=Mathf.SmoothStep(0,1,Mathf.InverseLerp(1,.94f,u));
-                float division=1-.85f*Mathf.Exp(-Mathf.Pow((u-.678f)/.018f,2));
+                // The broad division, a thin outer gap and an icy rim stay
+                // concentric with the globe during the oblique approach.
+                float division=1-.97f*Mathf.Exp(-Mathf.Pow((u-.678f)/.029f,2));
+                division*=1-.83f*Mathf.Exp(-Mathf.Pow((u-.887f)/.011f,2));
+                float frost=Mathf.Exp(-Mathf.Pow((u-.921f)/.016f,2));
                 float grooves=.73f+.18f*C(96*u+.7f*S(23*u))+.085f*C(243*u);
-                float density=(.12f+.66f*main)*edge*division*grooves;
+                float density=(.10f+.64f*main+.41f*frost)*edge*division*grooves;
                 float thread=.5f+.5f*C(48*u+2*S(19*u));
                 Color pigment=Color.Lerp(copper,lit,.18f+.61f*thread);
                 // Shallow concentrations of fine ice follow a handful of neighbouring lanes.
@@ -123,7 +127,7 @@ internal sealed partial class SurveyPointField
                 float braid=Mathf.Exp(-Mathf.Pow((u-.40f-.045f*S(2*spiral))/.090f,2))
                           +.62f*Mathf.Exp(-Mathf.Pow((u-.80f-.018f*S(3*spiral))/.047f,2));
                 density*=.96f+.36f*patch*braid;
-                pigment=Color.Lerp(shade,pigment,.85f+.15f*patch);
+                pigment=Color.Lerp(Color.Lerp(shade,pigment,.85f+.15f*patch),Pearl,.74f*frost);
                 var p=center+rvec+RingPole*Range(-.021f,.021f);
                 SkyGrain(p,pigment,density*Range(.39f,.87f),
                     Range(.012f,.027f),Motion.OrbitGrain,a,true);

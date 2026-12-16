@@ -29,12 +29,12 @@ internal sealed partial class SurveyPointField
             float x0=Signed()*4.8f, width=Range(4.8f,13.5f), phase=Range(0,Tau);
             for(int j=0;j<286;j++)
             {
-                float u=Signed(),x=x0+u*width;
+                float u=2f*(j+R())/286f-1f,x=x0+u*width;
                 float z=z0+.44f*S(.64f*x+.51f*z0)+.30f*S(.33f*x-.22f*z0)
                     +.19f*u*C(phase)+Bell()*(j%4==0?.43f:.043f);
                 float crest=(1-u*u)*(.55f+.43f*C(1.14f*x+.22f*z0+phase));
                 VistaDot(new Vector3(x,3.91f+.018f*Bell(),z),Color.Lerp(aqua,silver,crest),
-                    (.16f+.66f*crest)*(reef?.76f:1),Range(.68f,1.08f),31,5,phase);
+                    (.18f+.77f*crest)*(reef?.84f:1),Range(.68f,1.08f),31,5,phase);
             }
         }
         // Broken ripples of sand continue under the camera for the whole dive.
@@ -45,13 +45,13 @@ internal sealed partial class SurveyPointField
             float phase=Range(0,Tau),width=Range(1.2f,5.9f);
             for(int j=0;j<92;j++)
             {
-                float u=Signed(), x=x0+width*u;
+                float u=2f*(j+R())/92f-1f, x=x0+width*u;
                 float z=z0+.31f*S(.74f*x+.38f*z0)+.64f*S(.27f*x-.18f*z0)
                       +.12f*S(x*1.5f+z0*.56f)+Bell()*(j%3==0?.11f:.023f);
                 float y=reef ? ReefDepth(x,z,opening) : SeaBed(x,z);
                 Vector3 p=SurveyFlightPath.At(Place.Sea,z)+new Vector3(x,y+.018f*Bell(),0);
                 float warmth=.5f+.5f*S(.81f*x+.32f*z);
-                float light=(.17f+.49f*(1-u*u))*(.69f+.3f*C(phase+5*u));
+                float light=(.16f+.41f*(1-u*u))*(.69f+.3f*C(phase+5*u));
                 VistaDot(p,Color.Lerp(aqua,silver,warmth),light,Range(.69f,1.12f),31,6,phase);
             }
         }
@@ -74,6 +74,16 @@ internal sealed partial class SurveyPointField
             float z=Range(-3,100),x=Signed()*6.3f;
             var p=SurveyFlightPath.At(Place.Sea,z)+new Vector3(x,Range(-2.4f,3.22f),0);
             VistaDot(p,i%9==0?Pearl:aqua,Range(.10f,.38f),Range(.61f,1.12f),31,7,Range(0,Tau));
+        }
+        // Populate the outer shelf last so botanical detail never reseeds the swimmers.
+        for(int i=0;i<14;i++)
+        {
+            int side=(i&1)==0 ? -1:1;
+            float z=6.5f+i*5.43f+Range(-.93f,.93f);
+            float x=side*Range(4.64f,5.76f)*Mathf.Lerp(.84f,1.12f,spread);
+            float bed=reef ? ReefDepth(x,z,opening) : SeaBed(x,z);
+            var root=SurveyFlightPath.At(Place.Sea,z)+new Vector3(x,bed,0);
+            RibbonKelp(root,side,Mathf.Min(1.36f-bed,Range(2.46f,4.06f)));
         }
     }
 }

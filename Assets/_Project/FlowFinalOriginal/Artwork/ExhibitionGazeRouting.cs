@@ -77,9 +77,16 @@ public sealed class FlowRehearsal
         internal readonly global::GazeChoiceSettings settings = new();
         readonly global::GazeChoice choice = new();
         internal int Locked => choice.Locked;
+#if UNITY_EDITOR
+        internal int SurveyHit {get;private set;}=-1;
+        internal bool SurveyOnRow {get;private set;}
+#endif
         // Covers a deliberate blink plus the first returning sample at ~10 Hz.
         // Missing people and off-screen gaze do not get this longer grace.
         internal const double BlinkSpan=.85;
+        // Tolerate a short interval only across an explicit blink. No gaze
+        // accrues during it and the normal .25s frame-age gate still applies.
+        internal const double BlinkLink=.36;
         internal bool PausedBlink => pausedBlink;
         internal int Option => Valid || pausedBlink ? choice.Option : -1;
         internal float Seconds => Valid || pausedBlink ? choice.Seconds : 0;
@@ -113,9 +120,10 @@ public sealed class FlowRehearsal
             Valid=available && !blink && age>=0 && age<=settings.maximumSampleAge && now>=t &&
                 now-t<=settings.maximumSampleAge && at.x>=0 && at.x<=1 && at.y>=0 && at.y<=1;
             // The old pointer may be painted during a blink, never counted as an observation.
-            bool pause = blink && !Valid && !gap && age>=0 && age<=settings.maximumSampleAge &&
+            bool linked = id==previousId+1 && t-At<=BlinkLink;
+            bool pause = blink && !Valid && linked && age>=0 && age<=settings.maximumSampleAge &&
                 now>=t && now-t<=settings.maximumSampleAge && t-lastGood<=BlinkSpan;
-            bool returning = pausedBlink && Valid && !gap && t-lastGood<=BlinkSpan;
+            bool returning = pausedBlink && Valid && linked && t-lastGood<=BlinkSpan;
             if (gap || !Valid || (pausedBlink && !returning)) window.Break();
             if(branch)
             {
@@ -147,7 +155,7 @@ public sealed class FlowRehearsal
             if(Valid) {lastGood=t;beforeBlink=Position;}
             else if(!pause) lastGood=double.NegativeInfinity;
             if (page==null || Locked>=0) return;
-            if (gap) choice.Step(default,default,seconds,false,false,now,settings);
+            if (gap && !pause && !returning) choice.Step(default,default,seconds,false,false,now,settings);
             var hit=default(global::GazeChoiceHit);
             if (Valid)
             {
@@ -155,6 +163,11 @@ public sealed class FlowRehearsal
                 for (int i=0;i<page.Options.Length;i++)
                     hit.Include(i,Position,page.EntryRegion(i,true,true),margin,choice.Option);
             }
+#if UNITY_EDITOR
+            SurveyHit=hit.Id;
+            var row=page.EntryRegion(0,true,true);
+            SurveyOnRow=Valid && Position.y>=row.yMin && Position.y<row.yMax;
+#endif
             // Survey release normally expires after .72 s of wall time. Keep only a
             // verified blink alive through the return sample's camera latency.
             float release=settings.releaseAfter;
@@ -384,7 +397,9 @@ public sealed class FlowRehearsal
     struct InputSummary
     {
         public int upper,lower,visitor,blink,invalid,stale,motion,away,wait,blocked;
-        public int mainHits,tailHits;
+        public int mainHits,tailHits,oneEye,bothEyes;
+        public int surveyIn,surveyOffRow,surveyBetween,surveyGaps,surveyPicks;
+        public float surveyMax;
         public bool mainDone,tailDone;
         public float mainHold,tailHold;
         public double started, lastInput;
@@ -399,22 +414,41 @@ public sealed class FlowRehearsal
         stats=default;
     }
     string FormattableStringInvariant(InputSummary s,string tag) => System.FormattableString.Invariant(
-        $"[FlowInput] {phase} {tag} dt={s.lastInput-s.started:F2} upper={s.upper} lower={s.lower} missing={s.visitor} eyesClosed={s.blink} invalid={s.invalid} stale={s.stale} moving={s.motion} away={s.away} waiting={s.wait} blocked={s.blocked} mainHits={s.mainHits} mainMax={s.mainHold:F2} mainCommit={s.mainDone} tailHits={s.tailHits} tailMax={s.tailHold:F2} tailCommit={s.tailDone}");
+        $"[FlowInput] {phase} {tag} dt={s.lastInput-s.started:F2} upper={s.upper} lower={s.lower} missing={s.visitor} eyesClosed={s.blink} invalid={s.invalid} stale={s.stale} moving={s.motion} away={s.away} waiting={s.wait} blocked={s.blocked} mainHits={s.mainHits} mainMax={s.mainHold:F2} mainCommit={s.mainDone} tailHits={s.tailHits} tailMax={s.tailHold:F2} tailCommit={s.tailDone} oneEye={s.oneEye} bothEyes={s.bothEyes} surveyIn={s.surveyIn} surveyOffRow={s.surveyOffRow} surveyBetween={s.surveyBetween} surveyGaps={s.surveyGaps} surveyMax={s.surveyMax:F2} surveyPicks={s.surveyPicks}");
     void CountInput(global::UniGazeReply r, bool waiting)
     {
         if(!Exhibition) return;
         if(stats.started<=0) stats.started=Now;
         stats.lastInput=Now;
         if(waiting)stats.wait++;
-        if(!r.HasViewer)stats.visitor++;
-        else if(r.reason=="eyes-closed")stats.blink++;
+        if(r.ageAtRead<0 || r.ageAtRead>.25 || Now-r.sampleTime>.25)stats.stale++;
+        else if(!r.HasViewer)stats.visitor++;
+        else if(r.reason=="eyes-closed")
+        {
+            stats.blink++;
+            if(r.measuredEar!=null && r.measuredEar.Length>=2)
+            {
+                bool left=r.measuredEar[0]<.2f, right=r.measuredEar[1]<.2f;
+                if(left && right)stats.bothEyes++;
+                else if(left || right)stats.oneEye++;
+            }
+        }
         else if(!r.valid || !r.calibrated || !r.probeAvailable)stats.invalid++;
-        else if(r.ageAtRead<0 || r.ageAtRead>.25 || Now-r.sampleTime>.25)stats.stale++;
         else if(motion.Moving)stats.motion++;
         else if(screenReturn.Away)stats.away++;
         else if(waiting || !stream.Valid)stats.blocked++;
         else if(below)stats.lower++;
-        else stats.upper++;
+        else
+        {
+            stats.upper++;
+            if(page!=null)
+            {
+                if(stream.SurveyHit>=0) stats.surveyIn++;
+                else if(stream.SurveyOnRow) stats.surveyBetween++;
+                else stats.surveyOffRow++;
+                stats.surveyMax=Mathf.Max(stats.surveyMax,stream.Seconds);
+            }
+        }
         if(Now-stats.started>=10)ReportInput("interval");
     }
 #endif
@@ -661,8 +695,8 @@ public sealed class FlowRehearsal
             bool tracked=r.HasViewer && double.IsFinite(t) && r.ageAtRead>=0 && r.ageAtRead<=.25;
             bool closed=tracked && !moving && r.reason=="eyes-closed";
             bool fresh=visible && tracked && !closed && r.valid && r.calibrated && r.probeAvailable;
-            bool linked= t>lastBlink && t-lastBlink<=.25;
-            bool blink=!Away && !moving && (closed && (t-lastVisible<=.25 || linked) || fresh && linked);
+            bool linked= t>lastBlink && t-lastBlink<=Stream.BlinkLink;
+            bool blink=!Away && !moving && (closed && (t-lastVisible<=Stream.BlinkLink || linked) || fresh && linked);
             lastBlink=closed && blink ? t : double.NegativeInfinity;
             if(!Away && t-lastVisible>(blink ? Stream.BlinkSpan : .50)) {Away=true;count=0;}
             if(!fresh){count=0;return Away;}
@@ -911,7 +945,9 @@ public sealed class FlowRehearsal
         }
         bool hadCorrection=correction.Used>=0;
         float scale=wallPointer ? 1f : Screen.height/camera.pixelRect.height;
-        float offset=correction.Apply(ref uv,ref ok,isLower,scale,r,branch && follow);
+        // The single survey row can use the same independently verified
+        // lateral correction as the branches, without snapping to a word.
+        float offset=correction.Apply(ref uv,ref ok,isLower,scale,r,follow && (branch || page!=null));
         // A pose fit needs three fresh frames after interruption. Do not let the
         // uncorrected warm-up coordinates dominate the recovered screen position.
         if(branch && !hadCorrection && correction.Used>=0) stream.Recenter();
@@ -919,6 +955,10 @@ public sealed class FlowRehearsal
         sampleId=r.id;
         multiple=r.measuredFaces>1 && !r.HasViewer;
         bool blink=r.reason=="eyes-closed" && r.HasViewer && !motion.Moving;
+#if UNITY_EDITOR
+        if(Exhibition && page!=null && double.IsFinite(stream.At) && r.sampleTime-stream.At>stream.settings.maximumGap)
+            stats.surveyGaps++;
+#endif
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
         if(!Exhibition && (page!=null || phase=="camp/choose" || phase=="mart/choose"))
             Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} carry={correction.Carried} moving={motion.Moving} pos={stream.Position.x:F4},{stream.Position.y:F4} dx={correction.AppliedX:F6} away={screenReturn.Away}"));
@@ -1094,6 +1134,9 @@ public sealed class FlowRehearsal
         if (stream.Locked<0) {option=stream.Option;held=stream.Seconds;return false;}
         option=stream.Locked;
         held=seconds;
+#if UNITY_EDITOR
+        if(Exhibition)stats.surveyPicks++;
+#endif
         Note($"ANSWER {option} {question.Options[option]}");
         ResetRead();
         return true;

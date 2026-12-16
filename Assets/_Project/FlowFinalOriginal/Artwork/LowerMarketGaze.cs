@@ -1,12 +1,17 @@
 // FlowFinal – 2abedf91. Kept separate from the eye-tracking experiments.
 namespace FlowFinalOriginal
 {
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public sealed partial class OriginalMediaArtFlow
 {
+    // Keep the presentation history across cuts and renderer changes.
+    // C0 belongs to camp even though it is played by the market result.
+    readonly HashSet<string> shownMarketWords = new();
+    readonly HashSet<string> shownCampWords = new();
     MarketMemory liveMarketCaption;
     bool lowerTracker;
     Vector2 lowerPoint;
@@ -42,7 +47,11 @@ public sealed partial class OriginalMediaArtFlow
     // the lower canvas. Convert its actual displayed frame, not the source UV.
     void Lift(MarketWordGathering film, MarketMemory item, Vector2 viewport, bool arrival)
     {
-        if(film==null || !lower.LandTarget) return;
+        if(film==null || !lower.LandTarget || item.Word>=0 || string.IsNullOrWhiteSpace(item.Text)) return;
+        // Reviewed and fallback bounds can identify the same label with
+        // different kinds. Keep recording attention, but lift it just once.
+        var shown = arrival || film==campFilmWords ? shownCampWords : shownMarketWords;
+        if(!shown.Add(item.Text)) return;
         var frame=(RectTransform)lower.LandTarget.parent;
         var canvas=frame.GetComponentInParent<Canvas>().rootCanvas;
         var camera=canvas.renderMode==RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
@@ -54,11 +63,9 @@ public sealed partial class OriginalMediaArtFlow
     void LateUpdate()
     {
         if (CalibrationPaused || !art || !lower) return;
-        // During formation the held movie remains behind the lower mask.
-        // Switch its real UI frame before the next cue becomes visible.
-        bool inFilm=art.OpeningFilm!=null || art.CampArrivalFilm!=null || art.PendingTailWord>=0 ||
-            art.WallPage || currentAge>0 || Phase is "opening" or "mart/gathered" or "mart/result" or "camp/result" or "ending" or "diary";
-        lower.CentreMovie(inFilm && wall && art.VisitorLandscape?.Aperture.Available==true);
+        // The film belongs to the selected landscape for the whole visit.
+        // A held frame outlives individual cuts, choice pages and flight clocks.
+        lower.CentreMovie(wall && art.VisitorLandscape?.Aperture.Available==true);
         if(lower.Centred && !art.WallOpening && !art.WallPage && art.isActiveAndEnabled)
             art.VisitorLandscape.Aperture.AdjustOpacity();
         // Diary drives the lower player directly, outside the cut coroutine.
@@ -110,6 +117,11 @@ public sealed partial class OriginalMediaArtFlow
         }
         var caption = afterChoice ? liveMarketCaption : default;
         bool onCaption = lower.IsOverMemoryCaption(viewport, caption.Text);
+        if (onCaption && gatherWordsAfterLandscape)
+        {
+            art.ObserveLower(default,afterChoice);
+            return;
+        }
         var hit = onCaption ? caption : LandmarkAt(videoUv);
         if (!onCaption && gatherWordsAfterLandscape && lower.IsVideo)
             hit=ReviewedObject(videoUv,hit,out viewport);

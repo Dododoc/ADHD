@@ -89,7 +89,7 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         p=topsides(u,v);
         p.y+=.002*(c-.5);
         colour=lerp(blue,honey,smoothstep(.12,.90,v));
-        energy=edge<0 ? .08+.17*c : .39+.31*b;
+        energy=edge<0 ? .09+.16*c : .31+.28*b;
         if(i>=1088u && i<1344u)
         {
             // The visible slice of the far rail, swept up at the bow.
@@ -107,8 +107,12 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
             float v=i<2304u?1:b;
             p=float3(lerp(-.253,.193,u),.067+.066*h*v,-.071+.011*v);
             float window=smoothstep(.12,.19,frac(u*5))*smoothstep(.08,.16,1-frac(u*5));
-            energy=i<2304u?.39:.44*(1-window*step(.27,v)*step(v,.79));
             colour=lerp(blue,pearl,v);
+            energy=i<2304u?.39:.44*(1-window*step(.27,v)*step(v,.79));
+            // A narrow amber glint runs along the lower lip of each port.
+            float port=window*(1-smoothstep(.01,.13,abs(v-.30)));
+            colour=lerp(colour,honey,port);
+            energy+=.68*port;
         }
         else
         {
@@ -142,9 +146,10 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         float sheen=.5+.5*sin(3.46*u+.46*v+.24*sin(.8*t));
         colour=jib ? lerp(float3(.67,.69,.82),pearl,sheen) :
                      lerp(honey,pearl,.21+.79*sheen);
-        energy=edge ? .42+.32*c : (.20+.50*sheen*sheen)*(.32+.76*c)*(1-.80*v*v);
+        float weave=.5+.5*cos(13*u+.52*sin(8*v+.55*t));
+        energy=edge ? .30+.25*c : (.16+.44*sheen*sheen)*(.32+.76*c)*(1-.80*v*v)*(.68+.48*weave);
         if(!edge && c<.11) energy=.38;
-        scale=edge?.93:1.03;
+        scale=edge?.87:.97;
     }
     else if(i<11264u)
     {
@@ -156,7 +161,7 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         else if(i<11190u) p=lerp(float3(.031,.223,0),float3(-.437,.21,-.066),a);
         else p=top+float3(-.117*a,-.043*(1-a)*b+.008*sin(4*t-6*a),.016*b);
         colour=i>=11190u?honey:pearl;
-        energy=(i>=10496u && i<11008u) ? .35 : .77;
+        energy=(i>=10496u && i<11008u) ? .27 : .61;
         scale=.76;
     }
     else
@@ -170,13 +175,6 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         p.y=.016*c*c*(1-run);
         colour=lerp(blue,pearl,c);
         energy=(.15+.64*c*c)*(1-smoothstep(.12,1,run))*smoothstep(0,.079,run);
-        if(i>=12752u)
-        {
-            p.x=.45-.90*a+.086*sin(24*b+.48*t);
-            p.z=-.116-1.46*b*b;
-            colour=lerp(honey,pearl,c);
-            energy=.32*(1-b)*(.56+.41*cos(38*b-1.37*t));
-        }
     }
     if(!foam)
     {
@@ -186,9 +184,27 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     p.xz=sailTurn(p.xz,heading);
     p*=8.9;
     p.xz+=root;
-    p.y+=foam?sailWater(p.xz,t):heave;
     float2 head=2*(_Look.xy-.5);
-    float3 rel=p-float3(.43*sin(eyeZ*.21)+.48*head.x,1.54+_ShoreLift+.25*head.y,eyeZ);
+    float3 eye=float3(.43*sin(eyeZ*.21)+.48*head.x,1.54+_ShoreLift+.25*head.y,eyeZ);
+    if(i>=12416u)
+    {
+        // Reflect the mast and the narrowing canvas towards the observer
+        // on short discontinuous wavelets. A fixed world-space strip
+        // would slip sideways when the camera advances along the shore.
+        float row=floor((i-12416u)/28.);
+        float lane=(row+.38*sin(2.2*row-.73*t)+.14*b+.48)/32.;
+        float gleam=.5+.5*cos(1.96*row+.91*t+.41*sin(3*lane));
+        float sail=(a-.5)*(7.86-5.6*lane);
+        if(i%4u==0) sail=.38*(a-.5);
+        float shimmer=.31*sin(19*lane-.94*t)+.12*sin(11*lane+1.31*t);
+        float2 origin=root+float2(sail+shimmer,.18*sail-1.05);
+        p.xz=lerp(origin,eye.xz,.66*lane);
+        colour=lerp(honey,pearl,.28+.63*gleam);
+        scale=.89+.47*gleam;
+        energy=(.12+.55*gleam*gleam)*(.38+.62*c)*(1-smoothstep(.27,1,lane));
+    }
+    p.y=foam ? sailWater(p.xz,t)+(i>=12416u?.008:p.y) : p.y+heave;
+    float3 rel=p-eye;
     rel.xz=sailTurn(rel.xz,.049*head.x);
     rel.zy=sailTurn(rel.zy,.139626+.070*_ShoreLift-.034*head.y);
     float2 screen=rel.xy*(.62/.534)/(rel.z*float2(_Plate.x,1));

@@ -29,12 +29,14 @@ internal sealed partial class SurveyPointField
             if(bank==0) z+=side>0?1.17f:0;
             else z+=(flower?1.5f:-.4f)+Range(-1.07f,1.07f);
             float lane=bank==0?3.04f:Range(2.86f,4.32f);
-            float x=side*(lane+.47f*(spread-.5f));
+            // Leave a channel between the two schools, even with a narrow reach.
+            float x=side*(lane+.47f*(spread-.5f)+(garden?.52f:.21f));
             var basePoint=FloorAt(x,z);
             float room=SurveyFlightPath.At(Place.Sea,z).y-basePoint.y;
             // Keep the central swim lane clear. Nearer colonies grow lower
             // and more widely, with taller corals climbing the outer banks.
             float extent=Mathf.Min(room+.16f,flower?Range(1.17f,1.69f):Range(2.28f,2.92f));
+            if(garden) extent*=.85f;
             float phase=Range(0,Tau);
             Color crown=(bank+(side>0?1:0))%3==1 ? azure:pink;
             if(garden) crown=Color.Lerp(crown,cream,.13f);
@@ -72,6 +74,35 @@ internal sealed partial class SurveyPointField
         }
     }
 
+    // Twisted laminae. The highlight follows the outer edge through
+    // each half turn. The midrib and margins share one current phase.
+    void RibbonKelp(Vector3 foot,int side,float height)
+    {
+        float tide=Range(0,Tau);
+        Color shade=RGB(0x339697), vein=RGB(0x82e2c9), tip=RGB(0xd7f6d9);
+        for(int leaf=0;leaf<5;leaf++)
+        {
+            float a=tide+leaf*2.4f;
+            float h=height*Range(.53f,1.04f), lean=.25f*C(a)+side*.065f;
+            for(int i=0;i<180;i++)
+            {
+                float u=(i+R())/180, v=i%4==0?0:i%4==1?1:i%4==2?-1:Signed();
+                float bend=.081f*S(7.3f*u+a)+.047f*C(9*u+tide);
+                float roll=a+4.73f*u+.44f*S(9*u+a);
+                float width=v*(.034f+.005f*S(33*u+a))*S(3.14f*u);
+                Vector3 blade=new Vector3(u*(lean+bend)+width*C(roll),
+                    u-.022f*u*bend+.18f*width*S(roll),
+                    .18f*u*S(a)+.064f*u*S(6*u+a)+width*S(roll));
+                float facing=Mathf.Clamp01(.5f+.5f*v*S(roll));
+                float rim=i%4==0?.55f:.18f+.82f*facing*facing;
+                float shine=.53f+.47f*S(10*u+tide);
+                Color hue=Color.Lerp(shade,Color.Lerp(vein,tip,shine),rim);
+                VistaDot(foot+h*blade,hue,(.26f+.53f*shine)*rim,.96f,31,9,tide,
+                    new Vector2(u*u*1.36f,a));
+            }
+        }
+    }
+
     // Geometric branching in a folded fan. A smaller offshoot forks
     // obliquely while the longer leader resumes growth toward the light.
     void ReefAntlers(Vector3 foot,int side,float height,float phase,Color pigment)
@@ -99,7 +130,7 @@ internal sealed partial class SurveyPointField
                 float fuzz=width*(1-.45f*u);
                 p+=new Vector3(Bell(),Bell(),Bell())*fuzz;
                 float w=Mathf.Lerp(weight,next,u);
-                float sheen=.54f+.35f*R()+.14f*C(7*u+phase);
+                float sheen=.42f+.32f*R()+.14f*C(7*u+phase)+.028f*depth;
                 VistaDot(p,Color.Lerp(pigment,glow,.071f*(depth+u)),sheen,
                     Range(.81f,1.19f),31,9,phase,new Vector2(w,phase));
             }

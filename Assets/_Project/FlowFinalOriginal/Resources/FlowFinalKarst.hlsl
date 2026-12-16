@@ -19,6 +19,18 @@ void KarstMotion(Grain g, float t, float eye, inout float3 p, inout float light)
         float glint=smoothstep(.17,.99,cos(crest));
         light*=(.31+1.27*glint)*(.84+.17*band+.28*eye);
     }
+    else if(mode==44)
+    {
+        // Reflect the tip in fine wind-driven crescents. The same world
+        // crests break up the reflections from neighbouring strands.
+        float fromTip=uv.x;
+        float pulse=smoothstep(.43,1,sin(1.32*t+phase-2.1*(1-.52*fromTip)));
+        float wave=15.4*p.z+.73*sin(3.9*p.x+.45*t)-1.72*t;
+        float shine=smoothstep(.03,.98,cos(wave));
+        p.y+=.011*sin(wave);
+        p.x+=.043*uv.y*sin(.69*t+phase-.52)+.033*cos(.46*wave);
+        light*=(.34+.9*pulse)*(.23+1.18*shine+.22*eye);
+    }
     else if(mode==42)
     {
         // Short spillway. The speed increases below the rim, then the
