@@ -15,3 +15,5 @@
 
 - ElevenLabs (free plan, attribution · 비상업, elevenlabs.io, Eleven v4 웹 생성 12/15) — voices: Jinho - Natural Korean Friend (주인공), Taek - Conversational, Engaging, Friendly (민수, 12/15 밤 Lij에서 바꿈), Yeonmi - Young & Bright (친구 여), JW - Natural Korean Male (친구 남), Sammy - Bright & Friendly Korean Male (정육 직원), Jini - Warm & Intelligent Korean Female (시식 직원), Yona - Natural, Warm & Clear (계산원). 대사 `Art/Audio/voice/V*.mp3`, 목록 `Art/Audio/voice/voice_lines.json`
 - 12/15 생각 고르기 소리: 고르는 소리 `Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav` — Sadiquecat Freesound #742833 "Woosh - Metal tea strainer 4 - slowed down" (CC0, 0.6배로 늘림). 바탕 판 · 응시(바람 차오름) · 확정 소리는 직접 합성(earshot/numpy)
+
+- 12/16 필름 영사 소리 (`Assets/_Project/Audio/SFX/film_*.wav`, Docs/FILM_PROJECTION_1216.md): 돌아가는 소리 · 필름 꼬리는 `Tools/film_projector_sounds.py` numpy 합성(녹음 없음), 딸깍은 earshot make 조합(스위치 · 필름 셔터, earshot 결과물은 자유 사용)

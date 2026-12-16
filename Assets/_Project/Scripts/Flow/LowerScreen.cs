@@ -223,6 +223,7 @@ namespace ADHD.Flow
             var badgeEdge = photoBadge.gameObject.AddComponent<Outline>();      // 흰 그림 위에서도 읽히게
             badgeEdge.effectColor = new Color(0, 0, 0, 0.85f); badgeEdge.effectDistance = new Vector2(1.5f, -1.5f);
             BuildCutFx();      // 눈 깜빡임 · 암전 · 가격 숫자 (LowerScreenCutFx.cs)
+            BuildFilm();       // 12/16 필름 영사 (LowerScreenFilm.cs, 끄기: filmOn · P 키)
         }
 
         Text photoBadge, modeToast;
@@ -432,7 +433,7 @@ namespace ADHD.Flow
         }
 
         /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
-        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); diaryData = (table?.Root as JObject)?["diary"] as JObject; }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
+        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); FilmReadConfig(table?.Root as JObject); diaryData = (table?.Root as JObject)?["diary"] as JObject; }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
 
         void StartLines(string cutId)
         {
@@ -659,6 +660,7 @@ namespace ADHD.Flow
                 video.seekCompleted -= onSeek;
                 yield return null;      // 찾은 프레임이 텍스처에 그려질 한 프레임
                 ShowVideo();
+                FilmCut(cutId);     // 12/16 필름: 멈춤 화면이 다른 컷으로 바뀜
                 imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
                 videoCut = cutId;
                 SetPhotoMark(false);
@@ -676,7 +678,7 @@ namespace ADHD.Flow
             imgStart.texture = still; imgStart.color = Color.white;
             imgEnd.color = new Color(1, 1, 1, 0);
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one * pushIn;
-            if (!same) ReleaseScreen();
+            if (!same) { ReleaseScreen(); FilmCut(cutId); }
             SetLabel(cutId, "멈춤");
         }
 
@@ -748,6 +750,7 @@ namespace ADHD.Flow
             imgStart.rectTransform.localScale = imgEnd.rectTransform.localScale = Vector3.one;
             SetCall(IsCallCut(cutId));
             ReleaseScreen();
+            FilmCut(cutId);     // 12/16 필름: 장면이 바뀐 순간 (딸깍)
             SetLabel(cutId, info.title != "" ? info.title : info.note); SoundCutStart(cutId);
             LinkBegin(cutId);
             SkipRequested = StopRequested = false;
@@ -823,6 +826,7 @@ namespace ADHD.Flow
             VideoPlayer.EventHandler onEnd = _ => ended = true;
             video.loopPointReached += onEnd;
             ShowVideo();
+            FilmCut(cutId);     // 12/16 필름: 새 영상 첫 프레임이 화면에 붙은 순간 (딸깍). 눈 깜빡임 컷이면 감은 사이
             SetCall(IsCallCut(cutId));
             ReleaseScreen();
             videoCut = cutId;
@@ -893,7 +897,7 @@ namespace ADHD.Flow
         /// 끝 장면: 일기장이 나타나고 문장이 한 줄씩 적힌다 (lineSeconds = 한 줄에 걸리는 시간). question이 있으면 다 적힌 뒤 아래에 뜬다
         public IEnumerator Diary(string[] lines, float lineSeconds, string question = null)
         {
-            if (!string.IsNullOrEmpty(diaryClip) && HasVideo(diaryClip)) { yield return DiaryInk(lines, lineSeconds, question); yield break; }
+            if (!string.IsNullOrEmpty(diaryClip) && HasVideo(diaryClip)) { yield return DiaryInk(lines, lineSeconds, question); FilmDiaryDone(); yield break; }
             labelText = "일기장 (자리 표시)"; label.text = showCutLabel ? labelText : "";
             ClearSubtitle(); SetCall(false); SetPhotoMark(false);
             diaryText.text = ""; diaryQuestion.text = question ?? "";
@@ -912,10 +916,11 @@ namespace ADHD.Flow
                 done += line + "\n";
                 diaryText.text = done;
             }
-            if (string.IsNullOrEmpty(question)) yield break;
+            if (string.IsNullOrEmpty(question)) { FilmDiaryDone(); yield break; }
             yield return new WaitForSeconds(lineSeconds * 0.5f);
             for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.05f, lineSeconds * 0.6f)) { qc.a = t; diaryQuestion.color = qc; yield return null; }
             qc.a = 1; diaryQuestion.color = qc;
+            FilmDiaryDone();
         }
 
         public void Clear()
@@ -927,6 +932,7 @@ namespace ADHD.Flow
             diary.alpha = 0;
             HideDiaryInk();
             SoundStop();
+            FilmClear();        // 12/16 필름: 다음 첫 컷은 '시작'(램프 · 리더)
             shownCut = null;
             if (memoryCue) memoryCue.enabled = false;
             ClearSubtitle(); callOn = false; callGroup.alpha = 0;

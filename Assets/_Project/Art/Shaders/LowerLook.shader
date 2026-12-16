@@ -20,6 +20,9 @@ Shader "ADHD/LowerLook"
         _PixelSteps ("픽셀화: 밝기 단계 수", Range(3, 12)) = 5
         _PixelChroma ("픽셀화: 색 단계 수 (2 = 색 수가 적음, 4 = 원래 색에 가까움)", Range(2, 4)) = 3
         _PixelLine ("픽셀화: 윤곽선 세기 (0 = 없음)", Range(0, 1)) = 0
+        // 12/16 필름 영사 (Docs/FILM_PROJECTION_1216.md). 값은 LowerScreenFilm.cs가 매 프레임 넣음. _FilmOn 0이면 아래는 전부 건너뜀
+        _FilmOn ("필름: 켜기", Float) = 0
+        _DustTex ("필름: 먼지 · 머리카락 그림 (R)", 2D) = "black" {}
     }
     SubShader
     {
@@ -42,6 +45,12 @@ Shader "ADHD/LowerLook"
 
             sampler2D _MainTex; float4 _MainTex_TexelSize;
             float _Mode, _Contrast, _Brightness, _Steps, _Grain, _Line, _LineWidth, _Accent, _ColorAmt, _RefWidth, _PixelCols, _PixelSteps, _PixelChroma, _PixelLine;
+            // 12/16 필름 영사
+            sampler2D _DustTex;
+            float _FilmOn, _FilmSeed, _FilmFlicker, _FilmZoom;
+            float _FGrain, _FGrainSize, _FDust, _FDustSign, _FHal, _FHalRadius, _FPrint, _FVig, _FHot, _FGate, _FGateRound;
+            float _FFlash, _FSlip, _FSplice, _FSplicePos;
+            float4 _FShift, _FScratch, _FDustST;
 
             v2f vert(appdata v)
             {
@@ -107,11 +116,103 @@ Shader "ADHD/LowerLook"
                 return saturate(float3(yq + ch.x - ch.y, yq + ch.y, yq - ch.x - ch.y));
             }
 
+            // ---- 12/16 필름 영사: 화면 안 그림에 거는 것 (켜고 끄기 · 세기는 LowerScreenFilm.cs) ----
+            // 필름 위치: 아주 조금 확대(가장자리가 비지 않게) + 프레임 흔들림(gate weave) + 장면 바뀔 때 프레임 미끄러짐(slip)
+            float2 filmUV(float2 uv)
+            {
+                uv = (uv - 0.5) / max(_FilmZoom, 0.5) + 0.5 + _FShift.xy;
+                uv.y = uv.y + _FSlip;
+                return float2(uv.x, frac(uv.y));
+            }
+
+            float3 filmColor(float3 col, float2 uv, float2 uv0, float2 ref, float aspect)
+            {
+                float2 px = uv0 * ref;
+                // 할레이션: 밝은 곳 둘레가 붉게 번짐 (필름 뒤에서 빛이 되비침). 둘레 12곳만 읽음
+                if (_FHal > 0.001)
+                {
+                    float3 h = 0;
+                    float2 r = _FHalRadius / ref;
+                    [unroll] for (int k = 0; k < 6; k++)
+                    {
+                        float a = k * 1.0472 + 0.3;
+                        float2 d = float2(cos(a), sin(a));
+                        h += max(src(uv + d * r) - 0.62, 0);
+                        h += 0.6 * max(src(uv + d * r * 2.2) - 0.62, 0);
+                    }
+                    h /= 9.6;
+                    col += dot(h, float3(0.33, 0.34, 0.33)) * float3(1.0, 0.42, 0.22) * _FHal * 2.2;
+                }
+                // 인화 필름 색: 살짝 바랜 채도 · 따뜻한 색 · 검정이 들뜸 · 밝은 곳 부드럽게
+                if (_FPrint > 0.001)
+                {
+                    float l = lum(col);
+                    col = lerp(col, l.xxx, 0.16 * _FPrint);
+                    col *= lerp(float3(1, 1, 1), float3(1.045, 1.0, 0.89), _FPrint);
+                    col = col * (1 - 0.07 * _FPrint) + float3(0.05, 0.036, 0.022) * _FPrint;
+                    float3 over = max(col - 0.8, 0);
+                    col -= over * over * 1.6 * _FPrint;
+                }
+                // 영사기 램프: 가운데가 조금 밝고(hot spot) 가장자리로 떨어짐 + 깜빡임
+                float2 c = (uv0 - 0.5) * float2(aspect, 1);
+                float d = length(c) / (0.5 * sqrt(aspect * aspect + 1));
+                col *= 1 + _FHot * 0.1 * (1 - d * d) - _FVig * 0.42 * smoothstep(0.3, 1.05, d);
+                col *= _FilmFlicker;
+                // 알갱이: 초당 24번 바뀜, 중간 밝기에서 가장 셈 (기준 폭 1664에서 _FGrainSize 화소 크기)
+                if (_FGrain > 0.001)
+                {
+                    float2 gp = floor(px / max(_FGrainSize, 0.5));
+                    float g = (hash(gp + _FilmSeed * 37.1) + hash(gp + float2(17.3, 5.1) + _FilmSeed * 11.7)) * 0.5 - 0.5;
+                    float l = saturate(lum(col));
+                    col += g * _FGrain * (0.35 + 2.6 * l * (1 - l)) * 0.55;
+                }
+                // 먼지 · 머리카락: 그림 한 장을 매 프레임 다른 자리 · 크기로 (프레임마다 먼지가 다름). 대부분 검은 점, 가끔 흰 점
+                if (_FDust > 0.001)
+                {
+                    float dm = tex2D(_DustTex, uv0 * _FDustST.xy + _FDustST.zw).r;
+                    float3 dc = _FDustSign > 0 ? float3(0.92, 0.9, 0.84) : float3(0.03, 0.025, 0.02);
+                    col = lerp(col, dc, saturate(dm * _FDust));
+                }
+                // 세로 긁힘: 두 줄까지, 위아래로 끊기며 밝게
+                [unroll] for (int s = 0; s < 2; s++)
+                {
+                    float sx = s == 0 ? _FScratch.x : _FScratch.y, sa = s == 0 ? _FScratch.z : _FScratch.w;
+                    if (sa > 0.001)
+                    {
+                        float dx = (uv0.x - sx) * ref.x;
+                        float brk = step(0.25, hash(float2(floor(uv0.y * 23 + _FilmSeed * 3), s + 1)));
+                        col = lerp(col, float3(0.85, 0.83, 0.78), exp(-dx * dx * 0.6) * sa * brk);
+                    }
+                }
+                // 프레임 가장자리: 둥근 모서리로 부드럽게 어두워짐 (영사창 모양)
+                if (_FGate > 0.001)
+                {
+                    float2 p = abs(uv0 - 0.5) * float2(aspect, 1);
+                    float2 half_ = float2(aspect, 1) * 0.5;
+                    float rr = _FGateRound;
+                    float2 q = p - (half_ - rr);
+                    float sd = length(max(q, 0)) + min(max(q.x, q.y), 0) - rr;     // 0 = 가장자리, 안쪽은 음수
+                    col *= lerp(1, 1 - smoothstep(-0.03, 0.0, sd), _FGate);
+                }
+                // 장면 바뀜: 이음매 띠(splice) · 노출이 튐(flash)
+                if (_FSplice > 0.001)
+                {
+                    float b = abs(uv0.y - _FSplicePos);
+                    col = lerp(col, float3(0.9, 0.88, 0.82), smoothstep(0.012, 0.004, b) * _FSplice);
+                    col *= 1 - 0.5 * _FSplice * smoothstep(0.02, 0.012, b) * step(0.012, b);
+                }
+                col = lerp(col, float3(1.0, 0.96, 0.86), saturate(_FFlash));
+                return col;
+            }
+
             fixed4 frag(v2f i) : SV_Target
             {
                 #ifdef UNITY_UI_CLIP_RECT
                 clip(UnityGet2DClipping(i.local,_ClipRect)-.5);
                 #endif
+                float2 uv0 = i.uv;
+                bool film = _FilmOn > 0.5;
+                if (film) i.uv = filmUV(i.uv);
                 float3 raw = toDisplay(tex2D(_MainTex, i.uv).rgb);
                 float aspect = _MainTex_TexelSize.z / max(1, _MainTex_TexelSize.w);
                 float2 ref = float2(_RefWidth, _RefWidth / aspect);
@@ -145,7 +246,13 @@ Shader "ADHD/LowerLook"
                     float e = saturate((edge(i.uv, ref, _LineWidth) - 0.06) * 10);
                     col = lerp(col, ink, e * _Line);
                 }
-                return fixed4(fromDisplay(col), 1) * i.color;
+                if (film)
+                {
+                    float wrapLine = 1 - (1 - smoothstep(0.0, 0.03, i.uv.y)) * step(0.0005, abs(_FSlip));   // 미끄러질 때 프레임 사이 검은 줄
+                    wrapLine *= 1 - (1 - smoothstep(1.0, 0.97, i.uv.y)) * step(0.0005, abs(_FSlip));
+                    col = filmColor(col, i.uv, uv0, ref, aspect) * wrapLine;
+                }
+                return fixed4(fromDisplay(saturate(col)), 1) * i.color;
             }
             ENDCG
         }

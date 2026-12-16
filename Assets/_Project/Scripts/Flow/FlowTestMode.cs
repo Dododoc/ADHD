@@ -118,6 +118,7 @@ namespace ADHD.Flow
             string kind = (string)s["kind"], name = (string)s["name"];
             float rec = (float?)s["rec"] ?? 5f;
             lower.StopAllCoroutines(); lower.Clear(); lower.SetDim(false);
+            if (s["film"] != null && lower.Film != null) lower.Film.On = (bool)s["film"];     // 12/16 필름 영사 켜고 끈 채 녹화 (전후 비교)
             switch (kind)
             {
                 case "cut":
@@ -215,6 +216,12 @@ namespace ADHD.Flow
                 times.Add(Math.Round(t, 3)); lids.Add(Math.Round(lower.DevLid, 3)); vts.Add(Math.Round(lower.DevVideoTime, 3)); cuts.Add(lower.CurrentCut ?? "");
             }
             recording = false;
+            if (lower.Film != null)     // 12/16 필름: 녹화 중 딸깍 · 시작 · 끝 시각 (녹화 시작 기준 초)
+            {
+                var fe = new JArray();
+                foreach (var (ft, what) in lower.Film.DevEvents) { double r = ft - t0; if (r >= -0.05 && r <= seconds + 0.1) fe.Add(new JObject { ["t"] = Math.Round(r, 3), ["what"] = what }); }
+                ev["film"] = fe; ev["film_on"] = lower.Film.On;
+            }
             try { pipe.Flush(); pipe.Close(); ff.WaitForExit(30000); } catch (Exception e) { Debug.LogError(e); }
             full.Release(); small.Release(); Destroy(full); Destroy(small);
             ev["mp4"] = name + ".mp4"; ev["frames"] = slots; ev["captured"] = times.Count;
