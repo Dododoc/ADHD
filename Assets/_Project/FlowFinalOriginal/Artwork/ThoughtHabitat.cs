@@ -269,18 +269,18 @@ internal sealed class BranchLandscape : IDisposable
 
     // A film holds the subject, not the landscape. Sample the slow glide at
     // up to 30 Hz, keeping the higher cadence for transitions and choices.
-    internal RenderTexture Hold(float exposure=1)
+    internal RenderTexture Hold(float exposure=1, float motionRate=1)
     {
         if(disposed || !atmosphere) return null;
         if(heldExposure==exposure && Wall && Wall.IsCreated() && manualFrame!=Time.frameCount &&
             openTo==0 && OpenAmount==0 && Time.unscaledTimeAsDouble-sampledAt<1.0/30-.0001) return Wall;
-        return Present(0,false,null,0,exposure) ? Wall : null;
+        return Present(0,false,null,0,exposure,motionRate:motionRate) ? Wall : null;
     }
 
-    internal bool Present(float time,bool moving,Vector4[] clearances,int count,float exposure=1,bool reading=false)
+    internal bool Present(float time,bool moving,Vector4[] clearances,int count,float exposure=1,bool reading=false,float motionRate=1)
     {
         UpdateOpening(moving || reading);
-        if(!atmosphere || !Advance(time,moving)) return false;
+        if(!atmosphere || !Advance(time,moving,motionRate)) return false;
         if(!Wall) Wall=View();
         if(!Wall.IsCreated() && !Wall.Create()) return false;
         atmosphere.SetTexture("_Scenery",Frame);
@@ -301,7 +301,7 @@ internal sealed class BranchLandscape : IDisposable
         return true;
     }
 
-    internal bool Advance(float time,bool moving=true)
+    internal bool Advance(float time,bool moving=true,float motionRate=1)
     {
         if(disposed) return false;
         bool valid=Frame && Frame.IsCreated() && (Blend<=0 || (Next && Next.IsCreated()));
@@ -310,6 +310,7 @@ internal sealed class BranchLandscape : IDisposable
         double now=Time.unscaledTimeAsDouble;
         // Do not fast-forward through frames in which formation owned the wall.
         float dt=sampledAt<0 ? 0 : Mathf.Clamp((float)(now-sampledAt),0,.10f);
+        dt*=motionRate;
         ambient+=dt;
         sampledAt=now;
         // Integrate the velocity ramp on one clock. Film and branch clocks

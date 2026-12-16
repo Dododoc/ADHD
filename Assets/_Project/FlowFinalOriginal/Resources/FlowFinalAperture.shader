@@ -9,7 +9,7 @@ Shader "Hidden/FlowFinal/Aperture"
         sampler2D _MainTex, _From, _Letters, _Film, _Previous;
         float4 _Size, _Stage, _Window, _PigmentUV, _Caption;
         float _ThoughtShade;
-        float _OldView, _Collecting, _HasFilm, _Journal, _Aisle;
+        float _OldView, _Collecting, _HasFilm, _Journal, _Aisle, _JournalFade;
         float hash(float2 p)
         {
             float3 q=frac(p.xyx*float3(.1031,.11369,.13787));
@@ -153,6 +153,15 @@ Shader "Hidden/FlowFinal/Aperture"
                 // tile visible above bright flowers, crystals and planets.
                 float depth=_Aisle*saturate((1-_Size.z)*4)*through(p,c,l)*(_Size.w<1.5 ? 1 : .69);
                 float amount=_Size.z*reveal(p);
+                if (_JournalFade > 0)
+                {
+                    // Pull the physical page inwards. Only attenuate the film:
+                    // the same landscape and the separate ink remain behind.
+                    float2 edge=min(p,1-p);
+                    float distanceToEdge=2*min(edge.x,edge.y);
+                    float front=.56*distanceToEdge;
+                    amount*=1-smoothstep(front,front+.44,_JournalFade);
+                }
                 float a=amount*lerp(keep*(1-depth),1,protect);
                 float feather=4*keep*(1-keep);
                 float3 reflected=room*(.14+.36*l)+sunlight()*(.012*l);

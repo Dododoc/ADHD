@@ -70,7 +70,7 @@ public sealed partial class OriginalMediaArtFlow
         // Only pending cues expire at a cut. Visible words finish on the shared clock.
     }
 
-    bool ThoughtsHidden => Phase == null || Phase.EndsWith("/choose", System.StringComparison.Ordinal);
+    bool ThoughtsHidden => (lower && lower.QuestionStageActive) || Phase == null || Phase.EndsWith("/choose", System.StringComparison.Ordinal);
 
     void TickFlowThoughts()
     {

@@ -31,3 +31,4 @@
 | 12/17 소리 크기 점검: 자갈 발소리 +4.5dB, T-3 친구 발소리 · 후루룩 · 봉지 · 옷 스침 · 정육 외침 올림 | `sound_cues.json` `vol_before_1217`, `voice_lines.json` `gain_before_1217`, `step_sync_1217.py` TARGET G −35 |
 | 12/17 생각 원본 | `Tools/build_flow.py`에서 `THOUGHT_SOURCE = "before"`로 바꾸고 `python Tools/build_flow.py --thoughts-only` 실행. 새 원본은 `"all1217"`. 폰 좌표 등 다른 항목은 유지된다. |
 | 12/17 흐르는 생각 | `OriginalMediaArtFlow`의 `oneAtATime`을 끄면 대기와 간격 제한이 풀린다. 기본값은 `minReadSeconds=1.2`, `maxDelaySeconds=1.5`, `gapSeconds=0.4`, `normalParticleScale=0.7`, `mustScale=1.2`. |
+| 12/17 마지막 질문 | `LowerScreen`에서 `questionStage1217`을 끄면 기존 일기장 질문 연출과 `question_rise`만 사용한다. |

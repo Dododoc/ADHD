@@ -72,6 +72,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         lower.SetLines(data["lines"] as JObject);
         lower.CutStarted += BreakLowerFixation;
         lower.CutStarted += OnAsideCut;   // 12/15 결과 · 탄 고기 · 엔딩 · 일기의 짧은 생각
+        lower.DiaryQuestionLift += (q, fromRect) => camp?.RiseQuestion(q, fromRect);
         lower.DiaryQuestionRise += q => camp?.RiseQuestion(q);   // 12/15 마지막 질문을 위 화면이 이어받음
         foreach (var s in InterruptSfx) if (s.file != null) lower.PreloadSfx(s.file);
         lower.SetPhoneTrack(data["phone_track"] as JObject);   // 12/9: 걸으며 든 폰 위에 통화 화면 (flow.json phone_track)
@@ -393,7 +394,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             }
         }
         while(HoldEnding) yield return null;
-        yield return new WaitForSeconds(endHoldSeconds);
+        if (!lower.QuestionStageActive) yield return new WaitForSeconds(endHoldSeconds);
         Restart();
     }
 

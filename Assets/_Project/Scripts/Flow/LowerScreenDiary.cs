@@ -84,6 +84,7 @@ namespace ADHD.Flow
 
         void ResetQuestion()
         {
+            ResetQuestionStage();
             if (diaryQuestionInk == null) return;
             diaryQuestionInk.text = ""; diaryQuestionGroup.alpha = 1f;
             var rt = (RectTransform)diaryQuestionInk.transform.parent; rt.anchoredPosition = Vector2.zero; rt.localScale = Vector3.one;
@@ -209,6 +210,12 @@ namespace ADHD.Flow
             foreach (var l in lines) pre.Append("<color=#").Append(rgb).Append("00>").Append(l).Append("</color>\n");
             pre.Append('\n');
             ResetQuestion();
+            if (questionStage1217 && Centred && PrepareQuestionInk())
+            {
+                yield return StageQuestion(pre.ToString(), question, rgb, sp);
+                if (QuestionStageActive) yield break;
+                // A missing glyph surface leaves the original diary path available.
+            }
             float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(question.Length / 18f, 0.6f, 1.6f);
             const float spread = 4f;
             for (float t = 0; t < 1f; t += Time.deltaTime / sec)

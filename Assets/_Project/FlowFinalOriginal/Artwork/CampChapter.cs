@@ -1120,6 +1120,12 @@ internal sealed partial class CampChapter : MonoBehaviour
     // 결과 뒤에는 벽 전체 그림(LowerLink PaintWall, depth -60)이 이 장의 OnGUI(-15)를 덮어서, 그 위에서 따로 그림
     internal void PaintAsidesOverlay()
     {
+        if (FilmScreen && FilmScreen.QuestionStageActive)
+        {
+            if (questionOrigin.width > 0f) FilmScreen.PaintQuestionFlight(questionOrigin);
+            return;
+        }
+        questionOrigin = default;
         if (asides.Count == 0 && question == null) return;
         Matrix4x4 previousMatrix = GUI.matrix;
         Color previousColor = GUI.color;
@@ -1132,6 +1138,16 @@ internal sealed partial class CampChapter : MonoBehaviour
     }
 
     internal void ShowAside(string text, Vector2 at, float seconds) => asides.Add((text, at, PlaybackTime, seconds));
+
+    // Full-wall coordinates, measured from the visible handwritten glyphs.
+    // The handoff shares the exact same letter geometry and animation clock.
+    private Rect questionOrigin;
+    internal void RiseQuestion(string text, Rect fromRect)
+    {
+        if (string.IsNullOrEmpty(text) || !FilmScreen || fromRect.width <= 0f) return;
+        questionOrigin = fromRect;
+        FilmScreen.TakeQuestion();
+    }
 
     internal void RiseQuestion(string text)
     {
