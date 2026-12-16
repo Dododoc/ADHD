@@ -227,8 +227,8 @@ internal sealed class ThoughtFringe
             half=Vector2.Scale(ink[index].size*.5f,Vector2.one+new Vector2(.45f,.51f)*swell);
             // Reserve a little more height for vertical gaze noise. The rounded
             // corners and physical separators stay in effect while following a word.
-            pad=eyes ? Vector2.Max(new Vector2(.026f,.042f),new Vector2(.080f,.083f)-half)
-                +new Vector2(.009f,.014f)*Mathf.Clamp01(swell*5) : mousePad;
+            pad=eyes ? Vector2.Scale(Vector2.Max(new Vector2(.026f,.042f),new Vector2(.080f,.083f)-half)
+                +new Vector2(.009f,.014f)*Mathf.Clamp01(swell*5),FlowRehearsal.GazePad) : mousePad;   // 12/17 관람객별 여유 100~125% (여유만, 이웃과는 Exclusive로 잘림)
             Area=Exclusive(Centered(center,(half+pad)*2),ink,index);
         }
         internal bool Contains(Vector2 point)
@@ -333,8 +333,9 @@ internal sealed class ThoughtFringe
         Rect ink=VisibleBounds(row);
         if (!eyes) return Exclusive(ink,bounds,row);
         bool following = row==focus && held>0;
-        Vector2 size = Vector2.Max(ink.size+new Vector2(.052f,.082f),new Vector2(.153f,.163f));
-        if (following) size+=new Vector2(.024f,.034f);
+        Vector2 pad = FlowRehearsal.GazePad;   // 12/17 관람객별 여유 100~125%
+        Vector2 size = Vector2.Max(ink.size+Vector2.Scale(new Vector2(.052f,.082f),pad),Vector2.Max(ink.size,Vector2.Scale(new Vector2(.153f,.163f),pad)));
+        if (following) size+=Vector2.Scale(new Vector2(.024f,.034f),pad);
         return Exclusive(Centered(ink.center,size),bounds,row);
     }
 

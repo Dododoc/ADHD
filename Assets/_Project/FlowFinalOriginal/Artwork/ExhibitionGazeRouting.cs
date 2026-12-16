@@ -32,6 +32,10 @@ public sealed class FlowRehearsal
     internal static bool UsingEyes => Current != null && Current.eyes;
     // 12/17 운영 화면 미리보기의 시선 동그라미 (화면 비율 0~1, 아래가 0). 읽기만 함
     internal static Vector2 OperatorGaze; internal static bool OperatorGazeGood; internal static float OperatorGazeTime = -1f;
+    // 12/17 관람객별 판정 여유 (VisitorGazeSpread). 시선 모드일 때만 1이 아님. 운영 화면은 읽기만 함
+    internal static Vector2 GazePad => UsingEyes ? Current.spread.Scale : Vector2.one;
+    internal static Vector2 OperatorSpread; internal static Vector2 OperatorPad = Vector2.one; internal static bool OperatorPoor; internal static int OperatorSpreadCount;
+    readonly VisitorGazeSpread spread = new();
     internal bool FreshAfter(double cutoff) => displayGood && displayTime>cutoff;
     static System.IO.StreamWriter reportWriter;
     static string openReport;
@@ -164,7 +168,7 @@ public sealed class FlowRehearsal
             var hit=default(global::GazeChoiceHit);
             if (Valid)
             {
-                var margin=page.GazeMargin;
+                var margin=Vector2.Scale(page.GazeMargin,GazePad);   // 12/17 보던 답을 놓치지 않는 여유만 관람객별로 (들어가는 칸은 그대로)
                 for (int i=0;i<page.Options.Length;i++)
                     hit.Include(i,Position,page.EntryRegion(i,true,true),margin,choice.Option);
             }
@@ -969,6 +973,16 @@ public sealed class FlowRehearsal
             stats.surveyGaps++;
 #endif
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
+        if(stream.Valid && !isLower && !blink && !motion.Moving)
+        {   // 12/17 관람객별 흔들림: 이번 점과 최근 중앙값의 차이를 화면 높이 비율로 (위 화면 좌표 · 벽 좌표 모두 픽셀로 맞춤)
+            Vector2 px=wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size;
+            Vector2 before=spread.Scale;
+            spread.Add(Vector2.Scale(uv-stream.Position,px)/Mathf.Max(1f,Screen.height),
+                thought.Owner>=0 || stream.Option>=0 || stream.Locked>=0);
+            if(Mathf.Abs(spread.Scale.x-before.x)>.04f || Mathf.Abs(spread.Scale.y-before.y)>.04f)
+                Debug.Log(System.FormattableString.Invariant($"[시선 여유] 흔들림 가로 {spread.Sigma.x*Screen.height:F0}px 세로 {spread.Sigma.y*Screen.height:F0}px → 판정 여유 가로 {spread.Scale.x:P0} 세로 {spread.Scale.y:P0} (샘플 {spread.Count}, 재보정 권장 {spread.NeedsRecalibration})"));
+            OperatorSpread=spread.Sigma; OperatorPad=spread.Scale; OperatorPoor=spread.NeedsRecalibration; OperatorSpreadCount=spread.Count;
+        }
         if(!Exhibition && (page!=null || phase=="camp/choose" || phase=="mart/choose"))
             Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} carry={correction.Carried} moving={motion.Moving} pos={stream.Position.x:F4},{stream.Position.y:F4} dx={correction.AppliedX:F6} away={screenReturn.Away}"));
         if(!Exhibition && (phase=="camp/choose" || phase=="mart/choose"))
@@ -1026,6 +1040,7 @@ public sealed class FlowRehearsal
 #endif
             Note($"PHASE {phase} -> {flow.Phase} gaze={eyes} previous_samples={samples}/{received}");
             phase=flow.Phase;
+            if(phase=="survey/intro") { spread.Clear(); OperatorPad=Vector2.one; OperatorPoor=false; OperatorSpreadCount=0; }   // 12/17 다음 관객은 처음부터 다시 잼
             samples=received=0;
             ResetRead();
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }
