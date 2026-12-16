@@ -110,6 +110,11 @@ namespace ADHD.Ops
             preview.transform.SetParent(previewRt, false);
             Fill((RectTransform)preview.transform);
             preview.raycastTarget = false;
+            // 12/17 사용자: 관객이 어디를 보는지 미리보기 위에 동그라미로 (시선 추적이 쓰는 값을 그대로 읽음)
+            gazeDot = new GameObject("GazeDot").AddComponent<RawImage>();
+            gazeDot.transform.SetParent(previewRt, false);
+            var gr = (RectTransform)gazeDot.transform; gr.anchorMin = gr.anchorMax = Vector2.zero; gr.pivot = new Vector2(.5f, .5f); gr.sizeDelta = new Vector2(46, 46);
+            gazeDot.texture = RingTexture(); gazeDot.raycastTarget = false; gazeDot.enabled = false;
             var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
             hint.text = "↑ 마우스 모드: 생각을 클릭(또는 누르고 있기)하면 관객 화면에서 골라져요. 올려만 두면 아무 일 없음";
             if (FlowFinalOriginal.BranchAssist.Enabled)
@@ -142,8 +147,17 @@ namespace ADHD.Ops
                 var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
                 t.text = buttonDefs[i].label;
             }
-            footer = Label(root, new Rect(x, 20, w - 340, 160), 20, TextAnchor.LowerLeft);
-            footer.color = new Color(.6f, .6f, .65f);
+            // 12/17: O로 숨겼을 때 운영 모니터에 다시 켜는 법만 작게
+            hiddenHint = new GameObject("Operator Hidden Hint").AddComponent<Canvas>();
+            hiddenHint.transform.SetParent(transform);
+            hiddenHint.renderMode = RenderMode.ScreenSpaceOverlay; hiddenHint.targetDisplay = display; hiddenHint.sortingOrder = 32001;
+            var hs = hiddenHint.gameObject.AddComponent<CanvasScaler>();
+            hs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; hs.referenceResolution = new Vector2(RefW, RefH); hs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var hl = Label((RectTransform)hiddenHint.transform, new Rect(20, 20, 900, 40), 24, TextAnchor.LowerLeft);
+            hl.text = "운영 화면 숨김 · O 키로 다시 보이기"; hl.color = new Color(.55f, .55f, .6f);
+            hiddenHint.enabled = false;
+            footer = Label(root, new Rect(x, 14, w - 336, 190), 17, TextAnchor.LowerLeft);
+            footer.color = new Color(.72f, .72f, .76f);
             // 12/17: 웹캠 미리보기 (시선 추적이 이미 받는 영상을 그대로 보여 줌 — 카메라를 새로 열지 않음)
             var camBox = Box(root, new Rect(x + w - 320, 20, 320, 180), Color.black).rectTransform;
             camView = new GameObject("Webcam").AddComponent<RawImage>();
@@ -230,7 +244,7 @@ namespace ADHD.Ops
         void Tick()
         {
             var kb = Keyboard.current;
-            if (kb != null && kb.oKey.wasPressedThisFrame) { shown = !shown; canvas.enabled = shown; }
+            if (kb != null && kb.oKey.wasPressedThisFrame) { shown = !shown; canvas.enabled = shown; if (hiddenHint) hiddenHint.enabled = !shown; }
             if (!shown) return;
             float dt = Time.unscaledDeltaTime;
             if (dt > 0) fps = Mathf.Lerp(fps, 1f / dt, .05f);
@@ -325,7 +339,34 @@ namespace ADHD.Ops
         FlowFinalOriginal.OriginalMediaArtFlow flow;
         UniGazeTracker tracker;
         float nextFind;
-        RawImage camView; Text camNote;
+        RawImage camView; Text camNote; Canvas hiddenHint; RawImage gazeDot;
+
+        static Texture2D RingTexture()
+        {
+            const int N = 64; var t = new Texture2D(N, N, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave, filterMode = FilterMode.Bilinear };
+            var px = new Color32[N * N];
+            for (int y = 0; y < N; y++) for (int x = 0; x < N; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + .5f, y + .5f), new Vector2(N / 2f, N / 2f)) / (N / 2f);
+                float ring = Mathf.Clamp01(1f - Mathf.Abs(d - .78f) / .12f), dot = Mathf.Clamp01((.16f - d) / .06f);
+                px[y * N + x] = new Color32(255, 255, 255, (byte)(255 * Mathf.Max(ring, dot)));
+            }
+            t.SetPixels32(px); t.Apply(); return t;
+        }
+
+        void UpdateGazeDot()
+        {
+            if (!gazeDot) return;
+            bool eyes = FlowFinalOriginal.FlowRehearsal.UsingEyes;
+            float age = Time.unscaledTime - FlowFinalOriginal.FlowRehearsal.OperatorGazeTime;
+            bool show = eyes && FlowFinalOriginal.FlowRehearsal.OperatorGazeTime >= 0f && age < .5f;
+            gazeDot.enabled = show;
+            if (!show) return;
+            var g = FlowFinalOriginal.FlowRehearsal.OperatorGaze;
+            var size = previewRt.rect.size;
+            ((RectTransform)gazeDot.transform).anchoredPosition = new Vector2(Mathf.Clamp01(g.x) * size.x, Mathf.Clamp01(g.y) * size.y);
+            gazeDot.color = FlowFinalOriginal.FlowRehearsal.OperatorGazeGood ? new Color(1f, .62f, .2f, .95f) : new Color(.7f, .7f, .7f, .6f);   // 주황 = 잘 잡힘, 회색 = 흔들림 · 깜빡임
+        }
 
         void UpdateWebcam()
         {
@@ -350,6 +391,7 @@ namespace ADHD.Ops
                 if (!tracker) tracker = FindAnyObjectByType<UniGazeTracker>();
             }
             try { UpdateWebcam(); } catch (Exception e) { if (camNote) camNote.text = "웹캠 미리보기 오류"; Debug.LogWarning("[Ops] 웹캠 미리보기: " + e.Message); }
+            try { UpdateGazeDot(); } catch (Exception e) { if (gazeDot) gazeDot.enabled = false; Debug.LogWarning("[Ops] 시선 동그라미: " + e.Message); }
             string scene = SceneManager.GetActiveScene().name;
             string phase = scene == "FlowFinal" && flow ? flow.Phase : null;
             VisitLog.NotePhase(phase);
@@ -381,7 +423,13 @@ namespace ADHD.Ops
             if (errors > 0) w.AppendLine($"에러 {errors}개: {lastError}");
             warn.text = w.ToString();
 
-            footer.text = $"{DateTime.Now:HH:mm} · {fps:F0} fps · R 1초 다음 관객 · O 숨기기 · Ctrl+Shift+Q 2초 끄기";
+            // 12/17 사용자: 키를 몰라 조작 못 하는 일이 없게 쓰는 키를 모두 적음
+            footer.text = "1 시선 · 2 마우스 · 3 자세 맞추기\n" +
+                          "R 1초 꾹 = 다음 관객\n" +
+                          "M 커서 · G 화면 격자 · O 이 화면 숨기기\n" +
+                          (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
+                          "Ctrl+Shift+Q 2초 꾹 = 프로그램 끄기\n" +
+                          $"{DateTime.Now:HH:mm} · {fps:F0} fps";
         }
 
         // 보정 화면: 대기(1번 키 또는 클릭) / 시선 맞추는 중

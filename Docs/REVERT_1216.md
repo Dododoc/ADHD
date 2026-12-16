@@ -44,3 +44,4 @@
 | 12/17 마지막 질문: 다시 일기 맨 아래에 써짐 → 일기 그림 · 글이 사라지고 질문만 위로 크게 (팀원 연출), 길면 글 묶음을 살짝 줄여 자리 냄 | `LowerScreenDiary.cs` FitQuestionRoom 호출 지움 |
 | 12/17 깜빡임 암전(dip)도 가운데 배치에선 투명 | `LowerScreenCutFx.SetDip` 원래 한 줄로 |
 | 12/17 위 화면 Build가 글꼴 준비 전 실패하면 0.5초마다 다시 | `UpperProjectionParticles.cs` nextBuildTry 줄 지움 |
+| 12/17 운영 화면: 쓰는 키 전부 안내(1·2·3 · R · M · G · O · ↑↓ · F2 · Ctrl+Shift+Q), O로 숨겼을 때 "O 키로 다시 보이기", 미리보기 위 시선 동그라미(주황 = 잘 잡힘 · 회색 = 흔들림) | `OperatorScreen.cs` footer 한 줄 글 · hiddenHint · gazeDot 지움, `ExhibitionGazeRouting.cs` OperatorGaze 두 줄 지움 |

@@ -85,3 +85,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자 요청): `OriginalMediaArtFlowThoughts.cs` 생각 글씨 크기 · 밝기 값(thoughtEm 46 · thoughtWidth 640 · thoughtAlpha 0.86), `LowerMarketGaze.cs` Lift에서 흐르는 생각이 떠 있는 동안 이름표를 안 올림, `ThoughtObjectTracks.cs` T011 "지나가는 손님" 뺌, `CampChapter.cs` 질문 글씨 56 → 76.
 - 12/17 (Claude, 사용자 꼬리 생각 점검): `Art/UpperProjection/CampThoughts.cs` Tail 18개를 짧은 속말로(쉼표 · 마침표 뺌), TailWords에 다른 가족 → "저 집 불 세다…" 추가.
 - 12/17 (Claude): `UpperProjectionParticles.cs` 글꼴 준비 전 Build 실패 시 에러 없이 0.5초마다 다시 만들기, `UniGaze/Runtime/UniGazeTracker.cs` CameraTexture 읽기 속성(운영 화면 웹캠 미리보기용).
+- 12/17 (Claude): `ExhibitionGazeRouting.cs` FlowRehearsal에 OperatorGaze(읽기 전용 정적 값) — 운영 화면 시선 동그라미용, 시선 판정에는 영향 없음.

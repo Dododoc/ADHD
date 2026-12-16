@@ -30,6 +30,8 @@ public sealed class FlowRehearsal
     public static void ClearPre() => before=null;
     internal static FlowRehearsal Current;
     internal static bool UsingEyes => Current != null && Current.eyes;
+    // 12/17 운영 화면 미리보기의 시선 동그라미 (화면 비율 0~1, 아래가 0). 읽기만 함
+    internal static Vector2 OperatorGaze; internal static bool OperatorGazeGood; internal static float OperatorGazeTime = -1f;
     internal bool FreshAfter(double cutoff) => displayGood && displayTime>cutoff;
     static System.IO.StreamWriter reportWriter;
     static string openReport;
@@ -1082,6 +1084,7 @@ public sealed class FlowRehearsal
         bool frozen=thought.Owner>=0 && stream.PausedBlink && !displayRelease && post==null &&
                     Now>=stream.At && Now-stream.At<=stream.settings.maximumSampleAge;
         art.SetExternalPointer(stream.Position,displayGood || frozen);
+        OperatorGaze=stream.Position; OperatorGazeGood=displayGood || frozen; OperatorGazeTime=Time.unscaledTime;
         art.SetLowerWallGaze(stream.Position,fresh && below && art.WallOpening);
         flow.SetLowerGaze(stream.Position,fresh && below && !art.WallOpening);
     }
