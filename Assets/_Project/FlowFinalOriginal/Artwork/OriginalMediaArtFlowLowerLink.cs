@@ -164,6 +164,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void BreakLowerFixation(string cutId)
     {
+        BeginThoughtCut(cutId);
         StopWordSound();
         if (!art) return;
         if(gatherWordsAfterLandscape && Phase=="mart/result" && (cutId=="C0-1" || cutId=="C0-2"))
@@ -313,6 +314,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void OnDestroy()
     {
+        flowDots?.Dispose();
         CloseCampWords();
         if (wordSound) Destroy(wordSound);
         ReleaseEndingField();

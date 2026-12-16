@@ -16,7 +16,7 @@ internal sealed class CampDotType
         internal float Phase;
 
         internal bool PaintFloating(Rect image,float assembly,float opacity,float focus,float signal,float motion=1,
-            Vector4 flight=default)
+            Vector4 flight=default, Rect? clipPixels=null)
         {
             if (Grains==null || Ink==null) return false;
             Vector2 scale=image.size/Size;
@@ -26,6 +26,7 @@ internal sealed class CampDotType
             Ink.SetVector("_Flight",flight);
             Vector2 topLeft = GUI.matrix.MultiplyPoint3x4(Vector3.zero);
             Vector2 bottomRight = GUI.matrix.MultiplyPoint3x4(ThoughtFringe.CanvasSize);
+            if (clipPixels is Rect strip) { topLeft = strip.min; bottomRight = strip.max; }
             Ink.SetVector("_Page",new Vector4(topLeft.x,topLeft.y,bottomRight.x,bottomRight.y));
             GL.PushMatrix();
             try
@@ -40,7 +41,7 @@ internal sealed class CampDotType
     }
 
     private readonly MarketLettering lettering;
-    private readonly Dictionary<(string, int, int), Label> labels = new();
+    private readonly Dictionary<(string, int, int, float), Label> labels = new();
     private const float SampleScale = 2f;
     private readonly bool paper;
     private readonly Material floatingInk;
@@ -62,14 +63,31 @@ internal sealed class CampDotType
     internal string WrapAtSize(string words, int em, int maxWidth) =>
         lettering.WrapAtSize(words, em, maxWidth-8);
 
-    internal Label Get(string words, int em, int maxWidth)
+    internal Label Get(string words, int em, int maxWidth, float density=1f)
     {
-        var key = (words,em,maxWidth);
+        var key = (words,em,maxWidth,density);
         if (labels.TryGetValue(key,out Label art)) return art;
 
         var points = new List<Vector3>();
         var frames = floatingInk!=null ? new List<Vector4>() : null;
         lettering.Typeset(points,words,Vector2.zero,em,maxWidth-8,tagWords:frames!=null,frames:frames);
+        // Thin the actual mesh once. Keep the same sample mask for every repaint.
+        if (density < 1f)
+        {
+            int kept = 0;
+            float carry = .5f;
+            for (int i = 0; i < points.Count; i++)
+            {
+                carry += density;
+                if (carry < 1f) continue;
+                carry -= 1f;
+                points[kept] = points[i];
+                if (frames != null) frames[kept] = frames[i];
+                kept++;
+            }
+            frames?.RemoveRange(kept, points.Count - kept);
+            points.RemoveRange(kept, points.Count - kept);
+        }
         Vector2 extent = Vector2.one * 4;
         foreach (Vector3 p in points)
         {

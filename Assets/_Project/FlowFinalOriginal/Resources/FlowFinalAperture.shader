@@ -8,6 +8,7 @@ Shader "Hidden/FlowFinal/Aperture"
         #include "UnityCG.cginc"
         sampler2D _MainTex, _From, _Letters, _Film, _Previous;
         float4 _Size, _Stage, _Window, _PigmentUV, _Caption;
+        float _ThoughtShade;
         float _OldView, _Collecting, _HasFilm, _Journal, _Aisle;
         float hash(float2 p)
         {
@@ -125,7 +126,7 @@ Shader "Hidden/FlowFinal/Aperture"
                     uv.y=1-uv.y;
                 #endif
                 float2 p=wallToFilm(uv);
-                float3 room=tex2D(_MainTex,uv).rgb;
+                float3 room=tex2D(_MainTex,uv).rgb*(1-_ThoughtShade);
                 float open=_Stage.x;
                 if(_Stage.y>.5)
                     room=lerp(room,tex2D(_Letters,uv).rgb,smoothstep(.03,.37,open));

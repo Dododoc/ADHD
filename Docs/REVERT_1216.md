@@ -29,3 +29,5 @@
 | 12/16 밤 3차: 필름 효과 버림 (기본 꺼짐, P 키로 켜 볼 수는 있음) | `LowerScreenFilm.cs` `filmOn = false` → `true` |
 | 12/17 발소리 싱크: 걸음마다 영상 디딤(카메라 가장 낮은 순간)에 한 걸음 소리, 카트는 첫 걸음~마지막 걸음 | `python Tools/step_sync_1217.py --revert` (sound_cues 백업 `Art/Audio/work/steps_1217/sound_cues_before.json`) |
 | 12/17 소리 크기 점검: 자갈 발소리 +4.5dB, T-3 친구 발소리 · 후루룩 · 봉지 · 옷 스침 · 정육 외침 올림 | `sound_cues.json` `vol_before_1217`, `voice_lines.json` `gain_before_1217`, `step_sync_1217.py` TARGET G −35 |
+| 12/17 생각 원본 | `Tools/build_flow.py`에서 `THOUGHT_SOURCE = "before"`로 바꾸고 `python Tools/build_flow.py --thoughts-only` 실행. 새 원본은 `"all1217"`. 폰 좌표 등 다른 항목은 유지된다. |
+| 12/17 흐르는 생각 | `OriginalMediaArtFlow`의 `oneAtATime`을 끄면 대기와 간격 제한이 풀린다. 기본값은 `minReadSeconds=1.2`, `maxDelaySeconds=1.5`, `gapSeconds=0.4`, `normalParticleScale=0.7`, `mustScale=1.2`. |
