@@ -266,6 +266,47 @@ public sealed class UniGazeTracker : MonoBehaviour
     readonly UniGazeCursorFilter cursorFilter = new UniGazeCursorFilter();
     FrameTimings frameTimings;
 
+#if UNITY_EDITOR
+    // Count delivery independently of eye detection. Never store pixels, positions or pose.
+    EntryFeedStats entryFeed;
+    sealed class EntryFeedStats
+    {
+        double start = Now, lastTick = Now, lastFrame = Now, maxTick, maxGap;
+        int ticks, frames, replies, late, missing, closed, invalid, valid;
+
+        public void Tick(double now, bool updated)
+        {
+            maxTick = Math.Max(maxTick, now - lastTick);
+            lastTick = now;
+            ticks++;
+            maxGap = Math.Max(maxGap, now - lastFrame);
+            if (!updated) return;
+            lastFrame = now;
+            frames++;
+        }
+
+        public void Observe(UniGazeReply r)
+        {
+            replies++;
+            if (r.ageAtRead < 0 || r.ageAtRead > .25) late++;
+            else if (!r.seatTracking || !r.HasViewer) missing++;
+            else if (r.reason == "eyes-closed") closed++;
+            else if (!r.valid) invalid++;
+            else valid++;
+        }
+
+        public void Report(UniGazeTracker tracker, bool end)
+        {
+            double dt = Now - start;
+            if (ticks == 0 || (!end && dt < 5)) return;
+            Debug.Log(FormattableString.Invariant($"[FlowCamera] phase={tracker.Phase} dt={dt:F2} ticks={ticks} maxTick={maxTick:F3} frames={frames} maxGap={maxGap:F3} replies={replies} late={late} missing={missing} closed={closed} invalid={invalid} valid={valid} completed={tracker.PointIndex} samples={tracker.PointSampleCount}"));
+            start = lastTick;
+            maxGap = maxTick = 0;
+            ticks = frames = replies = late = missing = closed = invalid = valid = 0;
+        }
+    }
+#endif
+
     sealed class FrameTimings
     {
         readonly List<double> agesMs = new List<double>();
@@ -353,6 +394,17 @@ public sealed class UniGazeTracker : MonoBehaviour
 
     public void StartCamera(string deviceName) => StartPreparedCamera(deviceName, null);
 
+    // Unity lists this Kiyo X under the generic USB video name on the exhibition PC.
+    // Pick once, before the first frame. Never renegotiate geometry during a visit.
+    static int EntryCaptureWidth(string name, bool exhibitionVisit)
+    {
+        if (exhibitionVisit && (name.IndexOf("Kiyo X", StringComparison.OrdinalIgnoreCase) >= 0 ||
+            name.Equals("USB 비디오 장치", StringComparison.OrdinalIgnoreCase) ||
+            name.Equals("USB Video Device", StringComparison.OrdinalIgnoreCase)))
+            return 1280;
+        return 1920;
+    }
+
     public void StartPreparedCamera(string deviceName, WebCamTexture preview)
     {
         if (webcam != null || Phase != Stage.Idle) StopCamera();
@@ -360,13 +412,16 @@ public sealed class UniGazeTracker : MonoBehaviour
         {
             cameraName = deviceName;
             Phase = Stage.Starting;
+#if UNITY_EDITOR
+            if (Exhibition && FullVisit) entryFeed = new EntryFeedStats();
+#endif
             if (!Exhibition && !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("UNIGAZE_FRAME_DIAGNOSTICS")))
                 frameTimings = new FrameTimings();
             bool logi = cameraName.IndexOf("logi", StringComparison.OrdinalIgnoreCase) >= 0 ||
                         cameraName.IndexOf("C920", StringComparison.OrdinalIgnoreCase) >= 0;
             if (FriendTrial)
             {
-                firstCaptureWidth = 1920;
+                firstCaptureWidth = EntryCaptureWidth(cameraName, Exhibition && FullVisit);
                 triedAlternateSize = true; // No automatic switch to a different camera resolution.
                 if (preview)
                 {
@@ -376,7 +431,7 @@ public sealed class UniGazeTracker : MonoBehaviour
                     lastCameraUpdate = Now;
                     Status = "웹캠 준비 중";
                 }
-                else OpenCapture(1920, 1080);
+                else OpenCapture(firstCaptureWidth, firstCaptureWidth * 9 / 16);
                 return;
             }
             firstCaptureWidth = logi ? 640 : 1280;
@@ -424,6 +479,10 @@ public sealed class UniGazeTracker : MonoBehaviour
         VisitorState = null;
         nextFlightCheck = 0;
         HasCameraFrame = false;
+#if UNITY_EDITOR
+        entryFeed?.Report(this, true);
+        entryFeed = null;
+#endif
         frameTimings?.Flush();
         frameTimings = null;
         client?.Dispose();
@@ -481,7 +540,17 @@ public sealed class UniGazeTracker : MonoBehaviour
                 }
                 return;
             }
-            if (webcam.didUpdateThisFrame && webcam.width > 16 && webcam.height > 16)
+            bool updated = webcam.didUpdateThisFrame && webcam.width > 16 && webcam.height > 16;
+#if UNITY_EDITOR
+            if (entryFeed != null)
+            {
+                bool finished = Phase == Stage.Fitting || Phase == Stage.Tracking;
+                entryFeed.Tick(Now, updated);
+                entryFeed.Report(this, finished);
+                if (finished) entryFeed = null;
+            }
+#endif
+            if (updated)
             {
                 if (!HasCameraFrame)
                     Debug.Log($"[UniGaze] First camera frame {webcam.width}x{webcam.height} after {Now - lastCameraUpdate:F2}s");
@@ -722,6 +791,9 @@ public sealed class UniGazeTracker : MonoBehaviour
                 else { Phase = Stage.Tracking; Status = "9점 측정 완료"; }
                 break;
             case "frame":
+#if UNITY_EDITOR
+                entryFeed?.Observe(reply);
+#endif
                 if (FullVisit && FriendTrial)
                 {
                     if (!reply.seatTracking || !reply.HasViewer)

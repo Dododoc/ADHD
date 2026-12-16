@@ -62,7 +62,8 @@ namespace ADHD.Output
             // An uncapped 4K Game view can starve webcam updates. Keep the
             // same frame budget across the calibration and artwork handoff.
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
-            if (scene == "EyeTrackingDevelopment" || scene == "EyeTrackingCalibration")
+            if (scene == "EyeTrackingDevelopment" || scene == "EyeTrackingCalibration" ||
+                (Application.isEditor && SingleProjector))
             {
                 previousRate = Application.targetFrameRate;
                 if (previousRate < 0 || previousRate > 60)

@@ -77,6 +77,10 @@ internal sealed class MindSpaceSurvey
                 float radius = Options.Length == 6 ? .076f : .15f;
                 return new Rect(center.x - radius, 0f, radius * 2f, 1f);
             }
+            // The exhibition uses one row, with space on either side for an
+            // unambiguous release even including the .10 spacing hold margin.
+            if (Wall && gaze && reviewed)
+                return ThoughtFringe.Centered(center, new Vector2(Spacing(true) * .72f, .28f));
             float height = Options.Length == 6 && !SingleRowOfSix(gaze) ? .12f : .22f;
             return ThoughtFringe.Centered(center, new Vector2(Spacing(gaze) * .60f, height));
         }
