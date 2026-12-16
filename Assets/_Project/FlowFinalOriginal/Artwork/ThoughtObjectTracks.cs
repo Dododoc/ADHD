@@ -3,6 +3,7 @@ namespace FlowFinalOriginal
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 using K = MarketMemoryKind;
 
@@ -70,6 +71,61 @@ internal static class ThoughtObjectTracks
         {
             tracks.Clear();
             Debug.LogWarning("물건 좌표를 읽지 못해 기존 수집 위치를 사용합니다. " + e.Message);
+        }
+    }
+
+    // The review is in pre-edit 24 fps footage. Undo only the trims affecting
+    // reviewed props (Tools/opening_memo_1216.py and Tools/pace_1216.py).
+    // The player, subtitles, phone overlay and sounds already use the new cut.
+    static float ReviewFrame(string cut, float f) => cut switch
+    {
+        "S0-1" => f + 36,
+        "S0-2" => f + Mathf.Clamp(f - 30, 0, 12),
+        "M6-2" => f + 120,
+        "M2-2" or "M2-2m" or "M2-2s" => f >= 24 ? f + 86 : f,
+        "K0a-1" => f >= 139 ? f + 221 : f >= 6 ? f + 54 : f,
+        "K0b-1" => f >= 84 ? f + 72 : f,
+        "C0-1" => f >= 142 ? f + 84 : f,
+        _ => f
+    };
+
+    // Only the old fallback regions and the aisle mask use review ratios.
+    internal static float ReviewProgress(string cut, float progress) => cut switch
+    {
+        "S0-1" => ReviewFrame(cut, 61 * progress) / 97,
+        "S0-2" => ReviewFrame(cut, 72 * progress) / 84,
+        "O-3" => progress * (120f / 192),
+        "M6-2" => ReviewFrame(cut, 168 * progress) / 288,
+        "M2-2" => ReviewFrame(cut, 250 * progress) / 336,
+        "K3-1c" => progress * (150f / 204),
+        "C0-1" => ReviewFrame(cut, 182 * progress) / 266,
+        _ => progress
+    };
+
+    // The diary has a new camera path, not just a shorter running time.
+    // Project the original photo box through the same crop as the handwriting.
+    internal static void BindDiaryZoom(JToken zoom)
+    {
+        if (zoom?["D-0"] is not JArray path || path.Count<2 ||
+            zoom["crop"] is not JArray crop || crop.Count<4) return;
+        Load();
+        if (!tracks.TryGetValue("D-0",out var shots)) return;
+        foreach(var shot in shots)
+        {
+            if (shot.memory.Kind!=K.CampPrint) continue;
+            Vector4 photo=shot.keys[0].box;
+            var keys=new Sample[path.Count];
+            for(int i=0;i<keys.Length;i++)
+            {
+                float e=(float)path[i];
+                float x=(float)crop[0]*e, y=(float)crop[1]*e;
+                float scale=1920f/Mathf.Max(1f,Mathf.Lerp(1920f,(float)crop[2],e)-x);
+                keys[i]=new Sample(i/24f,(photo-new Vector4(x,y,0,0))*scale);
+            }
+            shot.keys=keys;
+            // Once the incoming car dominates the dissolve the photo is gone.
+            if (zoom["D-0_fade"] is JArray fade && fade.Count==2)
+                shot.end=keys.Length/24f*Mathf.Lerp((float)fade[0],(float)fade[1],.5f);
         }
     }
 
@@ -206,6 +262,7 @@ internal static class ThoughtObjectTracks
             !(uv.x>=0 && uv.x<=1 && uv.y>=0 && uv.y<=1)) return default;
         Load();
         if (!tracks.TryGetValue(Framing(cut),out var candidates)) return fallback;
+        seconds=ReviewFrame(cut,seconds*24f)/24f;
         Vector2 p = new(uv.x*1920f,(1-uv.y)*1080f);
         float best=float.PositiveInfinity;
         Rect box = default;

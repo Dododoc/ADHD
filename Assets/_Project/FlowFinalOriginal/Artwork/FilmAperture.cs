@@ -303,9 +303,10 @@ namespace FlowFinalOriginal
                 light.SetFloat("_Journal",cut=="D-0" || cut=="D-0r" ? 1 : 0);
                 // S0 tilts down to the shopping memo and returns to the aisle.
                 // Ease out of the perspective blend before the phone is raised.
+                float aisleTime=film && film.IsVideo ? ThoughtObjectTracks.ReviewProgress(cut,film.CutTime01) : film ? film.CutTime01 : 0;
                 float aisle=cut switch {
-                    "S0-1" => Mathf.SmoothStep(1,0,Mathf.InverseLerp(.16f,.40f,film.CutTime01)),
-                    "S0-2" => Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,film.CutTime01)),
+                    "S0-1" => Mathf.SmoothStep(1,0,Mathf.InverseLerp(.16f,.40f,aisleTime)),
+                    "S0-2" => Mathf.SmoothStep(0,1,Mathf.InverseLerp(.56f,.85f,aisleTime)),
                     "S1-1" or "S1-3" => 1,
                     _ => 0
                 };

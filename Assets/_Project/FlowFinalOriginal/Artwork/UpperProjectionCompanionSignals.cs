@@ -40,6 +40,7 @@ public sealed partial class UpperProjectionParticles
     int[][] campLinks;
     internal void BindThoughts(JObject data)
     {
+        ThoughtObjectTracks.BindDiaryZoom(data["diary"]?["zoom"]);
         var market=data["mart"];
         for(int word=0; word<marketTailIds.Length; word++)
         {

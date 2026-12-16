@@ -107,6 +107,7 @@ internal static partial class MarketVideoLandmarks
             return HitTrack(track, Mathf.Clamp01(t01), videoUv);
 
         var point = new Vector2(videoUv.x, 1f-videoUv.y);
+        if (movie) t01=ThoughtObjectTracks.ReviewProgress(cut,t01);
         if (movie && includeArrival && cut == "O-4") return ParkingMovie(t01,point);
         bool useEnd = t01 >= .5f;
         var hit = Hit(cut, useEnd, videoUv, includeArrival);
