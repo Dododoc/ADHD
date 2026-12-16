@@ -1,6 +1,7 @@
 """분기 데이터 파일을 만든다: 초기 생각 → 꼬리 생각 → 결과 → 재생할 컷 → 엔딩.
 
 사용: python Tools/build_flow.py
+문구만 갱신: python Tools/build_flow.py --thoughts-only (다른 PC의 영상 수정 시각에 영향받지 않음)
 출력: Assets/_Project/Data/flow.json (Unity와 클릭 콘티가 같이 읽는 기준 파일)
 기준: FigJam '시나리오 최종'의 연결선(11/25 저녁 확인), Docs/SCENARIO_FINAL_REVIEW.md 5·7·8장
       + FigJam '건 형 여기보세요' 영역의 문구 수정(11/27): 초기 생각 2개, 꼬리 생각 6개. 같은 꼬리 생각을 초기 생각에 따라
@@ -587,6 +588,38 @@ def _thought_text_1216():
 if THOUGHT_TEXT_SET == "1216": _thought_text_1216()
 # ===== 12/16 위 화면 속생각 문구 손질 끝 =====
 
+THOUGHT_SOURCE = "all1217"  # "before": 기존 UPPER_THOUGHTS와 THOUGHT_TEXT_SET 사용
+
+
+def upper_thoughts():
+    if THOUGHT_SOURCE == "before":
+        return UPPER_THOUGHTS
+    if THOUGHT_SOURCE != "all1217":
+        raise ValueError(f"알 수 없는 THOUGHT_SOURCE: {THOUGHT_SOURCE}")
+
+    path = os.path.join(ROOT, "Art", "Review", "thoughts_1216", "thoughts.json")
+    with open(path, encoding="utf-8-sig") as source:
+        sections = json.load(source)["sections"]
+    positions = {"위": "top", "아래": "bottom", "왼쪽": "left", "오른쪽": "right"}
+    result = {}
+    for section in sections:
+        for row in section["rows"]:
+            cuts, t = row["cuts"], row["t"]
+            times = [float(s) for s in t.split("·")] if isinstance(t, str) else [t] * len(cuts)
+            if len(times) != len(cuts):
+                raise ValueError(f"{cuts}: 컷 수와 시작 시간 수가 다릅니다 ({t})")
+            text = row["text"].replace(" / ", "\n")
+            duration = max(3.0, round(len(text) * .18, 2)) if row.get("must") else 2.4
+            flags = {key: True for key in ("must", "chain", "only_result") if row.get(key)}
+            # 이어받기는 재생 시점에 처리한다. 이전 컷의 문구 길이는 바꾸지 않는다.
+            for cut, seconds in zip(cuts, times):
+                result.setdefault(cut, []).append(dict(t=seconds, dur=duration, text=text,
+                                                        pos=positions[row["pos"]], **flags))
+    for rows in result.values():
+        rows.sort(key=lambda item: item["t"])
+    return result
+
+
 def build():
     flow = {
         "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 초기 생각의 routes[꼬리 생각]이 있으면 그 컷들, 없으면 꼬리 생각의 clips 중 approach에 없는 컷. 탄 고기는 꼬리 생각의 burnt가 있으면 그것. flowing = 그 컷 도중 위 화면에 잠깐 뜨는 생각",
@@ -601,7 +634,7 @@ def build():
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"cart": TAIL_CART[k]} if k in TAIL_CART else {})) for k, v in MART_TAILS.items()}, "results": MART_RESULTS},
         "camp": {"hub": "C0-2", "initial": [{"text": t, "approach": APPROACH[t], "return": RETURN.get(t), "tails": ts} for t, ts in CAMP_INITIAL],
                  "tails": {k: dict({"text": v[0], "result": v[1], "clips": v[2]}, **({"burnt": TAIL_BURNT[k]} if k in TAIL_BURNT else {})) for k, v in CAMP_TAILS.items()}, "results": CAMP_RESULTS},
-        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "upper_thoughts": UPPER_THOUGHTS, "lines": LINES, "cue_before": CUE_BEFORE, "mid_blink": MID_BLINK,
+        "ending_rule": ENDING_RULE, "endings": ENDINGS, "flowing": FLOWING, "upper_thoughts": upper_thoughts(), "lines": LINES, "cue_before": CUE_BEFORE, "mid_blink": MID_BLINK,
         "hub_start": hub_start(),
     }
     # 12/9: 전화 컷에서 손에 든 폰 화면의 자리 (Tools/blender_phone_track.py). Unity가 그 위에 통화 화면을 겹침
@@ -695,9 +728,21 @@ def check(flow):
 
 
 if __name__ == "__main__":
-    flow = build()
-    out = os.path.join(ROOT, "Assets", "_Project", "Data"); os.makedirs(out, exist_ok=True)
-    json.dump(flow, open(os.path.join(out, "flow.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--thoughts-only", action="store_true", help="기존 flow.json의 upper_thoughts만 갱신")
+    args = parser.parse_args()
+    out = os.path.join(ROOT, "Assets", "_Project", "Data")
+    path = os.path.join(out, "flow.json")
+    if args.thoughts_only:
+        with open(path, encoding="utf-8-sig") as source:
+            flow = json.load(source)
+        flow["upper_thoughts"] = upper_thoughts()
+    else:
+        flow = build()
+    os.makedirs(out, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as target:
+        json.dump(flow, target, ensure_ascii=False, indent=1)
     problems, unused, n = check(flow)
     paths = len(MART_TAILS) * len(CAMP_TAILS)
     print(f"마트 초기 {len(MART_INITIAL)} · 꼬리 {len(MART_TAILS)} / 캠핑 초기 {len(CAMP_INITIAL)} · 꼬리 {len(CAMP_TAILS)} / 쓰는 컷 {n} / 가능한 경로 {paths}")

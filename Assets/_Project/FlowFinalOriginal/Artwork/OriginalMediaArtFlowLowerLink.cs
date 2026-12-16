@@ -164,6 +164,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void BreakLowerFixation(string cutId)
     {
+        BeginThoughtCut(cutId);
         StopWordSound();
         if (!art) return;
         if(gatherWordsAfterLandscape && Phase=="mart/result" && (cutId=="C0-1" || cutId=="C0-2"))
@@ -220,7 +221,7 @@ public sealed partial class OriginalMediaArtFlow
             try
             {
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
-                room.Hold(Mathf.SmoothStep(0,1,currentAge/ThoughtTiming.FilmDelay));
+                room.Hold(Mathf.SmoothStep(0,1,currentAge/ThoughtTiming.FilmDelay),lower.QuestionMotionRate);
                 if(campFilmWords!=null)
                 {
                     endingDraw ??= new CommandBuffer { name="FlowFinal | campsite memories" };
@@ -313,6 +314,7 @@ public sealed partial class OriginalMediaArtFlow
 
     void OnDestroy()
     {
+        flowDots?.Dispose();
         CloseCampWords();
         if (wordSound) Destroy(wordSound);
         ReleaseEndingField();

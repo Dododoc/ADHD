@@ -141,6 +141,7 @@ namespace ADHD.Flow
 
         void ResetQuestion()
         {
+            ResetQuestionStage();
             if (diaryQuestionInk == null) return;
             diaryQuestionInk.text = ""; diaryQuestionGroup.alpha = 1f;
             foreach (var t in AllDiaryTexts()) t.canvasRenderer.SetAlpha(1f);
@@ -274,6 +275,12 @@ namespace ADHD.Flow
                 float a = Mathf.Lerp(1f, diaryLinesFade.x, Mathf.SmoothStep(0f, 1f, t));
                 foreach (var tx in AllDiaryTexts()) tx.canvasRenderer.SetAlpha(a);
                 yield return null;
+            }
+            if (questionStage1217 && Centred && PrepareQuestionInk())
+            {
+                yield return StageQuestion(pre.ToString(), question, rgb, sp);   // pre = 빈 글 → 질문이 쪽 가운데 (12/17)
+                if (QuestionStageActive) yield break;
+                // A missing glyph surface leaves the original diary path available.
             }
             float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(question.Length / 18f, 0.6f, 1.6f);
             const float spread = 4f;

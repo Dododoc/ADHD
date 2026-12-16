@@ -75,6 +75,8 @@ public sealed class FlowRehearsal
     {
         readonly global::WordFixationProbe window = new();
         internal readonly global::GazeChoiceSettings settings = new();
+        // One full-wall Y unit covers twice as many pixels as an upper-camera unit.
+        readonly global::GazeChoiceSettings wallSurveySettings = new() { stableHeight = .07f };
         readonly global::GazeChoice choice = new();
         internal int Locked => choice.Locked;
 #if UNITY_EDITOR
@@ -116,6 +118,7 @@ public sealed class FlowRehearsal
                          global::MindSpaceSurvey.Question page, float seconds,bool blink=false,bool branch=false)
         {
             if (!double.IsFinite(t) || t<=At) return;
+            var settings = page?.AcrossWall == true ? wallSurveySettings : this.settings;
             bool gap = id != previousId+1 || t-At > settings.maximumGap;
             Valid=available && !blink && age>=0 && age<=settings.maximumSampleAge && now>=t &&
                 now-t<=settings.maximumSampleAge && at.x>=0 && at.x<=1 && at.y>=0 && at.y<=1;
@@ -165,8 +168,12 @@ public sealed class FlowRehearsal
             }
 #if UNITY_EDITOR
             SurveyHit=hit.Id;
-            var row=page.EntryRegion(0,true,true);
-            SurveyOnRow=Valid && Position.y>=row.yMin && Position.y<row.yMax;
+            SurveyOnRow=false;
+            for(int i=0; Valid && !SurveyOnRow && i<page.Options.Length; i++)
+            {
+                var row=page.EntryRegion(i,true,true);
+                SurveyOnRow=Position.y>=row.yMin && Position.y<row.yMax;
+            }
 #endif
             // Survey release normally expires after .72 s of wall time. Keep only a
             // verified blink alive through the return sample's camera latency.
@@ -869,7 +876,7 @@ public sealed class FlowRehearsal
             return;
         }
         // The tracker callback can precede Tick on a handoff frame.
-        if(wallPointer!=flow.Artwork.WallPage) return;
+        if(wallPointer!=flow.Artwork.UsesWallPointer) return;
         bool ok=r.calibrated && r.valid && r.reason!="eyes-closed" && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
         Vector2 screen=new Vector2((.5f+r.probeX)*Screen.width,(.5f-r.probeY)*Screen.height);
         Vector2 uv=default;
@@ -945,7 +952,7 @@ public sealed class FlowRehearsal
         }
         bool hadCorrection=correction.Used>=0;
         float scale=wallPointer ? 1f : Screen.height/camera.pixelRect.height;
-        // The single survey row can use the same independently verified
+        // Survey answers can use the same independently verified
         // lateral correction as the branches, without snapping to a word.
         float offset=correction.Apply(ref uv,ref ok,isLower,scale,r,follow && (branch || page!=null));
         // A pose fit needs three fresh frames after interruption. Do not let the
@@ -1008,7 +1015,7 @@ public sealed class FlowRehearsal
         // MA-6 temporarily restores the film without leaving mart/choose.
         // Discard samples from the previous coordinate system on both edges.
         bool wasWall=wallPointer;
-        wallPointer=art.WallPage;
+        wallPointer=art.UsesWallPointer;
         if(wallPointer!=wasWall) below=false;
         if (phase!=flow.Phase)
         {

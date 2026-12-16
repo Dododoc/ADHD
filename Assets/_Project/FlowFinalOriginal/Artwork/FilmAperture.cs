@@ -67,6 +67,7 @@ namespace FlowFinalOriginal
         RenderTexture page, entrance;
         float entered=-1, ready=-1;
         LowerScreen firstFilm;
+        internal float ThoughtShade { get; set; }
         internal bool Available => light && SystemInfo.graphicsShaderLevel>=35;
         internal FilmAperture()
         {
@@ -298,9 +299,11 @@ namespace FlowFinalOriginal
                 if(source) film.BindPigment(light);
                 else light.SetVector("_PigmentUV",new Vector4(1,1,0,0));
                 light.SetVector("_Size",new Vector4(Screen.width,Screen.height,opacity,room.Family));
+                light.SetFloat("_ThoughtShade",reading ? 0 : ThoughtShade);
                 light.SetFloat("_HasFilm",source ? 1 : 0);
                 var cut=film ? film.CurrentCut : null;
                 light.SetFloat("_Journal",cut=="D-0" || cut=="D-0r" ? 1 : 0);
+                light.SetFloat("_JournalFade",film ? film.QuestionFilmFade : 0f);
                 // S0 tilts down to the shopping memo and returns to the aisle.
                 // Ease out of the perspective blend before the phone is raised.
                 float aisleTime=film && film.IsVideo ? ThoughtObjectTracks.ReviewProgress(cut,film.CutTime01) : film ? film.CutTime01 : 0;
@@ -332,6 +335,7 @@ namespace FlowFinalOriginal
                 }
                 if(!reading && film && film.WallFall)
                     DrawLight(film.WallFall,1);
+                if(!reading && film && film.QuestionStageActive) film.PaintQuestionOnPaper();
             }
             finally
             {
