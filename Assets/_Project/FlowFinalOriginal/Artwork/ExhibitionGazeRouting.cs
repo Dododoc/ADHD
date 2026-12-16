@@ -30,11 +30,18 @@ public sealed class FlowRehearsal
     public static void ClearPre() => before=null;
     internal static FlowRehearsal Current;
     internal static bool UsingEyes => Current != null && Current.eyes;
+    static readonly bool fixedGazeHits = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-fixedGazeHits") >= 0;
+    // Branches use one margin per axis. Never compound calibration and live jitter.
+    internal static Vector2 ChoiceHitScale => UsingEyes && !fixedGazeHits
+        ? Vector2.Max(Current.correction.HitScale, GazePad) : Vector2.one;
     // 12/17 운영 화면 미리보기의 시선 동그라미 (화면 비율 0~1, 아래가 0). 읽기만 함
     internal static Vector2 OperatorGaze; internal static bool OperatorGazeGood; internal static float OperatorGazeTime = -1f;
     // 12/17 관람객별 판정 여유 (VisitorGazeSpread). 시선 모드일 때만 1이 아님. 운영 화면은 읽기만 함
     internal static Vector2 GazePad => UsingEyes ? Current.spread.Scale : Vector2.one;
-    internal static Vector2 OperatorSpread; internal static Vector2 OperatorPad = Vector2.one; internal static bool OperatorPoor; internal static int OperatorSpreadCount;
+    internal static Vector2 OperatorSpread => UsingEyes ? Current.spread.Sigma : Vector2.zero;
+    internal static Vector2 OperatorPad => Current?.phase=="survey/intro" ? GazePad : ChoiceHitScale;
+    internal static bool OperatorPoor => UsingEyes && Current.spread.NeedsRecalibration;
+    internal static int OperatorSpreadCount => UsingEyes ? Current.spread.Count : 0;
     readonly VisitorGazeSpread spread = new();
     internal bool FreshAfter(double cutoff) => displayGood && displayTime>cutoff;
     static System.IO.StreamWriter reportWriter;
@@ -196,6 +203,8 @@ public sealed class FlowRehearsal
         global::FlowSurveyValidation.PoseBias transferable;
         global::FlowSurveyValidation.TransitionCheck.Lateral lateral;
         internal float Horizontal => lateral.bias;
+        // Belongs to this visit. Clearing temporary tracking state must not resize targets.
+        internal Vector2 HitScale { get; private set; } = Vector2.one;
         internal float AppliedX {get;private set;}
         internal bool Adaptive => transferable!=null;
         internal bool Carried { get; private set; }
@@ -209,6 +218,7 @@ public sealed class FlowRehearsal
             if(!poses.Contains(second.pose))return;
             var a=first.CheckedBias();
             var b=second.CheckedBias();
+            if(lateral.bias!=0 && b.HasValue)HitScale=second.ChoiceHitScale(b.Value,lateral);
             if(a.HasValue && b.HasValue && a.Value*b.Value>0 && second.BetterTransfer(first.pose))
                 transferable=first.pose;
         }
@@ -218,8 +228,9 @@ public sealed class FlowRehearsal
         public bool AddChecked(global::FlowSurveyValidation.TransitionCheck dots)
         {
             var bias=dots.CheckedBias();
-            if(!bias.HasValue)return false;
-            return Fit(dots.pose,bias);
+            if(!bias.HasValue || !Fit(dots.pose,bias))return false;
+            HitScale=dots.ChoiceHitScale(bias.Value,lateral);
+            return true;
         }
         public bool Fit(global::FlowSurveyValidation.PoseBias visit,float? bias)
         {
@@ -543,7 +554,8 @@ public sealed class FlowRehearsal
     {
         if(!refreshing)return;
         bool kept=!cancel && correction.AddChecked(post);
-        Note("POSE_REFRESH accepted="+kept+" count="+correction.Count);
+        if(kept)spread.Clear();
+        Note("POSE_REFRESH accepted="+kept+" count="+correction.Count+" hits="+ChoiceHitScale);
         flow.CalibrationPaused=false;
         refreshing=false;
         post=null;
@@ -980,8 +992,7 @@ public sealed class FlowRehearsal
             spread.Add(Vector2.Scale(uv-stream.Position,px)/Mathf.Max(1f,Screen.height),
                 thought.Owner>=0 || stream.Option>=0 || stream.Locked>=0);
             if(Mathf.Abs(spread.Scale.x-before.x)>.04f || Mathf.Abs(spread.Scale.y-before.y)>.04f)
-                Debug.Log(System.FormattableString.Invariant($"[시선 여유] 흔들림 가로 {spread.Sigma.x*Screen.height:F0}px 세로 {spread.Sigma.y*Screen.height:F0}px → 판정 여유 가로 {spread.Scale.x:P0} 세로 {spread.Scale.y:P0} (샘플 {spread.Count}, 재보정 권장 {spread.NeedsRecalibration})"));
-            OperatorSpread=spread.Sigma; OperatorPad=spread.Scale; OperatorPoor=spread.NeedsRecalibration; OperatorSpreadCount=spread.Count;
+                Debug.Log(System.FormattableString.Invariant($"[시선 여유] 흔들림 가로 {spread.Sigma.x*Screen.height:F0}px 세로 {spread.Sigma.y*Screen.height:F0}px → 판정 여유 가로 {OperatorPad.x:P0} 세로 {OperatorPad.y:P0} (샘플 {spread.Count}, 재보정 권장 {spread.NeedsRecalibration})"));
         }
         if(!Exhibition && (page!=null || phase=="camp/choose" || phase=="mart/choose"))
             Note(System.FormattableString.Invariant($"POSE {r.id} {phase} enabled={correction.Active} lower={below} dy={offset:F6} anchor={correction.Used} valid={stream.Valid} carry={correction.Carried} moving={motion.Moving} pos={stream.Position.x:F4},{stream.Position.y:F4} dx={correction.AppliedX:F6} away={screenReturn.Away}"));
@@ -1010,6 +1021,7 @@ public sealed class FlowRehearsal
             source=recovery.Tracker;
             recovery=null;
             correction=new UpperCorrection();
+            spread.Clear();
             if (source) source.SurveyFrameChecked+=Capture;
             bool ready=input==global::ExhibitionCalibration.PointerMode.EyeTracking &&
                        source && source.IsCalibrated && source.GazeCoverage=="original-fit";
@@ -1040,7 +1052,7 @@ public sealed class FlowRehearsal
 #endif
             Note($"PHASE {phase} -> {flow.Phase} gaze={eyes} previous_samples={samples}/{received}");
             phase=flow.Phase;
-            if(phase=="survey/intro") { spread.Clear(); OperatorPad=Vector2.one; OperatorPoor=false; OperatorSpreadCount=0; }   // 12/17 다음 관객은 처음부터 다시 잼
+            if(phase=="survey/intro") spread.Clear();   // 12/17 다음 관객은 처음부터 다시 잼
             samples=received=0;
             ResetRead();
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }
@@ -1141,7 +1153,7 @@ public sealed class FlowRehearsal
                 refreshText=Paired ? "9점 보정 유지" : "9점 보정 유지   ·   필요하면 3번으로 자세 보정";
                 refreshHint=(float)Now+3;
             }
-            Note($"POSE_BANK pre={added} count={correction.Count} one_check={!Paired} accepted={accepted}");
+            Note($"POSE_BANK pre={added} count={correction.Count} one_check={!Paired} accepted={accepted} hits={ChoiceHitScale}");
             if(Paired)Note(System.FormattableString.Invariant($"POSE_FOLLOW checked_transfer={correction.Adaptive} checked_horizontal={correction.Horizontal:F6}"));
             Note(System.FormattableString.Invariant($"POSE_FIT ready={correction.Active} y={bias:F7} scope=upper"));
             post=null;

@@ -359,6 +359,36 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             }
             return bias;
         }
+        // Only called for a fitted reference. Measure residual error in whole-wall
+        // coordinates once, giving each dot equal weight regardless of frame rate.
+        internal Vector2 ChoiceHitScale(float biasY, Lateral lateral)
+        {
+            var x=new List<float>();
+            var y=new List<float>();
+            var widths=new List<float>(3);
+            var heights=new List<float>(3);
+            for(int i=0;i<3;i++)
+            {
+                x.Clear();
+                y.Clear();
+                foreach(var sample in checks)
+                {
+                    if(sample.slot!=i)continue;
+                    x.Add(Mathf.Abs(sample.error.x-lateral.At(sample.face,sample.rotation)));
+                    y.Add(Mathf.Abs(sample.error.y-biasY));
+                }
+                if(x.Count<5)return Vector2.one;
+                x.Sort();
+                y.Sort();
+                // Ignore isolated spikes within a dot, then one outlying dot.
+                int q=3*(x.Count-1)/4;
+                widths.Add(x[q]);
+                heights.Add(y[q]);
+            }
+            return Vector2.one + .20f*new Vector2(
+                Mathf.InverseLerp(.025f,.075f,Mid(widths)),
+                Mathf.InverseLerp(.018f,.050f,Mid(heights)));
+        }
         readonly double[] first={-1,-1,-1}, last={-1,-1,-1};
         internal void ReadProbe(UniGazeReply r)
         {
