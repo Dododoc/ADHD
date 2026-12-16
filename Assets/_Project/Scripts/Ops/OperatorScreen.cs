@@ -3,6 +3,7 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -74,7 +75,7 @@ namespace ADHD.Ops
             Debug.Log($"[Ops] 운영 화면 켬 (디스플레이 {display}, {Display.displays.Length}개)");
         }
 
-        void OnDestroy() { Application.logMessageReceived -= OnLog; if (shot) shot.Release(); if (Instance == this) Instance = null; }
+        void OnDestroy() { Application.logMessageReceived -= OnLog; RenderPipelineManager.endCameraRendering -= OnEndCamera; Camera.onPostRender -= OnPostCamera; if (shot) shot.Release(); if (Instance == this) Instance = null; }
 
         void OnLog(string msg, string stack, LogType type)
         {
@@ -257,25 +258,45 @@ namespace ADHD.Ops
             UpdateStatus();
         }
 
+        // 12/17: 프레임 끝(WaitForEndOfFrame)에 찍으면 모니터가 둘일 때 마지막에 그려진 운영 화면 자신이 찍혀 미리보기가 거울처럼 겹쳤음.
+        // Unity 문서대로 관객 화면(0번 디스플레이)의 마지막 카메라가 끝난 직후에 찍는다. (위 화면의 OnGUI 글자는 이 시점 뒤에 그려져 미리보기에 안 보일 수 있음)
+        bool wantShot; bool hooked;
         void LateUpdate()
         {
             if (!shown || display == 0 || Time.unscaledTime < nextShot) return;   // 에디터 시험(관객 화면 위에 덮음)에선 자기 자신을 비추므로 캡처 안 함
             nextShot = Time.unscaledTime + .1f;
-            StartCoroutine(Capture());
+            if (!hooked) { hooked = true; RenderPipelineManager.endCameraRendering += OnEndCamera; Camera.onPostRender += OnPostCamera; }
+            wantShot = true;
         }
 
-        System.Collections.IEnumerator Capture()
+        static Camera LastMainCamera()
         {
-            yield return new WaitForEndOfFrame();
-            int w = Screen.width, h = Screen.height;
-            if (!shot || shot.width != w || shot.height != h)
+            Camera last = null;
+            foreach (var c in Camera.allCameras)
+                if (c.targetDisplay == 0 && c.targetTexture == null && (last == null || c.depth >= last.depth)) last = c;
+            return last;
+        }
+
+        void OnEndCamera(ScriptableRenderContext _, Camera cam) => OnPostCamera(cam);
+
+        void OnPostCamera(Camera cam)
+        {
+            if (!wantShot || cam != LastMainCamera()) return;
+            wantShot = false;
+            try
             {
-                if (shot) shot.Release();
-                shot = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32);
-                preview.texture = shot;
-                preview.uvRect = SystemInfo.graphicsUVStartsAtTop ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
+                int w = Screen.width, h = Screen.height;
+                if (w < 16 || h < 16) return;
+                if (!shot || shot.width != w || shot.height != h)
+                {
+                    if (shot) shot.Release();
+                    shot = new RenderTexture(w, h, 0, RenderTextureFormat.ARGB32);
+                    preview.texture = shot;
+                    preview.uvRect = SystemInfo.graphicsUVStartsAtTop ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
+                }
+                ScreenCapture.CaptureScreenshotIntoRenderTexture(shot);
             }
-            ScreenCapture.CaptureScreenshotIntoRenderTexture(shot);
+            catch (Exception e) { Debug.LogWarning("[Ops] 미리보기 캡처 실패: " + e.Message); }
         }
 
         // ---------- 상태 ----------

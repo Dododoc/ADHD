@@ -32,3 +32,4 @@
 | 12/17 생각 원본 | `Tools/build_flow.py`에서 `THOUGHT_SOURCE = "before"`로 바꾸고 `python Tools/build_flow.py --thoughts-only` 실행. 새 원본은 `"all1217"`. 폰 좌표 등 다른 항목은 유지된다. |
 | 12/17 흐르는 생각 | `OriginalMediaArtFlow`의 `oneAtATime`을 끄면 대기와 간격 제한이 풀린다. 기본값은 `minReadSeconds=1.2`, `maxDelaySeconds=1.5`, `gapSeconds=0.4`, `normalParticleScale=0.7`, `mustScale=1.2`. |
 | 12/17 마지막 질문 | `LowerScreen`에서 `questionStage1217`을 끄면 기존 일기장 질문 연출과 `question_rise`만 사용한다. |
+| 12/17 운영 화면 미리보기: 프레임 끝 대신 관객 화면 마지막 카메라 직후에 찍음 (모니터 둘일 때 운영 화면 자신이 거울처럼 찍히던 것) | `OperatorScreen.cs` LateUpdate를 예전 Capture() 코루틴으로 (git 47d… 이전 판) |
