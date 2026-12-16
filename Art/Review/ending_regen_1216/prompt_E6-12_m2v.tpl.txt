@@ -1,0 +1,25 @@
+[전제: 렌더는 아직 없음. Blender에서 렌더 때만(저장 안 함) ① 친구 B 기둥 숨김(빈 의자, E6-3과 같음) ② 옆 가족 숨김 ③ 상자 뚜껑 위에 흰 접시 더미 · 흰 마시멜로 봉지 · 긴 꼬치 두 개를 단순한 도형으로 놓음 ④ 봉지만 3.4~4.0초에 뚜껑에서 떠올라 화면 오른쪽 아래(눈에서 약 32cm)로 오고 그 뒤 카메라에 붙어 따라옴(팔은 렌더에 없음). 카메라는 지금 E6-1 · E6-2 렌더 그대로(상자 쪽 → 테이블 · 모닥불 쪽). 렌더 144 + 끝 24 멈춤 = 7초.]
+
+{{VID}} is only a crude low-poly 3D blockout of a first-person shot. Use it ONLY for the camera path, camera height, timing, where each person stands, and where the white bag moves. Copy its camera exactly, frame by frame: the same head turn down to the left toward the box and the backpack, the same pause, the same turn back to the right toward the table and the fire; the camera stays at the same place (I am sitting in my camping chair) and only my head turns; no extra camera moves, no cuts, no zoom. Do NOT copy its flat colors, plain surfaces or simple shapes.
+
+Rebuild every surface in the look of {{LOOK}} and {{STYLE}}: the same campsite at night after dinner, soft realistic 3D shading, warm orange glow from the tent and the fire pit, a dark blue sky with small stars, pine trees. Keep every object where {{VID}} puts it: the wooden slat table with the large bowls, the used white plates with a few leftover meat pieces and chopsticks, cups, crumpled tissues, the tied cloth sack and a small black phone; the EMPTY folding chair with a tall dark backrest behind the table (nobody sits in it); the beige storage box with a black handle and the olive-green backpack on the ground at the lower left; the orange tent, the fire pit with flames, the stacked logs, the dark round grill at the right edge. The brown spilled sauce stain on the ground stays the same small brown shape and never turns red. The top quarter of the frame stays dark.
+
+ON THE LID OF THE STORAGE BOX (important): a neat stack of five clean white plates, and next to it a soft, puffy, white plastic bag of marshmallows (you can see the round white marshmallows through the bag) with two long thin metal roasting skewers lying beside it. They are exactly where the simple shapes are in {{VID}}.
+
+WHAT HAPPENS (first person, a young man sitting in his camping chair after dinner):
+- 0 s to 1.0 s: I look at the table. (A friend off-screen asks me to bring clean plates.)
+- 1.0 s to 2.3 s: my head turns down to the left toward the storage box where the clean plates are (natural head turn: starts slowly, fastest in the middle, settles).
+- 2.3 s to 3.4 s: I look at the box lid: the stack of clean plates, and right next to it the bag of marshmallows and the skewers.
+- 3.4 s to 4.0 s: my right hand comes up from the bottom of the frame and reaches toward the plates, but at the last moment it moves past them and grabs the marshmallow bag instead, lifting it up.
+- 4.0 s to 5.3 s: holding the bag low at the lower right of the view, my head turns back to the right, up to the table and the fire pit with its flames behind it. The stack of plates stays behind on the box lid, untouched.
+- 5.3 s to 7.0 s: I look past the table at the fire with the marshmallow bag in my hand, eager to roast; only a small breathing sway.
+
+HANDS (read carefully). {{VID}} has NO hands and NO arms at all: only the white bag moves there on its own. Draw the viewer's own real right hand only from 3.4 s on: it holds the top of the bag, fingers wrapped around the crinkled plastic, low in the lower right of the frame, the forearm leaving the frame at the bottom edge. Hand as in {{HANDS}}: an adult hand with exactly five fingers, natural warm skin, short clean nails, no ring, no watch, a grey hoodie cuff at the wrist. Never a second hand holding the plates, never a third hand, never fingers merging into the bag, never a flat block or mitten shape. Before 3.4 s no hands appear.
+
+THE COLORED COLUMNS ARE ONLY MARKERS FOR REAL PEOPLE. In {{VID}} every person is shown as a smooth colored column with a round pale head, with no arms and no legs. These columns only mark WHERE a person is. In the video there are NO columns, cylinders, capsules, mannequins, statues or faceless figures at all: every column becomes the matching real, living person with real arms, hands, legs and clothes, moving naturally.
+- the NAVY-BLUE column = my friend Minsu ({{MINSU}}): a young man in a navy T-shirt and dark trousers, standing near the left end of the table; mostly only his legs and lower body show.
+- the DARK-RED column far away by the stacked logs = my friend ({{FRIEND_C}}): a young man in a red T-shirt, poking the fire with a stick.
+Only these two people are visible. The folding chair behind the table stays empty. Nobody else anywhere.
+
+PHONE: the small phone on the table stays a plain black rectangle with a switched-off black screen; nothing lights up.
+No floating particles. No readable text anywhere (the marshmallow bag has no printed words). No smoke bands in the sky. Stylized 3D animation look matching {{LOOK}}.

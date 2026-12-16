@@ -1,0 +1,170 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [09:33:49.953, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [09:33:49.966, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [09:33:49.988, client_lib.py:163]
+BlenderMCP addon registered
+Created history step 159635aa-b571-4b4e-aed9-838a029cff6c
+ℹ️  blendkit: Created new search history step [09:33:50.069, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:33:50.070, download.py:465]
+00:27.625  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Video\A_1211\render\fix1212\camp_pillar_1215\camp_previz_render.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:33:51.697, download.py:465]
+HIDE_1215 31 ['CHR_nfam0_adult', 'CHR_nfam0_kid', 'CHR_nfam1_dad', 'CHR_nfam1_kid', 'CHR_nfam1_mom', 'FP_body']
+LOOK_AROUND E2-2 4992 72 [(20.0, 2.0), (-12.0, -2.0), (-2.0, 0.0)]
+LOOK_AROUND E2-2b 5136 72 [(20.0, 2.0), (-12.0, -2.0), (-2.0, 0.0)]
+LOOK_VMAX_DEG_S 59.9
+01:17.593  render           | Video append frame 4992
+01:23.843  render           | Video append frame 4993
+01:28.281  render           | Video append frame 4994
+01:32.109  render           | Video append frame 4995
+01:36.312  render           | Video append frame 4996
+01:44.296  render           | Video append frame 4997
+01:59.984  render           | Video append frame 4998
+02:11.296  render           | Video append frame 4999
+02:19.156  render           | Video append frame 5000
+02:22.328  render           | Video append frame 5001
+02:27.500  render           | Video append frame 5002
+02:34.312  render           | Video append frame 5003
+02:39.406  render           | Video append frame 5004
+02:47.031  render           | Video append frame 5005
+02:57.046  render           | Video append frame 5006
+03:07.187  render           | Video append frame 5007
+03:12.187  render           | Video append frame 5008
+03:22.937  render           | Video append frame 5009
+03:28.484  render           | Video append frame 5010
+03:38.234  render           | Video append frame 5011
+03:42.437  render           | Video append frame 5012
+03:49.031  render           | Video append frame 5013
+03:54.625  render           | Video append frame 5014
+03:59.359  render           | Video append frame 5015
+04:03.812  render           | Video append frame 5016
+04:06.781  render           | Video append frame 5017
+04:09.750  render           | Video append frame 5018
+04:13.390  render           | Video append frame 5019
+04:16.796  render           | Video append frame 5020
+04:20.390  render           | Video append frame 5021
+04:23.890  render           | Video append frame 5022
+04:26.843  render           | Video append frame 5023
+04:30.062  render           | Video append frame 5024
+04:33.500  render           | Video append frame 5025
+04:37.656  render           | Video append frame 5026
+04:41.000  render           | Video append frame 5027
+04:44.781  render           | Video append frame 5028
+04:48.593  render           | Video append frame 5029
+04:51.875  render           | Video append frame 5030
+04:55.375  render           | Video append frame 5031
+04:58.765  render           | Video append frame 5032
+05:03.062  render           | Video append frame 5033
+05:07.578  render           | Video append frame 5034
+05:11.984  render           | Video append frame 5035
+05:15.218  render           | Video append frame 5036
+05:19.031  render           | Video append frame 5037
+05:22.484  render           | Video append frame 5038
+05:25.921  render           | Video append frame 5039
+05:30.171  render           | Video append frame 5040
+05:34.671  render           | Video append frame 5041
+05:38.328  render           | Video append frame 5042
+05:42.625  render           | Video append frame 5043
+05:46.156  render           | Video append frame 5044
+05:49.812  render           | Video append frame 5045
+05:53.453  render           | Video append frame 5046
+05:57.156  render           | Video append frame 5047
+06:00.921  render           | Video append frame 5048
+06:05.265  render           | Video append frame 5049
+06:12.921  render           | Video append frame 5050
+06:20.953  render           | Video append frame 5051
+06:28.796  render           | Video append frame 5052
+06:36.375  render           | Video append frame 5053
+06:41.718  render           | Video append frame 5054
+06:48.421  render           | Video append frame 5055
+06:55.187  render           | Video append frame 5056
+07:00.468  render           | Video append frame 5057
+07:06.390  render           | Video append frame 5058
+07:11.968  render           | Video append frame 5059
+07:17.703  render           | Video append frame 5060
+07:23.656  render           | Video append frame 5061
+07:38.921  render           | Video append frame 5062
+07:49.625  render           | Video append frame 5063
+PREV_OK E2-2 72 5.69 s/frame
+07:58.343  render           | Video append frame 5136
+08:03.171  render           | Video append frame 5137
+08:08.406  render           | Video append frame 5138
+08:11.593  render           | Video append frame 5139
+08:15.140  render           | Video append frame 5140
+08:19.156  render           | Video append frame 5141
+08:23.156  render           | Video append frame 5142
+08:28.609  render           | Video append frame 5143
+08:33.593  render           | Video append frame 5144
+08:38.656  render           | Video append frame 5145
+08:43.515  render           | Video append frame 5146
+08:48.578  render           | Video append frame 5147
+08:52.875  render           | Video append frame 5148
+08:56.687  render           | Video append frame 5149
+08:59.828  render           | Video append frame 5150
+09:03.937  render           | Video append frame 5151
+09:08.359  render           | Video append frame 5152
+09:12.328  render           | Video append frame 5153
+09:16.031  render           | Video append frame 5154
+09:19.453  render           | Video append frame 5155
+09:23.296  render           | Video append frame 5156
+09:27.593  render           | Video append frame 5157
+09:31.546  render           | Video append frame 5158
+09:34.859  render           | Video append frame 5159
+09:37.843  render           | Video append frame 5160
+09:41.953  render           | Video append frame 5161
+09:46.421  render           | Video append frame 5162
+09:51.546  render           | Video append frame 5163
+09:55.156  render           | Video append frame 5164
+09:59.531  render           | Video append frame 5165
+10:03.734  render           | Video append frame 5166
+10:07.796  render           | Video append frame 5167
+10:12.203  render           | Video append frame 5168
+10:17.125  render           | Video append frame 5169
+10:23.140  render           | Video append frame 5170
+10:28.078  render           | Video append frame 5171
+10:31.906  render           | Video append frame 5172
+10:36.046  render           | Video append frame 5173
+10:40.593  render           | Video append frame 5174
+10:44.468  render           | Video append frame 5175
+10:48.328  render           | Video append frame 5176
+10:52.859  render           | Video append frame 5177
+10:59.453  render           | Video append frame 5178
+11:04.109  render           | Video append frame 5179
+11:08.500  render           | Video append frame 5180
+11:12.500  render           | Video append frame 5181
+11:16.203  render           | Video append frame 5182
+11:20.406  render           | Video append frame 5183
+11:25.296  render           | Video append frame 5184
+11:37.156  render           | Video append frame 5185
+11:59.656  render           | Video append frame 5186
+12:15.234  render           | Video append frame 5187
+12:26.421  render           | Video append frame 5188
+12:34.625  render           | Video append frame 5189
+12:42.046  render           | Video append frame 5190
+12:54.609  render           | Video append frame 5191
+13:07.859  render           | Video append frame 5192
+13:24.343  render           | Video append frame 5193
+13:44.000  render           | Video append frame 5194
+13:54.890  render           | Video append frame 5195
+14:09.875  render           | Video append frame 5196
+14:23.562  render           | Video append frame 5197
+14:35.265  render           | Video append frame 5198
+14:45.828  render           | Video append frame 5199
+14:55.109  render           | Video append frame 5200
+15:06.765  render           | Video append frame 5201
+15:15.437  render           | Video append frame 5202
+15:23.437  render           | Video append frame 5203
+15:30.718  render           | Video append frame 5204
+15:43.609  render           | Video append frame 5205
+15:49.546  render           | Video append frame 5206
+15:58.203  render           | Video append frame 5207
+PREV_OK E2-2b 72 6.82 s/frame
+PREV_DONE
+ℹ️  blendkit: Unregistering Blendkit add-on [09:49:27.083, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:49:27.148, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,170 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [09:43:52.810, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [09:43:52.818, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [09:43:52.827, client_lib.py:163]
+BlenderMCP addon registered
+Created history step a15179ed-6ce4-4e2b-8b6d-686206d61cc2
+ℹ️  blendkit: Created new search history step [09:43:52.876, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:43:52.878, download.py:465]
+00:22.391  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Video\A_1211\render\fix1212\camp_pillar_1215\camp_previz_render.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:43:55.311, download.py:465]
+HIDE_1215 46 ['VAR_fsit', 'VAR_fsit_cup', 'CHR_nfam0_adult', 'CHR_nfam0_kid', 'CHR_nfam1_dad', 'CHR_nfam1_kid', 'CHR_nfam1_mom', 'PROP_floor_stain', 'PROP_floor_stain_hi', 'PROP_floor_stain_drop0', 'PROP_floor_stain_drop1', 'PROP_floor_stain_drop2', 'PROP_floor_stain_drop3', 'PROP_floor_stain_drop4', 'PROP_floor_stain_drop5', 'FP_body']
+D:\Projects\ADHD\ADHD\Art\Video\A_1211\render\fix1216\E6\props_E6_1216.py:12: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new(name); m.use_nodes = True
+E6_CAM extra yaw 12.0 pitch -4.0 yaw span 50.1 peak deg/s 54.8
+E6_PROPS plates (-1.1, 0.64) bag (-1.33, 0.64) grab 3.4 4.0 hand (0.10000000149011612, -0.07999999821186066, -0.28999999165534973)
+01:29.563  render           | Video append frame 6324
+01:51.594  render           | Video append frame 6325
+02:07.516  render           | Video append frame 6326
+02:17.625  render           | Video append frame 6327
+02:25.657  render           | Video append frame 6328
+02:32.907  render           | Video append frame 6329
+02:46.985  render           | Video append frame 6330
+02:59.610  render           | Video append frame 6331
+03:16.297  render           | Video append frame 6332
+03:35.313  render           | Video append frame 6333
+03:46.204  render           | Video append frame 6334
+04:00.954  render           | Video append frame 6335
+04:15.344  render           | Video append frame 6336
+04:27.469  render           | Video append frame 6337
+04:37.407  render           | Video append frame 6338
+04:46.813  render           | Video append frame 6339
+04:58.344  render           | Video append frame 6340
+05:07.094  render           | Video append frame 6341
+05:14.844  render           | Video append frame 6342
+05:21.750  render           | Video append frame 6343
+05:35.188  render           | Video append frame 6344
+05:40.797  render           | Video append frame 6345
+05:49.438  render           | Video append frame 6346
+05:55.000  render           | Video append frame 6347
+05:59.829  render           | Video append frame 6348
+06:03.532  render           | Video append frame 6349
+06:07.454  render           | Video append frame 6350
+06:12.125  render           | Video append frame 6351
+06:16.000  render           | Video append frame 6352
+06:20.875  render           | Video append frame 6353
+06:27.610  render           | Video append frame 6354
+06:33.844  render           | Video append frame 6355
+06:42.235  render           | Video append frame 6356
+06:49.891  render           | Video append frame 6357
+06:56.157  render           | Video append frame 6358
+07:02.188  render           | Video append frame 6359
+07:05.594  render           | Video append frame 6360
+07:09.735  render           | Video append frame 6361
+07:14.282  render           | Video append frame 6362
+07:18.235  render           | Video append frame 6363
+07:22.172  render           | Video append frame 6364
+07:25.625  render           | Video append frame 6365
+07:29.125  render           | Video append frame 6366
+07:32.719  render           | Video append frame 6367
+07:36.157  render           | Video append frame 6368
+07:39.250  render           | Video append frame 6369
+07:42.891  render           | Video append frame 6370
+07:46.454  render           | Video append frame 6371
+07:49.969  render           | Video append frame 6372
+07:53.532  render           | Video append frame 6373
+07:57.375  render           | Video append frame 6374
+08:00.766  render           | Video append frame 6375
+08:03.704  render           | Video append frame 6376
+08:06.641  render           | Video append frame 6377
+08:09.657  render           | Video append frame 6378
+08:12.875  render           | Video append frame 6379
+08:16.188  render           | Video append frame 6380
+08:19.250  render           | Video append frame 6381
+08:22.344  render           | Video append frame 6382
+08:26.313  render           | Video append frame 6383
+08:29.407  render           | Video append frame 6384
+08:32.282  render           | Video append frame 6385
+08:35.204  render           | Video append frame 6386
+08:38.157  render           | Video append frame 6387
+08:41.532  render           | Video append frame 6388
+08:44.782  render           | Video append frame 6389
+08:47.860  render           | Video append frame 6390
+08:50.750  render           | Video append frame 6391
+08:53.563  render           | Video append frame 6392
+08:56.375  render           | Video append frame 6393
+08:59.500  render           | Video append frame 6394
+09:02.344  render           | Video append frame 6395
+09:06.047  render           | Video append frame 6396
+09:10.110  render           | Video append frame 6397
+09:12.829  render           | Video append frame 6398
+09:15.547  render           | Video append frame 6399
+09:18.235  render           | Video append frame 6400
+09:20.954  render           | Video append frame 6401
+09:23.829  render           | Video append frame 6402
+09:28.204  render           | Video append frame 6403
+09:32.329  render           | Video append frame 6404
+09:36.985  render           | Video append frame 6405
+09:40.610  render           | Video append frame 6406
+09:44.469  render           | Video append frame 6407
+09:48.094  render           | Video append frame 6408
+09:51.282  render           | Video append frame 6409
+09:54.579  render           | Video append frame 6410
+09:58.313  render           | Video append frame 6411
+10:01.969  render           | Video append frame 6412
+10:05.188  render           | Video append frame 6413
+10:08.844  render           | Video append frame 6414
+10:12.407  render           | Video append frame 6415
+10:15.844  render           | Video append frame 6416
+10:19.907  render           | Video append frame 6417
+10:23.969  render           | Video append frame 6418
+10:28.344  render           | Video append frame 6419
+10:31.735  render           | Video append frame 6420
+10:35.391  render           | Video append frame 6421
+10:38.813  render           | Video append frame 6422
+10:42.047  render           | Video append frame 6423
+10:45.719  render           | Video append frame 6424
+10:49.204  render           | Video append frame 6425
+10:52.407  render           | Video append frame 6426
+10:56.329  render           | Video append frame 6427
+10:59.969  render           | Video append frame 6428
+11:03.250  render           | Video append frame 6429
+11:06.610  render           | Video append frame 6430
+11:10.235  render           | Video append frame 6431
+11:13.797  render           | Video append frame 6432
+11:17.110  render           | Video append frame 6433
+11:20.844  render           | Video append frame 6434
+11:24.532  render           | Video append frame 6435
+11:28.063  render           | Video append frame 6436
+11:31.829  render           | Video append frame 6437
+11:35.579  render           | Video append frame 6438
+11:39.266  render           | Video append frame 6439
+11:43.375  render           | Video append frame 6440
+11:47.985  render           | Video append frame 6441
+11:51.829  render           | Video append frame 6442
+11:55.672  render           | Video append frame 6443
+11:59.875  render           | Video append frame 6444
+12:03.579  render           | Video append frame 6445
+12:07.375  render           | Video append frame 6446
+12:10.797  render           | Video append frame 6447
+12:14.766  render           | Video append frame 6448
+12:19.141  render           | Video append frame 6449
+12:23.016  render           | Video append frame 6450
+12:26.750  render           | Video append frame 6451
+12:30.454  render           | Video append frame 6452
+12:34.125  render           | Video append frame 6453
+12:37.907  render           | Video append frame 6454
+12:41.282  render           | Video append frame 6455
+12:44.657  render           | Video append frame 6456
+12:48.469  render           | Video append frame 6457
+12:52.329  render           | Video append frame 6458
+12:55.704  render           | Video append frame 6459
+12:59.579  render           | Video append frame 6460
+13:03.188  render           | Video append frame 6461
+13:07.282  render           | Video append frame 6462
+13:11.016  render           | Video append frame 6463
+13:14.969  render           | Video append frame 6464
+13:18.672  render           | Video append frame 6465
+13:21.954  render           | Video append frame 6466
+13:25.329  render           | Video append frame 6467
+PREV_OK E6-1+E6-2 144 5.16 s/frame
+PREV_DONE
+ℹ️  blendkit: Unregistering Blendkit add-on [09:57:01.996, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:57:02.040, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

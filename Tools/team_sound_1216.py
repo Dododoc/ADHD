@@ -111,6 +111,7 @@ def plan(team):
                    ("M1-3c", [1.9, 2.4]), ("K2f-1", [2.15]), ("K2f-1m", [2.15]), ("K2f-1n", [2.15])]:   # 고기 팩 비닐
         for i, at in enumerate(ats): out.append(S(f"t16_meat_{c}_{i}", c, at, F("sfx16_meat_crinkle"), 0.4))
     out += [S("t16_pack_M23s", "M2-3s", 8.3, F("sfx16_pack_rustle"), 0.45), S("t16_pack_E52", "E5-2", 2.3, F("sfx16_pack_rustle"), 0.4)]
+    out += [S(f"t16_pack_{c}", c, 0.0, F("sfx16_pack_rustle"), 0.45) for c in ("E6-2", "E6-2d")]   # 12/16 저녁 마시멜로 판: 봉지를 집어 드는 순간
     out += [S("t16_toy_K0k1", "K0k-1", 0.8, F("sfx16_toy_rattle"), 0.4), S("t16_toy_M52k", "M5-2k", 7.4, F("sfx16_toy_rattle"), 0.25),
             S("t16_toy_K0k2", "K0k-2", 4.4, F("sfx16_toy_rattle"), 0.22)]
     out += [S("t16_can_M62_b", "M6-2", 10.9, F("sfx16_can_set"), 0.3),   # 두 번째 캔이 첫 캔에 닿음 (파일은 캔 내려놓는 툭)

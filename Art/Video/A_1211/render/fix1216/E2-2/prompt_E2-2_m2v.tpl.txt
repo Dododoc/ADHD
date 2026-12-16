@@ -1,0 +1,32 @@
+{{VID}} is only a crude low-poly 3D blockout of a first-person shot. Use it ONLY for the camera path, camera height, timing, and where each person stands or sits. Copy its camera exactly, frame by frame: the same quick head turns to the right, then to the left, then back, with the same short pauses in between; the camera stays at the same place (I am sitting in my camping chair next to the grill) and only my head turns; no extra camera moves, no cuts, no zoom. Do NOT copy its flat colors, plain surfaces or simple shapes.
+
+START. The first frame is exactly the start image {{START}}: the tarp with the string lights, the orange tent, Minsu at the prep table under the tarp, my friend in olive in her folding chair with a cup, the table with the food, the grill with raw pork belly at the bottom right, and the two boxes at the bottom left, all exactly as in the start image. The video continues smoothly from it in that exact look; {{STYLE}} only adds soft realistic shading and clean surfaces.
+
+WHAT HAPPENS (first person, a restless young man who keeps looking around at every little sound):
+- 0 s to 0.15 s: I look at the tent and the prep table.
+- 0.15 s to 0.95 s: my head turns quickly to the right toward the fire pit and the stacked logs, as if I heard a sound there (a natural head turn: starts slowly, fastest in the middle, settles).
+- 0.95 s to 1.3 s: I stop and stare at the fire pit for a moment.
+- 1.3 s to 2.3 s: my head swings back past the tent and further to the left, toward the dark trees and the tarp pole and guy lines at the left, looking a little downward, as if something rustled there. The beige box with a black handle and the olive-green box at the lower left come further into view.
+- 2.3 s to 2.65 s: I stop and stare into the dark at the left.
+- 2.65 s to 3.0 s: my head comes back a little to the right, to the tent again.
+- 3.0 s to 4.0 s: I hold still with only a small breathing sway.
+Wherever my head turns, the newly seen places are only what {{VID}} shows there: the fire pit with flames, the stacked logs, the far chairs and tents, the dark pine trees, the tarp pole, the guy lines and the dark ground. Nothing new appears.
+
+THE COLORED COLUMNS ARE ONLY MARKERS FOR REAL PEOPLE. In {{VID}} every person is shown as a smooth colored column with a round head, with no arms and no legs. These columns only mark WHERE a person is. In the video there are NO columns, cylinders, capsules, mannequins, statues or faceless figures at all: every column becomes the matching real, living person with a real face, hair, arms, hands, legs and clothes, moving naturally. The missing arms and legs of the columns do NOT mean the people lack them.
+- the NAVY-BLUE column at the prep table under the tarp = my friend Minsu ({{MINSU}}), exactly as in the start image: a young man in a navy T-shirt and dark trousers. He stands with his back to me at the prep table, cutting and arranging food with both hands the whole time.
+- the GREEN column in the folding chair = my friend ({{FRIEND_B}}), exactly as in the start image: a young woman in an olive T-shirt and dark grey leggings with a dark ponytail. Her face, hair and clothes match {{FRIEND_B}} in every frame.
+- the DARK-RED column by the stacked logs at the right edge (seen only while I look right, about 0.8 s to 1.6 s) = my friend ({{FRIEND_C}}): a young man in a red T-shirt; he picks up a log and puts it on the fire.
+Only these three friends are at this campsite. Nobody else anywhere.
+
+MY FRIEND IN THE CHAIR:
+- 0 s to 2.4 s: she sits relaxed, holding a paper cup in her right hand, sipping from it, looking toward the fire.
+- 2.4 s to 2.8 s: she notices me looking around and turns her head toward me (her upper body turns a little too).
+- 2.8 s to 4.0 s: looking at me with a puzzled, amused half smile, she says a short sentence to me (her mouth moves naturally for about one second), then raises her eyebrows and waits. The cup stays in her hand.
+Her face is clearly visible from 2.8 s on: two eyes, nose, mouth.
+
+Everyone is relaxed and alive the whole time, never stiff: elbows bend, hands move, heads turn, bodies sway a little.
+
+HANDS: my own hands and arms never appear.
+THE GRILL: raw pink pork belly strips lie on the grate and stay raw; no tongs float anywhere.
+PHONE: the small phone on the table stays a plain black rectangle with a switched-off black screen; nothing lights up.
+No floating particles. No readable text anywhere. The thin wavy band in the sky of {{VID}} is only a faint smoke wisp, as in the start image: very faint soft smoke. The top of the frame stays dark: night sky, the tarp, string lights and dark trees only. Stylized 3D animation look matching {{START}}.

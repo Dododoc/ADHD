@@ -1,0 +1,95 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [09:24:51.280, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [09:24:51.284, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [09:24:51.291, client_lib.py:163]
+BlenderMCP addon registered
+Created history step 856d9815-4c8d-4bd6-8bf6-7bd552930888
+ℹ️  blendkit: Created new search history step [09:24:51.328, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:24:51.330, download.py:465]
+00:09.907  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Video\A_1211\render\fix1212\camp_pillar_1215\camp_previz_render.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:24:52.681, download.py:465]
+HIDE_1215 31 ['CHR_nfam0_adult', 'CHR_nfam0_kid', 'CHR_nfam1_dad', 'CHR_nfam1_kid', 'CHR_nfam1_mom', 'FP_body']
+CAM_PITCH 4656 72 5.0 parent None constraints []
+00:29.422  render           | Video append frame 4656
+00:34.344  render           | Video append frame 4657
+00:39.172  render           | Video append frame 4658
+00:43.141  render           | Video append frame 4659
+00:46.704  render           | Video append frame 4660
+00:50.547  render           | Video append frame 4661
+00:54.485  render           | Video append frame 4662
+00:57.657  render           | Video append frame 4663
+01:00.532  render           | Video append frame 4664
+01:03.641  render           | Video append frame 4665
+01:07.375  render           | Video append frame 4666
+01:12.172  render           | Video append frame 4667
+01:16.704  render           | Video append frame 4668
+01:20.485  render           | Video append frame 4669
+01:24.532  render           | Video append frame 4670
+01:28.704  render           | Video append frame 4671
+01:32.297  render           | Video append frame 4672
+01:35.469  render           | Video append frame 4673
+01:38.329  render           | Video append frame 4674
+01:41.813  render           | Video append frame 4675
+01:45.625  render           | Video append frame 4676
+01:49.625  render           | Video append frame 4677
+01:54.094  render           | Video append frame 4678
+01:57.688  render           | Video append frame 4679
+02:00.625  render           | Video append frame 4680
+02:03.750  render           | Video append frame 4681
+02:06.813  render           | Video append frame 4682
+02:11.219  render           | Video append frame 4683
+02:15.641  render           | Video append frame 4684
+02:19.219  render           | Video append frame 4685
+02:23.422  render           | Video append frame 4686
+02:27.469  render           | Video append frame 4687
+02:32.516  render           | Video append frame 4688
+02:35.954  render           | Video append frame 4689
+02:39.438  render           | Video append frame 4690
+02:42.938  render           | Video append frame 4691
+02:47.329  render           | Video append frame 4692
+02:52.219  render           | Video append frame 4693
+02:56.547  render           | Video append frame 4694
+03:00.125  render           | Video append frame 4695
+03:03.532  render           | Video append frame 4696
+03:07.969  render           | Video append frame 4697
+03:12.750  render           | Video append frame 4698
+03:17.047  render           | Video append frame 4699
+03:21.047  render           | Video append frame 4700
+03:24.907  render           | Video append frame 4701
+03:29.516  render           | Video append frame 4702
+03:34.438  render           | Video append frame 4703
+03:39.500  render           | Video append frame 4704
+03:44.750  render           | Video append frame 4705
+03:48.969  render           | Video append frame 4706
+03:54.579  render           | Video append frame 4707
+03:58.954  render           | Video append frame 4708
+04:03.125  render           | Video append frame 4709
+04:06.579  render           | Video append frame 4710
+04:09.719  render           | Video append frame 4711
+04:13.204  render           | Video append frame 4712
+04:17.672  render           | Video append frame 4713
+04:22.172  render           | Video append frame 4714
+04:27.063  render           | Video append frame 4715
+04:30.829  render           | Video append frame 4716
+04:34.844  render           | Video append frame 4717
+04:38.344  render           | Video append frame 4718
+04:41.579  render           | Video append frame 4719
+04:44.797  render           | Video append frame 4720
+04:49.282  render           | Video append frame 4721
+04:53.813  render           | Video append frame 4722
+04:58.000  render           | Video append frame 4723
+05:02.125  render           | Video append frame 4724
+05:06.594  render           | Video append frame 4725
+05:10.813  render           | Video append frame 4726
+05:15.016  render           | Video append frame 4727
+PREV_OK E1-1 72 4.15 s/frame
+PREV_DONE
+ℹ️  blendkit: Unregistering Blendkit add-on [09:29:59.708, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [09:29:59.721, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

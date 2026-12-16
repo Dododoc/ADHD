@@ -128,8 +128,8 @@ def main():
     sfx = [  # (id, file, cut, at, vol)
         ("s_clatter_E21", s_clatter, "E2-1", 0.05, 0.5),      # 두리번의 이유 (화면 밖 소리, 엔딩 검토 E2)
         ("s_clatter_E21b", s_clatter, "E2-1b", 0.05, 0.5),
-        ("s_clatter_E22", s_clatter, "E2-2", 0.8, 0.4),       # 12/15 두리번 편집: 0.96초부터 그릴 쪽으로 다시 돌아봄 → 바로 앞에 두 번째 소리
-        ("s_clatter_E22b", s_clatter, "E2-2b", 0.8, 0.4),
+        ("s_clatter_E22", s_clatter, "E2-2", 0.1, 0.4),       # 12/16 저녁 새 두리번 영상: 0.15초에 오른쪽으로 돌기 시작 → 그 앞 (예전 0.8)       # 12/15 두리번 편집: 0.96초부터 그릴 쪽으로 다시 돌아봄 → 바로 앞에 두 번째 소리
+        ("s_clatter_E22b", s_clatter, "E2-2b", 0.1, 0.4),
         ("s_rustle_E40", s_rustle, "E4-0", 0.2, 0.5),         # 다리 떨기 옷 스침 (E4-0 흔들림과 같이)
         ("s_can_open_E52b", s_can, "E5-2b", 2.1, 0.6),        # 캔을 내밀 때 칙 (엔딩 검토 E5 맥주)
         ("s_door_open_O4", s_door_o, "O-4", 1.3, 0.7),

@@ -1,0 +1,71 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+ℹ️  blendkit: Verbose is enabled [08:20:07.354, addon_updater.py:158]
+ℹ️  blendkit: Read in JSON settings from file [08:20:07.376, addon_updater.py:158]
+ℹ️  blendkit: Ports reordered so first port is now 62485 (previous index was 0) [08:20:07.382, client_lib.py:163]
+BlenderMCP addon registered
+Created history step ca41f0db-b1f8-4826-83da-e9059bff6e50
+ℹ️  blendkit: Created new search history step [08:20:07.427, search.py:2858]
+ℹ️  blendkit: No temporarily enabled addons to clean up [08:20:07.428, download.py:465]
+00:31.438  blend            | Read blend: "D:\Projects\ADHD\ADHD\Art\Video\A_1211\render\fix1212\camp_pillar_1215\camp_previz_render.blend"
+ℹ️  blendkit: No temporarily enabled addons to clean up [08:20:08.444, download.py:465]
+00:40.094  render           | Video append frame 4656
+00:46.453  render           | Video append frame 4662
+00:55.985  render           | Video append frame 4668
+01:00.719  render           | Video append frame 4674
+01:05.172  render           | Video append frame 4680
+01:09.360  render           | Video append frame 4686
+01:13.063  render           | Video append frame 4692
+01:17.125  render           | Video append frame 4698
+01:20.422  render           | Video append frame 4704
+01:25.110  render           | Video append frame 4710
+01:30.094  render           | Video append frame 4716
+01:33.860  render           | Video append frame 4722
+PREV_OK E1-1 72 0.88 s/frame
+01:41.485  render           | Video append frame 4992
+01:48.438  render           | Video append frame 4998
+01:53.156  render           | Video append frame 5004
+01:56.094  render           | Video append frame 5010
+01:58.297  render           | Video append frame 5016
+02:01.047  render           | Video append frame 5022
+02:03.516  render           | Video append frame 5028
+02:05.453  render           | Video append frame 5034
+02:08.094  render           | Video append frame 5040
+02:12.031  render           | Video append frame 5046
+02:15.125  render           | Video append frame 5052
+02:18.000  render           | Video append frame 5058
+PREV_OK E2-2 72 0.6 s/frame
+02:22.875  render           | Video append frame 6324
+02:25.875  render           | Video append frame 6330
+02:27.531  render           | Video append frame 6336
+02:29.156  render           | Video append frame 6342
+02:30.985  render           | Video append frame 6348
+02:32.688  render           | Video append frame 6354
+02:34.672  render           | Video append frame 6360
+02:36.531  render           | Video append frame 6366
+02:38.047  render           | Video append frame 6372
+02:39.531  render           | Video append frame 6378
+02:41.250  render           | Video append frame 6384
+02:43.016  render           | Video append frame 6390
+02:45.250  render           | Video append frame 6396
+02:47.360  render           | Video append frame 6402
+02:48.985  render           | Video append frame 6408
+02:50.703  render           | Video append frame 6414
+02:52.250  render           | Video append frame 6420
+02:54.172  render           | Video append frame 6426
+02:55.953  render           | Video append frame 6432
+02:57.625  render           | Video append frame 6438
+02:59.610  render           | Video append frame 6444
+03:01.656  render           | Video append frame 6450
+03:03.172  render           | Video append frame 6456
+03:04.766  render           | Video append frame 6462
+PREV_OK E6-1+E6-2 144 0.33 s/frame
+PREV_DONE
+ℹ️  blendkit: Unregistering Blendkit add-on [08:22:43.079, __init__.py:3089]
+ℹ️  blendkit: No temporarily enabled addons to clean up [08:22:43.089, download.py:465]
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

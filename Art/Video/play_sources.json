@@ -325,16 +325,16 @@
  },
  "cuts": {
   "E2-2": {
-   "file": "Art/Video/A_1211/end1215/E2-2_look.mp4",
+   "file": "Art/Video/A_1211/gen/E2-2_m2v1216_24c.mp4",
    "from": 0,
-   "frames": 107,
-   "note": "12/15 두리번: 텐트 1초 → 그릴 쪽으로 빠르게 돌아봤다(거꾸로 2배) 다시 텐트(2배) → 1초 (Tools/remix_frames_1215.py, gen/E2-1_sd25_v3.mp4 72-95,95-36:2,36-95:2,96-119)"
+   "frames": 97,
+   "note": "12/16 두리번: 오른쪽 모닥불 → 왼쪽 어두운 숲 → 텐트, 친구가 3초에 돌아봄(드리미나 m2v 4초, 두리번 카메라 렌더) | 이전: cuts Art/Video/A_1211/end1215/E2-2_look.mp4 from 0 frames 107 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E2-2)"
   },
   "E2-2b": {
-   "file": "Art/Video/A_1211/end1215/E2-2b_look.mp4",
+   "file": "Art/Video/A_1211/gen/E2-2b_m2v1216_24c.mp4",
    "from": 0,
-   "frames": 107,
-   "note": "12/15 두리번 (E2-2와 같은 방식, gen/E2-1b_sd25_v1.mp4)"
+   "frames": 97,
+   "note": "12/16 두리번 맥주 판: E2-2와 같은 렌더 · 문장 + 맥주 캔 두 개(드리미나 m2v 4초) | 이전: cuts Art/Video/A_1211/end1215/E2-2b_look.mp4 from 0 frames 107 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E2-2b)"
   },
   "S0-1": {
    "file": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4",
@@ -596,16 +596,16 @@
    "note": "12/16 팀원 메모: 5초로 (192 → 120). 12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
   },
   "E1-2": {
-   "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
+   "file": "Art/Video/A_1211/still_phone/E1-2_1216.mp4",
    "from": 0,
    "frames": 60,
-   "note": "12/14 폰 화면 컷: E1-1 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+   "note": "12/16 폰 화면 컷: 새 테이블 친구 영상(E1-1) 마지막 장면 멈춘 그림 (make_phone_stills.py와 같은 방식) | 이전: cuts Art/Video/A_1211/still_phone/E1-2.mp4 from 0 frames 60 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-2)"
   },
   "E1-2d": {
-   "file": "Art/Video/A_1211/still_phone/E1-2d.mp4",
+   "file": "Art/Video/A_1211/still_phone/E1-2d_1216.mp4",
    "from": 0,
    "frames": 60,
-   "note": "12/14 폰 화면 컷: E1-1d 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+   "note": "12/16 폰 화면 컷: 새 테이블 친구 영상(E1-1d) 마지막 장면 멈춘 그림 (make_phone_stills.py와 같은 방식) | 이전: cuts Art/Video/A_1211/still_phone/E1-2d.mp4 from 0 frames 60 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-2d)"
   },
   "T-2": {
    "file": "Art/Video/A_1211/still_phone/T-2.mp4",
@@ -834,6 +834,42 @@
    "from": 0,
    "frames": 66,
    "note": "12/16 오후 휙 돌아보기: 앞 12 + 돌기 30~84 3배속(평균 흐림) + 끝 84~120 (Tools/whip_turn_1216.py). 예전: units"
+  },
+  "E1-1": {
+   "file": "Art/Video/A_1211/gen/E1-1_m2v1216_24c.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 테이블 친구가 의자에서 몸을 돌려 어깨 너머로 보며 묻는 영상(드리미나 m2v 4초, 기둥 없음, 앞 3초) | 이전: cuts 없음 → units E1-1 = Art/Video/A_1211/gen/E1-1_sd25_v3.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-1)"
+  },
+  "E1-1d": {
+   "file": "Art/Video/A_1211/gen/E1-1_m2v1216_24c.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 테이블 친구가 의자에서 몸을 돌려 어깨 너머로 보며 묻는 영상(드리미나 m2v 4초, 기둥 없음, 앞 3초) | 이전: cuts 없음 → units E1-1d = Art/Video/A_1211/gen/E1-1_sd25_v3.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-1d)"
+  },
+  "E6-1": {
+   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1+E6-2+E6-3 = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1)"
+  },
+  "E6-1d": {
+   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1d)"
+  },
+  "E6-2": {
+   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "from": 72,
+   "frames": 84,
+   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 3~6.5초 | 이전: cuts 없음 → units E6-1+E6-2+E6-3 = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-2)"
+  },
+  "E6-2d": {
+   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "from": 72,
+   "frames": 84,
+   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 3~6.5초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-2d)"
   }
  }
 }

@@ -1,0 +1,52 @@
+{
+ "E1-1": {
+  "cuts": null
+ },
+ "E1-1d": {
+  "cuts": null
+ },
+ "E1-2": {
+  "cuts": {
+   "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: E1-1 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  }
+ },
+ "E1-2d": {
+  "cuts": {
+   "file": "Art/Video/A_1211/still_phone/E1-2d.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/14 폰 화면 컷: E1-1d 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+  }
+ },
+ "E2-2": {
+  "cuts": {
+   "file": "Art/Video/A_1211/end1215/E2-2_look.mp4",
+   "from": 0,
+   "frames": 107,
+   "note": "12/15 두리번: 텐트 1초 → 그릴 쪽으로 빠르게 돌아봤다(거꾸로 2배) 다시 텐트(2배) → 1초 (Tools/remix_frames_1215.py, gen/E2-1_sd25_v3.mp4 72-95,95-36:2,36-95:2,96-119)"
+  }
+ },
+ "E2-2b": {
+  "cuts": {
+   "file": "Art/Video/A_1211/end1215/E2-2b_look.mp4",
+   "from": 0,
+   "frames": 107,
+   "note": "12/15 두리번 (E2-2와 같은 방식, gen/E2-1b_sd25_v1.mp4)"
+  }
+ },
+ "E6-1": {
+  "cuts": null
+ },
+ "E6-1d": {
+  "cuts": null
+ },
+ "E6-2": {
+  "cuts": null
+ },
+ "E6-2d": {
+  "cuts": null
+ }
+}

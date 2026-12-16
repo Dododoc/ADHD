@@ -1,0 +1,22 @@
+{{VID}} is only a crude low-poly 3D blockout of a first-person shot. Use it ONLY for the camera path, camera height, timing, and where each person sits or stands. Copy its camera exactly, frame by frame: the same slow lean back into my camping chair, the same small sway; the camera stays at the same place (I am sitting in my camping chair) and only tilts; no extra camera moves, no cuts, no zoom. Do NOT copy its flat colors, plain surfaces or simple shapes.
+
+Rebuild every surface in the look of {{LOOK}} and {{STYLE}}: the same campsite at night after dinner, soft realistic 3D shading, warm orange glow from the tent and the fire pit, a dark blue sky with small stars, and pine trees. Keep every object where {{VID}} puts it: the wooden slat table in front of me with the large bowls, the white plates with a few leftover meat pieces and chopsticks, the cups, the crumpled tissues, the tied cloth sack and a small black phone; the folding chair with a tall dark backrest right behind the table; the orange tent on the left, the fire pit with flames in a black bowl, the stacked logs on the right, the dark round grill at the right edge. The top quarter of the frame stays dark: night sky and dark trees only.
+
+THE COLORED COLUMNS ARE ONLY MARKERS FOR REAL PEOPLE. In {{VID}} every person is shown as a smooth colored column with a round pale head, with no arms and no legs. These columns only mark WHERE a person is. In the video there are NO columns, cylinders, capsules, mannequins, statues or faceless figures at all: every column becomes the matching real, living person with a real face, hair, arms, hands, legs and clothes, moving naturally. The missing arms and legs of the columns do NOT mean the people lack them.
+- the GREEN column sitting in the folding chair behind the table = my friend ({{FRIEND_B}}): a young woman in an olive T-shirt and dark grey leggings, with a dark ponytail. Her face, hair and clothes match {{FRIEND_B}} in every frame.
+- the NAVY-BLUE column at the far left edge = my friend Minsu ({{MINSU}}): a young man in a navy T-shirt and dark trousers. Only his body from the waist down shows at the left edge; he stands and shifts his weight.
+- the DARK-RED column far away by the stacked logs = my friend ({{FRIEND_C}}): a young man in a red T-shirt; he pokes the fire with a stick.
+Only these three friends are at this campsite. Nobody else anywhere: around the fire pit and in front of the far tents there are only chairs, logs, tents and the dark ground.
+
+MY FRIEND IN THE CHAIR (the most important part, read carefully):
+- 0 s to 0.5 s: she sits relaxed in the folding chair with her back to me, facing the fire, her right forearm on the armrest.
+- 0.5 s to 1.0 s: she twists around in the chair toward me: her shoulders and upper body turn to her left (toward the left side of the frame), she hooks her left arm over the top of the backrest, and her head turns all the way so that her face looks back over her left shoulder straight at me. A natural turn: starts slowly, fastest in the middle, settles.
+- 1.0 s to 2.2 s: looking at me, she asks me a short question: her mouth moves naturally for about one second, her eyebrows go up, a light expectant half smile, her chin tilts a little.
+- 2.2 s to 4.0 s: she keeps looking at me and waits for my answer, blinking and breathing, her arm still hooked over the backrest; she tilts her head slightly as if to say "well?". She does not turn back to the fire.
+From 1.0 s on her whole face is clearly visible: two eyes, nose, mouth, her ponytail falling behind her shoulder. Her legs and lower body stay hidden behind the chair and the table; under the table there are only the chair legs and the dark ground, nothing green or round.
+
+Everyone is relaxed and alive the whole time, never stiff: elbows bend, hands move, heads turn, bodies sway a little.
+
+HANDS: my own hands and arms never appear.
+PHONE: the small phone on the table stays a plain black rectangle with a switched-off black screen the whole time; nothing lights up.
+No floating particles. No readable text anywhere. No smoke bands in the sky. No new people. Stylized 3D animation look matching {{LOOK}}.
