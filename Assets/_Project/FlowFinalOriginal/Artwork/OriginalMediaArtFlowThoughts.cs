@@ -26,7 +26,8 @@ public sealed partial class OriginalMediaArtFlow
     sealed class FlowCue
     {
         internal string text, side;
-        internal bool must, chain;
+        internal bool must, chain, leadsRequiredChain;
+        internal bool Priority => must || chain || leadsRequiredChain;
         internal float due, duration, start, fadeAt, end;
         internal Vector2 legacy;
         internal CampDotType.Label label;
@@ -110,16 +111,22 @@ public sealed partial class OriginalMediaArtFlow
                 string text = ((string)row["text"] ?? "").Replace(" / ", "\n");
                 if (text.Length == 0) continue;
                 string side = (string)row["pos"];
+                // A required continuation needs its setup. Give both the same queue
+                // priority without changing the setup's lettering or authored duration.
+                bool leadsRequiredChain = i + 1 < rows.Count && rows[i + 1] is JObject follow &&
+                    (bool?)follow["chain"] == true && (bool?)follow["must"] == true &&
+                    !(approach && (bool?)follow["only_result"] == true);
                 var next = new FlowCue {
+                    leadsRequiredChain = leadsRequiredChain,
                     text = text, side = side, legacy = FlowPlace(side, ref flowSide),
                     must = (bool?)row["must"] == true, chain = (bool?)row["chain"] == true,
                     due = thoughtTime, duration = (float?)row["dur"] ?? 2.4f
                 };
                 // Ordered within each priority, so two required lines never swap.
-                if (next.must || next.chain)
+                if (next.Priority)
                 {
                     int at = 0;
-                    while (at < waitingThoughts.Count && (waitingThoughts[at].must || waitingThoughts[at].chain)) at++;
+                    while (at < waitingThoughts.Count && waitingThoughts[at].Priority) at++;
                     waitingThoughts.Insert(at, next);
                 }
                 else waitingThoughts.Add(next);
@@ -146,7 +153,7 @@ public sealed partial class OriginalMediaArtFlow
                 if (flowThoughts.Count != 0)
                 {
                     var front = flowThoughts[flowThoughts.Count - 1];
-                    if (next.chain || (next.must && !front.must))
+                    if (next.chain || (next.Priority && !front.must))
                     {
                         // A direct handoff skips the normal pause after the outgoing ink.
                         next.chain = true;
