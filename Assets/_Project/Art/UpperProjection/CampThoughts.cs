@@ -28,32 +28,35 @@ internal static class CampThoughts
         new("후… 하루하루\n쉽지 않네", Image.Solitude, 3, 4, 9, 12, 15)
     };
 
+    // 12/17 사용자 점검: 짧은 속말로 · 쉼표 마침표 없이 (예전 긴 글은 git 기록). 순서 = OriginalMediaArtFlow.CampTail
     internal static readonly string[] Tail = {
-        "저 불에 고기 구우면\n바로 익겠는데",
-        "장작 저거 직접 패신 건가…?\n나도 도끼질 한번 해 보고 싶다",
-        "우리 가족도 나중에\n가족끼리 또 놀러 갈 수 있을까?",
-        "벌써 날짜가…\n이제 졸업도 얼마 안 남았구나",
-        "앞으로 뭘 하며 살아야 할까",
-        "애들은 잘 정리하고 있나?\n왜 이리 웃음소리가 들리지",
-        "어릴 때 가족들이랑\n캠핑 갔던 게 생각나네",
-        "시험 기간에 모닥불 ASMR\n듣던 거 생각나네",
-        "예전에 봤던 그 웹툰\n제목이 뭐였지?",
-        "내일 해야 하는 게 뭐였더라…",
-        "아, 별 많다.\n저 별자리 이름이 뭐지",
-        "우주는 끝이 있을까",
-        "아, 갑자기 팝송 듣고 싶다",
-        "맞다, 전에 나중에 보려고\n저장해 놓은 거 있었는데",
-        "캠핑 테이블 괜찮다.\n무슨 제품이지?",
-        "아까 늦어서 애들\n화 많이 났을까?",
-        "스피커가 어디 있지?",
-        "민수 뭐 찾는 것 같은데 저건가?\n내가 갖다 줘야겠다"
+        "저 불이면\n고기 금방 익겠다",
+        "저 장작 직접 패셨나?\n나도 해 보고 싶다",
+        "우리 가족도…\n언제 또 이렇게 놀러 가려나",
+        "벌써 날짜가…\n졸업 얼마 안 남았네",
+        "앞으로 뭘 하며\n살아야 할까",
+        "쟤네 정리는 안 하고\n뭐가 저렇게 웃기지?",
+        "어릴 때 우리 가족도\n캠핑 갔었는데",
+        "시험 기간에 듣던\n모닥불 ASMR 같네",
+        "그 웹툰…\n제목 뭐였더라?",
+        "내일 뭐 해야\n했더라…",
+        "와 별 많다…\n저건 무슨 자리지?",
+        "우주는\n끝이 있을까",
+        "갑자기\n팝송 듣고 싶다",
+        "아 맞다\n저장해 둔 거 있었는데",
+        "이 테이블 괜찮네…\n어디 거지?",
+        "아까 늦은 거…\n애들 화났으려나",
+        "스피커\n어디 뒀더라?",
+        "민수 뭐 찾나?\n저건가… 갖다주자"
     };
 
     internal const string Graduation = "졸업도 이제\n얼마 안 남았네";
 
+    // 12/17: "다른 가족들도 많이 왔네" 뒤의 "저 불"은 옆 집 불이라 그렇게 적음
+    internal const string NeighbourFire = "저 집 불 세다…\n고기 금방 익겠는데";
     internal static string TailWords(int main, int tail) =>
-        tail == 3 && (Main[main].Motif == Image.Smoke || Main[main].Motif == Image.Solitude)
-            ? Graduation : Tail[tail];
+        tail == 3 && (Main[main].Motif == Image.Smoke || Main[main].Motif == Image.Solitude) ? Graduation
+        : tail == 0 && Main[main].Motif == Image.Family ? NeighbourFire : Tail[tail];
 
     // C1–C6 contain only the video routes. The main thought supplies the sculpture.
     internal static readonly int[][] VideoGroups = {

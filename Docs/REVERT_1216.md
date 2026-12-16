@@ -38,3 +38,4 @@
 | 12/17 예전 이름표 생각(주차장의 고양이 등)은 흐르는 생각이 떠 있는 동안 안 올림, "지나가는 손님" 뺌 | `LowerMarketGaze.Lift`의 labelQuietUntil 두 줄 지움, `ThoughtObjectTracks` T011 되살림 |
 | 12/17 마지막 질문 크게 56 → 84 (위 화면 이어받은 글) | `LowerScreenQuestion` `questionFinalEm = 56`, `CampChapter` 76 → 56 |
 | 12/17 일기장 손글씨 Gamja Flower 48 · 줄 간격 1.2 · 두껍게, 질문은 일기 줄이 흐려진 뒤 쪽 가운데 | `LowerScreenDiary` `diaryFontName = ""`(Gaegu), `diaryInkSize` 40 |
+| 12/17 꼬리 생각 점검: 마트 6개 글(저번엔 고기가 모자랐지 등, 쉼표 뺌), 캠핑 18개 짧은 속말로 · 다른 가족 뒤 "저 집 불 세다" | `build_flow.py` THOUGHT_TAIL_TEXT_1216 · m_dmart, flow.json mart.tails 6개, `CampThoughts.cs` Tail · TailWords를 git 이전 판으로 |
