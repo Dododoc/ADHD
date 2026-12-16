@@ -2300,28 +2300,29 @@
   },
   "T-3": {
    "hold": 0,
-   "shut": 0.9,
    "who": "친구",
    "text": "야, 고기 타!",
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-1b": {
    "hold": 0,
-   "shut": 0.9,
    "who": "친구",
    "text": "야, 고기 타!",
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-1c": {
    "hold": 0,
-   "shut": 0.9,
    "who": "친구",
    "text": "야, 고기 타!",
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-1>T-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "M5-1>M5-2": {
    "hold": 0,
@@ -2330,11 +2331,13 @@
   },
   "T-1b>T-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "T-1c>T-3": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "K0k-3": {
    "hold": 0,
@@ -2417,7 +2420,8 @@
   },
   "E5-2>E5-2c": {
    "hold": 0,
-   "blink": true
+   "blink": true,
+   "quick": true
   },
   "C1-1>C1b-1": {
    "hold": 0,

@@ -128,6 +128,9 @@ internal sealed class MarketLettering : IDisposable
         face=face!=null ? face : font;
         face.RequestCharactersInTexture(string.Concat(unique),Em,Weight);
         var atlas = face.material.mainTexture;
+        // 12/16 (COLLAB): 글꼴 그림판이 아직 0×0일 때가 있어 GetTemporary 예외 → 보정 뒤 위 화면이 멈춤. 한 번 더 요청, 그래도 0이면 넘어감
+        if (atlas == null || atlas.width <= 0 || atlas.height <= 0) { face.RequestCharactersInTexture(string.Concat(unique),Em,Weight); atlas = face.material.mainTexture; }
+        if (atlas == null || atlas.width <= 0 || atlas.height <= 0) { Debug.LogWarning("MarketLettering: font atlas is empty, glyph cache skipped"); return; }
         var temp = RenderTexture.GetTemporary(atlas.width,atlas.height,0,RenderTextureFormat.ARGB32);
         var old = RenderTexture.active;
         var readable = new Texture2D(atlas.width,atlas.height,TextureFormat.RGBA32,false,true);

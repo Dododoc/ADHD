@@ -182,9 +182,9 @@ CUE_BEFORE = {
     "E3-2>D-0r": {"hold": 1.4, "blink": True}, "E3-2b>D-0r": {"hold": 1.4, "blink": True},   # 12/16 저녁: 마지막 "야 숨 좀 셔"가 끝날 때까지 끝 그림 멈춤 (되돌리기: 이 줄 지움)   # 12/14 일기장 들어가고 나오기. 12/16 팀원 메모: D-0>O-3은 깜빡임 대신 영상 안 디졸브(D-0 끝 1초)
     "K0f-1>K1-1f": {"hold": 0, "blink": True}, "K0h-1>K1-1f": {"hold": 0, "blink": True},   # 12/14: 폰이 갑자기 올라와 있는 이음새
     "M2-1s>M2-1b": {"hold": 0, "blink": True},   # 12/14 (사용자 승인): M2-1s 끝 2초(은색 냄비 근접)를 잘랐음
-    "T-3": {"hold": 0, "shut": 0.9, "who": "친구", "text": "야, 고기 타!", "blink": True},   # 12/15: T-1을 빼서 외침이 T-3 앞으로 (T-1b · T-1c 경로는 아래 "T-1b>T-3"이 먼저 걸림)
-    "T-1b": {"hold": 0, "shut": 0.9, "who": "친구", "text": "야, 고기 타!", "blink": True},
-    "T-1c": {"hold": 0, "shut": 0.9, "who": "친구", "text": "야, 고기 타!", "blink": True},
+    "T-3": {"hold": 0, "who": "친구", "text": "야, 고기 타!", "blink": True, "quick": True},   # 12/16 밤 사용자: 큰 장면 전환이 아니라 외침과 함께 짧게 깜빡 (예전 shut 0.9 감은 채)   # 12/15: T-1을 빼서 외침이 T-3 앞으로 (T-1b · T-1c 경로는 아래 "T-1b>T-3"이 먼저 걸림)
+    "T-1b": {"hold": 0, "who": "친구", "text": "야, 고기 타!", "blink": True, "quick": True},
+    "T-1c": {"hold": 0, "who": "친구", "text": "야, 고기 타!", "blink": True, "quick": True},
     # 12/16 사용자: "끝에서 멈춰서 말하지 말고 눈 깜빡이면서 대사가 나오게, 대사를 듣고 정신 차리는 느낌" → 멈춤 0, 말이 시작되며 감고 감은 채 0.9초 더 → 뜨면 타는 고기
     "T-1>T-3": {"hold": 0, "blink": True},      # 12/15 집게가 그릴 위(T-1 끝) → 없음(T-3, 사용자: 거슬림)
     # "E6-2>E6-3": {"hold": 0, "blink": True},   # 12/16 저녁: 마시멜로 판 E6-2(3.5초)로 끝, 바닥 얼룩 E6-3 뺌    # 12/15 새 E6-3(기둥 없음): E6-2 끝 의자 뒤 초록 옷 사람(기둥)이 사라지는 자리
@@ -239,7 +239,7 @@ for _k in QUICK_BLINK:
     CUE_BEFORE[_k] = dict(CUE_BEFORE[_k], quick=True)
 # 12/16 사용자: "모든 깜빡임을 큰 장면 전환 아니면 짧은 깜빡임으로" → 긴 깜빡임은 장소 · 시간이 크게 바뀌는 곳만 (아래), 나머지는 모두 짧게
 LONG_BLINK = {"D-0r", "E3-2>D-0r", "E3-2b>D-0r", "O-3>O-4", "O-4>S0-1", "K2a-1>K3-1b", "K3-1c>K3-2", "K3-2s>K3-3", "K3-3>K4-1",   # 일기장 · 차 → 마트 · 마트 → 주차장 · 차 타기 · 잠듦 · 캠핑장 도착
-              "T-1>T-3", "T-1b>T-3", "T-1c>T-3", "E5-2>E5-2c"} | {k for k in CUE_BEFORE if k.startswith("T-3>")}   # 고기가 타는 시간 · 엔딩으로 시간이 지남
+              } | {k for k in CUE_BEFORE if k.startswith("T-3>")}   # 탄 고기 → 엔딩(시간이 지남). 12/16 밤 사용자: T-1(b·c)>T-3 · E5-2>E5-2c는 같은 자리라 짧게
 for _k, _v in CUE_BEFORE.items():
     if _v.get("blink") and not _v.get("text") and _k not in LONG_BLINK:
         CUE_BEFORE[_k] = dict(_v, quick=True)
