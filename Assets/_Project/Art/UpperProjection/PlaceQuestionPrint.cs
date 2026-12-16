@@ -170,7 +170,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
             changedAt = Time.unscaledTime;
             Array.Clear(gathered,0,gathered.Length);
         }
-        Rect view = camera.pixelRect;
+        Rect view = page.AcrossWall ? new Rect(0, 0, Screen.width, Screen.height) : camera.pixelRect;
         view.y = Screen.height - view.yMax;
         Color saved = GUI.color;
         float fade = Mathf.SmoothStep(0,1,(Time.unscaledTime-changedAt)/EnterSeconds);
@@ -190,7 +190,8 @@ internal sealed class PlaceQuestionPrint : IDisposable
         if (rehearsal) backdrop.yMax = Screen.height;
         GUI.DrawTexture(backdrop, Texture2D.whiteTexture);
         Vector2 prompt = Anchor(view, new Vector2(.5f, page.PromptY));
-        DrawBranchLine(page.Prompt, prompt, view.height * (page.Wall ? .069f : .056f),
+        float typeHeight = page.AcrossWall ? view.height * .5f : view.height;
+        DrawBranchLine(page.Prompt, prompt, typeHeight * (page.Wall ? .069f : .056f),
             view.width * .86f, 1f, .91f * fade * rest, 0f, 0f, clarity: page.Wall ? 1f : 0f);
 
         bool six = page.Options.Length == 6;
@@ -203,7 +204,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
             float rate = target > gathered[i] ? 18f : 8f;
             gathered[i] = releasing ? 1f : Mathf.Lerp(gathered[i],target,1f-Mathf.Exp(-rate*Time.unscaledDeltaTime));
             float settle = gathered[i];
-            float em = view.height * (six ? .074f : .060f);
+            float em = typeHeight * (six ? .074f : .060f);
             if (page.Wall) em *= 1.18f;
             float width = view.width * (six && gaze ? .138f : .268f);
             // Most grains already define the word. The same outer grains settle as dwell accrues.
@@ -215,7 +216,7 @@ internal sealed class PlaceQuestionPrint : IDisposable
             // Fit the complete typeset line inside the entry area. Its edges
             // guide the drifting specks only. They must never cut a syllable.
             width = Mathf.Min(width,field.width * .95f);
-            float scatter = Mathf.Min(view.height*.21f,.94f*Mathf.Min(center.x-view.xMin,view.xMax-center.x));
+            float scatter = Mathf.Min(typeHeight*.21f,.94f*Mathf.Min(center.x-view.xMin,view.xMax-center.x));
             DrawBranchLine(page.Options[i],center,em,width,assembly,opacity*fade,settle,
                 Mathf.Lerp(.30f,.05f,settle),field,releasing ? release : -1f,scatter,page.Wall ? (six ? .72f : 1f) : 0f);
         }

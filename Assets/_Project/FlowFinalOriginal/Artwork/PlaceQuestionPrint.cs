@@ -83,7 +83,8 @@ internal sealed class PlaceQuestionPrint : IDisposable
         float amount = leaving ? 1f - age / LeaveSeconds :
             Mathf.Clamp01((age - (previous != null ? LeaveSeconds : 0f)) / EnterSeconds);
         float fade = Mathf.SmoothStep(0f, 1f, amount);
-        Rect view = camera.pixelRect;
+        bool acrossWall = visible.GazePage.AcrossWall;
+        Rect view = acrossWall ? new Rect(0, 0, Screen.width, Screen.height) : camera.pixelRect;
         view.y = Screen.height - view.yMax;
         Color previousColor = GUI.color;
         GUI.color = new Color(0f, 0f, 0f, survey.ChoosingMovement ? .22f : .44f);
@@ -91,11 +92,11 @@ internal sealed class PlaceQuestionPrint : IDisposable
         GUI.BeginGroup(view);
         try
         {
-            DrawLine(view, visible.Prompt, new Vector2(.5f, visible.GazePage.PromptY), .069f, .88f, fade, .97f, 0, false, 0f);
+            DrawLine(view, visible.Prompt, new Vector2(.5f, visible.GazePage.PromptY), acrossWall ? .0345f : .069f, .88f, fade, .97f, 0, false, 0f);
             for (int i = 0; i < visible.Options.Length; i++)
             {
                 bool focused = !leaving && i == hover;
-                DrawLine(view, visible.Options[i], visible.Center(i), visible.Options.Length==6 ? .078f : .058f, .256f, fade,
+                DrawLine(view, visible.Options[i], visible.Center(i), acrossWall ? .043f : visible.Options.Length==6 ? .078f : .058f, acrossWall ? .123f : .256f, fade,
                     focused ? 1f : .86f, i + 1, focused, Mathf.Clamp01(dwell));
             }
         }

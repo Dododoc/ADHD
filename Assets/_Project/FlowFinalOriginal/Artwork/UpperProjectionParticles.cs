@@ -1192,11 +1192,13 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     global::SurveyWordBurst rehearsalBurst;
     internal bool RehearsalReleasing => rehearsalBurst.Active;
     internal bool RehearsalOpeningChoice => openingWaiting && openingLandscape!=null;
-    // Keep the camera and all answer hit tests in upper-viewport coordinates.
-    // Only the sky, terrain and their local reaction use the entire projection.
+    // The first six words share the scenery's full viewport. Follow-up
+    // questions are still drawn and selected in the upper projection.
     internal bool WallOpening => WordGatheringEnabled && openingLandscape != null &&
         openingDustMesh != null && campChapter == null && projectionCamera &&
         Mathf.Approximately(projectionCamera.rect.height, .5f);
+    internal bool UsesWallPointer => WallPage || (WallOpening && openingSurvey.Page.GazePage.AcrossWall);
+    bool cursorOnWall;
     Vector2 lowerWallGaze;
     bool lowerWallValid;
     internal void SetLowerWallGaze(Vector2 uv, bool valid)
@@ -1209,7 +1211,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         if (cursorWasInside)
         {
-            uv.y = .5f + .5f * uv.y;
+            if (!cursorOnWall) uv.y = .5f + .5f * uv.y;
             return true;
         }
         if (FlowRehearsal.UsingEyes)
@@ -1260,6 +1262,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool ready = phase >= OpeningRestPhase && openingActivatedAt < 0;
         Vector2 eye = cursorWasInside ? (Vector2)projectionCamera.WorldToViewportPoint(
             transform.TransformPoint(cursorPosition)) : new Vector2(-1,-1);
+        bool wall = WallOpening;
+        Vector2 viewEye = eye;
+        bool inView = wall ? WallPointer(ref viewEye) : cursorWasInside;
         openingWaiting = ready;
         if (ready && openingLandscape != null && (FlowRehearsal.UsingEyes || RehearsalReleasing))
             RehearsalQuestion(now,elapsed);
@@ -1287,6 +1292,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
             openingLandscape.SetAnswers(openingSurvey.Preview(openingOption), openingSurvey.Stage);
         }
+        // Hit-test the frame the visitor saw, then drift only the other words.
+        if (ready) openingSurvey.Drift(Time.unscaledDeltaTime, openingOption);
         float worldAge=openingActivatedAt<0 ? -1 : now-openingActivatedAt;
         if(!WordGatheringEnabled && worldAge>=ThoughtHabitat.BuildTime && !lowerStarted){
             lowerStarted=true;
@@ -1306,9 +1313,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float drain = Mathf.Clamp01(age/OpeningDrainSeconds);
         if (openingActivatedAt >= 0)
             phase = Mathf.Lerp(OpeningRestPhase,OpeningPhrasePhase,drain);
-        bool wall = WallOpening;
-        Vector2 viewEye = eye;
-        bool inView = wall ? WallPointer(ref viewEye) : cursorWasInside;
         openingLandscape?.Render(projectionCamera,properties,elapsed,worldAge,
             viewEye,inView,openingWaiting ? openingOption : openingRoute,openingWaiting,Mathf.Clamp01(openingHold/OpeningHoldSeconds),
             fieldReleaseAt<0 || (wall && openingSurvey.Completed) ? -1 : age,
@@ -1326,6 +1330,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             savedMarketWord = -1;
             savedCampHistory = null;
         }
+        // A stationary pointer must not select a follow-up under the same word.
+        if (openingSurvey.Page.GazePage.AcrossWall) eye.y = 2f * eye.y - 1f;
         bool finished = openingSurvey.Choose(option);
         openingOption = -1;
         focusSince = -1;
@@ -1468,9 +1474,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
     }
 
-    private Vector2 CurrentOpeningEye() => cursorWasInside
-        ? (Vector2)projectionCamera.WorldToViewportPoint(transform.TransformPoint(cursorPosition))
-        : new Vector2(-1, -1);
+    private Vector2 CurrentOpeningEye()
+    {
+        if (!cursorWasInside) return new Vector2(-1, -1);
+        Vector2 eye = projectionCamera.WorldToViewportPoint(transform.TransformPoint(cursorPosition));
+        if (cursorOnWall != UsesWallPointer)
+            eye.y = cursorOnWall ? 2f * eye.y - 1f : .5f + .5f * eye.y;
+        return eye;
+    }
 
     private void RestoreMainMesh(float now)
     {
@@ -1642,6 +1653,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float duration = OpeningDuration;
         if (CompanionMode && CompanionMarketChoiceReady && pendingTailWord<0)
             MarketAssist(BranchAssist.ReadKey(false),now);
+        if (openingSurvey.Stage == 0 && WallOpening) openingSurvey.SpreadLandscapes();
         UpdateMarketPointer();
         if (stage == Stage.FallingToFilm)
         {
@@ -2026,6 +2038,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void UpdateMarketPointer()
     {
         float dt = Mathf.Max(Time.unscaledDeltaTime, .001f);
+        cursorOnWall = UsesWallPointer;
         bool inside = ReadPointer(out Vector3 pointer);
         Vector2 uv = inside ? (Vector2)projectionCamera.WorldToViewportPoint(transform.TransformPoint(pointer)) : Vector2.zero;
         bool sculpture = stage == Stage.HoldingObject ||
@@ -2324,7 +2337,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (!Application.isFocused || Mouse.current == null)
                 return false;
             Vector2 pixel = Mouse.current.position.ReadValue();
-            if(WallPage)
+            if(UsesWallPointer)
                 return FlowRehearsal.WallPoint(pixel,out viewport) && ViewportOnPaper(viewport,out position);
             if (!projectionCamera.pixelRect.Contains(pixel))
                 return false;

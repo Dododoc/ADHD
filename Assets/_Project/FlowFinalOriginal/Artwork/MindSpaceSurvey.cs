@@ -50,17 +50,105 @@ internal sealed class MindSpaceSurvey
         internal string Prompt => GazePage.Prompt;
         internal string[] Options => GazePage.Options;
 
-        internal Question(string prompt, params string[] options)
+        internal Question(string prompt, params string[] options) : this(prompt, options, null) {}
+
+        internal Question(string prompt, string[] options, Vector2[] centers)
         {
-            GazePage = new global::MindSpaceSurvey.Question(prompt, options, wall: true);
+            GazePage = new global::MindSpaceSurvey.Question(prompt, options, wall: true, wallCenters: centers);
         }
 
-        // Keep the exhibition row fixed through calibration, mouse handoff and recovery.
         internal Vector2 Center(int i) => GazePage.Center(i, gaze: true);
     }
 
     static readonly Question landscapes = new Question("지금 마음을 풍경으로 그리면 어디에 가까울까요?",
         "숲", "바다", "우주", "구름", "동굴", "들판");
+
+    // Give each visitor one layout. A rewind or a switch between eyes and
+    // mouse reuses the very same page, including its answer identities.
+    Question firstPage = landscapes;
+    Vector2[] anchors, centers;
+    float[] phases;
+    const float DriftX = .017f, DriftY = .019f;
+
+    internal void SpreadLandscapes()
+    {
+        if (firstPage != landscapes) return;
+        var random = new System.Random(System.Guid.NewGuid().GetHashCode());
+        centers = new Vector2[landscapes.Options.Length];
+        anchors = new Vector2[centers.Length];
+        phases = new float[centers.Length];
+        firstPage = new Question(landscapes.Prompt, landscapes.Options, centers);
+        var page = firstPage.GazePage;
+        // Reserve the complete hold region and the full excursion of BOTH
+        // words, even when one freezes at the near end of its orbit.
+        Vector2 space = page.EntryRegion(0, true, true).size +
+            2f * (page.GazeMargin + new Vector2(DriftX, DriftY)) + Vector2.one * .022f;
+        bool placed = false;
+        for (int n = 0; n < 192 && !placed; n++)
+            placed = TryScatter(random, space);
+        if (!placed)
+            anchors = new[] { new Vector2(.18f,.54f), new Vector2(.42f,.675f),
+                new Vector2(.79f,.61f), new Vector2(.32f,.225f),
+                new Vector2(.57f,.415f), new Vector2(.81f,.265f) };
+
+        for (int i = 0; i < anchors.Length; i++)
+        {
+            int j = random.Next(i, anchors.Length);
+            (anchors[i], anchors[j]) = (anchors[j], anchors[i]);
+            phases[i] = (float)random.NextDouble() * 20f;
+        }
+        Drift(0f, -1);
+    }
+
+    bool TryScatter(System.Random random, Vector2 space)
+    {
+        Vector2 lo = Vector2.one, hi = Vector2.zero;
+        int upper = 0, lower = 0, alignedPairs = 0;
+        for (int i = 0; i < anchors.Length; i++)
+        {
+            bool placed = false;
+            for (int attempt = 0; attempt < 24; attempt++)
+            {
+                var p = new Vector2(.16f + .68f * (float)random.NextDouble(),
+                                    .185f + .50f * (float)random.NextDouble());
+                // Avoid corner fixations and accidental rows or columns.
+                if (Mathf.Abs(p.x - .5f) + Mathf.Abs(p.y - .435f) > .53f) continue;
+                int pairs = alignedPairs;
+                bool clear = true;
+                for (int j = 0; j < i; j++)
+                {
+                    Vector2 d = p - anchors[j];
+                    if (Mathf.Abs(d.x) < .055f || Mathf.Abs(d.y) < .055f) pairs++;
+                    if ((Mathf.Abs(d.x) < space.x && Mathf.Abs(d.y) < space.y) ||
+                        d.sqrMagnitude < .23f * .23f) { clear = false; break; }
+                }
+                if (!clear || pairs > 2) continue;
+                alignedPairs = pairs;
+                placed = true;
+                anchors[i] = p;
+                lo = Vector2.Min(lo, p);
+                hi = Vector2.Max(hi, p);
+                if (p.y > .51f) upper++;
+                if (p.y < .385f) lower++;
+                break;
+            }
+            if (!placed) return false;
+        }
+        return upper >= 2 && lower >= 2 && hi.x - lo.x >= .55f && hi.y - lo.y >= .39f;
+    }
+
+    internal void Drift(float delta, int focused)
+    {
+        if (Stage != 0 || centers == null) return;
+        for (int i = 0; i < centers.Length; i++)
+        {
+            if (i != focused) phases[i] += Mathf.Clamp(delta, 0f, .08f);
+            float t = phases[i];
+            centers[i] = anchors[i] + new Vector2(
+                DriftX * Mathf.Sin(t * (.41f + .026f * i)),
+                DriftY * Mathf.Cos(t * (.57f - .023f * i) + i));
+        }
+    }
 
     // One gesture describes both the rhythm and the path of a thought.
     static readonly Question[] movements =
@@ -112,7 +200,7 @@ internal sealed class MindSpaceSurvey
     internal bool Completed { get; private set; }
     internal Question Page => Stage switch
     {
-        0 => landscapes,
+        0 => firstPage,
         Movement => movements[family],
         _ => destinations[family]
     };

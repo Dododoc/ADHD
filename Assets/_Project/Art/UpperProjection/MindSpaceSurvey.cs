@@ -44,26 +44,31 @@ internal sealed class MindSpaceSurvey
         internal readonly string Prompt;
         internal readonly string[] Options;
         internal readonly bool Wall;
-        internal float PromptY => Wall ? .56f : .74f;
+        // Only the first FlowFinal question spans both projectors. The renderer
+        // and both input paths read the same six positions for the whole frame.
+        readonly Vector2[] wallCenters;
+        internal bool AcrossWall => wallCenters != null;
+        internal float PromptY => AcrossWall ? .825f : Wall ? .56f : .74f;
         float RowY => Wall ? .17f : .42f;
 
         internal Question(string prompt, params string[] options) : this(prompt, options, false) {}
-        internal Question(string prompt, string[] options, bool wall)
+        internal Question(string prompt, string[] options, bool wall, Vector2[] wallCenters = null)
         {
             Prompt = prompt;
             Options = options;
             Wall = wall;
+            this.wallCenters = wallCenters;
         }
 
-        // Both the exhibition and its rehearsal use a single row for gaze.
+        // Preserve the original upper-only layout in the standalone survey.
         bool SingleRowOfSix(bool gaze) => (Wall || gaze) && Options.Length == 6;
         float Spacing(bool gaze) => SingleRowOfSix(gaze) ? .158f : .31f;
-        internal Vector2 GazeMargin => new Vector2(Spacing(true) * .10f, .027f);
+        internal Vector2 GazeMargin => new Vector2(Spacing(true) * .10f, AcrossWall ? .0135f : .027f);
 
-        // All positions, including the hit regions, are local to the upper camera's viewport.
         internal Vector2 Center(int i, bool gaze = false)
         {
             if (i < 0 || i >= Options.Length) return new Vector2(-1f, -1f);
+            if (AcrossWall) return wallCenters[i];
             if (SingleRowOfSix(gaze)) return new Vector2(.105f + .158f * i, RowY);
             float y = Options.Length == 6 ? (i < 3 ? .51f : .32f) : RowY;
             return new Vector2(.19f + .31f * (i % 3), y);
@@ -72,6 +77,8 @@ internal sealed class MindSpaceSurvey
         internal Rect EntryRegion(int i, bool gaze, bool reviewed)
         {
             Vector2 center = Center(i, gaze);
+            if (AcrossWall)
+                return ThoughtFringe.Centered(center, new Vector2(.13f, .14f));
             if (gaze && !reviewed)
             {
                 float radius = Options.Length == 6 ? .076f : .15f;
