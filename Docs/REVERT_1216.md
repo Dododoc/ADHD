@@ -28,3 +28,4 @@
 | 12/16 밤 3차: 민수 팻말 대사 "늦은 놈이 고기 구워." (웹 t11, 따뜻하게) · K3-3 8.7 → 7.8초 | `voice_lines.json` V34의 `*_before_1216n` 값으로 되돌림, `Art/Audio/voice/V34_minsu_yougrill.mp3`는 `make_voice_lines.py post --only V34_minsu_yougrill --take 2`, sound_cues `v_V34_minsu_yougrill_K3-3` at 8.7 |
 | 12/16 밤 3차: 필름 효과 버림 (기본 꺼짐, P 키로 켜 볼 수는 있음) | `LowerScreenFilm.cs` `filmOn = false` → `true` |
 | 12/17 발소리 싱크: 걸음마다 영상 디딤(카메라 가장 낮은 순간)에 한 걸음 소리, 카트는 첫 걸음~마지막 걸음 | `python Tools/step_sync_1217.py --revert` (sound_cues 백업 `Art/Audio/work/steps_1217/sound_cues_before.json`) |
+| 12/17 소리 크기 점검: 자갈 발소리 +4.5dB, T-3 친구 발소리 · 후루룩 · 봉지 · 옷 스침 · 정육 외침 올림 | `sound_cues.json` `vol_before_1217`, `voice_lines.json` `gain_before_1217`, `step_sync_1217.py` TARGET G −35 |

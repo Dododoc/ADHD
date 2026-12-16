@@ -97,7 +97,7 @@ def plan(team):
         S("t16_trunk_K31b", "K3-1b", 1.85, F("sfx16_trunk_slam"), 0.65, note="팀원 트렁크 소리(계산대 K2-1a · K2b-1)를 트렁크가 닫히는 K3-1b 2.25초에 맞춤 — 모든 분기가 지나는 컷"),
     ]
     for c in ["M2-2", "M2-2m", "M2-2s"]:   # 시식 한 입 0.5초 · 라면 봉지 집기 6.0초 (팀원 M2-1b 후루룩 · M2-1c 봉지 소리를 보이는 순간으로)
-        out += [S(f"t16_sip_{c}", c, 0.15, F("sfx16_sip"), 0.6), S(f"t16_pack_{c}", c, 5.75, F("sfx16_pack_rustle"), 0.5)]
+        out += [S(f"t16_sip_{c}", c, 0.15, F("sfx16_sip"), 1.0), S(f"t16_pack_{c}", c, 5.75, F("sfx16_pack_rustle"), 0.5)]
     # 같은 장면의 다른 분기
     # K2f-1 · K2d-1 · K2k-1 나가는 발소리: 12/16 밤 뺌 (서 있는 컷, 걷는 건 K3-1b — WALK)
     for c in ["K2-1a", "K2-1k", "K2-1m", "K2-1n"]:   # 계산대 바코드 (K2-1에만 있던 것)
@@ -105,14 +105,14 @@ def plan(team):
     for c, ats in [("K0a-1", [3.6]), ("M1-1", [4.6, 6.4]), ("M1-2", [0.1, 2.4]), ("M1-3", [2.4]), ("M1-3b", [6.9, 8.1]),
                    ("M1-3c", [1.9, 2.4]), ("K2f-1", [2.15]), ("K2f-1m", [2.15]), ("K2f-1n", [2.15])]:   # 고기 팩 비닐
         for i, at in enumerate(ats): out.append(S(f"t16_meat_{c}_{i}", c, at, F("sfx16_meat_crinkle"), 0.4))
-    out += [S("t16_pack_M23s", "M2-3s", 8.3, F("sfx16_pack_rustle"), 0.45), S("t16_pack_E52", "E5-2", 2.3, F("sfx16_pack_rustle"), 0.4)]
-    out += [S(f"t16_pack_{c}", c, 0.0, F("sfx16_pack_rustle"), 0.45) for c in ("E6-2", "E6-2d")]   # 12/16 저녁 마시멜로 판: 봉지를 집어 드는 순간
+    out += [S("t16_pack_M23s", "M2-3s", 8.3, F("sfx16_pack_rustle"), 0.45), S("t16_pack_E52", "E5-2", 2.3, F("sfx16_pack_rustle"), 0.7)]
+    out += [S(f"t16_pack_{c}", c, 0.0, F("sfx16_pack_rustle"), 0.7) for c in ("E6-2", "E6-2d")]   # 12/16 저녁 마시멜로 판: 봉지를 집어 드는 순간
     out += [S("t16_toy_K0k1", "K0k-1", 0.8, F("sfx16_toy_rattle"), 0.4), S("t16_toy_M52k", "M5-2k", 7.4, F("sfx16_toy_rattle"), 0.25),
             S("t16_toy_K0k2", "K0k-2", 4.4, F("sfx16_toy_rattle"), 0.22)]
     out += [S("t16_can_M62_b", "M6-2", 10.9, F("sfx16_can_set"), 0.3),   # 두 번째 캔이 첫 캔에 닿음 (파일은 캔 내려놓는 툭)
             S("t16_can_K0m1", "K0m-1", 4.15, F("sfx16_can_set"), 0.45)]
     out += [S("t16_cloth_M53", "M5-3", 7.9, F("sfx16_cloth_rustle"), 0.5), S("t16_cloth_K0l1", "K0l-1", 1.4, F("sfx16_cloth_rustle"), 0.5),
-            S("t16_cloth_E43", "E4-3", 1.4, F("sfx16_cloth_rustle"), 0.5)]
+            S("t16_cloth_E43", "E4-3", 1.4, F("sfx16_cloth_rustle"), 0.8)]
     out += [S("t16_gravel_C6b1", "C6b-1", 0.5, f"{SFX}/sfx15_gravel_steps_5s.wav", 0.6, 0, 0.5),
             S("t16_gravel_C6c1", "C6c-1", 0.5, f"{SFX}/sfx15_gravel_steps_5s.wav", 0.6, 0, 0.5)]
     out.append(S("t16_child_C1c2", "C1c-2", 1.7, F("sfx16_child_run"), 0.15))
@@ -143,7 +143,7 @@ WALK_SRC = {   # 종류: (원본, 시작초("vary" = 길이마다 다르게), �
     "S": (f"{AMB}/amb16_steps_mart.wav", "vary", False, 0.5, "steps"),
     "C": (f"{AMB}/amb15_cart_roll.wav", 0.0, True, 0.45, "cart"),
     "O": (f"{AMB}/amb16_steps_mart.wav", 2.0, False, 0.6, "steps_out"),
-    "G": (f"{SFX}/sfx15_gravel_steps_7s.wav", 1.0, False, 0.6, "gravel"),
+    "G": (f"{SFX}/sfx15_gravel_steps_7s.wav", 1.0, False, 0.9, "gravel"),   # 12/17 크기 점검: T-3 친구 발소리가 캠핑 바탕과 같은 크기 → +3.5dB
 }
 
 

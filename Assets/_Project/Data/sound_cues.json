@@ -600,10 +600,11 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
    "cut": "M2-2",
    "at": 0.15,
-   "vol": 0.6,
+   "vol": 1.0,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.6
   },
   {
    "id": "t16_pack_M2-2",
@@ -620,10 +621,11 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
    "cut": "M2-2m",
    "at": 0.15,
-   "vol": 0.6,
+   "vol": 1.0,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.6
   },
   {
    "id": "t16_pack_M2-2m",
@@ -640,10 +642,11 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_sip.wav",
    "cut": "M2-2s",
    "at": 0.15,
-   "vol": 0.6,
+   "vol": 1.0,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.6
   },
   {
    "id": "t16_pack_M2-2s",
@@ -880,10 +883,11 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "E5-2",
    "at": 2.3,
-   "vol": 0.4,
+   "vol": 0.7,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.4
   },
   {
    "id": "t16_toy_K0k1",
@@ -960,10 +964,11 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_cloth_rustle.wav",
    "cut": "E4-3",
    "at": 1.4,
-   "vol": 0.5,
+   "vol": 0.8,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.5
   },
   {
    "id": "t16_child_C1c2",
@@ -980,30 +985,33 @@
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "E6-2",
    "at": 0.0,
-   "vol": 0.45,
+   "vol": 0.7,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.45
   },
   {
    "id": "t16_pack_E6-2d",
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "E6-2d",
    "at": 0.0,
-   "vol": 0.45,
+   "vol": 0.7,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.45
   },
   {
    "id": "w16_gravel_T-3",
    "file": "Assets/_Project/Audio/SFX/sfx16_walk_gravel_2.5s.wav",
    "cut": "T-3",
    "at": 2.8,
-   "vol": 0.6,
+   "vol": 0.9,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.6
   },
   {
    "id": "v_V01_car_plan_O-3",
@@ -1020,10 +1028,11 @@
    "file": "Art/Audio/voice/V02_butcher_call.mp3",
    "cut": "S0-2",
    "at": 1.43,
-   "vol": 0.7,
+   "vol": 0.9,
    "fin": 0.0,
    "fout": 0.0,
-   "prev": null
+   "prev": null,
+   "vol_before_1217": 0.7
   },
   {
    "id": "v_V03_sampler_offer_M2-1",
@@ -2105,43 +2114,38 @@
  "_off_1217": [
   "s_gravel_K33",
   "s_gravel_K41",
-  "t16_steps_M51",
   "t16_gravel_C6b1",
   "t16_gravel_C6c1",
-  "w16_steps_K0a-1",
+  "t16_steps_M51",
   "w16_cart_K0a-1",
-  "w16_steps_K0b-1",
   "w16_cart_K0b-1",
-  "w16_steps_K0c-1",
   "w16_cart_K0c-1",
-  "w16_steps_K0d-1",
   "w16_cart_K0d-1",
-  "w16_steps_K0e-1",
   "w16_cart_K0e-1",
-  "w16_steps_K0f-1",
   "w16_cart_K0f-1",
-  "w16_steps_K0g-1",
   "w16_cart_K0g-1",
-  "w16_steps_K0h-1",
   "w16_cart_K0h-1",
-  "w16_steps_K0i-1",
   "w16_cart_K0i-1",
-  "w16_steps_K0m-2",
   "w16_cart_K0m-2",
-  "w16_steps_K1-1f",
   "w16_cart_K1-1f",
-  "w16_steps_MA-1",
-  "w16_cart_MA-1",
-  "w16_steps_MA-3",
-  "w16_cart_MA-3",
-  "w16_steps_MA-8",
-  "w16_cart_MA-8",
-  "w16_steps_MA-8w",
-  "w16_cart_MA-8w",
-  "w16_steps_M6-1",
-  "w16_cart_M6-1",
   "w16_cart_M5-1",
-  "w16_steps_M5-1",
+  "w16_cart_M6-1",
+  "w16_cart_MA-1",
+  "w16_cart_MA-3",
+  "w16_cart_MA-8",
+  "w16_cart_MA-8w",
+  "w16_gravel_K4-2",
+  "w16_steps_K0a-1",
+  "w16_steps_K0b-1",
+  "w16_steps_K0c-1",
+  "w16_steps_K0d-1",
+  "w16_steps_K0e-1",
+  "w16_steps_K0f-1",
+  "w16_steps_K0g-1",
+  "w16_steps_K0h-1",
+  "w16_steps_K0i-1",
+  "w16_steps_K0m-2",
+  "w16_steps_K1-1f",
   "w16_steps_M2-1",
   "w16_steps_M2-1m",
   "w16_steps_M2-1s",
@@ -2149,9 +2153,14 @@
   "w16_steps_M2-2m",
   "w16_steps_M2-2s",
   "w16_steps_M2-3s",
+  "w16_steps_M5-1",
   "w16_steps_M5-3",
+  "w16_steps_M6-1",
+  "w16_steps_MA-1",
+  "w16_steps_MA-3",
+  "w16_steps_MA-8",
+  "w16_steps_MA-8w",
   "w16_steps_out_K3-1b",
-  "w16_steps_out_K3-1c",
-  "w16_gravel_K4-2"
+  "w16_steps_out_K3-1c"
  ]
 }

@@ -29,7 +29,7 @@ OUT = os.path.join(R, "Assets", "_Project", "Audio", "SFX", "steps17")
 REL = "Assets/_Project/Audio/SFX/steps17"
 SR = 48000
 CART_SRC = os.path.join(R, "Assets", "_Project", "Audio", "Ambience", "amb15_cart_roll.wav")
-TARGET = {"S": -32.5, "O": -33.5, "G": -35.0}     # 예전 걷기 파일과 같은 크기 (LUFS, 걷는 동안)
+TARGET = {"S": -32.5, "O": -33.5, "G": -30.5}     # 12/17 크기 점검: 자갈 발소리가 캠핑 바탕보다 4dB 작아 +4.5dB     # 예전 걷기 파일과 같은 크기 (LUFS, 걷는 동안)
 VOL = {"S": 0.5, "O": 0.6, "G": 0.6, "C": 0.45}
 SURF = {"S": "mart", "O": "mart", "G": "gravel"}
 
@@ -150,7 +150,7 @@ def main():
     cues["sfx"] = [x for x in cues["sfx"] if x["id"] not in off and not x["id"].startswith("s17_")] + new
     for a in cues["amb"]:
         if a["id"] in ("amb_steps", "amb_cart") and a["cuts"]: a["cuts_before_1217"] = a["cuts"]; a["cuts"] = []
-    cues["_off_1217"] = off
+    cues["_off_1217"] = sorted(set(cues.get("_off_1217", [])) | set(off))
     json.dump(cues, open(CUES, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"steps": {x["id"]: x for x in new}, "report": report}, open(os.path.join(WORK, "steps.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"사건 {len(new)}개 넣음, 예전 {len(off)}개 뺌")

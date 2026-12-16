@@ -222,7 +222,7 @@
     "[calling out loudly] 삼겹살~ 세일합니다~!"
    ],
    "filter": "far_in",
-   "gain": 0.7,
+   "gain": 0.9,
    "file": "Art/Audio/voice/V02_butcher_call.mp3",
    "cuts": [
     {
@@ -241,7 +241,8 @@
    "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
    "take_note_before_1216pm": "t1은 '보고'가 '도고'로 들림(small 모델), t2가 더 짧음(2.9초). 컷(3.5초) 끝을 0.9초 넘지만 같은 마트라 괜찮음",
    "take_before_1216pm": 2,
-   "web_take_1216pm": true
+   "web_take_1216pm": true,
+   "gain_before_1217": 0.7
   },
   {
    "id": "V03_sampler_offer",
