@@ -17,3 +17,4 @@
 - 12/15 생각 고르기 소리: 고르는 소리 `Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav` — Sadiquecat Freesound #742833 "Woosh - Metal tea strainer 4 - slowed down" (CC0, 0.6배로 늘림). 바탕 판 · 응시(바람 차오름) · 확정 소리는 직접 합성(earshot/numpy)
 
 - 12/16 필름 영사 소리 (`Assets/_Project/Audio/SFX/film_*.wav`, Docs/FILM_PROJECTION_1216.md): 돌아가는 소리 · 필름 꼬리는 `Tools/film_projector_sounds.py` numpy 합성(녹음 없음), 딸깍은 earshot make 조합(스위치 · 필름 셔터, earshot 결과물은 자유 사용)
+- 12/17 Gamja Flower (SIL OFL 1.1, YoonDesign) — 끝 일기장 손글씨 (Assets/_Project/Art/Diary/Resources/DiaryFonts)

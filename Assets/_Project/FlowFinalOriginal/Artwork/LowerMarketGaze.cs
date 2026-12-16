@@ -45,9 +45,13 @@ public sealed partial class OriginalMediaArtFlow
 
     // Only particles traverse the film. No text or input target is added to
     // the lower canvas. Convert its actual displayed frame, not the source UV.
+    float labelQuietUntil;
     void Lift(MarketWordGathering film, MarketMemory item, Vector2 viewport, bool arrival)
     {
         if(film==null || !lower.LandTarget || item.Word>=0 || string.IsNullOrWhiteSpace(item.Text)) return;
+        // 12/17 사용자: 예전 이름표 생각("주차장의 고양이" 등)이 새 흐르는 생각과 겹쳐 보임 → 흐르는 생각이 떠 있는 동안(+0.6초)은 이름표를 올리지 않음
+        if(flowThoughts.Count>0){ labelQuietUntil=Time.unscaledTime+.6f; return; }
+        if(Time.unscaledTime<labelQuietUntil) return;
         // Reviewed and fallback bounds can identify the same label with
         // different kinds. Keep recording attention, but lift it just once.
         var shown = arrival || film==campFilmWords ? shownCampWords : shownMarketWords;

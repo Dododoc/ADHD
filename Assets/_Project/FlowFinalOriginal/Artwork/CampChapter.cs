@@ -1175,7 +1175,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         float rise = Ease((q - .24f) / .47f);
         float scatter = Ease((q - .71f - QuestionHold) / QuestionScatter);
         if (scatter >= 1) { question = null; return; }
-        Write(question, new(.50f, FilmScreen && FilmScreen.Centred ? .26f : .470f), 56, 1300, rise * (1 - scatter),
+        Write(question, new(.50f, FilmScreen && FilmScreen.Centred ? .26f : .470f), 76, 1500, rise * (1 - scatter),
             rise * (.50f + .60f * (1 - rise)) * (1 - scatter) + 1.4f * scatter * (1 - scatter * .6f));
     }
 

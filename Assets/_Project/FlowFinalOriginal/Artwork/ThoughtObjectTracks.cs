@@ -159,7 +159,7 @@ internal static class ThoughtObjectTracks
             case "T007": Add("장난감 코너",K.ToyShelf); break;
             case "T008": Add("음료 진열대",K.BottleShelf); break;
             case "T009": Add("맥주 냉장고",K.Chiller); break;
-            case "T011": Add("지나가는 손님",K.Shopper,to:1.35f); break;
+            case "T011": break;   // 12/17 사용자: 이상한 예전 이름표 "지나가는 손님" 뺌
             case "T015": Add("고기 팩",K.MeatPack); break;
             case "T018" when cut=="M1-1m": Add("장보기 메모",K.Memo); break;
             case "T019" when cut=="M2-1": Add("라면 냄비",K.NoodlePot,from:5.8f); break;

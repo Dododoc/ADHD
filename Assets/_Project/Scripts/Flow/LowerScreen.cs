@@ -128,6 +128,7 @@ namespace ADHD.Flow
 
         enum LookMode { Off = 0, Mono = 1, Pixel = 2, Color = 3 }   // 셰이더의 _Mode 값과 같다. Color는 흑백 톤과 같은 길(_Mode 1)에 색만 얹음 (_ColorAmt)
 
+        Image backImg;   // 12/17: 가운데 영상(Centred)일 때는 투명 — 눈 감을 때 뒤 생각 공간이 보이게
         RawImage imgStart, imgEnd, imgFade;   // imgFade = 컷이 바뀔 때 잠깐 위에 남는 앞 화면
         RenderTexture fadeTex;                // 앞 화면이 영상일 때 그 마지막 모습을 옮겨 둔 것
         bool fading;
@@ -186,7 +187,7 @@ namespace ADHD.Flow
         {
             if (frame == null) frame = (RectTransform)transform;
             if (!lowerTexts) { showCutLabel = false; markPhotoCuts = false; }   // 개발용 라벨도 기본 끔 (H로 잠깐 켤 수 있음)
-            UiKit.Fill("Back", frame, new Color(0.02f, 0.012f, 0.01f, 1f));   // 12/15: 위 화면 바탕색 — 꺼져 있을 때 경계선 안 보이게
+            backImg = UiKit.Fill("Back", frame, new Color(0.02f, 0.012f, 0.01f, 1f));   // 12/15: 위 화면 바탕색 — 꺼져 있을 때 경계선 안 보이게
             if (lookShader == null) lookShader = Shader.Find("ADHD/LowerLook");
             if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
             imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End"); imgFade = MakeRaw("Fade");

@@ -33,3 +33,8 @@
 | 12/17 흐르는 생각 | `OriginalMediaArtFlow`의 `oneAtATime`을 끄면 대기와 간격 제한이 풀린다. 기본값은 `minReadSeconds=1.2`, `maxDelaySeconds=1.5`, `gapSeconds=0.4`, `normalParticleScale=0.7`, `mustScale=1.2`. |
 | 12/17 마지막 질문 | `LowerScreen`에서 `questionStage1217`을 끄면 기존 일기장 질문 연출과 `question_rise`만 사용한다. |
 | 12/17 운영 화면 미리보기: 프레임 끝 대신 관객 화면 마지막 카메라 직후에 찍음 (모니터 둘일 때 운영 화면 자신이 거울처럼 찍히던 것) | `OperatorScreen.cs` LateUpdate를 예전 Capture() 코루틴으로 (git 47d… 이전 판) |
+| 12/17 눈 깜빡임 투명: 까만 눈꺼풀 대신 영상의 감기는 부분이 투명(가운데 영상일 때 뒤 생각 공간이 보임), 영상 뒤 판도 가운데 배치일 때 투명 | `LowerScreenCutFx` `lidTransparent = false` |
+| 12/17 위 화면 생각 글씨 크게 33 → 46, 밝기 0.74 → 0.86 | `OriginalMediaArtFlowThoughts` `thoughtEm` · `thoughtWidth` · `thoughtAlpha` |
+| 12/17 예전 이름표 생각(주차장의 고양이 등)은 흐르는 생각이 떠 있는 동안 안 올림, "지나가는 손님" 뺌 | `LowerMarketGaze.Lift`의 labelQuietUntil 두 줄 지움, `ThoughtObjectTracks` T011 되살림 |
+| 12/17 마지막 질문 크게 56 → 84 (위 화면 이어받은 글) | `LowerScreenQuestion` `questionFinalEm = 56`, `CampChapter` 76 → 56 |
+| 12/17 일기장 손글씨 Gamja Flower 48 · 줄 간격 1.2 · 두껍게, 질문은 일기 줄이 흐려진 뒤 쪽 가운데 | `LowerScreenDiary` `diaryFontName = ""`(Gaegu), `diaryInkSize` 40 |

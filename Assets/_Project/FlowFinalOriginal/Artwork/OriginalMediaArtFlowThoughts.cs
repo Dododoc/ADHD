@@ -21,6 +21,10 @@ public sealed partial class OriginalMediaArtFlow
     [SerializeField, Min(0)] float gapSeconds = .4f;
     [SerializeField, Range(.1f,1)] float normalParticleScale = .7f;
     [SerializeField, Range(1,1.6f)] float mustScale = 1.2f;
+    // 12/17 사용자: 생각 글씨가 잘 안 보임 → 크게 (예전 33 · 468 · 0.74)
+    [SerializeField, Range(24,72)] int thoughtEm = 46;
+    [SerializeField, Range(300,900)] int thoughtWidth = 640;
+    [SerializeField, Range(.5f,1f)] float thoughtAlpha = .86f;
     const float Handoff = .3f;
 
     sealed class FlowCue
@@ -247,8 +251,8 @@ public sealed partial class OriginalMediaArtFlow
             {
                 Vector2 at = Vector2.Scale(cue.legacy, ThoughtCanvas);
                 Rect? clip = null;
-                int em = Mathf.RoundToInt(33 * (cue.must ? mustScale : 1));
-                int width = 468;
+                int em = Mathf.RoundToInt(thoughtEm * (cue.must ? mustScale : 1));
+                int width = thoughtWidth;
                 if (centered)
                 {
                     string side = cue.side;
@@ -286,7 +290,7 @@ public sealed partial class OriginalMediaArtFlow
                 float shown = cue.Shown(thoughtTime);
                 float motion = cue.must ? .5f : normalParticleScale;
                 float flicker = Mathf.Pow(Mathf.Max(0, Mathf.Sin(thoughtTime * .71f + label.Phase)), 11);
-                float alpha = (cue.must ? .9f : .74f) * shown;
+                float alpha = (cue.must ? Mathf.Max(.9f, thoughtAlpha + .06f) : thoughtAlpha) * shown;
                 float assembly = shown * (1 - .26f * flicker * motion);
                 if (!label.PaintFloating(image, assembly, alpha, 0, 0, motion, clipPixels: clip))
                 {

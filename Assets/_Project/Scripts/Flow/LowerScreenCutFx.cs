@@ -63,6 +63,8 @@ namespace ADHD.Flow
         [Range(0.01f, 0.4f)] [SerializeField] float lidFeather = 0.22f;   // 12/14: 눈꺼풀 끝을 더 흐리게
         [Tooltip("눈을 감는 동안 화면을 이만큼 어둡게 (0 = 안 어두움)")]
         [Range(0f, 1f)] [SerializeField] float blinkDarken = 0.35f;
+        [Tooltip("12/17 사용자: 눈 감을 때 까맣게 말고 투명하게 — 감기는 부분에 뒤 생각 공간이 보임. 끄면 예전 까만 눈꺼풀")]
+        [SerializeField] bool lidTransparent = true;
         [Tooltip("감기 직전 · 뜬 직후 화면 흐림 세기 (0 = 흐림 없음)")]
         [Range(0f, 1f)] [SerializeField] float blinkBlur = 1f;
         [Tooltip("흐려지기 시작 (감기 전) · 흐림이 걷히는 시간 (뜬 뒤) 초")]
@@ -340,6 +342,23 @@ namespace ADHD.Flow
             closed = Mathf.Clamp01(closed); lidNow = closed;
             float full = frame.rect.height, band = (lidArc + lidFeather) * full;
             float h = closed <= 0f ? 0f : (full * 0.5f + band) * closed;      // 다 감으면 두 눈꺼풀의 까만 부분이 가운데에서 만남
+            if (backImg) backImg.canvasRenderer.SetAlpha(lidTransparent && Centred ? 0f : 1f);
+            if (lidTransparent && look != null && imgStart != null)
+            {   // 12/17: 까만 눈꺼풀 · 어둡게 덮기 대신 영상(흐림 판 포함, 같은 재질)의 감기는 부분을 투명하게
+                // UI 정점은 묶여 그려질 때 캔버스(맨 위) 공간 좌표 → 영상 네 귀퉁이를 그 공간으로 바꿔 넘김
+                var wc = new Vector3[4]; imgStart.rectTransform.GetWorldCorners(wc);
+                var cv = imgStart.canvas ? imgStart.canvas.rootCanvas.transform : imgStart.transform;
+                Vector3 lo = cv.InverseTransformPoint(wc[0]), hi = cv.InverseTransformPoint(wc[2]);
+                look.SetVector("_LidRect", new Vector4(lo.x, lo.y, hi.x, hi.y));
+                look.SetFloat("_LidOn", closed > 0f ? 1f : 0f); look.SetFloat("_LidH", h / Mathf.Max(1f, full));
+                look.SetFloat("_LidArc", lidArc); look.SetFloat("_LidFe", lidFeather);
+                lidTopImg.enabled = lidBottomImg.enabled = false;
+                if (phView) phView.canvasRenderer.SetAlpha(1f - Mathf.SmoothStep(0f, 1f, closed));
+                if (!dipped && dipCover != null) SetDip(0f);
+                return;
+            }
+            lidTopImg.enabled = lidBottomImg.enabled = true;
+            if (look != null) look.SetFloat("_LidOn", 0f);
             foreach (var (rt, img, dir) in new[] { (lidTop, lidTopImg, 1f), (lidBottom, lidBottomImg, -1f) })
             {
                 rt.sizeDelta = new Vector2(0, closed <= 0f ? 0f : h + band);

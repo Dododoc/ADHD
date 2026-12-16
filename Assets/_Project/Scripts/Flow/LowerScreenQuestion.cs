@@ -38,6 +38,8 @@ namespace ADHD.Flow
         RenderTexture questionAtlas;
         Rect questionBounds;
         float questionSize;
+        [Tooltip("12/17 사용자: 마지막 질문을 더 크게 (예전 56 · 화면 폭 84%까지)")]
+        [SerializeField] float questionFinalEm = 84f;
         bool questionClaimed;
 
         void ResetQuestionStage()
@@ -245,7 +247,7 @@ namespace ADHD.Flow
         {
             if (alpha <= 0 || Scatter >= 1 || !questionMesh || !questionMaterial) return;
             var wall = new Vector2(Screen.width, Screen.height);
-            float scale = Mathf.Min(56f / (FlowFinalOriginal.ThoughtFringe.CanvasSize.x * questionSize), .84f / origin.width);
+            float scale = Mathf.Min(questionFinalEm / (FlowFinalOriginal.ThoughtFringe.CanvasSize.x * questionSize), .9f / origin.width);
             float breath = Mathf.Max(0, QuestionStageTime - ReadAt) / Mathf.Max(.1f, questionBreathSeconds);
             float growth = Mathf.Lerp(1f, scale, Lift) * (1 + .01f * Mathf.Sin(2 * Mathf.PI * breath) * (1 - Scatter));
             var center = Vector2.Lerp(origin.center, new Vector2(.5f, .42f), Lift) * wall;
