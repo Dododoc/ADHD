@@ -28,7 +28,7 @@ CA-6	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	0	96
 CA-6r	gen	Art/Video/A_1211/gen/CA-6_sd25_v2.mp4	96	72	
 CA-7	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	0	96	
 CA-7r	gen	Art/Video/A_1211/gen/CA-7_sd25_v1.mp4	96	72	
-D-0	gen	Art/Video/A_1211/memo1216/D-0_fast4_24.mp4	0	96	12/16 팀원 메모: 일기장 2초 + 곡선 줌 2초, 끝 1초 O-3으로 디졸브 (Tools/opening_memo_1216.py). 예전: Art/Video/A_1211/gen/D-0_hold6_24.mp4
+D-0	gen	Art/Video/A_1211/memo1216/D-0_fast4_24.mp4	0	192	12/17 사용자: 일기장 5초(글 읽을 시간) + 곡선 줌 3초, 끝 1초 O-3 디졸브 (Tools/opening_d0_slow_1217.py). 12/16 팀원 메모: 일기장 2초 + 곡선 줌 2초, 끝 1초 O-3으로 디졸브 (Tools/opening_memo_1216.py). 예전: Art/Video/A_1211/gen/D-0_hold6_24.mp4
 D-0r	gen	Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4	0	97	12/14 D-0을 거꾸로: 사진에서 빠져나와 펼친 일기장으로 (끝). Unity가 오른쪽 면에 손글씨
 E1-1	gen	Art/Video/A_1211/gen/E1-1_m2v1216_24c.mp4	0	72	12/16 테이블 친구가 의자에서 몸을 돌려 어깨 너머로 보며 묻는 영상(드리미나 m2v 4초, 기둥 없음, 앞 3초) | 이전: cuts 없음 → units E1-1 = Art/Video/A_1211/gen/E1-1_sd25_v3.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-1)
 E1-1d	gen	Art/Video/A_1211/gen/E1-1_m2v1216_24c.mp4	0	72	12/16 테이블 친구가 의자에서 몸을 돌려 어깨 너머로 보며 묻는 영상(드리미나 m2v 4초, 기둥 없음, 앞 3초) | 이전: cuts 없음 → units E1-1d = Art/Video/A_1211/gen/E1-1_sd25_v3.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-1d)
