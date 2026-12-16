@@ -58,3 +58,4 @@
 | 12/17 일기장부터 끝까지 미디어아트 바탕 판, 방 소리 빠짐 | `OriginalMediaArtFlowLowerLink` PadExtra에서 `|| Phase == "diary"` 지움 |
 | 12/17 보정 뒤 작품 화면이 검게 멈춤 고침: 위 화면 글꼴(DancingPeoples)이 예전 그림판을 가리키면 다시 불러옴, 글자 묶음이 비면 다시 만듦 | `FlowFinalOriginal/Artwork/MarketLettering.cs` AtlasMatches · GetFont 안 다시 불러오기 · Cache 첫 줄 지움, `UpperProjectionParticles.Update` 재시도 블록에서 EmptyMainWord 부분 지움 |
 | 12/17 보정 장면에 소리 리스너(보정 동안만 켜짐) — 보정 바탕 소리가 실제로 들리게 | `ExhibitionOutput.UpdateCalibrationPad` padListener 두 줄 지움 |
+| 12/17 아래 영상 테두리의 위쪽 가운데 볼록한 부분(마트 시계 자리)을 마트 안 컷(S · M · K0 · K1 · K2)에서만, 캠핑 · 엔딩 · 일기에서는 고른 테두리 (카메라 모양처럼 보였음) | `FlowFinalAperture.shader` aperture의 `*_Header` 지움, `FilmAperture.cs` headerNow · MartCut · `_Header` 세 줄 지움 |

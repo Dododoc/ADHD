@@ -90,3 +90,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자): `OriginalMediaArtFlow.cs` 끝에서 waitAtEnd면 Restart 대신 R을 기다림(EndWaiting).
 - 12/17 (Claude, 사용자): `UpperProjectionParticles.cs` SurveyFocus(읽기), `OriginalMediaArtFlowLowerLink.cs` 풍경 질문 동안 바탕 판 · 응시 소리.
 - 12/17 (Claude, 사용자): `MarketLettering.cs`(FlowFinalOriginal) GetFont — 보정 장면을 거치면 글꼴이 예전 그림판(256×512)을 가리켜 위 화면 글자 점이 비고 화면이 검게 멈췄음. 글자 UV와 그림판 크기가 안 맞으면 Resources.UnloadAsset 뒤 다시 불러옴(동적 글꼴 복제는 Unity가 막음). `UpperProjectionParticles.cs` 다시 만들기 재시도에서 주요 생각 글자 묶음이 하나라도 비면 MarketLettering을 새로 만듦(최대 6번).
+- 12/17 (Claude, 사용자): `FlowFinalAperture.shader` aperture의 header(시계 자리 볼록한 윗부분)에 `_Header`를 곱함, `FilmAperture.cs`가 마트 안 컷(S · M · K0 · K1 · K2)에서 1, 나머지 0으로 0.5초에 걸쳐 바꿈. 캠핑 밤 장면에서 테두리가 카메라 몸체 모양으로 보였음.

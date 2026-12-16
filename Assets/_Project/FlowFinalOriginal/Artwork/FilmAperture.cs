@@ -74,6 +74,9 @@ namespace FlowFinalOriginal
         readonly CommandBuffer draw=new(){name="FlowFinal | full wall lettering"};
         RenderTexture page, entrance;
         float entered=-1, ready=-1;
+        float headerNow=1;
+        static bool MartCut(string c) => !string.IsNullOrEmpty(c) &&
+            (c[0]=='S' || c[0]=='M' || c.StartsWith("K0") || c.StartsWith("K1") || c.StartsWith("K2"));
         LowerScreen firstFilm;
         internal float ThoughtShade { get; set; }
         internal bool Available => light && SystemInfo.graphicsShaderLevel>=35;
@@ -309,6 +312,9 @@ namespace FlowFinalOriginal
                 light.SetFloat("_HasFilm",source ? 1 : 0);
                 var cut=film ? film.CurrentCut : null;
                 light.SetFloat("_Journal",cut=="D-0" || cut=="D-0r" ? 1 : 0);
+                // 12/17 사용자: 위쪽 가운데 볼록한 테두리(시계 자리)는 마트 안에서만. 캠핑 · 엔딩 · 일기에서는 고른 테두리
+                headerNow=Mathf.MoveTowards(headerNow,MartCut(cut) ? 1f : 0f,Time.unscaledDeltaTime*2f);
+                light.SetFloat("_Header",headerNow);
                 light.SetFloat("_JournalFade",film ? film.QuestionFilmFade : 0f);
                 // S0 tilts down to the shopping memo and returns to the aisle.
                 // Ease out of the perspective blend before the phone is raised.

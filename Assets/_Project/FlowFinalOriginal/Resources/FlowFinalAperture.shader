@@ -9,6 +9,7 @@ Shader "Hidden/FlowFinal/Aperture"
         sampler2D _MainTex, _From, _Letters, _Film, _Previous;
         float4 _Size, _Stage, _Window, _PigmentUV, _Caption;
         float _ThoughtShade, _FilmClear;
+        float _Header;   // 12/17: 시계 자리 볼록한 윗부분은 마트 안 컷에서만 (1), 나머지 0 — 카메라 모양처럼 보였음
         float4 _FilmLid;
         // Same geometry as LowerLook.LidAlpha, in the current shot's UVs.
         // The uncovered canvas can still contain the old upper lettering.
@@ -68,7 +69,7 @@ Shader "Hidden/FlowFinal/Aperture"
             float base=smoothstep(0,lerp(.219,.09,_Journal),p.y);
             // Keep the market clock legible. The diary's dark upper margin
             // has room for a much longer transition above the page.
-            float header=1-smoothstep(.055,.23,abs(p.x-.535));
+            float header=(1-smoothstep(.055,.23,abs(p.x-.535)))*_Header;
             float crown=smoothstep(0,lerp(.292-.164*header,.31,_Journal),top);
             float w=side*base*crown;
             return w+w*(1-w)*(.36*saturate(l*2.7)-.18);
