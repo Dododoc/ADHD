@@ -21,7 +21,7 @@ internal sealed class ThoughtFringe
     internal const float SoundLock = 4f;
     internal static float SoundTime(float held) =>
         SoundLock - ExhibitionDwell + Mathf.Clamp(held,0,ExhibitionDwell);
-    internal const float TailDwell = 1.15f;
+    internal const float TailDwell = ExhibitionDwell;   // 12/17 사용자: 꼬리 생각 고르는 시간이 짧음 → 메인 생각과 같게 (예전 1.15초)
     // Fallback scale for the GUI lettering when the shared shader is unavailable.
     internal const float MainSwell = .62f;
     private const float TailSwell = .18f;

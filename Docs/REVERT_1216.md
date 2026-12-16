@@ -45,3 +45,5 @@
 | 12/17 깜빡임 암전(dip)도 가운데 배치에선 투명 | `LowerScreenCutFx.SetDip` 원래 한 줄로 |
 | 12/17 위 화면 Build가 글꼴 준비 전 실패하면 0.5초마다 다시 | `UpperProjectionParticles.cs` nextBuildTry 줄 지움 |
 | 12/17 운영 화면: 쓰는 키 전부 안내(1·2·3 · R · M · G · O · ↑↓ · F2 · Ctrl+Shift+Q), O로 숨겼을 때 "O 키로 다시 보이기", 미리보기 위 시선 동그라미(주황 = 잘 잡힘 · 회색 = 흔들림) | `OperatorScreen.cs` footer 한 줄 글 · hiddenHint · gazeDot 지움, `ExhibitionGazeRouting.cs` OperatorGaze 두 줄 지움 |
+| 12/17 꼬리 생각 고르는 응시 시간 1.15 → 3.3초 (메인과 같게, 마트 · 캠핑 모두) | `ThoughtFringe.cs` `TailDwell = 1.15f` |
+| 12/17 C0-1 생각 "이번엔 안 태운다 / 딴 데 보지 말자" → "와 냄새 / 벌써 좋다" | thoughts.json `text_before_1217b`, flow.json upper_thoughts C0-1 |
