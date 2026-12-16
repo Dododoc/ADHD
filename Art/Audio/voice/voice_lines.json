@@ -264,11 +264,6 @@
      "note": "프레임 확인: 4.5초부터 시식대 · 직원이 가까워짐"
     },
     {
-     "cut": "M2-1m",
-     "t": 5.3,
-     "note": "비율로 추정, 확인 필요"
-    },
-    {
      "cut": "M2-1s",
      "t": 4.0,
      "note": "비율로 추정, 확인 필요"
@@ -283,7 +278,14 @@
    "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
    "take_note_before_1216pm": "12/15 밤 다시 뽑음. t1 1.6초 '라면' 뒤 멈춤 없이 한 번에(t2는 1.9초)",
    "take_before_1216pm": 1,
-   "web_take_1216pm": true
+   "web_take_1216pm": true,
+   "cuts_dropped_1216n": [
+    {
+     "cut": "M2-1m",
+     "t": 5.3,
+     "note": "비율로 추정, 확인 필요"
+    }
+   ]
   },
   {
    "id": "V04_sampler_sale",
@@ -774,13 +776,17 @@
     },
     {
      "cut": "K2h-1m",
-     "t": 6.1,
-     "note_1216pm": "12/16 오후 화면 동작에 맞춤 (Art/Review/voice_timing_1216/report.md)"
+     "t": 6.6,
+     "note_1216pm": "12/16 오후 화면 동작에 맞춤 (Art/Review/voice_timing_1216/report.md)",
+     "t_before_1216n": 6.1,
+     "note_1216n": "12/16 밤 사용자: 고기는? 뒤 간격 0.5초"
     },
     {
      "cut": "K2h-1n",
-     "t": 6.1,
-     "note_1216pm": "12/16 오후 화면 동작에 맞춤 (Art/Review/voice_timing_1216/report.md)"
+     "t": 6.75,
+     "note_1216pm": "12/16 오후 화면 동작에 맞춤 (Art/Review/voice_timing_1216/report.md)",
+     "t_before_1216n": 6.1,
+     "note_1216n": "12/16 밤 사용자: 고기는? 뒤 간격 0.5초"
     }
    ],
    "record_by_teammate": false,
@@ -1918,9 +1924,11 @@
       "E6-2",
       0
      ],
-     "t": 2.0,
+     "t": 3.1,
      "note_1216ev": "엔딩 다시 뽑음(컷 3.5초), 예전 1.35",
-     "t_before_1216ev": 1.35
+     "t_before_1216ev": 1.35,
+     "t_before_1216n": 2.0,
+     "note_1216n": "12/16 밤 사용자: 마시멜로 집고 돈 뒤 깜빡임(2.2초) → 조금 지나서"
     },
     {
      "cut": "E6-2d",
@@ -1929,10 +1937,12 @@
       "E6-2",
       0
      ],
-     "t": 2.0,
+     "t": 3.1,
      "note": "flow.json lines에 E6-2d 없음",
      "note_1216ev": "엔딩 다시 뽑음(컷 3.5초), 예전 1.35",
-     "t_before_1216ev": 1.35
+     "t_before_1216ev": 1.35,
+     "t_before_1216n": 2.0,
+     "note_1216n": "12/16 밤 사용자: 마시멜로 집고 돈 뒤 깜빡임(2.2초) → 조금 지나서"
     }
    ],
    "record_by_teammate": false,

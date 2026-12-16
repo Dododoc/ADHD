@@ -174,6 +174,7 @@ namespace ADHD.Flow
         [Tooltip("12/14: 영상 속 손가락(살색)이 폰 화면 위에 있으면 화면을 그 자리만 비움 (0 = 끔)")]
         [Range(0f, 1f)] [SerializeField] float phoneSkinMask = 1f;
 
+        static readonly string[] PhFilmProps = { "_FilmOn", "_FGate", "_FGateRound", "_FVig", "_FilmFlicker" };
         void OnDestroyPhone()
         {
             if (phCam != null) phCam.targetTexture = null;
@@ -202,6 +203,10 @@ namespace ADHD.Flow
                 p1 = p0 + new Vector2(span.x / ur.width, span.y / ur.height);
                 phMat.SetVector("_VideoRect", new Vector4(p0.x, p0.y, p1.x, p1.y));
                 phMat.SetFloat("_SkinMask", phoneSkinMask);
+                // 12/16 밤: 영상 밖으로 나간 부분은 지우고 필름 가장자리 어둠을 같이 받음 (PhoneScreen.shader)
+                phMat.SetVector("_VisUV", new Vector4(ur.xMin, ur.yMin, ur.xMax, ur.yMax));
+                if (look != null)
+                    foreach (var n in PhFilmProps) phMat.SetFloat(n, look.GetFloat(n));   // _FilmOn 말고는 셰이더 Properties에 없어 HasProperty가 false — 필름이 켜져 있으면 LowerScreenFilm이 매 프레임 넣음
             }
             string cut = shownCut;
             if (cut == null) return;

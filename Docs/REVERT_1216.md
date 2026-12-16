@@ -17,3 +17,10 @@
 | 카트 손잡이 앞에서 넘김(K0a-1) | 백업 `Art/Video/A_1211/pace1216/K0a-1_before_b.mp4`, `Tools/pace_1216b.py` |
 | 고기 타는 쪽 휙 돌아보기 | `play_sources.json` T-1b · T-1c 줄 지움 |
 | 소리 점검 고침(서 있는 컷 발소리 등) | `Tools/team_sound_1216.py` `STANDING` · 주석의 예전 값 |
+| 12/16 밤: 라면 직원 없는 시식대 컷 "라면 드셔 보세요~" 뺌 | `voice_lines.json` V03 `cuts_dropped_1216n` 을 `cuts`로 되돌리고 `voice_to_cues.py --write` |
+| 12/16 밤: "고기는?" ↔ "내가 갈게" 간격 0.5초 · "접시는?" 3.1초 | `voice_lines.json`의 `t_before_1216n` (+ `sound_cues.json` 같은 id의 `at`) |
+| 12/16 밤: 차 시동 · 출발 소리 듣고 창문 장면으로 | `build_flow.py` `CUE_BEFORE["K3-1c>K3-2"]` 줄 지움, `team_sound_1216.py` 시동 줄 (예전 5.75, 2.25) |
+| 12/16 밤: 마시멜로 집은 뒤 깜빡임 · 일기 전 멈춤 | `build_flow.py` `MID_BLINK.update({"E6-2"...})` · `"E6-2>D-0r"` 줄 지움 |
+| 12/16 밤: 3·2·1 숫자판 없앰 | `LowerScreenFilm.cs` `leaderOn = true` |
+| 12/16 밤: 폰 화면이 영상 아래로 삐져나옴 → 영상 안만 그림 + 필름 가장자리 어둠 | `PhoneScreen.shader` 맨 아래 `_VisUV` 블록 · `LowerScreenPhone.cs` `PhFilmProps` 줄 지움 |
+| 12/16 밤: 마트 폰이 움직일 때 검은 화면 흰 테두리 칠함 | `play_sources.json` S0-1 · S0-2의 `file_before_rim1216`을 `file`로, `Tools/build_play.py` |

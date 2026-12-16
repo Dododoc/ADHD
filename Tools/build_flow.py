@@ -179,7 +179,8 @@ SEAM_FIX_1216_QUICK = ["K1-1n>K2-1n", "M2-2>K0c-1", "K0c-1>K1-1m", "K0d-1>K1-1m"
                        "M4-2>K0h-1", "MA-2r>MA-1", "M3-1sp>M3-2p", "M4-2p>K0i-1", "E4-0>E4-3", "MA-8>MA-8w", "M2-4s>K0e-1", "MA-8w>M1-1"]
 CUE_BEFORE = {
     "D-0r": {"hold": 0, "blink": True},
-    "E3-2>D-0r": {"hold": 1.4, "blink": True}, "E3-2b>D-0r": {"hold": 1.4, "blink": True},   # 12/16 저녁: 마지막 "야 숨 좀 셔"가 끝날 때까지 끝 그림 멈춤 (되돌리기: 이 줄 지움)   # 12/14 일기장 들어가고 나오기. 12/16 팀원 메모: D-0>O-3은 깜빡임 대신 영상 안 디졸브(D-0 끝 1초)
+    "E3-2>D-0r": {"hold": 1.4, "blink": True}, "E3-2b>D-0r": {"hold": 1.4, "blink": True},
+    "E6-2>D-0r": {"hold": 1.0, "blink": True}, "E6-2d>D-0r": {"hold": 1.0, "blink": True},   # 12/16 밤: "접시는?"(3.1초~)이 끝날 때까지
     "K0f-1>K1-1f": {"hold": 0, "blink": True}, "K0h-1>K1-1f": {"hold": 0, "blink": True},   # 12/14: 폰이 갑자기 올라와 있는 이음새
     "M2-1s>M2-1b": {"hold": 0, "blink": True},   # 12/14 (사용자 승인): M2-1s 끝 2초(은색 냄비 근접)를 잘랐음
     "T-3": {"hold": 0, "who": "친구", "text": "야, 고기 타!", "blink": True, "quick": True},   # 12/16 밤 사용자: 큰 장면 전환이 아니라 외침과 함께 짧게 깜빡 (예전 shut 0.9 감은 채)   # 12/15: T-1을 빼서 외침이 T-3 앞으로 (T-1b · T-1c 경로는 아래 "T-1b>T-3"이 먼저 걸림)
@@ -238,7 +239,8 @@ for _k in QUICK_BLINK:
     assert _k in CUE_BEFORE and CUE_BEFORE[_k].get("blink") and not CUE_BEFORE[_k].get("text"), _k
     CUE_BEFORE[_k] = dict(CUE_BEFORE[_k], quick=True)
 # 12/16 사용자: "모든 깜빡임을 큰 장면 전환 아니면 짧은 깜빡임으로" → 긴 깜빡임은 장소 · 시간이 크게 바뀌는 곳만 (아래), 나머지는 모두 짧게
-LONG_BLINK = {"D-0r", "E3-2>D-0r", "E3-2b>D-0r", "O-3>O-4", "O-4>S0-1", "K2a-1>K3-1b", "K3-1c>K3-2", "K3-2s>K3-3", "K3-3>K4-1",   # 일기장 · 차 → 마트 · 마트 → 주차장 · 차 타기 · 잠듦 · 캠핑장 도착
+CUE_BEFORE["K3-1c>K3-2"] = {"hold": 3.4, "blink": True}   # 12/16 밤 사용자: "애들 기다리겠다" → 시동(6.15초) · 출발 소리까지 차 안 그림에서 듣고 창문 장면으로 (위 memos 목록의 hold 0을 덮음)
+LONG_BLINK = {"D-0r", "E3-2>D-0r", "E3-2b>D-0r", "E6-2>D-0r", "E6-2d>D-0r", "O-3>O-4", "O-4>S0-1", "K2a-1>K3-1b", "K3-1c>K3-2", "K3-2s>K3-3", "K3-3>K4-1",   # 일기장 · 차 → 마트 · 마트 → 주차장 · 차 타기 · 잠듦 · 캠핑장 도착
               } | {k for k in CUE_BEFORE if k.startswith("T-3>")}   # 탄 고기 → 엔딩(시간이 지남). 12/16 밤 사용자: T-1(b·c)>T-3 · E5-2>E5-2c는 같은 자리라 짧게
 for _k, _v in CUE_BEFORE.items():
     if _v.get("blink") and not _v.get("text") and _k not in LONG_BLINK:
@@ -246,6 +248,7 @@ for _k, _v in CUE_BEFORE.items():
 # 12/15 (사용자 승인): 컷 안에서 잘라 붙인 자리(영상 초)에 눈 깜빡임. 다 감긴 순간 = 이 초 (LowerScreenCutFx mid_blink)
 # K0a-1: 휘는 카트 돌리기(turnfix 193~233프레임)를 빼고 이어 붙임 → 이음 193프레임 = 8.04초. 폰 자리 표 · CALL_AT도 41프레임 당김
 MID_BLINK = {"K0a-1": [round(193 / 24, 3)]}
+MID_BLINK.update({"E6-2": [2.2], "E6-2d": [2.2]})   # 12/16 밤 사용자: 마시멜로를 들고 불 쪽으로 다 돈 뒤 깜빡 → 조금 지나 "접시는?"(3.1초)
 # 12/16 속도 손질 2차: 컷 안 깜빡임 = Tools/pace_1216.py가 적은 이음 초 (K0a-1은 12/15 이음과 같은 자리라 하나로)
 _PD = os.path.join(ROOT, "Art", "Video", "A_1211", "pace1216", "_done.json")
 if os.path.exists(_PD):

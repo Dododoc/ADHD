@@ -2283,6 +2283,14 @@
    "hold": 1.4,
    "blink": true
   },
+  "E6-2>D-0r": {
+   "hold": 1.0,
+   "blink": true
+  },
+  "E6-2d>D-0r": {
+   "hold": 1.0,
+   "blink": true
+  },
   "K0f-1>K1-1f": {
    "hold": 0,
    "blink": true,
@@ -2498,7 +2506,7 @@
    "quick": true
   },
   "K3-1c>K3-2": {
-   "hold": 0,
+   "hold": 3.4,
    "blink": true
   },
   "K3-3>K4-1": {
@@ -3006,6 +3014,12 @@
  "mid_blink": {
   "K0a-1": [
    4.583
+  ],
+  "E6-2": [
+   2.2
+  ],
+  "E6-2d": [
+   2.2
   ],
   "C0-1": [
    5.917

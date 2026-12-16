@@ -337,10 +337,11 @@
    "note": "12/16 두리번 맥주 판: E2-2와 같은 렌더 · 문장 + 맥주 캔 두 개(드리미나 m2v 4초) | 이전: cuts Art/Video/A_1211/end1215/E2-2b_look.mp4 from 0 frames 107 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E2-2b)"
   },
   "S0-1": {
-   "file": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4",
+   "file": "Art/Video/A_1211/rimfix1216/S0-1_rim.mp4",
    "from": 36,
    "frames": 61,
-   "note": "12/16 팀원 메모: 앞 멍때리기 36프레임 버림. 12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
+   "note": "12/16 밤 사용자: 폰이 움직일 때 검은 화면 가장자리 흰 테두리 → Tools/fix_phone_rim.py로 칠함 (되돌리기: file_before_rim1216). 12/16 팀원 메모: 앞 멍때리기 36프레임 버림. 12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104",
+   "file_before_rim1216": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4"
   },
   "K0h-1": {
    "file": "Art/Video/A_1211/clock_fix/K0h-1.mp4",
@@ -776,10 +777,11 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 140~431프레임 뺌, 통화 끝난 뒤 걷기 버림 (다음 컷 앞 깜빡임 그대로)"
   },
   "S0-2": {
-   "file": "Art/Video/A_1211/memo1216/S0-2_fasthead_24.mp4",
+   "file": "Art/Video/A_1211/rimfix1216/S0-2_rim.mp4",
    "from": 0,
    "frames": 72,
-   "note": "12/16 팀원 메모: 폰 내리고 고개 드는 30~53프레임 2배속 (84 → 72). 예전: units S0-2"
+   "note": "12/16 밤 사용자: 폰이 움직일 때 검은 화면 가장자리 흰 테두리 → Tools/fix_phone_rim.py로 칠함 (되돌리기: file_before_rim1216). 12/16 팀원 메모: 폰 내리고 고개 드는 30~53프레임 2배속 (84 → 72). 예전: units S0-2",
+   "file_before_rim1216": "Art/Video/A_1211/memo1216/S0-2_fasthead_24.mp4"
   },
   "C0-1": {
    "file": "Art/Video/A_1211/pace1216/C0-1_pace.mp4",

@@ -101,7 +101,7 @@ namespace ADHD.Flow
         [Tooltip("지운 뒤 첫 컷(전시 시작 · 되감기): 램프가 켜지며 번쩍 + 영사기가 돌기 시작 (소리 점점 빨라짐)")]
         [SerializeField] bool startOn = true;
         [Tooltip("시작 때 카운트다운 리더 판 (3 · 2 · 1). 첫 컷 앞부분 위에 겹쳐 나옴 (흐름 시간은 그대로)")]
-        [SerializeField] bool leaderOn = true;
+        [SerializeField] bool leaderOn = false;   // 12/16 밤 사용자: 3 · 2 · 1 숫자판 없앰 (켜려면 true)
         [Range(0.6f, 4f)] [SerializeField] float leaderSeconds = 1.35f;
         [Tooltip("일기(끝 장면)가 다 적힌 뒤: 필름 꼬리가 릴에 치는 소리 + 영사기가 멈춤")]
         [SerializeField] bool runOutOn = true;

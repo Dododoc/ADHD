@@ -82,6 +82,9 @@ namespace ADHD.Flow
         {
             flow.StopAllCoroutines();
             flow.AutoPilot = false;
+            // 12/16 밤: 보정 → 키 에러(MarketLettering)를 고친 뒤 위 입자가 정상으로 돌며 첫 설문 화면이 녹화 전체를 덮음 → 점검 모드에서만 끔
+            var up = FindAnyObjectByType<FlowFinalOriginal.UpperProjectionParticles>();
+            if (up) up.enabled = false;
             lower.StopAllCoroutines();
             lower.HidePictures(false);
             lower.Clear();
