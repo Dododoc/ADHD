@@ -76,6 +76,12 @@ namespace ADHD.Output
             if (ADHD.Ops.ExhibitOps.ExhibitMode && !Application.isEditor) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = 60; }   // vSync는 창 두 개 · 4K30 연결에서 30fps로 떨어질 수 있어 끔
             if (sender) sender.spoutName = spoutName;
             if (!Application.isEditor) Cursor.visible = false;
+            // 12/17: 처음 씬 이름을 못 읽거나 저장된 창 크기가 남아 창이 화면 전체(3840)로 뜨는 일이 있어, 씬이 열린 뒤 한 번 더 2496×2160으로 맞춤
+            if (!Application.isEditor && SingleProjector && (Screen.width != WallWidth || Screen.height != WallHeight) && Display.main.systemHeight >= WallHeight)
+            {
+                Debug.Log($"[Output] 창 {Screen.width}×{Screen.height} → {WallWidth}×{WallHeight}로 다시 맞춤");
+                Screen.SetResolution(WallWidth, WallHeight, FullScreenMode.FullScreenWindow);
+            }
             Debug.Log($"[Output] Spout '{spoutName}' 보냄 {Screen.width}×{Screen.height}");
         }
 
