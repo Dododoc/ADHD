@@ -1,0 +1,106 @@
+{
+ "mart": [
+  {
+   "file": "mart_00.wav",
+   "len": 0.42,
+   "clean_db": 28.9
+  },
+  {
+   "file": "mart_01.wav",
+   "len": 0.42,
+   "clean_db": 28.5
+  },
+  {
+   "file": "mart_02.wav",
+   "len": 0.42,
+   "clean_db": 28.4
+  },
+  {
+   "file": "mart_03.wav",
+   "len": 0.42,
+   "clean_db": 27.8
+  },
+  {
+   "file": "mart_04.wav",
+   "len": 0.42,
+   "clean_db": 27.6
+  },
+  {
+   "file": "mart_05.wav",
+   "len": 0.42,
+   "clean_db": 27.2
+  },
+  {
+   "file": "mart_06.wav",
+   "len": 0.42,
+   "clean_db": 26.3
+  },
+  {
+   "file": "mart_07.wav",
+   "len": 0.42,
+   "clean_db": 26.3
+  },
+  {
+   "file": "mart_08.wav",
+   "len": 0.42,
+   "clean_db": 26.3
+  },
+  {
+   "file": "mart_09.wav",
+   "len": 0.42,
+   "clean_db": 26.2
+  }
+ ],
+ "gravel": [
+  {
+   "file": "gravel_00.wav",
+   "len": 0.42,
+   "clean_db": 16.4
+  },
+  {
+   "file": "gravel_01.wav",
+   "len": 0.42,
+   "clean_db": 15.3
+  },
+  {
+   "file": "gravel_02.wav",
+   "len": 0.353,
+   "clean_db": 14.4
+  },
+  {
+   "file": "gravel_03.wav",
+   "len": 0.42,
+   "clean_db": 12.9
+  },
+  {
+   "file": "gravel_04.wav",
+   "len": 0.385,
+   "clean_db": 12.3
+  },
+  {
+   "file": "gravel_05.wav",
+   "len": 0.42,
+   "clean_db": 11.8
+  },
+  {
+   "file": "gravel_06.wav",
+   "len": 0.385,
+   "clean_db": 11.4
+  },
+  {
+   "file": "gravel_07.wav",
+   "len": 0.353,
+   "clean_db": 7.7
+  },
+  {
+   "file": "gravel_08.wav",
+   "len": 0.396,
+   "clean_db": 7.5
+  },
+  {
+   "file": "gravel_09.wav",
+   "len": 0.42,
+   "clean_db": 7.1
+  }
+ ]
+}

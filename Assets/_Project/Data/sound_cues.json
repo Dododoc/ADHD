@@ -143,7 +143,10 @@
   {
    "id": "amb_steps",
    "file": "Assets/_Project/Audio/Ambience/amb16_steps_mart.wav",
-   "cuts": [
+   "cuts": [],
+   "vol": 0.5,
+   "fade": 0.6,
+   "cuts_before_1217": [
     "K0k-2",
     "K0k-3",
     "K1-1",
@@ -153,14 +156,15 @@
     "K1-1n",
     "M6-1w",
     "S1-1"
-   ],
-   "vol": 0.5,
-   "fade": 0.6
+   ]
   },
   {
    "id": "amb_cart",
    "file": "Assets/_Project/Audio/Ambience/amb15_cart_roll.wav",
-   "cuts": [
+   "cuts": [],
+   "vol": 0.45,
+   "fade": 0.6,
+   "cuts_before_1217": [
     "K0k-2",
     "K0k-3",
     "K1-1",
@@ -170,9 +174,7 @@
     "K1-1n",
     "M6-1w",
     "S1-1"
-   ],
-   "vol": 0.45,
-   "fade": 0.6
+   ]
   },
   {
    "id": "amb_checkout",
@@ -521,26 +523,6 @@
    "prev": null
   },
   {
-   "id": "s_gravel_K33",
-   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_7s.wav",
-   "cut": "K3-3",
-   "at": 4.5,
-   "vol": 0.7,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
-   "id": "s_gravel_K41",
-   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
-   "cut": "K4-1",
-   "at": 0.0,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
    "id": "s_meat_on_C01",
    "file": "Assets/_Project/Audio/SFX/sfx15_meat_on_grill.wav",
    "cut": "C0-1",
@@ -577,16 +559,6 @@
    "cut": "C0-1",
    "at": 0.6,
    "vol": 0.27,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "t16_steps_M51",
-   "file": "Assets/_Project/Audio/SFX/sfx16_steps_fast_m51.wav",
-   "cut": "M5-1",
-   "at": 2.21,
-   "vol": 0.89,
    "fin": 0,
    "fout": 0,
    "prev": null
@@ -994,26 +966,6 @@
    "prev": null
   },
   {
-   "id": "t16_gravel_C6b1",
-   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
-   "cut": "C6b-1",
-   "at": 0.5,
-   "vol": 0.6,
-   "fin": 0,
-   "fout": 0.5,
-   "prev": null
-  },
-  {
-   "id": "t16_gravel_C6c1",
-   "file": "Assets/_Project/Audio/SFX/sfx15_gravel_steps_5s.wav",
-   "cut": "C6c-1",
-   "at": 0.5,
-   "vol": 0.6,
-   "fin": 0,
-   "fout": 0.5,
-   "prev": null
-  },
-  {
    "id": "t16_child_C1c2",
    "file": "Assets/_Project/Audio/SFX/sfx16_child_run.wav",
    "cut": "C1c-2",
@@ -1039,456 +991,6 @@
    "cut": "E6-2d",
    "at": 0.0,
    "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0a-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_6.5s.wav",
-   "cut": "K0a-1",
-   "at": 4.6,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0a-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_6.5s.wav",
-   "cut": "K0a-1",
-   "at": 4.6,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0b-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_8.5s.wav",
-   "cut": "K0b-1",
-   "at": 3.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0b-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_8.5s.wav",
-   "cut": "K0b-1",
-   "at": 3.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0c-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "K0c-1",
-   "at": 2.9,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0c-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_5.0s.wav",
-   "cut": "K0c-1",
-   "at": 2.9,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0d-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_13.5s.wav",
-   "cut": "K0d-1",
-   "at": 1.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0d-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_13.5s.wav",
-   "cut": "K0d-1",
-   "at": 1.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0e-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_6.5s.wav",
-   "cut": "K0e-1",
-   "at": 5.5,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0e-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_6.5s.wav",
-   "cut": "K0e-1",
-   "at": 5.5,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0f-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "K0f-1",
-   "at": 3.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0f-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_5.0s.wav",
-   "cut": "K0f-1",
-   "at": 3.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0g-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_6.0s.wav",
-   "cut": "K0g-1",
-   "at": 4.8,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0g-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_6.0s.wav",
-   "cut": "K0g-1",
-   "at": 4.8,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0h-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_4.5s.wav",
-   "cut": "K0h-1",
-   "at": 2.2,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0h-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_4.5s.wav",
-   "cut": "K0h-1",
-   "at": 2.2,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0i-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_8.0s.wav",
-   "cut": "K0i-1",
-   "at": 1.7,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0i-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_8.0s.wav",
-   "cut": "K0i-1",
-   "at": 1.7,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K0m-2",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_3.0s.wav",
-   "cut": "K0m-2",
-   "at": 2.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K0m-2",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_3.0s.wav",
-   "cut": "K0m-2",
-   "at": 2.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_K1-1f",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "K1-1f",
-   "at": 4.4,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_K1-1f",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_5.0s.wav",
-   "cut": "K1-1f",
-   "at": 4.4,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_MA-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_6.5s.wav",
-   "cut": "MA-1",
-   "at": 0.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_MA-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_6.5s.wav",
-   "cut": "MA-1",
-   "at": 0.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_MA-3",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_4.5s.wav",
-   "cut": "MA-3",
-   "at": 0.6,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_MA-3",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_4.5s.wav",
-   "cut": "MA-3",
-   "at": 0.6,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_MA-8",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_3.0s.wav",
-   "cut": "MA-8",
-   "at": 0.4,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_MA-8",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_3.0s.wav",
-   "cut": "MA-8",
-   "at": 0.4,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_MA-8w",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_4.0s.wav",
-   "cut": "MA-8w",
-   "at": 2.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_MA-8w",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_4.0s.wav",
-   "cut": "MA-8w",
-   "at": 2.0,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M6-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_7.5s.wav",
-   "cut": "M6-1",
-   "at": 0.5,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_M6-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_7.5s.wav",
-   "cut": "M6-1",
-   "at": 0.5,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_cart_M5-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_cart_8.0s.wav",
-   "cut": "M5-1",
-   "at": 0.5,
-   "vol": 0.45,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M5-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_1.5s.wav",
-   "cut": "M5-1",
-   "at": 0.5,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_6.5s.wav",
-   "cut": "M2-1",
-   "at": 1.0,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-1m",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "M2-1m",
-   "at": 2.9,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-1s",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "M2-1s",
-   "at": 1.2,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-2",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_2.0s.wav",
-   "cut": "M2-2",
-   "at": 4.4,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-2m",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_3.0s.wav",
-   "cut": "M2-2m",
-   "at": 4.4,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-2s",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_5.0s.wav",
-   "cut": "M2-2s",
-   "at": 4.4,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M2-3s",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_3.0s.wav",
-   "cut": "M2-3s",
-   "at": 2.7,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_M5-3",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_3.0s.wav",
-   "cut": "M5-3",
-   "at": 1.2,
-   "vol": 0.5,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_out_K3-1b",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_out_4.5s.wav",
-   "cut": "K3-1b",
-   "at": 0.7,
-   "vol": 0.6,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_steps_out_K3-1c",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_steps_out_2.0s.wav",
-   "cut": "K3-1c",
-   "at": 0.1,
-   "vol": 0.6,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "w16_gravel_K4-2",
-   "file": "Assets/_Project/Audio/SFX/sfx16_walk_gravel_4.5s.wav",
-   "cut": "K4-2",
-   "at": 0.6,
-   "vol": 0.6,
    "fin": 0,
    "fout": 0,
    "prev": null
@@ -2122,6 +1624,534 @@
    "fin": 0.0,
    "fout": 0.0,
    "prev": null
+  },
+  {
+   "id": "s17_steps_K0a-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0a-1.wav",
+   "cut": "K0a-1",
+   "at": 4.753,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0a-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0a-1.wav",
+   "cut": "K0a-1",
+   "at": 4.623,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0b-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0b-1.wav",
+   "cut": "K0b-1",
+   "at": 4.015,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0b-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0b-1.wav",
+   "cut": "K0b-1",
+   "at": 3.885,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0c-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0c-1.wav",
+   "cut": "K0c-1",
+   "at": 3.768,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0c-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0c-1.wav",
+   "cut": "K0c-1",
+   "at": 3.638,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0d-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0d-1.wav",
+   "cut": "K0d-1",
+   "at": 3.719,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0d-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0d-1.wav",
+   "cut": "K0d-1",
+   "at": 3.589,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0e-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0e-1.wav",
+   "cut": "K0e-1",
+   "at": 5.439,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0e-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0e-1.wav",
+   "cut": "K0e-1",
+   "at": 5.309,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0f-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0f-1.wav",
+   "cut": "K0f-1",
+   "at": 3.795,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0f-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0f-1.wav",
+   "cut": "K0f-1",
+   "at": 3.665,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0g-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0g-1.wav",
+   "cut": "K0g-1",
+   "at": 5.161,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0g-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0g-1.wav",
+   "cut": "K0g-1",
+   "at": 5.031,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0h-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0h-1.wav",
+   "cut": "K0h-1",
+   "at": 2.77,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0h-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0h-1.wav",
+   "cut": "K0h-1",
+   "at": 2.64,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0i-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0i-1.wav",
+   "cut": "K0i-1",
+   "at": 1.866,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0i-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0i-1.wav",
+   "cut": "K0i-1",
+   "at": 1.736,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0m-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0m-2.wav",
+   "cut": "K0m-2",
+   "at": 3.541,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0m-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0m-2.wav",
+   "cut": "K0m-2",
+   "at": 3.411,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1f",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1f.wav",
+   "cut": "K1-1f",
+   "at": 4.462,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1f",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1f.wav",
+   "cut": "K1-1f",
+   "at": 4.332,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_MA-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_MA-1.wav",
+   "cut": "MA-1",
+   "at": 0.413,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_MA-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_MA-1.wav",
+   "cut": "MA-1",
+   "at": 0.283,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_MA-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_MA-3.wav",
+   "cut": "MA-3",
+   "at": 1.221,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_MA-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_MA-3.wav",
+   "cut": "MA-3",
+   "at": 1.091,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_MA-8",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_MA-8.wav",
+   "cut": "MA-8",
+   "at": 1.163,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_MA-8",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_MA-8.wav",
+   "cut": "MA-8",
+   "at": 1.033,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_MA-8w",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_MA-8w.wav",
+   "cut": "MA-8w",
+   "at": 2.893,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_MA-8w",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_MA-8w.wav",
+   "cut": "MA-8w",
+   "at": 2.763,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_M6-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M6-1.wav",
+   "cut": "M6-1",
+   "at": 1.092,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_M6-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_M6-1.wav",
+   "cut": "M6-1",
+   "at": 0.962,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_M2-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-1.wav",
+   "cut": "M2-1",
+   "at": 1.073,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-1m",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-1m.wav",
+   "cut": "M2-1m",
+   "at": 3.51,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-1s",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-1s.wav",
+   "cut": "M2-1s",
+   "at": 2.796,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-2.wav",
+   "cut": "M2-2",
+   "at": 4.764,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-2m",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-2m.wav",
+   "cut": "M2-2m",
+   "at": 4.64,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-2s",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-2s.wav",
+   "cut": "M2-2s",
+   "at": 5.797,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M2-3s",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M2-3s.wav",
+   "cut": "M2-3s",
+   "at": 3.127,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_M5-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M5-3.wav",
+   "cut": "M5-3",
+   "at": 1.66,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_K3-1b",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K3-1b.wav",
+   "cut": "K3-1b",
+   "at": 1.085,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_K3-1c",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K3-1c.wav",
+   "cut": "K3-1c",
+   "at": 0.726,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_K4-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K4-2.wav",
+   "cut": "K4-2",
+   "at": 1.082,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_K0k-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0k-2.wav",
+   "cut": "K0k-2",
+   "at": 0.894,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0k-2",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0k-2.wav",
+   "cut": "K0k-2",
+   "at": 0.764,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K0k-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K0k-3.wav",
+   "cut": "K0k-3",
+   "at": 0.224,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K0k-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K0k-3.wav",
+   "cut": "K0k-3",
+   "at": 0.094,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1.wav",
+   "cut": "K1-1",
+   "at": 0.673,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1.wav",
+   "cut": "K1-1",
+   "at": 0.543,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1a",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1a.wav",
+   "cut": "K1-1a",
+   "at": 0.681,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1a",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1a.wav",
+   "cut": "K1-1a",
+   "at": 0.551,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1k",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1k.wav",
+   "cut": "K1-1k",
+   "at": 0.682,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1k",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1k.wav",
+   "cut": "K1-1k",
+   "at": 0.552,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1m",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1m.wav",
+   "cut": "K1-1m",
+   "at": 0.681,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1m",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1m.wav",
+   "cut": "K1-1m",
+   "at": 0.551,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_K1-1n",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K1-1n.wav",
+   "cut": "K1-1n",
+   "at": 0.681,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_K1-1n",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_K1-1n.wav",
+   "cut": "K1-1n",
+   "at": 0.551,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_M6-1w",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M6-1w.wav",
+   "cut": "M6-1w",
+   "at": 2.363,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_M6-1w",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_M6-1w.wav",
+   "cut": "M6-1w",
+   "at": 2.233,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_S1-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_S1-1.wav",
+   "cut": "S1-1",
+   "at": 1.09,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_S1-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_S1-1.wav",
+   "cut": "S1-1",
+   "at": 0.96,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_M5-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M5-1.wav",
+   "cut": "M5-1",
+   "at": 1.088,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_cart_M5-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_cart_M5-1.wav",
+   "cut": "M5-1",
+   "at": 0.958,
+   "vol": 0.45
+  },
+  {
+   "id": "s17_steps_M1-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_M1-1.wav",
+   "cut": "M1-1",
+   "at": 1.09,
+   "vol": 0.5
+  },
+  {
+   "id": "s17_steps_K3-3",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K3-3.wav",
+   "cut": "K3-3",
+   "at": 5.437,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_K4-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_K4-1.wav",
+   "cut": "K4-1",
+   "at": 0.589,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_C6b-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_C6b-1.wav",
+   "cut": "C6b-1",
+   "at": 0.519,
+   "vol": 0.6
+  },
+  {
+   "id": "s17_steps_C6c-1",
+   "file": "Assets/_Project/Audio/SFX/steps17/sfx17_steps_C6c-1.wav",
+   "cut": "C6c-1",
+   "at": 1.619,
+   "vol": 0.6
   }
+ ],
+ "_off_1217": [
+  "s_gravel_K33",
+  "s_gravel_K41",
+  "t16_steps_M51",
+  "t16_gravel_C6b1",
+  "t16_gravel_C6c1",
+  "w16_steps_K0a-1",
+  "w16_cart_K0a-1",
+  "w16_steps_K0b-1",
+  "w16_cart_K0b-1",
+  "w16_steps_K0c-1",
+  "w16_cart_K0c-1",
+  "w16_steps_K0d-1",
+  "w16_cart_K0d-1",
+  "w16_steps_K0e-1",
+  "w16_cart_K0e-1",
+  "w16_steps_K0f-1",
+  "w16_cart_K0f-1",
+  "w16_steps_K0g-1",
+  "w16_cart_K0g-1",
+  "w16_steps_K0h-1",
+  "w16_cart_K0h-1",
+  "w16_steps_K0i-1",
+  "w16_cart_K0i-1",
+  "w16_steps_K0m-2",
+  "w16_cart_K0m-2",
+  "w16_steps_K1-1f",
+  "w16_cart_K1-1f",
+  "w16_steps_MA-1",
+  "w16_cart_MA-1",
+  "w16_steps_MA-3",
+  "w16_cart_MA-3",
+  "w16_steps_MA-8",
+  "w16_cart_MA-8",
+  "w16_steps_MA-8w",
+  "w16_cart_MA-8w",
+  "w16_steps_M6-1",
+  "w16_cart_M6-1",
+  "w16_cart_M5-1",
+  "w16_steps_M5-1",
+  "w16_steps_M2-1",
+  "w16_steps_M2-1m",
+  "w16_steps_M2-1s",
+  "w16_steps_M2-2",
+  "w16_steps_M2-2m",
+  "w16_steps_M2-2s",
+  "w16_steps_M2-3s",
+  "w16_steps_M5-3",
+  "w16_steps_out_K3-1b",
+  "w16_steps_out_K3-1c",
+  "w16_gravel_K4-2"
  ]
 }
