@@ -85,7 +85,7 @@ void GroveMotion(Grain g,float t,float eye,inout float3 p,inout float light)
     }
 }
 
-void TideMotion(Grain g, float t, float eye, inout float3 p, inout float light)
+void TideMotion(Grain g, float t, float eye, float cameraZ, inout float3 p, inout float light)
 {
     float flex=g.behaviour.y, group=g.behaviour.w;
     float2 local=g.ellipse.zw;
@@ -93,10 +93,12 @@ void TideMotion(Grain g, float t, float eye, inout float3 p, inout float light)
     {
         float size=abs(flex);
         float along=local.x;
-        // Cruise through the nearest opening. The speed eases at long times
-        // so a slow visitor and the fastest traveller can both see the school.
-        float crossing=t-(3.2+.145*g.position.z);
-        float drift=crossing*rsqrt(1+.024*crossing*crossing);
+        // Match each crossing to the camera's approach. A long dwell in
+        // the questionnaire must not spend the school's entire traverse.
+        float depth=g.position.z-cameraZ;
+        float crossing=.42*(9.8-depth);
+        float drift=3.28+crossing*rsqrt(1+.044*crossing*crossing);
+        drift+=.34*sin(.57*t+group*.26);
         if (group>0)
         {
             float wing=abs(local.y);
@@ -110,18 +112,25 @@ void TideMotion(Grain g, float t, float eye, inout float3 p, inout float light)
         }
         else
         {
-            // Axial bend propagates from the peduncle to the fork. Each
-            // individual keeps its own cadence while the school travels.
-            float tail=1-smoothstep(-.51,.14,along);
-            float beat=t*(5.8+.6*sin(3.7*group)) + group*3.1+along*6.1;
-            float swing=sin(beat);
+            // Integrate the spine from shoulder to fork. The head leads
+            // while each link turns a little later and keeps its length.
+            float beat=t*(5.13+.72*sin(3.7*group))+3.1*group+.15*sin(.97*t+group);
             float turn=.22*cos(.77*t-group);
+            float3 links=clamp(float3(.13,-.14,-.32)-along,0,float3(.27,.18,.26));
+            float3 yaw=turn+float3(.066,.258,.52)*sin(beat-float3(.26,1.21,2.09));
+            float3 sn,cs;
+            sincos(yaw,sn,cs);
+            float2 spine=max(.13,along)*float2(cos(turn),sin(turn))
+                         -float2(dot(links,cs),dot(links,sn));
+            // Pitch follows the rise of the school. Roll is gentle so the
+            // tail strokes across the water, without bobbing the entire body.
             float pitch=.058*cos(.82*t-group);
-            p.x+=sign(flex)*(.51*drift+size*(.047*swing*swing*tail-along*.5*turn*turn-pitch*local.y));
-            p.y+=.24*sin(.82*t-group)+size*(pitch*along+.016*tail*sin(beat));
-            p.z+=.27*cos(.57*t-group)+size*(along*turn+.158*tail*swing);
+            float roll=.12*sin(.77*t-group)+.046*sin(beat-.47);
+            p.x+=sign(flex)*(.51*drift+size*(spine.x-along-pitch*local.y));
+            p.y+=.24*sin(.82*t-group)+size*(pitch*spine.x-roll*spine.y);
+            p.z+=.27*cos(.57*t-group)+size*(spine.y+roll*local.y);
             light*=(.87+.38*pow(.5+.5*cos(group+along*6+.95*t),5)+.21*eye)
-                  *smoothstep(2.25,4.8,mul(_HabitatVP,float4(p,1)).w);
+                  *smoothstep(1.8,6.25,depth);
         }
     }
     else if (g.behaviour.x==28)

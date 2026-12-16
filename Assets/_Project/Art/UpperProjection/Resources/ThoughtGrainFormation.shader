@@ -22,7 +22,7 @@ Shader "UpperProjection/ThoughtGrainFormation"
             sampler2D _RibbonChannels;
             int _BaseGrains;
             float4 _Moment, _Pointer, _Wake[6], _Travel[6];
-            float _SheetScale;
+            float _SheetScale, _FullWall;
             float _DropSeconds;
             static const float2 size = float2(1920,1080);
             static const float2 aspect = float2(1.7777778,1);
@@ -427,7 +427,21 @@ float2 actOnGrain(float2 home, uint rig, float t)
                             float weight = ((rig >> 8) & 255u)/255.0;
                             float beat = 6.283185*smoothstep(2.1,4.62,stampTime);
                             if (role == 129u)
-                                posed += weight*(.5+.5*cos(beat))*float2(-.015,-.034);
+                            {
+                                // Rotate around the kitten's shoulder. The pads
+                                // reach forward and turn back with the paw.
+                                float rest=.5+.5*cos(beat);
+                                float2 pivot=float2(.351,.477);
+                                float2 arm=(posed-pivot)*aspect;
+                                float sw,cw;
+                                sincos(-.26*rest*weight,sw,cw);
+                                posed=pivot+float2(cw*arm.x-sw*arm.y,sw*arm.x+cw*arm.y)/aspect;
+                                depth+=weight*.33*rest;
+                                float chest=1-smoothstep(.024,.104,length((home-float2(.295,.416))*float2(1,.56)));
+                                posed.y+=.0036*chest*sin(3.14*stampTime);
+                                float2 normal=float2((rig>>16)&255u,rig>>24)/127.5-1;
+                                light*=1.1+.16*dot(normal,float2(sin(.75*travel),.55));
+                            }
                             else
                                 posed += weight*pow(saturate(.5-.5*cos(beat-.48)),3)*float2(.022,.005);
                         }
@@ -540,6 +554,7 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     }
                 }
                 float2 origin=_Sources[bits % (uint)_SourceCount];
+                if (_FullWall>.5) origin.y=.5+2*(origin.y-.5);
                 float start=.46*seed.y+.28*length((destination-origin)*aspect);
                 if (wide) start=min(start,1.1);
                 float f=smoothstep(start,start+1.65+1.18*seed.x,t);
@@ -581,10 +596,10 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     uv.x+=drift*(side+.028*lane+fold)+.012*fall*(wind.z-.5);
                     uv.y-=depth+drift*(.011*sin(arcPhase+1.4*elapsed)+.046*cos(column));
                     // A few deeper grains linger, but the film clears as they settle.
-                    float edge=min(startUV.y,1-startUV.y);
+                    float edge=.5+.5*_FullWall-abs(startUV.y-.5);
                     float alive=smoothstep(0,.057,edge);
                     float dissolve=lerp(.37,.85,wind.z);
-                    alive*=1-smoothstep(.01,dissolve,-uv.y);
+                    alive*=1-smoothstep(.01,dissolve,-uv.y-.5*_FullWall);
                     alive*=1-smoothstep(.66+.15*wind.x,1,_Moment.y);
                     fallingLight=smoothstep(0,.96,elapsed);
                     float shimmer=.89+.11*sin(arcPhase+elapsed*(1.15+wind.z));
@@ -598,9 +613,10 @@ float2 actOnGrain(float2 home, uint rig, float t)
                 {
                     // Keep the top and bottom of fast foreground objects from cutting
                     // off as a single line when the camera moves through them.
-                    // A joined texture spans y=-1..1. The film seam is interior.
-                    float2 centre=float2(.5,_Moment.z>.5 ? 0 : .5);
-                    float2 halfPage=float2(.5/_SheetScale,_Moment.z>.5 ? 1 : .5);
+                    // The entire wall is centred on the flight axis. Only the old
+                    // two-camera drop is centred on the bottom of the upper page.
+                    float2 centre=float2(.5,_Moment.z>.5 && _FullWall<.5 ? 0 : .5);
+                    float2 halfPage=float2(.5/_SheetScale,max(_FullWall,_Moment.z)>.5 ? 1 : .5);
                     float2 safe=(halfPage-abs(uv-centre))*aspect;
                     float border=min(safe.x,safe.y);
                     float edge=1-smoothstep(0,.055+.033*seed.y,border);
@@ -665,7 +681,8 @@ float2 actOnGrain(float2 home, uint rig, float t)
                     radius*=1+.34*streak;
                 }
                 uv+=quad*radius/size;
-                if (_Moment.z>.5) uv.y=.5+.5*uv.y;
+                if (_FullWall>.5) uv.y=.5+.5*(uv.y-.5);
+                else if (_Moment.z>.5) uv.y=.5+.5*uv.y;
                 Dot o;
                 o.pos=float4(uv*2-1,0,1);
                 o.pos.x *= _SheetScale > 0 ? _SheetScale : 1;

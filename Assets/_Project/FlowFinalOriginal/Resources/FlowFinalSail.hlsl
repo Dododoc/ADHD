@@ -197,7 +197,9 @@ SailDot sailGrain(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     if(!shade)
     {
         float radius=scale*(.80+.84*c)*_Plate.y/1450;
-        screen+=corner*2*max(.67,radius)/(_Plate.y*float2(_Plate.x,1));
+        float coverage=min(1,max(.67,radius)/1.48);
+        energy*=coverage*coverage;
+        screen+=corner*2*max(1.48,radius)/(_Plate.y*float2(_Plate.x,1));
         screen+=leave*leave*.39*float2(a-.5,b-.5);
     }
     #if UNITY_UV_STARTS_AT_TOP

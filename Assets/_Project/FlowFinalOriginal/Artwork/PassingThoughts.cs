@@ -104,6 +104,7 @@ internal sealed class PassingThoughts : System.IDisposable
     }
     CampDotType.Label caption;
     Vector2 origin, captionCenter, approach;
+    float pictureY;
     float scale;
     int cue;
     internal static string CampCaption(int row) => row==0
@@ -187,6 +188,7 @@ internal sealed class PassingThoughts : System.IDisposable
                         best=cost;
                         chosen=place;
                         origin=picture-sheetSize*.5f-travel.center*zoom;
+                        pictureY=picture.y;
                         captionCenter=word;
                         approach=-direction*(camp?10:14);
                         scale=zoom;
@@ -209,16 +211,18 @@ internal sealed class PassingThoughts : System.IDisposable
         return near*near*.12f;
     }
 
-    internal void Paint(float age)
+    internal void Paint(float age,bool wall=false)
     {
         bool camp=cue>=6;
         float duration=camp?CampDuration:MarketDuration;
         if(caption==null||age<=0||age>=duration)return;
-        PaintImage(age,camp,duration);
+        PaintImage(age,camp,duration,wall);
         float onset=cue==0?.73f:camp?.12f:.08f;
         float fade=S((age-onset)/.45f)*S((duration-age)/(camp?.67f:1.04f));
         if(fade<=.001f)return;
-        Rect image=new(captionCenter+approach*(1-fade)-caption.Size*.5f,caption.Size);
+        Vector2 size=caption.Size;
+        if(wall)size.y*=.5f;
+        Rect image=new(captionCenter+approach*(1-fade)-size*.5f,size);
         if(caption.PaintFloating(image,.73f+.27f*fade,fade,0,0,camp?.60f:.92f))return;
         Color saved=GUI.color;
         GUI.color=new Color(1,1,1,fade);
@@ -226,7 +230,7 @@ internal sealed class PassingThoughts : System.IDisposable
         GUI.color=saved;
     }
 
-    void PaintImage(float age,bool camp,float duration)
+    void PaintImage(float age,bool camp,float duration,bool wall)
     {
         if(command==null)
         {
@@ -273,7 +277,9 @@ internal sealed class PassingThoughts : System.IDisposable
         Graphics.ExecuteCommandBuffer(command);
         Color saved=GUI.color;
         GUI.color=Color.white;
-        GUI.DrawTexture(new Rect(Vector2.zero,ThoughtFringe.CanvasSize),ink);
+        var page=new Rect(Vector2.zero,ThoughtFringe.CanvasSize);
+        if(wall){page.y=pictureY*.5f;page.height*=.5f;}
+        GUI.DrawTexture(page,ink);
         GUI.color=saved;
     }
 

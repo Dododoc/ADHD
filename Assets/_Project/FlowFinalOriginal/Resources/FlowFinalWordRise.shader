@@ -35,19 +35,17 @@ Shader "Hidden/FlowFinal/WordRise"
                 float2 side=normalize(float2(path.y,-path.x)+.00001);
                 float bell=sin(3.14159265*travel);
                 float lane=(float)(index%3u)-1;
-                // Leave nearly vertically, bow towards the sky, then settle
-                // into the word. No text or dot cursor on the video itself.
-                float2 p=lerp(start,end,float2(smoothstep(.10,.94,travel),travel));
-                // Loose warm grains leave the object in three braided streams,
-                // then fan out onto the actual lettering in the upper camera.
+                // Curl around the launch-to-letter axis, equally in every
+                // direction. Both ends are measured in full-wall coordinates.
+                float2 p=lerp(start,end,travel);
                 float curl=sin(phase+travel*5.4+lane*.76);
-                p+=side*bell*(curl*.025+.009*lane+.016*(k-.5));
+                p+=side*bell*(curl*.025+.009*lane+.016*(k-.5)+.035*sin(phase+1));
                 p+=g.scatter.xy*(.006+bell*.008)*(1-smoothstep(.64,1,travel));
                 float fan=smoothstep(.66,.99,travel);
                 p+=(g.origin.x*_GlyphAxes.xy+g.origin.y*_GlyphAxes.zw)*fan;
                 float2 corner=float2(vertex==1 || vertex==2 || vertex==4 ? 1 : -1,
                                      vertex==2 || vertex==4 || vertex==5 ? 1 : -1);
-                float size=max(.85,_Pulse.w*(.00050+.00057*k+.00041*bell));
+                float size=max(.85,_Pulse.w*(.00056+.00067*k+.00052*bell));
                 Varyings o;
                 o.clip=float4(p*2-1+corner*size*2/_ScreenParams.xy,0,1);
                 o.disk=corner;

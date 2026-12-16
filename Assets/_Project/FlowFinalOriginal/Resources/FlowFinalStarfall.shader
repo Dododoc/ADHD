@@ -10,7 +10,7 @@ Shader "Hidden/FlowFinal/Starfall"
 
         sampler2D _Spiral;
         float4 _Frame; // width, one field height, fall and afterglow in seconds
-        float _Fields, _Impact, _Hold;
+        float _Fields, _Impact, _Hold, _InRoom;
         struct Sheet { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; };
         struct Spark { float4 pos:SV_POSITION; float2 disc:TEXCOORD0; float4 col:COLOR0; };
 
@@ -83,7 +83,10 @@ Shader "Hidden/FlowFinal/Starfall"
         {
             float a=3.14159265*saturate(u);
             float drift=sin(a)*(.012+.046*sin(2*a+.35))-.008*sin(4*a)*sin(a);
-            return float2(drift,.5*cos(a));
+            // Both the vanishing point and the incoming film are at the
+            // middle of the wall. A small arc returns to that same point.
+            if (_InRoom>.5) return float2(.48*drift,.046*sin(a)*sin(a));
+            return float2(drift,.25*(1+cos(a)));
         }
         float radiance(float2 p)
         {
@@ -102,9 +105,9 @@ Shader "Hidden/FlowFinal/Starfall"
             float gather=smoothstep(-2.45,.12,beat);
             float awake=smoothstep(-14,-11.99,_Impact);
             float3 air=0;
-            if (p.y>0)
+            if (_InRoom>.5 || p.y>0)
             {
-                float2 field=p-float2(0,.5);
+                float2 field=p-float2(0,.5*(1-_InRoom));
                 float r=length(field);
                 float3 bg=mist(skyUV(field));
                 // Light runs along stationary folds from the outer reaches
@@ -118,13 +121,14 @@ Shader "Hidden/FlowFinal/Starfall"
                 float weight=(.53+breath+.18*stream-.20*quiet)
                     *(1-leave*lerp(.97,.31,smoothstep(0,.54,r)));
                 float halo=exp(-r*(8+9*gather))*gather*(1-leave);
-                air=(bg*weight+.19*halo*Gold)
-                    *awake*(1-smoothstep(-1.1,.89,_Impact))*smoothstep(.00,.09,p.y);
+                air=(bg*weight*(1-.92*_InRoom)+.19*halo*Gold)
+                    *awake*(1-smoothstep(-1.1,.89,_Impact))*smoothstep(.00,.09,p.y+_InRoom);
             }
             float ignite=smoothstep(-.98,.08,beat);
-            float light=radiance(p-head)*ignite*(1-smoothstep(.03,.38,_Impact));
+            float approach=1+_InRoom*.55*u*u;
+            float light=radiance((p-head)/approach)*ignite*(1-smoothstep(.03,.38,_Impact));
             // A brief glint and a spreading pearl glow at the film's centre.
-            float2 delta=p-float2(0,-.5);
+            float2 delta=p;
             float d=length(delta);
             float swell=smoothstep(-.26,.013,_Impact)*(1-smoothstep(.015,.46,_Impact));
             float flare=smoothstep(-.02,.045,_Impact)*(1-smoothstep(.045,.43,_Impact));
@@ -133,7 +137,7 @@ Shader "Hidden/FlowFinal/Starfall"
             // The two UI layers sample straight alpha. Do not darken the film
             // a second time at the edge of a soft glow.
             float3 c=tint(air+light*Ivory+glow*lerp(Gold,Ivory,exp(-d*18)));
-            float coverage=smoothstep(0,.08,p.y)*(1-smoothstep(-.70,.76,_Impact));
+            float coverage=smoothstep(0,.08,p.y+1.1*_InRoom)*(1-smoothstep(-.70,.76,_Impact));
             float opacity=max(coverage,max(c.r,max(c.g,c.b)));
             return float4(saturate(c/max(.012,opacity)),opacity);
         }
@@ -161,7 +165,7 @@ Shader "Hidden/FlowFinal/Starfall"
         {
             float3 a=grain(id), b=grain(id+75973u), w=grain(id+136927u);
             float beat=_Impact+_Frame.z+_Hold;
-            float2 origin=(a.xy-.5)*float2(2.65,1.26);
+            float2 origin=(a.xy-.5)*float2(2.65,1.26+1.04*_InRoom);
             float3 slope=mist(skyUV(origin));
             float depth=.88+.68*a.z;
             float radius=length(origin);
@@ -189,11 +193,11 @@ Shader "Hidden/FlowFinal/Starfall"
             float size=(.69+1.38*b.z*b.z)*rsqrt(z);
             float shimmer=.77+.23*sin(6.28*b.y+_Impact*1.63);
             float3 dust=lerp(Gold*.83,Copper*.79,b.x);
-            float visible=smoothstep(.009,.102,length(p))*smoothstep(.0,.10,p.y+.5);
-            float alpha=life*fly*visible;
+            float visible=smoothstep(.009,.102,length(p))*smoothstep(.0,.10,p.y+.5+.5*_InRoom);
+            float alpha=life*fly*visible*(1-.63*_InRoom);
             if (alpha<.002) return (Spark)0;
             float3 c=(.30*dust+1.25*slope)*shimmer*(.52+.75*w.y)*(.78+.51*speed);
-            p.y+=.5;
+            p.y+=.5*(1-_InRoom);
             return particle(v,p,size*float2(1+speed*(.56+1.12*radius),1),dir,
                             float4(tint(c*alpha),alpha));
         }
@@ -244,12 +248,10 @@ Shader "Hidden/FlowFinal/Starfall"
             float2 vel=dir*(speed*exp(-drag*t))+curve*float2(-xy.y,xy.x);
             xy.y-=.5*gravity*t*t;
             vel.y-=gravity*t;
-            float2 p=xy/z-float2(0,.5);
+            float2 p=xy/z;
             float life=petal ? .50+.75*b.z : .83+1.02*b.z;
             float alpha=(1-smoothstep(.20,1,t/life))*(1-smoothstep(_Frame.w-.44,_Frame.w,_Impact));
-            // The film is inset by 288 px on each side of the wall.
-            float edge=1-smoothstep(.72,.87,abs(p.x));
-            alpha*=smoothstep(-.99,-.86,p.y)*lerp(edge,1,smoothstep(0,.14,p.y));
+            alpha*=1-smoothstep(.86,.99,abs(p.y));
             if (alpha<.003) return (Spark)0;
             float3 c=lerp(Gold,Copper,fan.z);
             c=lerp(c,Ivory,.82*b.z*b.z);

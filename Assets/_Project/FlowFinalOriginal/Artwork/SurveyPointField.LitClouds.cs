@@ -1,7 +1,6 @@
 // FlowFinal – 2abedf91. Kept separate from the eye-tracking experiments.
 namespace FlowFinalOriginal
 {
-using System.Collections.Generic;
 using ProjectionHabitats;
 using UnityEngine;
 
@@ -38,117 +37,146 @@ internal sealed partial class SurveyPointField
         return light;
     }
 
-    // Extract clouds with different grain scales from the existing volumetric brushwork.
-    // Position holds normalised coordinates on the patch and the grain's own depth.
-    List<Grain>[] CloudStamps()
+    // Each bank is a single volume, rooted to a condensation level. Large
+    // updrafts feed smaller turrets. The gaps are actual gaps in world space.
+    void LitCloudWorld(int variant,float spread)
     {
-        var stamps = new[] { new List<Grain>(), new List<Grain>(), new List<Grain>() };
-        var asset = Resources.Load<TextAsset>("SurveyVolumesSky");
-        if (!asset || !referenceFrame) return stamps;
-        PopulateVolumes(asset, referenceFrame);
-        var toLocal = referenceFrame.worldToLocalMatrix;
-        var centres = new[] { new Vector2(.18f,.16f), new Vector2(.82f,.34f), new Vector2(.27f,.74f) };
-        var extents = new[] { new Vector2(.31f,.17f), new Vector2(.27f,.16f), new Vector2(.22f,.145f) };
-        foreach (var original in grains)
+        bool night=variant==2;
+        var source=night ? SurveyMoon : variant==1 ? SurveySun : new Vector3(-38,26,179);
+        var beams=night ? MoonbeamEnds : new [] { SunbeamFoot(0,spread),SunbeamFoot(3,spread),SunbeamFoot(6,spread) };
+        float end=SurveyFlightPath.DistanceAt(Place.Sky,32);
+        for(int row=0;row*12<end+32;row++)
         {
-            Vector3 p = toLocal.MultiplyPoint3x4(original.position);
-            if (p.z<.1f) continue;
-            Vector2 uv = new Vector2(.5f+p.x/(1.851f*p.z), .5f+p.y/(1.04113f*p.z));
-            // The photographed volume ends at the original framing. When it becomes a
-            // freestanding bank, taper those cropped sides like detached wisps.
-            float border=Mathf.Min(Mathf.Min(uv.x,1-uv.x),Mathf.Min(uv.y,1-uv.y));
-            float fray=.008f*S(53*uv.y+2*S(31*uv.x));
-            float borderFade=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.016f,.116f,border+fray));
-            for (int i=0; i<stamps.Length; i++)
+            float z=8.5f+row*12;
+            float tallSide=(row%2==0 ? 1f : -1f);
+            if(variant==1 && row>=3 && row<=6) tallSide=-tallSide;
+            for(int sign=-1;sign<=1;sign+=2)
             {
-                Vector2 delta = uv-centres[i];
-                float x=delta.x/extents[i].x, y=delta.y/extents[i].y;
-                float edge = x*x+y*y;
-                if (edge>=1) continue;
-                Grain g=original;
-                g.position = new Vector3(x,y,p.z);
-                g.ink.w *= borderFade*(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.48f,1,edge)));
-                stamps[i].Add(g);
+                bool tower=sign==tallSide;
+                float depth=z+(tower ? 3.4f : -.8f)+Range(-1.4f,1.4f);
+                float reach=Range(5.5f,6.6f)+.84f*spread;
+                float x=sign*(reach+Range(.40f,1.75f));
+                float lift=tower ? Range(5.1f,7.45f) : Range(2.8f,4.15f);
+                if(night) lift*=1.10f;
+                if(variant==1)
+                {
+                    // Leave a lane around the balloon on its approach. Its
+                    // suspension lines should be legible against clear air.
+                    for(int j=0;j<6;j++)
+                        if(sign==(j%2==0 ? -1 : 1) && Mathf.Abs(depth-(12+j*14.5f))<8)
+                            lift=Mathf.Min(lift,2.45f);
+                }
+                var at=SurveyFlightPath.At(Place.Sky,depth)+new Vector3(x,Range(-4.9f,-3.85f),0);
+                Cumulus(at,reach,lift,sign,variant,source,beams,tower ? 28900 : 20800);
+            }
+            // A broken lower layer crosses under the flight path. Stagger it
+            // in depth so its rounded backs can be seen between the towers.
+            var low=SurveyFlightPath.At(Place.Sky,z+5.7f)+new Vector3(-tallSide*Range(.3f,2.9f),-5.75f,0);
+            Cumulus(low,Range(5.7f,8.2f),Range(2.15f,3.25f),tallSide,variant,source,beams,17200);
+            if((row+variant)%3==0 || (night && row%2==1))
+            {
+                float side=night ? -tallSide : tallSide;
+                var high=SurveyFlightPath.At(Place.Sky,z+7.2f)+new Vector3(side*10.5f,night ? 4.2f : 5.4f,0);
+                Cumulus(high,7.4f,night ? 4.25f : 3.15f,side,variant,source,beams,12900);
             }
         }
-        grains.Clear();
-        return stamps;
+        if(night) MoonThroughClouds();
+        else if(variant==1) SunThroughClouds(spread);
     }
 
-    void LitCloudWorld(int variant, float spread)
+    void Cumulus(Vector3 centre,float width,float height,float side,int variant,
+        Vector3 source,Vector3[] beams,int budget)
     {
-        bool night = variant==2;
-        var stamps=CloudStamps();
-        float end=SurveyFlightPath.DistanceAt(Place.Sky,32);
-        var lightEnds=night ? MoonbeamEnds : new [] { SunbeamFoot(0,spread),SunbeamFoot(3,spread),SunbeamFoot(6,spread) };
-        // Banks approach at different angles, above and below the lens. Each has an
-        // actual near and far rim. They keep moving past the eye throughout the walk.
-        for(int k=0; k<8; k++)
+        // The four components encode a lobe centre and its radius. The broad
+        // lobes are connected near the base; the smaller ones break the rim.
+        var lobes=new Vector4[24];
+        float peak=Range(-.13f,.40f);
+        float phase=Range(0,Tau);
+        float slope=Range(-.23f,.23f);
+        float totalArea=0;
+        for(int j=0;j<6;j++)
         {
-            float z=8.6f + 14.8f*k + (k==0 ? 0 : Range(-2.5f,2.5f));
-            float side=k%2==0 ? -1f : 1f;
-            float x=side*(Mathf.Lerp(4.8f,8.6f,spread) + 1.4f*S(k*1.27f));
-            float y=night ? 4.45f+.83f*S(k*1.43f) : -3.04f+.71f*C(.97f*k);
-            var c=SurveyFlightPath.At(Place.Sky,z)+new Vector3(x,y,0);
-            CloudBank(stamps[k%2], c, side*(10.1f+1.7f*C(k*.84f)),
-                night ? -2.58f : 2.23f, 4.8f, side*.25f + .12f*S(k), k+.4f, night, true,lightEnds);
-
-            float secondZ=z+Range(5,10);
-            c=SurveyFlightPath.At(Place.Sky,secondZ)+new Vector3(-x*1.21f,night?-3.2f:5.15f,0);
-            CloudBank(stamps[night ? k%2 : 2],c,-side*(night?12.9f:14.7f),
-                night?1.83f:1.88f, 5.4f,-side*.19f+.13f*S(k*2.3f), k+3.65f, night, false,lightEnds);
+            float u=(j-2.5f)*.28f+.045f*Signed();
+            float v=Mathf.Clamp01(1-Mathf.Abs(u-peak));
+            float r=Range(.82f,1.16f)*(.86f+.72f*v);
+            float x=u*5*side;
+            float y=r*(.18f+.66f*v)+.15f*Signed();
+            float z=Range(-.52f,.52f)+slope*x;
+            int i=4*j;
+            lobes[i]=new Vector4(x,y,z,r);
+            lobes[i+1]=new Vector4(x+.48f*r*side,y+.62f*r,z-.28f*r,r*Range(.42f,.66f));
+            lobes[i+2]=new Vector4(x-.56f*r*side,y+.48f*r,z-.48f*r,r*Range(.37f,.61f));
+            lobes[i+3]=new Vector4(x+.16f*r*side,y-.31f*r,z-.87f*r,r*Range(.46f,.72f));
+            for(int k=i;k<i+4;k++) totalArea+=lobes[k].w*lobes[k].w;
         }
-        CloudSeaHorizon(night,spread,end,lightEnds);
-        if (night) MoonThroughClouds();
-        else SunThroughClouds(spread);
-    }
 
-    // The authored grain width and tangent are transformed along with the relief.
-    // Highlights stay on the edges of individual fibres, and a bank never acquires a solid fill.
-    void CloudBank(List<Grain> stamp, Vector3 c, float span, float rise, float depth,
-                   float yaw, float phase, bool night, bool main,Vector3[] lightEnds)
-    {
-        if (stamp.Count==0) return;
-        int limit=main ? 14900 : 7300;
-        float near=phase<1 ? 1.1f : 1;
-        int samples=Mathf.Min(stamp.Count,Mathf.RoundToInt(limit*near));
-        float step=stamp.Count/(float)samples, cs=C(yaw), sn=S(yaw);
-        var warm=RGB(0xffdbac); var moon=RGB(0xdedcef);
-        var cool=night ? RGB(0x69798b) : RGB(0x9ba4ae);
-        for (int j=0;j<samples;j++)
+        bool night=variant==2;
+        Color shadow=RGB(night ? 0x506486 : variant==1 ? 0x71859d : 0x637da5);
+        Color middle=RGB(night ? 0x9fb3d6 : variant==1 ? 0xc5cfdb : 0xc5d2df);
+        Color silver=RGB(night ? 0xd3edff : variant==1 ? 0xffefd2 : 0xfff3ed);
+        var scale=new Vector3(width/5f,height/3.08f,1.6f);
+        var sun=(source-centre).normalized;
+        // Scattering near the top broadens the nearly horizontal source.
+        var key=(sun+Vector3.up*.69f).normalized;
+        var ray=new Vector3(key.x/scale.x,key.y/scale.y,key.z/scale.z).normalized;
+        for(int j=0;j<lobes.Length;j++)
         {
-            Grain g=stamp[Mathf.Min(stamp.Count-1,(int)((j+R())*step))];
-            float x=g.position.x,y=g.position.y,z=g.position.z;
-            float relief=(z-17f)/10f;
-            float v=depth*(relief/(1+Mathf.Abs(relief))+.36f*x*x+.13f*S(4*x+phase));
-            float w=x*span;
-            float seam=.26f*S(4*x+phase)+.13f*S(7.5f*x+phase*1.7f);
-            g.position=c+new Vector3(cs*w+sn*v, rise*(y+seam)+.24f*x*x, -sn*w+cs*v);
-            float luminosity=Mathf.Max(g.ink.x,Mathf.Max(g.ink.y,g.ink.z));
-            float facing=night ? .48f+.35f*C(2.65f*x+phase)+.13f*y
-                               : .55f+.34f*C(2.26f*x-.80f*y+phase);
-            facing=Mathf.Clamp01(facing);
-            float rim=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.12f,.70f,luminosity));
-            Color pigment=Color.Lerp(cool,night?moon:warm,.22f+.72f*rim*facing);
-            float level=night ? Mathf.Lerp(.61f,1.23f,rim)*(.66f+.48f*facing)
-                              : (main ? .94f : .84f)+.38f*rim*facing;
-            pigment*=Mathf.Min(1.05f,Mathf.Pow(luminosity,night?.84f:.89f)*level);
-            float reflection=LightThroughBreaks(g.position,night?SurveyMoon:SurveySun,lightEnds)*rim;
-            pigment=Color.Lerp(pigment,night?moon:warm,(night?.21f:.07f)*reflection);
-            g.ink=new Vector4(pigment.r,pigment.g,pigment.b,g.ink.w*(main ? 1.02f : .92f)*(1+.31f*reflection));
-            float sx=span/(.53f*z),sy=rise/(.17f*z);
-            var axis=new Vector2(g.ellipse.z*sx,g.ellipse.w*sy);
-            var normal=new Vector2(-g.ellipse.w*sx,g.ellipse.z*sy);
-            float len=Mathf.Max(.001f,axis.magnitude);
-            float cap=Mathf.Lerp(.138f,.038f,rim);
-            g.ellipse=new Vector4(Mathf.Min(cap,g.ellipse.x*len),
-                Mathf.Min(cap,g.ellipse.y*normal.magnitude),axis.x/len,axis.y/len);
-            g.radius=0;
-            // A continuous phase per bank lets its wisps billow together.
-            g.behaviour.x=(int)Motion.Cloud;
-            g.behaviour.y=(night ? -2f : -1f) - (reflection>.11f ? 2f : 0);
-            g.behaviour.w=phase+.32f*x+.18f*y;
-            grains.Add(g);
+            var l=lobes[j];
+            int count=Mathf.RoundToInt(budget*l.w*l.w/totalArea);
+            for(int k=0;k<count;k++)
+            {
+                float angle=Range(0,Tau), nz=Range(-1,.57f);
+                float ring=Mathf.Sqrt(1-nz*nz);
+                var n=new Vector3(ring*C(angle),ring*S(angle),nz);
+                var p=new Vector3(l.x,l.y,l.z)+n*l.w;
+                if(p.y<-.62f) continue;
+
+                // Remove buried surfaces and integrate the occlusion of the
+                // light ray by neighbouring lobes. Soft shoulders avoid a
+                // necklace of bright circles at the overlaps.
+                float gap=1, transmission=1;
+                for(int i=0;i<lobes.Length;i++)
+                {
+                    if(i==j) continue;
+                    var b=lobes[i];
+                    float dx=b.x-p.x,dy=b.y-p.y,dz=b.z-p.z;
+                    float d=dx*dx+dy*dy+dz*dz-b.w*b.w;
+                    if(d<0) { gap=-1; break; }
+                    gap=Mathf.Min(gap,d/(.46f*b.w));
+                    float h=dx*ray.x+dy*ray.y+dz*ray.z;
+                    if(h>0)
+                        transmission=Mathf.Min(transmission,.58f+(d-h*h)/(.82f*b.w*b.w+.08f*h*h));
+                }
+                if(gap<0) continue;
+                transmission=Mathf.Clamp01(transmission);
+                float bed=Mathf.Clamp01(.54f+.96f*p.y);
+                float top=Mathf.Clamp01((p.y+.35f)*.35f);
+                // Turbulence is a spatial field, never a fresh random sample
+                // per frame. It wrinkles the common hull without tearing it.
+                float a=p.x+.58f*p.z+phase, b0=p.y-.41f*p.z+phase;
+                float rough=.22f*(Mathf.PerlinNoise(2.18f*a,2.18f*b0)-.5f)
+                           +.093f*(Mathf.PerlinNoise(6.47f*a,6.47f*b0)-.5f);
+                float fleck=Bell()*(.016f+.04f*(1-top));
+                bool mist=k%6==0;
+                if(mist) fleck*=3.6f;
+                p+=n*((rough+fleck)*(.44f+.56f*gap));
+                if(p.y<0) p.y*=.57f;
+                var pos=centre+Vector3.Scale(p,scale);
+                float dot=n.x*key.x+n.y*key.y+n.z*key.z;
+                float light=Mathf.Clamp01(.47f+.62f*dot);
+                float edge=Mathf.Clamp01(1-Mathf.Abs(nz)*3.25f);
+                float rim=edge*edge*Mathf.Clamp01(.38f+.76f*n.y)*transmission;
+                float beam=variant==0 ? 0 : LightThroughBreaks(pos,source,beams);
+                float scatter=(.18f+.42f*top+.40f*light)*(.39f+.61f*transmission);
+                var tone=Color.Lerp(shadow,middle,scatter);
+                tone=Color.Lerp(tone,silver,.65f*scatter*scatter+rim+.13f*beam);
+                float strength=bed*(.52f+.48f*gap)*(.098f+.38f*scatter+.43f*rim+.044f*beam);
+                strength*=(night ? .78f : 1)*Range(.72f,1.19f);
+                // Sparse, low-energy soft grains give the shaded interior
+                // volume. The light-facing skin resolves into fine dots.
+                float radius=mist ? Range(.053f,.083f) : Range(.0075f,.0135f);
+                SkyMote(pos,tone,strength*(mist ? .086f : 1),radius,radius,0,Motion.Cloud,phase,.125f);
+            }
         }
     }
 
@@ -156,29 +184,6 @@ internal sealed partial class SurveyPointField
     {
         grains.Add(new Grain {position=p,radius=0,ink=new Vector4(ink.r,ink.g,ink.b,light),
             ellipse=new Vector4(sx,sy,C(a),S(a)),behaviour=new Vector4((int)motion,flex,R(),group)});
-    }
-
-    // Fine stratus trails and their broken upper lip join otherwise separate nearby
-    // volumes. Variable folds in a 3D sheet keep the horizon from becoming flat stripes.
-    void CloudSeaHorizon(bool night,float spread,float end,Vector3[] lightEnds)
-    {
-        var silver=night ? RGB(0x939cae) : RGB(0xd9c9b4);
-        var blue=night ? RGB(0x677583) : RGB(0x959ea6);
-        for(int i=0;i<48500;i++)
-        {
-            float z=Range(3,end+62);
-            float x=Signed()*Range(9,48);
-            float wave=.32f*S(x*.43f+z*.13f)+.16f*S(x*.71f-z*.33f)+.09f*C(x*1.13f+z*.77f);
-            float crest=.5f+.5f*S(z*.43f+1.5f*S(x*.13f)+wave);
-            float y= -3.6f+Mathf.Lerp(-.65f,.65f,spread)+.72f*C(z*.21f+x*.13f)+.74f*crest+wave;
-            if(night) y-=.68f+.39f*C(x*.21f);
-            float grain=R(),light=.064f+.27f*Mathf.Pow(crest,3)*grain;
-            var col=Color.Lerp(blue,silver,crest*grain);
-            float reflection=crest*LightThroughBreaks(new Vector3(x,y,z),night?SurveyMoon:SurveySun,lightEnds);
-            light*=1+(night?.95f:.32f)*reflection;
-            SkyMote(new Vector3(x,y+.26f*Bell(),z),col,light,Range(.012f,.020f),Range(.009f,.017f),
-                wave*.13f,Motion.Cloud,z*.021f,(night ? -2f : -1f) - (reflection>.18f ? 2f : 0));
-        }
     }
 
     void SunThroughClouds(float spread)

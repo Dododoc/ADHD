@@ -14,7 +14,9 @@ internal sealed partial class SurveyPointField
         // leave the shallower crossing clear for the schools and moon jellies.
         if(variant==0) Turtle(new Vector3(3.63f,-1.42f,65.5f));
         MoonJelly(new Vector3(5.05f,2.68f,10.8f),.76f);
-        MoonJelly(new Vector3(.81f,3.25f,20.6f),.53f);
+        // Leave the opening lane to the ray and the leading school. This
+        // second bell passes high on the opposite side of the first one.
+        MoonJelly(new Vector3(-6.85f,4.25f,20.6f),.53f);
         MoonJelly(new Vector3(-4.37f,1.69f,34.6f),.92f);
         MoonJelly(new Vector3(3.17f,2.84f,47.2f),.67f);
         MoonJelly(new Vector3(-4.72f,2.14f,60.9f),.76f);

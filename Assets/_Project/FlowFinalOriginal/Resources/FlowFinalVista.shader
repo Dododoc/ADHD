@@ -9,6 +9,7 @@ Shader "Hidden/FlowFinal/Living Vista"
             #pragma target 4.5
             #pragma vertex vert
             #pragma fragment frag
+            #define FLOWFINAL_FILTER_GRAINS 1
             #include "../../Art/UpperProjection/SurveyHabitatGrain.hlsl"
             #include "FlowFinalVistaMotion.hlsl"
             #include "FlowFinalCelestial.hlsl"
@@ -20,14 +21,17 @@ Shader "Hidden/FlowFinal/Living Vista"
             StructuredBuffer<Grain> _Grains;
             Texture2D<float4> _VistaVelocity;
             SamplerState sampler_VistaVelocity;
-            float _CurrentOn, _SceneryOnly;
+            float _CurrentOn, _SceneryOnly, _TrailLight;
             float4 _Vista, _TideEye, _TrailRoot;
             // Pigments attach to pigment grains in metres. Adjacent banks can
             // carry different hues without a screen-wide colour wash.
             float3 mineral(float3 ink,float3 pos,float family,float variant,float kind,float mode,float z)
             {
                 float l=dot(ink,float3(.27,.62,.11));
-                float3 pigment=max(0,ink*1.35-l*.35);
+                // The artwork already carries its own pigments. Leave the
+                // brightest grains pearly even when several banks overlap.
+                float chroma=family==3 && variant==1 ? .74 : family==5 ? .94 : 1.09;
+                float3 pigment=max(0,lerp(l.xxx,ink,chroma));
                 float depth=smoothstep(3,29,z);
                 float group=.5+.5*sin(.43*pos.x+.16*pos.z+1.8*sin(.53*pos.y+.096*pos.z));
                 float3 hue;
@@ -57,13 +61,13 @@ Shader "Hidden/FlowFinal/Living Vista"
                 }
                 else if(family==3)
                 {
-                    hue=variant==1 ? lerp(float3(1.16,.66,.55),float3(1.21,.98,.69),group):
+                    hue=variant==1 ? lerp(float3(.81,.93,1.08),float3(1.05,1.01,.91),group):
                         lerp(float3(.47,.87,1.19),float3(.89,.68,1.14),group);
-                    if(kind==31 && mode==15) hue=float3(1.27,.57,.24);
+                    if(kind==31 && mode==15) hue=float3(1.12,.87,.64);
                 }
                 else if(family==4)
                 {
-                    hue=variant==1 ? lerp(float3(.44,.96,.99),float3(1.3,.71,.34),group):
+                    hue=variant==1 ? lerp(float3(.58,.89,1.08),float3(1.12,.83,.62),group):
                         lerp(float3(.27,1.11,1.32),float3(1.08,.37,1.29),group*(variant==2?.56:1));
                 }
                 else
@@ -75,7 +79,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                 }
                 // Preserve pearl tips, while bringing out the colour in the body.
                 float shine=smoothstep(.72,1,l);
-                float3 dye=lerp(hue,1,.42*shine);
+                float3 dye=lerp(hue,1,.12+.53*shine);
                 return clamp(lerp(pigment,pigment*dye+.11*l*dye,.83),0,1.18);
             }
             Vary vert(uint index:SV_VertexID,uint instance:SV_InstanceID)
@@ -102,7 +106,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float2 delta=(viewport(mul(_HabitatVP,float4(p,1)))-_Attention.xy)*float2(_Lens.x,1);
                     float eye=_Formation.y*exp(-dot(delta,delta)*48);
                     if(kind<=26) GroveMotion(g,t,eye,p,light);
-                    else if(kind<=29) TideMotion(g,t,eye,p,light);
+                    else if(kind<=29) TideMotion(g,t,eye,_TideEye.z,p,light);
                     else if(kind==31 && g.behaviour.y>=40) KarstMotion(g,t,eye,p,light);
                     else if(kind==31 && g.behaviour.y>=30) WoodlandMotion(g,t,eye,p,light);
                     else if(kind==31 && g.behaviour.y>=20)
@@ -143,6 +147,31 @@ Shader "Hidden/FlowFinal/Living Vista"
                             light*=.97+.34*glint*glint;
                         else if(kind==3 || kind==4)
                             light*=.94+.50*glint*glint;
+                        if(f==0 && (kind==3 || kind==4))
+                        {
+                            // ProjectGrain adds a second wind response per fleck.
+                            // Dampen that one so the crown follows the supporting
+                            // bough, with just a little more give at the tips.
+                            float canopy=smoothstep(-.78,5.75,p.y);
+                            float pace=saturate(_Formation.z);
+                            float lag=.23*p.y+.22*p.z+.34*p.x-.84*t;
+                            float gust=.68*front+.32*sin(lag+.39*front);
+                            float sway=(.070+.15*pace)*canopy*(gust+.20);
+                            p+=float3(sway,-.31*sway*sway,.058*canopy*cos(lag));
+                            g.behaviour.y*=kind==3 ? .20*canopy : .37;
+                            light*=.92-.13*glint;
+                            if(kind==4)
+                            {
+                                float ripple=sin(1.73*p.x+.88*p.z+.87*p.y-1.17*t+.79*gust);
+                                float tip=canopy*(.014+.029*pace)*ripple;
+                                p+=float3(tip,-tip*gust,.49*tip);
+                                light*=.91+.46*smoothstep(.24,.99,ripple);
+                                // The optical canopy contains very bright yellow
+                                // tips. Leave warm flecks at sunlit edges only.
+                                float luma=dot(g.ink.rgb,float3(.24,.66,.10));
+                                g.ink.rgb=lerp(g.ink.rgb,luma*float3(.96,1,.79),.23-.14*glint);
+                            }
+                        }
                         if(f==5 && variant==1 && kind==6) light*=2.12+1.14*glint;
                         if(f==5 && variant==1 && kind==1) light*=lerp(.56,1,smoothstep(3,6,z));
                         g.position=p;
@@ -159,6 +188,17 @@ Shader "Hidden/FlowFinal/Living Vista"
                         if(kind==13) light*=1.21+1.08*flash;
                         if(kind==14) light*=variant==2 ? 2.31+.81*flash : variant==1?.88:1.29;
                         if(variant==1) light*=lerp(.32,1,smoothstep(2.2,5.9,z));
+                    }
+                    else if(f==3 && kind==10 && g.behaviour.y==.125)
+                    {
+                        // Convective cells drift as a whole. Keep their reach
+                        // layer while suppressing per-grain wind and lift.
+                        float phase=g.behaviour.w+.087*t;
+                        float roll=sin(.35*p.x+.27*p.z+phase);
+                        g.position.xy+=float2(.14*sin(phase)+.026*roll,.052*cos(phase)+.021*roll);
+                        g.behaviour.x-=10;
+                        light*=smoothstep(2.7,6.3,z)*(1-smoothstep(18,48,z));
+                        light*=1.07+.045*roll;
                     }
                     else if(f==3 && (kind==10 || kind==17 || kind==18))
                         light*=variant==0 ? 1.06 : 1.45;
@@ -177,9 +217,12 @@ Shader "Hidden/FlowFinal/Living Vista"
                 if(_CurrentOn>.5 && z>1 && z<55 && light>.001)
                 {
                     float mode=g.behaviour.y;
-                    float freeGrain=(kind==5 || kind==9 || kind==20 || (kind==28 && mode<0)) ? 1 :
+                    // The authored falling blades (20) already move as a whole in
+                    // ProjectGrain. A separate seed-dependent offset tears them.
+                    float freeGrain=(kind==5 || kind==9 || (kind==20 && f!=0) || (kind==28 && mode<0)) ? 1 :
                         (kind==11 || kind==10 || kind==18 || (kind==30 && mode<0)) ? .53 :
                         (kind==31 && (mode==7 || mode==10 || mode==31)) ? .76 : 0;
+                    if(f==3 && kind==10 && mode==.125) freeGrain=0;
                     float reflectance=(kind==6 || kind==21 || (kind==31 && mode>=5 && mode<=6)) ? 1 : 0;
                     if(freeGrain+reflectance>0)
                     {
@@ -195,6 +238,25 @@ Shader "Hidden/FlowFinal/Living Vista"
                 g.ink.w*=light;
                 if(_Vista.z>.5 && !(kind==31 && (g.behaviour.y>=18 || g.behaviour.y==9)))
                     g.ink.rgb=mineral(g.ink.rgb,g.position,f,variant,kind,g.behaviour.y,z);
+                if(_Vista.z>.5 && (f==4 || (f==1 && variant<2)))
+                {
+                    float pearl=dot(g.ink.rgb,float3(.22,.69,.09));
+                    g.ink.rgb=lerp(pearl.xxx,g.ink.rgb,f==4 ? .74 : .80);
+                }
+                if(_SceneryOnly>.5 && f==0 && variant==0)
+                {
+                    // Keep the existing low bank behind the fine ground cover.
+                    if((kind==0 || kind==25) && g.ellipse.x>0)
+                    {
+                        g.ellipse.xy*=lerp(1,.62,_TrailLight);
+                        g.ink.w*=1-.44*_TrailLight;
+                    }
+                    if(kind==3 || kind==4)
+                    {
+                        g.ink.w*=1+.42*_TrailLight;
+                        if(g.ellipse.x>0) g.ellipse.xy*=1-.19*_TrailLight;
+                    }
+                }
                 float dotScale = _Vista.z > .5 && g.ellipse.x <= 0 ? .66 : 1;
                 Vary o = ProjectGrain(g,corners[index]*dotScale);
                 if(_SceneryOnly<.5 && _Vista.z>.5 && ((f==0 && variant<2) || (f==5 && variant==0)) && o.pos.w>.2)
@@ -226,7 +288,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float reef=1-smoothstep(7.02,8.95,_Vista.w);
                     if(kind==27 || kind==15) o.ink.a*=1-smoothstep(7.9,9.06,_Vista.w);
                     if(kind==16 || (kind==31 && g.behaviour.y>=24))
-                        o.ink.a*=1-smoothstep(8.24,9.23,_Vista.w);
+                        o.ink.a*=1-smoothstep(7.38,9.13,_Vista.w);
                     if(kind==8 || kind==7 || (kind==31 && g.behaviour.y==9))
                         o.ink.a*=max(reef,.69*smoothstep(21.5,24.3,_Vista.w));
                     if(present>0 && o.pos.w>.1)
@@ -237,7 +299,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     }
                 }
                 if(f==1 && variant==1 && _Vista.z>.5 && (kind==16 || (kind==31 && g.behaviour.y>=24)))
-                    o.ink.a*=1-smoothstep(7,8.45,_Vista.w)+smoothstep(19.9,21.4,_Vista.w);
+                    o.ink.a*=1-smoothstep(6.85,9.12,_Vista.w)+smoothstep(18.7,21.8,_Vista.w);
                 if(_SceneryOnly<.5 && f==1 && _Vista.z>.5 && o.pos.w>.1 && (variant==1 || (variant==0 && _Vista.w>17.3)))
                 {
                     float2 v=viewport(o.pos);
@@ -272,6 +334,7 @@ Shader "Hidden/FlowFinal/Living Vista"
             #include "UnityCG.cginc"
             float4x4 _HabitatVP;
             float4 _Lens, _Formation, _Vista, _RingGlobe;
+            float _SceneryOnly, _TrailLight;
             float3 _CloudLuminary;
             float4 _Look;
             struct Sheet {float4 pos:SV_POSITION; float2 uv:TEXCOORD0;};
@@ -334,10 +397,21 @@ Shader "Hidden/FlowFinal/Living Vista"
                     q-=at(float3(v==1?-31:26,v==2?54:48,182));
                     float fall=max(0,.065-q.y);
                     float slope=(q.x+(v==1?-.36:.33)*fall)/(.19+fall);
+                    // The upper edge of a shaft stays at the skylight.
+                    // Gradually sweep its foot, exposing a finer veil of
+                    // sunlight through the gaps in the moving branches.
+                    float canopy=.64*sin(.51*t)+.36*sin(1.18*t+.89);
+                    slope+=_SceneryOnly*.087*canopy*smoothstep(0,.54,fall);
                     float gaps=folds(float2(4.7*slope+.055*t,.23+.074*t));
                     float slits=folds(float2(19*slope+.16*t,.7+.25*fall+.037*t));
                     float beam=smoothstep(.0,.13,fall)*exp(-2.76*slope*slope-1.63*fall);
                     beam*=(.22+.78*smoothstep(.17,.83,gaps))*(.53+.47*slits);
+                    if(_SceneryOnly>.5)
+                    {
+                        float veilEdge=folds(float2(37*slope-.39*t+.47*canopy,.17*t));
+                        beam*=.76+.85*veilEdge+.17*canopy;
+                        if(v==0) beam*=lerp(1,smoothstep(-.44,.13,p.y),_TrailLight);
+                    }
                     float3 sun=v==1?float3(.74,1,.90):float3(1,.93,.67);
                     glow=sun*(.21*exp(-5.6*length(q))+.57*beam*(.77+.43*veil));
                     glow+=float3(.29,.63,.56)*(.045+.15*veil)*exp(-length(p*float2(2.6,8)));
@@ -400,7 +474,10 @@ Shader "Hidden/FlowFinal/Living Vista"
                 else if(f==3)
                 {
                     q-=v==0?at(float3(-38,26,179)):at(_CloudLuminary);
-                    float3 tint=v==1 ? float3(1,.65,.34) : v==0 ? float3(.67,.78,1) : float3(.39,.67,1);
+                    // Cool diffuse skylight in shadow, direct ivory at the
+                    // opening and in the shafts that actually see the sun.
+                    float3 tint=v==1 ? float3(.60,.73,.91) : v==0 ? float3(.67,.78,1) : float3(.39,.67,1);
+                    float3 direct=v==1 ? float3(1,.86,.59) : tint;
                     float fall=max(.013,-q.y);
                     float slope=(q.x-.13*fall)/(.078+fall);
                     float aperture=folds(float2(slope*5.6+.068*t,.7));
@@ -409,9 +486,15 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float scatter=exp(-1.47*abs(slope)-2.9*fall)*(.73+.59*veil);
                     float dusk=v==2?.36:v==1?1:.58;
                     glow=tint*((.21+.09*veil)*exp(-3.3*length(q))+.08*veil*exp(-abs(p.y)*5));
-                    glow+=lerp(tint,float3(1,.93,.86),.39)*dusk*scatter*(.13+1.29*shafts);
-                    if(v!=0) glow+=tint*((v==1?.52:.31)*exp(-19*length(q)));
-                    glow+=_Vista.z*(v==1?float3(.92,.28,.32):float3(.43,.26,.81))*
+                    glow+=lerp(direct,float3(1,.93,.86),.39)*dusk*scatter*(.13+1.29*shafts);
+                    if(v!=0) glow+=direct*((v==1?.52:.31)*exp(-19*length(q)));
+                    if(v==1)
+                    {
+                        // Local aureole. Keep the undersides of the banks cool.
+                        float halo=exp(-7.4*length(q*float2(1.13,1.48)));
+                        glow+=float3(1,.80,.41)*(.35+.18*veil)*halo;
+                    }
+                    glow+=_Vista.z*(v==1?float3(.47,.57,.74):float3(.43,.26,.81))*
                         exp(-5.3*abs(p.y+.14*p.x+.15))*veil*.12;
                 }
                 else if(f==4)
@@ -427,9 +510,11 @@ Shader "Hidden/FlowFinal/Living Vista"
                     bool coast=f==1;
                     float2 sunset=coast?float2(.24-.094*(_Look.x-.5),.24+.065*(_Look.y-.5))*lerp(1,.62,_Vista.z)
                         :at(float3(v==1?-19:44,v==1?41:25,183));
+                    float dip=coast ? .58*(tan(.177426)-tan(.177426-.523599*_Look.w)) : 0;
+                    sunset.y-=dip;
                     q-=sunset;
                     float3 tint=coast?float3(.97,.69,.52):v==2?float3(.89,.59,.88):float3(1,.79,.51);
-                    float horizon=coast ? .142*lerp(1,.62,_Vista.z) : sunset.y-.108;
+                    float horizon=coast ? .142*lerp(1,.62,_Vista.z)-dip : sunset.y-.108;
                     float h=p.y-horizon;
                     float fog=exp(-5.1*abs(h)-.93*abs(q.x));
                     glow=tint*(.065+.165*veil)*fog;
@@ -459,7 +544,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     glow+=tint*veilSun*(.74*exp(-58*disc)+(.22+.75*coin)*(1-smoothstep(core-.002,core+.002,disc)));
                     if(coast)
                     {
-                        glow+=float3(1,.43,.29)*exp(-4.3*disc)*(.18+.35*veil);
+                        glow+=float3(1,.59,.40)*exp(-4.8*disc)*(.18+.33*veil);
                         glow+=float3(.74,.38,.72)*.13*veil*exp(-8*abs(h-.13-.05*sin(7*p.x+.12*t)));
                         glow+=float3(.05,.24,.41)*exp(-7*abs(h+.22))*(.2+.44*veil);
                     }
@@ -474,17 +559,21 @@ Shader "Hidden/FlowFinal/Living Vista"
                 if(f==0 || f==4)
                 {
                     float bank=exp(-6.3*abs(p.y+.14+.046*sin(5*p.x+.27*t)));
-                    float3 air=f==0?float3(.05,.41,.36):v==1?float3(.64,.32,.18):float3(.20,.43,.83);
+                    float3 air=f==0?float3(.05,.41,.36):v==1?float3(.42,.38,.42):float3(.20,.43,.83);
                     glow+=air*bank*(.22+.38*veil)*(f==0?.46:.76)+air*.05*veil;
                 }
                 else if(f==2 || f==3 || f==5)
                 {
                     float dusk=exp(-7*abs(p.y-.018+.09*sin(4*p.x+.13*t)));
-                    float3 hue=f==2 ? float3(.28,.34,.82) : f==3 && v!=1 ?
-                        float3(.54,.41,.91) : float3(.97,.39,.24);
+                    float3 hue=f==2 ? float3(.32,.38,.76) : f==5 ? float3(.76,.54,.37) :
+                        v==1 ? float3(.40,.50,.68) : float3(.52,.48,.86);
                     glow+=hue*(.033+.23*dusk)*veil;
                 }
                 glow*=.90+.24*veil;
+                if(f==4 || (f==1 && v<2))
+                    glow=lerp(dot(glow,float3(.22,.69,.09)).xxx,glow,.78)*.94;
+                else
+                    glow=lerp(dot(glow,float3(.22,.69,.09)).xxx,glow,f==0?.94:.87);
                 #ifndef UNITY_COLORSPACE_GAMMA
                     glow=GammaToLinearSpace(glow);
                 #endif
@@ -523,6 +612,275 @@ Shader "Hidden/FlowFinal/Living Vista"
             #pragma fragment sailLight
             #include "UnityCG.cginc"
             #include "FlowFinalSail.hlsl"
+            ENDCG
+        }
+        Pass
+        {
+            // Recycle a small volume around the lens. Depth fades hide both
+            // ends of the volume. Weather and camera travel have separate clocks.
+            CGPROGRAM
+            #pragma target 4.5
+            #pragma vertex wander
+            #pragma fragment fleck
+            #include "UnityCG.cginc"
+            float4x4 _HabitatVP;
+            float4 _Lens, _Formation, _Vista, _AirEye, _Walk, _Look;
+            float4 _LateralCurve;
+            float3 _Reach;
+            float _TrailLight;
+            struct Drift
+            {
+                float4 pos:SV_POSITION;
+                float2 uv:TEXCOORD0;
+                float4 ink:TEXCOORD1;
+                float2 focus:TEXCOORD2;
+            };
+            float seedAir(float i)
+            {
+                float3 p=frac(i*float3(.1031,.11369,.13787));
+                p+=dot(p,p.yzx+19.19);
+                return frac((p.x+p.y)*p.z);
+            }
+            // A blade is 96 grains, each projected separately. All grains on a
+            // blade move around a shared stem in metres, including through a roll.
+            Drift leafGrain(uint k,uint n)
+            {
+                uint j=n%96;
+                float blade=n/96u;
+                float id=blade+_Vista.y*67;
+                float a=seedAir(id+11),b=seedAir(id+43),c=seedAir(id+121);
+                float d=seedAir(id+251),e=seedAir(id+345);
+                float t=_Lens.z;
+                float pace=saturate(_Formation.z);
+                // Stratify depth and fall times. Respawn out of focus, with
+                // independent wind clocks even when the camera slows to a crawl.
+                float band=frac((blade+d)/48.-_AirEye.z/16.);
+                float depth=2.2+16*band;
+                float life=frac(.618034*blade+.19*b+t*(.064+.042*c));
+                float span=7.1+4.5*b;
+                float z=_AirEye.z+depth;
+                float x=(a-.5)*14.;
+                float front=.38*x+.21*z-.74*t;
+                float wind=sin(front+.58*sin(.19*z+.46*x+.17*t));
+                float phase=t*(1.28+.53*e)+6.283*a+.41*wind;
+                float swoop=sin(phase), bank=cos(phase);
+                float glide=sin(3.14159*life);
+                x+=glide*((.67+.61*pace)*wind+.61*swoop)+(life-.5)*(.92+1.12*pace);
+                float y=span*(1-life)-1.92+glide*(.18*swoop*swoop+.084*sin(phase*.61));
+                z+=glide*(.56*bank+.24*cos(front));
+                float3 base=float3(x,y,z);
+
+                // Pale central vein, interrupted rim and three pairs of veins.
+                float seed=seedAir(n+47.5);
+                float u, across;
+                if(j<17) { u=(j+seed*.55)/17.; across=0; }
+                else if(j<57) { u=(floor((j-17)/2.)+.18+.55*seed)/20.; across=(j%2)?1:-1; }
+                else if(j<81)
+                {
+                    float s=((j-57)%4+.40+.49*seed)*.25;
+                    u=.19+.21*floor((j-57)/8.)+.168*s;
+                    across=(((j-57)/4)%2)?s:-s;
+                }
+                else { u=seed; across=2*seedAir(n+147)-1; }
+                float breadth=sin(3.14159*u);
+                float width=(.20+.105*e)*breadth*(1.26-.62*u);
+                float3 bladePos=float3(across*width+.063*breadth,u-.5,
+                    .113*breadth-.124*abs(across)*breadth+.067*across*(u-.5));
+                float roll=.61*phase+4.5*d+.41*bank;
+                float pitch=.38+.39*sin(phase*.69)+.22*wind;
+                float angle=.83*bank+.32*wind+6.283*b;
+                float sr,cr,sp,cp,sa,ca;
+                sincos(roll,sr,cr);
+                sincos(pitch,sp,cp);
+                sincos(angle,sa,ca);
+                bladePos.xz=float2(cr*bladePos.x-sr*bladePos.z,sr*bladePos.x+cr*bladePos.z);
+                bladePos.yz=float2(cp*bladePos.y-sp*bladePos.z,sp*bladePos.y+cp*bladePos.z);
+                bladePos.xy=float2(ca*bladePos.x-sa*bladePos.y,sa*bladePos.x+ca*bladePos.y);
+                float size=.163+.163*d;
+                float4 clipPos=mul(_HabitatVP,float4(base+size*bladePos,1));
+                float2 q=float2(k==1||k==2||k==4?1:-1,k==2||k==4||k==5?1:-1);
+                float sharp=smoothstep(2.6,5.4,depth);
+                float radius=(.97+.70*seed+.47*(1-sharp))*(_Lens.y/1440);
+                float coverage=min(1,radius/1.46);
+                radius=max(1.46,radius);
+                clipPos.xy+=q*radius*2*clipPos.w/(_Lens.y*float2(_Lens.x,1));
+                float alpha=smoothstep(0,.10,band)*(1-smoothstep(.82,1,band));
+                alpha*=smoothstep(.01,.16,life)*(1-smoothstep(.81,1,life));
+                alpha*=_Formation.w*smoothstep(.43,.98,_Formation.x)*(1-smoothstep(0,3,_Lens.w));
+                // A blade seen edge-on catches less light. Also compensate for
+                // grains that converge into a single pixel in the distance.
+                float face=abs(cr*cp);
+                float sight=saturate(size*27/max(1,clipPos.w));
+                float flank=smoothstep(.13,.67,abs(clipPos.x/max(.1,clipPos.w)));
+                alpha*=(.32+.68*face)*(.29+.71*sharp)*(.34+.66*flank)*sight;
+                alpha*=(.64+.29*wind+.22*seed)*(j<17?1.24:j<57?.93:.73);
+                float3 hue=lerp(float3(.43,.73,.44),float3(1,.77,.31),smoothstep(.16,.88,e));
+                Drift o;
+                o.pos=clipPos;
+                o.uv=q;
+                o.ink=float4(lerp(hue,float3(1,.94,.68),j<17?.31:.07),alpha*coverage*coverage);
+                o.focus=float2(1-sharp,radius);
+                return o;
+            }
+            // World-space continuation of SurveyPointField.Floor. Recycle
+            // behind the camera, never in the middle of the visible road.
+            Drift footpath(uint k,uint n)
+            {
+                bool plant=n>=24576u;
+                float id=plant ? (n-24576u)/(7u*128u) : n;
+                float a=seedAir(id+3.14),b=seedAir(id+21.97),c=seedAir(id+47.17);
+                float anchor=plant ? (id+.58*a)/12. : a;
+                float z=_AirEye.z+3+18*frac(anchor-_AirEye.z/18);
+                float axis=dot(_LateralCurve.xz,sin((z-_Reach.y)*_LateralCurve.yw));
+                float side=plant ? (frac(id*.5)>.1?1:-1) : (b>.5?1:-1);
+                float path=1.15+.21*sin(.84*z)+.075*sin(3.72*z);
+                float x=abs(2*b-1);
+                float offset=plant ? side*(path+.66+2.98*c)
+                    : side*(n<12288u ? x*path : path+.04+4.65*x*x);
+                x=axis+offset+.19*sin(.68*z);
+                float y=-2.38+.24*sin(x*.51+z*.18)+.22*cos(z*.46)+.13*sin(x*.76-z*.23);
+                float3 p=float3(x,y+.06*c,z);
+                float lane=1-smoothstep(.71,1.14,abs(offset)/path);
+                float t=_Lens.z;
+                float sunPatch=.5+.5*sin(2.8*x+1.7*z+.25*t+1.35*sin(x*1.48-2.4*z));
+                float3 gold=lerp(float3(.60,.32,.10),float3(1,.82,.39),c);
+                float3 moss=lerp(float3(.046,.26,.15),float3(.52,.77,.21),sunPatch*c);
+                float3 col=lerp(moss,gold,lane);
+                float power=(.10+.77*sunPatch*sunPatch)*(.2+.8*c)*(.57+.43*lane);
+                float radius=.76+1.11*c*c;
+                if(plant)
+                {
+                    float frond=seedAir(floor(n/128.)+37.4);
+                    float angle=6.283*frond+.11*sin(z+.39*t);
+                    float len=.47+.84*b+.16*frond;
+                    float u=(floor((n%128u)/8.)+.32+.36*seedAir(n+.61))/16;
+                    float leaflet=((n%4u)+.12)/4.;
+                    float blade=((n%8u)<4u?-1:1)*leaflet*sin(3.14159*u);
+                    float2 forward=float2(cos(angle),sin(angle));
+                    p.xz+=len*(forward*(u+.083*abs(blade))+.125*blade*float2(-forward.y,forward.x));
+                    p.y+=len*(u*(1.53+.28*frond-1.21*u)+.056*abs(blade)+.035*u*sin(t+z));
+                    col=lerp(float3(.09,.35,.18),float3(.77,.98,.46),u*(1-.56*leaflet));
+                    power=(.15+.32*u)*(.40+.60*sunPatch);
+                    radius=1.27-.32*leaflet;
+                }
+                float4 clipPos=mul(_HabitatVP,float4(p,1));
+                float depth=z-_AirEye.z;
+                float fade=smoothstep(3,5.2,depth)*(1-smoothstep(13.6,21,depth));
+                float2 q=float2(k==1||k==2||k==4?1:-1,k==2||k==4||k==5?1:-1);
+                float pixels=radius*clamp(7/max(1,clipPos.w),.66,1.34)*_Lens.y/720;
+                // Thin ground strokes tend to vanish between scan lines first.
+                float2 axes=float2(.99,plant?1:.51)*pixels;
+                float2 filtered=max(1.46,axes);
+                power*=axes.x*axes.y/(filtered.x*filtered.y);
+                clipPos.xy+=q*filtered*2*clipPos.w/(_Lens.y*float2(_Lens.x,1));
+                Drift o;
+                o.pos=clipPos;
+                o.uv=q;
+                o.ink=float4(col,power*fade*_Formation.w*(.36+.64*_TrailLight));
+                o.focus=float2(0,pixels);
+                return o;
+            }
+            Drift wander(uint k:SV_VertexID,uint n:SV_InstanceID)
+            {
+                Drift o;
+                float f=_Vista.x,t=_Lens.z,id=n+179*_Vista.y;
+                if(f==0)
+                {
+                    if(n>=4608u) return footpath(k,n-4608u);
+                    return leafGrain(k,n);
+                }
+                bool shore=f==1 && _Vista.y==2;
+                bool bubble=f==1 && !shore;
+                float a=seedAir(id+11), b=seedAir(id+43), c=seedAir(id+121);
+                float group=bubble?floor(n/7.):id;
+                float u=seedAir(group+251), v=seedAir(group+345);
+                float zoom=shore?_Walk.x:_AirEye.z;
+                float z=frac(u-zoom/19.+(bubble?.065*b:0));
+                float depth=2.6+19*z;
+                float alpha=smoothstep(0,.12,z)*(1-smoothstep(.84,1,z));
+                float gust=.9*sin(.71*t+u*8)+.39*sin(t*1.31+7*v);
+                float x=30*(v-.5)+gust;
+                float drift=bubble?1.9:f==4?-2.2:f==5?.55:.24;
+                float life=frac((bubble?(n%7+a*.68)/7.:a)+t*drift*(.8+.36*u)/40.);
+                float y=(life-.5)*40+.4*cos(4*a+t);
+                if(bubble)
+                {
+                    x+=.5*sin(.81*y+t*.52)+1.5*(b-.5)+.18*sin(2*t+17*c);
+                    y+=.18*sin(2*t+33*c);
+                }
+                if(f==5 || f==3 || shore)
+                    x+=3.6*sin(.34*t+v*25);
+                if(shore) y=-.3*depth+(.5+1.6*b)*sin(life*3.14159);
+                float4 clipPos=mul(_HabitatVP,float4(_AirEye.xyz+float3(x,y,depth),1));
+                if(shore) clipPos=float4(1.16*x/_Lens.x,1.16*y-.63*_Look.w*depth,0,depth);
+                else
+                {
+                    #if UNITY_UV_STARTS_AT_TOP
+                        clipPos.y=-clipPos.y;
+                    #endif
+                }
+                alpha*=smoothstep(.15,1.6,clipPos.w);
+                float2 center=clipPos.xy/max(.05,clipPos.w);
+                float2 q=float2(k==1||k==2||k==4?1:-1,k==2||k==4||k==5?1:-1);
+                float2 offset=q;
+                float radius=(.48+.81*c*c)*(bubble?.19:f==5?.141:.067);
+                float3 color=lerp(float3(.32,.8,.56),float3(1,.63,.17),b);
+                if(f==5)
+                {
+                    float angle=1.34*sin(9*a+.83*t)+.36*gust+8*b;
+                    offset.x*=.12+.44*abs(cos(10*u+t*(1.1+a)));
+                    offset=float2(dot(offset,float2(cos(angle),-sin(angle))),dot(offset,float2(sin(angle),cos(angle))));
+                    color=lerp(float3(1,.34,.24),float3(1,.89,.47),b);
+                }
+                else if(bubble) color=lerp(float3(.21,.71,.98),float3(.83,1,.98),b);
+                else if(shore) color=float3(1,.62,.28);
+                else if(f==2) color=lerp(float3(.37,.29,1),float3(1,.75,.53),b);
+                else if(f==3) color=float3(.93,.76,1);
+                else {color=float3(.36,.73,1);offset.y*=2.7;}
+                float blur=1-smoothstep(3,7,depth);
+                float r=radius/max(.8,clipPos.w);
+                float2 pos=center+offset*r*float2(1/_Lens.x,1);
+                #if UNITY_UV_STARTS_AT_TOP
+                    pos.y=-pos.y;
+                #endif
+                o.pos=float4(pos,0,1);
+                o.uv=q;
+                alpha*=smoothstep(0,.08,life)*(1-smoothstep(.92,1,life));
+                alpha*=.5+.5*smoothstep(.15,.76,abs(center.x));
+                alpha*=_Formation.w*smoothstep(.43,.98,_Formation.x)*(1-smoothstep(0,3,_Lens.w));
+                o.ink=float4(color,alpha*(.66+.30*sin(28*c+t*1.4+gust*.38)));
+                o.focus=float2(blur,max(.3,r*_Lens.y*.5));
+                return o;
+            }
+            float4 fleck(Drift i):SV_Target
+            {
+                float2 p=i.uv;
+                float d=length(p);
+                float blur=i.focus.x,aa=min(.21,.78/i.focus.y)+.16*blur;
+                float w=exp(-6*d*d);
+                float f=_Vista.x;
+                if(f==0)
+                    w=pow(saturate(1-dot(p,p)),2);
+                else if(f==5)
+                {
+                    float axis=abs(p.x-.22*(1-p.y*p.y));
+                    float edge=.78*(1-p.y*p.y)-axis;
+                    float shape=smoothstep(-aa,aa,edge);
+                    float vein=abs(frac((p.y-axis*.53)*4+.5)-.5);
+                    float grain=seedAir(dot(floor(p*float2(7,16)),float2(137,1))+3271);
+                    float lines=exp(-axis*16)+.54*exp(-vein*15)+exp(-abs(edge)*19);
+                    w=shape*(.058+.88*pow(grain,6)+.71*lines);
+                }
+                else if(f==1 && _Vista.y<2)
+                {
+                    float band=(d-.76)/(.041+aa);
+                    float2 glint=p-float2(-.37,.54);
+                    float light=exp(-dot(glint,glint)*31);
+                    w=exp(-band*band)*(.31+.47*abs(p.y-p.x))+.07*exp(-5*d*d)+1.6*light;
+                }
+                else if(f==2) w+=.34*exp(-30*min(abs(p.x),abs(p.y))-2*d);
+                return float4(i.ink.rgb,i.ink.a*lerp(w,.27*exp(-3*d*d),blur));
+            }
             ENDCG
         }
     }

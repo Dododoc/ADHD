@@ -98,7 +98,11 @@ internal sealed class OpeningLandscape : IDisposable
         familyPreview.SetAnswers(profile);
         previewAge = PreviewEntryAge;
     }
-    internal float MinimumTravelSeconds => habitat!=null && habitat.UsesSurveyDots ? SurveyFlightPath.VistaTime : 0;
+    // Only the final installation compresses the journey. Keep the authored
+    // distances, the preview's exit velocity and the gaze dwell independent.
+    const float PreviewRate=.225f;
+    float TravelRate => liveArbor ? 1.20f : 1f;
+    internal float MinimumTravelSeconds => habitat!=null && habitat.UsesSurveyDots ? SurveyFlightPath.VistaTime/TravelRate : 0;
     internal void Select(int place,MarketThoughtChat survey,MindSpaceProfile profile=default)
     {
         if (habitat != null) return;
@@ -387,7 +391,7 @@ internal sealed class OpeningLandscape : IDisposable
         {
             float dwell = Mathf.Max(0,previewPhase-roomStartPhase);
             // Stay near the entrance while the viewer considers the next question.
-            previewAge = PreviewEntryAge+1.6f*(1-Mathf.Exp(-.15f*dwell));
+            previewAge = PreviewEntryAge+1.6f*(1-Mathf.Exp(-PreviewRate*dwell));
             familyPreview.Draw(draw,previewAge,-1,aspect,eye,inside,height,blend,previewPhase,response.y,true,response.x,wall);
         }
         if(habitat!=null && release>=0)
@@ -396,12 +400,12 @@ internal sealed class OpeningLandscape : IDisposable
             {
                 // Match the preview's derivative and accelerate continuously.
                 // Dwell time, the dissolve and the lower player keep their own clocks.
-                float speed=.15f*(PreviewEntryAge+1.6f-carriedAge)*MindSpaceProfile.MotionRate(previewProfile.Pace);
-                float glide=release-.88f*(1-speed)*(1-Mathf.Exp(-release/.88f));
+                float speed=PreviewRate*(PreviewEntryAge+1.6f-carriedAge)*MindSpaceProfile.MotionRate(previewProfile.Pace);
+                float glide=release*TravelRate-.88f*(TravelRate-speed)*(1-Mathf.Exp(-release/.88f));
                 habitat.Draw(draw,carriedAge+glide,dispersal,aspect,eye,inside,height,blend,phase,-1,true,wall:wall);
             }
             else
-                habitat.Draw(draw,release,dispersal,aspect,eye,inside,height,blend,wall:wall);
+                habitat.Draw(draw,release*TravelRate,dispersal,aspect,eye,inside,height,blend,wall:wall);
         }
         Graphics.ExecuteCommandBuffer(draw);
         scene.SetTexture("_OpeningThreads",plate);

@@ -71,6 +71,8 @@ internal sealed class MarketWordGathering : IDisposable
         internal float age, strength;
         internal int paintedFrame = -1;
         internal int reading;
+        internal int seat=-1;
+        internal float width;
     }
 
     // Successive passages take different paths past the viewer.
@@ -142,8 +144,7 @@ internal sealed class MarketWordGathering : IDisposable
         launches[(item.Kind,item.Text)]=from;
     }
 
-    // OnGUI composites the ascending strokes over both cameras. The host
-    // camera still owns every glyph and relief and clips them to the sky.
+    // Composite the flight over the film and the actual projected glyph.
     internal void DrawRises()
     {
         arrival?.DrawRises();
@@ -181,8 +182,10 @@ internal sealed class MarketWordGathering : IDisposable
         var random = new System.Random(613 + index * 113);
         float U() => (float)random.NextDouble();
         var grains = new List<Grain>(dots.Count);
+        float width=0;
         foreach (Vector3 dot in dots)
         {
+            width=Mathf.Max(width,2*Mathf.Abs(dot.x));
             float angle = U() * 2f * Mathf.PI, radius = .30f + Mathf.Sqrt(U()) * 2.35f;
             var g = new Grain(new Vector3(dot.x, dot.y, .02f * (U() - .5f)),
                 .022f + .008f * U(), .67f + .3f * U());
@@ -206,7 +209,7 @@ internal sealed class MarketWordGathering : IDisposable
         if (withObjects && !sourceRelief) sculpture = MemoryKeepsakes.Create(kind);
         captions.Add(new Caption { glyph = new Batch(grains), born = born, reading = index, live=live, origin=from,
             sourceRelief = sourceRelief, form = withObjects ? new Batch(sculpture) : null,
-            anchor = Pocket(captions.Count) });
+            anchor = Pocket(captions.Count), width=width });
     }
 
     Vector2 Pocket(int index)
@@ -218,12 +221,17 @@ internal sealed class MarketWordGathering : IDisposable
         return new Vector2(.5f + .25f*Mathf.Sin(turn), .49f + .25f*Mathf.Cos(turn));
     }
 
-    // Shared by the collection and the closing inner monologue. Both render
-    // the same moving folds, independent of the interactive word layer.
+    // Shared by collection, result, closing monologue and diary. Hold the
+    // same view under all of them, including the last stretch of a dissolve.
     internal const float UnfoldSeconds = 5.8f;
     internal static void DrawCurrent(CommandBuffer draw, RenderTexture target, Texture2D dust,
-        Material light, float elapsed, float brightness, bool afterFlight = false)
+        Material light, float elapsed, float brightness, bool afterFlight = false, RenderTexture wall = null)
     {
+        if (wall)
+        {
+            draw.Blit(wall,target,new Vector2(1,.5f),new Vector2(0,.5f));
+            return;
+        }
         if (!light) { draw.Blit(dust, target); return; }
         float frame = (float)target.width / target.height;
         light.SetFloat("_Unfold", afterFlight ? Mathf.Clamp01(elapsed / UnfoldSeconds) : 1f);
@@ -259,6 +267,7 @@ internal sealed class MarketWordGathering : IDisposable
                 if(!c.live || elapsed-c.born>=PassageSeconds)
                 {
                     c.live=true;
+                    c.seat=-1;
                     c.origin=from;
                     c.born=elapsed;
                 }
@@ -270,18 +279,44 @@ internal sealed class MarketWordGathering : IDisposable
         previousAge = elapsed;
     }
 
-    internal void AppendCampWords(CommandBuffer buffer, RenderTexture target, float elapsed, float alpha = 1f)
+    internal void AppendCampWords(CommandBuffer buffer, RenderTexture target, float elapsed, float alpha = 1f,
+        FilmAperture surround=null)
     {
-        if (CampTrail.Readings.Count == 0 || !camera || !target) return;
+        if (CampTrail.Readings.Count == 0 || !camera || (!target && surround==null)) return;
         Gather(elapsed,CampTrail.Readings);
         if(elapsed >= ReadyAt || alpha<=.001f)return;
-        buffer.SetRenderTarget(target);
-        RecordWords(buffer,target.height,elapsed,CampTrail.Readings,alpha);
+        if(surround==null) buffer.SetRenderTarget(target);
+        RecordWords(buffer,surround!=null ? Screen.height : target.height,elapsed,CampTrail.Readings,alpha,surround);
     }
 
-    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f, float currentAge = 0f)
+    internal void Paint(float elapsed, IReadOnlyList<MarketMemory> readings, float closing = 0f, float currentAge = 0f,
+        BranchLandscape scenery = null)
     {
         Gather(elapsed,readings);
+        closing = Mathf.Clamp01(closing);
+        float gain=withObjects ? Ease(currentAge/ThoughtTiming.FilmDelay) : Ease(elapsed/1.25f);
+        if(!withObjects) scenery?.Aperture.Arrive(scenery);
+        // Before contact the formation still owns the open wall. Sampling
+        // Hold here would close its lens and reset exposure under the star.
+        bool descending=withObjects && currentAge<ThoughtTiming.FilmDelay &&
+            scenery?.Aperture.Available==true && scenery.Wall;
+        var wall=descending ? scenery.Wall : scenery?.Hold(withObjects ? gain : 1f);
+        float fade=1-Ease((closing-.72f)/.28f);
+        var surround=wall && scenery.Aperture.Available ? scenery.Aperture : null;
+        surface.enabled=surround==null;
+        if(surround!=null)
+        {
+            draw.Clear();
+            RecordWords(draw,Screen.height,elapsed,readings,fade,surround);
+            if(CampTrail.Readings.Count>0)
+            {
+                arrival ??= new MarketWordGathering(camera,lettering);
+                arrival.Gather(elapsed,CampTrail.Readings);
+                arrival.RecordWords(draw,Screen.height,elapsed,CampTrail.Readings,1f-Ease(closing),surround);
+            }
+            Graphics.ExecuteCommandBuffer(draw);
+            return;
+        }
         int width = Mathf.Clamp(camera.pixelWidth, 32, 2560);
         int height = Mathf.Max(1, Mathf.RoundToInt((float)width * camera.pixelHeight / Mathf.Max(1, camera.pixelWidth)));
         if (!depthPlate || depthPlate.width != width || depthPlate.height != height)
@@ -293,20 +328,18 @@ internal sealed class MarketWordGathering : IDisposable
             surface.texture = depthPlate;
         }
 
-        closing = Mathf.Clamp01(closing);
-        surface.color = new Color(1, 1, 1, 1 - Ease((closing - .72f) / .28f));
+        surface.color = new Color(1, 1, 1, wall ? 1 : fade);
         draw.Clear();
         draw.SetRenderTarget(depthPlate);
         draw.ClearRenderTarget(true, true, Color.black);
-        if (dust)
+        if (dust || wall)
         {
-            float gain = withObjects ? 1f : Ease(elapsed/1.25f);
             DrawCurrent(draw, depthPlate, dust, light, withObjects ? currentAge : elapsed,
-                gain*(1-.60f*closing),withObjects);
+                (withObjects ? 1f : gain)*(1-.60f*closing),withObjects,wall);
             draw.SetRenderTarget(depthPlate);
             draw.ClearRenderTarget(true, false, Color.black);
         }
-        RecordWords(draw,height,elapsed,readings,1f);
+        RecordWords(draw,height,elapsed,readings,wall ? fade : 1f);
         if (CampTrail.Readings.Count>0)
         {
             arrival ??= new MarketWordGathering(camera,lettering);
@@ -316,11 +349,15 @@ internal sealed class MarketWordGathering : IDisposable
         Graphics.ExecuteCommandBuffer(draw);
     }
 
-    void RecordWords(CommandBuffer buffer, int height, float elapsed, IReadOnlyList<MarketMemory> readings, float opacity)
+    void RecordWords(CommandBuffer buffer, int height, float elapsed, IReadOnlyList<MarketMemory> readings, float opacity,
+        FilmAperture surround=null)
     {
         var cameraFrame = Matrix4x4.TRS(camera.transform.position, camera.transform.rotation, Vector3.one);
         var view = camera.worldToCameraMatrix;
-        var projection = GL.GetGPUProjectionMatrix(camera.projectionMatrix, true);
+        var lens=camera.projectionMatrix;
+        if(surround!=null) lens.m11*=.5f;
+        var projection = GL.GetGPUProjectionMatrix(lens, true);
+        bool bound=false;
         Matrix4x4 Place(Vector3 p, Quaternion q, float scale = 1f)
             => cameraFrame * Matrix4x4.TRS(p, q, Vector3.one * scale);
         void Show(Batch batch, Matrix4x4 frame, Matrix4x4 landing, float alpha, float morph, float role, float travelZ)
@@ -363,6 +400,25 @@ internal sealed class MarketWordGathering : IDisposable
             local.z = z;
             float em = withObjects ? .053f : .044f;
             float scale = em*metreHeight;
+            if(surround!=null)
+            {
+                // Keep the perspective of the glyphs, not the old vanishing
+                // point inside the movie. Anchor each lane at its own depth.
+                Vector2 from=word.live ? word.origin : word.anchor;
+                Vector2 at=surround.Reserve(ref word.seat,from,word.width<=6f);
+                if(word.seat<0) continue;
+                if(!bound) {surround.BeginCollection(buffer); bound=true;}
+                bool side=word.seat>=8;
+                float size=Mathf.Min(withObjects ? .024f : .025f,
+                    (side ? .096f : .202f)*(Screen.width/(float)Screen.height)/Mathf.Max(1,word.width));
+                float near=Ease(progress);
+                Vector2 outward=(at-Vector2.one*.5f).normalized;
+                at+=outward*((near-.5f)*(side ? .004f : .017f));
+                at.y+=.004f*Mathf.Sin(phase+progress*3.5f)+(withObjects ? .032f : 0);
+                local.x=(at.x-.5f)*fieldHeight*camera.aspect*z;
+                local.y=(at.y-.5f)*fieldHeight*2*z;
+                scale=size*fieldHeight*2*z*Mathf.Lerp(.78f,1,near);
+            }
             var tilt = Quaternion.Euler(3f*Mathf.Sin(phase+.12f*run),
                 10f*Mathf.Sin(.12f*run+phase), .18f*bend);
             var frame = Place(local,tilt,scale);
@@ -375,7 +431,13 @@ internal sealed class MarketWordGathering : IDisposable
                 // last few grains land on their own letter even at the sides.
                 Vector2 Project(Vector3 v)
                 {
-                    Vector3 screen=camera.WorldToScreenPoint(frame.MultiplyPoint3x4(v));
+                    var point=frame.MultiplyPoint3x4(v);
+                    if(surround!=null)
+                    {
+                        Vector4 clip=lens*(view*new Vector4(point.x,point.y,point.z,1));
+                        return new Vector2(.5f+.5f*clip.x/clip.w,.5f+.5f*clip.y/clip.w);
+                    }
+                    Vector3 screen=camera.WorldToScreenPoint(point);
                     return new Vector2(screen.x/Screen.width,screen.y/Screen.height);
                 }
                 word.destination=Project(Vector3.zero);
@@ -397,6 +459,11 @@ internal sealed class MarketWordGathering : IDisposable
             {
                 Vector3 at = local + tilt*new Vector3(0,-.153f*metreHeight,.61f);
                 float formScale = scale*(word.sourceRelief ? 1.53f : 1.31f);
+                if(surround!=null)
+                {
+                    at=local+new Vector3(0,-.128f*fieldHeight*z,.12f);
+                    if(word.seat>=8) formScale*=.75f;
+                }
                 var spin = Quaternion.Euler(-2f + 6f*Mathf.Sin(elapsed*.29f+phase),
                     3f + 21f*Mathf.Sin(elapsed*.29f+phase), 4f*Mathf.Cos(elapsed*.20f-phase));
                 var objectFrame = Place(at, tilt * spin, formScale);

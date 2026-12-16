@@ -12,6 +12,8 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
             #pragma target 3.0
             #include "UnityCG.cginc"
             #include "../MarketLetterBurst.hlsl"
+            #define FLOW_FILM_STROKES
+            #include "../FilmInk.hlsl"
 
             // Assembly, opacity, reading progress and attention from a nearby thought.
             float4 _Ink;
@@ -36,6 +38,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 float glint : TEXCOORD2;
                 float2 edge : TEXCOORD3;
                 half defocus : TEXCOORD4;
+                half3 tint : TEXCOORD5;
             };
 
             Varyings Vert(Grain grain)
@@ -90,6 +93,24 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                     alpha*=birth*smoothstep(.32,.88,catchUp)*lerp(.26,1,smoothstep(0,.9,u));
                     radius=lerp(units*(.007+.004*seed),radius,catchUp);
                 }
+                float3 tint=1;
+                if (_Flight.z==6)
+                {
+                    // IMGUI uses top-down pixels while the player is bottom-up.
+                    float2 size=_Page.zw-_Page.xy;
+                    float2 centre=mul(unity_ObjectToWorld,float4(0,0,0,1)).xy;
+                    float2 target=mul(unity_ObjectToWorld,float4(xy,0,1)).xy;
+                    float2 hub=(centre-_Page.xy)/size;
+                    float2 uv=(target-_Page.xy)/size;
+                    float mass,scale;
+                    float2 flightUV;
+                    float u=smoothstep(.17*seed,.78+.22*seed,_Ink.x);
+                    FilmStroke(float2(uv.x,1-uv.y),float2(hub.x,1-hub.y),grain.noise,u,flightUV,tint,mass,scale);
+                    float2 pixel=_Page.xy+float2(flightUV.x,1-flightUV.y)*size;
+                    xy=mul(unity_WorldToObject,float4(pixel,0,1)).xy;
+                    radius*=scale;
+                    alpha=_Ink.y*(.82+.18*seed)*mass;
+                }
                 if (_Flight.z==1)
                 {
                     // Bend the strokes around the swept segment. A minority of
@@ -118,23 +139,38 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                     }
                     float2 home=_Flight.xy;
                     float arrival=smoothstep(seed*.24,.68+.32*seed,_Ink.x);
-                    float returning=smoothstep(seed*.25,1,_Flight.w);
+                    float lane=grain.position.x/em*.36+grain.position.y/em*.54;
+                    float lag=saturate(.44+.17*lane+.21*(seed-.5));
+                    float returning=smoothstep(.28*lag,.77+.23*lag,_Flight.w);
                     float u=arrival*(1-returning);
-                    float2 arc=float2(-home.y,home.x)*(.14+.26*grain.noise.y)*sin(angle+u*1.72);
-                    xy=lerp(home+grain.position.xy*.08,xy,u)+arc*4*u*(1-u);
-                    alpha*=lerp(.18,1,u);
+                    float2 side=float2(-home.y,home.x);
+                    float2 arc=side*(.065+.052*sin(lane+u*1.72));
+                    arc+=em*(float2(.42*sin(lane+u*2.5),.47*cos(lane-u*2))
+                        +.40*(grain.noise-.5));
+                    // The chosen phrase drifts into the centre. Other echoes
+                    // are carried part way in the same current as they fade.
+                    float ripple=smoothstep(.18*lag,1,-_Flight.w);
+                    u*=1-.23*ripple;
+                    xy=lerp(home+grain.position.xy*.30,xy,u)+arc*4*u*(1-u);
+                    alpha*=lerp(.12,1,u)*(1-smoothstep(.48,1,returning));
+                    radius*=lerp(.64,1,u);
+                    tint=lerp(float3(.98,.9,.78),1,u);
                 }
                 if (_Flight.z==2 && _Flight.w>0)
                 {
                     float units=_Flight.x;
                     float amount;
                     float2 glyph=grain.position.xy/units;
-                    float2 dust=MarketLetterBurst(glyph,_Flight.y,float2(0,0),_Flight.w,amount);
+                    float2 origin=mul(unity_ObjectToWorld,float4(0,0,0,1)).xy;
+                    float2 hub=(.5*(_Page.xy+_Page.zw)-origin)*float2(1,-1)/
+                        max(.001,abs(unity_ObjectToWorld._m00)*units);
+                    float2 dust=MarketLetterBurst(glyph,float2(0,0),hub,grain.noise,_Flight.w,amount);
                     xy+=units*(dust-glyph)-(xy-grain.position.xy)*amount;
                     glint=smoothstep(.972,.999,seed);
-                    radius=lerp(radius,units*(.0049+.0075*seed+.010*glint),amount);
+                    radius=lerp(radius,units*(.0048+.0041*seed+.003*glint),amount);
                     glint*=amount;
-                    alpha=lerp(alpha,.19+.60*seed,amount)*MarketLetterFade(_Flight.w,seed);
+                    alpha=lerp(alpha,.17+.39*seed,amount)*MarketLetterFade(_Flight.w,seed);
+                    tint=lerp(1,float3(.98,.9,.78),amount);
                 }
                 if (_Flight.z==5)
                 {
@@ -163,6 +199,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 o.opacity=alpha;
                 o.glint=glint;
                 o.defocus=defocus;
+                o.tint=tint;
                 return o;
             }
             half4 Frag(Varyings input) : SV_Target
@@ -175,7 +212,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                 edge=lerp(edge,halo*(1-smoothstep(.85,1,r)),input.glint);
                 if (input.defocus>0)
                     edge=lerp(edge,exp2(-6*r*r)*(1-smoothstep(.84,1,r)),input.defocus);
-                return half4(1,1,1,edge*saturate(1.18*input.opacity));
+                return half4(input.tint,edge*saturate(1.18*input.opacity));
             }
             ENDHLSL
         }

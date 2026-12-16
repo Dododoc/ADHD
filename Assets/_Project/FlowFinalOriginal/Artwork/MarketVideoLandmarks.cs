@@ -222,6 +222,7 @@ internal static partial class MarketVideoLandmarks
     internal static MarketMemory CampHit(string cut,float t,Vector2 uv,bool movie)
     {
         if(!float.IsFinite(t)||t<0 || t>1)return default;
+        if(movie) t=ThoughtObjectTracks.ReviewProgress(cut,t);
         Patch[] view = cut switch
         {
             "C0-1" => t>=(movie ? .24f : .70f)?Grill:null,

@@ -9,7 +9,11 @@ internal sealed partial class SurveyPointField
     // The projector's reach layers use the upper bits, as before.
     void AddLivingDetails(Place place,MindSpaceProfile profile)
     {
-        if(place==Place.Sea) grains.RemoveAll(g=>((int)g.behaviour.x & 31)==(int)Motion.Fish);
+        // Replace both legacy swimmers with the articulated schools and bells.
+        if(place==Place.Sea) grains.RemoveAll(g=>{
+            var kind=(Motion)((int)g.behaviour.x & 31);
+            return kind==Motion.Fish || kind==Motion.Jelly;
+        });
         if (place==Place.Forest || place==Place.Marsh)
             GroveDetails(place,profile.Variant,profile.Spread);
         else if (place==Place.Sea || place==Place.Grotto)
@@ -476,43 +480,7 @@ internal sealed partial class SurveyPointField
     void HaloClouds(int variant,float spread)
     {
         bool night=variant==2;
-        Color rim=night ? RGB(0x95c7dc) : variant==1 ? RGB(0xffdfa3) : RGB(0xffdfd5);
         Color veil=night ? RGB(0x9179c5) : variant==1 ? RGB(0xc98d6d) : RGB(0x98afce);
-        // Brushes vary in depth, with narrower luminous edges near the
-        // foot of the aurora and stratified filaments in the daylight sky.
-        for(int band=0; band<5; band++)
-        {
-            float z=25+19.5f*band;
-            Vector3 basePoint=SurveyFlightPath.At(Place.Sky,z);
-            float phase=band*2.37f;
-            float direction=band%2==0 ? -1 : 1;
-            for (int i=0;i<7600;i++)
-            {
-                float u=Signed(), h=R(); h*=h;
-                float amp=.5f+.5f*C(6*u+phase+1.12f*S(4*u-phase));
-                float x=u*(17+6*spread)+direction*8;
-                float bend=S(3.4f*u+phase)+.24f*S(8*u-phase);
-                float y=4.9f+2.4f*bend-direction*1.8f*u;
-                float depth=6*C(4*u+phase)+.47f*Bell();
-                if (night)
-                {
-                    y+=h*(2.8f+5.1f*amp)+Bell()*.13f;
-                    x-=h*1.2f;
-                    depth+=2.6f*S(8*u+phase);
-                }
-                else
-                {
-                    y+=(.37f+amp)*(Bell()*.25f+1.4f*h)+.28f*S(13*u+phase);
-                    x+=2*h;
-                }
-                float edge=1-u*u;
-                float strength=edge*(.25f+.75f*amp)*(1-.78f*h)*Range(.08f,night?.30f:.40f);
-                var p=basePoint+new Vector3(x,y,depth);
-                VistaDot(p,Color.Lerp(rim,veil,h),strength,Range(.64f,1.23f),30,
-                    night ? -2 : -1,phase,new Vector2(u,h));
-            }
-        }
-
         // Stagger the flight line in all three axes. Local coordinates
         // follow the bird's anatomy even when the whole flock banks.
         for(int flock=0;flock<5;flock++)

@@ -32,7 +32,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     [SerializeField] private Material particleMaterial;
     [SerializeField] private bool useMouse = true;
     [SerializeField, Min(0.1f)] private float inkSeconds = 7.2f;
-    [Tooltip("Standalone artwork only. FlowFinal uses the shared 4-second main thought dwell.")]
+    [Tooltip("Standalone artwork only. FlowFinal uses the shared main thought dwell.")]
     [SerializeField, Min(0.1f)] private float dwellSeconds = .85f;
     [SerializeField, Min(0.01f)] private float dwellRadius = 0.13f;
     [SerializeField, Min(0.1f)] private float relatedSeconds = 2.8f;
@@ -263,6 +263,22 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     // Both chapters borrow this view. It belongs to this visit, not to a
     // static cache or the lower player. A rewind to the film retains it.
     private BranchLandscape selectedScenery;
+    internal BranchLandscape VisitorLandscape => WordGatheringEnabled ? selectedScenery : null;
+    // Keep the projector and all the other upper-only beats on their own
+    // viewport. A pending photo is a movie even though the phase is mart/choose.
+    internal bool WallChoice => campChapter ? campChapter.isActiveAndEnabled && campChapter.WallChoice :
+        VisitorLandscape!=null && VisitorLandscape.Aperture.Available &&
+        wordGathering==null && !openingDustMesh && CompanionMarketChoiceReady &&
+        pendingTailWord<0 && FilmScreen && FilmScreen.IsHolding;
+    // Keep the final bursts on the same wall during their overlap with the
+    // picture. WallPage routes the pointer, WallChoice gates selection.
+    bool WallMarketPage => WallChoice || (stage==Stage.Bursting && VisitorLandscape?.Aperture.Available==true);
+    bool WallMarketFlight => VisitorLandscape?.Aperture.Available==true &&
+        (stage is Stage.Bursting or Stage.Forming or Stage.HoldingObject or Stage.FallingToFilm) &&
+        picture is MarketPicture image && image.Layer;
+    internal bool WallPage => campChapter
+        ? campChapter.isActiveAndEnabled && (campChapter.WallPage || campChapter.WallFlight)
+        : WallMarketPage || WallMarketFlight;
     private void ClearScenery()
     {
         selectedScenery?.Dispose();
@@ -270,7 +286,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (marketWeave!=null) marketWeave.Scenery=null;
     }
 
-    private void FinishLandscape()
+    private void FinishLandscape(bool intoFilm=false)
     {
         if (openingLandscape==null) return;
         ClearScenery();
@@ -278,6 +294,12 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         {
             selectedScenery=openingLandscape.TakeScenery();
             marketWeave.Scenery=selectedScenery;
+            if(intoFilm && selectedScenery!=null)
+            {
+                selectedScenery.Aperture.Begin(openingLandscape.Texture,FilmScreen);
+                selectedScenery.SetOpening(1);
+                selectedScenery.Hold();
+            }
         }
         openingLandscape.Dispose();
         openingLandscape=null;
@@ -503,15 +525,20 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         readonly CanvasGroup arrival;
         readonly bool wall;
         readonly ThoughtPassage passage;
+        readonly float cue;
         readonly UnityEngine.UI.RawImage pageView;
-        internal MarketPicture(Camera camera, Transform owner, float born, ThoughtPlate plate, Vector2[] source, bool blend, bool wall, string tail)
-            : base(camera, owner, born, plate, source, ADHD.Output.ExhibitionOutput.WallWidth)
+        internal RenderTexture Layer => pageView ? pageView.texture as RenderTexture : null;
+        internal float Age { get; private set; }
+        internal MarketPicture(Camera camera, Transform owner, float born, ThoughtPlate plate, Vector2[] source, bool blend, bool wall, string tail, bool inRoom, float cue)
+            : base(camera, owner, born, plate, source, ADHD.Output.ExhibitionOutput.WallWidth, inRoom)
         {
             this.wall = wall;
-            if (Ready && wall && UsesSpatialFlight)
+            this.cue = cue;
+            if (Ready && wall)
             {
                 pageView = Page.GetComponent<UnityEngine.UI.RawImage>();
-                passage = ThoughtPassage.Create(plate,tail,pageView.texture as RenderTexture);
+                if(inRoom) pageView.enabled=false; // Composited once, on the full wall.
+                if(UsesSpatialFlight) passage = ThoughtPassage.Create(plate,tail,Layer,inRoom);
             }
             if (!Ready || !blend) return;
             arrival = Page.gameObject.AddComponent<CanvasGroup>();
@@ -521,8 +548,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         protected override void Render(float age, float dt, Vector2 point, bool onImage,
             Vector2 eye, Vector2 look, float attention, float release)
         {
+            if (wall && UsesSpatialFlight) age=ThoughtFringe.PictureAge(age,cue);
+            Age=age;
             if (arrival) arrival.alpha = ThoughtFringe.PictureOpacity(age);
-            if (pageView && passage?.DrawDescent(pageView.texture as RenderTexture,release)==true)
+            if (Falling && pageView && passage?.DrawDescent(Layer,release)==true)
                 return;
             // Opacity follows the actual word sparks. Only the flight is retimed.
             float stamp = !wall ? age : UsesSpatialFlight ? ThoughtTiming.FlightAge(age) : age * ThoughtTiming.FlightRate;
@@ -552,11 +581,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             float aspect = projectionCamera.pixelWidth / (float)Mathf.Max(1,projectionCamera.pixelHeight);
             Vector2 View(Vector2 point) => projectionCamera.WorldToViewportPoint(transform.TransformPoint(point));
             float unit = (View(Vector2.up)-View(Vector2.zero)).magnitude;
-            origins = ThoughtFringe.Embers(wordBursts.Length, i => View(wordBursts[i]),
-                i => wordBursts[i].w > 0 ? wordBursts[i].z : -100f, aspect, unit, MarketPictureAt);
+            origins = ThoughtFringe.Embers(aspect,unit);
         }
         picture = new MarketPicture(projectionCamera,transform,born,motif,
-            origins == null || origins.Length == 0 ? MarketGlyphSource(lastWord) : origins,blend,WordGatheringEnabled,SelectedMarketTail);
+            origins == null || origins.Length == 0 ? MarketGlyphSource(lastWord) : origins,blend,WordGatheringEnabled,SelectedMarketTail,
+            VisitorLandscape?.Aperture.Available==true,blend ? MarketPictureAt : 0);
     }
 
     private void ShowBranch(int word, float born)
@@ -626,12 +655,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (pendingTailWord >= 0) return;
         int word=dwellWord;
         if(word<0 || marketLabels[word]==null || marketPreview.Active!=null)return;
+        // MA-6 can take over the sound focus in this very frame.
+        if (FilmScreen && CompanionTailGate!=null)
+            FilmScreen.GazeFocus(word+1,ThoughtFringe.SoundLock);
         if(pendingTailWord<0 && CompanionTailGate!=null && !CompanionTailGate(word)){pendingTailWord=word;dwellStart=now-DwellDuration;FlowRehearsal.Current?.ResetMain();return;}   // 12/15 MA-6: 꼬리 생각은 아래 화면이 먼저 보여 준 뒤
         dwellStart=now-DwellDuration;
         FlowRehearsal.Current?.ResetMain();
         EnsureMarketType();
         var fringe=new ThoughtFringe(marketType,marketLabels[word],marketTailIds[word],
-            ThoughtViewportBounds(DriftingBounds(word)),marketTailInk);
+            ThoughtViewportBounds(DriftingBounds(word)),marketTailInk,WallChoice);
         marketPreview.Start(word,fringe,now);
     }
 
@@ -658,7 +690,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             wordBursts[i] = new Vector4(bounds.center.x, bounds.center.y, 0f, 0f);
             if (i != word && bounds.size.x > 0f) pending.Add(i);
         }
-        pending.Sort((a, b) =>
+        if (!WordGatheringEnabled) pending.Sort((a, b) =>
         {
             float Distance(int i) => ((Vector2)DriftingBounds(i).center - anchor).sqrMagnitude;
             float ArrivalCost(int i) => Mathf.Sqrt(Distance(i))/
@@ -668,11 +700,11 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         });
         burstPhrases = pending.Count + 1;
         wordBursts[word] = new Vector4(anchor.x, anchor.y, 0f, 1f);
-        for (int rank = 0; rank < pending.Count; rank++)
+        for (int rank = 0; !WordGatheringEnabled && rank < pending.Count; rank++)
         {
             int group = pending[rank];
             Vector4 burst = wordBursts[group];
-            burst.z = WordGatheringEnabled ? ThoughtFringe.Echo(rank) : .30f + rank * 2.65f / Mathf.Max(1, pending.Count - 1);
+            burst.z = .30f + rank * 2.65f / Mathf.Max(1, pending.Count - 1);
             burst.w = .68f;
             wordBursts[group] = burst;
         }
@@ -1109,7 +1141,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         meshRenderer.SetPropertyBlock(properties);
         ReleaseMesh(openingDustMesh);
         openingDustMesh = null;
-        FinishLandscape();
+        FinishLandscape(true);
         wordGathering = new MarketWordGathering(projectionCamera, gameObject.layer, lettering, FilmScreen);
         gatheringStartedAt = now;
         gatheringClosingAt = -1f;
@@ -1130,7 +1162,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         float close = gatheringClosingAt < 0 ? 0f : (now - gatheringClosingAt) / GatheringCloseSeconds;
         if (close < 1f)
         {
-            wordGathering.Paint(now - gatheringStartedAt, lowerBeforeChoice.Readings, close);
+            wordGathering.Paint(now - gatheringStartedAt, lowerBeforeChoice.Readings, close,
+                scenery:VisitorLandscape);
             if (lowerComplete && gatheringClosingAt < 0)
                 gatheringClosingAt = Mathf.Max(now, gatheringStartedAt + wordGathering.ReadyAt);
             return;
@@ -1142,8 +1175,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         properties.SetFloat(InkProperty, 1f);
         properties.SetFloat("_ThoughtAge", 0f);
         properties.SetFloat("_LocalMarketBloom",1f);
+        BindMarketRoom();
         meshRenderer.SetPropertyBlock(properties);
         fieldReleaseAt = now - OpeningTransitionSeconds;
+    }
+    private void BindMarketRoom()
+    {
+        properties.SetFloat("_RoomWall",marketWeave!=null && marketWeave.OnWall ? 1 : 0);
+        if (marketWeave?.Room) properties.SetTexture("_RoomLight",marketWeave.Room);
     }
     private MindSpaceSurvey openingSurvey;
     private int openingRoute = -1, openingOption = -1, blockedOpeningOption = -1;
@@ -1273,7 +1312,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         bool inView = wall ? WallPointer(ref viewEye) : cursorWasInside;
         openingLandscape?.Render(projectionCamera,properties,elapsed,worldAge,
             viewEye,inView,openingWaiting ? openingOption : openingRoute,openingWaiting,Mathf.Clamp01(openingHold/OpeningHoldSeconds),
-            fieldReleaseAt<0 ? -1 : age,wall ? (float)Screen.width/Screen.height : 0);
+            fieldReleaseAt<0 || (wall && openingSurvey.Completed) ? -1 : age,
+            wall ? (float)Screen.width/Screen.height : 0);
         UpdatePaperFrame();
         const float passage = 0f;
         properties.SetVector("_OpeningFlow",new Vector4(elapsed,age,projectionCamera.pixelRect.width/Mathf.Max(1,projectionCamera.pixelRect.height),passage));
@@ -1607,7 +1647,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if (stage == Stage.FallingToFilm)
         {
             float progress = Mathf.Clamp01((now-descentStarted)/DescentSeconds);
-            branchFilm?.Paint(0f, System.Array.Empty<MarketMemory>(), currentAge: now-descentStarted);
+            branchFilm?.Paint(0f, System.Array.Empty<MarketMemory>(), currentAge: now-descentStarted,
+                scenery:VisitorLandscape);
             if (picture != null) DrawPicture(now,progress);
             else Apply(1f,1f-progress,RelatedColor,branchPointCount);
             if (progress >= (picture != null ? ThoughtGrainFormation.FilmContact : 1f))
@@ -1624,7 +1665,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             }
             FillVisitMemories(filmReadings);
             float close = filmClosingAt < 0 ? 0 : Mathf.Clamp01((now-filmClosingAt)/branchFilm.ClosingSeconds);
-            branchFilm.Paint(now-stageStart,filmReadings,close,now-descentStarted);
+            branchFilm.Paint(now-stageStart,filmReadings,close,now-descentStarted,VisitorLandscape);
             if (CompanionCampAllowed && filmClosingAt < 0)
                 filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
             if (close >= 1)
@@ -1709,7 +1750,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             case Stage.Bursting:
                 SetCascade(Mathf.Min(age, MarketBurstSeconds), true);
                 float born = stageStart + MarketPictureAt;
-                if (WordGatheringEnabled && age >= MarketPictureAt)
+                if (WordGatheringEnabled && age >= ThoughtFringe.FirstGrains)
                 {
                     if (picture == null) PreparePicture(BranchForWord(lastWord), born, true);
                     if (picture.Ready && age < MarketBurstSeconds) DrawPicture(now,0);
@@ -1770,17 +1811,20 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             };
             float ink = Mathf.SmoothStep(0,1,thoughtAge/3f)*(1-Mathf.SmoothStep(0,1,release));
             properties.SetFloat("_WeaveInk",ink);
-            if (ink>.001f)
+            if (ink>.001f || WallMarketPage)
             {
                 // Re-entering a chapter may create a fresh material block without
                 // rendering the opening. Never sample four clamped corner pixels.
                 UpdatePaperFrame();
                 Vector2 eye = ThoughtViewport(cursorPosition);
                 eye.y=1-eye.y;
+                // The approach clip still runs inside mart/choose. Wait for the
+                // actual tail page, including the pause on the last film frame.
+                bool travel=WallMarketPage && !interruption;
                 marketWeave.Render(now,gazeFlow,eye,cursorWasInside,lastWord,release,marketPreview,
-                    openingSurvey != null && openingSurvey.Completed ? openingSurvey.Profile : default);
+                    openingSurvey != null && openingSurvey.Completed ? openingSurvey.Profile : default,travel,WallMarketPage);
                 properties.SetTexture("_WeaveMap",marketWeave.Surface);
-                if (marketWeave.Room) properties.SetTexture("_RoomLight",marketWeave.Room);
+                BindMarketRoom();
             }
         }
         meshRenderer.SetPropertyBlock(properties);
@@ -1848,17 +1892,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         if(Event.current.type!=EventType.Repaint) return;
         if (WallOpening && calibrationPauseAt < 0 && openingLandscape.Texture)
         {
-            // Draw once across the seam, under prompts. The final frame is black
-            // before BeginWordGathering releases the plate and starts the film.
+            // Keep the last landscape visible right through the handoff.
             var saved = GUI.color;
-            float fade = fieldReleaseAt < 0 ? 0 : Mathf.SmoothStep(0,1,
-                Mathf.InverseLerp(9.1f,14.85f,(PlaybackNow-fieldReleaseAt)*15f/LandscapeFadeSeconds));
-            GUI.color = new Color(1-fade,1-fade,1-fade,1);
+            GUI.color = Color.white;
             GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),openingLandscape.Texture,ScaleMode.StretchToFill,false);
             GUI.color = saved;
         }
         if (campChapter == null && projectionCamera && WordGatheringEnabled && wordGathering == null &&
-            stage == Stage.Main && fieldReleaseAt >= 0)
+            (stage == Stage.Main || WallMarketPage) && fieldReleaseAt >= 0)
         {
             Rect view = projectionCamera.pixelRect;
             var oldMatrix = GUI.matrix;
@@ -1866,12 +1907,28 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             try
             {
                 GUI.depth = -15;
-                GUI.matrix = Matrix4x4.TRS(new Vector3(view.x, Screen.height-view.yMax,0),
-                    Quaternion.identity,new Vector3(view.width/ThoughtFringe.CanvasSize.x,view.height/ThoughtFringe.CanvasSize.y,1));
-                if (CompanionMarketChoiceReady && marketEvent>=0) passingThoughts.Paint(marketEventAge);
-                marketPreview.Paint(PlaybackNow);
+                bool full=WallMarketPage && VisitorLandscape.Wall;
+                if(full)
+                {
+                    VisitorLandscape.Aperture.PaintWords(VisitorLandscape,FilmScreen,mainMesh,
+                        particleMaterial,properties,properties.GetVector("_OpeningFrame"));
+                    view=new Rect(0,0,Screen.width,Screen.height);
+                }
+                GUI.matrix=FilmAperture.Layout(view);
+                if (CompanionMarketChoiceReady && marketEvent>=0) passingThoughts.Paint(marketEventAge,full);
+                // Only the photo branch has a second film before its tail page.
+                bool photo=full && FilmScreen && FilmScreen.CurrentCut=="MA-6";
+                marketPreview.Paint(PlaybackNow,full,photo ? VisitorLandscape : null,photo ? FilmScreen : null);
             }
             finally { GUI.matrix = oldMatrix; GUI.depth = depth; }
+        }
+        if (campChapter==null && WallMarketFlight)
+        {
+            var image=(MarketPicture)picture;
+            int depth=GUI.depth;
+            GUI.depth=-15;
+            try { VisitorLandscape.Aperture.PaintFlight(VisitorLandscape,image.Layer,image.Age,WallMarketPage); }
+            finally { GUI.depth=depth; }
         }
         if (campChapter == null && fieldReleaseAt >= 0 &&
             !WordGatheringEnabled &&
@@ -2090,7 +2147,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void MeasureMarketChoices()
     {
         for(int i=0;i<marketInk.Length;i++)
+        {
             marketInk[i]=IsMarketChoice(i) ? ThoughtViewportBounds(DriftingBounds(i)) : default;
+            if(WallChoice) marketInk[i]=ThoughtFringe.OnWall(marketInk[i]);
+        }
     }
 
     private ThoughtFringe.MainTarget MarketTarget(int i,bool eyes,float now)
@@ -2124,6 +2184,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     {
         int word = -1;
         if(pendingTailWord>=0){ if(CompanionTailGate==null || CompanionTailGate(pendingTailWord)){dwellWord=pendingTailWord;pendingTailWord=-1;LockMarketMain(now);} return; }   // 12/15 MA-6: 사진을 본 뒤 꼬리 생각을 띄움
+        if(WallChoice && VisitorLandscape.OpenAmount<.86f && !marketPreview.Assist.Active) return;
         bool inside = ReadPointer(out Vector3 position);
         if(marketPreview.Active!=null)
         {
@@ -2221,7 +2282,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         {
             var box = DriftingBounds(BranchCount + i);
             if (box.size.x > 0 && Mathf.Abs(point.x-box.center.x) <= box.extents.x + .035f &&
-                Mathf.Abs(point.y-box.center.y) <= box.extents.y + .075f && MarketReadable(BranchCount+i)) return i;
+                Mathf.Abs(point.y-box.center.y) <= (box.extents.y + .075f)*(WallChoice ? .5f : 1f) && MarketReadable(BranchCount+i)) return i;
         }
         return -1;
     }
@@ -2263,6 +2324,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (!Application.isFocused || Mouse.current == null)
                 return false;
             Vector2 pixel = Mouse.current.position.ReadValue();
+            if(WallPage)
+                return FlowRehearsal.WallPoint(pixel,out viewport) && ViewportOnPaper(viewport,out position);
             if (!projectionCamera.pixelRect.Contains(pixel))
                 return false;
             viewport = (Vector2)projectionCamera.ScreenToViewportPoint(pixel);

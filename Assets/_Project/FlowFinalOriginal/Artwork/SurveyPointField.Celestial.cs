@@ -19,10 +19,8 @@ internal sealed partial class SurveyPointField
         }
         else if (place==Place.Sky)
         {
-            if (variant==0) RollingBanks(spread);
-            else if (variant==1) SunlitBalloons(spread);
-            else MoonStorm(spread);
-            CloudRims(variant,spread);
+            if (variant==1) SunlitBalloons(spread);
+            else if (variant==2) MoonStorm(spread);
         }
     }
 
@@ -101,82 +99,6 @@ internal sealed partial class SurveyPointField
                         (.63f+.31f*C(13*a+phase+v*5));
                     Color c=k==0 && j%2==0 ? warm : Color.Lerp(hue,Pearl,k<2?.35f:0);
                     VistaDot(p,c,shine*4*u*(1-u),Range(1.13f,1.68f),31,18,-phase,new Vector2(u,v));
-                }
-            }
-        }
-    }
-
-    // Blend the overlapping domes before lighting them. Sample both the
-    // illuminated contour and its turning face, with parallax between them.
-    void CloudRims(int variant,float spread)
-    {
-        Color shadow=RGB(variant==0?0x657eb0:variant==1?0x92677d:0x4e6093);
-        Color gleam=RGB(variant==0?0xffecd7:variant==1?0xffe9c1:0xc1e8ff);
-        Color scatter=RGB(variant==0?0xb3cedc:variant==1?0xefad91:0x85a3d4);
-        var lobes=new Vector3[24]; // Horizontal position, altitude, radius.
-        for(int j=0;j<18;j++)
-        {
-            bool high=j>=13;
-            float phase=.51f+2.39f*j, side=j%2==0?1:-1, lift=high?-1:1;
-            float depth=(high ? 15+18*(j-13) : 9+6.72f*j)+1.05f*S(phase);
-            var center=SurveyFlightPath.At(Place.Sky,depth);
-            float breadth=1.11f+.21f*C(phase*.59f);
-            float tower=high?.78f:.91f+.27f*S(phase*.7f);
-            for(int n=0;n<8;n++)
-            {
-                float x=n*1.84f+Range(-.21f,.21f);
-                float r=Range(1.32f,2.12f);
-                float y=.25f*S(.91f*x+phase)+.67f*C(.46f*x-phase)+.174f*x;
-                lobes[n*3]=new Vector3(x,y,r);
-                for(int k=1;k<=2;k++)
-                {
-                    float a=Range(.24f,1.18f)*(k==1 ? -1 : 1);
-                    lobes[n*3+k]=new Vector3(x+.74f*r*S(a),y+.68f*r*C(a),r*Range(.29f,.56f));
-                }
-            }
-            int samples=high?303:469;
-            for(int i=0;i<samples;i++)
-            {
-                float u=(i+R())/samples, x=12.88f*u;
-                float lip=-5, facing=0;
-                foreach(var lobe in lobes)
-                {
-                    float dx=(x-lobe.x)/lobe.z;
-                    if(Mathf.Abs(dx)>1.6f) continue;
-                    // Rounded crown with a smooth skirt, avoiding vertical
-                    // cuts where a small secondary lobe ends.
-                    float height=lobe.y+lobe.z*(1-dx*dx*(.60f+.14f*dx*dx));
-                    float blend=Mathf.Clamp01(.5f+(height-lip)/.68f);
-                    lip=Mathf.Lerp(lip,height,blend)+.34f*blend*(1-blend);
-                    facing=Mathf.Lerp(facing,Mathf.Clamp01(.64f-.76f*dx),blend);
-                }
-                float eddy=S(4.1f*x+phase+.58f*S(6.4f*x))+.28f*C(13*x-phase);
-                float y=lift*((high?-6.74f:-5.45f)+lip*tower+.044f*eddy+.31f*S(phase));
-                float z=1.67f*C(.38f*x+phase)-.21f*x+.13f*eddy;
-                float facingSun=facing*(.65f+.35f*S(1.58f*x+phase));
-                float strength=Mathf.Clamp01(5*u*(1-u))*(high?.69f:1f);
-                float roll=.5f+.5f*S(1.26f*x+phase+.44f*eddy);
-                float width=1.95f+.92f*roll;
-                var at=center+new Vector3(side*(x*breadth+spread-(high?.2f:3.61f)),y,z);
-                // A grazing contour and two receding folds. Keep their total
-                // sample count close to the old single ridge.
-                for(int k=0;k<14;k++)
-                {
-                    float a=R(); a=k<2?.18f*a:k<7?.83f*a:1.54f*a;
-                    float v=1-C(a), turn=S(a);
-                    float billow=.5f+.5f*C(2.79f*x+phase+1.93f*turn+.67f*S(6.5f*x+phase));
-                    float back=k<9 ? 0 : 1;
-                    float haze=.022f+.12f*turn+.11f*v;
-                    float curl=.16f*S(2.17f*x+phase+5.3f*a)+.32f*(billow-.5f);
-                    var p=at+new Vector3(.56f*turn*S(x)+haze*Bell(),
-                        lift*(-width*v+turn*curl+haze*Bell()+back*(.97f*billow-.42f)),
-                        -width*turn+(.07f+.28f*turn)*Bell()+curl+back*(1.37f+.47f*roll));
-                    float rim=1/(1+11*v);
-                    float shine=(.19f+.19f*roll+.22f*rim+.51f*rim*facingSun+.24f*turn*billow)
-                        *Mathf.Clamp01(1-.94f*v)*(.92f-.22f*back);
-                    Color tint=Color.Lerp(Color.Lerp(scatter,shadow,turn),gleam,rim*(.14f+.83f*facingSun));
-                    VistaDot(p,tint,shine*strength,Range(.85f,1.55f),31,19,
-                        high?-phase:phase,new Vector2(u,v));
                 }
             }
         }
@@ -288,28 +210,6 @@ internal sealed partial class SurveyPointField
                     VistaDot(p,Color.Lerp(Pearl,tint,r*3),.68f/(1+14*r),
                         Range(.71f,1.15f),31,13,phase,new Vector2(k,1));
                 }
-            }
-        }
-    }
-
-    // Wind shears the bright lip of each lower cloud into breaking curls.
-    void RollingBanks(float spread)
-    {
-        Color shadow=RGB(0x8296c7), rim=RGB(0xffdfcb);
-        for(int j=0;j<12;j++)
-        {
-            float z=6.5f+7.35f*j, phase=j*2.26f, side=j%2==0?1:-1;
-            var h=SurveyFlightPath.At(Place.Sky,z)+new Vector3(side*(3.83f+spread),-1.92f+.64f*S(phase),0);
-            for(int k=0;k<4320;k++)
-            {
-                float u=Signed(), angle=Range(-.34f,4.59f);
-                float a=angle+.64f*S(4*u+phase)+.33f*Bell();
-                float radius=(1.71f-.32f*angle)*(.88f+.30f*C(7*u+phase))+.11f*Bell();
-                Vector3 p=h+new Vector3(side*(4.8f*u+radius*C(a)),radius*S(a)-.61f*u*u,
-                    3.2f*u+1.75f*C(2*u)+.39f*Bell());
-                float w=(1-u*u)*(.53f+.47f*S(a));
-                VistaDot(p,Color.Lerp(shadow,rim,w),.10f+.34f*w,Range(.78f,1.41f),
-                    31,14,phase,new Vector2(u,angle));
             }
         }
     }

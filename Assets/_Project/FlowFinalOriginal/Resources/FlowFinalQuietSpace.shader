@@ -15,7 +15,7 @@ Shader "Hidden/FlowFinal/QuietSpace"
         #include "UnityCG.cginc"
         float4 _Realm, _Clearances[14];
         sampler2D _Scenery, _NextScenery;
-        float _Retained, _SceneryBlend;
+        float _Retained, _SceneryBlend, _OpenAmount, _WallExposure;
         int _WordCount;
         struct Ink { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; };
         Ink Page(uint id:SV_VertexID)
@@ -52,7 +52,7 @@ Shader "Hidden/FlowFinal/QuietSpace"
         half4 Glimmer(Ink i):SV_Target
         {
             float f=_Realm.x, v=_Realm.y, t=_Realm.z, openness=_Realm.w;
-            float2 p=(i.uv-.5)*float2(2.31111,1);
+            float2 p=(i.uv-.5)*float2(_Retained>.5 ? 1.1555556 : 2.31111,1);
             float x=p.x,y=p.y;
             float bank=abs(x);
             float2 advect=p+float2(.014*t,.007*t);
@@ -77,8 +77,8 @@ Shader "Hidden/FlowFinal/QuietSpace"
             }
             else if (f==1)
             {
-                a=v==2?float3(.55,.24,.19):float3(.04,.53,.82);
-                b=v==2?float3(1,.52,.28):v==1?float3(.16,.97,.79):float3(.27,.89,1);
+                a=v==2?float3(.40,.31,.34):float3(.10,.52,.78);
+                b=v==2?float3(1,.67,.43):v==1?float3(.24,.91,.79):float3(.32,.85,.98);
                 float z=v==2 ? -.34 : .39;
                 float h=y-z+.039*sin(6*x+t*.49)+.015*sin(17*x-.77*t)+.045*(plume-.5);
                 float waves=abs(h+.06*sin(x*6.8-.57*t+.7));
@@ -100,15 +100,15 @@ Shader "Hidden/FlowFinal/QuietSpace"
             }
             else if (f==3)
             {
-                a=v==1?float3(.54,.21,.23):float3(.19,.27,.71);
-                b=v==2?float3(.42,.66,1):v==0?float3(.88,.66,1):float3(1,.72,.33);
+                a=v==1?float3(.31,.43,.60):float3(.22,.32,.65);
+                b=v==2?float3(.50,.69,1):v==0?float3(.85,.75,1):float3(1,.9,.72);
                 float lip=abs(y)-.46+.34*(plume-.32)+.085*sin(4*x+.23*t);
                 veil=.14*mist+smoothstep(-.21,.18,lip)*(.27+plume);
                 edge=exp(-16*abs(lip))*(.32+plume);
             }
             else if (f==4)
             {
-                a=v==1?float3(.6,.23,.16):float3(.2,.23,.73);
+                a=v==1?float3(.43,.32,.29):float3(.24,.29,.67);
                 b=v==0?float3(.75,.43,1):v==1?float3(.45,1,.85):float3(.15,.81,1);
                 float contour=length(float2(x*.5,y))+.17*(plume-.5);
                 float rim=abs(contour-.53-.046*sin(14*x+2*mist));
@@ -128,9 +128,12 @@ Shader "Hidden/FlowFinal/QuietSpace"
             }
             // Preserve a diffuse elliptical reading area, never a dark panel.
             float d2=9;
+            // A reading page uses the entire wall. Film captions use its top half.
+            float2 page=i.uv;
+            if (_Retained>.5 && _WordCount==0) page.y=2*page.y-1;
             [loop] for (int n=0;n<_WordCount;n++)
             {
-                float2 d=(i.uv-_Clearances[n].xy)/(_Clearances[n].zw*1.12+float2(.016,.029));
+                float2 d=(page-_Clearances[n].xy)/(_Clearances[n].zw*1.12+float2(.016,.029));
                 d2=min(d2,dot(d,d));
             }
             float reading=1-smoothstep(.26,2.40,d2);
@@ -149,6 +152,21 @@ Shader "Hidden/FlowFinal/QuietSpace"
                 float rim=smoothstep(.13,.58,length(p*float2(.79,1.55)));
                 float3 detail=scene*exposure/(1+peak*(exposure*2.65));
                 light=detail*envelope*(.94+.29*rim)+light*.88;
+                if(f==4 || (f==1 && v!=2))
+                    light=lerp(dot(light,float3(.21,.72,.07)).xxx,light,.92);
+                // Continuous light behind the movie, including its vignette.
+                light*=1-.08*_OpenAmount;
+                if(_WordCount==0)
+                {
+                    // The four film-caption positions share a soft highlight
+                    // limit, so showing a caption never moves the still.
+                    float2 lane=(abs(page-.5)-float2(.20,.365))/float2(.137,.105);
+                    float under=1-smoothstep(.15,1.58,dot(lane,lane));
+                    float brightest=max(light.r,max(light.g,light.b));
+                    float high=max(0,brightest-.105);
+                    light*=1-(high-high/(1+under*high*16))/max(.105,brightest);
+                }
+                light*=_WallExposure;
             }
             // Compress highlights near the strokes without stamping a dark
             // ellipse into an otherwise continuous sky or surface.

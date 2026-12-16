@@ -24,6 +24,8 @@ internal sealed class ThoughtGrainFormation : IDisposable
     ComputeBuffer grains, sources;
     Material material;
     int count;
+    // The full-wall camera spans two panels even before the descent begins.
+    bool fullWall;
     bool twoScreens;
     bool spatial;
     bool layeredStill;
@@ -39,7 +41,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         return Vector2.Scale(viewportUV - Vector2.one * .5f, scale) + Vector2.one * .5f;
     }
 
-    internal static ThoughtGrainFormation Create(ThoughtPlate plate, Vector2[] glyph, int surfaceWidth = Width)
+    internal static ThoughtGrainFormation Create(ThoughtPlate plate, Vector2[] glyph, int surfaceWidth = Width, bool fullWall = false)
     {
         var composition = Resources.Load<TextAsset>("ThoughtGrains/Compositions/" + plate);
         var data = composition ? composition : Resources.Load<TextAsset>("ThoughtGrains/" + plate);
@@ -53,7 +55,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         if (bytes.Length < header + stride * sizeof(uint) ||
             (bytes.Length - header) % (stride * sizeof(uint)) != 0 ||
             bytes[0] != 'G' || bytes[1] != 'R' || bytes[2] != 'N' || (bytes[3] != '1' && bytes[3] != '2' && !spatial)) return null;
-        var result = new ThoughtGrainFormation { surfaceWidth = Mathf.Max(Width,surfaceWidth) };
+        var result = new ThoughtGrainFormation { surfaceWidth = Mathf.Max(Width,surfaceWidth), fullWall = fullWall };
         try
         {
             result.spatial = spatial;
@@ -80,6 +82,7 @@ internal sealed class ThoughtGrainFormation : IDisposable
         sources.SetData(glyph);
         material = new Material(shader) { hideFlags = HideFlags.DontSave };
         material.SetFloat("_SheetScale",Width/(float)surfaceWidth);
+        material.SetFloat("_FullWall",fullWall ? 1 : 0);
         material.SetFloat("_WallFlightSeconds", WallFlightSeconds);
         material.SetFloat("_DropSeconds", DropSeconds);
         // Beer has an animated 2D rig rather than a GRN3 depth channel. Let the
@@ -160,16 +163,17 @@ internal sealed class ThoughtGrainFormation : IDisposable
 
     internal void SetSurface(bool joined)
     {
-        if (Surface && twoScreens == joined) return;
+        bool reuse = Surface && (fullWall || twoScreens == joined);
         twoScreens = joined;
+        if (reuse) return;
         var previous = Surface;
         commands?.Release();
-        Surface = new RenderTexture(surfaceWidth, joined ? Height*2 : Height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
+        Surface = new RenderTexture(surfaceWidth, (fullWall || joined) ? Height*2 : Height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
         { name = joined ? "두 화면을 잇는 입자" : "생각의 빛 입자", wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
         if (!Surface.Create()) throw new InvalidOperationException("RenderTexture");
         commands = new CommandBuffer { name = Surface.name };
         commands.SetRenderTarget(Surface);
-        commands.ClearRenderTarget(false, true, joined ? Color.clear : Color.black);
+        commands.ClearRenderTarget(false, true, fullWall || joined ? Color.clear : Color.black);
         commands.DrawProcedural(Matrix4x4.identity, material, 0, MeshTopology.Triangles, 6, count);
         if (previous) { previous.Release(); UnityEngine.Object.Destroy(previous); }
     }
@@ -178,6 +182,9 @@ internal sealed class ThoughtGrainFormation : IDisposable
     {
         float half = .5f*surfaceWidth/Width;
         inside &= Mathf.Abs(uv.x-.5f)<=half && uv.y >= 0 && uv.y <= 1;
+        // The pointer arrives normalized to the visible wall. Keep the grain
+        // simulation in authored units (1080 px per vertical unit).
+        if (fullWall) uv.y = .5f + 2f * (uv.y - .5f);
         // Let a fading stroke stay where the viewer actually left it.
         if (inside) pointer = uv;
         attention = Mathf.Lerp(attention, inside ? 1 : 0, 1 - Mathf.Exp(-12 * dt));
@@ -227,10 +234,10 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
     readonly RawImage view;
 
     internal ProjectedGrainPicture(Camera camera, Transform owner, float now, ThoughtPlate motif, Vector2[] source,
-        int surfaceWidth = ThoughtGrainFormation.Width)
+        int surfaceWidth = ThoughtGrainFormation.Width, bool fullWall = false)
         : base(camera, owner, now, "생각의 입자 · " + motif)
     {
-        formation = ThoughtGrainFormation.Create(motif, source, surfaceWidth);
+        formation = ThoughtGrainFormation.Create(motif, source, surfaceWidth, fullWall);
         if (formation == null) return;
         view = Page.gameObject.AddComponent<RawImage>();
         view.texture = formation.Surface;
@@ -240,7 +247,7 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
 
     internal bool UsesSpatialFlight => formation != null && formation.UsesSpatialFlight;
 
-    bool falling;
+    protected bool Falling { get; private set; }
     float lastFlightAge;
     ProjectionFilmEdge edge;
 
@@ -251,7 +258,7 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
 
     internal Texture StartDescent()
     {
-        falling = true;
+        Falling = true;
         formation.SetSurface(true);
         view.texture = formation.Surface;
         view.uvRect = new Rect(0,.5f,1,.5f);
@@ -262,15 +269,15 @@ internal class ProjectedGrainPicture : ProjectedMarketPicture
         Vector2 eye, Vector2 look, float attention, float release)
     {
         Vector2 uv = new(.5f + point.x / ThoughtGrainFormation.Width, .5f + point.y / ThoughtGrainFormation.Height);
-        view.color = new Color(1,1,1,falling ? 1 : 1-release);
-        if (edge) edge.strength = falling ? 1-Mathf.SmoothStep(0,1,Mathf.Clamp01(release*3)) : 1;
-        if (falling && formation.Surface.width > ThoughtGrainFormation.Width && formation.UsesSpatialFlight)
+        view.color = new Color(1,1,1,Falling ? 1 : 1-release);
+        if (edge) edge.strength = Falling ? 1-Mathf.SmoothStep(0,1,Mathf.Clamp01(release*3)) : 1;
+        if (Falling && formation.Surface.width > ThoughtGrainFormation.Width && formation.UsesSpatialFlight)
         {
             formation.RenderDescent(release,dt);
             return;
         }
-        if (!falling) lastFlightAge = age;
-        float coast = falling && formation.Surface.width > ThoughtGrainFormation.Width
+        if (!Falling) lastFlightAge = age;
+        float coast = Falling && formation.Surface.width > ThoughtGrainFormation.Width
             ? .72f * (1 - Mathf.Exp(-Mathf.Max(0,age-lastFlightAge)/.72f)) : 0f;
         formation.Render(age, dt, uv, onImage, release, lastFlightAge + coast);
     }
