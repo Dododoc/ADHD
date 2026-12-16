@@ -13,6 +13,12 @@ namespace ADHD.Flow
         // Follow the player's zoom and crossfade for surface colour samples.
         internal void BindPigment(Material mat)
         {
+            // Match the transparent cut effect in LowerLook. Closing a lid must
+            // reveal the whole landscape, including across the projector seam.
+            bool lids=Centred && lidTransparent && look && lidNow>0f;
+            mat.SetVector("_FilmLid",lids
+                ? new Vector4((.5f+lidArc+lidFeather)*lidNow,lidArc,lidFeather,1f)
+                : Vector4.zero);
             bool previous=imgFade && imgFade.texture && imgFade.color.a>0;
             mat.SetTexture("_Previous",previous ? imgFade.texture : Texture2D.blackTexture);
             mat.SetVector("_PigmentUV",new Vector4(1f/Mathf.Max(.01f,FrameScale),
@@ -42,6 +48,8 @@ namespace ADHD.Flow
                 // Replace the old black matte only while this compositor owns
                 // the film. The video and its hit-test alpha remain untouched.
                 if(edgeImg) edgeImg.canvasRenderer.SetAlpha(active ? 0 : 1);
+                // The wall controls the dissolve. Keep dimOn for sound ducking.
+                if(dim) dim.canvasRenderer.SetAlpha(active ? 0 : 1);
             }
             // The joined descent is composited once across the full wall.
             if(fallingInk && fallingInk.texture) fallingInk.enabled=!Centred;
@@ -92,7 +100,7 @@ namespace FlowFinalOriginal
             Graphics.Blit(last,entrance);
             RenderTexture.active=original;
         }
-        const float AssembleSeconds=3.25f;
+        const float AssembleSeconds=4.45f;
         float EntryAge => ready<0 ? 0 : Time.unscaledTime-ready;
         const int FullSteps=20, DefaultSteps=16;
         int opacitySteps=DefaultSteps;
@@ -193,21 +201,19 @@ namespace FlowFinalOriginal
             lastSeen[seat]=Time.frameCount;
             return Anchor(seat);
         }
-        // Use only the frame already held for this choice. A seek with no
-        // picture and a branch reached without a film use the native bloom.
-        internal bool BindStrokeSource(Material ink,LowerScreen film,float open)
+        // The room is already a clean, full-wall render. Never sample the text
+        // layer or read it back to the CPU. Keep the words even with film opacity zero.
+        internal static bool BindStrokeSource(Material ink,BranchLandscape room)
         {
-            var source=film && film.IsHolding && film.Centred ? film.HeldImage : null;
-            if(!source || opacity<=0) return false;
-            ink.SetTexture("_ShotImage",source);
-            ink.SetVector("_ShotWindow",film.WallRect());
-            ink.SetVector("_ShotFlow",new Vector4(open,1f/Mathf.Max(.01f,film.FrameScale),opacity,1));
+            if(!room.Wall) return false;
+            ink.SetTexture("_StrokeRoom",room.Wall);
+            ink.SetVector("_StrokeFlow",new Vector4(room.OpenAmount,room.Family,ThoughtFringe.GatherSeconds,BranchLandscape.FilmClearSeconds));
             return true;
         }
         internal static void UnbindStrokeSource(Material ink)
         {
-            ink.SetVector("_ShotFlow",Vector4.zero);
-            ink.SetTexture("_ShotImage",null);
+            ink.SetVector("_StrokeFlow",Vector4.zero);
+            ink.SetTexture("_StrokeRoom",null);
         }
         internal void PaintWords(BranchLandscape room,LowerScreen film,Mesh mesh,Material ink,
             MaterialPropertyBlock values,Vector4 frame)
@@ -227,8 +233,8 @@ namespace FlowFinalOriginal
                 if(values!=null) values.SetFloat("_RoomWall",2); else ink.SetFloat("_RoomWall",2);
                 float age=values!=null ? values.GetFloat("_ThoughtAge") : ink.GetFloat("_ThoughtAge");
                 float tail=values!=null ? values.GetFloat("_TailBloomAge") : ink.GetFloat("_TailBloomAge");
-                if(age>=0 && age<9 && tail<0)
-                    transfer=BindStrokeSource(ink,film,room.OpenAmount);
+                if(age>=0 && age<ThoughtFringe.LastArrival && tail<0)
+                    transfer=BindStrokeSource(ink,room);
                 draw.DrawMesh(mesh,Matrix4x4.identity,ink,0,0,values);
                 Graphics.ExecuteCommandBuffer(draw);
             }
@@ -315,6 +321,7 @@ namespace FlowFinalOriginal
                 };
                 light.SetFloat("_Aisle",aisle);
                 light.SetVector("_Window",film ? film.WallRect() : new Vector4(0,0,1,1));
+                light.SetFloat("_FilmClear",BranchLandscape.FilmClear);
                 light.SetVector("_Stage",new Vector4(open,reading?1:0,entering?1:0,Time.unscaledTime));
                 light.SetTexture("_From",entrance ? (Texture)entrance : room.Wall);
                 bool collecting=!reading && gatheredAt==Time.frameCount;
@@ -326,11 +333,11 @@ namespace FlowFinalOriginal
                 // Only _Window is in film coordinates, even between cuts.
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
                 Graphics.DrawTexture(new Rect(0,0,Screen.width,Screen.height),room.Wall,light,0);
-                if(!reading && source && open>0 && open<1 && opacity>0)
+                if(source && open>0 && open<1 && opacity>0)
                 {
                     light.SetTexture("_MainTex",room.Wall);
-                    // On entry the landscape still assembles the film. During
-                    // reading the actual stroke vertices carry its colours.
+                    // The same film samples now carry pigment out into the room.
+                    // Stroke vertices arrive separately on each phrase's cue.
                     if(light.SetPass(1)) Graphics.DrawProceduralNow(MeshTopology.Triangles,6,49152);
                 }
                 if(!reading && film && film.WallFall)

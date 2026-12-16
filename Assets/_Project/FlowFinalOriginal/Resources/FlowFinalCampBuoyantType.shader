@@ -104,8 +104,7 @@ Shader "Hidden/Capstone/FlowFinalCampBuoyantType"
                     float2 uv=(target-_Page.xy)/size;
                     float mass,scale;
                     float2 flightUV;
-                    float u=smoothstep(.17*seed,.78+.22*seed,_Ink.x);
-                    FilmStroke(float2(uv.x,1-uv.y),float2(hub.x,1-hub.y),grain.noise,u,flightUV,tint,mass,scale);
+                    RoomStroke(float2(uv.x,1-uv.y),float2(hub.x,1-hub.y),grain.noise,_Ink.x,flightUV,tint,mass,scale);
                     float2 pixel=_Page.xy+float2(flightUV.x,1-flightUV.y)*size;
                     xy=mul(unity_WorldToObject,float4(pixel,0,1)).xy;
                     radius*=scale;

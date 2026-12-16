@@ -11,7 +11,12 @@ internal sealed class ThoughtFringe
     // Keep the same 900-unit type grid vertically. Only the page width changes.
     internal const float WidthRatio = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.FilmWidth;
     internal static readonly Vector2 CanvasSize = new(1600 * WidthRatio, 900);
-    internal const float ExhibitionDwell = 3f;
+    internal const float ExhibitionDwell = 3.3f;
+    // Seconds since each phrase's cue, shared by both wall shaders and hit tests.
+    internal const float GatherSeconds = 4.95f;
+    const float FirstCue = .20f, CueStep = .42f;
+    internal static float Cue(int slot) => FirstCue + (slot*5 % 14)*CueStep;
+    internal const float LastArrival = FirstCue + 13*CueStep + GatherSeconds;
     // LowerScreenSound plays at native speed and detects the end of its four-second cue.
     internal const float SoundLock = 4f;
     internal static float SoundTime(float held) =>
@@ -93,7 +98,7 @@ internal sealed class ThoughtFringe
     private float held;
 
     internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, IReadOnlyList<string> ids,
-        Rect original, Material dotMaterial, bool wall=false)
+        Rect original, Material dotMaterial, bool wall=false, bool fromFilm=false)
     {
         linkIds = ids;
         drift = new Vector2[words.Count];
@@ -104,9 +109,9 @@ internal sealed class ThoughtFringe
         bounds = new Rect[words.Count];
         starts = new float[words.Count];
         durations = new float[words.Count];
-        // Start unfolding the new thoughts as
-        // the central strokes re-form. Arrival also gates the hit test.
-        float next = .65f;
+        // The approach cut still occupies the wall when its tails are created.
+        // Delay the same clock used by painting, connectors and hit testing.
+        float next = fromFilm ? BranchLandscape.FilmClearSeconds : wall ? .72f : .65f;
         for (int i = 0; i < words.Count; i++)
         {
             CampDotType.Label label = Label(dots, words[i]);
@@ -115,7 +120,7 @@ internal sealed class ThoughtFringe
             bounds[i] = new Rect(Vector2.zero, size);
             float rhythm = Mathf.Repeat(words[i].Length*.137f + original.center.x*3.71f + i*.618f, 1);
             starts[i] = next;
-            durations[i] = .72f + .12f * rhythm;
+            durations[i] = (fromFilm ? 2.12f : wall ? 1.68f : .72f) + .12f * rhythm;
             // Keep the stagger, including on the six-line fire branch.
             next += Mathf.Min(.32f, 1.05f / Mathf.Max(1, words.Count-1)) + .04f * rhythm;
         }
@@ -512,10 +517,10 @@ internal sealed class ThoughtFringe
             }
             return false;
         }
-        internal void Paint(float now,bool wall=false,BranchLandscape photo=null,ADHD.Flow.LowerScreen film=null)
+        internal void Paint(float now,bool wall=false,BranchLandscape room=null)
         {
             if(Active!=null) Active.Paint(now-Since,remaining:selected<0 ?
-                float.PositiveInfinity : ReturnSeconds-(now-confirmedAt),wall:wall,photo:photo,film:film);
+                float.PositiveInfinity : ReturnSeconds-(now-confirmedAt),wall:wall,room:room);
         }
         internal void Clear()
         {
@@ -527,7 +532,7 @@ internal sealed class ThoughtFringe
     }
 
     internal void Paint(float age, float fade=1, float remaining=float.PositiveInfinity,bool wall=false,
-        BranchLandscape photo=null,ADHD.Flow.LowerScreen film=null)
+        BranchLandscape room=null)
     {
         if (fade<=.001f) return;
         float collapse=Mathf.Clamp01(1-remaining/ReturnSeconds);
@@ -535,18 +540,18 @@ internal sealed class ThoughtFringe
         for (int i=0;i<Count;i++)
         {
             float assembly=Arrival(i,age);
-            // MA-6 has just finished. Peel all four rows from the photo
-            // together, but keep the existing stagger and dwell thresholds.
+            if (assembly<=0) continue;
+            // Match the main field's sources. A return still follows the
+            // original links into the reading hub.
             var ink=labels[i].Ink;
-            bool fromPhoto=photo!=null && assembly<1 && collapse==0 && ink && labels[i].Grains &&
-                photo.Aperture.BindStrokeSource(ink,film,photo.OpenAmount);
-            if (assembly<=0 && !fromPhoto) continue;
+            bool gathering=room!=null && assembly<1 && collapse==0 && ink && labels[i].Grains &&
+                FilmAperture.BindStrokeSource(ink,room);
             float progress=i==focus ? FocusProgress : 0;
             float swell=1+TailSwell*Mathf.SmoothStep(0,1,progress)*(1-collapse);
             float returning=i==focus ? collapse : -collapse;
             Vector2 offset=(Hub-CenterAt(i))*CanvasSize/swell;
             float sy=wall ? 2f : 1f;
-            var flight=new Vector4(offset.x,-offset.y*sy,fromPhoto ? 6 : 1,returning);
+            var flight=new Vector4(offset.x,-offset.y*sy,gathering ? 6 : 1,returning);
             var size=labels[i].Size*swell;
             size.y/=sy;
             Rect image=Centered(CenterAt(i)*CanvasSize,size);
@@ -569,8 +574,8 @@ internal sealed class ThoughtFringe
             }
             bool painted;
             try { painted=labels[i].PaintFloating(image,assembly,opacity,progress,0,1,flight); }
-            finally { if(fromPhoto) FilmAperture.UnbindStrokeSource(ink); }
-            if (!painted && assembly>0)
+            finally { if(gathering) FilmAperture.UnbindStrokeSource(ink); }
+            if (!painted)
             {
                 float u=Mathf.SmoothStep(0,1,returning);
                 image.center-=Vector2.ClampMagnitude(wake*.10f+tip*.018f,7)*touch;

@@ -61,7 +61,7 @@ internal sealed partial class CampChapter : MonoBehaviour
     private bool MarketEntrance => enterFromSorting && !ShowChoiceWave;
     private const float PuzzleHandoff = CampThoughtPuzzle.ArrivalBlend + 1f;
     private const float BloomSeconds = 3.30f;
-    private static float BloomDelay(int phrase) => .20f + (phrase*5 % 14)*.42f;
+    private static float BloomDelay(int phrase) => ThoughtFringe.Cue(phrase);
     private float BackdropAge(float now) => Mathf.Max(0,now-selectionStarted-(MarketEntrance ? PuzzleHandoff : 0));
     internal int NavigationMain => mainIndex;
     internal int NavigationTail => selectedTail;
@@ -301,7 +301,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         else
         {
             // Restored words are immediately readable with a fresh dwell.
-            selectionStarted = now - (MarketEntrance ? Mathf.Max(DisperseSeconds, .20f+13*.42f+BloomSeconds) : DisperseSeconds);
+            selectionStarted = now - (MarketEntrance ? Mathf.Max(DisperseSeconds, ThoughtFringe.LastArrival) : DisperseSeconds);
         }
         ChangePhase(previous.phase, now, remember:false);
         if (previous.phase == Phase.Looking && previous.main >= 0)
@@ -603,7 +603,9 @@ internal sealed partial class CampChapter : MonoBehaviour
         for(int i=0;i<choiceInk.Length;i++)
         {
             if(i==mainIndex || choiceInk[i].width<=0) continue;
-            bool readable=MarketEntrance ? now-selectionStarted>=BloomDelay(i)+2.85f : ChoiceArrival(i)>.55f;
+            bool readable=MarketEntrance
+                ? now-selectionStarted>=BloomDelay(i)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f)
+                : ChoiceArrival(i)>.55f;
             if(!readable || !ChoiceTarget(i,eyes).Contains(pointer)) continue;
             if(eyes && !choiceInk[i].Contains(pointer))
                 for(int j=0;j<backgroundSizes.Length;j++)
@@ -955,7 +957,7 @@ internal sealed partial class CampChapter : MonoBehaviour
             var room=campWeave.Scenery;
             room.Aperture.PaintWords(room,FilmScreen,fieldMesh,fieldInk,null,fieldInk.GetVector("_OpeningFrame"));
             GUI.matrix=FilmAperture.Layout(new Rect(0,0,Screen.width,Screen.height));
-            if(phase==Phase.Looking) preview.Paint(PlaybackTime,true);
+            if(phase==Phase.Looking) preview.Paint(PlaybackTime,true,room);
             else if(phase==Phase.Interrupted) passingThoughts.Paint(PlaybackTime-phaseStarted,true);
         }
         if(WallFlight)

@@ -252,11 +252,17 @@ internal sealed class BranchLandscape : IDisposable
         openFrom=openTo=OpenAmount=Mathf.Clamp01(amount);
     }
 
-    void UpdateOpening(bool reading)
+    // The film clears before the last airborne grains settle into the lettering.
+    // OpenAmount is eased, so send the matching position on that same curve.
+    const float ReleaseSeconds = 4.60f;
+    internal const float FilmClearSeconds = 3.15f;
+    internal static readonly float FilmClear = Mathf.SmoothStep(0,1,FilmClearSeconds/ReleaseSeconds);
+
+    void UpdateOpening(bool moving,bool reading)
     {
         if(manualFrame==Time.frameCount) return;
         double now=Time.unscaledTimeAsDouble;
-        float target=reading ? 1 : 0;
+        float target=moving || reading ? 1 : 0;
         if(target!=openTo)
         {
             changedAt=now;
@@ -264,7 +270,9 @@ internal sealed class BranchLandscape : IDisposable
             openTo=target;
         }
         float elapsed=(float)(now-changedAt);
-        OpenAmount=Mathf.SmoothStep(openFrom,openTo,elapsed/(reading ? 1.15f : 1.65f));
+        // Only the word page uses the long film-to-landscape dissolve.
+        float duration=reading ? ReleaseSeconds : moving ? 1.15f : 2.45f;
+        OpenAmount=Mathf.SmoothStep(openFrom,openTo,elapsed/duration);
     }
 
     // A film holds the subject, not the landscape. Sample the slow glide at
@@ -279,7 +287,7 @@ internal sealed class BranchLandscape : IDisposable
 
     internal bool Present(float time,bool moving,Vector4[] clearances,int count,float exposure=1,bool reading=false,float motionRate=1)
     {
-        UpdateOpening(moving || reading);
+        UpdateOpening(moving,reading);
         if(!atmosphere || !Advance(time,moving,motionRate)) return false;
         if(!Wall) Wall=View();
         if(!Wall.IsCreated() && !Wall.Create()) return false;
