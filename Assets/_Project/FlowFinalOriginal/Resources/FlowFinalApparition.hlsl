@@ -55,25 +55,31 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     {
         bool late=_Specimen.x>.7;
         float4 path=JellyPath(age,t,late);
-        float trailing=saturate((.73-uv.y)/.66);
+        float trailing=saturate((.675-uv.y)/.61);
         float bell=smoothstep(.61,.736,uv.y);
-        float phase=2.59*t-4*trailing;
-        float pulse=sin(phase);
-        // Convex bell, contracting rim and trailing filaments with phase lag.
+        float phase=JellyBeat(age,t,late);
+        float lag=phase-3.67*trailing;
+        float stroke=.5+.5*sin(lag+.39*sin(lag));
+        // The bell contracts from its skirt. Keep the oral arms attached
+        // through both the short propulsive stroke and the longer refill.
         q.x*=.667;
         float2 dome=float2(q.x,(uv.y-.693)*1.08);
         float wall=sqrt(max(0,.083-dot(dome,dome)));
-        float stroke=.5+.5*pulse;
-        q.z+=bell*wall*lerp(-.49,.99,smoothstep(.664,.76,uv.y));
-        q.xz*=1.06-.215*stroke*(1-smoothstep(.78,.96,uv.y));
-        q.y+=.052*stroke*(uv.y-.70)+.024*sin(phase-.74);
-        float linePhase=1.56*t+8*uv.y+4*uv.x;
-        q.x+=trailing*(.086*sin(linePhase)+.12*cos(.7*t-3*trailing));
-        q.z+=trailing*.16*cos(linePhase+.8);
-        q.xz=bank(q.xz,.21*sin(.55*t));
+        q.z=q.z*.19+bell*wall*lerp(-.49,.94,smoothstep(.664,.76,uv.y));
+        float slack=trailing*trailing*(3-2*trailing);
+        float skirt=(1-smoothstep(.714,.95,uv.y))*(1-.74*slack);
+        q.xz*=1.04-(.041+.189*skirt)*stroke;
+        q.y+=.133*stroke*max(0,uv.y-.70)-.018*skirt*cos(lag);
+        // Nearby threads travel together. The wake bends on its way down
+        // and turns gradually in depth instead of shaking individual seeds.
+        float current=.73*t+1.72*uv.x-2.41*trailing;
+        q.x+=slack*(.054*sin(lag+1.37*uv.x)+.097*cos(current));
+        q.z+=slack*(.091*cos(lag+1.75*uv.x)+.043*sin(current));
+        q.y+=slack*(.021*sin(lag)-.019*sin(phase-.74));
+        q.xz=bank(q.xz,.17*sin(.55*t));
         centre=path.xy;
         size=path.z;
-        roll=.16*sin(t*.47)-.13;
+        roll=(late?.125:.23)+.086*sin(t*.47);
         power=path.w*(.77+.36*stroke+.93*trailing);
         colour=lerp(float3(.29,.80,1),float3(.95,.55,.98),.12+.83*trailing);
         colour=lerp(colour,float3(.93,1,.87),bell*l*l);
@@ -81,7 +87,7 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     else if(k==18)
     {
         float4 path=TurtlePath(age,t);
-        float swim=smoothstep(17.3,25.2,age);
+        float swim=smoothstep(17.86,25.8,age);
         // The neck, far foreflipper and near foreflipper meet in a narrow
         // strip on the original study. Do not pull the brow into the stroke.
         q.z*=.21;
@@ -135,9 +141,10 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
         q.y=.81*q.y+.017*lift+.086*q.z+.013*cos(12*q.x-.22*t);
         centre.x+=.049*sin(.16*t+k);
         float sunlight=.5+.5*sin(7*q.x-3*q.y+.37*t);
-        colour=lerp(_Hue.rgb*(k==3?float3(.87,.51,.36):float3(.46,.52,.84)),
-            k==3?float3(1,.86,.65):float3(.82,.88,1),saturate(l*.92+sunlight*.24));
-          power=(.90+sunlight*.47)*smoothstep(0,.24,min(uv.x,1-uv.x));
+        float rim=saturate(l*.92+sunlight*.24);
+        colour=k==3 ? lerp(_Hue.rgb,float3(1,.90,.73),rim*rim)
+                    : lerp(_Hue.rgb*float3(.46,.52,.84),float3(.82,.88,1),rim);
+        power=(.90+sunlight*.47)*smoothstep(0,.24,min(uv.x,1-uv.x));
     }
     else if(k==24)
     {
@@ -196,25 +203,40 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     {
         float4 path=WhalePath(age,t);
         float beat=WhaleBeat(age,t);
-        float tail=smoothstep(.42,.985,uv.x);
-        float stroke=TailStroke(uv.x,beat);
-        float spine=.515+.13*(1-smoothstep(.0,.423,uv.x))+.032*smoothstep(.83,.995,uv.x);
-        float girth=.029+.073*smoothstep(.04,.23,uv.x)*(1-smoothstep(.36,.78,uv.x));
+        // The flippers have separate roots in this point set. Feather the
+        // blend only where a blade joins the shoulder, above the free edge.
+        float finTop=max(.416,.446-.82*(uv.x-.431));
+        float fin=(1-smoothstep(finTop-.019,finTop+.02,uv.y))*smoothstep(.317,.364,uv.x);
+        float farFin=(1-smoothstep(.425,.463,uv.y))*(1-smoothstep(.315,.344,uv.x));
+        float spine=.515+.13*(1-smoothstep(.0,.423,uv.x))+.017*smoothstep(.80,.946,uv.x);
+        float girth=.026+.076*smoothstep(.04,.23,uv.x)*(1-smoothstep(.36,.78,uv.x));
         float radial=(uv.y-spine)/girth;
-        float depth=sqrt(saturate(1-radial*radial));
-        // The arch of the ribs stays rigid, with genuine depth across the
-        // flank. Keep the edge sharp even as it passes the side of the lens.
-        q.z=q.z*.24-girth*.65*depth;
-        q.y+=stroke;
-        q.x-=tail*.012*pow(abs(sin(beat-3.25*(uv.x-.43))),2);
-        q.z+=.041*tail*cos(beat-3.25*(uv.x-.43));
-        // The near flipper sweeps from its root, not as a sliding band
-        // across the belly. The shorter far flipper follows in counterphase.
-        float fin=(1-smoothstep(.374,.449,uv.y))*smoothstep(.33,.409,uv.x);
-        float farFin=(1-smoothstep(.391,.447,uv.y))*(1-smoothstep(.316,.366,uv.x));
-        float2 hinge=float2(-.139,-.055);
-        q.xy=hinge+bank(q.xy-hinge,fin*(.135*sin(beat-.84)-.07))+float2(0,.009*farFin*sin(beat+.69));
-        q.yz=bank(q.yz-float2(hinge.y,0),fin*(.39*cos(beat-.77)+.27))+float2(hinge.y,0);
+        q.z=q.z*.19-girth*.65*sqrt(saturate(1-radial*radial));
+        // Turn each rib with the local tangent of the travelling wave.
+        // The two lobes rotate together about the end of the peduncle.
+        float u=min(.818,uv.x);
+        float tail=smoothstep(.43,.818,u)*(1-fin);
+        float stroke=TailStroke(u,beat);
+        float slope=(TailStroke(u+.034,beat)-TailStroke(u-.034,beat))/.068;
+        float inv=rsqrt(1+slope*slope);
+        float2 section=float2(max(0,uv.x-u),uv.y-spine);
+        float2 bent=inv*float2(section.x-slope*section.y,section.y+slope*section.x);
+        q.xy+=(1-fin)*(bent-section+float2(0,stroke));
+        q.x-=tail*(.003+.005*sin(beat-1.21)*sin(beat-1.21));
+        q.z+=.022*tail*cos(beat-1.39);
+        float fluke=smoothstep(.739,.838,uv.x);
+        float2 pivot=float2(.014+stroke,.022*cos(beat-1.39));
+        q.yz=pivot+bank(q.yz-pivot,fluke*(.14+.28*sin(beat-1.83)));
+        // Rotate both blades in depth around their own attachments. The
+        // near fin lags the chest, with a much smaller far-side correction.
+        float3 hinge=float3(-.146,-.016,-.041);
+        float3 blade=q-hinge;
+        blade.xy=bank(blade.xy,fin*(.158*sin(beat-.88)-.04));
+        blade.yz=bank(blade.yz,fin*(.31+.39*cos(beat-.87)));
+        q=hinge+blade;
+        float2 other=float2(-.233,-.046);
+        q.xy=other+bank(q.xy-other,farFin*(.18*sin(beat+.66)));
+        q.z+=farFin*(.027+.014*cos(beat+.38));
         q.x=-q.x;
         roll=path.w;
         centre=path.xy;
@@ -232,9 +254,12 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     {
         float drift=frac(.039*t+.14);
         centre+=float2(.355,-.005)-float2(.68,.119)*drift;
-        q.xy+=float2(1,.6)*frac(.81*t+r)*.093*smoothstep(-.4,.38,q.x);
+        float spark=frac(.81*t+r);
+        float tail=smoothstep(-.4,.38,q.x);
+        q.xy+=float2(1,.6)*spark*.093*tail;
         q.z+=.15*q.y;
         power=smoothstep(0,.15,drift)*(1-smoothstep(.82,1,drift));
+        power*=lerp(1,smoothstep(0,.085,min(spark,1-spark)),smoothstep(0,.05,tail));
     }
     else if(k==11)
     {
@@ -279,20 +304,24 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
     // A fraction of the grains shed into slow eddies around each silhouette.
     // They fade at the far end of their flight before returning to the surface.
     float drift=frac(t*(.12+.09*h)+r);
-    float loose=smoothstep(.67,.995,rand1(i+313u));
+    float rank=rand1(i+313u);
+    float loose=smoothstep(.70,.995,rank);
+    // Fractional wisps used to snap back while still luminous. Let the
+    // displaced sample go dark at the seam and reform on its surface.
     float wisp=loose*drift*drift;
     float3 air=float3(.68*sin(9*r+drift*3+t*.22),.31+.28*cos(h*12+drift*4),.8*cos(7*r));
     float above=grounded ? smoothstep(.10,.51,uv.y) : 1;
-    q+=wisp*air*(grounded ? .19*above : k==7 ? .075 : k==18 ? .093 : ocean ? .34 : clouds ? .36 : .73);
-    power*=1-loose*smoothstep(.58,.97,drift);
-    q+=d*(.29*(1-arrive)+1.47*leave+(k==7||k==18?.005:.012)*(1-l));
+    q+=wisp*air*(grounded ? .19*above : k==7 ? .075 : k==18 ? .093 : ocean ? .085 : clouds ? .36 : .73);
+    float detached=smoothstep(.68,.70,rank);
+    power*=1-detached*(1-smoothstep(0,.11,drift)*(1-smoothstep(.62,.985,drift)));
+    q+=d*(.29*(1-arrive)+1.47*leave+(ocean?.005:.012)*(1-l));
     q.xy=bank(q.xy,roll);
     float3 pos=float3((centre-.5)*metric+size*q.xy,1+q.z*size);
     if(!ocean) pos.z-=travel*(k==16 ? .042 : .177);
     float2 aim=(_Look.xy-.5)*metric;
     pos.xy-=aim*(ocean?size*(.018+q.z*.039):(.041+q.z*.31));
     float2 projected=pos.xy/max(.46,pos.z);
-    if(k==7 || k==18)
+    if(ocean)
     {
         // Local perspective about each body, separate from its lateral path.
         // Random seed depth cannot pull the far flipper across the frame.
@@ -354,13 +383,26 @@ Speck specimen(uint vertex:SV_VertexID,uint i:SV_InstanceID)
             k==18 ? lerp(.77,.95,smoothstep(.28,.50,size)) : lerp(.74,1.01,smoothstep(.06,span*1.35,size));
         if(k==1) power*=.88;
     }
-    else if(clouds) grainScale=1.44;
+    else if(clouds)
+    {
+        // This close bank is drawn after the airborne objects. Keep its
+        // illuminated edge down in the valley under the balloon route.
+        if(k==3)
+        {
+            float crest=projected.y-.035*sin(8*projected.x+.18*t);
+            power*=.70*(1-smoothstep(-.34,-.19,crest));
+        }
+        grainScale=k==3 ? 1.08 : 1.25;
+    }
     float2 delta=projected-aim;
     float response=exp(-90*dot(delta,delta))*_Look.z;
     projected+=delta*.083*response*above;
-    projected+=(grounded?.00048:ocean?.00063:.0014)*above*float2(sin(t*1.7+6.28*r),cos(t*1.47+6.28*h));
+    projected+=(grounded?.00048:ocean?.00019:.0014)*above*float2(sin(t*1.7+6.28*r),cos(t*1.47+6.28*h));
     float radius=lerp(.74,1.63,h)*lerp(.87,1.27,l)*_Travel.y/1450;
-    radius*=grainScale*(1+(grounded?.73:k==7||k==18?.56:2.5)*loose*drift);
+    radius*=grainScale*(1+(grounded?.73:ocean?.56:clouds?.85:1.35)*loose*drift);
+    float coverage=min(1,radius/1.48);
+    power*=coverage*coverage;
+    radius=max(1.48,radius);
     float2 xy=2*(projected+corner*radius/_Travel.y)/metric;
     #if UNITY_UV_STARTS_AT_TOP
         xy.y=-xy.y;

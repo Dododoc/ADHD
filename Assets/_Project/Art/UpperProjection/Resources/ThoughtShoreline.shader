@@ -109,7 +109,7 @@ Shader "Hidden/UpperProjection/Shallow Shore"
                 float3 rel=p-float3(.43*sin(eyeZ*.21)+.48*head.x,1.54+_ShoreLift+.25*head.y,eyeZ);
                 float yaw=.049*head.x;
                 rel.xz=float2(cos(yaw)*rel.x-sin(yaw)*rel.z,sin(yaw)*rel.x+cos(yaw)*rel.z);
-                float pitch=.139626+.070*_ShoreLift-.034*head.y;
+                float pitch=.139626+.070*_ShoreLift-.034*head.y-.523599*_Look.w;
                 float depth=cos(pitch)*rel.z-sin(pitch)*rel.y;
                 float up=sin(pitch)*rel.z+cos(pitch)*rel.y;
                 float2 screen=float2(rel.x/max(.15,depth)/_Plate.x,up/max(.15,depth))/.534;

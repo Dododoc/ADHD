@@ -104,10 +104,10 @@ internal sealed class ThoughtHabitat : IDisposable
             Place.Sky => 10.5f, Place.Grotto => 10f, _ => 9f
         };
         gaze=Vector2.one*.5f;
-        return new BranchLandscape(this,age,profile.Pace);
+        return new BranchLandscape(this,age,profile);
     }
 
-    internal void Draw(CommandBuffer draw,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false)
+    internal void Draw(CommandBuffer draw,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false,float openAmount=0)
     {
         float pace=previewPace>=0 ? previewPace : profile.Pace;
         float absoluteAge=motionAge>=0 ? motionAge : age;
@@ -120,7 +120,7 @@ internal sealed class ThoughtHabitat : IDisposable
         }
         if(pointView!=null)
         {
-            pointView.Draw(draw,age,release,aspect,pointer,inside,height,opacity,motionAge,previewSpread,resolvedPhase,previewPace,wall,sceneryOnly);
+            pointView.Draw(draw,age,release,aspect,pointer,inside,height,opacity,motionAge,previewSpread,resolvedPhase,previewPace,wall,sceneryOnly,openAmount);
             if(sceneryOnly) return;
             if(wall) apparition?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity,pointView);
             if(wall) detail?.Draw(draw,age,phase,release,aspect,height,pointer,inside,opacity,pointView);
@@ -134,7 +134,8 @@ internal sealed class ThoughtHabitat : IDisposable
             return;
         }
         gaze=Vector2.Lerp(gaze,inside?pointer:new Vector2(.5f,.5f),1-Mathf.Exp(-4*Time.unscaledDeltaTime));
-        settings.SetVector("_Look",new Vector4(gaze.x,gaze.y,inside?1:0,0));
+        settings.SetVector("_Look",new Vector4(gaze.x,gaze.y,inside?1:0,
+            wall && sceneryOnly && shoreSky ? 1-openAmount : 0));
         float reach=previewSpread>=0 ? previewSpread : profile.Valid ? profile.Spread : .5f;
         // Shore travel uses age while its water and reeds use the independent phase.
         // Legacy layered spaces receive the same motion clock in their _Walk vector.
@@ -162,6 +163,8 @@ internal sealed class ThoughtHabitat : IDisposable
             // must match the water exactly, including during the pace preview.
             if(wall && profile.Valid && !sceneryOnly && shoreSky && release<7.9f)
                 draw.DrawProcedural(Matrix4x4.identity,shoreSky,4,MeshTopology.Triangles,6,13312,settings);
+            if(wall && profile.Valid && shoreSky)
+                draw.DrawProcedural(Matrix4x4.identity,shoreSky,5,MeshTopology.Triangles,6,64,settings);
             return;
         }
         settings.SetFloat("_Place",(int)place);
@@ -188,28 +191,43 @@ internal sealed class ThoughtHabitat : IDisposable
     }
 }
 
-// A single clock is shared by market/camp and their main/tail pages. Only
-// visible reading frames advance it. The two cameras at a wrap both travel
-// forward; there is no reverse zoom or pause at the end of the authored path.
+// One path across films and choices. Keep the breeze and the tide independent
+// of the dolly speed, especially when a held frame opens into a choice.
 internal sealed class BranchLandscape : IDisposable
 {
     const float Entry=6.8f, Span=11.5f, Overlap=1.35f;
-    const int Width=1664, Height=720;
-    readonly CommandBuffer draw=new() { name="FlowFinal | reading landscape" };
+    // Open the lens across the actual wall, including the two strips beside
+    // the film. Its top half also supplies the background behind the words.
+    const int Width=1664, Height=1440;
+    readonly CommandBuffer draw=new() { name="FlowFinal | visitor landscape" };
+    internal readonly FilmAperture Aperture=new();
     readonly ThoughtHabitat field;
+    readonly MindSpaceProfile profile;
+    readonly Material atmosphere;
     readonly float speed;
-    float age, phase, lastTime=float.NaN;
-    int lastFrame=-1;
+    float age, phase, ambient, velocity;
+    int lastFrame=-1, manualFrame=-1;
+    double sampledAt=-1, changedAt;
+    float openFrom, openTo;
+    float heldExposure=-1;
+    internal int Family => profile.Family;
+    internal float OpenAmount { get; private set; }
     internal RenderTexture Frame { get; private set; }
     internal RenderTexture Next { get; private set; }
+    internal RenderTexture Wall { get; private set; }
     internal float Blend { get; private set; }
     bool disposed;
 
-    internal BranchLandscape(ThoughtHabitat field,float entry,float pace)
+    internal BranchLandscape(ThoughtHabitat field,float entry,MindSpaceProfile profile)
     {
         this.field=field;
-        age=phase=entry;
-        speed=Mathf.Lerp(.32f,.48f,pace);
+        this.profile=profile;
+        age=phase=ambient=entry;
+        speed=Mathf.Lerp(.52f,.74f,profile.Pace);
+        velocity=speed*.21f;
+        var shader=Resources.Load<Shader>("FlowFinalQuietSpace");
+        if(shader && shader.isSupported)
+            atmosphere=new Material(shader){hideFlags=HideFlags.HideAndDontSave};
     }
     static RenderTexture View()
     {
@@ -224,23 +242,83 @@ internal sealed class BranchLandscape : IDisposable
         draw.SetRenderTarget(target);
         draw.ClearRenderTarget(false,true,Color.black);
         field.Draw(draw,distance,-1,(float)Width/Height,Vector2.one*.5f,false,Height,
-            motionAge:phase,wall:true,sceneryOnly:true);
+            motionAge:ambient,wall:true,sceneryOnly:true,openAmount:OpenAmount);
     }
-    internal bool Advance(float time)
+    // The entrance can direct the opening before handing it to the branch
+    // state. A reversal starts from the current lens shift, never an endpoint.
+    internal void SetOpening(float amount)
+    {
+        manualFrame=Time.frameCount;
+        openFrom=openTo=OpenAmount=Mathf.Clamp01(amount);
+    }
+
+    void UpdateOpening(bool reading)
+    {
+        if(manualFrame==Time.frameCount) return;
+        double now=Time.unscaledTimeAsDouble;
+        float target=reading ? 1 : 0;
+        if(target!=openTo)
+        {
+            changedAt=now;
+            openFrom=OpenAmount;
+            openTo=target;
+        }
+        float elapsed=(float)(now-changedAt);
+        OpenAmount=Mathf.SmoothStep(openFrom,openTo,elapsed/(reading ? 1.15f : 1.65f));
+    }
+
+    // A film holds the subject, not the landscape. Sample the slow glide at
+    // up to 30 Hz, keeping the higher cadence for transitions and choices.
+    internal RenderTexture Hold(float exposure=1)
+    {
+        if(disposed || !atmosphere) return null;
+        if(heldExposure==exposure && Wall && Wall.IsCreated() && manualFrame!=Time.frameCount &&
+            openTo==0 && OpenAmount==0 && Time.unscaledTimeAsDouble-sampledAt<1.0/30-.0001) return Wall;
+        return Present(0,false,null,0,exposure) ? Wall : null;
+    }
+
+    internal bool Present(float time,bool moving,Vector4[] clearances,int count,float exposure=1,bool reading=false)
+    {
+        UpdateOpening(moving || reading);
+        if(!atmosphere || !Advance(time,moving)) return false;
+        if(!Wall) Wall=View();
+        if(!Wall.IsCreated() && !Wall.Create()) return false;
+        atmosphere.SetTexture("_Scenery",Frame);
+        atmosphere.SetTexture("_NextScenery",Blend>0 ? (Texture)Next : Texture2D.blackTexture);
+        atmosphere.SetFloat("_SceneryBlend",Blend);
+        atmosphere.SetFloat("_Retained",1);
+        atmosphere.SetFloat("_WallExposure",exposure);
+        atmosphere.SetFloat("_OpenAmount",OpenAmount);
+        atmosphere.SetVector("_Realm",new Vector4(profile.Family,profile.Variant,
+            Mathf.Lerp(ambient,phase,.22f)*Mathf.Lerp(.31f,.69f,profile.Pace),profile.Spread));
+        if(count>0) atmosphere.SetVectorArray("_Clearances",clearances);
+        atmosphere.SetInt("_WordCount",count);
+        draw.Clear();
+        draw.SetRenderTarget(Wall);
+        draw.DrawProcedural(Matrix4x4.identity,atmosphere,0,MeshTopology.Triangles,3);
+        Graphics.ExecuteCommandBuffer(draw);
+        heldExposure=clearances==null ? exposure : -1;
+        return true;
+    }
+
+    internal bool Advance(float time,bool moving=true)
     {
         if(disposed) return false;
-        // The weave already updates at 30 Hz. Do not submit additional draws
-        // for duplicate GUI passes or skip ahead during a film or recalibration.
-        if(lastFrame==Time.frameCount && Frame && Frame.IsCreated()) return true;
-        float dt=time-lastTime;
-        lastTime=time;
+        bool valid=Frame && Frame.IsCreated() && (Blend<=0 || (Next && Next.IsCreated()));
+        if(valid && lastFrame==Time.frameCount) return true;
         lastFrame=Time.frameCount;
-        if(dt>0 && dt<.5f)
-        {
-            float step=Mathf.Min(.10f,dt);
-            age+=step*speed;
-            phase+=step*.83f;
-        }
+        double now=Time.unscaledTimeAsDouble;
+        // Do not fast-forward through frames in which formation owned the wall.
+        float dt=sampledAt<0 ? 0 : Mathf.Clamp((float)(now-sampledAt),0,.10f);
+        ambient+=dt;
+        sampledAt=now;
+        // Integrate the velocity ramp on one clock. Film and branch clocks
+        // restart independently on seeks, MA-6, and the market/camp handoff.
+        float target=speed*(moving ? 1f : .21f);
+        float delta=(target-velocity)*(1-Mathf.Exp(-dt/.42f));
+        age+=target*dt-.42f*delta;
+        velocity+=delta;
+        phase+=dt*.83f;
         if(age>=Entry+Span+Overlap) age-=Span;
         if(!Frame) Frame=View();
         if(!Frame.IsCreated() && !Frame.Create()) return false;
@@ -260,9 +338,12 @@ internal sealed class BranchLandscape : IDisposable
     {
         if(disposed) return;
         disposed=true;
+        Aperture.Dispose();
         draw.Release();
         if(Frame){ Frame.Release(); UnityEngine.Object.Destroy(Frame); }
         if(Next){ Next.Release(); UnityEngine.Object.Destroy(Next); }
+        if(Wall){ Wall.Release(); UnityEngine.Object.Destroy(Wall); }
+        if(atmosphere) UnityEngine.Object.Destroy(atmosphere);
         field.Dispose();
     }
 }

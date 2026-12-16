@@ -54,6 +54,13 @@ public sealed partial class OriginalMediaArtFlow
     void LateUpdate()
     {
         if (CalibrationPaused || !art || !lower) return;
+        // During formation the held movie remains behind the lower mask.
+        // Switch its real UI frame before the next cue becomes visible.
+        bool inFilm=art.OpeningFilm!=null || art.CampArrivalFilm!=null || art.PendingTailWord>=0 ||
+            art.WallPage || currentAge>0 || Phase is "opening" or "mart/gathered" or "mart/result" or "camp/result" or "ending" or "diary";
+        lower.CentreMovie(inFilm && wall && art.VisitorLandscape?.Aperture.Available==true);
+        if(lower.Centred && !art.WallOpening && !art.WallPage && art.isActiveAndEnabled)
+            art.VisitorLandscape.Aperture.AdjustOpacity();
         // Diary drives the lower player directly, outside the cut coroutine.
         bool diaryFilm = Phase=="diary" && lower.CurrentCut=="D-0r" && lower.IsVideo && !lower.IsHolding;
         bool campMovie = gatherWordsAfterLandscape && (Phase=="camp/approach" || Phase=="camp/result" ||

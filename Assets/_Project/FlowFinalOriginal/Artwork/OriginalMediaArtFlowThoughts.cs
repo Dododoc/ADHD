@@ -86,7 +86,9 @@ public sealed partial class OriginalMediaArtFlow
             float flicker = Mathf.Pow(Mathf.Max(0, Mathf.Sin(now * .71f + i * 2.1f)), 11);
             float alpha = .74f * shown, motion = (.58f * flicker + .5f * (1 - shown)) * shown;
             var label = flowDots.Get(a.text, 33, 468);
-            Rect image = ThoughtFringe.Centered(Vector2.Scale(a.at, ThoughtCanvas), label.Size);
+            Vector2 at=a.at;
+            if(lower && lower.Centred) at.y=at.y>.5f ? 1.90f : .10f;
+            Rect image = ThoughtFringe.Centered(Vector2.Scale(at, ThoughtCanvas), label.Size);
             if (!label.PaintFloating(image, 1 - .46f * Mathf.Clamp01(motion), alpha, 0, 0, 1))
             {
                 GUI.color = new Color(1, 1, 1, alpha);

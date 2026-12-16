@@ -8,7 +8,8 @@ namespace FlowFinalOriginal
     // The branch player still drives both its own playhead and the hand-off.
     internal sealed class ThoughtPassage : IDisposable
     {
-        const int GrainCount = 12288;
+        // uint2 per sample: XYZ in 10 bits each, luminance and the surface normal in 4 bytes.
+        const int GrainCount = 18432;
         const int Motifs = 16, Planes = 6;
         // Order in the packed point bank. IDs, not row numbers, survive a
         // reorder or a shared tail between several different parent thoughts.
@@ -63,29 +64,32 @@ namespace FlowFinalOriginal
         readonly CommandBuffer commands;
         readonly RenderTexture surface;
         readonly Material sky;
+        readonly bool fullWall;
         CommandBuffer descent;
         RenderTexture joinedSurface;
 
-        internal static ThoughtPassage Create(ThoughtPlate motif,string tail,RenderTexture surface)
+        internal static ThoughtPassage Create(ThoughtPlate motif,string tail,RenderTexture surface,bool inRoom=false)
         {
             var data=Resources.Load<TextAsset>("FlowFinalPassage");
             var shader=Resources.Load<Shader>("FlowFinalPassageDots");
             if (!surface || !shader || !shader.isSupported || !data ||
-                data.dataSize != (Motifs*Planes+Tails.Length)*GrainCount*sizeof(uint))
+                data.dataSize != (Motifs*Planes+Tails.Length)*GrainCount*sizeof(ulong))
             {
                 Debug.LogWarning("추가 형체화 입자 리소스를 읽지 못했습니다. "+motif);
                 return null;
             }
-            return new ThoughtPassage(data,shader,(int)motif,TailSlot(tail),surface);
+            return new ThoughtPassage(data,shader,(int)motif,TailSlot(tail),surface,inRoom);
         }
 
-        ThoughtPassage(TextAsset data, Shader shader, int motif, int tail, RenderTexture target)
+        ThoughtPassage(TextAsset data, Shader shader, int motif, int tail, RenderTexture target, bool inRoom)
         {
             surface=target;
+            fullWall=inRoom && target.height==2*ThoughtGrainFormation.Height;
+            int unitHeight=fullWall ? target.height/2 : target.height;
             int count=Planes+(tail>=0 ? 1 : 0);
             // Upload only this route. No texture decoding or per-frame readback.
-            var bank=data.GetData<uint>();
-            grains=new ComputeBuffer(count*GrainCount,sizeof(uint));
+            var bank=data.GetData<ulong>();
+            grains=new ComputeBuffer(count*GrainCount,sizeof(ulong));
             for (int i=0;i<count;i++)
             {
                 int slot=i<Planes ? i*Motifs+motif : Planes*Motifs+tail;
@@ -96,7 +100,8 @@ namespace FlowFinalOriginal
             material.SetInt("_GrainCount",GrainCount);
             material.SetVectorArray("_Path",Path);
             material.SetFloat("_TailSide",TailSide((ThoughtPlate)motif));
-            material.SetVector("_View",new Vector4(target.width,target.height,motif,ThoughtTiming.SubjectEnd));
+            material.SetFloat("_InRoom",fullWall ? 1 : 0);
+            material.SetVector("_View",new Vector4(target.width,unitHeight,motif,ThoughtTiming.SubjectEnd));
             commands=new CommandBuffer { name="생각 사이를 지나가는 입자" };
             commands.SetRenderTarget(target,RenderBufferLoadAction.Load,RenderBufferStoreAction.Store);
             // Fade the hero and its baked trails first. Released dust and the
@@ -113,8 +118,9 @@ namespace FlowFinalOriginal
             }
             sky=new Material(skyShader) { hideFlags=HideFlags.DontSave };
             sky.SetTexture("_Spiral",spiral);
+            sky.SetFloat("_InRoom",fullWall ? 1 : 0);
             sky.SetFloat("_Hold",ThoughtTiming.StarHoldSeconds);
-            sky.SetVector("_Frame",new Vector4(target.width,target.height,ThoughtTiming.StarFallSeconds,
+            sky.SetVector("_Frame",new Vector4(target.width,unitHeight,ThoughtTiming.StarFallSeconds,
                 ThoughtTiming.DropSeconds-ThoughtTiming.FilmDelay));
             AppendSky(commands, false);
         }
@@ -123,7 +129,7 @@ namespace FlowFinalOriginal
         {
             buffer.DrawProcedural(Matrix4x4.identity,sky,0,MeshTopology.Triangles,3);
             buffer.DrawProcedural(Matrix4x4.identity,sky,1,MeshTopology.Triangles,6,36864);
-            // Only the star's trail is visible on the upper-only target.
+            // Only the trail is needed before contact with the film.
             buffer.DrawProcedural(Matrix4x4.identity,sky,2,MeshTopology.Triangles,6,joined ? 18432 : 1536);
         }
 
@@ -140,12 +146,12 @@ namespace FlowFinalOriginal
         internal void Draw(float age)
         {
             if (!surface || age<=.48f || age>=ThoughtTiming.FlightSeconds) return;
-            SetTime(age,1);
+            SetTime(age,fullWall ? 2 : 1);
             Graphics.ExecuteCommandBuffer(commands);
         }
 
-        // SetSurface replaces the upper target at the hand-off. Draw once into
-        // the shared transparent overlay so both views sample the very same star.
+        // The room keeps its full-size target, legacy cameras join theirs now.
+        // Draw once into the shared transparent overlay at the film hand-off.
         internal bool DrawDescent(RenderTexture joined, float progress)
         {
             if (!sky || !joined || joined.height!=ThoughtGrainFormation.Height*2) return false;
@@ -156,7 +162,7 @@ namespace FlowFinalOriginal
                 descent=new CommandBuffer { name="소실점에서 떨어지는 별" };
                 descent.SetRenderTarget(joined,RenderBufferLoadAction.DontCare,RenderBufferStoreAction.Store);
                 descent.ClearRenderTarget(false,true,Color.clear);
-                // Continue the released grains on the upper half during the fall.
+                // Keep the released grains on their original paths during the fall.
                 descent.DrawProcedural(Matrix4x4.identity,material,0,MeshTopology.Triangles,6,grains.count);
                 AppendSky(descent,true);
             }

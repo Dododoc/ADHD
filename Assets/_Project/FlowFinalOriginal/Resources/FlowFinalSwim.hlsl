@@ -1,50 +1,52 @@
 // Shared by the moving silhouette and the surrounding scattering particles.
-// Time in the preview idles below 6.7s. The animal arrives only on the walk.
+// A broadside pass begins and ends beyond the wall. The survey clock
+// carries each animal across the view. The current drives its stroke.
+float WhaleBeat(float age,float t)
+{
+    return .76*age+.48*t;
+}
 float4 WhalePath(float age,float t)
 {
-    // A close broadside crossing. The snout enters from outside the wall;
-    // the camera passes the shoulder at 12.4s and then follows the tail.
-    // Camera advance changes projected length only slightly during the pass.
-    float u=saturate((age-9.0)/8.4);
-    float span=1.025+.147*u;
-    float x=-.421+1.902*u;
-    float y=.478+.042*u+.009*sin(.54*age+.11*t);
-    return float4(x,y,span,-.128+.019*sin(.44*age+.07*t));
+    float u=(age-8.42)/9.64;
+    float turn=3.14159*u;
+    float span=1.087+.057*sin(turn)+.052*u;
+    float x=-.486+2.006*u+.011*sin(2*turn);
+    float y=.436+.111*u+.036*sin(turn)+.005*sin(WhaleBeat(age,t)-.84);
+    return float4(x,y,span,-.077+.049*cos(turn)+.009*sin(WhaleBeat(age,t)-.32));
 }
 float WhaleVisibility(float age)
 {
-    return smoothstep(9.0,9.42,age)*(1-smoothstep(16.98,17.39,age));
-}
-float WhaleBeat(float age,float t)
-{
-    // Avoid either freezing the animal or making it thrash on the slow
-    // and fast paths. Only part of the stroke follows the survey's tide.
-    return .83*age+.21*t;
+    return smoothstep(8.42,8.91,age)*(1-smoothstep(17.69,18.06,age));
 }
 float TailStroke(float u,float phase)
 {
-    // The driving wave originates behind the rib cage and reaches the
-    // flukes last. The shoulder and attached pectoral fin stay independent.
-    return smoothstep(.42,.985,u)*.064*sin(phase-3.25*(u-.43));
+    float along=saturate((u-.43)/.55);
+    return smoothstep(0,1,along)*.074*sin(phase-1.84*along);
 }
-// The scattering pass and each specimen use the same centre, perspective
-// and life envelope. Quiet only the grains passing directly behind a body.
+// The scattering pass and each specimen use the same centre and envelope.
 float4 TurtlePath(float age,float t)
 {
-    float swim=saturate((age-17.3)/7.9);
-    float opacity=smoothstep(17.36,18.09,age)*(1-smoothstep(24.6,25.16,age));
-    return float4(1.096-1.283*swim,.428+.111*swim+.008*sin(t*.91),
-        .355+.119*swim,opacity);
+    float u=(age-17.86)/7.94;
+    float opacity=smoothstep(17.86,18.4,age)*(1-smoothstep(25.31,25.8,age));
+    float y=.394+.17*u+.034*sin(3.14159*u)+.005*sin(t*.91);
+    return float4(1.162-1.37*u,y,.394+.073*u,opacity);
+}
+float JellyBeat(float age,float t,bool late)
+{
+    return 1.14*age+.82*t+(late?1.94:0);
 }
 float4 JellyPath(float age,float t,bool late)
 {
-    float a=age-(late?19.5:7.25);
-    float rise=smoothstep(0,late?6:13,a);
-    float2 centre=late?float2(.81-.071*rise,.51+.2*rise):float2(.54-.207*rise,.443+.226*rise);
-    centre+=float2(.021*cos(.54*t),.012*sin(.66*t));
-    float span=(late?.33:.508)/lerp(2.74,1,smoothstep(0,late?4:7,a));
-    float opacity=smoothstep(0,1.51,a)*(1-smoothstep(10.8,12.95,a));
-    return float4(centre,span,opacity);
+    // Enter from beneath the reef. Approach gradually over the whole
+    // traverse, never scale from a seed or stop at a point in open water.
+    float u=(age-(late?18.36:5.64))/(late?10.88:15.02);
+    float jet=sin(JellyBeat(age,t,late)-.74);
+    float sway=cos(.43*t+.83*u);
+    float x=(late?.91-.23*u:.733-.494*u)+.022*sway;
+    float y=-.211+1.538*u+.062*sin(6.283185*u)+.012*jet;
+    float span=(late?.267:.342)+(late?.076:.126)*smoothstep(.02,.94,u);
+    float opacity=smoothstep(0,.07,u)*(1-smoothstep(.94,1,u));
+    return float4(x,y,span,opacity);
 }
 float keelDistance(float2 p,float2 a,float2 b,float2 w)
 {

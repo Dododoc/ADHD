@@ -33,7 +33,7 @@ internal sealed partial class SurveyPointField
     internal static Grain[] Create(Place place,int seed,Transform entry,MindSpaceProfile profile=default,bool living=false)
     {
         var f=new SurveyPointField(seed);
-        if (profile.Valid && profile.Variant > 0)
+        if (profile.Valid && (profile.Variant > 0 || place == Place.Sky))
         {
             f.proceduralOnly = true;
             f.referenceFrame = entry;

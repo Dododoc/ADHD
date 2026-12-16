@@ -350,6 +350,11 @@ Vary ProjectGrain(Grain g,float2 corner)
         float pin=(1-smoothstep(.75,2.35,sigma.y*720/_Lens.y))*smoothstep(.14,.52,radiance);
         float2 core=lerp(float2(1,1),float2(.88,.71),pin);
         float2 footprint=sqrt(sigma*sigma*core*core+lerp(.108,.042,pin));
+        #if defined(FLOWFINAL_FILTER_GRAINS)
+            // Integrate a narrow highlight across adjacent pixels as it moves.
+            // The area correction below preserves its total emitted light.
+            footprint=max(footprint,.52);
+        #endif
         light*=sigma.x*sigma.y/(footprint.x*footprint.y);
         float2 axis=kind==20 ? float2(1,0) : g.ellipse.zw;
         float2 normal=float2(-axis.y,axis.x);
@@ -368,6 +373,14 @@ Vary ProjectGrain(Grain g,float2 corner)
         // Gaze glints locally even on static stone and compact stars.
         light*=1+.12*eye;
     }else{
+        #if defined(FLOWFINAL_FILTER_GRAINS)
+            // Vista scales the unit quad before projection. Filter in actual
+            // render pixels so the smaller moving wall stays stable as well.
+            float resolved=max(size,1.48/abs(corner.x));
+            float coverage=size/resolved;
+            light*=coverage*coverage;
+            size=resolved;
+        #endif
         clip.xy+=corner*(2*size)/(_Lens.y*ratio)*clip.w;
         col*=_Pigment;
         fade*=lerp(1,.47,smoothstep(17,53,z));

@@ -11,7 +11,11 @@ internal sealed class ThoughtFringe
     // Keep the same 900-unit type grid vertically. Only the page width changes.
     internal const float WidthRatio = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.FilmWidth;
     internal static readonly Vector2 CanvasSize = new(1600 * WidthRatio, 900);
-    internal const float ExhibitionDwell = 4f;
+    internal const float ExhibitionDwell = 3f;
+    // LowerScreenSound plays at native speed and detects the end of its four-second cue.
+    internal const float SoundLock = 4f;
+    internal static float SoundTime(float held) =>
+        SoundLock - ExhibitionDwell + Mathf.Clamp(held,0,ExhibitionDwell);
     internal const float TailDwell = 1.15f;
     // Fallback scale for the GUI lettering when the shared shader is unavailable.
     internal const float MainSwell = .62f;
@@ -19,39 +23,53 @@ internal sealed class ThoughtFringe
     internal const float ShowAfter = ExhibitionDwell;
     internal const float ReturnSeconds = .72f;
     internal const float SparkLife = 3.30f;
-    internal static float Echo(int rank) => .65f + rank * .53f;
-    // The final origin ignites while its neighbours still have visible sparks.
+    // Keep the authored chapter markers for sound, seeks and the next film.
+    // The picture can now begin while the selected word is still dissolving.
     internal const float OverlapSeconds = 2.76f;
-    internal static float PictureAt(int phrases) => Echo(phrases-2) + .03f;
-    internal static float PictureOpacity(float age) =>
-        Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.32f, OverlapSeconds, age));
-
-    // Sample the last bursts in picture coordinates. Use the same fan, drag and
-    // gravity as MarketLetterBurst.hlsl so the picture grows out of the embers.
-    internal static Vector2[] Embers(int count, Func<int,Vector2> center, Func<int,float> ignition,
-        float aspect, float unitsPerHeight, float pictureAt)
+    internal const float FirstGrains = 1.08f;
+    internal static float PictureAt(int phrases) => .68f + Mathf.Max(0,phrases-2)*.53f;
+    internal static float PictureAge(float age,float cue)
     {
-        var origins = new List<Vector2>(1024);
-        var rng = new System.Random(216);
+        // Age is relative to the original picture marker. Ease into a long,
+        // readable silhouette and rejoin the camera with unit velocity.
+        const float meet = 5.25f;
+        if (age>=meet || cue<=FirstGrains) return age;
+        float span=meet+cue-FirstGrains;
+        float u=1+(age-meet)/span;
+        if (u<=0) return age+cue-FirstGrains;
+        return u*u*(3-2*u)*meet + u*(1-u)*span*(.80f*(1-u)-u);
+    }
+    internal static float PictureOpacity(float age) =>
+        Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.10f,1.95f,age));
+
+    // The only visible ink at commitment is the central caption. Sample
+    // its current once, before the silhouette opens across the room.
+    internal static Vector2[] Embers(float aspect,float unitsPerHeight)
+    {
+        var origins=new List<Vector2>(768);
+        var rng=new System.Random(216);
         float Sample() => (float)rng.NextDouble();
-        float reveal = pictureAt + .84f;
-        for (int i = 0; i < count; i++)
+        const float age=FirstGrains+.64f;
+        for(int j=0;j<768;j++)
         {
-            float age = reveal - ignition(i);
-            if (age < 0 || age >= 2.85f) continue;
-            var at = center(i);
-            int rays = 15 + i%5;
-            for (int j = 0; j < 256; j++)
-            {
-                float k=Sample(), t=Mathf.Max(0, age-.26f*k);
-                float angle=2*Mathf.PI*(j%rays+.16f*k)/rays+.41f*i;
-                float r=(1-Mathf.Exp(-1.12f*t))*(.35f+2.05f*Mathf.Sqrt(k));
-                var delta = new Vector2(Mathf.Cos(angle)*r+(Sample()-.5f)*.55f,
-                                        Mathf.Sin(angle)*r-.097f*t*t+(Sample()-.5f)*.22f);
-                delta.x /= aspect;
-                Vector2 uv = ThoughtGrainFormation.PageUV(at+delta*unitsPerHeight,aspect);
-                if (Mathf.Abs(uv.x-.5f)<.5f*WidthRatio && uv.y>0 && uv.y<1) origins.Add(uv);
-            }
+            Vector2 grain = new(Sample(),Sample());
+            Vector2 stroke = new((Sample()-.5f)*2.18f,(Sample()-.5f)*.50f);
+            float wave=.23f*stroke.x+.37f*stroke.y+.093f*Mathf.Sin(stroke.x*2.7f+stroke.y);
+            float delay=.34f*Mathf.Clamp01(.48f+wave)+.26f*grain.x;
+            float t=Mathf.Max(0,age-delay);
+            float amount=Mathf.SmoothStep(0,1,t/(.83f+.31f*grain.y));
+            float run=t*t/(t+.47f);
+            float depth=1/(1+run*(.62f+.65f*grain.y));
+            // Mirror the reading hub's stream in MarketLetterBurst.hlsl.
+            float phase=1.56f*stroke.x+.93f*stroke.y+.63f*(grain.x-.5f);
+            float eddy=Mathf.Sin(.91f*phase+.99f*run);
+            Vector2 curl=new(.78f*eddy+.17f,.42f*Mathf.Sin(1.23f*phase-1.02f*run)+.46f);
+            float angle=2*Mathf.PI*grain.y+.82f*run;
+            Vector2 current=curl+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*Mathf.Sqrt(grain.x)*(.09f+.34f*run);
+            Vector2 delta=stroke*depth+amount*current*Mathf.Sqrt(depth);
+            delta.x /= aspect;
+            Vector2 uv = ThoughtGrainFormation.PageUV(Hub+delta*unitsPerHeight,aspect);
+            if (Mathf.Abs(uv.x-.5f)<.5f*WidthRatio && uv.y>0 && uv.y<1) origins.Add(uv);
         }
         return origins.ToArray();
     }
@@ -75,7 +93,7 @@ internal sealed class ThoughtFringe
     private float held;
 
     internal ThoughtFringe(CampDotType dots, IReadOnlyList<string> words, IReadOnlyList<string> ids,
-        Rect original, Material dotMaterial)
+        Rect original, Material dotMaterial, bool wall=false)
     {
         linkIds = ids;
         drift = new Vector2[words.Count];
@@ -86,7 +104,7 @@ internal sealed class ThoughtFringe
         bounds = new Rect[words.Count];
         starts = new float[words.Count];
         durations = new float[words.Count];
-        // First the original letterburst. Start unfolding the new thoughts as
+        // Start unfolding the new thoughts as
         // the central strokes re-form. Arrival also gates the hit test.
         float next = .65f;
         for (int i = 0; i < words.Count; i++)
@@ -102,7 +120,17 @@ internal sealed class ThoughtFringe
             next += Mathf.Min(.32f, 1.05f / Mathf.Max(1, words.Count-1)) + .04f * rhythm;
         }
         PlaceAroundHub(original);
+        // Preserve the authored direction and key for each thought, then
+        // measure its actual type on the taller page. Padding stays in gaze UVs.
+        if(wall)
+        {
+            ParentSize=new Vector2(ParentSize.x,ParentSize.y*.5f);
+            for(int i=0;i<Count;i++) bounds[i]=OnWall(bounds[i]);
+        }
     }
+
+    internal static Rect OnWall(Rect box) =>
+        Centered(box.center,new Vector2(box.width,.5f*box.height));
 
     internal static Material CreateMaterial(bool paper = false)
     {
@@ -484,10 +512,10 @@ internal sealed class ThoughtFringe
             }
             return false;
         }
-        internal void Paint(float now)
+        internal void Paint(float now,bool wall=false,BranchLandscape photo=null,ADHD.Flow.LowerScreen film=null)
         {
             if(Active!=null) Active.Paint(now-Since,remaining:selected<0 ?
-                float.PositiveInfinity : ReturnSeconds-(now-confirmedAt));
+                float.PositiveInfinity : ReturnSeconds-(now-confirmedAt),wall:wall,photo:photo,film:film);
         }
         internal void Clear()
         {
@@ -498,7 +526,8 @@ internal sealed class ThoughtFringe
         }
     }
 
-    internal void Paint(float age, float fade=1, float remaining=float.PositiveInfinity)
+    internal void Paint(float age, float fade=1, float remaining=float.PositiveInfinity,bool wall=false,
+        BranchLandscape photo=null,ADHD.Flow.LowerScreen film=null)
     {
         if (fade<=.001f) return;
         float collapse=Mathf.Clamp01(1-remaining/ReturnSeconds);
@@ -506,13 +535,21 @@ internal sealed class ThoughtFringe
         for (int i=0;i<Count;i++)
         {
             float assembly=Arrival(i,age);
-            if (assembly<=0) continue;
+            // MA-6 has just finished. Peel all four rows from the photo
+            // together, but keep the existing stagger and dwell thresholds.
+            var ink=labels[i].Ink;
+            bool fromPhoto=photo!=null && assembly<1 && collapse==0 && ink && labels[i].Grains &&
+                photo.Aperture.BindStrokeSource(ink,film,photo.OpenAmount);
+            if (assembly<=0 && !fromPhoto) continue;
             float progress=i==focus ? FocusProgress : 0;
             float swell=1+TailSwell*Mathf.SmoothStep(0,1,progress)*(1-collapse);
-            float returning=i==focus ? collapse : 0;
+            float returning=i==focus ? collapse : -collapse;
             Vector2 offset=(Hub-CenterAt(i))*CanvasSize/swell;
-            var flight=new Vector4(offset.x,-offset.y,1,returning);
-            Rect image=Centered(CenterAt(i)*CanvasSize,labels[i].Size*swell);
+            float sy=wall ? 2f : 1f;
+            var flight=new Vector4(offset.x,-offset.y*sy,fromPhoto ? 6 : 1,returning);
+            var size=labels[i].Size*swell;
+            size.y/=sy;
+            Rect image=Centered(CenterAt(i)*CanvasSize,size);
             float opacity=fade*Mathf.Lerp(.9f,1,progress);
             if(focus>=0 && i!=focus)
                 opacity*=(1-.88f*Mathf.SmoothStep(0,1,FocusProgress))*(1-Mathf.SmoothStep(0,1,collapse));
@@ -522,6 +559,7 @@ internal sealed class ThoughtFringe
             Stroke stroke=strokes[i];
             Vector2 tip=stroke.tip/swell;
             Vector2 wake=Vector2.ClampMagnitude((stroke.wake-stroke.tip)/swell,130);
+            tip.y*=sy; wake.y*=sy;
             float touch=stroke.strength*Mathf.SmoothStep(0,1,(assembly-.68f)/.32f)
                 *(1-Mathf.SmoothStep(0,1,collapse*3))*(1-.82f*Mathf.SmoothStep(0,1,progress));
             if (labels[i].Ink!=null)
@@ -529,7 +567,10 @@ internal sealed class ThoughtFringe
                 labels[i].Ink.SetVector("_TailBrush",new Vector4(tip.x,-tip.y,wake.x,-wake.y));
                 labels[i].Ink.SetFloat("_TailTouch",touch);
             }
-            if (!labels[i].PaintFloating(image,assembly,opacity,progress,0,1,flight))
+            bool painted;
+            try { painted=labels[i].PaintFloating(image,assembly,opacity,progress,0,1,flight); }
+            finally { if(fromPhoto) FilmAperture.UnbindStrokeSource(ink); }
+            if (!painted && assembly>0)
             {
                 float u=Mathf.SmoothStep(0,1,returning);
                 image.center-=Vector2.ClampMagnitude(wake*.10f+tip*.018f,7)*touch;

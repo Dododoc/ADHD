@@ -55,7 +55,10 @@ Pearl crest(uint k:SV_VertexID,uint i:SV_InstanceID)
     float radius=(.79+1.45*c+.94*shine)*(1+.49*fringe);
     radius*=.74+1.85*(1-smoothstep(3.1,7,clip.w));
     radius+=flare*(5+8*gleam);
-    float2 offset=corner[k]*(_Lens.y/1760)*radius;
+    float pixelRadius=(_Lens.y/1760)*radius;
+    float coverage=min(1,pixelRadius/1.27);
+    energy*=coverage*coverage;
+    float2 offset=corner[k]*max(1.27,pixelRadius);
     clip.xy+=2*offset*clip.w/(_Lens.y*float2(_Lens.x,1));
     float opacity=_Formation.w*smoothstep(.16,.98,_Formation.x)*(1-smoothstep(.11,6,_Lens.w));
     #ifndef UNITY_COLORSPACE_GAMMA

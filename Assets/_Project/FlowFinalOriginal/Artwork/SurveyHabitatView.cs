@@ -111,12 +111,22 @@ internal sealed class SurveyHabitatView : IDisposable
         }
         Vector3 path=RingScene ? SurveyPointField.RingViewer(z) : SurveyFlightPath.At(place,z);
         var forward=RingScene ? Quaternion.identity : SurveyFlightPath.Look(place,z);
+        if(walk && profile.Valid && place==Place.Sky)
+        {
+            // Cloud banks should read as distant volumes. Keep forward
+            // parallax, but soften the weaving and pitching of the horizon.
+            float skyZ=Mathf.Lerp(SurveyFlightPath.StartZ,z,.50f);
+            path=SurveyFlightPath.At(place,skyZ);
+            path.x*=.74f;
+            path.y*=.59f;
+            forward=Quaternion.Slerp(Quaternion.identity,SurveyFlightPath.Look(place,skyZ),.25f);
+        }
         var offset=new Vector3(.48f*head.x,height+.25f*head.y,0);
         traveller.transform.SetPositionAndRotation(path+forward*offset,
             forward*Quaternion.Euler(tilt-1.95f*head.y,3.0f*head.x,0));
     }
 
-    internal void Draw(CommandBuffer cmd,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false)
+    internal void Draw(CommandBuffer cmd,float age,float release,float aspect,Vector2 pointer,bool inside,int height,float opacity=1f,float motionAge=-1f,float previewSpread=-1f,bool resolvedPhase=false,float previewPace=-1f,bool wall=false,bool sceneryOnly=false,float openAmount=0)
     {
         float dt=Mathf.Min(.12f,Time.unscaledDeltaTime);
         if(inside && !tracking)focus=after=pointer;
@@ -130,14 +140,35 @@ internal sealed class SurveyHabitatView : IDisposable
         interest=Mathf.Lerp(interest,inside?1:0,1-Mathf.Exp(-dt*3.6f));
         if (sceneryOnly) { head=Vector2.zero; interest=0; }
         Move(age);
+        // Pitch only the virtual landscape lens. The film, projector and
+        // calibrated word coordinates stay in their original display planes.
+        float film=wall && sceneryOnly ? Mathf.Clamp01(1-openAmount) : 0f;
+        if(film>0) traveller.transform.localRotation*=Quaternion.Euler(-30f*film,0,0);
         if (RingScene) properties.SetVector("_GrainEye",traveller.transform.position);
         traveller.aspect=aspect;
         // Open the lens vertically rather than stretching an upper-half image.
         float focal = wall ? (RingScene ? .79f : place==Place.Cosmos ? .69f : .61f) : 1;
+        focal*=1-.10f*film;
         traveller.fieldOfView=2*Mathf.Atan(.520567f/focal)*Mathf.Rad2Deg;
         properties.SetFloat("_FocalScale",focal);
         var view=traveller.worldToCameraMatrix;
-        var projection=GL.GetGPUProjectionMatrix(traveller.projectionMatrix,true);
+        var lens=traveller.projectionMatrix;
+        if (wall && sceneryOnly)
+        {
+            // Keep the canopy / horizon visible above the centred film.
+            float lift=place switch {
+                Place.Cosmos => RingScene ? .232f : .245f,
+                Place.Marsh => .266f,
+                Place.Forest => profile.Variant==0 ? .283f : .25f,
+                Place.Sea => .226f,
+                Place.Sky when profile.Variant==1 => .423f,
+                _ => .232f
+            };
+            // As the film dissolves, return the horizon to its original
+            // position in the full-height view without changing the Z path.
+            lens.m12-=2*lift*film;
+        }
+        var projection=GL.GetGPUProjectionMatrix(lens,true);
         LandscapeVP=projection*view;
         properties.SetMatrix("_HabitatVP",LandscapeVP);
         float absoluteAge=motionAge>=0 ? motionAge : age;
@@ -157,6 +188,8 @@ internal sealed class SurveyHabitatView : IDisposable
         if (living)
         {
             properties.SetFloat("_SceneryOnly",sceneryOnly ? 1 : 0);
+            if(place==Place.Forest && profile.Variant==0)
+                properties.SetFloat("_TrailLight",film);
             if(wall && !sceneryOnly)
             {
                 current ??= new VistaCurrent();
@@ -170,6 +203,7 @@ internal sealed class SurveyHabitatView : IDisposable
                 properties.SetVector("_TrailRoot",TrailRoot);
             }
             if(place==Place.Sea) properties.SetVector("_TideEye",traveller.transform.position);
+            if(wall) properties.SetVector("_AirEye",traveller.transform.position);
             cmd.DrawProcedural(Matrix4x4.identity,material,1,MeshTopology.Triangles,3,1,properties);
         }
         if (meshGrains!=null)
@@ -178,6 +212,17 @@ internal sealed class SurveyHabitatView : IDisposable
         if(living && wall && place==Place.Sea && profile.Variant<2 && !sceneryOnly)
         {
             cmd.DrawProcedural(Matrix4x4.identity,material,3,MeshTopology.Triangles,3,2*24*2048,properties);
+        }
+        if(living && wall)
+        {
+            int particles=place==Place.Sea ? 147 : place==Place.Forest ? 48*96 : 72;
+            if(place==Place.Forest && profile.Variant==0 && sceneryOnly)
+            {
+                // The film sees a longer stretch of the near trail. Fill it
+                // with fine soil, moss and twelve anchored fern crowns.
+                particles+=24576+12*7*128;
+            }
+            cmd.DrawProcedural(Matrix4x4.identity,material,5,MeshTopology.Triangles,6,particles,properties);
         }
     }
     internal void ReleaseCurrent()

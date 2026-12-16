@@ -41,10 +41,13 @@ Shader "Hidden/FlowFinal/Market"
             #include "../Art/UpperProjection/SculptureSpace.hlsl"
             #include "../Art/UpperProjection/UpperProjectionHorizon.hlsl"
 
+            #define FLOW_FILM_STROKES
+            #include "FilmInk.hlsl"
+
             TEXTURE2D(_WeaveMap);
             TEXTURE2D(_RoomLight);
             SAMPLER(sampler_WeaveMap);
-            float _WeaveInk, _FocusPeak;
+            float _WeaveInk, _FocusPeak, _RoomWall;
             TEXTURE2D(_ThoughtMask);
             SAMPLER(sampler_ThoughtMask);
             TEXTURE2D(_ThoughtProfileAtlas);
@@ -254,7 +257,7 @@ Shader "Hidden/FlowFinal/Market"
             }
 
             #include "MarketLetterBurst.hlsl"
-            float2 CascadeGlyph(float2 glyph, float group, out float amount)
+            float2 CascadeGlyph(float2 glyph, float group, float2 grain, out float amount)
             {
                 amount = 0;
                 if (_WordCascade.w < .5) return glyph;
@@ -262,7 +265,7 @@ Shader "Hidden/FlowFinal/Market"
                 if (cue.w <= 0 || _WordCascade.z <= cue.z) return glyph;
 
                 float age = _WordCascade.z-cue.z;
-                if (_LocalMarketBloom>.5) return MarketLetterBurst(glyph,group,cue.xy,age,amount);
+                if (_LocalMarketBloom>.5) return MarketLetterBurst(glyph,cue.xy,_WordCascade.xy,grain,age,amount);
                 float h = frac(sin(dot(glyph,float2(97.17,43.91))+group*61.7)*43758.5453);
                 float k = frac(sin(dot(glyph,float2(31.71,96.22))+group*28.3)*37183.741);
                 float2 axis = _CascadeHeading;
@@ -354,6 +357,11 @@ Shader "Hidden/FlowFinal/Market"
                 return lerp(p,end,smoothstep(.74,1,u));
             }
 
+            bool FromHeldShot()
+            {
+                return _RoomWall>1.5 && _ShotFlow.w>.5 && _WordCascade.w<.5;
+            }
+
             Varyings ThoughtCurrent(Attributes input, float thoughtAge)
             {
                 if (_InkProgress < 1.0) return OpeningCurrent(input);
@@ -392,6 +400,10 @@ Shader "Hidden/FlowFinal/Market"
                 float repeat = step(period-2.35,cycle) + (1-step(2.75,cycle))*step(period,localAge);
                 float tide = max(release, (1-gather)*saturate(repeat));
                 gather = lerp(gather, max(1-tide,readableCore), ambient*saturate(repeat));
+                // Derive the landing point with the real typesetter, float,
+                // drift and wall correction, including the ninth market choice.
+                bool film=FromHeldShot() && localAge<3.3;
+                if(film) gather=1;
                 float remaining = 1-gather;
                 float clock = age*.84;
                 float wave = sin(anchor.x*.72+anchor.y*.43-clock);
@@ -417,7 +429,7 @@ Shader "Hidden/FlowFinal/Market"
                 motion += leave*float2(cos(phase+age*.36),sin(phase+age*.38))*(.25+.68*seed);
                 float star = step(.969,seed);
                 float twinkle = pow(.5+.5*sin(phase+age*(1.54+2.7*seed)),3);
-                float births = smoothstep(.05+.42*seed,.38+.51*seed,localAge);
+                float births = film ? 1 : smoothstep(.05+.42*seed,.38+.51*seed,localAge);
                 float entry = lerp((.06+.37*star)*(.3+.7*twinkle),.91+.09*seed,gather);
                 float radius = lerp(.009+star*(.014+.008*twinkle),lerp(.0080,.0110,seed),gather);
 
@@ -427,6 +439,13 @@ Shader "Hidden/FlowFinal/Market"
                 float2 grainJitter=float2(cos(airPhase),sin(airPhase*1.16+phase))*(.003+.006*seed+.029*loose)*gather;
                 float2 glyph = anchor + _ThoughtOffsets[(int)clamp(group,0,13)].xy;
                 int word = (int)clamp(group,0,13);
+                // Only the caption still at the reading hub dissolves. Never
+                // reintroduce the hidden rows as separate clouds of dust.
+                if (_LocalMarketBloom>.5 && _WordCascade.w>.5 && _WordBursts[word].w<=0)
+                {
+                    output.positionCS=float4(3,3,0,1);
+                    return output;
+                }
                 float4 node = _ThoughtNodes[word], peer = _ThoughtPeers[word];
                 float clockTime=_Time.y;
                 bool passingCaption=word>=8 && word<13;
@@ -456,7 +475,7 @@ Shader "Hidden/FlowFinal/Market"
                     grainJitter*=1-.70*mid;
                     breathing*=1-u;
                 }
-                if (_LocalMarketBloom>.5 && localAge<3.3)
+                if (!film && _LocalMarketBloom>.5 && localAge<3.3)
                 {
                     float u=saturate(localAge/3.3);
                     // Let the last strokes settle as the cans tip. Keep the original
@@ -471,16 +490,16 @@ Shader "Hidden/FlowFinal/Market"
                     entry=lerp(.26,1,smoothstep(0,.9,u));
                 }
                 float dispersal;
-                // Once the tail is actually confirmed the first burst continues
-                // from the reading hub. Subsequent words still use their own origins.
-                if (_LocalMarketBloom>.5 && _WordCascade.w>.5 &&
-                    _WordBursts[word].w>0 && _WordBursts[word].z==0)
+                // The selected word continues from the reading hub on both axes.
+                bool fromHub=_LocalMarketBloom>.5 && _WordCascade.w>.5 &&
+                    _WordBursts[word].w>0 && _WordBursts[word].z==0;
+                if (fromHub)
                 {
                     float2 shift=_WordBursts[word].xy-node.xy;
                     glyph+=shift;
                     motion+=shift;
                 }
-                float2 dust = CascadeGlyph(glyph,group,dispersal);
+                float2 dust = CascadeGlyph(glyph,group,float2(seed,frac(phase*.15915494)),dispersal);
                 float2 position = dust + (motion+anchor-glyph+grainJitter+breathing*gather)*(1-dispersal);
                 // A small cohort actually leaves each written stroke, travels sideways to
                 // another phrase, and relinquishes that position to its resident grains.
@@ -500,7 +519,7 @@ Shader "Hidden/FlowFinal/Market"
                 float parent = saturate(-_ThoughtOffsets[word].w)*(1-dispersal);
                 position = lerp(position,glyph+.25*lift+grainJitter+.24*breathing,.92*parent);
                 float glint = smoothstep(.972,.999,seed);
-                radius = lerp(radius,.0049+.0075*seed+.010*glint,dispersal);
+                radius = lerp(radius,.0048+.0041*seed+.003*glint,dispersal);
                 // Inflate the undrifted ink around its own centre. The floating offset
                 // stays unchanged and the departing grains keep their burst paths.
                 float liftZ = 0, inflate = 0, blur = 0, sparkle = 0;
@@ -525,9 +544,8 @@ Shader "Hidden/FlowFinal/Market"
                         radius *= 1+inflate*(.36+.18*dome);
                         if (_TailBloomAge>=0)
                         {
-                            // Reuse the market firework on the swollen strokes.
-                            // Each grain follows a slightly different flight before
-                            // it settles into the same sentence at the centre.
+                            // Peel the enlarged line into the reading hub one
+                            // stroke at a time, without a separate launch.
                             float t=_TailBloomAge;
                             float2 hub=.5*(_OpeningFrame.xy+_OpeningFrame.zw);
                             float2 localInk=fromCentre*lerp(1,_ReadingHubScale+.022*dome+.006*breath,inflate);
@@ -535,32 +553,25 @@ Shader "Hidden/FlowFinal/Market"
                             float landed=1;
                             if(t<1.42)
                             {
-                                float scattered;
-                                float2 start=home+fromCentre*(1+growth);
-                                float2 spray=MarketLetterBurst(start,group,home,t*2.12,scattered);
-                                // Ease outward flight close to the page edge without
-                                // piling grains on a hard horizontal cutoff.
-                                float2 delta=spray-start;
-                                float2 reach=max(.025,lerp(start-_OpeningFrame.xy,
-                                    _OpeningFrame.zw-start,step(0,delta))-.09);
-                                float2 ratio=delta/reach;
-                                spray=start+delta*rsqrt(1+ratio*ratio)
-                                    +.11*(hub-home)*smoothstep(.08,.55,t);
-                                float lag=frac(phase*.31831+seed*8.37);
-                                float fly=smoothstep(.19+.26*lag,.79+.44*lag,t);
+                                float2 start=position;
+                                float lane=dot(fromCentre,float2(.59,.9))+.56*(seed-.5);
+                                float lag=saturate(.42+.31*lane+.19*frac(phase*.31831));
+                                float fly=smoothstep(.31*lag,.91+.44*lag,t);
                                 float2 path=hub-home;
-                                float2 arcSide=float2(-path.y,path.x);
-                                float2 curl=arcSide*(.12*sin(phase+fly*2))+.38*float2(cos(phase),sin(phase));
-                                position=lerp(position,spray,smoothstep(0,.12,t));
-                                position=lerp(position,finalInk,fly)+curl*(4*fly*(1-fly));
-                                sparkle=scattered*(1-fly);
+                                float2 side=float2(-path.y,path.x);
+                                float bend=4*fly*(1-fly);
+                                float2 current=side*(.083+.048*sin(lane+fly*2))
+                                    +float2(.20*sin(lane+fly*3),.23*cos(lane-fly*2))
+                                    +.18*(float2(seed,frac(phase*.15915494))-.5);
+                                position=lerp(start,finalInk,fly)+bend*current;
+                                sparkle=bend;
                                 landed=fly;
-                                transferLight*=1-.34*sparkle;
+                                transferLight*=1-.35*bend;
                             }
                             else position=finalInk;
                             liftZ*=1-landed;
                             radius*=lerp(1,.94-.38*inflate,landed);
-                            radius=lerp(radius,.005+.008*seed+.011*glint,sparkle);
+                            radius=lerp(radius,.005+.004*seed+.003*glint,sparkle);
                         }
                     }
                     else
@@ -577,12 +588,38 @@ Shader "Hidden/FlowFinal/Market"
                 float haze=smoothstep(.18,.96,blur);
                 float spread = 1+2.9*haze;
                 output.defocus = saturate(2*haze);
-                output.positionCS = TransformObjectToHClip(float3(position+input.corner*radius*spread,liftZ));
+                // On the double-height wall the centres keep their normalised
+                // coordinates. Only the local stroke and its point size need
+                // the inverse aspect correction. Follow the hub on arrival.
+                float2 dotOffset=input.corner*radius*spread;
+                if (_RoomWall>1.5)
+                {
+                    float rowY=fromHub ? _WordBursts[word].y : node.y;
+                    if (_TailBloomAge>=0 && abs(group-_ReadMain)<.5)
+                        rowY=lerp(rowY,.5*(_OpeningFrame.y+_OpeningFrame.w),smoothstep(.19,1.1,_TailBloomAge));
+                    position.y=lerp(position.y,rowY,.5*(1-dispersal)*gather);
+                    dotOffset.y*=.5;
+                }
+                float3 filmTint=1;
+                if(film)
+                {
+                    float2 flightUV;
+                    float mass,scale;
+                    float2 random=float2(seed,phase*.15915494);
+                    // The first clock peels all rows from the picture together.
+                    // The second one ends on each existing selection beat.
+                    float land=smoothstep(.08+.42*seed,2.18+.64*random.y,localAge);
+                    FilmStroke(FrameUV(position),FrameUV(node.xy),random,land,flightUV,filmTint,mass,scale);
+                    position=lerp(_OpeningFrame.xy,_OpeningFrame.zw,flightUV);
+                    dotOffset*=scale;
+                    transferLight*=mass;
+                }
+                output.positionCS = TransformObjectToHClip(float3(position+dotOffset,liftZ));
                 output.corner = input.corner;
                 output.opacity = transferLight*births*entry*(1-leave);
                 output.opacity *= 1-.36*_FocusPeak*(1-saturate(node.z+node.w))*(1-dispersal);
                 output.opacity *= 1+.23*_MarketPhoneCue*(1-step(.25,abs(group-5)));
-                output.opacity = lerp(output.opacity,.19+.60*seed,dispersal)*_Reveal;
+                output.opacity = lerp(output.opacity,.17+.39*seed,dispersal)*_Reveal;
                 float shade = 1-saturate(_ThoughtOffsets[word].w)*(1-dispersal);
                 output.opacity *= shade*(1+.08*inflate)/(spread*spread*lerp(1,.34,output.defocus));
                 // Let the surrounding letters dissolve completely before the tails arrive.
@@ -598,13 +635,13 @@ Shader "Hidden/FlowFinal/Market"
                 }
                 output.tint=lerp(.72,1,gather)*tint;
                 output.tint = lerp(output.tint,.86,dispersal*.66);
-                output.tint *= pow(shade,1.45)*dim;
+                output.tint *= pow(shade,1.45)*dim*filmTint;
                 if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
                 {
                     float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
                     output.opacity*=MarketLetterFade(clock,seed);
-                    // Only release free grains from a hidden word, never rebuild its strokes.
-                    if (_WordBursts[word].z>0) output.opacity*=smoothstep(.09,.52,dispersal);
+                    output.tint*=lerp(float3(1,1,1),float3(.77,.72,.62),dispersal);
+                    output.defocus=max(output.defocus,.23*dispersal);
                 }
                 return output;
             }
@@ -948,7 +985,7 @@ Shader "Hidden/FlowFinal/Market"
                 if (anchor.z <= .001) return anchor.xy;
                 float dispersal;
                 int group = (int)floor(anchor.z*16+.5)-1;
-                return CascadeGlyph(anchor.xy+_ThoughtOffsets[group].xy,group,dispersal);
+                return CascadeGlyph(anchor.xy+_ThoughtOffsets[group].xy,group,frac(anchor.xy*float2(47.1,61.3)),dispersal);
             }
 
             float2 MaterialInlet(float u,float seed,float clock,float2 gaze,float leaving)
@@ -1307,7 +1344,7 @@ Shader "Hidden/FlowFinal/Market"
                 if (!formation)
                 {
                     Varyings scene = SceneVertex(input);
-                    if (input.detail.x > 0 && tag >= 1 && _InkProgress >= 1 && _ThoughtAge < 8 && _ThoughtAge >= 0)
+                    if (!FromHeldShot() && input.detail.x > 0 && tag >= 1 && _InkProgress >= 1 && _ThoughtAge < 8 && _ThoughtAge >= 0)
                     {
                         float localAge = MarketWordAge(tag-1);
                         float catchUp = smoothstep(.27+.22*input.detail.w,1.44+.27*input.detail.w,localAge);
@@ -1462,12 +1499,14 @@ Shader "Hidden/FlowFinal/Market"
                         shade = lerp(shade, _ImageDotFormation > .5 ? 0 : _Reveal *
                             SceneBackdrop(position,_Branch,saturate(_Shed),_Time.y),scene);
                     half3 room=0;
-                    if (_WeaveInk>.001 && _ThoughtAge>=0 && _WordCascade.w<.5)
+                if (_ThoughtAge>=0 && (_RoomWall>.5 || (_WeaveInk>.001 && _WordCascade.w<.5)))
                     {
-                        room=SAMPLE_TEXTURE2D(_RoomLight,sampler_WeaveMap,FrameUV(position)).rgb;
+                    float2 view=FrameUV(position);
+                if (_RoomWall>.5 && _RoomWall<1.5) view.y=.5+.5*view.y;
+                    room=SAMPLE_TEXTURE2D(_RoomLight,sampler_WeaveMap,view).rgb;
                         float visibility=1-.31*max(quiet,saturate(_PassingShade));
                         if (_TailBloomAge>=0) visibility=.93;
-                        room*=_WeaveInk*visibility*(1-scene);
+                    room*=(_RoomWall>.5 ? 1 : _WeaveInk*visibility)*(1-scene);
                     }
                     return half4(shade.xxx+room,1);
                 }

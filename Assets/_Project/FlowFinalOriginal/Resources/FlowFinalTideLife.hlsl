@@ -56,24 +56,29 @@ void TideLifeMotion(Grain g,float t,float eye,inout float3 p,inout float light)
     }
     else
     {
-        // A short squeeze expels water. Recovery is slower, and fluid
-        // displacement reaches the ends of the oral arms a little later.
+        // Pulse and wake share a phase at the rim, including the attachment
+        // points of the filaments. Only the free ends trail the current.
         float phase=t*(1.57+.23*sin(station))+station*1.63;
-        float lengthDown=max(0,-q.y);
-        float lag=phase-1.72*lengthDown;
-        float pulse=.5+.5*sin(lag+.28*sin(lag));
-        float squeeze=pulse*pulse;
+        float lengthDown=max(0,-q.y-.036);
+        float lag=phase-1.92*lengthDown;
+        float squeeze=.5+.5*sin(lag+.39*sin(lag));
         float jet=sin(phase-.74);
-        float r=length(q.xz);
-        q.xz*=1-.196*squeeze*saturate(1.3*r+.25);
-        q.y+=max(0,q.y)*.14*squeeze;
-        float slack=smoothstep(.02,1.92,lengthDown);
-        q.x+=slack*(.27*sin(lag+.21*q.z)+.30*cos(.49*t+station));
-        q.z+=slack*.18*cos(lag+.8*q.x);
-        q.y+=slack*(.086*sin(lag)-.034*jet);
-        q.xy=TideLifeRotate(q.xy,.25*sin(.46*t+station)+.19*cos(station));
+        float radius=length(q.xz);
+        float skirt=smoothstep(.03,.35,radius)*(1-smoothstep(.04,.60,q.y));
+        float slack=smoothstep(0,1.81,lengthDown);
+        // The skirt tucks in further than the crown. The crown rises
+        // before the rim follows, then settles as water fills the bell.
+        q.xz*=1-squeeze*(.046+.178*skirt)*(1-.67*slack);
+        q.y+=max(0,q.y)*.148*squeeze-.037*skirt*(1-slack)*cos(lag);
+        q.x+=slack*(.17*sin(lag+.79*q.z)+.31*cos(.49*t+station-.81*lengthDown));
+        q.z+=slack*.16*cos(lag+.86*q.x);
+        q.y+=slack*(.072*sin(lag)-.056*jet);
+        q.xy=TideLifeRotate(q.xy,.153*sin(.46*t+station)+.16*cos(station));
         float drift=.32*sin(.47*t+station);
-        p+=q+float3(drift,.137*jet+.28*cos(.64*t+station),.29*cos(station-.53*t));
-        light*=(.94+.61*squeeze+.48*eye)*smoothstep(1.61,3.9,depth)*(1-smoothstep(10,20,depth));
+        // Distant bells drift up past the lens instead of blinking off
+        // over the reef as their anchor reaches the near plane.
+        float rise=1.63*(1-smoothstep(3,16,depth));
+        p+=q+float3(drift,rise+.079*jet+.17*cos(.49*t+station),.29*cos(station-.53*t));
+        light*=(.99+.30*squeeze+.48*eye)*smoothstep(1.95,6.8,depth)*(1-smoothstep(12,24,depth));
     }
 }

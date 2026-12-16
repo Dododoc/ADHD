@@ -56,7 +56,7 @@ public sealed partial class OriginalMediaArtFlow
     void UpdateWordSound()
     {
         int word = SoundFocus(out float age);
-        if (lower) lower.GazeFocus(word, age);   // 12/15 (아래 화면 담당): 응시 소리는 LowerScreenSound가 틂. 원래 소리는 Awake에서 끔 (파일은 그대로)
+        if (lower) lower.GazeFocus(word, word==0 ? 0 : ThoughtFringe.SoundTime(age));   // 12/15 (아래 화면 담당): 응시 소리는 LowerScreenSound가 틂. 원래 소리는 Awake에서 끔 (파일은 그대로)
         if (word == 0 || !wordSound) { StopWordSound(); return; }
         if (word != soundingWord || age < previousAge - .08f)
         {
@@ -122,9 +122,24 @@ public sealed partial class OriginalMediaArtFlow
 
     // One continuous ground for the entire wall. The upper projection is light
     // drawn on black, so its radiance adds to the ground in the same pass.
-    internal static void PaintWall(Material baseLight, int width, int height)
+    internal static void PaintWall(Material baseLight, int width, int height, RenderTexture scenery=null)
     {
         const float inset = ADHD.Output.ExhibitionOutput.FilmInset;
+        if(scenery)
+        {
+            // Two windows into the same projection. No texture draw crosses
+            // into the lower player's 16:9 rectangle, even at preview sizes.
+            float wing=Mathf.Floor(width*inset);
+            float half=height/2;
+            float bottom=height-half;
+            var previous=GUI.color;
+            GUI.color=Color.white;
+            float u=wing/width;
+            GUI.DrawTextureWithTexCoords(new Rect(0,half,wing,bottom),scenery,new Rect(0,0,u,.5f),false);
+            GUI.DrawTextureWithTexCoords(new Rect(width-wing,half,wing,bottom),scenery,new Rect(1-u,0,u,.5f),false);
+            GUI.color=previous;
+            return;
+        }
         float feather = 128f * height / ADHD.Output.ExhibitionOutput.WallHeight;
         float strip = Mathf.Min(.5f * width, Mathf.Ceil(width * inset + feather));
         // Both strips use absolute wall coordinates. Skip the fully transparent
@@ -173,7 +188,7 @@ public sealed partial class OriginalMediaArtFlow
             && camp.ResultFormationAge >= ThoughtTiming.FlightSeconds;
         if (!dissolving && Phase != "ending" && Phase != "diary")
         {
-            if (endingField) ReleaseEndingField();
+            if (endingField || endingDraw!=null) ReleaseEndingField();
             currentAge = currentLight = 0f;
             return;
         }
@@ -197,6 +212,27 @@ public sealed partial class OriginalMediaArtFlow
     void DrawEndingCurrent()
     {
         if (!wall || currentAge <= 0f) return;
+        var room=art ? art.VisitorLandscape : null;
+        if(lower.Centred && room!=null)
+        {
+            // Composite the same collection layer for camp, ending and diary.
+            bool gamma=GL.sRGBWrite;
+            var previousTargetWall=RenderTexture.active;
+            try
+            {
+                GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
+                room.Hold(Mathf.SmoothStep(0,1,currentAge/ThoughtTiming.FilmDelay));
+                if(campFilmWords!=null)
+                {
+                    endingDraw ??= new CommandBuffer { name="FlowFinal | campsite memories" };
+                    endingDraw.Clear();
+                    campFilmWords.AppendCampWords(endingDraw,null,campWordAge,1f-Mathf.SmoothStep(0,1,campFade),room.Aperture);
+                    Graphics.ExecuteCommandBuffer(endingDraw);
+                }
+            }
+            finally {RenderTexture.active=previousTargetWall; GL.sRGBWrite=gamma;}
+            return;
+        }
         int width = Screen.width, height = Screen.height/2;
         if (!endingField || endingField.width != width || endingField.height != height)
         {
@@ -209,7 +245,8 @@ public sealed partial class OriginalMediaArtFlow
             endingField.Create();
         }
         endingDraw.Clear();
-        MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight, true);
+        var scenery=art ? art.VisitorLandscape?.Hold(Mathf.SmoothStep(0,1,currentAge/ThoughtTiming.FilmDelay)) : null;
+        MarketWordGathering.DrawCurrent(endingDraw, endingField, endingDust, wall, currentAge, currentLight, true, scenery);
         campFilmWords?.AppendCampWords(endingDraw,endingField,campWordAge,1f-Mathf.SmoothStep(0,1,campFade));
         var previousTarget = RenderTexture.active;
         bool previousGamma = GL.sRGBWrite;
@@ -230,6 +267,7 @@ public sealed partial class OriginalMediaArtFlow
         }
         if (blend > 0f)
         {
+            if(scenery) GL.sRGBWrite=previousGamma;
             GUI.color = new Color(1,1,1,blend);
             GUI.DrawTexture(area,endingField);
         }
@@ -243,17 +281,20 @@ public sealed partial class OriginalMediaArtFlow
         GUI.depth = -60;
         if (Event.current.type == EventType.Repaint)
         {
-            DrawEndingCurrent();
+            if(!art || !art.WallPage) DrawEndingCurrent();
+            if(wall && !(art && (art.WallOpening || art.WallPage)) && Phase!="survey/intro")
+            {
+                var room=art ? art.VisitorLandscape : null;
+                if(room!=null && room.Wall && room.Aperture.Available)
+                    room.Aperture.Paint(room,lower);
+                else PaintWall(wall,Screen.width,Screen.height,room?.Wall);
+            }
             if(art)
             {
                 art.OpeningFilm?.DrawRises();
                 art.CampArrivalFilm?.DrawRises();
             }
             campFilmWords?.DrawRises();
-            // The side strips belong to the 16:9 film. This overlay is drawn
-            // after the landscape, so it must wait for the actual handoff.
-            if (wall && !(art && art.WallOpening) && Phase!="survey/intro")
-                PaintWall(wall,Screen.width,Screen.height);
             if (camp) camp.PaintAsidesOverlay();   // 12/15 짧은 생각 · 마지막 질문 (벽 그림 위)
             PaintFlowThoughts();   // 12/15 흐르는 생각 (OriginalMediaArtFlowThoughts.cs)
         }

@@ -744,7 +744,7 @@ public sealed class FlowRehearsal
     global::FlowSurveyValidation.TransitionCheck post;
     global::MindSpaceSurvey.Question page;
     MindSpaceSurvey.Question owner;
-    bool eyes, pendingPost, below, subscribed;
+    bool eyes, pendingPost, below, subscribed, wallPointer;
     double acceptAt, hintUntil, assistQuietUntil;
     float holdSeconds;
     int samples, received;
@@ -811,6 +811,17 @@ public sealed class FlowRehearsal
         Note("INPUT eyes="+eyes+" reason="+reason);
     }
 
+    // Branch words share one bottom-up viewport across both projectors.
+    // Preserve out-of-wall samples as misses, including mouse positions.
+    internal static bool WallPoint(Vector2 pixel,out Vector2 uv)
+    {
+        int w=Screen.width, h=Screen.height;
+        uv=default;
+        if(!(pixel.x>=0 && pixel.x<w && pixel.y>=0 && pixel.y<h)) return false;
+        uv=new Vector2(pixel.x/w,pixel.y/h);
+        return true;
+    }
+
     void Capture(global::UniGazeReply r)
     {
         if (!eyes || !source || !source.IsCalibrated || !flow || !lower || !flow.Artwork || r.sampleTime<acceptAt) return;
@@ -823,11 +834,20 @@ public sealed class FlowRehearsal
             if (!Exhibition) Note("TR_FRAME "+global::FlowSurveyValidation.FrameState(r));
             return;
         }
+        // The tracker callback can precede Tick on a handoff frame.
+        if(wallPointer!=flow.Artwork.WallPage) return;
         bool ok=r.calibrated && r.valid && r.reason!="eyes-closed" && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
         Vector2 screen=new Vector2((.5f+r.probeX)*Screen.width,(.5f-r.probeY)*Screen.height);
         Vector2 uv=default;
         bool isLower=false;
-        if (ok && camera.pixelRect.Contains(screen))
+        // Choices and their subsequent flight use the same continuous wall.
+        // Dwell remains gated by the actual choice state.
+        if (wallPointer)
+            ok=ok && WallPoint(screen,out uv);
+        else if (ok && lower.Centred && page==null && !flow.Artwork.WallOpening &&
+                 lower.TryScreenPointInFrame(screen,out uv))
+            isLower=true;
+        else if (ok && camera.pixelRect.Contains(screen))
             uv=camera.ScreenToViewportPoint(screen);
         else if (ok && flow.Artwork.WallOpening && screen.x >= 0 && screen.x < Screen.width &&
                  screen.y >= 0 && screen.y < camera.pixelRect.yMin)
@@ -890,7 +910,8 @@ public sealed class FlowRehearsal
             Note($"POSTURE {r.id} {phase} recenter");
         }
         bool hadCorrection=correction.Used>=0;
-        float offset=correction.Apply(ref uv,ref ok,isLower,Screen.height/camera.pixelRect.height,r,branch && follow);
+        float scale=wallPointer ? 1f : Screen.height/camera.pixelRect.height;
+        float offset=correction.Apply(ref uv,ref ok,isLower,scale,r,branch && follow);
         // A pose fit needs three fresh frames after interruption. Do not let the
         // uncorrected warm-up coordinates dominate the recovered screen position.
         if(branch && !hadCorrection && correction.Used>=0) stream.Recenter();
@@ -944,6 +965,11 @@ public sealed class FlowRehearsal
             art.CompanionCampStarted+=RecordCamp;
             subscribed=true;
         }
+        // MA-6 temporarily restores the film without leaving mart/choose.
+        // Discard samples from the previous coordinate system on both edges.
+        bool wasWall=wallPointer;
+        wallPointer=art.WallPage;
+        if(wallPointer!=wasWall) below=false;
         if (phase!=flow.Phase)
         {
 #if UNITY_EDITOR
@@ -955,6 +981,7 @@ public sealed class FlowRehearsal
             ResetRead();
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }
         }
+        else if(wallPointer!=wasWall) ResetRead();
         var key=ExhibitionCalibration.ReadModeKey();
         if (key.HasValue) assistQuietUntil=0;
         if(!returning.Waiting && CheckRefresh(key,art))return;

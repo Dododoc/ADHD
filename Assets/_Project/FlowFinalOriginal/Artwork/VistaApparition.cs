@@ -39,7 +39,7 @@ internal sealed class VistaApparition : IDisposable
         new(Subject.Comet,     .41f,.84f,.245f,0x84deff),
         new(Subject.Corona,    .61f,.195f,.251f,0xffb18a),
         new(Subject.CloudBank, .18f,.39f,.89f,0xb2bfff),
-        new(Subject.SunCloud,  .91f,.425f,.79f,0xffba77),
+        new(Subject.SunCloud,  .938f,.173f,.77f,0x93a7bd),
         new(Subject.MoonCloud, .32f,.47f,1.12f,0xa8befb),
         new(Subject.Quartz,    .47f,.195f,.28f,0x99dbff),
         new(Subject.Bat,       .38f,.36f,.112f,0xdda978),
@@ -77,6 +77,9 @@ internal sealed class VistaApparition : IDisposable
         if(companion==Subject.Limestone) room=new Setting(Subject.Limestone,0,0,0,0xe5b984);
         if(companion==Subject.Wisteria) room=new Setting(Subject.Wisteria,0,0,0,0xc5a0ff);
         subject=room.subject;
+        // The sky is built from world-space cloud volumes. Do not draw a
+        // second, screen-anchored cloud bank in front of the same horizon.
+        if(subject is Subject.CloudBank or Subject.MoonCloud or Subject.SunCloud) return;
         landmark=SurveyPointField.Landmark(profile,subject);
         anchored=landmark.w>0;
         if(anchored) ink.SetVector("_FootSlope",SurveyPointField.FootSlope(profile,landmark));
@@ -115,8 +118,9 @@ internal sealed class VistaApparition : IDisposable
     {
         if(samples==null || release>=7.9f || opacity<=0) return;
         if(subject==Subject.Stag && age<7.5f) return;
-        if(openSea && (subject==Subject.Whale ? age<9f || age>17.4f :
-            subject==Subject.Jelly ? age<19.5f : age<17.3f || age>25.2f)) return;
+        // Cull only outside the zero-alpha ends of the swim paths.
+        if(openSea && (subject==Subject.Whale ? age<8.42f || age>18.06f :
+            subject==Subject.Jelly ? age<18.36f || age>29.24f : age<17.86f || age>25.8f)) return;
         if(anchored)
         {
             if(view==null) return;

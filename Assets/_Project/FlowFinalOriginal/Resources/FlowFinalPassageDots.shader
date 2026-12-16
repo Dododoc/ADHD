@@ -14,10 +14,10 @@ Shader "Hidden/FlowFinal/PassageDots"
             #include "UnityCG.cginc"
             #include "../../Art/UpperProjection/ThoughtFormationInk.hlsl"
 
-            StructuredBuffer<uint> _Reliefs;
+            StructuredBuffer<uint2> _Reliefs;
             uint _GrainCount;
             float4 _View, _Path[7];
-            float _Seconds, _TailSide, _Fields;
+            float _Seconds, _TailSide, _Fields, _InRoom;
             struct Dot { float4 pos:SV_POSITION; float2 disc:TEXCOORD0; float4 ink:TEXCOORD1; };
 
             float3 noise3(uint id)
@@ -41,35 +41,43 @@ Shader "Hidden/FlowFinal/PassageDots"
                 // rest before the camera passes them. Their depth and drift are
                 // analytic so the same remnants survive a seek or a target swap.
                 float3 wind=noise3(id+575279u);
-                bool ember=wind.x<.19;
+                bool ember=wind.x<.095;
                 if (!ember && elapsed>1.45) return o;
                 float since=max(0,elapsed-(.08+.48*wind.y));
                 float driftAge=ember ? since : 0;
                 float offsetTime=elapsed-driftAge+.17*(1-exp(-driftAge*5.88));
 
-                uint grain=_Reliefs[id];
-                float2 local=float2(grain&1023u, (grain>>10)&1023u)/1023.0-.5;
-                float light=((grain>>20)&63u)/63.0;
-                float relief=(grain>>26)/63.0;
+                uint2 sampleXYZ=_Reliefs[id];
+                uint grain=sampleXYZ.x;
+                float3 xyz=float3(grain&1023u, (grain>>10)&1023u, (grain>>20)&1023u)/1023.0-.5;
+                float2 local=xyz.xy;
+                float light=(sampleXYZ.y&255u)/255.0;
+                float3 normal=float3((sampleXYZ.y>>8)&255u,(sampleXYZ.y>>16)&255u,sampleXYZ.y>>24)/127.5-1;
                 float3 seed=noise3(id);
                 float3 branch=noise3((uint)_View.z+547u);
                 float3 phase=noise3((uint)_View.z*11u+layer);
                 float side=layer>=4u ? -_TailSide : (branch.x>=.5 ? 1 : -1);
                 float rise=layer==5u ? 1 : (branch.y<.5 ? -1 : 1);
 
-                // A point has its own relief, angular velocity and near-plane
-                // release. The viewer passes between objects, along +Z.
-                float yaw=.21*sin(.65*offsetTime+phase.x*6.283);
-                float tilt=.12*sin(.93*offsetTime+phase.y*6.283);
+                // Rotate positions and normals together. Local +Z faces the
+                // viewer, while camera depth increases into the thought space.
+                float yaw=side*.47*sin(.90*offsetTime+1.02+.44*(phase.x-.5));
+                float pitch=.145*sin(.82*offsetTime+phase.y*6.283);
                 float sy,cy,sr,cr;
                 sincos(yaw,sy,cy);
-                sincos(tilt,sr,cr);
-                float h=(.54-relief)*.126+.021*(seed.y-.5);
-                float3 p=float3(local.x*cy+h*sy,local.y,h*cy-local.x*sy);
-                p.xy=float2(p.x*cr-p.y*sr,p.y*cr+p.x*sr);
+                sincos(pitch,sr,cr);
+                float3 right=float3(cy,0,sy);
+                float3 up=float3(sr*sy,cr,-sr*cy);
+                float3 toward=float3(-sy*cr,sr,cy*cr);
+                float3 p=float3(dot(xyz,right),dot(xyz,up),-dot(xyz,toward));
+                float3 n=float3(dot(normal,right),dot(normal,up),dot(normal,toward));
                 p*=path.z;
                 float2 axis=path.xy*float2(side,rise);
-                if (layer==5u) axis.y+=.065;
+                // Open the supporting studies above and below the central figure.
+                // Scale is isotropic in both the single and double-height layouts.
+                if (_InRoom>.5)
+                    axis.y=rise*(layer==6u ? -.42 : sign(path.y)*(.38+.9*abs(path.y)));
+                else if (layer==5u) axis.y+=.065;
                 if (layer==6u) axis.x+=.065*_TailSide;
                 axis+=float2(.077*(phase.x-.5),.11*(phase.z-.5));
                 axis+=float2(.058*sin(.76*t+branch.z*6.28),.04*cos(.92*t+phase.y*6.28));
@@ -78,23 +86,33 @@ Shader "Hidden/FlowFinal/PassageDots"
                 // retains its original, more central course.
                 if (layer<4u || layer==5u)
                 {
-                    axis.x+=sign(axis.x)*(.12+.30*max(0,-offsetTime));
+                    axis.x+=sign(axis.x)*(.12+lerp(.30,.065,_InRoom)*max(0,-offsetTime));
                     axis.y+=sign(axis.y)*.035;
                 }
+                if (_InRoom>.5 && layer<6u)
+                {
+                    // Leave room to read both sides of the object before it
+                    // crosses the side edge. Keep the centre open for the hero.
+                    axis.x*=layer<4u ? .73 : .85;
+                    axis.y*=layer<4u ? 1.10 : 1;
+                }
+                // The kitten reaches across the lower left of this plate.
+                // Send the seated study through the open canopy above its ears.
+                bool felineRoom=_InRoom>.5 && _View.z==14;
+                if (felineRoom && layer==1u) axis.y=.814+.027*sin(.77*t);
                 p.xy+=axis;
                 p.z+=1-offsetTime*(layer==6u?.51:.61);
 
                 // Outer flecks slip into the wake first. A scattered seam
                 // breaks the contour without moving any point back to centre.
-                float drift=smoothstep(-.06,.95,offsetTime+.55*(seed.y-.5)+.21*length(local));
+                float drift=smoothstep(.09,1.19,offsetTime+.38*(seed.y-.5)+.13*length(local));
                 float3 dust=seed-.5;
-                float haze=smoothstep(.77,.99,seed.z);
-                float approach=1-smoothstep(-3.55,-1.45,offsetTime+.66*seed.x);
-                float loosen=drift*(.65+seed.z)+.17*approach;
-                p.xy+=dust.xy*(loosen+.056*haze);
-                p.xy+=.0027*sin(t*1.5+seed.yx*6.28+local*5.7);
-                p.xy+=drift*(.32*axis+.15*float2(-local.y,local.x));
-                p.z+=dust.z*(.48*loosen+.21*haze);
+                float approach=1-smoothstep(-3.60,-2.45,offsetTime+.42*seed.x);
+                float loosen=drift*(.11+.18*seed.z)+.035*approach;
+                p.xy+=dust.xy*loosen;
+                p.xy+=.00065*sin(t*1.5+seed.yx*6.28+local*5.7);
+                p.xy+=drift*(.17*axis+.24*float2(-local.y,local.x));
+                p.z+=dust.z*.34*loosen;
                 float floatOff=smoothstep(0,.83,driftAge);
                 if (ember)
                 {
@@ -112,19 +130,27 @@ Shader "Hidden/FlowFinal/PassageDots"
                 if (p.z<.15) return o;
                 float2 view=p.xy/p.z;
                 view.x*=_View.y/_View.x;
-                if (any(abs(view)>.51)) return o;
+                float fieldLimit=.5+.5*_InRoom;
+                if (abs(view.x)>.51 || abs(view.y)>fieldLimit+.01) return o;
 
-                float reveal=smoothstep(-3.6,-1.42,offsetTime+.56*seed.x)
+                float reveal=smoothstep(-3.28,-1.32,offsetTime+.44*seed.x)
                              *smoothstep(.5,1.9,t)*(1-smoothstep(12.1,13,t));
+                if (felineRoom)
+                {
+                    // Wait for the previous silhouette to clear the landing
+                    // area, including the curling string below the cat tree.
+                    if (layer==1u) reveal*=smoothstep(-1.56,-.61,offsetTime);
+                    if (layer==2u || layer==3u) reveal*=smoothstep(-1.57,-.67,offsetTime);
+                }
                 float clear=(1-smoothstep(.38,1.42,offsetTime+.32*seed.y))*smoothstep(.15,.62,p.z);
                 float nearLight=lerp(.74,1.0,smoothstep(-2.6,0,offsetTime));
-                // Planes 0-2 were sampled mostly on contours. The later
-                // chalk studies and all tail illustrations have a higher
-                // exposure floor. Align their tones before applying distance.
-                float tone=saturate((light-(layer<3u ? .17 : .26))*1.08);
-                float ridge=smoothstep(.24,.77,tone);
+                float key=saturate(dot(n,float3(-.43,.68,.59)));
+                float rim=1-smoothstep(.015,.47,abs(n.z));
+                float facing=smoothstep(-.45,.35,n.z);
+                float tone=saturate(light*(1.02+.35*key-.18*light)+.13*rim);
+                float ridge=max(.78*rim,smoothstep(.24,.77,tone));
                 float keep=formationStipple(tone,ridge,wind.z);
-                float grade=layer<3u ? .91 : layer==6u ? 1.13 : 1.0;
+                float grade=(layer==6u ? 1.14 : 1.06)*lerp(.11,1,facing);
                 float level=(.76+.34*seed.x)*nearLight*reveal*clear*grade*(1-.57*drift)*keep;
                 float3 ink=formationShoulder(formationInk(tone)*level);
                 float radius=formationRadius(ridge,seed.y)*clamp(rsqrt(p.z),.70,1.44)*(.78+.22*keep);
@@ -139,7 +165,7 @@ Shader "Hidden/FlowFinal/PassageDots"
                 if (ink.r<.006) return o;
                 o.ink=float4(ink,saturate(ink.r*7));
                 o.disc=float2(vertex==1u||vertex==2u||vertex==4u?1:-1,vertex==2u||vertex==4u||vertex==5u?1:-1);
-                view.y=.5+(view.y-.5)/_Fields;
+                view.y=(view.y+.5*(_Fields-1)*(1-_InRoom))/_Fields;
                 o.pos=float4(2*(view+o.disc*radius/float2(_View.x,_View.y*_Fields)),0,1);
                 #if UNITY_UV_STARTS_AT_TOP
                     o.pos.y=-o.pos.y;

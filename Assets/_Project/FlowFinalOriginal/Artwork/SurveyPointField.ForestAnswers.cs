@@ -54,50 +54,74 @@ internal sealed partial class SurveyPointField
         }
         var root = new Vector3(x, ForestAnswerFloor(variant, spread, x, z), z);
         float height = Range(3.25f, 4.95f), phase = Range(0, Tau);
-        Vector3 lean = new Vector3(.14f * C(phase), 1, .07f * S(phase)) * height;
-        Vector3 tip = root + lean;
-        Color bark = Color.Lerp(Bark, Birch, .38f);
-        // A thin lit rim and tapered trunk keep these mid-storey trees readable
-        // among the taller authored crowns. Blades and twigs move with one crown phase.
+        // Both the bark and each joint follow one bent spine. Derive extra
+        // variation from phase to keep later trees and landmarks on their seed.
+        Vector3 lean = new Vector3(.18f * C(phase), 0, .13f * S(phase));
+        Vector3 bend = new Vector3(.055f * S(phase), 0, -.048f * C(phase));
+        Vector3 Spine(float h) => root + height * (Vector3.up * h + lean * (h * h) +
+            bend * (S(5.8f*h) + .22f*S(12.7f*h)));
+        Color bark = Color.Lerp(Bark, Birch, .24f);
         for (int i = 0; i < 480; i++)
         {
             float u = R(), a = Range(0, Tau);
-            float radius = height * (.005f + .019f * (1 - u) + .014f * Mathf.Exp(-22 * u));
-            Vector3 p = root + Vector3.up * (height * u) + new Vector3(lean.x, 0, lean.z) * (u * u);
+            float radius = height * (.002f + .019f * (1 - u) + (.026f+.014f*C(5*a+phase))*Mathf.Exp(-19*u));
+            Vector3 p = Spine(u);
             p += new Vector3(C(a), 0, S(a)) * radius;
-            Fleck(p, bark, .23f + .49f * Mathf.Pow(.5f + .5f * C(a + .8f), 2), Motion.Wood, phase, 0, .85f);
+            Fleck(p, bark, .18f + .39f * Mathf.Pow(.5f + .5f * C(a + .8f), 2), Motion.Wood, phase, 0, .85f);
         }
         for (int branch = 0; branch < 8; branch++)
         {
-            float u = .31f + branch * .076f, a = phase + branch * 2.40f + Range(-.25f, .25f);
-            Vector3 stem = Vector3.Lerp(root, tip, u);
-            stem -= new Vector3(lean.x, 0, lean.z) * (u * (1 - u));
+            float u = .32f + branch*.09f + .043f*S(phase+branch*2.47f);
+            float a = phase + branch*2.40f + Range(-.52f, .52f);
+            Vector3 stem = Spine(u);
             Vector3 outward = new Vector3(C(a), 0, S(a));
             Vector3 lateral = new Vector3(-outward.z, 0, outward.x);
-            float span = height * Range(.24f, .39f) * (1.24f - .64f * u);
-            Vector3 shoulder = stem + (outward * .48f + Vector3.up * .10f) * span;
-            Vector3 end = stem + (outward + Vector3.up * .38f) * span;
-            Fibre(stem, shoulder, end, 37, bark, .61f, Motion.Wood, phase);
+            float span = height * Range(.25f,.42f) * (1.31f - .78f*u);
+            float lift = .48f + .36f*u + .30f*S(1.64f*a);
+            Vector3 shoulder = stem + (outward*.43f + lateral*(.23f*C(a)) +
+                Vector3.up*(.38f*lift-.18f*C(2.7f*a)))*span;
+            Vector3 end = stem + (outward*(1.17f-.51f*u) + Vector3.up*lift)*span;
+            Fibre(stem, shoulder, end, 37, bark, .50f, Motion.Wood, phase);
             for (int twig = 0; twig < 4; twig++)
             {
-                float t = .24f + .16f * twig;
+                float angle = a*2.12f + twig*2.66f;
+                float t = .36f + .19f*twig + .062f*S(angle);
                 int sign = twig % 2 == 0 ? 1 : -1;
-                Vector3 baseP = Vector3.Lerp(Vector3.Lerp(stem, shoulder, t), Vector3.Lerp(shoulder, end, t), t);
-                Vector3 twigAxis = (outward * .38f + lateral * (.29f * sign) + Vector3.up * .20f) * span;
-                Fibre(baseP, baseP + twigAxis * .5f, baseP + twigAxis, 13, SunMoss, .45f, Motion.Leaf, phase, .32f);
+                Vector3 baseP = FernArc(stem, shoulder, end, t);
+                Vector3 twigAxis = (outward*(.18f+.14f*S(angle)) + lateral*(sign*(.27f+.16f*C(angle))) +
+                    Vector3.up*(.18f+.27f*S(1.68f*angle))) * span;
+                Vector3 arch = baseP + twigAxis*.51f + Vector3.up*(span*(.13f+.05f*C(angle)));
+                Vector3 tip = baseP+twigAxis;
+                Fibre(baseP, arch, tip, 13, SunMoss, .33f, Motion.Leaf, phase, .32f);
                 for (int leaf = 0; leaf < 8; leaf++)
                 {
-                    Vector3 leafRoot = baseP + twigAxis * ((leaf + 1f) / 8f);
-                    float hand = leaf % 2 == 0 ? 1f : -1f;
-                    Vector3 axis = (outward * .35f + lateral * hand - Vector3.up * Range(.08f, .43f)).normalized;
-                    float len = height * Range(.023f, .043f);
-                    Color tint = Color.Lerp(FernGreen, SunMoss, Range(.09f, .75f));
+                    float turn = angle + leaf*2.40f;
+                    float node = .30f + .09f*leaf + .056f*S(turn);
+                    Vector3 leafRoot = FernArc(baseP, arch, tip, node);
+                    Vector3 axis = (outward*C(turn) + lateral*S(turn) + .59f*twigAxis.normalized -
+                        Vector3.up*Range(.08f,.75f)).normalized;
+                    Vector3 across = Vector3.Cross(axis,Vector3.up).normalized;
+                    float len = height*Range(.043f,.084f);
+                    Color tint = Color.Lerp(FernGreen, SunMoss, Range(.16f,.80f));
+                    float light = .71f+.22f*C(turn)+.15f*node;
                     for (int k = 0; k < 5; k++)
                     {
                         float v = (k + R()) * .2f;
-                        Vector3 mid = leafRoot + axis * (v * len) + Vector3.up * (S(Mathf.PI * v) * .09f * len);
-                        Fleck(mid + outward * (hand * Signed() * .20f * len * S(Mathf.PI * v)),
-                            tint, Range(.52f, .83f), Motion.Leaf, phase, .44f, .84f);
+                        float bow = S(Mathf.PI*v)*len;
+                        Vector3 mid = leafRoot + axis*(v*len) + Vector3.up*(bow*.18f);
+                        Fleck(mid + across*(Signed()*.30f*bow),tint,light*Range(.48f,.79f),
+                            Motion.Leaf, phase, .32f*node+.10f*v, .83f);
+                        // Lace a second spray through the gaps, with the same
+                        // wind phase and no extra draws from the scene random stream.
+                        Grain shade=grains[grains.Count-1];
+                        float curl=turn+phase;
+                        shade.position=leafRoot+len*(v*(across*C(curl)+axis*.52f+
+                            twigAxis.normalized*.63f)+Vector3.up*(.28f*S(v*Mathf.PI)-v*v*.65f));
+                        shade.ink.w*=.62f;
+                        shade.ink.x*=1.21f;
+                        shade.ellipse.x*=.85f;
+                        shade.ellipse.y*=.85f;
+                        grains.Add(shade);
                     }
                 }
             }
