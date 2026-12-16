@@ -29,3 +29,4 @@
 | 12/16 밤 3차: 필름 효과 버림 (기본 꺼짐, P 키로 켜 볼 수는 있음) | `LowerScreenFilm.cs` `filmOn = false` → `true` |
 | 12/17 발소리 싱크: 걸음마다 영상 디딤(카메라 가장 낮은 순간)에 한 걸음 소리, 카트는 첫 걸음~마지막 걸음 | `python Tools/step_sync_1217.py --revert` (sound_cues 백업 `Art/Audio/work/steps_1217/sound_cues_before.json`) |
 | 12/17 소리 크기 점검: 자갈 발소리 +4.5dB, T-3 친구 발소리 · 후루룩 · 봉지 · 옷 스침 · 정육 외침 올림 | `sound_cues.json` `vol_before_1217`, `voice_lines.json` `gain_before_1217`, `step_sync_1217.py` TARGET G −35 |
+| 12/17 운영 화면 미리보기: 프레임 끝 대신 관객 화면 마지막 카메라 직후에 찍음 (모니터 둘일 때 운영 화면 자신이 거울처럼 찍히던 것) | `OperatorScreen.cs` LateUpdate를 예전 Capture() 코루틴으로 (git 47d… 이전 판) |
