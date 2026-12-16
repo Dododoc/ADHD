@@ -1,0 +1,1337 @@
+{
+ "version": "1216",
+ "note": "위 화면 속생각 문구 손질. ours = Tools/build_flow.py(THOUGHT_TEXT_SET 스위치)로 flow.json에 들어감, teammate = 팀원 코드에 직접 (before → after). 되돌리기: after → before. 줄 번호는 12/16 작성 때 기준이라 바뀌면 before 글자로 찾기",
+ "ours": {
+  "upper_thoughts": [
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "O-3 차 안, 약 알림이 뜬 폰을 봄 (0.3초)",
+    "before": "맞다, 급하게 나오느라\n약을 못 먹었네",
+    "after": "아 맞다, 약…\n안 먹고 나왔네",
+    "why": "관객에게 설명하는 말(급하게 나오느라)을 빼고 알아챈 순간만. 주어 생략 · '아 맞다'"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "O-3 (3.1초, 1.8초 동안)",
+    "before": "어쩔 수 없지…",
+    "after": "하루쯤…\n괜찮겠지",
+    "why": "체념보다 '괜찮겠지' 하고 넘기는 자기 합리화가 뒤 이야기(약 없이 하루)의 복선"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "S0-1 마트 통로를 걸으며 폰 메모 (0.6초)",
+    "before": "고기, 쌈, 음료.\n3시 반까지 계산대",
+    "after": "고기, 쌈, 음료…\n3시 반. 까먹지 말자",
+    "why": "목록을 되뇌고 자기에게 다짐하는 혼잣말. 뒤에서 까먹는 것과 맞물림"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M1-1 정육 진열대에서 고기 고르기 (2.5초)",
+    "before": "이것도 좋고\n저것도 좋고…",
+    "after": "오 이거… 아니\n저게 더 낫나?",
+    "why": "평가하는 문장 대신 눈이 옮겨 다니는 그대로 (지시어 이거 · 저게, 스스로 묻기)"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M2-1c 라면 시식 (2.0초)",
+    "before": "맛있네",
+    "after": "오… 맛있는데?",
+    "why": "예상 밖이라는 느낌(-는데?)이 끌려가는 계기를 보여 줌"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M5-3 고양이 인형 앞에서 머뭇거림 (2.0초)",
+    "before": "진짜 똑같이\n생겼네…",
+    "after": "와… 진짜\n걔랑 똑같네",
+    "why": "'걔' = 주차장 고양이. 속말은 이미 아는 대상을 이름 대신 지시어로 부름"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M5-2k 장난감 둘러보기 (2.3초)",
+    "before": "종류\n다양하네",
+    "after": "요즘 이런 게\n다 나오는구나",
+    "why": "'종류 다양하네'는 리뷰 같은 말. 새로 알게 된 느낌(-구나)으로"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M5-2k (3.9초)",
+    "before": "저건 전에도\n있던 건데",
+    "after": "저거 나 어릴 때도\n있었는데",
+    "why": "'전에도'보다 내 기억에 붙은 말(나 어릴 때)이 생각다움"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "M6-2 고양이 캔맥주를 집음 (5.3초)",
+    "before": "계획엔 없었지만…\n귀여우니까",
+    "after": "살 생각 없었는데…\n뭐, 귀엽잖아",
+    "why": "충동구매 뒤 자기 합리화(-잖아). '계획엔'은 글말"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "K1-1 (a · m · n · k · f) 계산대로 걸어감 (1.0초)",
+    "before": "큰일 났다,\n3시 반 넘었네",
+    "after": "망했다…\n3시 반 넘었잖아",
+    "why": "20대 남자 혼잣말 결. -잖아 = 스스로를 탓하는 말투"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "K2-1a 계산대에서 카트를 봄 (고기만 산 길) (1.0초)",
+    "before": "아 맞다, 음료…\n깜빡했다",
+    "after": "아 맞다, 음료!\n왜 또 까먹냐",
+    "why": "'깜빡했다'는 보고. 자책을 짧게(왜 또) — ADHD 사람이 자주 말하는 패턴"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "K2h-1 (m · n) 민수가 고기 가지러 뜀 (7.4초)",
+    "before": "아… 고기를\n까먹었구나",
+    "after": "아… 고기를\n어떻게 까먹냐",
+    "why": "깨달음보다 자기에게 하는 핀잔이 감정이 셈"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "K3-2s 노을 → 밤 차 안 (3.0초)",
+    "before": "늦어서\n다들 배고프겠네…",
+    "after": "애들 배고프겠다…\n빨리 가야 되는데",
+    "why": "원인 설명(늦어서)을 빼고 걱정 + 조급함. '다들' → '애들'(친구를 부르는 말)"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "C0-1 집게로 고기를 올림 (7.0초)",
+    "before": "타지 않게\n잘 봐야지",
+    "after": "이번엔 안 태운다.\n딴 데 보지 말자",
+    "why": "자기 약점을 아는 사람의 다짐. 바로 뒤에 딴 데를 봄 (복선)"
+   },
+   {
+    "key": "Tools/build_flow.py UPPER_THOUGHTS → flow.json upper_thoughts",
+    "when": "E4-0 다리를 떪 (0.3초)",
+    "before": "다리가 자꾸 떨리네",
+    "after": "가만히 좀\n있자…",
+    "why": "몸을 관찰하는 말(떨리네) 대신 자기에게 하는 지시. 엔딩 검토(ER) 제안 문구"
+   }
+  ],
+  "flowing_extra": [
+   {
+    "key": "Tools/build_flow.py FLOWING → flow.json flowing (FlowPrototype용)",
+    "before": "맞다, 급하게 나오느라 / 오늘 약을 못 먹었네",
+    "after": "아 맞다, 약… / 안 먹고 나왔네"
+   },
+   {
+    "key": "Tools/build_flow.py FLOWING → flow.json flowing (FlowPrototype용)",
+    "before": "어쩔 수 없지...",
+    "after": "하루쯤… / 괜찮겠지"
+   }
+  ],
+  "mart_tails": [
+   {
+    "key": "flow.json mart.tails.m_howmuch.text",
+    "before": "삼겹살 몇 근, 목살 몇 근?",
+    "after": "삼겹살이었나, 목살이었나?",
+    "why": "계산하는 말투 대신 기억이 흐릿한 '-었나'"
+   },
+   {
+    "key": "flow.json mart.tails.m_list.text",
+    "before": "잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..",
+    "after": "고기, 쌈, 음료… 또 뭐였지?",
+    "why": "목록 되뇌기 + 뒤가 비는 느낌. 너무 길었음(27자)"
+   },
+   {
+    "key": "flow.json mart.tails.m_plenty.text",
+    "before": "저번에 고기 좀 부족했으니까 넉넉히 담자",
+    "after": "저번에 모자랐잖아. 넉넉히!",
+    "why": "'-했으니까 -하자' 설명 구조를 끊음"
+   },
+   {
+    "key": "flow.json mart.tails.m_smell.text",
+    "before": "아 라면냄새 장난 아니다",
+    "after": "아 라면 냄새 장난 아니다",
+    "why": "띄어쓰기만"
+   },
+   {
+    "key": "flow.json mart.tails.m_taste.text",
+    "before": "이쪽으로 온 김에 라면 시식이나 하고 가자",
+    "after": "온 김에 한 입만 먹고 갈까?",
+    "why": "'한 입만'은 충동을 작게 포장하는 말"
+   },
+   {
+    "key": "flow.json mart.tails.m_yum.text",
+    "before": "맛있겠다. 이따 고기랑 같이 먹으면 괜찮겠는데?",
+    "after": "고기랑 먹으면… 오 괜찮은데?",
+    "why": "생각이 이어지다 스스로 감탄"
+   },
+   {
+    "key": "flow.json mart.tails.m_shop.text",
+    "before": "코팡이 더 싸려나? 한번 찾아볼까",
+    "after": "코팡이 더 싸지 않나? 잠깐만",
+    "why": "'잠깐만'으로 폰을 꺼내는 순간"
+   },
+   {
+    "key": "flow.json mart.tails.m_notice.text",
+    "before": "갑자기 웬 공지? 중간 성적은 언제 올라오지?",
+    "after": "웬 공지? 성적 떴나?",
+    "why": "짧게 — 생각이 튀는 속도"
+   },
+   {
+    "key": "flow.json mart.tails.m_mallow.text",
+    "before": "마시멜로 구워먹었던 게 좋았지",
+    "after": "그때 마시멜로 진짜 맛있었는데",
+    "why": "'-던 게 좋았지'는 글말. 감각 기억으로"
+   },
+   {
+    "key": "flow.json mart.tails.m_where.text",
+    "before": "아 그때 사진 찍어놓은 거 있었는데 어딨지",
+    "after": "그때 찍은 사진… 어디 있더라?",
+    "why": "말줄임 + '-더라' 회상"
+   },
+   {
+    "key": "flow.json mart.tails.m_pricey.text",
+    "before": "어릴 때도 비쌌지만 여전히 비싸네",
+    "after": "와… 아직도 이렇게 비싸?",
+    "why": "'-지만 여전히'는 글말"
+   },
+   {
+    "key": "flow.json mart.tails.m_kids.text",
+    "before": "요즘은 무슨 캐릭터가 제일 인기있나?",
+    "after": "요즘 애들은 뭐 갖고 노나?",
+    "why": "팀원 쪽 옛 문구가 더 말 같아서 그쪽으로"
+   },
+   {
+    "key": "flow.json mart.tails.m_catdoll.text",
+    "before": "오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네",
+    "after": "어? 이거 아까 그 고양이잖아",
+    "why": "설명(인형 · 봤던 · 생겼네)을 빼고 지시어 '그 고양이'"
+   },
+   {
+    "key": "flow.json mart.tails.m_catdoll_q.text",
+    "before": "이런 고양이 인형, 장난감 코너에 있으려나?",
+    "after": "이렇게 생긴 인형 있으려나?",
+    "why": "12/15 사용자 승인 문구 — 짧게만. 싫으면 이 줄만 되돌리기"
+   },
+   {
+    "key": "flow.json mart.tails.m_s2.text",
+    "before": "어릴 때 갖고 놀던 블록 아직도 나오네?",
+    "after": "어? 이거 나 어릴 때 그 블록인데",
+    "why": "알아본 순간 + 지시어"
+   },
+   {
+    "key": "flow.json mart.tails.m_cute.text",
+    "before": "아 귀엽다.. 맥주 살 겸 이걸로 하나 살까",
+    "after": "아 귀엽다… 하나만 살까?",
+    "why": "핑계(맥주 살 겸)를 빼고 충동만"
+   },
+   {
+    "key": "flow.json mart.tails.m_notice_memo.text",
+    "before": "맞다, 학교 공지 올라온 거 없나?",
+    "after": "맞다, 학교 공지 떴나?",
+    "why": "짧게"
+   }
+  ],
+  "camp_tails": [
+   {
+    "key": "flow.json camp.tails.c_warm.text",
+    "before": "저 불에 고기 구우면 바로 익겠는데",
+    "after": "저 불이면 고기 금방 익겠다",
+    "why": "'-면 -겠는데' 가정문을 짧게"
+   },
+   {
+    "key": "flow.json camp.tails.c_wood.text",
+    "before": "장작 저거 직접 패신 건가…? 나도 도끼질 한번 해 보고 싶다",
+    "after": "저 장작 직접 패셨나? 나도 해 보고 싶다",
+    "why": "너무 김(30자)"
+   },
+   {
+    "key": "flow.json camp.tails.c_family.text",
+    "before": "우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?",
+    "after": "우리 가족도… 언제 또 이렇게 놀러 가려나",
+    "why": "'가족도 가족끼리' 중복, 글말"
+   },
+   {
+    "key": "flow.json camp.tails.c_grad.text",
+    "before": "벌써 날짜가.. 이제 졸업도 얼마 안 남았구나",
+    "after": "벌써 날짜가… 졸업 얼마 안 남았네",
+    "why": "짧게"
+   },
+   {
+    "key": "flow.json camp.tails.c_future.text",
+    "before": "앞으로 뭘 하며 살아야할까",
+    "after": "나 졸업하면 뭐 하지…",
+    "why": "막연한 질문(글말) → 내 일로"
+   },
+   {
+    "key": "flow.json camp.tails.c_laugh.text",
+    "before": "애들은 잘 정리하고 있나? 왜 이리 웃음 소리가 들리지",
+    "after": "쟤네 정리는 안 하고 뭐가 저렇게 웃기지?",
+    "why": "지시어 '쟤네' + 들리는 그대로"
+   },
+   {
+    "key": "flow.json camp.tails.c_child.text",
+    "before": "어릴 때 가족들이랑 캠핑 갔었던 게 생각나네",
+    "after": "어릴 때 우리 가족도 캠핑 갔었는데",
+    "why": "'생각나네'는 생각을 설명하는 말 — 떠오른 내용만"
+   },
+   {
+    "key": "flow.json camp.tails.c_asmr.text",
+    "before": "시험기간에 모닥불 asmr 듣던 거 생각나네",
+    "after": "시험 기간에 듣던 모닥불 ASMR이네",
+    "why": "같은 이유"
+   },
+   {
+    "key": "flow.json camp.tails.c_webtoon.text",
+    "before": "예전에 봤던 그 웹툰 제목이 뭐였지?",
+    "after": "그 웹툰… 제목 뭐였더라?",
+    "why": "혀끝에 맴도는 느낌(-더라)"
+   },
+   {
+    "key": "flow.json camp.tails.c_tomorrow.text",
+    "before": "내일 해야 하는 게 뭐였더라..",
+    "after": "내일 뭐 해야 했더라…",
+    "why": "짧게"
+   },
+   {
+    "key": "flow.json camp.tails.c_star.text",
+    "before": "아 별 많다. 저 별자리 이름이 뭐지",
+    "after": "와 별 많다… 저건 무슨 자리지?",
+    "why": "짧게 · 지시어"
+   },
+   {
+    "key": "flow.json camp.tails.c_insta.text",
+    "before": "맞다, 전에 나중에 보려고 저장해 놓은 거 있었는데",
+    "after": "아 맞다, 저장해 둔 거 있었는데",
+    "why": "'전에 나중에' 설명을 뺌"
+   },
+   {
+    "key": "flow.json camp.tails.c_table.text",
+    "before": "캠핑테이블 괜찮다 무슨 제품이지",
+    "after": "이 테이블 괜찮네… 어디 거지?",
+    "why": "'제품'은 글말"
+   },
+   {
+    "key": "flow.json camp.tails.c_angry.text",
+    "before": "아까 늦어서 애들 화 많이 났을까?",
+    "after": "아까 늦은 거… 애들 화났으려나",
+    "why": "걱정이 맴도는 말줄임"
+   },
+   {
+    "key": "flow.json camp.tails.c_speaker.text",
+    "before": "스피커가 어딨지?",
+    "after": "스피커 어디 뒀더라?",
+    "why": "내가 둔 걸 잊은 느낌(-더라)"
+   },
+   {
+    "key": "flow.json camp.tails.c_minsu.text",
+    "before": "민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다",
+    "after": "민수 뭐 찾나? 저건가… 갖다주자",
+    "why": "짧게 · 끊어지는 생각"
+   }
+  ],
+  "kept": {
+   "upper_thoughts": [
+    "그날 캠핑…\n시작은 좋았는데",
+    "어, 고양이다",
+    "근데 뭐부터\n담으러 가지?",
+    "일단 고기부터…",
+    "코팡이 더 싸네,\n담아 놔야지",
+    "아, 이때\n진짜 재밌었는데",
+    "어? 벌써\n시간이…",
+    "나 때문에\n늦어졌네…",
+    "내가 굽기로 했지…",
+    "그래, 고기는\n내가 맡는다",
+    "아… 다 탔다",
+    "키친타월, 키친타월…",
+    "아… 뭐 하러\n일어났더라?",
+    "＿＿＿ 좀 갖다줘… / 뭐였더라?",
+    "방금 무슨 소리지? / 저쪽인가…? / 아니 이쪽?",
+    "이거 지금 따야 제맛이지",
+    "접시… 저기 있네"
+   ],
+   "mart_tails": [
+    "m_color",
+    "m_put",
+    "m_katalk",
+    "m_homework",
+    "m_team",
+    "m_longtime",
+    "m_longtime_n",
+    "m_bag",
+    "m_dmart",
+    "m_catbeer_q",
+    "m_catcamp",
+    "m_catsend",
+    "m_katalk_memo"
+   ],
+   "camp_tails": [
+    "c_space",
+    "c_pop"
+   ]
+  }
+ },
+ "teammate": {
+  "literals": [
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 71,
+    "before": "\"일단 고기\\n담으러 가볼까\"",
+    "after": "\"일단 고기부터\\n가 볼까\"",
+    "when": "마트 허브에서 영상이 멈추고 처음 생각 9개 중 하나를 고를 때",
+    "why": "할 일 되뇌기(-부터)"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 72,
+    "before": "\"저기 \"+A(0)+\"\\n행사하네?\"",
+    "after": "\"어? 저기\\n\"+A(0)+\"이네?\"",
+    "when": "마트 허브에서 영상이 멈추고 처음 생각 9개 중 하나를 고를 때",
+    "why": "A(0)=라면 1+1 → '어? 저기 / 라면 1+1이네?' 알아챈 순간"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 72,
+    "before": "\"저기는 라면\\n시식행사 중인가?\"",
+    "after": "\"저기 라면\\n시식하나?\"",
+    "when": "마트 허브에서 영상이 멈추고 처음 생각 9개 중 하나를 고를 때",
+    "why": "'시식행사 중'은 안내문 말투"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 74,
+    "before": "\"심심한데 음악 들으면서 할까\"",
+    "after": "\"노래 좀 들으면서 볼까\"",
+    "when": "마트 고르는 화면 가장자리에 떠 있는 주변 생각",
+    "why": "짧게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 74,
+    "before": "\"사람 너무 많다, 어지러워\"",
+    "after": "\"사람 진짜 많네… 정신없다\"",
+    "when": "마트 고르는 화면 가장자리에 떠 있는 주변 생각",
+    "why": "-네 알아챔"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 75,
+    "before": "\"이렇게 놀러 나오는 게 얼마 만이지\"",
+    "after": "\"이렇게 나온 게 얼마 만이야\"",
+    "when": "마트 고르는 화면 가장자리에 떠 있는 주변 생각",
+    "why": "짧게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 75,
+    "before": "\"저기 지나가는 애기 귀엽다\"",
+    "after": "\"어, 저 애기 귀엽다\"",
+    "when": "마트 고르는 화면 가장자리에 떠 있는 주변 생각",
+    "why": "'지나가는'은 장면 설명 — 사용자가 짚은 바로 그 유형"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 26,
+    "before": "\"아, 집에 보일러\\n안 끄고 나왔다!\"",
+    "after": "\"아 보일러…\\n끄고 나왔나?\"",
+    "when": "마트에서 갑자기 끼어드는 생각 (PassingThoughts)",
+    "why": "확신보다 불안한 의심이 실제 속말에 가까움"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 77,
+    "before": "\"몇 근 사기로 했더라? 삼겹살이었나, 목살이었나\"",
+    "after": "\"삼겹살이었나, 목살이었나?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 77,
+    "before": "\"잠깐만… 고기랑, 쌈이랑, 음료랑…\"",
+    "after": "\"고기, 쌈, 음료… 또 뭐였지?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 77,
+    "before": "\"저번에 고기 좀 부족했으니까 넉넉히 담자\"",
+    "after": "\"저번에 모자랐잖아. 넉넉히!\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 78,
+    "before": "\"잠깐만… 사야 할 게 뭐였지?\"",
+    "after": "\"잠깐… 뭐 사러 왔더라?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 78,
+    "before": "\"코팡이 더 싸네, 장바구니에 담아 놔야겠다\"",
+    "after": "\"코팡이 더 싸네, 담아 놔야지\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 79,
+    "before": "\"어릴 때도 비쌌지만 여전히 비싸네\"",
+    "after": "\"와… 아직도 이렇게 비싸?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 79,
+    "before": "A(1)+\" 아직도 나오네?\"",
+    "after": "\"어? 이거 나 어릴 때 그 블록인데\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 81,
+    "before": "\"이쪽으로 온 김에 라면 시식이나 하고 가자\"",
+    "after": "\"온 김에 한 입만 먹고 갈까?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 81,
+    "before": "\"맛있네. 이따 고기랑 같이 먹으면 괜찮겠는데?\"",
+    "after": "\"고기랑 먹으면… 오 괜찮은데?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 82,
+    "before": "\"갑자기 웬 공지? 중간 성적은 언제 올라오지?\"",
+    "after": "\"웬 공지? 성적 떴나?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 83,
+    "before": "\"그때 사진 찍어 놓은 거 있었는데 어디 있지\"",
+    "after": "\"그때 찍은 사진… 어디 있더라?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 83,
+    "before": "\"이런 고양이 인형 장난감 코너에 있으려나?\"",
+    "after": "\"이렇게 생긴 인형 있으려나?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 84,
+    "before": "\"마시멜로 구워 먹었던 게 좋았지\"",
+    "after": "\"그때 마시멜로 진짜 맛있었는데\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 84,
+    "before": "\"캠핑 가면 \"+A(3)+\" 하고 싶었지\"",
+    "after": "\"캠핑 가면 \"+A(3)+\" 하려 했는데\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 85,
+    "before": "\"아 귀엽다…\\n맥주 살 겸 이걸로 하나 살까\"",
+    "after": "\"아 귀엽다…\\n하나만 살까?\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 85,
+    "before": "\"앞으로 D마트 올 일 없는데…\\n오늘 아니면 못 사는데\"",
+    "after": "\"한정판 같은데…\"",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "flow.json 꼬리 새 문구와 같게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 80,
+    "before": "\"맥주 사면 고양이 보냉백 주는 거야?\",\"귀엽다",
+    "after": "\"1+1이면 두 캔 사야지\",\"귀엽다",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "보냉백이 화면에 없음 (flow m_bag, 12/15 밤 사용자 결정과 같게)"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/MarketLettering.cs",
+    "line": 85,
+    "before": "new[]{\"맥주 사면 고양이 보냉백 주는 거야?\",\"아 귀엽다",
+    "after": "new[]{\"1+1이면 두 캔 사야지\",\"아 귀엽다",
+    "when": "Story()/Related()에서 쓰는 옛 꼬리 표 — 화면 고르기 문구는 flow.json이지만 같은 생각이라 맞춰 둠",
+    "why": "같은 이유 (85줄)"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 22,
+    "before": "\"날씨가 좋아서 그런가\\n다른 가족들도 많이 왔네\"",
+    "after": "\"와, 오늘\\n가족들 엄청 왔네\"",
+    "when": "캠핑 허브에서 영상이 멈추고 처음 생각 7개 중 하나를 고를 때",
+    "why": "원인 추측(-서 그런가)을 빼고 보이는 것만"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 25,
+    "before": "\"아, 오늘 웹툰 못 봤는데\\n오늘 무슨 요일이더라?\"",
+    "after": "\"아 맞다 웹툰!\\n오늘 무슨 요일이지?\"",
+    "when": "캠핑 허브에서 영상이 멈추고 처음 생각 7개 중 하나를 고를 때",
+    "why": "'오늘' 두 번 · 생각이 튀는 순간"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 27,
+    "before": "\"테이블 세팅해 놓으니까\\n캠핑 기분 나네\"",
+    "after": "\"오, 이제 좀\\n캠핑 온 것 같네\"",
+    "when": "캠핑 허브에서 영상이 멈추고 처음 생각 7개 중 하나를 고를 때",
+    "why": "'-해 놓으니까' 설명을 뺌"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 28,
+    "before": "\"후… 하루하루\\n쉽지 않네\"",
+    "after": "\"후…\\n좀 지친다\"",
+    "when": "캠핑 허브에서 영상이 멈추고 처음 생각 7개 중 하나를 고를 때",
+    "why": "'하루하루 쉽지 않네'는 상투구(남에게 하는 말). 지금 몸 상태로"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 32,
+    "before": "\"저 불에 고기 구우면\\n바로 익겠는데\"",
+    "after": "\"저 불이면\\n고기 금방 익겠다\"",
+    "when": "캠핑 꼬리 생각 (c_warm, Tail[0])",
+    "why": "'-면 -겠는데' 가정문을 짧게"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 33,
+    "before": "\"장작 저거 직접 패신 건가…?\\n나도 도끼질 한번 해 보고 싶다\"",
+    "after": "\"저 장작 직접 패셨나?\\n나도 해 보고 싶다\"",
+    "when": "캠핑 꼬리 생각 (c_wood, Tail[1])",
+    "why": "너무 김(30자)"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 34,
+    "before": "\"우리 가족도 나중에\\n가족끼리 또 놀러 갈 수 있을까?\"",
+    "after": "\"우리 가족도…\\n언제 또 이렇게 놀러 가려나\"",
+    "when": "캠핑 꼬리 생각 (c_family, Tail[2])",
+    "why": "'가족도 가족끼리' 중복, 글말"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 35,
+    "before": "\"벌써 날짜가…\\n이제 졸업도 얼마 안 남았구나\"",
+    "after": "\"벌써 날짜가…\\n졸업 얼마 안 남았네\"",
+    "when": "캠핑 꼬리 생각 (c_grad, Tail[3])",
+    "why": "짧게"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 36,
+    "before": "\"앞으로 뭘 하며 살아야 할까\"",
+    "after": "\"나 졸업하면\\n뭐 하지…\"",
+    "when": "캠핑 꼬리 생각 (c_future, Tail[4])",
+    "why": "막연한 질문(글말) → 내 일로"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 37,
+    "before": "\"애들은 잘 정리하고 있나?\\n왜 이리 웃음소리가 들리지\"",
+    "after": "\"쟤네 정리는 안 하고\\n뭐가 저렇게 웃기지?\"",
+    "when": "캠핑 꼬리 생각 (c_laugh, Tail[5])",
+    "why": "지시어 '쟤네' + 들리는 그대로"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 38,
+    "before": "\"어릴 때 가족들이랑\\n캠핑 갔던 게 생각나네\"",
+    "after": "\"어릴 때 우리 가족도\\n캠핑 갔었는데\"",
+    "when": "캠핑 꼬리 생각 (c_child, Tail[6])",
+    "why": "'생각나네'는 생각을 설명하는 말 — 떠오른 내용만"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 39,
+    "before": "\"시험 기간에 모닥불 ASMR\\n듣던 거 생각나네\"",
+    "after": "\"시험 기간에 듣던\\n모닥불 ASMR이네\"",
+    "when": "캠핑 꼬리 생각 (c_asmr, Tail[7])",
+    "why": "같은 이유"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 40,
+    "before": "\"예전에 봤던 그 웹툰\\n제목이 뭐였지?\"",
+    "after": "\"그 웹툰…\\n제목 뭐였더라?\"",
+    "when": "캠핑 꼬리 생각 (c_webtoon, Tail[8])",
+    "why": "혀끝에 맴도는 느낌(-더라)"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 41,
+    "before": "\"내일 해야 하는 게 뭐였더라…\"",
+    "after": "\"내일 뭐 해야\\n했더라…\"",
+    "when": "캠핑 꼬리 생각 (c_tomorrow, Tail[9])",
+    "why": "짧게"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 42,
+    "before": "\"아, 별 많다.\\n저 별자리 이름이 뭐지\"",
+    "after": "\"와 별 많다…\\n저건 무슨 자리지?\"",
+    "when": "캠핑 꼬리 생각 (c_star, Tail[10])",
+    "why": "짧게 · 지시어"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 45,
+    "before": "\"맞다, 전에 나중에 보려고\\n저장해 놓은 거 있었는데\"",
+    "after": "\"아 맞다,\\n저장해 둔 거 있었는데\"",
+    "when": "캠핑 꼬리 생각 (c_insta, Tail[13])",
+    "why": "'전에 나중에' 설명을 뺌"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 46,
+    "before": "\"캠핑 테이블 괜찮다.\\n무슨 제품이지?\"",
+    "after": "\"이 테이블 괜찮네…\\n어디 거지?\"",
+    "when": "캠핑 꼬리 생각 (c_table, Tail[14])",
+    "why": "'제품'은 글말"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 47,
+    "before": "\"아까 늦어서 애들\\n화 많이 났을까?\"",
+    "after": "\"아까 늦은 거…\\n애들 화났으려나\"",
+    "when": "캠핑 꼬리 생각 (c_angry, Tail[15])",
+    "why": "걱정이 맴도는 말줄임"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 48,
+    "before": "\"스피커가 어디 있지?\"",
+    "after": "\"스피커 어디 뒀더라?\"",
+    "when": "캠핑 꼬리 생각 (c_speaker, Tail[16])",
+    "why": "내가 둔 걸 잊은 느낌(-더라)"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 49,
+    "before": "\"민수 뭐 찾는 것 같은데 저건가?\\n내가 갖다 줘야겠다\"",
+    "after": "\"민수 뭐 찾나? 저건가…\\n갖다주자\"",
+    "when": "캠핑 꼬리 생각 (c_minsu, Tail[17])",
+    "why": "짧게 · 끊어지는 생각"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 73,
+    "before": "\"아, 결제하고 카드 잘 갖고 왔나?\\n마트에 두고 온 거 아니겠지?\"",
+    "after": "\"아 카드!\\n…마트에 두고 왔나?\"",
+    "when": "캠핑 고르는 화면 주변 생각",
+    "why": "두 문장 설명 → 놀람 + 의심"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 78,
+    "before": "\"아… 또 나만 딴생각했네\"",
+    "after": "\"아… 또 딴생각했다\"",
+    "when": "캠핑 결과 · 탄 고기 등에서 잠깐 뜨는 짧은 생각 (Asides[2])",
+    "why": "'나만'은 남과 비교하는 설명. 자책만"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 85,
+    "before": "\"저거? 아이고…\\n휴지가 날아갔다\"",
+    "after": "\"어어, 휴지\\n날아간다!\"",
+    "when": "캠핑에서 끼어드는 생각 (Interruptions[1])",
+    "why": "'날아갔다'는 보고. 지금 보고 있는 순간으로"
+   },
+   {
+    "file": "Assets/_Project/Art/UpperProjection/CampThoughts.cs",
+    "line": 86,
+    "before": "\"앗,\\n옷에 불붙을 뻔했네\"",
+    "after": "\"앗 뜨거…\\n불붙을 뻔\"",
+    "when": "캠핑에서 끼어드는 생각 (Interruptions[2])",
+    "why": "감각어 하나 + 짧게"
+   },
+   {
+    "file": "Assets/_Project/FlowFinalOriginal/Artwork/CampChapter.cs",
+    "line": 141,
+    "before": "\"캠핑 오면 ‘\" + wish + \"’ 하고 싶었지\"",
+    "after": "\"캠핑 가면 ‘\" + wish + \"’ 하려 했는데\"",
+    "when": "캠핑 고르는 화면의 개인 생각 (wish 기본 '별 보기')",
+    "why": "'-고 싶었지'보다 못 한 일을 떠올리는 '-려 했는데'"
+   }
+  ],
+  "thought_weave": {
+   "file": "Assets/_Project/FlowFinalOriginal/Artwork/ThoughtWeave.cs",
+   "arrays": {
+    "Market": {
+     "line": 12,
+     "before": [
+      "숯불",
+      "목록",
+      "블록",
+      "봉투",
+      "한 입",
+      "진동",
+      "사진",
+      "텐트",
+      "음악",
+      "통로",
+      "바깥",
+      "계산대",
+      "아이",
+      "기억"
+     ],
+     "after": [
+      "지글지글",
+      "뭐였더라",
+      "추억템",
+      "봉투 사?",
+      "한 입만",
+      "위잉?",
+      "그 사진",
+      "텐트 쳤나",
+      "노래 뭐지",
+      "어디였지",
+      "나가자",
+      "줄 길다",
+      "애기다",
+      "까먹었나"
+     ]
+    },
+    "Camp": {
+     "line": 13,
+     "before": [
+      "가족",
+      "불씨",
+      "연기",
+      "내일",
+      "음악",
+      "식탁",
+      "밤"
+     ],
+     "after": [
+      "우리 집도",
+      "탁탁",
+      "콜록",
+      "내일은…",
+      "노래 틀까",
+      "접시 어디",
+      "벌써 밤"
+     ]
+    },
+    "MarketWords": {
+     "line": 14,
+     "before": [
+      "삼겹살",
+      "장바구니",
+      "장난감",
+      "보냉백",
+      "냄새",
+      "단톡",
+      "주차장",
+      "마시멜로",
+      "노래",
+      "사람",
+      "바람",
+      "계산",
+      "웃음소리",
+      "캠핑"
+     ],
+     "after": [
+      "삼겹살!",
+      "다 담았나",
+      "갖고 싶다",
+      "보냉백?",
+      "냄새 좋다",
+      "단톡 폭탄",
+      "주차 어디",
+      "마시멜로!",
+      "흥얼흥얼",
+      "사람 많다",
+      "시원하다",
+      "얼마 나와",
+      "ㅋㅋㅋ",
+      "캠핑 간다"
+     ]
+    },
+    "CampWords": {
+     "line": 15,
+     "before": [
+      "웃음소리",
+      "장작",
+      "별자리",
+      "웹툰",
+      "스피커",
+      "캠핑",
+      "졸업"
+     ],
+     "after": [
+      "ㅋㅋㅋ",
+      "장작 더?",
+      "무슨 자리",
+      "웹툰 봐야",
+      "스피커!",
+      "캠핑 최고",
+      "곧 졸업"
+     ]
+    }
+   },
+   "link_names": {
+    "line_from": 18,
+    "after": {
+     "m_color": "때깔 봐",
+     "m_howmuch": "몇 근?",
+     "m_list": "또 뭐더라",
+     "m_plenty": "넉넉히!",
+     "m_smell": "라면 냄새",
+     "m_taste": "한 입만",
+     "m_yum": "고기랑 딱",
+     "m_put": "살까 말까",
+     "m_shop": "코팡 담기",
+     "m_katalk": "카톡 폭탄",
+     "m_homework": "과제…",
+     "m_team": "답장해야",
+     "m_notice": "성적 떴나",
+     "m_mallow": "마시멜로",
+     "m_where": "사진 어딨지",
+     "m_longtime": "오랜만이다",
+     "m_pricey": "아직 비싸",
+     "m_kids": "요즘 뭐 유행",
+     "m_catdoll": "똑같이 생김",
+     "m_s2": "아직 나오네",
+     "m_bag": "두 캔!",
+     "m_dmart": "한정판",
+     "m_cute": "귀엽다",
+     "m_catdoll_q": "인형 있나",
+     "m_longtime_n": "사진 볼까",
+     "m_catbeer_q": "그 캔맥주",
+     "m_catcamp": "걔도 왔었지",
+     "m_catsend": "보내 줘야지",
+     "m_katalk_memo": "카톡 왔나",
+     "m_notice_memo": "공지 떴나",
+     "c_warm": "금방 익겠다",
+     "c_wood": "도끼질!",
+     "c_family": "우리 가족도",
+     "c_grad": "곧 졸업",
+     "c_future": "뭐 하지…",
+     "c_laugh": "뭐가 웃겨",
+     "c_child": "어릴 때",
+     "c_asmr": "그 ASMR",
+     "c_webtoon": "제목 뭐더라",
+     "c_tomorrow": "내일 뭐더라",
+     "c_star": "무슨 자리지",
+     "c_space": "우주 끝",
+     "c_pop": "팝송 땡긴다",
+     "c_insta": "저장해 둔 거",
+     "c_table": "어디 거지",
+     "c_angry": "화났으려나",
+     "c_speaker": "스피커 어디",
+     "c_minsu": "민수 뭐 찾나"
+    }
+   }
+  },
+  "object_labels": {
+   "how": "이름표(memory.Text)는 ID로도 쓰이므로(MemoryKeepsakes.FormKind switch, ThoughtObjectTracks '별자리'/'연기', 같은 물건 묶기) 그대로 두고, 화면에 그릴 때만 바꿈",
+   "draw_points": [
+    "Assets/_Project/FlowFinalOriginal/Artwork/MarketWordGathering.cs:172 string text = memory.Text;",
+    "Assets/_Project/FlowFinalOriginal/Artwork/CampThoughtPuzzle.cs:107 lettering.Cache(... memory.Text ...)",
+    "Assets/_Project/FlowFinalOriginal/Artwork/CampThoughtPuzzle.cs:122 Wrap(memory.Text)"
+   ],
+   "map": [
+    {
+     "label": "지나가는 손님",
+     "after": "사람 진짜 많네",
+     "where": "마트 통로",
+     "why": "사용자가 짚은 그 문구. 사람을 '손님'이라 부르는 건 점원 · 해설자 시점"
+    },
+    {
+     "label": "정육 코너",
+     "after": "고기부터 가자",
+     "where": "마트 허브 · 정육",
+     "why": "할 일 되뇌기"
+    },
+    {
+     "label": "장보기 메모",
+     "after": "뭐 사기로 했지?",
+     "where": "폰 메모",
+     "why": "스스로 묻기"
+    },
+    {
+     "label": "행사표",
+     "after": "오, 1+1?",
+     "where": "1+1 안내판",
+     "why": "알아챈 순간"
+    },
+    {
+     "label": "보냉백 행사",
+     "after": "보냉백 준다고?",
+     "where": "맥주 냉장고 옆",
+     "why": "의문 · 끌림"
+    },
+    {
+     "label": "시식 코너",
+     "after": "한 입 먹어 볼까",
+     "where": "라면 시식대",
+     "why": "충동"
+    },
+    {
+     "label": "시식 라면",
+     "after": "한 입만 더",
+     "where": "시식 냄비",
+     "why": "충동"
+    },
+    {
+     "label": "시식 컵",
+     "after": "하나 더 먹을까",
+     "where": "시식 컵",
+     "why": "충동"
+    },
+    {
+     "label": "라면 냄비",
+     "after": "냄새 미쳤다",
+     "where": "시식 냄비",
+     "why": "감각어"
+    },
+    {
+     "label": "라면 상자",
+     "after": "라면 쟁여 둘까",
+     "where": "라면 팔레트",
+     "why": "계획에 없던 생각"
+    },
+    {
+     "label": "라면",
+     "after": "라면도 사야지",
+     "where": "카트 · 팔레트",
+     "why": "충동구매 정당화"
+    },
+    {
+     "label": "고기 팩",
+     "after": "이거 때깔 좋다",
+     "where": "고기 팩 근접",
+     "why": "지시어 + 평가"
+    },
+    {
+     "label": "고기",
+     "after": "오, 맛있겠다",
+     "where": "마트 진열대 · 카트 (Kind=Meat)",
+     "why": "마트 쪽"
+    },
+    {
+     "label": "고기 (캠핑 Prop)",
+     "after": "이거 뒤집어야지",
+     "where": "캠핑 그릴 (Kind=CampItem)",
+     "why": "캠핑 쪽 — 같은 이름표라 Kind로 나눔"
+    },
+    {
+     "label": "탄 고기",
+     "after": "아… 탔다",
+     "where": "탄 고기",
+     "why": "짧은 탄식"
+    },
+    {
+     "label": "불판",
+     "after": "불 너무 센가",
+     "where": "그릴",
+     "why": "스스로 묻기"
+    },
+    {
+     "label": "휴대폰",
+     "after": "폰 좀 볼까",
+     "where": "손에 든 폰 (마트 · 캠핑)",
+     "why": "충동"
+    },
+    {
+     "label": "폰 진동… 누구지?",
+     "after": "뭐야, 누구야?",
+     "where": "잠금 화면 진동",
+     "why": "이미 생각 꼴이라 짧게만"
+    },
+    {
+     "label": "아침 약 알림",
+     "after": "아… 약",
+     "where": "차 안 폰 알림",
+     "why": "말줄임 — 깨닫는 순간"
+    },
+    {
+     "label": "팀플 단톡",
+     "after": "답장해야 되는데",
+     "where": "단톡 화면",
+     "why": "미룬 할 일"
+    },
+    {
+     "label": "사진첩",
+     "after": "그 사진 어딨지",
+     "where": "사진첩",
+     "why": "찾기"
+    },
+    {
+     "label": "고양이 사진",
+     "after": "아까 걔 귀여웠는데",
+     "where": "폰 속 고양이 사진",
+     "why": "지시어 '걔'"
+    },
+    {
+     "label": "캠핑 사진",
+     "after": "이때 재밌었는데",
+     "where": "폰 · 엔딩 사진",
+     "why": "회상"
+    },
+    {
+     "label": "주차장의 고양이",
+     "after": "어, 고양이다",
+     "where": "주차장",
+     "why": "지각 그대로 (O-4 흐르는 생각과 같음)"
+    },
+    {
+     "label": "장난감 코너",
+     "after": "구경만 할까…",
+     "where": "장난감 섬",
+     "why": "핑계 대며 끌려감"
+    },
+    {
+     "label": "블록 상자",
+     "after": "이거 아직 나오네",
+     "where": "블록 상자",
+     "why": "알아봄"
+    },
+    {
+     "label": "고양이 인형",
+     "after": "어? 고양이다",
+     "where": "인형 진열",
+     "why": "놀람"
+    },
+    {
+     "label": "토끼 인형",
+     "after": "토끼도 있네",
+     "where": "장난감 섬",
+     "why": "알아챔"
+    },
+    {
+     "label": "음료 진열대",
+     "after": "음료도 사야 되는데",
+     "where": "음료 진열대",
+     "why": "뒤에서 음료를 까먹는 복선"
+    },
+    {
+     "label": "맥주 냉장고",
+     "after": "맥주 한 캔?",
+     "where": "맥주 냉장고",
+     "why": "충동"
+    },
+    {
+     "label": "맥주",
+     "after": "맥주도 하나",
+     "where": "냉장고 · 카트",
+     "why": "충동"
+    },
+    {
+     "label": "냉장고",
+     "after": "시원하겠다",
+     "where": "냉장고",
+     "why": "감각어"
+    },
+    {
+     "label": "고양이 캔맥주",
+     "after": "캔 귀엽다",
+     "where": "고양이 캔",
+     "why": "감탄"
+    },
+    {
+     "label": "시계",
+     "after": "지금 몇 시지?",
+     "where": "매장 시계",
+     "why": "시간 감각"
+    },
+    {
+     "label": "장바구니",
+     "after": "다 담았나?",
+     "where": "카트",
+     "why": "점검"
+    },
+    {
+     "label": "계산대",
+     "after": "줄 길다…",
+     "where": "계산대",
+     "why": "지각"
+    },
+    {
+     "label": "자동차",
+     "after": "차 어디 댔더라",
+     "where": "주차장 차",
+     "why": "잊음"
+    },
+    {
+     "label": "생수병",
+     "after": "물도 사야 되나",
+     "where": "마트",
+     "why": "할 일이 늘어남"
+    },
+    {
+     "label": "양배추",
+     "after": "쌈… 쌈 샀나?",
+     "where": "채소 매대",
+     "why": "목록 되뇌기 — 빠뜨림 복선"
+    },
+    {
+     "label": "종이 쇼핑백",
+     "after": "봉투 사야 되나",
+     "where": "마트",
+     "why": "할 일"
+    },
+    {
+     "label": "모닥불",
+     "after": "불멍 좋다",
+     "where": "모닥불",
+     "why": "20대 말투"
+    },
+    {
+     "label": "장작",
+     "after": "장작 더 넣을까",
+     "where": "장작",
+     "why": "할 일"
+    },
+    {
+     "label": "연기",
+     "after": "콜록, 연기…",
+     "where": "연기",
+     "why": "감각"
+    },
+    {
+     "label": "별자리",
+     "after": "저건 무슨 자리지",
+     "where": "밤하늘",
+     "why": "스스로 묻기"
+    },
+    {
+     "label": "텐트",
+     "after": "텐트 잘 쳤네",
+     "where": "텐트",
+     "why": "평가"
+    },
+    {
+     "label": "캠핑 테이블",
+     "after": "테이블 괜찮네",
+     "where": "테이블",
+     "why": "평가"
+    },
+    {
+     "label": "캠핑 의자",
+     "after": "앉고 싶다",
+     "where": "의자",
+     "why": "몸 상태"
+    },
+    {
+     "label": "전구",
+     "after": "전구 예쁘다",
+     "where": "줄 전구",
+     "why": "감탄"
+    },
+    {
+     "label": "보냉백",
+     "after": "맥주 꺼낼까",
+     "where": "캠핑 보냉백",
+     "why": "충동"
+    },
+    {
+     "label": "옆자리 가족",
+     "after": "저 집 애기 귀엽다",
+     "where": "옆 사이트 가족",
+     "why": "지시어"
+    },
+    {
+     "label": "친구들",
+     "after": "애들 뭐 하나",
+     "where": "친구들",
+     "why": "호기심"
+    },
+    {
+     "label": "민수",
+     "after": "민수 뭐 찾나?",
+     "where": "민수",
+     "why": "스스로 묻기"
+    },
+    {
+     "label": "스피커",
+     "after": "노래 틀까",
+     "where": "스피커",
+     "why": "충동"
+    },
+    {
+     "label": "노을",
+     "after": "벌써 해 지네",
+     "where": "차 안 노을",
+     "why": "시간 감각"
+    },
+    {
+     "label": "무릎",
+     "after": "다리 또 떠네",
+     "where": "엔딩 다리 떨기",
+     "why": "자기 알아챔"
+    },
+    {
+     "label": "접시",
+     "after": "아 접시!",
+     "where": "엔딩 접시",
+     "why": "잊은 부탁"
+    },
+    {
+     "label": "바닥 얼룩",
+     "after": "저건 뭐지…",
+     "where": "엔딩 바닥 얼룩",
+     "why": "사용자 문구 '근데 저 얼룩은 뭐지'와 같은 결"
+    },
+    {
+     "label": "종이컵",
+     "after": "컵 어디 있지",
+     "where": "캠핑 테이블",
+     "why": "찾기"
+    },
+    {
+     "label": "상추",
+     "after": "쌈 싸 먹어야지",
+     "where": "캠핑 테이블",
+     "why": "할 일"
+    },
+    {
+     "label": "타프",
+     "after": "타프 튼튼하네",
+     "where": "캠핑장",
+     "why": "평가"
+    },
+    {
+     "label": "랜턴",
+     "after": "랜턴 켤까",
+     "where": "캠핑장",
+     "why": "할 일"
+    },
+    {
+     "label": "소나무",
+     "after": "솔 냄새 좋다",
+     "where": "캠핑장",
+     "why": "감각어"
+    },
+    {
+     "label": "집게",
+     "after": "집게 어디 뒀지",
+     "where": "그릴 옆",
+     "why": "잊음"
+    }
+   ]
+  }
+ }
+}

@@ -498,6 +498,90 @@ for _c in PACE:
         _rows.append(_r)
     UPPER_THOUGHTS[_c] = _rows
 
+# ===== 12/16 위 화면 속생각 문구 손질 (한 덩어리, 되돌리기 쉽게) =====
+# 근거 · 표: Docs/UPPER_THOUGHTS_1216.md, 기계용: Docs/UPPER_THOUGHTS_1216.json (before/after)
+# THOUGHT_TEXT_SET = "1216" → 아래 새 문구로 flow.json을 만듦 / "before" → 위 표들의 원래 문구 그대로 (되돌리기)
+# 원래 문구는 MART_TAILS · CAMP_TAILS · UPPER_THOUGHTS · FLOWING에 그대로 남아 있고, 여기서는 글자만 바꿈 (t · at · dur · sec · 컷은 그대로)
+# 한 줄만 되돌리려면 그 줄을 지우거나 주석 처리. 처음 생각(initial) 글자는 APPROACH 등의 키라 여기서 안 바꿈 (위 화면 글자는 팀원 MarketLettering.Main · CampThoughts.Main)
+THOUGHT_TEXT_SET = "1216"
+THOUGHT_TAIL_TEXT_1216 = {   # 꼬리 생각 id → 새 문구 (마트는 위 화면 고르는 글자 그대로, 캠핑은 팀원 CampThoughts.Tail과 맞춤)
+    "m_howmuch": "삼겹살이었나, 목살이었나?",   # 원래 삼겹살 몇 근, 목살 몇 근?
+    "m_list": "고기, 쌈, 음료… 또 뭐였지?",   # 원래 잠깐만...사야 할 게 고기랑, 쌈이랑, 음료랑..
+    "m_plenty": "저번에 모자랐잖아. 넉넉히!",   # 원래 저번에 고기 좀 부족했으니까 넉넉히 담자
+    "m_smell": "아 라면 냄새 장난 아니다",   # 원래 아 라면냄새 장난 아니다
+    "m_taste": "온 김에 한 입만 먹고 갈까?",   # 원래 이쪽으로 온 김에 라면 시식이나 하고 가자
+    "m_yum": "고기랑 먹으면… 오 괜찮은데?",   # 원래 맛있겠다. 이따 고기랑 같이 먹으면 괜찮겠는데?
+    "m_shop": "코팡이 더 싸지 않나? 잠깐만",   # 원래 코팡이 더 싸려나? 한번 찾아볼까
+    "m_notice": "웬 공지? 성적 떴나?",   # 원래 갑자기 웬 공지? 중간 성적은 언제 올라오지?
+    "m_mallow": "그때 마시멜로 진짜 맛있었는데",   # 원래 마시멜로 구워먹었던 게 좋았지
+    "m_where": "그때 찍은 사진… 어디 있더라?",   # 원래 아 그때 사진 찍어놓은 거 있었는데 어딨지
+    "m_pricey": "와… 아직도 이렇게 비싸?",   # 원래 어릴 때도 비쌌지만 여전히 비싸네
+    "m_kids": "요즘 애들은 뭐 갖고 노나?",   # 원래 요즘은 무슨 캐릭터가 제일 인기있나?
+    "m_catdoll": "어? 이거 아까 그 고양이잖아",   # 원래 오! 이 인형 아까 봤던 고양이랑 똑같이 생겼네
+    "m_catdoll_q": "이렇게 생긴 인형 있으려나?",   # 원래 이런 고양이 인형, 장난감 코너에 있으려나?
+    "m_s2": "어? 이거 나 어릴 때 그 블록인데",   # 원래 어릴 때 갖고 놀던 블록 아직도 나오네?
+    "m_cute": "아 귀엽다… 하나만 살까?",   # 원래 아 귀엽다.. 맥주 살 겸 이걸로 하나 살까
+    "m_notice_memo": "맞다, 학교 공지 떴나?",   # 원래 맞다, 학교 공지 올라온 거 없나?
+    "c_warm": "저 불이면 고기 금방 익겠다",   # 원래 저 불에 고기 구우면 바로 익겠는데
+    "c_wood": "저 장작 직접 패셨나? 나도 해 보고 싶다",   # 원래 장작 저거 직접 패신 건가…? 나도 도끼질 한번 해 보고 싶다
+    "c_family": "우리 가족도… 언제 또 이렇게 놀러 가려나",   # 원래 우리 가족도 나중에 가족끼리 또 놀러갈 수 있을까?
+    "c_grad": "벌써 날짜가… 졸업 얼마 안 남았네",   # 원래 벌써 날짜가.. 이제 졸업도 얼마 안 남았구나
+    "c_future": "나 졸업하면 뭐 하지…",   # 원래 앞으로 뭘 하며 살아야할까
+    "c_laugh": "쟤네 정리는 안 하고 뭐가 저렇게 웃기지?",   # 원래 애들은 잘 정리하고 있나? 왜 이리 웃음 소리가 들리지
+    "c_child": "어릴 때 우리 가족도 캠핑 갔었는데",   # 원래 어릴 때 가족들이랑 캠핑 갔었던 게 생각나네
+    "c_asmr": "시험 기간에 듣던 모닥불 ASMR이네",   # 원래 시험기간에 모닥불 asmr 듣던 거 생각나네
+    "c_webtoon": "그 웹툰… 제목 뭐였더라?",   # 원래 예전에 봤던 그 웹툰 제목이 뭐였지?
+    "c_tomorrow": "내일 뭐 해야 했더라…",   # 원래 내일 해야 하는 게 뭐였더라..
+    "c_star": "와 별 많다… 저건 무슨 자리지?",   # 원래 아 별 많다. 저 별자리 이름이 뭐지
+    "c_insta": "아 맞다, 저장해 둔 거 있었는데",   # 원래 맞다, 전에 나중에 보려고 저장해 놓은 거 있었는데
+    "c_table": "이 테이블 괜찮네… 어디 거지?",   # 원래 캠핑테이블 괜찮다 무슨 제품이지
+    "c_angry": "아까 늦은 거… 애들 화났으려나",   # 원래 아까 늦어서 애들 화 많이 났을까?
+    "c_speaker": "스피커 어디 뒀더라?",   # 원래 스피커가 어딨지?
+    "c_minsu": "민수 뭐 찾나? 저건가… 갖다주자",   # 원래 민수 뭐 찾는 것 같은데 저건가? 내가 갖다줘야겠다
+}
+THOUGHT_UPPER_TEXT_1216 = {   # 위 화면 흐르는 생각: 원래 문구(\n 형식) → 새 문구. 같은 글을 쓰는 다른 판 컷 · FLOWING(" / " 형식)도 같이
+    "맞다, 급하게 나오느라\n약을 못 먹었네": "아 맞다, 약…\n안 먹고 나왔네",   # O-3 차 안, 약 알림이 뜬 폰을 봄 (0.3초)
+    "어쩔 수 없지…": "하루쯤…\n괜찮겠지",   # O-3 (3.1초, 1.8초 동안)
+    "고기, 쌈, 음료.\n3시 반까지 계산대": "고기, 쌈, 음료…\n3시 반. 까먹지 말자",   # S0-1 마트 통로를 걸으며 폰 메모 (0.6초)
+    "이것도 좋고\n저것도 좋고…": "오 이거… 아니\n저게 더 낫나?",   # M1-1 정육 진열대에서 고기 고르기 (2.5초)
+    "맛있네": "오… 맛있는데?",   # M2-1c 라면 시식 (2.0초)
+    "진짜 똑같이\n생겼네…": "와… 진짜\n걔랑 똑같네",   # M5-3 고양이 인형 앞에서 머뭇거림 (2.0초)
+    "종류\n다양하네": "요즘 이런 게\n다 나오는구나",   # M5-2k 장난감 둘러보기 (2.3초)
+    "저건 전에도\n있던 건데": "저거 나 어릴 때도\n있었는데",   # M5-2k (3.9초)
+    "계획엔 없었지만…\n귀여우니까": "살 생각 없었는데…\n뭐, 귀엽잖아",   # M6-2 고양이 캔맥주를 집음 (5.3초)
+    "큰일 났다,\n3시 반 넘었네": "망했다…\n3시 반 넘었잖아",   # K1-1 (a · m · n · k · f) 계산대로 걸어감 (1.0초)
+    "아 맞다, 음료…\n깜빡했다": "아 맞다, 음료!\n왜 또 까먹냐",   # K2-1a 계산대에서 카트를 봄 (고기만 산 길) (1.0초)
+    "아… 고기를\n까먹었구나": "아… 고기를\n어떻게 까먹냐",   # K2h-1 (m · n) 민수가 고기 가지러 뜀 (7.4초)
+    "늦어서\n다들 배고프겠네…": "애들 배고프겠다…\n빨리 가야 되는데",   # K3-2s 노을 → 밤 차 안 (3.0초)
+    "타지 않게\n잘 봐야지": "이번엔 안 태운다.\n딴 데 보지 말자",   # C0-1 집게로 고기를 올림 (7.0초)
+    "다리가 자꾸 떨리네": "가만히 좀\n있자…",   # E4-0 다리를 떪 (0.3초)
+}
+THOUGHT_FLOWING_EXTRA_1216 = {"맞다, 급하게 나오느라 / 오늘 약을 못 먹었네": "아 맞다, 약… / 안 먹고 나왔네", "어쩔 수 없지...": "하루쯤… / 괜찮겠지"}   # FLOWING에만 있는 표기
+def _thought_text_1216():
+    global MART_TAILS, CAMP_TAILS
+    miss = [k for k in THOUGHT_TAIL_TEXT_1216 if k not in MART_TAILS and k not in CAMP_TAILS]
+    MART_TAILS = {k: ((THOUGHT_TAIL_TEXT_1216.get(k, v[0]),) + tuple(v[1:])) for k, v in MART_TAILS.items()}
+    CAMP_TAILS = {k: ((THOUGHT_TAIL_TEXT_1216.get(k, v[0]),) + tuple(v[1:])) for k, v in CAMP_TAILS.items()}
+    used = set()
+    for _c, _rows in list(UPPER_THOUGHTS.items()):
+        _new = []
+        for _r in _rows:
+            _r = dict(_r)
+            if _r.get("text") in THOUGHT_UPPER_TEXT_1216: used.add(_r["text"]); _r["text"] = THOUGHT_UPPER_TEXT_1216[_r["text"]]
+            _new.append(_r)
+        UPPER_THOUGHTS[_c] = _new
+    _fl = {k.replace("\n", " / "): v.replace("\n", " / ") for k, v in THOUGHT_UPPER_TEXT_1216.items()}
+    _fl.update({k: v.replace("\n", " / ") for k, v in THOUGHT_FLOWING_EXTRA_1216.items()})
+    for _c, _v in list(FLOWING.items()):
+        _l = [dict(x) for x in (_v if isinstance(_v, list) else [_v])]
+        for x in _l:
+            if x.get("text") in _fl: x["text"] = _fl[x["text"]]
+        FLOWING[_c] = _l if isinstance(_v, list) else _l[0]
+    miss += [t for t in THOUGHT_UPPER_TEXT_1216 if t not in used]
+    if miss: print("12/16 문구: 원래 문구를 못 찾음(다른 곳에서 먼저 바뀐 듯):", miss)
+if THOUGHT_TEXT_SET == "1216": _thought_text_1216()
+# ===== 12/16 위 화면 속생각 문구 손질 끝 =====
+
 def build():
     flow = {
         "note": "기준 파일. Tools/build_flow.py가 만든다. 직접 고치지 말 것. 순서: 허브 정지(초기 생각) → approach 컷 → 그 끝 화면에서 정지(꼬리 생각) → 초기 생각의 routes[꼬리 생각]이 있으면 그 컷들, 없으면 꼬리 생각의 clips 중 approach에 없는 컷. 탄 고기는 꼬리 생각의 burnt가 있으면 그것. flowing = 그 컷 도중 위 화면에 잠깐 뜨는 생각",
