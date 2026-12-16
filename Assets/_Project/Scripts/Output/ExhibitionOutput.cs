@@ -93,8 +93,22 @@ namespace ADHD.Output
             if (gridTex) Destroy(gridTex);
         }
 
+        float nextSizeCheck; int sizeFixes;
+        /// 12/17: 운영 모니터(2번 디스플레이)를 켜면 관객 창이 화면 전체(3840)로 돌아가는 일이 있어, 2초마다 확인해 2496×2160으로 되돌림 (최대 5번, 로그에 남김)
+        void KeepWallSize()
+        {
+            if (Application.isEditor || !SingleProjector || Time.unscaledTime < nextSizeCheck || sizeFixes >= 5) return;
+            nextSizeCheck = Time.unscaledTime + 2f;
+            if (Screen.width == WallWidth && Screen.height == WallHeight) return;
+            if (Display.main.systemHeight < WallHeight) return;   // 4K가 아닌 화면(시험용 노트북)에서는 그대로
+            sizeFixes++;
+            Debug.Log($"[Output] 창 {Screen.width}×{Screen.height} (디스플레이 {Display.main.systemWidth}×{Display.main.systemHeight}) → {WallWidth}×{WallHeight}로 맞춤 {sizeFixes}번째");
+            Screen.SetResolution(WallWidth, WallHeight, FullScreenMode.FullScreenWindow);
+        }
+
         void Update()
         {
+            KeepWallSize();
             var k = Keyboard.current;
             if (k == null) return;
             if (k.gKey.wasPressedThisFrame) SetGrid(!GridVisible);
