@@ -1,4 +1,4 @@
-컷 158개: gen 158
+컷 156개: gen 156
 
 컷	종류	출처	시작 프레임	프레임 수	메모
 C0-1	gen	Art/Video/A_1211/pace1216/C0-1_pace.mp4	0	182	12/16 속도 손질 [(142, 226, 'blink')] (Tools/pace_1216.py). 예전: units
@@ -38,10 +38,10 @@ E2-1	gen	Art/Video/A_1211/gen/E2-1_sd25_v3.mp4	0	72
 E2-1b	gen	Art/Video/A_1211/gen/E2-1b_sd25_v1.mp4	0	72	
 E2-2	gen	Art/Video/A_1211/gen/E2-2_m2v1216_24c.mp4	0	97	12/16 두리번: 오른쪽 모닥불 → 왼쪽 어두운 숲 → 텐트, 친구가 3초에 돌아봄(드리미나 m2v 4초, 두리번 카메라 렌더) | 이전: cuts Art/Video/A_1211/end1215/E2-2_look.mp4 from 0 frames 107 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E2-2)
 E2-2b	gen	Art/Video/A_1211/gen/E2-2b_m2v1216_24c.mp4	0	97	12/16 두리번 맥주 판: E2-2와 같은 렌더 · 문장 + 맥주 캔 두 개(드리미나 m2v 4초) | 이전: cuts Art/Video/A_1211/end1215/E2-2b_look.mp4 from 0 frames 107 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E2-2b)
-E3-1	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	0	72	
-E3-1b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	0	72	
-E3-2	gen	Art/Video/A_1211/gen/E3-1_sd25_v1.mp4	72	84	
-E3-2b	gen	Art/Video/A_1211/gen/E3-1b_sd25_v1.mp4	72	84	
+E3-1	gen	Art/Video/A_1211/pace1216/E3-1_slow.mp4	0	120	12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1_sd25_v1.mp4 0 72)
+E3-1b	gen	Art/Video/A_1211/pace1216/E3-1b_slow.mp4	0	120	12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1b_sd25_v1.mp4 0 72)
+E3-2	gen	Art/Video/A_1211/pace1216/E3-2_slow.mp4	0	129	12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1_sd25_v1.mp4 72 84)
+E3-2b	gen	Art/Video/A_1211/pace1216/E3-2b_slow.mp4	0	129	12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1b_sd25_v1.mp4 72 84)
 E4-0	gen	Art/Video/A_1211/end1215/E4-0_jiggle.mp4	0	96	12/15 다리 떨기: 0.25초부터 위아래 약 3px 5.6Hz 흔들림을 구워 넣음 (원본 gen/E4-0_sd25_v1.mp4, ffmpeg crop 식은 Docs/DESIGN_LOG.md)
 E4-3	gen	Art/Video/A_1211/gen/E4-3_sd25_v1.mp4	0	96	
 E5-1	gen	Art/Video/A_1211/gen/E5-1_sd25_v1.mp4	0	72	
@@ -53,8 +53,6 @@ E6-1	gen	Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4	0	72	12/16 접시 대신 마
 E6-1d	gen	Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4	0	72	12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1d)
 E6-2	gen	Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4	72	84	12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 3~6.5초 | 이전: cuts 없음 → units E6-1+E6-2+E6-3 = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-2)
 E6-2d	gen	Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4	72	84	12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 3~6.5초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-2d)
-E6-3	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52)
-E6-3d	gen	Art/Video/A_1211/end1215/E6-3_pf1215_24c_brown.mp4	0	97	12/15 기둥 지운 처음·끝 그림 4초 draft (52), 술 캔 없는 판도 같은 영상
 K0a-1	gen	Art/Video/A_1211/pace1216/K0a-1_pace.mp4	0	273	12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4 + 12/16 손잡이 잡기 전 110~139 뺌 (Tools/pace_1216b.py)
 K0b-1	gen	Art/Video/A_1211/pace1216/K0b-1_pace.mp4	0	276	12/16 속도 손질 [(84, 156, 'blink')] (Tools/pace_1216.py). 예전: units
 K0c-1	gen	Art/Video/A_1211/gen/K0c-1_dm25draft_n6_24.mp4	0	192	12/14 시식 뒤 계산대로 가며 전화 (M2-2+K0c-1 단위가 먼저 잡혀 cuts로)

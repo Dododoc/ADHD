@@ -192,20 +192,23 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 4,
-   "take_note": "12/16 '와'를 올려 끝냄(사용자). [casually, upbeat] + '와~'(t1·t2)는 둘 다 끝이 내려감(-7 반음) → [cheerfully] + '!'로 다시: t4가 마지막 '와'에서 +5 반음 올라감(t3은 내려감). '담고' 뒤 쉼 0.27 → 0.12초(squeeze). 말 2.8초, O-3 3.2초 시작 → 6.0초(컷 8초)",
+   "take": 1,
+   "take_note": "12/16 오후 글 바꿈. t1: 받아 적기 '세 시 반에' 그대로, '고르고' · '반에' 뒤 0.14~0.18초 짧은 쉼(자연스러움), 말 2.4초 → O-3 1.7초 시작 4.1초 끝(컷 5초). '봐!' 끝은 내려감(-8반음, 명령형이라 자연스러움). t2는 1.9초로 빠르지만 '반의'로 들림. 예전 squeeze는 예전 테이크 기준이라 뺌",
    "web_take_1215b": true,
-   "squeeze": [
+   "web_take_1216": true,
+   "text_before_1216pm": "정한 거 다 담고 세 시 반까지 계산대로 와.",
+   "text_tts_before_1216pm": "[cheerfully] 정한 거 다 담고 세 시 반까지 계산대로 와!",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "squeeze_before_1216pm": [
     [
      1.24,
      1.51,
      0.12
     ]
    ],
-   "web_take_1216": true,
-   "text_before_1216pm": "정한 거 다 담고 세 시 반까지 계산대로 와.",
-   "text_tts_before_1216pm": "[cheerfully] 정한 거 다 담고 세 시 반까지 계산대로 와!",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "take_note_before_1216pm": "12/16 '와'를 올려 끝냄(사용자). [casually, upbeat] + '와~'(t1·t2)는 둘 다 끝이 내려감(-7 반음) → [cheerfully] + '!'로 다시: t4가 마지막 '와'에서 +5 반음 올라감(t3은 내려감). '담고' 뒤 쉼 0.27 → 0.12초(squeeze). 말 2.8초, O-3 3.2초 시작 → 6.0초(컷 8초)",
+   "take_before_1216pm": 4,
+   "web_take_1216pm": true
   },
   {
    "id": "V02_butcher_call",
@@ -230,12 +233,15 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
+   "take": 1,
    "gain_before_1215": 0.45,
-   "take_note": "t1은 '보고'가 '도고'로 들림(small 모델), t2가 더 짧음(2.9초). 컷(3.5초) 끝을 0.9초 넘지만 같은 마트라 괜찮음",
+   "take_note": "12/16 오후 글 바꿈. t1: 호객처럼 '세일합니다~!' 끝을 끌며 올림(t2는 평평 · '세일합니다.'로 들림), 말 1.7초 → S0-2 1.43초 시작 3.2초 끝(컷 3.0초를 0.2초 넘음, 예전 0.9초)",
    "text_before_1216pm": "오늘 삼겹살 세일이에요~ 보고 가세요!",
    "text_tts_before_1216pm": "[cheerfully, calling out] 오늘 삼겹살 세일이에요~ 보고 가세요!",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "t1은 '보고'가 '도고'로 들림(small 모델), t2가 더 짧음(2.9초). 컷(3.5초) 끝을 0.9초 넘지만 같은 마트라 괜찮음",
+   "take_before_1216pm": 2,
+   "web_take_1216pm": true
   },
   {
    "id": "V03_sampler_offer",
@@ -270,11 +276,14 @@
    ],
    "record_by_teammate": false,
    "take": 1,
-   "take_note": "12/15 밤 다시 뽑음. t1 1.6초 '라면' 뒤 멈춤 없이 한 번에(t2는 1.9초)",
+   "take_note": "12/16 오후 글 바꿈. t1: 앞 '라면'에서 올렸다가 '드셔보세요~' 끝을 내리는 시식대 말투, 말 1.35초(t2도 같은 길이지만 더 평평 · 작음)",
    "web_take_1215b": true,
    "text_before_1216pm": "라면 시식 한번 해 보세요~",
    "text_tts_before_1216pm": "[friendly] 라면 시식 한번 해 보세요~",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "12/15 밤 다시 뽑음. t1 1.6초 '라면' 뒤 멈춤 없이 한 번에(t2는 1.9초)",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V04_sampler_sale",
@@ -299,20 +308,30 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "12/16 아나운서 같다(사용자) → [casually, chatty] + 끝 '~'. t2: 억양 출렁임 8.7반음(예전 12.2)으로 덜 노래하듯, '맛있죠?' 뒤 쉼 0.33 → 0.12초(squeeze) → 말 2.5초, 1.9초 시작 → 4.4초(컷 4.5초 안). t1은 '마시죠'로 들리고 3.1초",
+   "take": 1,
+   "take_note": "12/16 오후 글 바꿈('이거 오늘 원쁠원이에요~'). t1: 받아 적기 '원뿌런'(t2는 '원끌원' — '원쁠원'은 whisper가 못 받아 적음), t2보다 0.2초 짧음. '맛있죠?' 뒤 쉼 0.23 → 0.12초(squeeze) → 말 약 2.9초, 1.9초 시작 → 약 4.8초(컷 4.5초를 0.3초 넘음)",
    "web_take_1215b": true,
-   "squeeze": [
+   "web_take_1216": true,
+   "text_before_1216pm": "맛있죠? 오늘 원 플러스 원이에요.",
+   "text_tts_before_1216pm": "[casually, chatty] 맛있죠? 오늘 원 플러스 원이에요~",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "squeeze_before_1216pm": [
     [
      0.77,
      1.1,
      0.12
     ]
    ],
-   "web_take_1216": true,
-   "text_before_1216pm": "맛있죠? 오늘 원 플러스 원이에요.",
-   "text_tts_before_1216pm": "[casually, chatty] 맛있죠? 오늘 원 플러스 원이에요~",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "squeeze": [
+    [
+     0.87,
+     1.1,
+     0.12
+    ]
+   ],
+   "take_note_before_1216pm": "12/16 아나운서 같다(사용자) → [casually, chatty] + 끝 '~'. t2: 억양 출렁임 8.7반음(예전 12.2)으로 덜 노래하듯, '맛있죠?' 뒤 쉼 0.33 → 0.12초(squeeze) → 말 2.5초, 1.9초 시작 → 4.4초(컷 4.5초 안). t1은 '마시죠'로 들리고 3.1초",
+   "take_before_1216pm": 2,
+   "web_take_1216pm": true
   },
   {
    "id": "V05_call_where",
@@ -449,20 +468,24 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 6,
-   "take_note": "12/16 '안 와?'를 묻듯이 올리기(사용자). [annoyed, questioning](t1·t2) · '안 와??'(t3·t4)는 끝이 평평하거나 내려감 → [annoyed, rising intonation] t6이 마지막 '와'에서 +2.5반음 올라감(가장 큼). '어디야?' 뒤 쉼 0.29 → 0.15초(squeeze), 말 약 1.95초",
+   "take": 3,
+   "take_note": "12/16 오후 '와?' 끝을 물결 없이 올리기(사용자). 첫 글 [annoyed, short, questioning] t1은 '와'가 평평하다 끝에서 내려감, t2는 '와' 첫머리에서 조금 오르고 평평 → 다른 글 [impatient] '어디야?? … 안 와??' t3이 '와' 안에서 쭉 올라감(-5 → +6반음, 출렁임 없음). t4는 끝이 내려감. 두 말 사이 쉼 0.16초라 squeeze 안 함, 말 약 2.0초(예전 1.95초)",
    "web_take_1215b": true,
-   "squeeze": [
+   "web_take_1216": true,
+   "text_before_1216pm": "어디야? 왜 이렇게 안 와?",
+   "text_tts_before_1216pm": "[annoyed, rising intonation] 어디야? 왜 이렇게 안 와?",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "squeeze_before_1216pm": [
     [
      0.94,
      1.23,
      0.15
     ]
    ],
-   "web_take_1216": true,
-   "text_before_1216pm": "어디야? 왜 이렇게 안 와?",
-   "text_tts_before_1216pm": "[annoyed, rising intonation] 어디야? 왜 이렇게 안 와?",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "take_note_before_1216pm": "12/16 '안 와?'를 묻듯이 올리기(사용자). [annoyed, questioning](t1·t2) · '안 와??'(t3·t4)는 끝이 평평하거나 내려감 → [annoyed, rising intonation] t6이 마지막 '와'에서 +2.5반음 올라감(가장 큼). '어디야?' 뒤 쉼 0.29 → 0.15초(squeeze), 말 약 1.95초",
+   "take_before_1216pm": 6,
+   "web_take_1216pm": true,
+   "text_tts_used_1216pm": "[impatient] 어디야?? 왜 이렇게 안 와??"
   },
   {
    "id": "V06_hero_callreply",
@@ -761,14 +784,14 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "12/16 너무 차분함(사용자) → [casually, brisk]. t1 0.57초 끝이 덜 떨어짐(-3.9반음, t2는 -8.1로 가라앉음). 손짓(4.1~5.0초) 안에 끝남. 예전 압축(post_af)은 뺌",
+   "take": 3,
+   "take_note": "12/16 오후 끝 '게'를 올리기(사용자). 첫 글 [brisk, upbeat] '내가 갈게!' t1 · t2 모두 '게'에서 내려감(-3 · -1반음) → 다른 글 [quickly, cheerful] '내가 갈게~!' t3이 '갈'(-3) → '게'(+1)로 올라가 끝남(끝 +3.3반음, 끝에서 안 떨어짐). t4는 '게' 끝에서 떨어짐. 말 0.7초",
    "web_take_1215b": true,
    "gain_before_1215b": 0.9,
    "web_take_1216": true,
    "text_before_1216pm": "내가 갈게.",
    "text_tts_before_1216pm": "[casually, brisk] 내가 갈게.",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
    "cuts_before_1216pm": [
     {
      "cut": "K2h-1",
@@ -797,7 +820,11 @@
      ],
      "t": 4.59
     }
-   ]
+   ],
+   "take_note_before_1216pm": "12/16 너무 차분함(사용자) → [casually, brisk]. t1 0.57초 끝이 덜 떨어짐(-3.9반음, t2는 -8.1로 가라앉음). 손짓(4.1~5.0초) 안에 끝남. 예전 압축(post_af)은 뺌",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true,
+   "text_tts_used_1216pm": "[quickly, cheerful] 내가 갈게~!"
   },
   {
    "id": "V10_minsu_ramen",
@@ -826,12 +853,15 @@
    ],
    "record_by_teammate": false,
    "take": 1,
-   "take_note": "12/15 밤 Taek. t1: 옅은 웃음 뒤 말 1.3초. 앞 0.45초(숨)를 잘라 말이 컷 안(약 2.5초)에 끝나게. t2는 쉼 두 번 · 2.9초",
-   "trim_start": 0.45,
+   "take_note": "12/16 오후 글 바꿈('라면은 뭐야?', 웃으며). t1: 앞 0.1~0.8초 짧은 웃음 → '라면은 뭐야?' 0.9~1.75초, 끝이 살짝 올라감. 전체 1.7초 → K2b-1 0.75초 시작 2.45초 끝(컷 2.5초 안). t2는 웃음이 길어 2.0초. 예전 trim_start(0.45초)는 예전 테이크 기준이라 뺌 — 웃음을 살림",
    "web_take_1215b": true,
    "text_before_1216pm": "라면은 또 언제 담았어?",
    "text_tts_before_1216pm": "[laughs softly] 라면은 또 언제 담았어?",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "trim_start_before_1216pm": 0.45,
+   "take_note_before_1216pm": "12/15 밤 Taek. t1: 옅은 웃음 뒤 말 1.3초. 앞 0.45초(숨)를 잘라 말이 컷 안(약 2.5초)에 끝나게. t2는 쉼 두 번 · 2.9초",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V11_minsu_beer",
@@ -896,14 +926,14 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "12/16 글 바꿈(사용자 '늦었다 빨리 가자', 쉼표 없이). t1 1.09초, 두 말 사이 0.27초 자연스러운 쉼, 외치지 않음(t2는 '늦었다! 빨리 가자!' 외침)",
+   "take": 2,
+   "take_note": "12/16 오후 글 바꿈('애들 기다리겠다.'). t2: 1.1초, 덤덤하게 끝을 내림 → K3-1c 5.0초 시작 6.1초 끝(컷 6.25초 안). t1은 1.4초로 컷 끝을 넘음",
    "filter_before_1215b": "near",
    "web_take_1215b": true,
    "web_take_1216": true,
    "text_before_1216pm": "늦었다 빨리 가자",
    "text_tts_before_1216pm": "[hurried] 늦었다 빨리 가자.",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
    "cuts_before_1216pm": [
     {
      "cut": "K3-1b",
@@ -914,7 +944,10 @@
      ],
      "t": 1.92
     }
-   ]
+   ],
+   "take_note_before_1216pm": "12/16 글 바꿈(사용자 '늦었다 빨리 가자', 쉼표 없이). t1 1.09초, 두 말 사이 0.27초 자연스러운 쉼, 외치지 않음(t2는 '늦었다! 빨리 가자!' 외침)",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V34_minsu_yougrill",
@@ -939,22 +972,25 @@
      "note_1216": "12/16 속도 손질 10.2 → 8.7"
     }
    ],
-   "take": 1,
-   "take_note": "12/16 입말로 '네가' → '니가'. t1: 짧은 웃음 숨 뒤 0.51초 쉼 → 0.1초(squeeze), 말 약 0.9초. K3-3 9.8 → 10.2초(말 10.37~11.3초, 입 벌림 10.6 · 돌아섬 11.6초)",
+   "take": 2,
+   "take_note": "12/16 오후 글 바꿈('고긴 너가 구워라?' 장난치듯 + 웃음). t2: '고긴 너가 구워라!' 1.25초 빠르게 말한 뒤 짧은 웃음(1.4~1.9초)이 붙음. t1은 웃음이 없음(1.2초). 전체 1.9초 → K3-3 8.7초 시작 10.6초 끝(컷 10.5초를 0.1초 넘음). 예전 squeeze는 예전 테이크 기준이라 뺌",
    "filter_before_1215b": "near",
    "web_take_1215b": true,
-   "squeeze": [
+   "web_take_1216": true,
+   "t_before_1216": 9.8,
+   "text_before_1216pm": "고기는 니가 구워",
+   "text_tts_before_1216pm": "[grinning] 고기는 니가 구워.",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "squeeze_before_1216pm": [
     [
      0.3,
      0.81,
      0.1
     ]
    ],
-   "web_take_1216": true,
-   "t_before_1216": 9.8,
-   "text_before_1216pm": "고기는 니가 구워",
-   "text_tts_before_1216pm": "[grinning] 고기는 니가 구워.",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "take_note_before_1216pm": "12/16 입말로 '네가' → '니가'. t1: 짧은 웃음 숨 뒤 0.51초 쉼 → 0.1초(squeeze), 말 약 0.9초. K3-3 9.8 → 10.2초(말 10.37~11.3초, 입 벌림 10.6 · 돌아섬 11.6초)",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V13_M_late",
@@ -1176,7 +1212,9 @@
       "E1-1",
       0
      ],
-     "t": 1.05
+     "t": 1.4,
+     "note_1216ev": "엔딩 다시 뽑음, 예전 1.05",
+     "t_before_1216ev": 1.05
     },
     {
      "cut": "E1-1d",
@@ -1185,8 +1223,10 @@
       "E1-1",
       0
      ],
-     "t": 1.05,
-     "note": "flow.json lines에 E1-1d 없음 → 같은 비율"
+     "t": 1.4,
+     "note": "flow.json lines에 E1-1d 없음 → 같은 비율",
+     "note_1216ev": "엔딩 다시 뽑음, 예전 1.05",
+     "t_before_1216ev": 1.05
     }
    ],
    "record_by_teammate": false,
@@ -1270,7 +1310,9 @@
       "E2-2",
       0
      ],
-     "t": 1.65
+     "t": 2.7,
+     "note_1216ev": "엔딩 다시 뽑음(컷 4.04초), 예전 2.45",
+     "t_before_1216ev": 2.45
     },
     {
      "cut": "E2-2b",
@@ -1279,7 +1321,9 @@
       "E2-2b",
       0
      ],
-     "t": 1.65
+     "t": 2.7,
+     "note_1216ev": "엔딩 다시 뽑음(컷 4.04초), 예전 2.45",
+     "t_before_1216ev": 2.45
     }
    ],
    "record_by_teammate": false,
@@ -1311,15 +1355,20 @@
       "E3-1",
       0
      ],
-     "t": 0.36
+     "t": 0.25,
+     "t_before_e3slow": 0.36,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
    "take": 1,
-   "take_note": "둘 다 글대로. 짧은 t1(1.3초) — t2면 같은 주인공의 '그 영화 봤어?'(1.74초)와 겹침",
+   "take_note": "12/16 오후 글 바꿈('이 라면 신상이라서 샀어.'). t1: 1.4초, 한 번에 이어 말함(t2는 1.9초, '라면' 뒤 끊김) — 같은 주인공의 다음 말(V23) 전에 끝나야 해서 짧은 것",
    "text_before_1216pm": "이 라면 신상이래",
    "text_tts_before_1216pm": "[excited, fast] 이 라면 신상이래!",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "둘 다 글대로. 짧은 t1(1.3초) — t2면 같은 주인공의 '그 영화 봤어?'(1.74초)와 겹침",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V22_hero_newbeer",
@@ -1343,23 +1392,35 @@
       "E3-1b",
       0
      ],
-     "t": 0.36
+     "t": 0.25,
+     "t_before_e3slow": 0.36,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
-   "take": 3,
-   "take_note": "12/16 '이 맥주'에서 내려야 함(사용자). '이 맥주 콜라보래'(t1·t2 · 예전)는 모두 '맥'에서 낮다가 '주 콜라보'에서 올라가는 노래 억양 → '이 맥주!'로 끊어 t3이 '맥주' 끝에서 내려감(+5 → -9반음), 이어 '콜라보래'도 내림. 사이 쉼 0.35 → 0.12초(squeeze) → 약 1.2초(같은 주인공의 다음 말 1.74초 전에 끝남)",
-   "squeeze": [
+   "take": 2,
+   "take_note": "12/16 오후 '맥주'에서 내리고 '콜라보래'의 '래'를 올리기 + 말이 이어지게(사용자). 둘 다 '맥주는' 끝에서 크게 내려감. t2는 '콜라보래'가 311 → 351 → 394 Hz로 끝까지 올라감(t1은 '콜라'에서 올랐다가 '래'로 내려감). '맥주는…' 뒤 쉼 0.2 → 0.08초(squeeze)로 이어 붙임 → 말 약 2.0초",
+   "web_take_1216": true,
+   "text_before_1216pm": "이 맥주 콜라보래",
+   "text_tts_before_1216pm": "[fast] 이 맥주! 콜라보래.",
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "squeeze_before_1216pm": [
     [
      0.58,
      0.93,
      0.12
     ]
    ],
-   "web_take_1216": true,
-   "text_before_1216pm": "이 맥주 콜라보래",
-   "text_tts_before_1216pm": "[fast] 이 맥주! 콜라보래.",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "squeeze": [
+    [
+     1.48,
+     1.68,
+     0.08
+    ]
+   ],
+   "take_note_before_1216pm": "12/16 '이 맥주'에서 내려야 함(사용자). '이 맥주 콜라보래'(t1·t2 · 예전)는 모두 '맥'에서 낮다가 '주 콜라보'에서 올라가는 노래 억양 → '이 맥주!'로 끊어 t3이 '맥주' 끝에서 내려감(+5 → -9반음), 이어 '콜라보래'도 내림. 사이 쉼 0.35 → 0.12초(squeeze) → 약 1.2초(같은 주인공의 다음 말 1.74초 전에 끝남)",
+   "take_before_1216pm": 3,
+   "web_take_1216pm": true
   },
   {
    "id": "V23_hero_movie",
@@ -1383,16 +1444,23 @@
       "E3-1",
       1
      ],
-     "t": 1.74
+     "t": 2.8,
+     "note_1216pm_take": "12/16 오후 새 V21(1.41초)이 1.77초까지라 같은 주인공 말이 겹침 → 1.74 → 1.85",
+     "t_before_1216pm_take": 1.74,
+     "t_before_e3slow": 1.85,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
-   "take": 2,
-   "take_note": "12/16 '아 맞다' 오버(사용자) → 쉼표 빼고 [casually, fast]. t2 1.22초('아 맞다' 뒤 0.15초만, 컷 끝 전), t1은 1.39초 · 쉼 0.25",
+   "take": 1,
+   "take_note": "12/16 오후 글 바꿈('이거 광고에 그 배우 나오던데, 그 영화 봤어?'). 두 테이크 모두 받아 적기 그대로. t1이 2.6초로 짧음(t2 2.7초). '봤어?' 끝은 둘 다 내려가는 물음",
    "web_take_1216": true,
    "text_before_1216pm": "아 맞다 그 영화 봤어?",
    "text_tts_before_1216pm": "[casually, fast] 아 맞다 그 영화 봤어?",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "12/16 '아 맞다' 오버(사용자) → 쉼표 빼고 [casually, fast]. t2 1.22초('아 맞다' 뒤 0.15초만, 컷 끝 전), t1은 1.39초 · 쉼 0.25",
+   "take_before_1216pm": 2,
+   "web_take_1216pm": true
   },
   {
    "id": "V23b_hero_movie_beer",
@@ -1407,7 +1475,7 @@
    ],
    "filter": "near",
    "gain": 0.85,
-   "file": "Art/Audio/voice/V23_hero_movie.mp3",
+   "file": "Art/Audio/voice/V23b_hero_movie_beer.mp3",
    "cuts": [
     {
      "cut": "E3-1b",
@@ -1416,17 +1484,23 @@
       "E3-1b",
       1
      ],
-     "t": 1.74
+     "t": 3.5,
+     "note_1216pm_take": "12/16 오후 새 V22(약 2.0초 + 울림 꼬리)가 2.5초까지라 같은 주인공 말이 겹침 → 1.74 → 2.6",
+     "t_before_1216pm_take": 1.74,
+     "t_before_e3slow": 2.6,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
-   "take": null,
-   "take_note": "12/16 '아 맞다' 오버(사용자) → 쉼표 빼고 [casually, fast]. t2 1.22초('아 맞다' 뒤 0.15초만, 컷 끝 전), t1은 1.39초 · 쉼 0.25",
+   "take": 1,
+   "take_note": "12/16 오후 새 줄(E3-1b 맥주 꼬리). t1: 1.26초, '봤어?' 끝이 올라가는 물음(+7반음). t2는 1.4초 · 끝이 내려감",
    "web_take_1216": true,
    "text_before_1216pm": "아 맞다 그 영화 봤어?",
    "text_tts_before_1216pm": "[casually, fast] 아 맞다 그 영화 봤어?",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)",
-   "file_note": "새 테이크를 받기 전까지 예전 V23 파일(\"아 맞다 그 영화 봤어?\")을 씀 → post 때 V23b_hero_movie_beer.mp3로"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "12/16 '아 맞다' 오버(사용자) → 쉼표 빼고 [casually, fast]. t2 1.22초('아 맞다' 뒤 0.15초만, 컷 끝 전), t1은 1.39초 · 쉼 0.25",
+   "take_before_1216pm": null,
+   "web_take_1216pm": true
   },
   {
    "id": "V24_B_uhhuh",
@@ -1450,7 +1524,9 @@
       "E3-1",
       0
      ],
-     "t": 2.25
+     "t": 1.45,
+     "t_before_e3slow": 2.25,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     },
     {
      "cut": "E3-1b",
@@ -1459,7 +1535,9 @@
       "E3-1b",
       0
      ],
-     "t": 2.25
+     "t": 2.15,
+     "t_before_e3slow": 2.25,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
@@ -1487,7 +1565,9 @@
       "E3-2",
       0
      ],
-     "t": 0.35
+     "t": 0.55,
+     "t_before_e3slow": 0.35,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     },
     {
      "cut": "E3-2b",
@@ -1496,7 +1576,9 @@
       "E3-2b",
       0
      ],
-     "t": 0.35
+     "t": 0.35,
+     "t_before_e3slow": 0.35,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
@@ -1526,7 +1608,9 @@
       "E3-2",
       0
      ],
-     "t": 1.05
+     "t": 1.85,
+     "t_before_e3slow": 1.05,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     },
     {
      "cut": "E3-2b",
@@ -1535,7 +1619,9 @@
       "E3-2b",
       0
      ],
-     "t": 1.05
+     "t": 1.7,
+     "t_before_e3slow": 1.05,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
@@ -1562,7 +1648,9 @@
       "E3-2",
       1
      ],
-     "t": 1.93
+     "t": 3.65,
+     "t_before_e3slow": 1.93,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     },
     {
      "cut": "E3-2b",
@@ -1571,7 +1659,9 @@
       "E3-2b",
       1
      ],
-     "t": 1.93
+     "t": 3.5,
+     "t_before_e3slow": 1.93,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
@@ -1601,7 +1691,9 @@
       "E3-2",
       1
      ],
-     "t": 2.73
+     "t": 5.1,
+     "t_before_e3slow": 2.73,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     },
     {
      "cut": "E3-2b",
@@ -1610,7 +1702,9 @@
       "E3-2b",
       1
      ],
-     "t": 2.73
+     "t": 4.95,
+     "t_before_e3slow": 2.73,
+     "note_e3slow": "12/16 저녁 E3 영상을 늘리고 줄 사이 0.15~0.2초 (맞장구 응, 응…만 앞 줄 끝에 살짝 겹침)"
     }
    ],
    "record_by_teammate": false,
@@ -1644,11 +1738,14 @@
     }
    ],
    "record_by_teammate": false,
-   "take": 1,
-   "take_note": "둘 다 글대로. t1이 조용하고 부드러움(gently), E4-3 안에 끝남",
+   "take": 2,
+   "take_note": "12/16 오후 글 바꿈('왜 가만히 있질 못해?'). t2: 1.4초, 높낮이 폭이 작아 덤덤 · 다정(t1은 '가만히'에서 +12반음 튐), 끝이 살짝 올라가는 물음. E4-3 0.8초 시작 2.2초 끝",
    "text_before_1216pm": "왜 이렇게 바빠?",
    "text_tts_before_1216pm": "[gently] 왜 이렇게 바빠?",
-   "status_1216pm": "다시 뽑기 (12/16 오후 사용자 메모)"
+   "status_1216pm": "12/16 오후 다시 뽑음 · 넣음",
+   "take_note_before_1216pm": "둘 다 글대로. t1이 조용하고 부드러움(gently), E4-3 안에 끝남",
+   "take_before_1216pm": 1,
+   "web_take_1216pm": true
   },
   {
    "id": "V30_minsu_whatdoing",
@@ -1821,7 +1918,9 @@
       "E6-2",
       0
      ],
-     "t": 1.35
+     "t": 2.0,
+     "note_1216ev": "엔딩 다시 뽑음(컷 3.5초), 예전 1.35",
+     "t_before_1216ev": 1.35
     },
     {
      "cut": "E6-2d",
@@ -1830,8 +1929,10 @@
       "E6-2",
       0
      ],
-     "t": 1.35,
-     "note": "flow.json lines에 E6-2d 없음"
+     "t": 2.0,
+     "note": "flow.json lines에 E6-2d 없음",
+     "note_1216ev": "엔딩 다시 뽑음(컷 3.5초), 예전 1.35",
+     "t_before_1216ev": 1.35
     }
    ],
    "record_by_teammate": false,

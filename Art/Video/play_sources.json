@@ -870,6 +870,30 @@
    "from": 72,
    "frames": 84,
    "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 3~6.5초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-2d)"
+  },
+  "E3-1": {
+   "file": "Art/Video/A_1211/pace1216/E3-1_slow.mp4",
+   "from": 0,
+   "frames": 120,
+   "note": "12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1_sd25_v1.mp4 0 72)"
+  },
+  "E3-1b": {
+   "file": "Art/Video/A_1211/pace1216/E3-1b_slow.mp4",
+   "from": 0,
+   "frames": 120,
+   "note": "12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1b_sd25_v1.mp4 0 72)"
+  },
+  "E3-2": {
+   "file": "Art/Video/A_1211/pace1216/E3-2_slow.mp4",
+   "from": 0,
+   "frames": 129,
+   "note": "12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1_sd25_v1.mp4 72 84)"
+  },
+  "E3-2b": {
+   "file": "Art/Video/A_1211/pace1216/E3-2b_slow.mp4",
+   "from": 0,
+   "frames": 129,
+   "note": "12/16 저녁 엔딩 수다 대사가 겹치지 않게 느리게(첫 컷 0.6배 · 둘째 0.65배, framerate 섞기). 예전: units (gen/E3-1b_sd25_v1.mp4 72 84)"
   }
  }
 }
