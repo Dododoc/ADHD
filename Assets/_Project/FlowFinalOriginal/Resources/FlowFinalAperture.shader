@@ -8,7 +8,17 @@ Shader "Hidden/FlowFinal/Aperture"
         #include "UnityCG.cginc"
         sampler2D _MainTex, _From, _Letters, _Film, _Previous;
         float4 _Size, _Stage, _Window, _PigmentUV, _Caption;
-        float _ThoughtShade;
+        float _ThoughtShade, _FilmClear;
+        float4 _FilmLid;
+        // Same geometry as LowerLook.LidAlpha, in the current shot's UVs.
+        // The uncovered canvas can still contain the old upper lettering.
+        float uncoveredFilm(float2 p)
+        {
+            if(_FilmLid.w<.5) return 1;
+            float2 d=abs(2*p-1)*_PigmentUV.x;
+            float edge=.5*(1-d.y)+_FilmLid.y*(1-d.x*d.x);
+            return 1-smoothstep(edge,edge+max(1e-4,_FilmLid.z),_FilmLid.x);
+        }
         float _OldView, _Collecting, _HasFilm, _Journal, _Aisle, _JournalFade;
         float hash(float2 p)
         {
@@ -82,13 +92,31 @@ Shader "Hidden/FlowFinal/Aperture"
         // Fixed in film space so the same grain and fragment meet regardless
         // of display size, time scale or camera pitch.
         #include "../FilmInk.hlsl"
+        // Film and pigment share an irregular release front, measured in
+        // normalised wall time. Detach the edges first and let the centre linger.
+        float releaseAt(float2 p)
+        {
+            // A rounded inset crawls in from all four sides. Small, fixed
+            // eddies break up the contour without opening holes in the middle.
+            float2 q=abs(2*p-1);
+            float2 q2=q*q;
+            float inset=saturate(1-sqrt(sqrt(dot(q2,q2))));
+            float curl=sin(17*p.x+6*p.y)*sin(13*p.y-3*p.x);
+            return .105+.69*inset+.052*curl;
+        }
         float reveal(float2 p)
         {
             float a=1-_Stage.x;
             if(a<=0 || a>=1) return a;
+            if(_Stage.y>.5)
+            {
+                float phase=saturate(_Stage.x/_FilmClear);
+                float threshold=releaseAt(p)+.09*(hash(floor(p*float2(560,315)))-.5);
+                return 1-smoothstep(max(0,threshold-.17),min(1,threshold+.20),phase);
+            }
             float mid=FilmSettle(p)+.053;
             float grain=hash(floor(p*float2(540,304)))-.5;
-            float v=smoothstep(mid-.21,mid+.28,a+.07*grain);
+            float v=smoothstep(mid-.30,mid+.36,a+.052*grain);
             return lerp(a*.26,v,smoothstep(0,.09,a))*(1-smoothstep(.8,1,a))+smoothstep(.8,1,a);
         }
         struct Mote { float4 pos:SV_POSITION; float2 uv:TEXCOORD0; half4 colour:TEXCOORD1; };
@@ -128,8 +156,13 @@ Shader "Hidden/FlowFinal/Aperture"
                 float2 p=wallToFilm(uv);
                 float3 room=tex2D(_MainTex,uv).rgb*(1-_ThoughtShade);
                 float open=_Stage.x;
+                // _Letters includes the graph and the MA-6 parent caption.
+                // No ink while any film remains. Airborne pigment spans both.
                 if(_Stage.y>.5)
-                    room=lerp(room,tex2D(_Letters,uv).rgb,smoothstep(.03,.37,open));
+                {
+                    float ink=smoothstep(_FilmClear,.95,open);
+                    room=lerp(room,tex2D(_Letters,uv).rgb,ink);
+                }
                 if(_Stage.z>.5)
                 {
                     room=lerp(room,tex2D(_From,uv).rgb,_OldView);
@@ -152,7 +185,7 @@ Shader "Hidden/FlowFinal/Aperture"
                 // A path or seabed can carry the aisle farther. Leave more
                 // tile visible above bright flowers, crystals and planets.
                 float depth=_Aisle*saturate((1-_Size.z)*4)*through(p,c,l)*(_Size.w<1.5 ? 1 : .69);
-                float amount=_Size.z*reveal(p);
+                float amount=_Size.z*reveal(p)*uncoveredFilm(p);
                 if (_JournalFade > 0)
                 {
                     // Pull the physical page inwards. Only attenuate the film:
@@ -183,6 +216,36 @@ Shader "Hidden/FlowFinal/Aperture"
                 float r=hash(id+.17),h=hash(id+24.72),b=hash(id+5.15);
                 float2 p=(id+float2(r,h))/float2(256,192);
                 float2 endUV=filmToWall(p);
+                if(_Stage.y>.5)
+                {
+                    // Follow each patch of the held frame from the film plane
+                    // into the landscape. Keep the first and last frames clean.
+                    float start=_FilmClear*max(.02,releaseAt(p)+.09*(b-.5));
+                    float t=smoothstep(max(0,start-.07),min(1,start+.48+.23*r),_Stage.x);
+                    float2 d=p-.5;
+                    float a=atan2(d.y,d.x)+.54*sin(12*p.y-5*p.x)+.96*(r-.5);
+                    float2 axis=float2(cos(a),sin(a));
+                    float2 current=float2(-axis.y,axis.x);
+                    float depth=4*t*(1-t);
+                    float2 drift=axis*(.18+.32*h)*float2(.94,1.18);
+                    drift.y+=.053+(.045*b);
+                    // Carry some pigment back to the canopy, reef or reeds.
+                    // The rest sweeps wider and loses focus before the ink lands.
+                    float2 bank,wind;
+                    float3 light;
+                    RoomSource(_Size.w,endUV,float2(r,h),bank,wind,light);
+                    float affinity=smoothstep(.40,.86,b);
+                    float2 heading=lerp(drift,bank-endUV,affinity);
+                    float2 bend=current*(.078*sin(10*p.x+5*p.y+2.7*t)+.046*(b-.5));
+                    float2 at=endUV+t*heading+depth*(bend-.46*affinity*wind);
+                    float3 frame=pigment(p);
+                    float3 wall=tex2Dlod(_MainTex,float4(saturate(at),0,0)).rgb;
+                    float3 scatter=lerp(frame*.79+.067*sunlight(),.65*wall+.26*light,smoothstep(.04,.85,t));
+                    float life=smoothstep(max(0,start-.12),start+.048,_Stage.x);
+                    life*=1-smoothstep(.59,1,t)*(1-.35*affinity);
+                    life*=aperture(p,lightness(frame))*smoothstep(0,.12,_Stage.x)*(1-smoothstep(_FilmClear,1,_Stage.x));
+                    return particle(k,at,(1.58+2.18*r*r)*(1+.46*depth*b),scatter*life*uncoveredFilm(p)*(.44+.53*h),1-.58*depth*b);
+                }
                 // Sweep in from nearby scenery on shallow, staggered arcs.
                 float a=1-_Stage.x;
                 float latch=FilmSettle(p)+.17*(b-.5);
@@ -205,7 +268,7 @@ Shader "Hidden/FlowFinal/Aperture"
                 // becomes readable.
                 life*=1-_Stage.z*smoothstep(.32,.91,t)*.86;
                 float radius=(1.18+2.12*r*r)*(1+.68*bend*b);
-                return particle(k,at,radius,col*life*(.34+.53*h),1-.7*bend*b);
+                return particle(k,at,radius,col*life*uncoveredFilm(p)*(.34+.53*h),1-.7*bend*b);
             }
             ENDHLSL
         }

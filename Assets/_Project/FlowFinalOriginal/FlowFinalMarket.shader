@@ -19,6 +19,7 @@ Shader "Hidden/FlowFinal/Market"
         [HideInInspector] _ReadCenter ("Reading origin", Vector) = (0,0,0,0)
         [HideInInspector] _ReadInflate ("Reading lift", Float) = 0
         [HideInInspector] _ReadBlur ("Reading defocus", Float) = 0
+        [HideInInspector] _ThoughtAge ("Seconds since opening the choices", Float) = -1
         [HideInInspector] _TailBloomAge ("Seconds since opening the tails", Float) = -1
     }
     SubShader
@@ -357,9 +358,9 @@ Shader "Hidden/FlowFinal/Market"
                 return lerp(p,end,smoothstep(.74,1,u));
             }
 
-            bool FromHeldShot()
+            bool FromLandscape()
             {
-                return _RoomWall>1.5 && _ShotFlow.w>.5 && _WordCascade.w<.5;
+                return _RoomWall>1.5 && _StrokeFlow.w>0 && _WordCascade.w<.5;
             }
 
             Varyings ThoughtCurrent(Attributes input, float thoughtAge)
@@ -402,8 +403,8 @@ Shader "Hidden/FlowFinal/Market"
                 gather = lerp(gather, max(1-tide,readableCore), ambient*saturate(repeat));
                 // Derive the landing point with the real typesetter, float,
                 // drift and wall correction, including the ninth market choice.
-                bool film=FromHeldShot() && localAge<3.3;
-                if(film) gather=1;
+                bool arriving=FromLandscape() && localAge<_StrokeFlow.z;
+                if(arriving) gather=1;
                 float remaining = 1-gather;
                 float clock = age*.84;
                 float wave = sin(anchor.x*.72+anchor.y*.43-clock);
@@ -429,7 +430,7 @@ Shader "Hidden/FlowFinal/Market"
                 motion += leave*float2(cos(phase+age*.36),sin(phase+age*.38))*(.25+.68*seed);
                 float star = step(.969,seed);
                 float twinkle = pow(.5+.5*sin(phase+age*(1.54+2.7*seed)),3);
-                float births = film ? 1 : smoothstep(.05+.42*seed,.38+.51*seed,localAge);
+                float births = arriving ? 1 : smoothstep(.05+.42*seed,.38+.51*seed,localAge);
                 float entry = lerp((.06+.37*star)*(.3+.7*twinkle),.91+.09*seed,gather);
                 float radius = lerp(.009+star*(.014+.008*twinkle),lerp(.0080,.0110,seed),gather);
 
@@ -475,7 +476,7 @@ Shader "Hidden/FlowFinal/Market"
                     grainJitter*=1-.70*mid;
                     breathing*=1-u;
                 }
-                if (!film && _LocalMarketBloom>.5 && localAge<3.3)
+                if (!arriving && _LocalMarketBloom>.5 && localAge<3.3)
                 {
                     float u=saturate(localAge/3.3);
                     // Let the last strokes settle as the cans tip. Keep the original
@@ -600,16 +601,18 @@ Shader "Hidden/FlowFinal/Market"
                     position.y=lerp(position.y,rowY,.5*(1-dispersal)*gather);
                     dotOffset.y*=.5;
                 }
-                float3 filmTint=1;
-                if(film)
+                float3 roomTint=1;
+                if(arriving)
                 {
                     float2 flightUV;
                     float mass,scale;
                     float2 random=float2(seed,phase*.15915494);
-                    // The first clock peels all rows from the picture together.
-                    // The second one ends on each existing selection beat.
-                    float land=smoothstep(.08+.42*seed,2.18+.64*random.y,localAge);
-                    FilmStroke(FrameUV(position),FrameUV(node.xy),random,land,flightUV,filmTint,mass,scale);
+                    // Hold the first grains near their banks while the frame is
+                    // visible. Keep the original landing time for every hit test.
+                    float cueTime=_ThoughtAge-localAge;
+                    float waitAtBank=max(0,_StrokeFlow.w-cueTime-1.05);
+                    float journey=(localAge-waitAtBank)/max(.1,_StrokeFlow.z-waitAtBank);
+                    RoomStroke(FrameUV(position),FrameUV(node.xy),random,journey,flightUV,roomTint,mass,scale);
                     position=lerp(_OpeningFrame.xy,_OpeningFrame.zw,flightUV);
                     dotOffset*=scale;
                     transferLight*=mass;
@@ -635,7 +638,7 @@ Shader "Hidden/FlowFinal/Market"
                 }
                 output.tint=lerp(.72,1,gather)*tint;
                 output.tint = lerp(output.tint,.86,dispersal*.66);
-                output.tint *= pow(shade,1.45)*dim*filmTint;
+                output.tint *= pow(shade,1.45)*dim*roomTint;
                 if (_LocalMarketBloom>.5 && _WordCascade.w>.5)
                 {
                     float clock=max(0,_WordCascade.z-_WordBursts[(int)clamp(group,0,13)].z);
@@ -1344,7 +1347,7 @@ Shader "Hidden/FlowFinal/Market"
                 if (!formation)
                 {
                     Varyings scene = SceneVertex(input);
-                    if (!FromHeldShot() && input.detail.x > 0 && tag >= 1 && _InkProgress >= 1 && _ThoughtAge < 8 && _ThoughtAge >= 0)
+                    if (!FromLandscape() && input.detail.x > 0 && tag >= 1 && _InkProgress >= 1 && _ThoughtAge < 8 && _ThoughtAge >= 0)
                     {
                         float localAge = MarketWordAge(tag-1);
                         float catchUp = smoothstep(.27+.22*input.detail.w,1.44+.27*input.detail.w,localAge);

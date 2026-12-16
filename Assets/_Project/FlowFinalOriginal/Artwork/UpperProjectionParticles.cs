@@ -136,7 +136,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float inkStart = -1f;
     private float stageStart;
     private float dwellStart = -1f;
-    // Last local bloom completes at 8.96s. Leave the field readable until
+    // Last wall phrase settles at 9.26s. Leave the field readable until
     // the same 14s mark as the camp chapter, then wait for a gap in reading.
     private const float MarketInterruptAt = 14f;
     private const float MarketQuietSeconds = .7f;
@@ -648,7 +648,9 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             Mathf.Max(first.x,last.x),Mathf.Max(first.y,last.y));
     }
 
-    private void LockMarketMain(float now)
+    private void LockMarketMain(float now) => StartMarketPreview(now, fromFilm:false);
+
+    private void StartMarketPreview(float now, bool fromFilm)
     {
         // A repeat key press must not skip a companion's photo sequence.
         if (pendingTailWord >= 0) return;
@@ -657,12 +659,19 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         // MA-6 can take over the sound focus in this very frame.
         if (FilmScreen && CompanionTailGate!=null)
             FilmScreen.GazeFocus(word+1,ThoughtFringe.SoundLock);
-        if(pendingTailWord<0 && CompanionTailGate!=null && !CompanionTailGate(word)){pendingTailWord=word;dwellStart=now-DwellDuration;FlowRehearsal.Current?.ResetMain();return;}   // 12/15 MA-6: 꼬리 생각은 아래 화면이 먼저 보여 준 뒤
+        if(!fromFilm && CompanionTailGate!=null && !CompanionTailGate(word))
+        {
+            pendingTailWord=word;
+            dwellStart=now-DwellDuration;
+            FlowRehearsal.Current?.ResetMain();
+            return;
+        }
         dwellStart=now-DwellDuration;
         FlowRehearsal.Current?.ResetMain();
         EnsureMarketType();
         var fringe=new ThoughtFringe(marketType,marketLabels[word],marketTailIds[word],
-            ThoughtViewportBounds(DriftingBounds(word)),marketTailInk,WallChoice);
+            ThoughtViewportBounds(DriftingBounds(word)),marketTailInk,WallChoice,
+            fromFilm:WallChoice && fromFilm);
         marketPreview.Start(word,fringe,now);
     }
 
@@ -1928,9 +1937,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 }
                 GUI.matrix=FilmAperture.Layout(view);
                 if (CompanionMarketChoiceReady && marketEvent>=0) passingThoughts.Paint(marketEventAge,full);
-                // Only the photo branch has a second film before its tail page.
-                bool photo=full && FilmScreen && FilmScreen.CurrentCut=="MA-6";
-                marketPreview.Paint(PlaybackNow,full,photo ? VisitorLandscape : null,photo ? FilmScreen : null);
+                marketPreview.Paint(PlaybackNow,full,full ? VisitorLandscape : null);
             }
             finally { GUI.matrix = oldMatrix; GUI.depth = depth; }
         }
@@ -2196,7 +2203,17 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private void UpdateDwell(float now)
     {
         int word = -1;
-        if(pendingTailWord>=0){ if(CompanionTailGate==null || CompanionTailGate(pendingTailWord)){dwellWord=pendingTailWord;pendingTailWord=-1;LockMarketMain(now);} return; }   // 12/15 MA-6: 사진을 본 뒤 꼬리 생각을 띄움
+        // All approach_first clips, including the cat photo, must clear before tails arrive.
+        if(pendingTailWord>=0)
+        {
+            if(CompanionTailGate==null || CompanionTailGate(pendingTailWord))
+            {
+                dwellWord=pendingTailWord;
+                pendingTailWord=-1;
+                StartMarketPreview(now, fromFilm:true);
+            }
+            return;
+        }
         if(WallChoice && VisitorLandscape.OpenAmount<.86f && !marketPreview.Assist.Active) return;
         bool inside = ReadPointer(out Vector3 position);
         if(marketPreview.Active!=null)
@@ -2283,7 +2300,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private bool MarketReadable(int index)
     {
         float arrival = index < BranchCount ? .18f+3.95f*Mathf.Repeat(index*.618034f,1) : .22f+.79f*(index-BranchCount);
-        if (WordGatheringEnabled) arrival = .2f + (index*5 % 14)*.42f;
+        if (WordGatheringEnabled) arrival = ThoughtFringe.Cue(index);
+        if (WallChoice) return properties.GetFloat("_ThoughtAge") >= arrival + ThoughtFringe.GatherSeconds;
         return properties.GetFloat("_ThoughtAge") >= arrival + (WordGatheringEnabled ? 2.85f : 2.28f);
     }
 
