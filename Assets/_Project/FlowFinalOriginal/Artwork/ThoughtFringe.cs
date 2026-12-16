@@ -24,7 +24,10 @@ internal sealed class ThoughtFringe
     internal const float TailDwell = ExhibitionDwell;   // 12/17 사용자: 꼬리 생각 고르는 시간이 짧음 → 메인 생각과 같게 (예전 1.15초)
     // Fallback scale for the GUI lettering when the shared shader is unavailable.
     internal const float MainSwell = .62f;
-    private const float TailSwell = .18f;
+    private const float TailSwell = .18f;          // 자리 배치용 (꼬리 생각끼리 위치는 예전 그대로)
+    // 12/17 사용자: 꼬리 생각도 메인처럼 커지게 → 바라보는 동안 메인과 같은 크기 · 같은 곡선
+    private const float TailReadSwell = MainSwell;
+    static float TailInflate(float t) { t = Mathf.Clamp01(t); return Mathf.Lerp(t, Mathf.SmoothStep(0, 1, t), .5f); }
     internal const float ShowAfter = ExhibitionDwell;
     internal const float ReturnSeconds = .72f;
     internal const float SparkLife = 3.30f;
@@ -321,7 +324,7 @@ internal sealed class ThoughtFringe
     internal float FocusProgress => Mathf.Clamp01(held / TailDwell);
 
     internal Rect VisibleBounds(int row) => Centered(CenterAt(row),
-        bounds[row].size*(1+TailSwell*(row==focus ? Mathf.SmoothStep(0,1,FocusProgress) : 0)));
+        bounds[row].size*(1+TailReadSwell*(row==focus ? TailInflate(FocusProgress) : 0)));
 
     // Keep the target fixed in the same coordinates as the glyphs. Allow for
     // vertical tracking noise and for the dots moving past the edge of the ink.
@@ -547,7 +550,7 @@ internal sealed class ThoughtFringe
             bool gathering=room!=null && assembly<1 && collapse==0 && ink && labels[i].Grains &&
                 FilmAperture.BindStrokeSource(ink,room);
             float progress=i==focus ? FocusProgress : 0;
-            float swell=1+TailSwell*Mathf.SmoothStep(0,1,progress)*(1-collapse);
+            float swell=1+TailReadSwell*TailInflate(progress)*(1-collapse);
             float returning=i==focus ? collapse : -collapse;
             Vector2 offset=(Hub-CenterAt(i))*CanvasSize/swell;
             float sy=wall ? 2f : 1f;

@@ -349,8 +349,20 @@ namespace ADHD.Flow
         }
 
         /// 눈꺼풀: closed 0 = 다 뜸, 1 = 다 감음. 띠(둥근 끝 + 흐린 폭) 높이는 늘 같고, 띠가 화면 밖에서 들어와 가운데에서 만난다
-        void SetLids(float closed)
+        float lidSetAt;
+        /// 12/17 사용자: "어느 순간부터 이상한 카메라 모양으로 가려진 채 계속" — 깜빡이던 중 컷이 바뀌어 여는 동작이 끊기면 눈꺼풀이 반쯤 감긴 채 남음.
+        /// 깜빡임 동작이 0.6초 넘게 눈꺼풀을 안 건드렸는데 반쯤 감겨 있으면 부드럽게 뜸. 다 감긴 채 4초 넘으면(영상도 멈춰 있음) 뜨고 재생.
+        void LidWatchdog()
         {
+            if (lidTop == null || lidNow <= 0f) return;
+            float idle = Time.unscaledTime - lidSetAt;
+            if (!lidsClosed && idle > 0.6f) { SetLids(Mathf.MoveTowards(lidNow, 0f, Time.unscaledDeltaTime * 3f), true); if (lidNow <= 0f) SetBlur(0f); }
+            else if (lidsClosed && idle > 4f) { Debug.LogWarning($"[깜빡임] 눈이 감긴 채 멈춰 있어 엶 (컷 {shownCut})"); lidsClosed = false; eyeHold = false; SetLids(0f); SetBlur(0f); }
+        }
+
+        void SetLids(float closed, bool watchdog = false)
+        {
+            if (!watchdog) lidSetAt = Time.unscaledTime;
             closed = Mathf.Clamp01(closed); lidNow = closed;
             float full = frame.rect.height, band = (lidArc + lidFeather) * full;
             float h = closed <= 0f ? 0f : (full * 0.5f + band) * closed;      // 다 감으면 두 눈꺼풀의 까만 부분이 가운데에서 만남

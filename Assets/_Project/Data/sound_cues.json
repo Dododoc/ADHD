@@ -1348,21 +1348,23 @@
    "id": "v_V17_B_newbatch_T-3",
    "file": "Art/Audio/voice/V17_B_newbatch.mp3",
    "cut": "T-3",
-   "at": 0.3,
+   "at": 2.2,
    "vol": 1.0,
    "fin": 0.0,
    "fout": 0.0,
-   "prev": null
+   "prev": null,
+   "at_before_1217": 0.3
   },
   {
    "id": "v_V17s_B_sigh_T-3",
    "file": "Art/Audio/voice/V17s_B_sigh.mp3",
    "cut": "T-3",
-   "at": 5.38,
+   "at": 5.85,
    "vol": 0.7,
    "fin": 0.0,
    "fout": 0.0,
-   "prev": null
+   "prev": null,
+   "at_before_1217": 5.38
   },
   {
    "id": "v_V18_B_askedthing_E1-1",

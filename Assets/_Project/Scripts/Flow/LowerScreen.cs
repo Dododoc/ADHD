@@ -500,7 +500,8 @@ namespace ADHD.Flow
 
         void Update()
         {
-            if (backImg) backImg.canvasRenderer.SetAlpha(lidTransparent && Centred ? 0f : 1f);   // 12/17: 가운데 배치에선 영상 뒤 판 투명 (눈 감을 때 · 영상 사이에 까만 판 안 보이게)
+            if (backImg) backImg.canvasRenderer.SetAlpha(lidTransparent && Centred ? 0f : 1f);
+            LidWatchdog();   // 12/17: 가운데 배치에선 영상 뒤 판 투명 (눈 감을 때 · 영상 사이에 까만 판 안 보이게)
             UpdateMemo();      // 12/15 플레이 중 메모 (LowerScreenMemo.cs). 메모 중엔 멈춘 상태라 맨 앞에서 부름
             if (calibrationPaused) return;
             var c = dim.color;

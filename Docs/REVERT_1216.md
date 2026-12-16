@@ -47,3 +47,6 @@
 | 12/17 운영 화면: 쓰는 키 전부 안내(1·2·3 · R · M · G · O · ↑↓ · F2 · Ctrl+Shift+Q), O로 숨겼을 때 "O 키로 다시 보이기", 미리보기 위 시선 동그라미(주황 = 잘 잡힘 · 회색 = 흔들림) | `OperatorScreen.cs` footer 한 줄 글 · hiddenHint · gazeDot 지움, `ExhibitionGazeRouting.cs` OperatorGaze 두 줄 지움 |
 | 12/17 꼬리 생각 고르는 응시 시간 1.15 → 3.3초 (메인과 같게, 마트 · 캠핑 모두) | `ThoughtFringe.cs` `TailDwell = 1.15f` |
 | 12/17 C0-1 생각 "이번엔 안 태운다 / 딴 데 보지 말자" → "와 냄새 / 벌써 좋다" | thoughts.json `text_before_1217b`, flow.json upper_thoughts C0-1 |
+| 12/17 꼬리 생각도 바라보면 메인처럼 커짐 (최대 62%, 같은 곡선) | `ThoughtFringe.cs` TailReadSwell = TailSwell(.18) |
+| 12/17 눈꺼풀이 반쯤 감긴 채 남으면 자동으로 뜸(0.6초), 다 감긴 채 4초 넘게 멈추면 뜨고 재생 | `LowerScreen.Update`의 LidWatchdog() 한 줄 지움 |
+| 12/17 탄 고기: "그거 버리고 새로 굽자…"를 "야 고기 타잖아!" 끝난 뒤로 (0.3 → 2.2초), 한숨 5.38 → 5.85 | sound_cues `at_before_1217`, voice_lines `t_before_1217` |
