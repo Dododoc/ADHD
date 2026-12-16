@@ -3,31 +3,33 @@
   "source": "Art/Video/play/S0-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 97,
+  "frames": 61,
   "fps": 24.0,
-  "mtime": "2026-12-14 19:38",
+  "mtime": "2026-12-16 06:51",
   "step": 2,
   "aspect": 2.2,
   "samples": 22,
   "tried": 49,
   "clipped_bottom": 1.0,
   "first_t": 0.5567,
-  "last_t": 0.9897
+  "last_t": 0.9897,
+  "note_1216": "12/16 팀원 메모 손질: 97 → 61프레임, t를 새 길이로 옮김 (Tools/opening_memo_1216.py)"
  },
  "S0-2": {
   "source": "Art/Video/play/S0-2.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 84,
+  "frames": 72,
   "fps": 24.0,
-  "mtime": "2026-12-13 20:40",
+  "mtime": "2026-12-16 06:51",
   "step": 2,
   "aspect": 2.2,
   "samples": 17,
   "tried": 42,
   "clipped_bottom": 0.824,
   "first_t": 0.0,
-  "last_t": 0.381
+  "last_t": 0.381,
+  "note_1216": "12/16 팀원 메모 손질: 84 → 72프레임, t를 새 길이로 옮김 (Tools/opening_memo_1216.py)"
  },
  "MA-2": {
   "source": "Art/Video/play/MA-2.mp4",
@@ -208,9 +210,9 @@
   "source": "Art/Video/play/K0a-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 523,
+  "frames": 302,
   "fps": 24.0,
-  "mtime": "2026-12-15 07:45",
+  "mtime": "2026-12-16 07:11",
   "step": 2,
   "aspect": 2.077,
   "samples": 60,
@@ -218,22 +220,24 @@
   "clipped_bottom": 0.1,
   "first_t": 0.7667,
   "last_t": 0.9962,
-  "note": "12/14 점검: t 0.833~0.883 잡티로 튄 줄을 앞뒤 값으로 / 12/15 카트 돌리기 41프레임을 빼서 t를 (t*564-41)/523로 옮김"
+  "note": "12/14 점검: t 0.833~0.883 잡티로 튄 줄을 앞뒤 값으로 / 12/15 카트 돌리기 41프레임을 빼서 t를 (t*564-41)/523로 옮김",
+  "note_1216b": "12/16 속도 손질: 523 → 302프레임, t를 새 길이로 (Tools/pace_1216.py)"
  },
  "K0b-1": {
   "source": "Art/Video/play/K0b-1.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 348,
+  "frames": 276,
   "fps": 24.0,
-  "mtime": "2026-12-13 23:15",
+  "mtime": "2026-12-16 07:11",
   "step": 2,
   "aspect": 2.201,
   "samples": 81,
   "tried": 174,
   "clipped_bottom": 1.0,
   "first_t": 0.5345,
-  "last_t": 0.9943
+  "last_t": 0.9943,
+  "note_1216b": "12/16 속도 손질: 348 → 276프레임, t를 새 길이로 (Tools/pace_1216.py)"
  },
  "K0c-1": {
   "source": "Art/Video/play/K0c-1.mp4",
@@ -702,9 +706,9 @@
   "source": "Art/Video/play/O-3.mp4",
   "width": 1280,
   "height": 720,
-  "frames": 192,
+  "frames": 120,
   "fps": 24.0,
-  "mtime": "2026-12-14 19:21",
+  "mtime": "2026-12-16 06:51",
   "step": 2,
   "aspect": 2.2,
   "samples": 49,
@@ -713,7 +717,8 @@
   "first_t": null,
   "last_t": null,
   "note_1214": "ChatGPT 그림 + 손떨림. 검은 화면을 직접 잼(도구는 차 안 어두운 면과 섞여 못 찾음)",
-  "note": "12/14 점검: 정지 그림, 테두리까지"
+  "note": "12/14 점검: 정지 그림, 테두리까지",
+  "note_1216": "12/16 팀원 메모 손질: 192 → 120프레임, t를 새 길이로 옮김 (Tools/opening_memo_1216.py)"
  },
  "K0f-1": {
   "source": "Art/Video/play/K0f-1.mp4",
@@ -727,8 +732,10 @@
  },
  "K0k-3": {
   "source": "Art/Video/play/K0k-3.mp4",
-  "mtime": "2026-12-14 20:45",
-  "note": "12/14: K0j-1 뒷부분을 씀 → K0j-1 표를 옮김"
+  "mtime": "2026-12-16 07:11",
+  "note": "12/14: K0j-1 뒷부분을 씀 → K0j-1 표를 옮김",
+  "frames": 84,
+  "note_1216b": "12/16 속도 손질: 228 → 84프레임, t를 새 길이로 (Tools/pace_1216.py)"
  },
  "K0k-1": {
   "source": "Art/Video/play/K0k-1.mp4",

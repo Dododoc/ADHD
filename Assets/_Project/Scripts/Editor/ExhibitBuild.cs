@@ -92,7 +92,7 @@ namespace ADHD.EditorTools
                 if (!File.Exists(from)) { missing.Add(rel + "  (저장소에도 없음)"); continue; }
                 Directory.CreateDirectory(Path.GetDirectoryName(to));
                 var fi = new FileInfo(from);
-                if (!File.Exists(to) || new FileInfo(to).Length != fi.Length) { File.Copy(from, to, true); copied++; }
+                if (!File.Exists(to) || new FileInfo(to).Length != fi.Length || File.GetLastWriteTimeUtc(to) < fi.LastWriteTimeUtc) { File.Copy(from, to, true); copied++; }
             }
 
             // 5) 흐름의 컷 이름마다 영상이 있는지 (flow.json의 문자열 중 컷 이름 모양)
@@ -109,6 +109,12 @@ namespace ADHD.EditorTools
             }
             foreach (var id in cutIds)
                 if (!File.Exists(Path.Combine(dir, "Art/Video/play", id + ".mp4"))) missing.Add($"Art/Video/play/{id}.mp4  (flow.json 컷)");
+
+            // 5-1) 아래 영상 물건 추적: 빌드는 StreamingAssets에서 읽음 (ThoughtObjectTracks)
+            string objSrc = Path.Combine(Repo, "Art/Review/thought_objects_1215/thought_objects.json");
+            string objDst = Path.Combine(dir, "ADHD_Data/StreamingAssets/thought_objects.json");
+            if (File.Exists(objSrc)) { Directory.CreateDirectory(Path.GetDirectoryName(objDst)); File.Copy(objSrc, objDst, true); }
+            else missing.Add("Art/Review/thought_objects_1215/thought_objects.json  (물건 추적)");
 
             // 6) 실행 도우미
             var helper = Path.Combine(Repo, "Tools/exhibit");

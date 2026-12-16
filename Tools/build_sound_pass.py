@@ -139,9 +139,9 @@ def main():
         ("s_trunk_K31b", s_trunk, "K3-1b", 2.3, 0.7),
         ("s_door_close_K31c", s_door_c, "K3-1c", 4.6, 0.7),
         ("s_engine_K31c", s_engine, "K3-1c", 6.2, 0.5),
-        ("s_door_open_K33", s_door_o, "K3-3", 5.0, 0.6),
-        ("s_door_close_K33", s_door_c, "K3-3", 6.15, 0.45),
-        ("s_gravel_K33", s_grav10, "K3-3", 6.0, 0.7),
+        ("s_door_open_K33", s_door_o, "K3-3", 3.5, 0.6),   # 12/16 속도 손질: K3-3 앞 1.5초 버림 (5.0 → 3.5)
+        ("s_door_close_K33", s_door_c, "K3-3", 4.65, 0.45),
+        ("s_gravel_K33", s_grav10, "K3-3", 4.5, 0.7),
         ("s_gravel_K41", s_grav5, "K4-1", 0.0, 0.6),
         ("s_meat_on_C01", s_sizzle, "C0-1", 4.6, 0.6),
     ]

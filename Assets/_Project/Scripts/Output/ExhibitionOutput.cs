@@ -72,7 +72,7 @@ namespace ADHD.Output
                 }
             }
             // 12/16 전시 빌드: 60fps · vSync로 고정 (제한 없으면 4K에서 렉 · 발열, 웹캠 갱신이 밀림)
-            if (ADHD.Ops.ExhibitOps.ExhibitMode && !Application.isEditor) { QualitySettings.vSyncCount = 1; Application.targetFrameRate = 60; }
+            if (ADHD.Ops.ExhibitOps.ExhibitMode && !Application.isEditor) { QualitySettings.vSyncCount = 0; Application.targetFrameRate = 60; }   // vSync는 창 두 개 · 4K30 연결에서 30fps로 떨어질 수 있어 끔
             if (sender) sender.spoutName = spoutName;
             if (!Application.isEditor) Cursor.visible = false;
             Debug.Log($"[Output] Spout '{spoutName}' 보냄 {Screen.width}×{Screen.height}");

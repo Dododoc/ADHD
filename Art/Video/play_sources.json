@@ -338,9 +338,9 @@
   },
   "S0-1": {
    "file": "Art/Video/A_1211/gen/S0-1_dm25draft_v1_24.mp4",
-   "from": 0,
-   "frames": 97,
-   "note": "12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
+   "from": 36,
+   "frames": 61,
+   "note": "12/16 팀원 메모: 앞 멍때리기 36프레임 버림. 12/14 새로 뽑음: 렌더(폰 화면 검게) + ChatGPT 시작 그림 + 끝 모습 = S0-2 시작 그림, 드리미나 m2v 4초 104"
   },
   "K0h-1": {
    "file": "Art/Video/A_1211/clock_fix/K0h-1.mp4",
@@ -373,10 +373,10 @@
    "note": "12/11 받은 영상"
   },
   "K0a-1": {
-   "file": "Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4",
+   "file": "Art/Video/A_1211/pace1216/K0a-1_pace.mp4",
    "from": 0,
-   "frames": 523,
-   "note": "12/15 휘는 카트 돌리기(원래 193~233프레임) 빼고 193프레임(8.04초)에서 눈 깜빡임(flow mid_blink). 그전: 앞 절반 0~167 + 카트 돌리기 4초(처음·끝 고정, 12/14) + 앞 절반 265~288 + 뒤 절반 v2 288, 끝 13프레임 버림"
+   "frames": 302,
+   "note": "12/16 속도 손질 [(6, 60, 'xfade'), (193, 360, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/gen/K0a-1_turnfix_cut1215.mp4"
   },
   "K1-1a": {
    "file": "Art/Video/A_1211/pace1215/K1-1a_pace.mp4",
@@ -469,10 +469,10 @@
    "note": "12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/M4-2.mp4) / 예전: {\"file\": \"Art/Video/A_1211/gen/MA-5r_dm25draft_n2_24.mp4\", \"from\": 18, \"frames\": 72, \"note\": \"허브에서 폰을 내리고 고개를 듦: MA-5r 결과 18프레임부터 3초 (렌더 동작이 같음, 12/14)\"}"
   },
   "M2-2": {
-   "file": "Art/Video/A_1211/pace1215/M2-2_pace.mp4",
+   "file": "Art/Video/A_1211/pace1216/M2-2_pace.mp4",
    "from": 0,
-   "frames": 336,
-   "note": "12/15 속도 2차: 원본(play/_prev) 216~287프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
+   "frames": 250,
+   "note": "12/16 속도 손질 [(24, 110, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/pace1215/M2-2_pace.mp4"
   },
   "M4-0gp": {
    "file": "Art/Video/A_1211/gen/M4-0p_dm25draft_n3b_24.mp4",
@@ -592,8 +592,8 @@
   "O-3": {
    "file": "Art/Video/A_1211/still_phone/O-3.mp4",
    "from": 0,
-   "frames": 192,
-   "note": "12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
+   "frames": 120,
+   "note": "12/16 팀원 메모: 5초로 (192 → 120). 12/14 폰 화면 컷: Art/Concept/phone_photos_1214/E_car_phone.png 마지막 장면 멈춘 그림 (Tools/make_phone_stills.py, 화면은 Unity)"
   },
   "E1-2": {
    "file": "Art/Video/A_1211/still_phone/E1-2.mp4",
@@ -651,9 +651,9 @@
   },
   "K0k-3": {
    "file": "Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4",
-   "from": 240,
-   "frames": 228,
-   "note": "12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임"
+   "from": 384,
+   "frames": 84,
+   "note": "12/16 속도 손질: 앞 6초(통화하며 걷기) 버림 (Tools/pace_1216.py). 12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임"
   },
   "M3-2p": {
    "file": "Art/Video/A_1211/clock_fix/M3-2p.mp4",
@@ -680,10 +680,10 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 103~210프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
   },
   "D-0": {
-   "file": "Art/Video/A_1211/gen/D-0_hold6_24.mp4",
+   "file": "Art/Video/A_1211/memo1216/D-0_fast4_24.mp4",
    "from": 0,
-   "frames": 241,
-   "note": "12/14 일기장에서 6초(144프레임) 멈춤(Unity가 이미 쓴 일기, 가운데 줄은 번진 잉크) → 사진 속으로 4초 (D-0_pf_v1_24.mp4)"
+   "frames": 96,
+   "note": "12/16 팀원 메모: 일기장 2초 + 곡선 줌 2초, 끝 1초 O-3으로 디졸브 (Tools/opening_memo_1216.py). 예전: Art/Video/A_1211/gen/D-0_hold6_24.mp4"
   },
   "D-0r": {
    "file": "Art/Video/A_1211/gen/D-0r_pf_v1_24.mp4",
@@ -716,10 +716,10 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 72~191프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
   },
   "K3-1c": {
-   "file": "Art/Video/A_1211/pace1215/K3-1c_pace.mp4",
+   "file": "Art/Video/A_1211/pace1216/K3-1c_pace.mp4",
    "from": 0,
-   "frames": 204,
-   "note": "12/15 속도 2차: 원본(play/_prev) 앞 0~47 · 156~227프레임 뺌, 문 쪽으로 고개 돌리는 중 3프레임 크로스페이드(깜빡임 없음)"
+   "frames": 150,
+   "note": "12/16 속도 손질 [(150, 204, 'tail')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/pace1215/K3-1c_pace.mp4"
   },
   "MA-8w": {
    "file": "Art/Video/A_1211/pace1215/MA-8w_pace.mp4",
@@ -734,16 +734,16 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 48~143프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
   },
   "M2-2m": {
-   "file": "Art/Video/A_1211/pace1215/M2-2m_pace.mp4",
+   "file": "Art/Video/A_1211/pace1216/M2-2m_pace.mp4",
    "from": 0,
-   "frames": 336,
-   "note": "12/15 속도 2차: 원본(play/_prev) 204~251프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
+   "frames": 250,
+   "note": "12/16 속도 손질 [(24, 110, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/pace1215/M2-2m_pace.mp4"
   },
   "M2-2s": {
-   "file": "Art/Video/A_1211/pace1215/M2-2s_pace.mp4",
+   "file": "Art/Video/A_1211/pace1216/M2-2s_pace.mp4",
    "from": 0,
-   "frames": 384,
-   "note": "12/15 속도 2차: 원본(play/_prev) 216~287프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
+   "frames": 298,
+   "note": "12/16 속도 손질 [(24, 110, 'blink')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/pace1215/M2-2s_pace.mp4"
   },
   "K2h-1m": {
    "file": "Art/Video/A_1211/pace1215/K2h-1m_pace.mp4",
@@ -758,10 +758,10 @@
    "note": "12/15 속도 2차: 원본(play/_prev) 228~281프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
   },
   "K3-3": {
-   "file": "Art/Video/A_1211/pace1215/K3-3_pace.mp4",
+   "file": "Art/Video/A_1211/pace1216/K3-3_pace.mp4",
    "from": 0,
-   "frames": 325,
-   "note": "12/15 속도 2차: 원본(play/_prev) 144~227프레임 뺌, 움직이는 중에 3프레임 크로스페이드로 이음(깜빡임 없음)"
+   "frames": 252,
+   "note": "12/16 속도 손질 [(0, 36, 'head'), (288, 325, 'tail')] (Tools/pace_1216.py). 예전: Art/Video/A_1211/pace1215/K3-3_pace.mp4"
   },
   "K1-1k": {
    "file": "Art/Video/A_1211/pace1215/K1-1k_pace.mp4",
@@ -774,6 +774,54 @@
    "from": 0,
    "frames": 140,
    "note": "12/15 속도 2차: 원본(play/_prev) 140~431프레임 뺌, 통화 끝난 뒤 걷기 버림 (다음 컷 앞 깜빡임 그대로)"
+  },
+  "S0-2": {
+   "file": "Art/Video/A_1211/memo1216/S0-2_fasthead_24.mp4",
+   "from": 0,
+   "frames": 72,
+   "note": "12/16 팀원 메모: 폰 내리고 고개 드는 30~53프레임 2배속 (84 → 72). 예전: units S0-2"
+  },
+  "C0-1": {
+   "file": "Art/Video/A_1211/pace1216/C0-1_pace.mp4",
+   "from": 0,
+   "frames": 182,
+   "note": "12/16 속도 손질 [(142, 226, 'blink')] (Tools/pace_1216.py). 예전: units"
+  },
+  "K3-2s": {
+   "file": "Art/Video/A_1211/pace1216/K3-2s_pace.mp4",
+   "from": 0,
+   "frames": 156,
+   "note": "12/16 속도 손질 [(156, 240, 'tail')] (Tools/pace_1216.py). 예전: units"
+  },
+  "K4-2": {
+   "file": "Art/Video/A_1211/pace1216/K4-2_pace.mp4",
+   "from": 0,
+   "frames": 132,
+   "note": "12/16 속도 손질 [(132, 180, 'tail')] (Tools/pace_1216.py). 예전: units"
+  },
+  "M6-2": {
+   "file": "Art/Video/A_1211/pace1216/M6-2_pace.mp4",
+   "from": 0,
+   "frames": 168,
+   "note": "12/16 속도 손질 [(0, 120, 'head')] (Tools/pace_1216.py). 예전: units"
+  },
+  "K0b-1": {
+   "file": "Art/Video/A_1211/pace1216/K0b-1_pace.mp4",
+   "from": 0,
+   "frames": 276,
+   "note": "12/16 속도 손질 [(84, 156, 'blink')] (Tools/pace_1216.py). 예전: units"
+  },
+  "M1-3b": {
+   "file": "Art/Video/A_1211/pace1216/M1-3b_pace.mp4",
+   "from": 0,
+   "frames": 132,
+   "note": "12/16 속도 손질 [(48, 144, 'blink')] (Tools/pace_1216.py). 예전: units"
+  },
+  "M1-3c": {
+   "file": "Art/Video/A_1211/pace1216/M1-3c_pace.mp4",
+   "from": 0,
+   "frames": 60,
+   "note": "12/16 속도 손질 [(0, 36, 'head')] (Tools/pace_1216.py). 예전: units"
   }
  }
 }
