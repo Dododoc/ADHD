@@ -1653,13 +1653,24 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         return true;
     }
-    float nextBuildTry;
+    float nextBuildTry; int rebuildLettering;
+    bool EmptyMainWord() { for (int i = 0; i < BranchCount; i++) if (lettering.MainWord(i).Count == 0) return true; return false; }
     private void Update()
     {
         if (mainMesh == null && Application.isPlaying && Time.unscaledTime >= nextBuildTry)
         {   // 12/17: 처음 Build가 글꼴 준비 전이라 실패했으면 위 화면이 통째로 안 그려짐 → 준비될 때까지 다시 시도
             nextBuildTry = Time.unscaledTime + .5f;
-            try { Build(); } catch (System.Exception e) { Debug.LogWarning("[위 화면] 다시 만들기 실패: " + e.Message); }
+            try
+            {
+                if (lettering != null && rebuildLettering < 6 && EmptyMainWord())
+                {   // 12/17: 글꼴 그림판이 비었을 때 만든 글자 묶음은 끝까지 비어 있음 → 새 글꼴로 다시 만든다
+                    lettering.Dispose();
+                    rebuildLettering++;
+                    lettering = new MarketLettering(GetComponent<MarketThoughtChat>());
+                    CacheChoiceLetters();
+                }
+                Build();
+            } catch (System.Exception e) { Debug.LogWarning("[위 화면] 다시 만들기 실패: " + e.Message); }
         }
         if (calibrationPauseAt >= 0f || !Application.isPlaying || mainMesh == null || projectionCamera == null) return;
         var keyboard = Keyboard.current;

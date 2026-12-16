@@ -108,11 +108,14 @@ namespace ADHD.Output
         }
 
         // 12/17 사용자: 보정 때부터 소리 — 분기 때 까는 바탕 판(ma_pad_warm_A)을 보정 화면에서도. 작품 씬으로 넘어가면 1.5초에 빠짐
-        AudioSource calibPad; bool calibPadLoading; float calibPadVol;
+        AudioSource calibPad; AudioListener padListener; bool calibPadLoading; float calibPadVol;
         const string PadRel = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";
         void UpdateCalibrationPad()
         {
             bool on = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "ExhibitionCalibration";
+            // 보정 장면에는 AudioListener가 없어 소리가 안 들렸음(콘솔 'no audio listeners') → 보정 장면에서만 켜는 리스너
+            if (padListener == null) { padListener = GetComponent<AudioListener>(); if (padListener == null) padListener = gameObject.AddComponent<AudioListener>(); }
+            if (padListener.enabled != on) padListener.enabled = on;
             if (calibPad == null)
             {
                 if (!on || calibPadLoading) return;

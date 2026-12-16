@@ -44,11 +44,35 @@ internal sealed class MarketLettering : IDisposable
     }
     // Unity owns the imported dynamic font. Callers own only their textures.
     static Font sharedFont;
+    static float nextReload;
+    // 글꼴 그림판과 글자 위치(UV)가 맞는지: 한 글자의 UV 폭 × 그림판 크기 ≈ 글자 픽셀 크기
+    static bool AtlasMatches(Font f)
+    {
+        f.RequestCharactersInTexture("가", Em, FontStyle.Normal);
+        var tx = f.material ? f.material.mainTexture : null;
+        if (tx == null || tx.width <= 0 || tx.height <= 0) return false;
+        if (!f.GetCharacterInfo('가', out CharacterInfo g, Em, FontStyle.Normal)) return true;
+        float want = Mathf.Max(g.glyphWidth, g.glyphHeight);
+        if (want < 4) return true;
+        float have = Mathf.Max(Mathf.Abs(g.uvTopRight.x - g.uvBottomLeft.x) * tx.width,
+                               Mathf.Abs(g.uvTopRight.y - g.uvBottomLeft.y) * tx.height);
+        return have > want * .6f && have < want * 1.6f;
+    }
     public static Font GetFont()
     {
         if (!sharedFont)
             sharedFont = Resources.Load<Font>("DancingPeoples") ??
                 Font.CreateDynamicFontFromOSFont(new[] { "Gulim", "Malgun Gothic", "Apple SD Gothic Neo" }, Em);
+        // 12/17: 보정 장면을 거쳐 오면 이 글꼴이 예전 그림판(256×512)을 가리킨 채 글자 위치는 다른 그림판 기준이 됨
+        // → 글자 점이 비어 위 화면이 통째로 안 만들어짐(검은 화면). 맞지 않으면 글꼴을 메모리에서 내렸다 다시 불러온다.
+        // (동적 글꼴 복제는 Unity가 막음)
+        if (sharedFont && sharedFont.dynamic && !AtlasMatches(sharedFont) && Time.unscaledTime >= nextReload)
+        {
+            nextReload = Time.unscaledTime + 2f;
+            try { Resources.UnloadAsset(sharedFont); } catch (Exception) { }
+            sharedFont = Resources.Load<Font>("DancingPeoples") ?? sharedFont;
+            Debug.Log("[위 화면] 글꼴 그림판이 맞지 않아 다시 불러옴 → " + (AtlasMatches(sharedFont) ? "맞음" : "아직 안 맞음"));
+        }
         return sharedFont;
     }
     // Keyed by the original stroke sample, also used when building a branch transfer mesh.
@@ -126,6 +150,7 @@ internal sealed class MarketLettering : IDisposable
         var unique = new HashSet<char>(text);
         unique.Remove('\n');
         face=face!=null ? face : font;
+        if (face == sharedFont) GetFont();   // 12/17: 그림판이 어긋나 있으면 다시 불러온 뒤 읽음
         face.RequestCharactersInTexture(string.Concat(unique),Em,Weight);
         var atlas = face.material.mainTexture;
         // 12/16 (COLLAB): 글꼴 그림판이 아직 0×0일 때가 있어 GetTemporary 예외 → 보정 뒤 위 화면이 멈춤. 한 번 더 요청, 그래도 0이면 넘어감

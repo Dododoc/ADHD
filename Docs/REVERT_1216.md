@@ -56,3 +56,5 @@
 | 12/17 캠핑 사진 길(마시멜로 · 사진 찾기): K0i-1을 폰 나오기 전 6.8초로 자르고 K1-1f로 (영상의 영어 전화 화면 · 두 번 깜빡임 없앰) | play_sources `cuts.K0i-1` 지우고 build_play, flow.json mart.initial[7].routes 끝 K1-1f → K1-1, team_sound WALK K0i-1 끝 10.0 · step_sync 다시, sound_cues `_off_1217`의 v_V05_call_where_K0i-1 되살림 |
 | 12/17 분기 동안 아래 화면 소리(마트 바탕 등) 빼기 −10 → −60dB | `LowerScreenSound` `duckDb = -10f` |
 | 12/17 일기장부터 끝까지 미디어아트 바탕 판, 방 소리 빠짐 | `OriginalMediaArtFlowLowerLink` PadExtra에서 `|| Phase == "diary"` 지움 |
+| 12/17 보정 뒤 작품 화면이 검게 멈춤 고침: 위 화면 글꼴(DancingPeoples)이 예전 그림판을 가리키면 다시 불러옴, 글자 묶음이 비면 다시 만듦 | `FlowFinalOriginal/Artwork/MarketLettering.cs` AtlasMatches · GetFont 안 다시 불러오기 · Cache 첫 줄 지움, `UpperProjectionParticles.Update` 재시도 블록에서 EmptyMainWord 부분 지움 |
+| 12/17 보정 장면에 소리 리스너(보정 동안만 켜짐) — 보정 바탕 소리가 실제로 들리게 | `ExhibitionOutput.UpdateCalibrationPad` padListener 두 줄 지움 |
