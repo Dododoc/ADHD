@@ -24,3 +24,4 @@
 | 12/16 밤: 3·2·1 숫자판 없앰 | `LowerScreenFilm.cs` `leaderOn = true` |
 | 12/16 밤: 폰 화면이 영상 아래로 삐져나옴 → 영상 안만 그림 + 필름 가장자리 어둠 | `PhoneScreen.shader` 맨 아래 `_VisUV` 블록 · `LowerScreenPhone.cs` `PhFilmProps` 줄 지움 |
 | 12/16 밤: 마트 폰이 움직일 때 검은 화면 흰 테두리 칠함 | `play_sources.json` S0-1 · S0-2의 `file_before_rim1216`을 `file`로, `Tools/build_play.py` |
+| 12/16 밤 2차: 폰 화면 투명도도 필름 가장자리에서 빠짐 | `PhoneScreen.shader` `a *= gk` 지움 |

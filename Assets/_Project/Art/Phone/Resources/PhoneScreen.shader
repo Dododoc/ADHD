@@ -83,7 +83,8 @@ Shader "ADHD/PhoneScreen"
                         float2 pg = abs(vuv - 0.5) * float2(asp, 1);
                         float2 qg = pg - (float2(asp, 1) * 0.5 - _FGateRound);
                         float sd = length(max(qg, 0)) + min(max(qg.x, qg.y), 0) - _FGateRound;
-                        c *= lerp(1, 1 - smoothstep(-0.03, 0.0, sd), _FGate);
+                        float gk = lerp(1, 1 - smoothstep(-0.03, 0.0, sd), _FGate);
+                        c *= gk; a *= gk;   // 12/16 밤 2차: 색만 어둡게 하면 맨 아래 몇 줄이 영상(2)보다 밝게(23) 남음 → 투명도도 같이 빼서 영상의 어두운 가장자리가 비침
                     }
                 }
                 return fixed4(c * i.color.rgb, a * i.color.a);     // 12/14: 화면 켜짐 정도(검게 → 밝게)를 색으로 받음
