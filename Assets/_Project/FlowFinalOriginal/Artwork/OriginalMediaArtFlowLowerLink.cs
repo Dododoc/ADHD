@@ -55,6 +55,16 @@ public sealed partial class OriginalMediaArtFlow
 
     void UpdateWordSound()
     {
+        // 12/17 사용자: 보정 · 공간 고르기(풍경 질문) 때도 분기처럼 소리 — 바탕 판을 깔고, 바라보는 동안 응시 소리가 차오름
+        bool survey = Phase != null && Phase.StartsWith("survey");
+        if (lower) lower.PadExtra = survey;
+        if (survey && art && lower)
+        {
+            if (art.SurveyFocus(out int option, out float t01)) lower.GazeFocus(5000 + option, 4f * t01);
+            else lower.GazeFocus(0, 0f);
+            StopWordSound();
+            return;
+        }
         int word = SoundFocus(out float age);
         if (lower) lower.GazeFocus(word, word==0 ? 0 : ThoughtFringe.SoundTime(age));   // 12/15 (아래 화면 담당): 응시 소리는 LowerScreenSound가 틂. 원래 소리는 Awake에서 끔 (파일은 그대로)
         if (word == 0 || !wordSound) { StopWordSound(); return; }

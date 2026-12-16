@@ -199,9 +199,12 @@ namespace ADHD.Flow
         /// 12/15 생각 고르기: SetDim(true) + 끝 화면에 멈춤(IsHolding)일 때만 = 마트 첫 생각 · 마트 꼬리 생각 · 캠핑 고르기.
         /// 맨 처음 설문 화면은 아래 컷이 없어(IsHolding 거짓) 해당 없음. 열리면 duckDownSeconds 동안 S자로 duckDb까지,
         /// SetDim(false)(고른 뒤 영상 시작) 뒤 duckUpSeconds 동안 돌아옴. 바탕 판은 같은 곡선으로 0 → mediaPadVol.
+        /// 12/17: 분기가 아니어도 바탕 판을 깔 때 (풍경 질문). 위 화면 흐름이 매 프레임 넣음
+        public bool PadExtra { get; set; }
+
         void UpdateMediaArtDuck(float master)
         {
-            bool branch = dimOn && IsHolding;
+            bool branch = (dimOn && IsHolding) || PadExtra;
             duckT = Mathf.MoveTowards(duckT, branch ? 1f : 0f, Time.deltaTime / Mathf.Max(0.05f, branch ? duckDownSeconds : duckUpSeconds));
             float s = 0.5f - 0.5f * Mathf.Cos(Mathf.PI * duckT);
             duckGain = Mathf.Pow(10f, duckDb * s / 20f);

@@ -51,3 +51,5 @@
 | 12/17 눈꺼풀이 반쯤 감긴 채 남으면 자동으로 뜸(0.6초), 다 감긴 채 4초 넘게 멈추면 뜨고 재생 | `LowerScreen.Update`의 LidWatchdog() 한 줄 지움 |
 | 12/17 탄 고기: "그거 버리고 새로 굽자…"를 "야 고기 타잖아!" 끝난 뒤로 (0.3 → 2.2초), 한숨 5.38 → 5.85 | sound_cues `at_before_1217`, voice_lines `t_before_1217` |
 | 12/17 끝에서 저절로 처음으로 가지 않음: 질문이 흩어지고 생각 공간만 남은 채 R(1초 꾹)을 기다림 · 운영 화면 "끝 — R 1초 꾹" | `OriginalMediaArtFlow` `waitAtEnd = false` |
+| 12/17 보정 화면부터 분기 바탕 판 소리(ma_pad_warm_A), 풍경 질문(공간 고르기)도 바탕 판 + 응시 소리 + 고르는 소리 | `ExhibitionOutput` UpdateCalibrationPad 한 줄 지움, `OriginalMediaArtFlowLowerLink.UpdateWordSound` 맨 앞 survey 블록 지움 |
+| 12/17 운영 화면 웹캠 미리보기가 카메라가 꺼지면 바로 놓음 (2번 마우스 전환 때 꺼진 영상을 붙잡지 않게) | `OperatorScreen.UpdateWebcam` else 줄 |

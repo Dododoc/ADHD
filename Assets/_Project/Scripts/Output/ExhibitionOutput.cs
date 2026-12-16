@@ -1,6 +1,7 @@
 using Klak.Spout;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Networking;
 
 namespace ADHD.Output
 {
@@ -106,9 +107,39 @@ namespace ADHD.Output
             Screen.SetResolution(WallWidth, WallHeight, FullScreenMode.FullScreenWindow);
         }
 
+        // 12/17 사용자: 보정 때부터 소리 — 분기 때 까는 바탕 판(ma_pad_warm_A)을 보정 화면에서도. 작품 씬으로 넘어가면 1.5초에 빠짐
+        AudioSource calibPad; bool calibPadLoading; float calibPadVol;
+        const string PadRel = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";
+        void UpdateCalibrationPad()
+        {
+            bool on = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "ExhibitionCalibration";
+            if (calibPad == null)
+            {
+                if (!on || calibPadLoading) return;
+                calibPadLoading = true; StartCoroutine(LoadPad()); return;
+            }
+            calibPadVol = Mathf.MoveTowards(calibPadVol, on ? 1f : 0f, Time.unscaledDeltaTime / 1.5f);
+            calibPad.volume = calibPadVol;
+            if (calibPadVol > 0f && !calibPad.isPlaying) calibPad.Play();
+            else if (calibPadVol <= 0f && calibPad.isPlaying) calibPad.Stop();
+        }
+        System.Collections.IEnumerator LoadPad()
+        {
+            string root = System.IO.Directory.GetParent(Application.dataPath).FullName;
+            string abs = System.IO.Path.Combine(root, PadRel.Replace('/', System.IO.Path.DirectorySeparatorChar));
+            if (!System.IO.File.Exists(abs)) { Debug.LogWarning("[Output] 보정 바탕 소리 파일 없음: " + abs); yield break; }
+            using var req = UnityWebRequestMultimedia.GetAudioClip("file:///" + abs.Replace('\\', '/'), AudioType.WAV);
+            yield return req.SendWebRequest();
+            if (req.result != UnityWebRequest.Result.Success) { Debug.LogWarning("[Output] 보정 바탕 소리 못 읽음: " + req.error); yield break; }
+            calibPad = gameObject.AddComponent<AudioSource>();
+            calibPad.clip = DownloadHandlerAudioClip.GetContent(req); calibPad.loop = true; calibPad.playOnAwake = false; calibPad.spatialBlend = 0f; calibPad.volume = 0f;
+            Debug.Log("[Output] 보정 바탕 소리 준비");
+        }
+
         void Update()
         {
             KeepWallSize();
+            try { UpdateCalibrationPad(); } catch (System.Exception e) { Debug.LogWarning("[Output] 보정 바탕 소리: " + e.Message); }
             var k = Keyboard.current;
             if (k == null) return;
             if (k.gKey.wasPressedThisFrame) SetGrid(!GridVisible);

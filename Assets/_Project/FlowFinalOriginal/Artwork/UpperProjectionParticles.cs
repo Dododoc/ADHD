@@ -1198,6 +1198,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float nextOpeningPageAt = -1;
     private float openingHold, openingActivatedAt = -1f;
     private bool openingWaiting;
+    // 12/17: 풍경 질문(공간 고르기)도 분기처럼 응시 소리 — 지금 바라보는 답과 차오른 비율(0~1)
+    internal bool SurveyFocus(out int option, out float t01)
+    {
+        option = openingOption; t01 = 0f;
+        if (openingSurvey == null || option < 0) return false;
+        t01 = Mathf.Clamp01(openingHold / Mathf.Max(.1f, OpeningHoldSeconds));
+        return true;
+    }
 
     global::SurveyWordBurst rehearsalBurst;
     internal bool RehearsalReleasing => rehearsalBurst.Active;

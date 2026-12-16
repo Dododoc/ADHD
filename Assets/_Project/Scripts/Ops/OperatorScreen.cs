@@ -379,6 +379,7 @@ namespace ADHD.Ops
                 if (camView.texture != tex) camView.texture = tex;
                 camView.uvRect = tex.videoVerticallyMirrored ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
             }
+            else if (camView.texture != null) camView.texture = null;   // 12/17: 마우스 모드 등으로 시선 추적이 카메라를 끄고 지우면 바로 놓음 (지워진 영상을 붙잡지 않게)
             camNote.text = live ? "" : (tracker && tex ? "웹캠 연결 중…" : "웹캠 영상 없음 (마우스 모드 · 일기장에서는 꺼짐)");
         }
 
