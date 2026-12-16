@@ -50,3 +50,4 @@
 | 12/17 꼬리 생각도 바라보면 메인처럼 커짐 (최대 62%, 같은 곡선) | `ThoughtFringe.cs` TailReadSwell = TailSwell(.18) |
 | 12/17 눈꺼풀이 반쯤 감긴 채 남으면 자동으로 뜸(0.6초), 다 감긴 채 4초 넘게 멈추면 뜨고 재생 | `LowerScreen.Update`의 LidWatchdog() 한 줄 지움 |
 | 12/17 탄 고기: "그거 버리고 새로 굽자…"를 "야 고기 타잖아!" 끝난 뒤로 (0.3 → 2.2초), 한숨 5.38 → 5.85 | sound_cues `at_before_1217`, voice_lines `t_before_1217` |
+| 12/17 끝에서 저절로 처음으로 가지 않음: 질문이 흩어지고 생각 공간만 남은 채 R(1초 꾹)을 기다림 · 운영 화면 "끝 — R 1초 꾹" | `OriginalMediaArtFlow` `waitAtEnd = false` |

@@ -39,6 +39,9 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         set { autoPilot=value; if(!value&&art!=null) art.SetExternalPointer(Vector2.zero,false); }
     }
     public bool HoldEnding { get; set; }
+    [Tooltip("12/17: 끝에서 저절로 처음으로 가지 않고 R(다음 관객)을 기다림. 끄면 예전처럼 endHoldSeconds 뒤 자동")]
+    [SerializeField] bool waitAtEnd = true;
+    public bool EndWaiting { get; private set; }
     public float Speed { get => speed; set => speed=Mathf.Clamp(value,.25f,8f); }
     public string Phase { get; private set; }
     public List<string> Log { get; } = new();
@@ -394,6 +397,12 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
             }
         }
         while(HoldEnding) yield return null;
+        if (waitAtEnd)
+        {   // 12/17 사용자: 질문이 흩어지고 생각 공간만 남은 채로 끝. 운영자가 R(1초 꾹)을 눌러야 처음으로 (ExhibitOps.RequestNextVisitor → Restart)
+            EndWaiting = true;
+            Say("끝 — R을 누르면 다음 관객");
+            while (true) yield return null;
+        }
         if (!lower.QuestionStageActive) yield return new WaitForSeconds(endHoldSeconds);
         Restart();
     }
@@ -496,6 +505,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     }
     public void Restart()
     {
+        EndWaiting = false;
         // The diary timer, Right from the diary and R all end this visit.
         // A rehearsal has its own prelude and report. Both paths must release
         // the previous viewer, including after a switch to mouse input.

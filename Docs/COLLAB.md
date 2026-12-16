@@ -87,3 +87,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude): `UpperProjectionParticles.cs` 글꼴 준비 전 Build 실패 시 에러 없이 0.5초마다 다시 만들기, `UniGaze/Runtime/UniGazeTracker.cs` CameraTexture 읽기 속성(운영 화면 웹캠 미리보기용).
 - 12/17 (Claude): `ExhibitionGazeRouting.cs` FlowRehearsal에 OperatorGaze(읽기 전용 정적 값) — 운영 화면 시선 동그라미용, 시선 판정에는 영향 없음.
 - 12/17 (Claude, 사용자): `ThoughtFringe.cs` TailDwell을 ExhibitionDwell(3.3초)과 같게.
+- 12/17 (Claude, 사용자): `OriginalMediaArtFlow.cs` 끝에서 waitAtEnd면 Restart 대신 R을 기다림(EndWaiting).

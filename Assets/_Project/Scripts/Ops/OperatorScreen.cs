@@ -326,7 +326,7 @@ namespace ADHD.Ops
         {
             ("survey", "풍경 질문 (시선 익히기)"), ("opening", "오프닝 (차 안)"), ("mart/choose", "마트 · 생각 고르는 중"),
             ("mart", "마트 영상"), ("camp/choose", "캠핑장 · 생각 고르는 중"), ("camp", "캠핑장 영상"),
-            ("burnt", "탄 고기"), ("ending", "엔딩"), ("diary", "일기장 (곧 처음으로)"),
+            ("burnt", "탄 고기"), ("ending", "엔딩"), ("diary", "일기장 · 끝나면 R 1초 꾹"),
         };
 
         static string Friendly(string phase)
@@ -400,7 +400,7 @@ namespace ADHD.Ops
             bool choosing = phase != null && phase.EndsWith("/choose");
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
 
-            title.text = scene == "FlowFinal" ? Friendly(phase) : CalibrationState();
+            title.text = scene == "FlowFinal" ? (flow && flow.EndWaiting ? "끝 — R 1초 꾹 = 다음 관객" : Friendly(phase)) : CalibrationState();
             var sb = new System.Text.StringBuilder();
             if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
             sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
