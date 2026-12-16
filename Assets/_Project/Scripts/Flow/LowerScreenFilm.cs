@@ -16,7 +16,7 @@ namespace ADHD.Flow
     {
         [Header("전체 (12/16)")]
         [Tooltip("필름 영사 전체 스위치. 끄면 아래 모든 요소가 꺼지고 원래 화면 그대로. 실행 중 P 키로도 켜고 끔")]
-        [SerializeField] bool filmOn = true;
+        [SerializeField] bool filmOn = false;   // 12/16 밤 사용자: 필름 효과는 버림 (되돌리기: true)
         [Tooltip("P 키로 전체 켜기/끄기 (메모 창이 열려 있을 때는 안 받음)")]
         [SerializeField] bool toggleKey = true;
         [Tooltip("딸깍 · 시작 · 끝을 콘솔에 적기 (점검용)")]

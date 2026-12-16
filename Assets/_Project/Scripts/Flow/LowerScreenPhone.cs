@@ -205,7 +205,9 @@ namespace ADHD.Flow
                 phMat.SetFloat("_SkinMask", phoneSkinMask);
                 // 12/16 밤: 영상 밖으로 나간 부분은 지우고 필름 가장자리 어둠을 같이 받음 (PhoneScreen.shader)
                 phMat.SetVector("_VisUV", new Vector4(ur.xMin, ur.yMin, ur.xMax, ur.yMax));
-                if (look != null)
+                bool film = look != null && look.GetFloat("_FilmOn") > 0.5f;   // 꺼져 있으면 나머지 값은 아직 안 들어가 GetFloat 에러
+                phMat.SetFloat("_FilmOn", film ? 1f : 0f);
+                if (film)
                     foreach (var n in PhFilmProps) phMat.SetFloat(n, look.GetFloat(n));   // _FilmOn 말고는 셰이더 Properties에 없어 HasProperty가 false — 필름이 켜져 있으면 LowerScreenFilm이 매 프레임 넣음
             }
             string cut = shownCut;

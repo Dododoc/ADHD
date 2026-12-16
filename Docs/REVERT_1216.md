@@ -26,3 +26,4 @@
 | 12/16 밤: 마트 폰이 움직일 때 검은 화면 흰 테두리 칠함 | `play_sources.json` S0-1 · S0-2의 `file_before_rim1216`을 `file`로, `Tools/build_play.py` |
 | 12/16 밤 2차: 폰 화면 투명도도 필름 가장자리에서 빠짐 | `PhoneScreen.shader` `a *= gk` 지움 |
 | 12/16 밤 3차: 민수 팻말 대사 "늦은 놈이 고기 구워." (웹 t11, 따뜻하게) · K3-3 8.7 → 7.8초 | `voice_lines.json` V34의 `*_before_1216n` 값으로 되돌림, `Art/Audio/voice/V34_minsu_yougrill.mp3`는 `make_voice_lines.py post --only V34_minsu_yougrill --take 2`, sound_cues `v_V34_minsu_yougrill_K3-3` at 8.7 |
+| 12/16 밤 3차: 필름 효과 버림 (기본 꺼짐, P 키로 켜 볼 수는 있음) | `LowerScreenFilm.cs` `filmOn = false` → `true` |
