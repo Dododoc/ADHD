@@ -105,7 +105,7 @@ namespace FlowFinalOriginal
         }
         const float AssembleSeconds=4.45f;
         float EntryAge => ready<0 ? 0 : Time.unscaledTime-ready;
-        const int FullSteps=20, DefaultSteps=16;
+        const int FullSteps=20, DefaultSteps=20;   // 12/17 사용자: 기본 불투명도 80% → 100% (생각 공간의 빛이 가운데 영상 위로 비치지 않게, ↑↓로 바꾸기는 그대로)
         int opacitySteps=DefaultSteps;
         float opacity=(float)DefaultSteps/FullSteps;
         float nextRepeat;
@@ -307,7 +307,8 @@ namespace FlowFinalOriginal
                 var source=film ? film.HeldImage : null;
                 if(source) film.BindPigment(light);
                 else light.SetVector("_PigmentUV",new Vector4(1,1,0,0));
-                light.SetVector("_Size",new Vector4(Screen.width,Screen.height,opacity,room.Family));
+                // 12/17: 페이드 중에는 영상이 투명하므로 그만큼 영상 자리를 비우지 않음 (검은 구멍 방지)
+                light.SetVector("_Size",new Vector4(Screen.width,Screen.height,opacity*(1f-(film ? film.FilmDip : 0f)),room.Family));
                 light.SetFloat("_ThoughtShade",reading ? 0 : ThoughtShade);
                 light.SetFloat("_HasFilm",source ? 1 : 0);
                 var cut=film ? film.CurrentCut : null;

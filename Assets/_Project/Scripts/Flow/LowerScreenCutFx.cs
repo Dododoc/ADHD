@@ -334,9 +334,12 @@ namespace ADHD.Flow
             return Mathf.Lerp(0.55f, 0f, Mathf.SmoothStep(0f, 1f, (k - 0.6f) / 0.4f));
         }
 
+        /// 12/17: 페이드(dip)로 영상이 투명해진 정도. 합성(FilmAperture)이 이만큼 영상 자리를 비우지 않고 생각 공간으로 채움 (안 그러면 카메라 모양 검은 구멍)
+        internal float FilmDip { get; private set; }
         void SetDip(float a)
         {
             a = Mathf.Clamp01(a);
+            FilmDip = lidTransparent && Centred && look != null ? a : 0f;
             if (lidTransparent && Centred && look != null)
             {   // 12/17: 가운데 배치에서는 까맣게 덮지 않고 영상이 투명해짐 (뒤 생각 공간이 보임)
                 dipCover.color = new Color(0, 0, 0, 0);

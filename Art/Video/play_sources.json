@@ -851,16 +851,16 @@
    "note": "12/16 테이블 친구가 의자에서 몸을 돌려 어깨 너머로 보며 묻는 영상(드리미나 m2v 4초, 기둥 없음, 앞 3초) | 이전: cuts 없음 → units E1-1d = Art/Video/A_1211/gen/E1-1_sd25_v3.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E1-1d)"
   },
   "E6-1": {
-   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "file": "Art/Video/A_1211/fix1217/E6-1_slowbox.mp4",
    "from": 0,
-   "frames": 72,
-   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1+E6-2+E6-3 = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1)"
+   "frames": 112,
+   "note": "12/17 사용자: 접시 달라는 말 뒤 바로 마시멜로를 집어 생각을 읽을 틈이 없음 → 상자 위 접시 · 봉지만 보이는 2.17~2.79초(52~66프레임)를 3~3.5배 느리게(slow_windows mci), 3초→4.67초 | 되돌리기: Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4 from 0 frames 72 | 12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1+E6-2+E6-3 = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1)"
   },
   "E6-1d": {
-   "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
+   "file": "Art/Video/A_1211/fix1217/E6-1_slowbox.mp4",
    "from": 0,
-   "frames": 72,
-   "note": "12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1d)"
+   "frames": 112,
+   "note": "12/17 사용자: 접시 달라는 말 뒤 바로 마시멜로를 집어 생각을 읽을 틈이 없음 → 상자 위 접시 · 봉지만 보이는 2.17~2.79초(52~66프레임)를 3~3.5배 느리게(slow_windows mci), 3초→4.67초 | 되돌리기: Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4 from 0 frames 72 | 12/16 접시 대신 마시멜로: 빈 의자, 상자 쪽을 보다 손이 접시를 지나 마시멜로 봉지를 집고 모닥불 쪽으로(드리미나 m2v 7초), 0~3초 | 이전: cuts 없음 → units E6-1d+E6-2d+E6-3d = Art/Video/A_1211/end1215/E6-1_sd25_v1_brown.mp4 (되돌리기: python Art/Video/A_1211/render/fix1216/install_1216.py revert E6-1d)"
   },
   "E6-2": {
    "file": "Art/Video/A_1211/gen/E6-12_m2v1216_24c.mp4",
