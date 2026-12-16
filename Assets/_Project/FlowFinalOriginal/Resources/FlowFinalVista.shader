@@ -30,7 +30,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                 float l=dot(ink,float3(.27,.62,.11));
                 // The artwork already carries its own pigments. Leave the
                 // brightest grains pearly even when several banks overlap.
-                float chroma=family==3 && variant==1 ? .74 : family==5 ? .94 : 1.09;
+                float chroma=family==3 && variant<2 ? .74 : family==5 ? .88 : 1.05;
                 float3 pigment=max(0,lerp(l.xxx,ink,chroma));
                 float depth=smoothstep(3,29,z);
                 float group=.5+.5*sin(.43*pos.x+.16*pos.z+1.8*sin(.53*pos.y+.096*pos.z));
@@ -41,7 +41,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     hue=lerp(float3(.49,.97,.87),float3(1.17,.95,.57),smoothstep(.23,.90,group));
                     if(kind==0 || (kind==25 && mode==0))
                         hue=lerp(float3(.51,.86,.81),float3(1.08,.94,.66),group);
-                    if(kind==3) hue=float3(1.07,.85,.65);
+                    if(kind==3) hue=lerp(float3(.94,.91,.82),float3(1.02,.94,.76),group);
                     if(kind==21 || (kind==25 && variant==1)) hue=float3(.34,1.12,1.33);
                     if(kind==26) hue=float3(1.30,.71,.30);
                 }
@@ -62,6 +62,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                 else if(family==3)
                 {
                     hue=variant==1 ? lerp(float3(.81,.93,1.08),float3(1.05,1.01,.91),group):
+                        variant==0 ? lerp(float3(.70,.88,1.10),float3(1.08,1.01,.92),group):
                         lerp(float3(.47,.87,1.19),float3(.89,.68,1.14),group);
                     if(kind==31 && mode==15) hue=float3(1.12,.87,.64);
                 }
@@ -75,7 +76,8 @@ Shader "Hidden/FlowFinal/Living Vista"
                     hue=variant==2 ? lerp(float3(1.31,.51,.76),float3(.69,.57,1.24),group):
                         lerp(float3(1.26,.75,.28),float3(1.22,.98,.75),group);
                     if(kind==6 || kind==21 || (kind==25 && variant==1)) hue=float3(.32,.96,1.24);
-                    if(ink.g>ink.r && kind==1) hue=float3(.63,1.11,.62);
+                    if(ink.g>ink.r && kind==1) hue=float3(.90,1.01,.87);
+                    if(variant==2 && (kind==0 || kind==25)) hue=lerp(float3(.51,1,.93),float3(1,.92,.66),group);
                 }
                 // Preserve pearl tips, while bringing out the colour in the body.
                 float shine=smoothstep(.72,1,l);
@@ -171,6 +173,22 @@ Shader "Hidden/FlowFinal/Living Vista"
                                 float luma=dot(g.ink.rgb,float3(.24,.66,.10));
                                 g.ink.rgb=lerp(g.ink.rgb,luma*float3(.96,1,.79),.23-.14*glint);
                             }
+                        }
+                        // Soft pools of light on the ground. Slope the footprint in
+                        // world space so it remains attached when the viewer advances.
+                        if(f==0 && (kind==0 || kind==3 || kind==4))
+                        {
+                            float2 ground=p.xz+float2(variant==1?-.36:.33,.12)*p.y;
+                            float dapple=sin(1.38*ground.x+.67*ground.y+.18*t)+
+                                .72*sin(2.17*ground.y-.94*ground.x+.34*t+.6*front);
+                            float through=smoothstep(.27,1.53,dapple+.21*sin(5.2*ground.x+.54*t));
+                            light*=.92+.49*through;
+                            g.ink.rgb=lerp(g.ink.rgb,g.ink.rgb*float3(1.12,1.06,.89),through);
+                        }
+                        if(f==5 && variant==2)
+                        {
+                            if(kind==0) light*=1.82+.62*glint;
+                            if(kind==1) light*=lerp(.51,.88,smoothstep(1.5,5.8,z));
                         }
                         if(f==5 && variant==1 && kind==6) light*=2.12+1.14*glint;
                         if(f==5 && variant==1 && kind==1) light*=lerp(.56,1,smoothstep(3,6,z));
@@ -394,7 +412,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                 {
                     // A canopy opening projected with the camera. Filter on
                     // the angle from the opening to keep the beams continuous.
-                    q-=at(float3(v==1?-31:26,v==2?54:48,182));
+                    q-=at(float3(v==1?-46:52,v==2?83:78,182));
                     float fall=max(0,.065-q.y);
                     float slope=(q.x+(v==1?-.36:.33)*fall)/(.19+fall);
                     // The upper edge of a shaft stays at the skylight.
@@ -404,7 +422,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     slope+=_SceneryOnly*.087*canopy*smoothstep(0,.54,fall);
                     float gaps=folds(float2(4.7*slope+.055*t,.23+.074*t));
                     float slits=folds(float2(19*slope+.16*t,.7+.25*fall+.037*t));
-                    float beam=smoothstep(.0,.13,fall)*exp(-2.76*slope*slope-1.63*fall);
+                    float beam=smoothstep(.0,.10,fall)*exp(-2.55*slope*slope-1.57*fall);
                     beam*=(.22+.78*smoothstep(.17,.83,gaps))*(.53+.47*slits);
                     if(_SceneryOnly>.5)
                     {
@@ -413,7 +431,15 @@ Shader "Hidden/FlowFinal/Living Vista"
                         if(v==0) beam*=lerp(1,smoothstep(-.44,.13,p.y),_TrailLight);
                     }
                     float3 sun=v==1?float3(.74,1,.90):float3(1,.93,.67);
-                    glow=sun*(.21*exp(-5.6*length(q))+.57*beam*(.77+.43*veil));
+                    // The visible break in the canopy is a luminous veil, with no
+                    // particle source. Narrow shafts split as they descend.
+                    float split=folds(float2(slope*39+.30*canopy,.06*t));
+                    float broken=folds(float2(9.2*slope-.083*t,1.7*fall+.17*canopy));
+                    float shafts=beam*(.42+.42*split+.54*broken);
+                    float opening=exp(-length(q*float2(12,16)));
+                    glow=sun*(.19*exp(-4.9*length(q))+.63*shafts*(.72+.43*veil)
+                        +(.19+.24*veil)*opening);
+                    glow+=float3(.33,.54,.49)*.17*exp(-length(p*float2(3.9,5.7)))*(.5+veil);
                     glow+=float3(.29,.63,.56)*(.045+.15*veil)*exp(-length(p*float2(2.6,8)));
                 }
                 else if(f==1 && v<2)
@@ -422,7 +448,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float strands=column(q,t);
                     float3 sea=lerp(float3(.20,.39,1),v==0?float3(.14,.97,1):float3(.16,1,.73),
                         smoothstep(-.66,.04,q.y+.13*veil));
-                    float2 lens=p-float2(.047+.046*sin(.19*t),.391+.018*cos(.5*t));
+                    float2 lens=p-float2((v==0?.064:-.105)+.032*sin(.19*t),.397+.012*cos(.47*t));
                     float path=lens.x/(.37-lens.y);
                     float streak=folds(float2(28*path+.3*sin(.84*t+9*path),.28*t));
                     float beam=folds(float2(97*path+.43*sin(.35*t+14*path),.22*t));
@@ -430,8 +456,8 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float shaft=saturate(.48+.48*streak+.33*beam)*exp(-1.68*abs(path))*
                         smoothstep(-.55,-.08,lens.y)*(1-smoothstep(.0,.15,lens.y));
                     glow=sea*(.068+exp(-1.9*length(q))*(.178+.38*strands+.074*veil));
-                    glow+=float3(.18,.88,1)*(.18*veil+.52*shaft)*exp(-2.13*length(lens));
-                    glow+=float3(1,.88,.60)*(.71*exp(-14*sun)+.34*exp(-4.7*sun)*streak);
+                    glow+=float3(.39,.85,.97)*(.13*veil+.49*shaft)*exp(-2.13*length(lens));
+                    glow+=float3(1,.97,.87)*(.64*exp(-14*sun)+.36*exp(-4.7*sun)*streak);
                     glow+=float3(.018,.24,.45)*exp(-6.7*abs(p.y+.34-.058*sin(9*p.x+.29*t)))*(.35+.65*veil);
                 }
                 else if(f==2)
@@ -476,14 +502,14 @@ Shader "Hidden/FlowFinal/Living Vista"
                     q-=v==0?at(float3(-38,26,179)):at(_CloudLuminary);
                     // Cool diffuse skylight in shadow, direct ivory at the
                     // opening and in the shafts that actually see the sun.
-                    float3 tint=v==1 ? float3(.60,.73,.91) : v==0 ? float3(.67,.78,1) : float3(.39,.67,1);
+                    float3 tint=v==1 ? float3(.60,.73,.91) : v==0 ? float3(.63,.81,.98) : float3(.39,.67,1);
                     float3 direct=v==1 ? float3(1,.86,.59) : tint;
                     float fall=max(.013,-q.y);
                     float slope=(q.x-.13*fall)/(.078+fall);
                     float aperture=folds(float2(slope*5.6+.068*t,.7));
                     float ray=folds(float2(31*slope+.20*t,.9+.29*fall));
                     float shafts=(.23+.77*ray)*aperture*aperture*smoothstep(.01,.16,fall);
-                    float scatter=exp(-1.47*abs(slope)-2.9*fall)*(.73+.59*veil);
+                    float scatter=exp(-1.47*abs(slope)-2.9*fall)*(.73+.59*veil)*(1-smoothstep(.0,.066,q.y));
                     float dusk=v==2?.36:v==1?1:.58;
                     glow=tint*((.21+.09*veil)*exp(-3.3*length(q))+.08*veil*exp(-abs(p.y)*5));
                     glow+=lerp(direct,float3(1,.93,.86),.39)*dusk*scatter*(.13+1.29*shafts);
@@ -494,7 +520,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                         float halo=exp(-7.4*length(q*float2(1.13,1.48)));
                         glow+=float3(1,.80,.41)*(.35+.18*veil)*halo;
                     }
-                    glow+=_Vista.z*(v==1?float3(.47,.57,.74):float3(.43,.26,.81))*
+                    glow+=_Vista.z*(v==1?float3(.47,.57,.74):v==0?float3(.61,.74,.90):float3(.43,.26,.81))*
                         exp(-5.3*abs(p.y+.14*p.x+.15))*veil*.12;
                 }
                 else if(f==4)
@@ -504,6 +530,11 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float bands=column(float2(p.x-.08,p.y-.6),t);
                     glow=tint*exp(-length(r*float2(2.91,4.8)))*(.085+.11*veil+.24*bands);
                     glow+=tint*exp(-abs(p.y+.066)*12)*.032*veil;
+                    if(v==2)
+                    {
+                        float2 spring=p-at(float3(0,-1.3,132));
+                        glow+=float3(.42,.94,1)*(.13+.16*veil)*exp(-length(spring*float2(9,19)));
+                    }
                 }
                 else
                 {
@@ -527,13 +558,27 @@ Shader "Hidden/FlowFinal/Living Vista"
                     float hill=.064*folds(float2(5*q.x,4))+.021*folds(float2(17*q.x,5));
                     float2 grain=i.uv*_Lens.y*float2(_Lens.x,1);
                     float coin=hashCell(floor(grain.xy*.85));
+                    if(!coast)
+                    {
+                        // A diffuse horizon behind the dots separates near stems
+                        // from the far hills without adding a solid sky plane.
+                        float ridge=h-.02-.049*sin(5.1*p.x+.9)-.032*sin(9.7*p.x-.43);
+                        float3 mist=v==2?float3(.71,.61,.86):float3(.55,.69,.78);
+                        glow+=mist*(.08+.15*veil)*exp(-abs(6.8*ridge));
+                        glow+=tint*.088*exp(-length(q*float2(3.9,7.3)));
+                        float bank=ridge+.017*folds(float2(p.x*17,2));
+                        float roll=h+.051+.037*sin(7*p.x-.9)+.016*sin(15*p.x);
+                        float mistDots=pow(coin,8);
+                        glow+=mistDots*(mist*.42*exp(-84*abs(bank))+tint*.54*exp(-80*abs(roll)));
+                    }
                     glow*=.63+.37*smoothstep(hill-.008,hill+.003,h);
                     float crest=exp(-105*abs(h-hill));
                     glow+=.227*crest*tint*smoothstep(.73,1,coin);
                     float disc=length(q);
                     float core=coast?.034:v==1?.024:.021;
                     float veilSun=.72+.28*cos(187*q.y+.7*t+7*veil);
-                    float skyDust=pow(hashCell(floor((q+.5)*_Lens.y*.62)),155);
+                    // Distant specks should stay stable as the sun moves across the wall.
+                    float skyDust=pow(hashCell(floor((p+.5)*_Lens.y*.62)),155);
                     glow+=float3(.94,.88,.73)*skyDust*smoothstep(.07,.25,h)*(.18+.13*sin(35*q.x+.85*t));
                     if(!coast && v==2)
                     {
@@ -566,7 +611,7 @@ Shader "Hidden/FlowFinal/Living Vista"
                 {
                     float dusk=exp(-7*abs(p.y-.018+.09*sin(4*p.x+.13*t)));
                     float3 hue=f==2 ? float3(.32,.38,.76) : f==5 ? float3(.76,.54,.37) :
-                        v==1 ? float3(.40,.50,.68) : float3(.52,.48,.86);
+                        v==1 ? float3(.40,.50,.68) : v==0 ? float3(.42,.64,.83) : float3(.52,.48,.86);
                     glow+=hue*(.033+.23*dusk)*veil;
                 }
                 glow*=.90+.24*veil;

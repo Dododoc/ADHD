@@ -31,11 +31,14 @@ internal sealed partial class SurveyPointField
         // particular fibre. A break in the cloud remains an actual gap.
         int originalCount = grains.Count;
         bool lit = variant != 0;
-        Color tint = variant == 1 ? RGB(0xefdbb8) : variant == 2 ? RGB(0xb1b9ca) : RGB(0xc2c8d7);
+        Color tint = variant == 1 ? RGB(0xffebca) : variant == 2 ? RGB(0xbbd7f0) : RGB(0xfff6e3);
         for (int i = 0; i < originalCount; i++)
         {
             Grain fibre = grains[i];
-            if (fibre.behaviour.x != (int)Motion.Cloud || fibre.ellipse.x <= 0 || fibre.ink.w < .05f)
+            // Only enhance grains on the cumulus skin. The larger mist
+            // splats and the solar wisps already carry their own exposure.
+            if (fibre.behaviour.x != (int)Motion.Cloud || fibre.behaviour.y != .125f ||
+                fibre.ellipse.x > .02f || fibre.ink.w < .105f)
                 continue;
             float pigment = Mathf.Max(fibre.ink.x, Mathf.Max(fibre.ink.y,fibre.ink.z));
             if (pigment < .16f || fibre.behaviour.z > .63f) continue;
@@ -48,7 +51,10 @@ internal sealed partial class SurveyPointField
             float width = 2.55f+.83f*S(1.35f*section)+.43f*edge;
             float local = Mathf.Exp(-.55f*Mathf.Pow((x+2.9f-crosswind*.58f)/(width+.75f),2));
             local *= (.15f+.85f*patch*patch)*(.83f+.17f*edge);
-            LiftFibreLight(fibre,pigment,tint,local,lit ? .60f : 1.05f,ReachLayer.Loop);
+            // A bright silver edge needs less additional energy than a
+            // midtone, particularly when two banks line up in projection.
+            float headroom=1-.58f*Mathf.SmoothStep(0,1,Mathf.InverseLerp(.3f,.82f,fibre.ink.w));
+            LiftFibreLight(fibre,pigment,tint,local,headroom*(lit ? .56f : .97f),ReachLayer.Loop);
             if (lit) continue;
             // In layered clouds the moving highlight follows a band of connected
             // crests. Two flanking currents can catch the neighbouring banks.
@@ -57,8 +63,8 @@ internal sealed partial class SurveyPointField
             float flank = Mathf.Abs(x-crosswind)-divergence;
             float extra = Mathf.Exp(-.72f*Mathf.Pow(flank/(width+.57f),2));
             float pores = (.72f+.28f*patch)*(.87f+.13f*edge);
-            LiftFibreLight(fibre,pigment,tint,along*pores,1.13f,ReachLayer.Connected);
-            LiftFibreLight(fibre,pigment,tint,extra*pores,1.07f,ReachLayer.Branch);
+            LiftFibreLight(fibre,pigment,tint,along*pores,1.06f*headroom,ReachLayer.Connected);
+            LiftFibreLight(fibre,pigment,tint,extra*pores,.99f*headroom,ReachLayer.Branch);
         }
     }
 
