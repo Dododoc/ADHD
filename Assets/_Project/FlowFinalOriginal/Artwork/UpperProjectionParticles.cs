@@ -88,7 +88,6 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
     private float descentStarted;
     internal ADHD.Flow.LowerScreen FilmScreen { private get; set; }
     private MarketWordGathering branchFilm;
-    private readonly List<MarketMemory> filmReadings = new();
     private float filmClosingAt = -1f;
     private Vector2 starTarget, starBurstCenter;
     private float starCharge, starBurstStart = -1f;
@@ -1663,9 +1662,10 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 if (progress >= 1f) ClosePicture();
                 else DrawPicture(now,progress);
             }
-            FillVisitMemories(filmReadings);
             float close = filmClosingAt < 0 ? 0 : Mathf.Clamp01((now-filmClosingAt)/branchFilm.ClosingSeconds);
-            branchFilm.Paint(now-stageStart,filmReadings,close,now-descentStarted,VisitorLandscape);
+            // VisitMemories still owns the whole visit for the puzzle.
+            // The result film receives only its own object fixations.
+            branchFilm.Paint(now-stageStart,lowerAfterChoice.Readings,close,now-descentStarted,VisitorLandscape);
             if (CompanionCampAllowed && filmClosingAt < 0)
                 filmClosingAt = Mathf.Max(now, stageStart + branchFilm.ReadyAt);
             if (close >= 1)

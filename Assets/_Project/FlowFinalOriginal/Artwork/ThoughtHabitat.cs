@@ -134,8 +134,8 @@ internal sealed class ThoughtHabitat : IDisposable
             return;
         }
         gaze=Vector2.Lerp(gaze,inside?pointer:new Vector2(.5f,.5f),1-Mathf.Exp(-4*Time.unscaledDeltaTime));
-        settings.SetVector("_Look",new Vector4(gaze.x,gaze.y,inside?1:0,
-            wall && sceneryOnly && shoreSky ? 1-openAmount : 0));
+        // Keep the shore horizon fixed to the same wall as the other habitats.
+        settings.SetVector("_Look",new Vector4(gaze.x,gaze.y,inside?1:0,0));
         float reach=previewSpread>=0 ? previewSpread : profile.Valid ? profile.Spread : .5f;
         // Shore travel uses age while its water and reeds use the independent phase.
         // Legacy layered spaces receive the same motion clock in their _Walk vector.
@@ -245,7 +245,7 @@ internal sealed class BranchLandscape : IDisposable
             motionAge:ambient,wall:true,sceneryOnly:true,openAmount:OpenAmount);
     }
     // The entrance can direct the opening before handing it to the branch
-    // state. A reversal starts from the current lens shift, never an endpoint.
+    // state. A reversal starts from the current blend, never an endpoint.
     internal void SetOpening(float amount)
     {
         manualFrame=Time.frameCount;

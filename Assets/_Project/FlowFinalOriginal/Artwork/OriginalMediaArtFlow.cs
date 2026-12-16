@@ -87,7 +87,12 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         art.WordGatheringEnabled=gatherWordsAfterLandscape;
         if (gatherWordsAfterLandscape) art.FilmScreen=lower;
         art.CompanionCampAllowed=false;
-        art.CompanionOpeningActivated+=()=>opening=true;
+        art.CompanionOpeningActivated+=()=>
+        {
+            shownMarketWords.Clear();
+            shownCampWords.Clear();
+            opening=true;
+        };
         art.CompanionMartHover += PreloadMarketApproach;
         art.CompanionTailGate = MarketTailGate;   // 12/15 MA-6: 고양이 사진은 사진을 본 뒤 꼬리 생각
         art.CompanionMartSelected+=(word,branch)=>
@@ -541,7 +546,9 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
     List<string> currentEndingClips;
     void OnAsideCut(string cut)
     {
-        if (camp == null || cut == null) return;
+        // During film collection only a fixation may introduce a word.
+        // The diary question and the choice interruptions have separate cues.
+        if (gatherWordsAfterLandscape || camp == null || cut == null) return;
         if (Phase == "camp/result" && !asideResultShown && !cut.StartsWith("T-"))
         { asideResultShown = true; StartCoroutine(Aside(2f, 0, new Vector2(.252f, .091f), 4f)); }
         else if (cut.StartsWith("T-1")) StartCoroutine(Aside(.8f, 1, new Vector2(.737f, .091f), 3.5f));

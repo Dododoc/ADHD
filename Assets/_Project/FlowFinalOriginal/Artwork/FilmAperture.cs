@@ -311,7 +311,7 @@ namespace FlowFinalOriginal
                     _ => 0
                 };
                 light.SetFloat("_Aisle",aisle);
-                light.SetVector("_Window",film ? film.WallRect() : new Vector4(0,0,1,.5f));
+                light.SetVector("_Window",film ? film.WallRect() : new Vector4(0,0,1,1));
                 light.SetVector("_Stage",new Vector4(open,reading?1:0,entering?1:0,Time.unscaledTime));
                 light.SetTexture("_From",entrance ? (Texture)entrance : room.Wall);
                 bool collecting=!reading && gatheredAt==Time.frameCount;
@@ -319,11 +319,11 @@ namespace FlowFinalOriginal
                 light.SetFloat("_Collecting",collecting ? 1 : 0);
                 light.SetTexture("_Film",source ? source : room.Wall);
                 light.SetFloat("_OldView",entering && entrance ? 1-Mathf.SmoothStep(0,1,(Time.unscaledTime-entered)/1.62f) : 0);
-                bool full=reading || entering || (film && film.Centred);
-                float top=full ? 0 : Screen.height/2;
+                // Every pass of the visitor compositor uses one wall-sized viewport.
+                // Only _Window is in film coordinates, even between cuts.
                 GL.sRGBWrite=QualitySettings.activeColorSpace==ColorSpace.Linear;
-                Graphics.DrawTexture(new Rect(0,top,Screen.width,Screen.height-top),room.Wall,light,0);
-                if(!reading && source && full && open>0 && open<1 && opacity>0)
+                Graphics.DrawTexture(new Rect(0,0,Screen.width,Screen.height),room.Wall,light,0);
+                if(!reading && source && open>0 && open<1 && opacity>0)
                 {
                     light.SetTexture("_MainTex",room.Wall);
                     // On entry the landscape still assembles the film. During
