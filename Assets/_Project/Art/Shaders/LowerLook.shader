@@ -42,7 +42,7 @@ Shader "ADHD/LowerLook"
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; float2 local : TEXCOORD1; };
             // 12/17 투명 눈꺼풀: 감는 부분은 영상이 투명해져 뒤 생각 공간이 보임 (LowerScreenCutFx.SetLids가 값을 넣음)
-            float4 _LidRect; float _LidOn, _LidH, _LidArc, _LidFe;
+            float4 _LidRect; float _LidOn, _LidH, _LidArc, _LidFe, _Dip;
             float LidAlpha(float2 local)
             {
                 if (_LidOn < 0.5) return 0;
@@ -264,7 +264,7 @@ Shader "ADHD/LowerLook"
                     wrapLine *= 1 - (1 - smoothstep(1.0, 0.97, i.uv.y)) * step(0.0005, abs(_FSlip));
                     col = filmColor(col, i.uv, uv0, ref, aspect) * wrapLine;
                 }
-                return fixed4(fromDisplay(saturate(col)), 1 - LidAlpha(i.local)) * i.color;
+                return fixed4(fromDisplay(saturate(col)), (1 - LidAlpha(i.local)) * (1 - saturate(_Dip))) * i.color;
             }
             ENDCG
         }

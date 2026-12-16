@@ -84,3 +84,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/16 밤 보정 화면에서 → 를 누르면 에러로 멈춤 (사용자 신고): `FlowFinalOriginal/Artwork/MarketLettering.cs` Cache()에서 글꼴 그림판이 0×0일 때 `RenderTexture.GetTemporary` 예외 → UpperProjectionParticles.OnEnable이 끊김. 0×0이면 글자를 한 번 더 요청하고, 그래도 0이면 경고만 남기고 넘어가는 3줄 추가. 확인: 플레이 → 보정에서 → → FlowFinal 풍경 질문 글자 정상, 에러 0.
 - 12/17 (Claude, 사용자 요청): `OriginalMediaArtFlowThoughts.cs` 생각 글씨 크기 · 밝기 값(thoughtEm 46 · thoughtWidth 640 · thoughtAlpha 0.86), `LowerMarketGaze.cs` Lift에서 흐르는 생각이 떠 있는 동안 이름표를 안 올림, `ThoughtObjectTracks.cs` T011 "지나가는 손님" 뺌, `CampChapter.cs` 질문 글씨 56 → 76.
 - 12/17 (Claude, 사용자 꼬리 생각 점검): `Art/UpperProjection/CampThoughts.cs` Tail 18개를 짧은 속말로(쉼표 · 마침표 뺌), TailWords에 다른 가족 → "저 집 불 세다…" 추가.
+- 12/17 (Claude): `UpperProjectionParticles.cs` 글꼴 준비 전 Build 실패 시 에러 없이 0.5초마다 다시 만들기, `UniGaze/Runtime/UniGazeTracker.cs` CameraTexture 읽기 속성(운영 화면 웹캠 미리보기용).

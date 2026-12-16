@@ -334,7 +334,19 @@ namespace ADHD.Flow
             return Mathf.Lerp(0.55f, 0f, Mathf.SmoothStep(0f, 1f, (k - 0.6f) / 0.4f));
         }
 
-        void SetDip(float a) => dipCover.color = new Color(0, 0, 0, Mathf.Clamp01(a));
+        void SetDip(float a)
+        {
+            a = Mathf.Clamp01(a);
+            if (lidTransparent && Centred && look != null)
+            {   // 12/17: 가운데 배치에서는 까맣게 덮지 않고 영상이 투명해짐 (뒤 생각 공간이 보임)
+                dipCover.color = new Color(0, 0, 0, 0);
+                look.SetFloat("_Dip", a);
+                if (phView) phView.canvasRenderer.SetAlpha(1f - a);
+                return;
+            }
+            if (look != null) look.SetFloat("_Dip", 0f);
+            dipCover.color = new Color(0, 0, 0, a);
+        }
 
         /// 눈꺼풀: closed 0 = 다 뜸, 1 = 다 감음. 띠(둥근 끝 + 흐린 폭) 높이는 늘 같고, 띠가 화면 밖에서 들어와 가운데에서 만난다
         void SetLids(float closed)

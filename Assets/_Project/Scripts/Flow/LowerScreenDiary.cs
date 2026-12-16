@@ -94,6 +94,31 @@ namespace ADHD.Flow
             catch (System.Exception e) { Debug.LogWarning("[일기장] 쪽 맞춤 실패: " + e.Message); }
         }
 
+        IEnumerable<RectTransform> DiaryBoxes()
+        {
+            foreach (var t in AllDiaryTexts()) yield return (RectTransform)t.transform.parent;
+            if (diaryQuestionInk) yield return (RectTransform)diaryQuestionInk.transform.parent;
+        }
+
+        /// 12/17: 일기 글 + 질문이 쪽 높이를 넘으면 모든 글 상자를 왼쪽 위 기준으로 같이 줄임 (0.6초). 넘지 않으면 그대로
+        IEnumerator FitQuestionRoom(string full)
+        {
+            if (diaryQuestionInk == null) yield break;
+            var q = diaryQuestionInk; float boxH = q.rectTransform.rect.height;
+            q.text = full; float need = q.preferredHeight; q.text = "";
+            float s = need > boxH * 0.97f && need > 1f ? Mathf.Max(0.7f, boxH * 0.97f / need) : 1f;
+            if (s >= 0.999f) yield break;
+            Debug.Log($"[일기장] 질문 자리: 글 묶음 {s:0.00}배");
+            foreach (var rt in DiaryBoxes()) rt.pivot = new Vector2(0f, 1f);
+            for (float t = 0; t < 1f; t += Time.deltaTime / 0.6f)
+            {
+                float k = Mathf.Lerp(1f, s, Mathf.SmoothStep(0f, 1f, t));
+                foreach (var rt in DiaryBoxes()) rt.localScale = new Vector3(k, k, 1f);
+                yield return null;
+            }
+            foreach (var rt in DiaryBoxes()) rt.localScale = new Vector3(s, s, 1f);
+        }
+
         IEnumerable<Text> AllDiaryTexts()
         {
             foreach (var t in diaryBlurTexts) yield return t;
@@ -145,6 +170,7 @@ namespace ADHD.Flow
             if (diaryQuestionInk == null) return;
             diaryQuestionInk.text = ""; diaryQuestionGroup.alpha = 1f;
             foreach (var t in AllDiaryTexts()) t.canvasRenderer.SetAlpha(1f);
+            foreach (var b in DiaryBoxes()) b.localScale = Vector3.one;
             var rt = (RectTransform)diaryQuestionInk.transform.parent; rt.anchoredPosition = Vector2.zero; rt.localScale = Vector3.one;
         }
 
@@ -224,7 +250,7 @@ namespace ADHD.Flow
             float fade = 1f;
             if (diaryData?["zoom"]?[shownCut + "_fade"] is JArray fa && fa.Count == 2)
                 fade = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp((float)fa[0], (float)fa[1], CutTime01));
-            diaryFadeGroup.alpha = fade;
+            diaryFadeGroup.alpha = fade * (1f - QuestionFilmFade);   // 12/17: 질문만 남을 때 일기 글도 그림과 같이 사라짐
             var crop = diaryData?["zoom"]?["crop"] as JArray;
             if (crop == null || e <= 0f) { diaryZoomRt.localScale = Vector3.one; diaryZoomRt.anchoredPosition = Vector2.zero; return; }
             float x0 = (float)crop[0] * e, y0 = (float)crop[1] * e, x1 = 1920f + ((float)crop[2] - 1920f) * e;
@@ -264,21 +290,16 @@ namespace ADHD.Flow
             if (string.IsNullOrEmpty(question)) yield break;
             for (float t = 0; t < lineSeconds * 0.4f; t += Time.deltaTime) yield return null;
             // 질문: 한 줄 띄우고 글자가 앞에서부터 잉크처럼 번지며 나타남 → 잠깐 머물고 → 종이에서 떠올라 위로 빠져나감 (위 화면이 이어받음)
-            // 12/17 사용자: 일기 줄이 위에 몰려 답답함 → 일기 줄은 쪽 전체를 쓰고, 질문 차례에 일기 줄이 흐려지며 질문이 쪽 가운데에 조금 크게 새겨짐
+            // 12/17 사용자: 질문은 전처럼 일기 맨 아래에 써지고 → 일기 그림과 글이 사라지고 그 글만 남아 → 위로 크게 입자처럼 (팀원 StageQuestion)
             string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
             var pre = new StringBuilder();
+            foreach (var l in lines) pre.Append("<color=#").Append(rgb).Append("00>").Append(l).Append("</color>\n");
+            pre.Append('\n');
             ResetQuestion();
-            diaryQuestionInk.alignment = TextAnchor.MiddleCenter;
-            diaryQuestionInk.fontSize = diaryInkText.fontSize + diaryQuestionBigger; diaryQuestionInk.lineSpacing = 1.25f;
-            for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.1f, diaryLinesFade.y))
-            {
-                float a = Mathf.Lerp(1f, diaryLinesFade.x, Mathf.SmoothStep(0f, 1f, t));
-                foreach (var tx in AllDiaryTexts()) tx.canvasRenderer.SetAlpha(a);
-                yield return null;
-            }
+            yield return FitQuestionRoom(pre + question);   // 일기 글이 쪽을 다 채우면 묶음을 살짝 줄여 질문 자리를 냄
             if (questionStage1217 && Centred && PrepareQuestionInk())
             {
-                yield return StageQuestion(pre.ToString(), question, rgb, sp);   // pre = 빈 글 → 질문이 쪽 가운데 (12/17)
+                yield return StageQuestion(pre.ToString(), question, rgb, sp);
                 if (QuestionStageActive) yield break;
                 // A missing glyph surface leaves the original diary path available.
             }

@@ -39,3 +39,8 @@
 | 12/17 마지막 질문 크게 56 → 84 (위 화면 이어받은 글) | `LowerScreenQuestion` `questionFinalEm = 56`, `CampChapter` 76 → 56 |
 | 12/17 일기장 손글씨 Gamja Flower 48 · 줄 간격 1.2 · 두껍게, 질문은 일기 줄이 흐려진 뒤 쪽 가운데 | `LowerScreenDiary` `diaryFontName = ""`(Gaegu), `diaryInkSize` 40 |
 | 12/17 꼬리 생각 점검: 마트 6개 글(저번엔 고기가 모자랐지 등, 쉼표 뺌), 캠핑 18개 짧은 속말로 · 다른 가족 뒤 "저 집 불 세다" | `build_flow.py` THOUGHT_TAIL_TEXT_1216 · m_dmart, flow.json mart.tails 6개, `CampThoughts.cs` Tail · TailWords를 git 이전 판으로 |
+| 12/17 처음 일기장 천천히: 일기장 5초 + 줌 3초 (D-0 8초) | `Art/Video/A_1211/memo1216/D-0_fast4_24_before1217.mp4` · `D-0_zoom_before1217.json`로 바꾸고 play_sources D-0 frames 96 → build_play, flow.json diary.zoom D-0 · D-0_fade |
+| 12/17 운영 화면 웹캠 미리보기 (시선 추적이 받는 영상 그대로) | `OperatorScreen.cs` UpdateWebcam · camView 지우고 버튼 bh 76 · 간격 18 |
+| 12/17 마지막 질문: 다시 일기 맨 아래에 써짐 → 일기 그림 · 글이 사라지고 질문만 위로 크게 (팀원 연출), 길면 글 묶음을 살짝 줄여 자리 냄 | `LowerScreenDiary.cs` FitQuestionRoom 호출 지움 |
+| 12/17 깜빡임 암전(dip)도 가운데 배치에선 투명 | `LowerScreenCutFx.SetDip` 원래 한 줄로 |
+| 12/17 위 화면 Build가 글꼴 준비 전 실패하면 0.5초마다 다시 | `UpperProjectionParticles.cs` nextBuildTry 줄 지움 |

@@ -354,6 +354,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (glyphs.Count == 0)
                 return;
             if (lettering != null) glyphs = lettering.MainWord(i);
+            if (glyphs == null || glyphs.Count == 0) return;   // 12/17: 글꼴 그림판이 아직 비어 있으면 에러 없이 다음에 다시 (Update에서 0.5초마다)
             var bounds = new Bounds(glyphs[0], Vector3.zero);
             foreach (Vector3 point in glyphs)
                 bounds.Encapsulate(point);
@@ -1644,8 +1645,14 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         return true;
     }
+    float nextBuildTry;
     private void Update()
     {
+        if (mainMesh == null && Application.isPlaying && Time.unscaledTime >= nextBuildTry)
+        {   // 12/17: 처음 Build가 글꼴 준비 전이라 실패했으면 위 화면이 통째로 안 그려짐 → 준비될 때까지 다시 시도
+            nextBuildTry = Time.unscaledTime + .5f;
+            try { Build(); } catch (System.Exception e) { Debug.LogWarning("[위 화면] 다시 만들기 실패: " + e.Message); }
+        }
         if (calibrationPauseAt >= 0f || !Application.isPlaying || mainMesh == null || projectionCamera == null) return;
         var keyboard = Keyboard.current;
         if (!CompanionMode && keyboard != null)

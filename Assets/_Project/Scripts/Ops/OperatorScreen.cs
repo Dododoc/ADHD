@@ -131,10 +131,10 @@ namespace ADHD.Ops
             buttonDefs[5] = ("소리 +", () => Volume(+.1f), 0f);
             buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
             buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
-            float bw = (w - 20) / 2, bh = 76, by = RefH - 640;
+            float bw = (w - 20) / 2, bh = 64, by = RefH - 640;   // 12/17: 버튼을 조금 낮춰 아래에 웹캠 미리보기 자리
             for (int i = 0; i < ButtonCount; i++)
             {
-                var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 18), bw, bh);
+                var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 12), bw, bh);
                 bool danger = buttonDefs[i].hold > 0f;
                 var bg = Box(root, r, danger ? new Color(.35f, .12f, .12f) : new Color(.18f, .19f, .22f));
                 buttons[i] = bg.rectTransform;
@@ -142,8 +142,16 @@ namespace ADHD.Ops
                 var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
                 t.text = buttonDefs[i].label;
             }
-            footer = Label(root, new Rect(x, 20, w, 120), 20, TextAnchor.LowerLeft);
+            footer = Label(root, new Rect(x, 20, w - 340, 160), 20, TextAnchor.LowerLeft);
             footer.color = new Color(.6f, .6f, .65f);
+            // 12/17: 웹캠 미리보기 (시선 추적이 이미 받는 영상을 그대로 보여 줌 — 카메라를 새로 열지 않음)
+            var camBox = Box(root, new Rect(x + w - 320, 20, 320, 180), Color.black).rectTransform;
+            camView = new GameObject("Webcam").AddComponent<RawImage>();
+            camView.transform.SetParent(camBox, false);
+            Fill((RectTransform)camView.transform);
+            camView.raycastTarget = false; camView.enabled = false;
+            camNote = Label(camBox, new Rect(0, 0, 320, 180), 20, TextAnchor.MiddleCenter);
+            camNote.color = new Color(.6f, .6f, .65f); camNote.text = "웹캠 영상 없음";
         }
 
         const float ExhibitionWallAspect = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.WallHeight;
@@ -317,6 +325,21 @@ namespace ADHD.Ops
         FlowFinalOriginal.OriginalMediaArtFlow flow;
         UniGazeTracker tracker;
         float nextFind;
+        RawImage camView; Text camNote;
+
+        void UpdateWebcam()
+        {
+            if (!camView) return;
+            var tex = tracker ? tracker.CameraTexture : null;
+            bool live = tex && tex.isPlaying && tracker.HasCameraFrame && tex.width > 16;
+            camView.enabled = live;
+            if (live)
+            {
+                if (camView.texture != tex) camView.texture = tex;
+                camView.uvRect = tex.videoVerticallyMirrored ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
+            }
+            camNote.text = live ? "" : (tracker && tex ? "웹캠 연결 중…" : "웹캠 영상 없음 (마우스 모드 · 일기장에서는 꺼짐)");
+        }
 
         void UpdateStatus()
         {
@@ -326,6 +349,7 @@ namespace ADHD.Ops
                 if (!flow) flow = FindAnyObjectByType<FlowFinalOriginal.OriginalMediaArtFlow>();
                 if (!tracker) tracker = FindAnyObjectByType<UniGazeTracker>();
             }
+            try { UpdateWebcam(); } catch (Exception e) { if (camNote) camNote.text = "웹캠 미리보기 오류"; Debug.LogWarning("[Ops] 웹캠 미리보기: " + e.Message); }
             string scene = SceneManager.GetActiveScene().name;
             string phase = scene == "FlowFinal" && flow ? flow.Phase : null;
             VisitLog.NotePhase(phase);

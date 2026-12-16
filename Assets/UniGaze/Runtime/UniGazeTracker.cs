@@ -153,6 +153,8 @@ public sealed class UniGazeTracker : MonoBehaviour
     const bool meterFlights = false;
 #endif
     public bool HasCameraFrame { get; private set; }
+    /// 12/17 운영 화면 미리보기용 (읽기만, 새로 열지 않음)
+    public WebCamTexture CameraTexture => webcam;
     public bool FaceReady => lastFaceTime >= 0 && Now - lastFaceTime <= FaceFreshness;
 #if UNITY_EDITOR
     double FaceFreshness => VisitorTrial ? .25 : .5;
