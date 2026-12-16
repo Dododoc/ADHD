@@ -18,8 +18,18 @@ namespace ADHD.Flow
         [Header("일기장 손글씨 (12/14)")]
         [SerializeField] string diaryClip = "D-0r", diaryIntroClip = "D-0";
         [SerializeField] Vector2 diaryPageMin = new Vector2(0.522f, 0.08f), diaryPageMax = new Vector2(0.832f, 0.668f);   // 오른쪽 면 안쪽 (멈춘 일기장 화면 비율, 아래가 0)
-        [SerializeField] int diaryInkSize = 40;
+        [Tooltip("12/17 사용자: 고딕 같아서 손글씨로 · 크게 · 두껍게. 비우면 예전 Gaegu (diaryBold)")]
+        [SerializeField] string diaryFontName = "DiaryFonts/GamjaFlower-Regular";
+        [Tooltip("12/17: 40 → 48. 가장 긴 일기 + 질문이 쪽 안에 들어가는 최대 (50부터 넘침)")]
+        [SerializeField] int diaryInkSize = 48;
+        [SerializeField] float diaryLineSpacing = 1.2f;   // 12/17 사용자: 위에 몰려 답답함 → 줄 간격 넓힘 (가장 긴 일기 + 질문이 쪽 안에 드는 최대)
+        [Tooltip("획 두께 더하기 (같은 색 테두리, 화소). 0이면 끔")]
+        [SerializeField] float diaryThicken = 0.9f;
         [SerializeField] bool diaryBold = true;
+        [Tooltip("12/17 질문 차례: 일기 줄이 흐려질 밝기 · 걸리는 초")]
+        [SerializeField] Vector2 diaryLinesFade = new Vector2(0.22f, 0.8f);
+        [Tooltip("12/17 질문 글자를 일기 줄보다 이만큼 크게")]
+        [SerializeField] int diaryQuestionBigger = 6;
         [SerializeField] Color32 diaryInk = new Color32(52, 44, 60, 255);
         [Tooltip("번진 잉크: 겹쳐 그리는 장 수 · 퍼진 반경(px)")]
         [SerializeField] int diaryBlurCopies = 14;
@@ -49,6 +59,47 @@ namespace ADHD.Flow
         int inkLastSplit;   // 12/15: 마지막 줄 앞부분(이 글자 수까지)을 번진 채로. 시작 일기장만 — "애들한테 너무 미안했다."만 읽힘
         string inkFor;      // 12/15: 이 글씨가 붙은 컷(D-0 · D-0r). 화면에 그 컷이 실제로 보일 때만 그림 — 앞 컷 끝 화면(멈춤 · 눈 감기) 위에 미리 뜨던 것을 막음
 
+        /// 12/17: 손글씨 글꼴(한글)을 처음 쓸 때 글자 그림을 만드느라 일기장에서 멈칫하지 않게, flow.json 일기 글자를 미리 올려 둠
+        void WarmDiaryFont()
+        {
+            try
+            {
+                if (diaryData == null || diaryInkText == null || diaryInkText.font == null) return;
+                var sb = new StringBuilder();
+                foreach (var v in diaryData.DescendantsAndSelf()) if (v is JValue jv && jv.Type == JTokenType.String) sb.Append((string)jv);
+                diaryInkText.font.RequestCharactersInTexture(sb.ToString(), diaryInkSize, FontStyle.Normal);
+            }
+            catch (System.Exception e) { Debug.LogWarning("[일기장] 글꼴 미리 올리기 실패: " + e.Message); }
+        }
+
+        /// 12/17: 줄 간격을 넓혔더니 가장 긴 일기 + 질문이 쪽 아래로 넘침 → 넘칠 때만 줄 간격(1.2 → 0.95), 그다음 글자 크기(→ 40)를 줄여 쪽 안에 맞춤.
+        /// 모든 글 겹(번짐 · 잉크 · 질문)에 같은 값을 넣어 줄 자리가 어긋나지 않게 함
+        void FitDiary(string full)
+        {
+            try
+            {
+                if (diaryInkText == null) return;
+                var t0 = diaryInkText; float boxH = t0.rectTransform.rect.height;
+                if (boxH < 10f) return;
+                string keep = t0.text; float spacing = diaryLineSpacing; int size = diaryInkSize;
+                t0.text = full;     // 같은 프레임 안에서 재고 되돌림 (그려지지 않음)
+                float Height() { t0.lineSpacing = spacing; t0.fontSize = size; return t0.preferredHeight; }
+                while (Height() > boxH * 0.96f && spacing > 0.951f) spacing -= 0.05f;
+                while (Height() > boxH * 0.96f && size > 40) size -= 2;
+                Debug.Log($"[일기장] 쪽 높이 {boxH:0} · 글 높이 {Height():0}");
+                t0.text = keep;
+                foreach (var t in AllDiaryTexts()) { t.lineSpacing = spacing; t.fontSize = size; }
+                if (spacing < diaryLineSpacing - 0.01f || size < diaryInkSize) Debug.Log($"[일기장] 쪽에 맞춤: 줄 간격 {spacing:0.00} · 크기 {size}");
+            }
+            catch (System.Exception e) { Debug.LogWarning("[일기장] 쪽 맞춤 실패: " + e.Message); }
+        }
+
+        IEnumerable<Text> AllDiaryTexts()
+        {
+            foreach (var t in diaryBlurTexts) yield return t;
+            if (diaryInkText) yield return diaryInkText;
+        }
+
         void BuildDiaryInk()
         {
             // 영상 그림과 같은 배율(imgStart) → 일기장 줌(D-0 · D-0r 프레임마다) → 오른쪽 면
@@ -59,13 +110,19 @@ namespace ADHD.Flow
             diaryFadeGroup = diaryZoomRt.gameObject.AddComponent<CanvasGroup>(); diaryFadeGroup.blocksRaycasts = false;
             var page = UiKit.Rect("DiaryInk", diaryZoomRt, diaryPageMin, diaryPageMax);
             // 12/16 사용자: 일기 글자가 프로젝터 화면에서 잘 안 보임 → 굵은 손글씨
-            var hand = Resources.Load<Font>(diaryBold ? "DiaryFonts/Gaegu-Bold" : "DiaryFonts/Gaegu-Regular");
+            var hand = (string.IsNullOrEmpty(diaryFontName) ? null : Resources.Load<Font>(diaryFontName))
+                       ?? Resources.Load<Font>(diaryBold ? "DiaryFonts/Gaegu-Bold" : "DiaryFonts/Gaegu-Regular");
             Text Make(string n)
             {
                 var t = UiKit.Label(n, UiKit.Rect(n + "Box", page, Vector2.zero, Vector2.one), diaryInkSize, TextAnchor.UpperLeft, diaryInk);
                 if (hand != null) t.font = hand;
-                t.lineSpacing = 1.08f; t.supportRichText = true; t.raycastTarget = false;
+                t.lineSpacing = diaryLineSpacing; t.supportRichText = true; t.raycastTarget = false;
                 t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+                if (diaryThicken > 0f && !n.StartsWith("DiaryBlur"))
+                {   // 손글씨 획이 가늘어 프로젝터에서 흐림 → 같은 잉크 색 테두리로 두껍게 (글자 알파를 따라감)
+                    var o = t.gameObject.AddComponent<Outline>();
+                    o.effectColor = diaryInk; o.effectDistance = new Vector2(diaryThicken, -diaryThicken); o.useGraphicAlpha = true;
+                }
                 return t;
             }
             for (int i = 0; i < Mathf.Max(1, diaryBlurCopies); i++) diaryBlurTexts.Add(Make("DiaryBlur" + i));
@@ -86,6 +143,7 @@ namespace ADHD.Flow
         {
             if (diaryQuestionInk == null) return;
             diaryQuestionInk.text = ""; diaryQuestionGroup.alpha = 1f;
+            foreach (var t in AllDiaryTexts()) t.canvasRenderer.SetAlpha(1f);
             var rt = (RectTransform)diaryQuestionInk.transform.parent; rt.anchoredPosition = Vector2.zero; rt.localScale = Vector3.one;
         }
 
@@ -182,6 +240,7 @@ namespace ADHD.Flow
             var clear = new float[lines.Length]; var blur = new float[lines.Length];
             for (int i = 0; i < lines.Length; i++) { bool mid = i > 0 && i < lines.Length - 1; clear[i] = mid ? 0f : 1f; blur[i] = mid ? 1f : 0f; }
             ResetQuestion();
+            FitDiary(string.Join("\n", lines));
             SetInk(lines, clear, blur, 1f, "");
             diaryInkGroup.alpha = 1; inkFor = diaryClip;
             yield return PlayCut(diaryClip);     // 마지막 장면(펼친 일기장)이 화면에 남음
@@ -204,11 +263,18 @@ namespace ADHD.Flow
             if (string.IsNullOrEmpty(question)) yield break;
             for (float t = 0; t < lineSeconds * 0.4f; t += Time.deltaTime) yield return null;
             // 질문: 한 줄 띄우고 글자가 앞에서부터 잉크처럼 번지며 나타남 → 잠깐 머물고 → 종이에서 떠올라 위로 빠져나감 (위 화면이 이어받음)
+            // 12/17 사용자: 일기 줄이 위에 몰려 답답함 → 일기 줄은 쪽 전체를 쓰고, 질문 차례에 일기 줄이 흐려지며 질문이 쪽 가운데에 조금 크게 새겨짐
             string rgb = ColorUtility.ToHtmlStringRGB(diaryInk);
             var pre = new StringBuilder();
-            foreach (var l in lines) pre.Append("<color=#").Append(rgb).Append("00>").Append(l).Append("</color>\n");
-            pre.Append('\n');
             ResetQuestion();
+            diaryQuestionInk.alignment = TextAnchor.MiddleCenter;
+            diaryQuestionInk.fontSize = diaryInkText.fontSize + diaryQuestionBigger; diaryQuestionInk.lineSpacing = 1.25f;
+            for (float t = 0; t < 1f; t += Time.deltaTime / Mathf.Max(0.1f, diaryLinesFade.y))
+            {
+                float a = Mathf.Lerp(1f, diaryLinesFade.x, Mathf.SmoothStep(0f, 1f, t));
+                foreach (var tx in AllDiaryTexts()) tx.canvasRenderer.SetAlpha(a);
+                yield return null;
+            }
             float sec = Mathf.Max(0.3f, lineSeconds) * Mathf.Clamp(question.Length / 18f, 0.6f, 1.6f);
             const float spread = 4f;
             for (float t = 0; t < 1f; t += Time.deltaTime / sec)

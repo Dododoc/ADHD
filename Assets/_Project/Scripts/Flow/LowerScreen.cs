@@ -433,7 +433,7 @@ namespace ADHD.Flow
         }
 
         /// 대사 표를 받아 둔다 (flow.json의 lines: 컷 ID → [{at, sec, who, text}]). 컷이 재생될 때 PlayCut이 알아서 띄운다
-        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); FilmReadConfig(table?.Root as JObject); diaryData = (table?.Root as JObject)?["diary"] as JObject; }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
+        public void SetLines(JObject table) { lines = table; ReadBlinkSeams(table?.Root as JObject); FilmReadConfig(table?.Root as JObject); diaryData = (table?.Root as JObject)?["diary"] as JObject; WarmDiaryFont(); }   // 12/14: 같은 flow.json의 seams · blink_seams도 읽음 (SetSeams를 안 부르는 FlowFinal용)
 
         void StartLines(string cutId)
         {
