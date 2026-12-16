@@ -53,3 +53,6 @@
 | 12/17 끝에서 저절로 처음으로 가지 않음: 질문이 흩어지고 생각 공간만 남은 채 R(1초 꾹)을 기다림 · 운영 화면 "끝 — R 1초 꾹" | `OriginalMediaArtFlow` `waitAtEnd = false` |
 | 12/17 보정 화면부터 분기 바탕 판 소리(ma_pad_warm_A), 풍경 질문(공간 고르기)도 바탕 판 + 응시 소리 + 고르는 소리 | `ExhibitionOutput` UpdateCalibrationPad 한 줄 지움, `OriginalMediaArtFlowLowerLink.UpdateWordSound` 맨 앞 survey 블록 지움 |
 | 12/17 운영 화면 웹캠 미리보기가 카메라가 꺼지면 바로 놓음 (2번 마우스 전환 때 꺼진 영상을 붙잡지 않게) | `OperatorScreen.UpdateWebcam` else 줄 |
+| 12/17 캠핑 사진 길(마시멜로 · 사진 찾기): K0i-1을 폰 나오기 전 6.8초로 자르고 K1-1f로 (영상의 영어 전화 화면 · 두 번 깜빡임 없앰) | play_sources `cuts.K0i-1` 지우고 build_play, flow.json mart.initial[7].routes 끝 K1-1f → K1-1, team_sound WALK K0i-1 끝 10.0 · step_sync 다시, sound_cues `_off_1217`의 v_V05_call_where_K0i-1 되살림 |
+| 12/17 분기 동안 아래 화면 소리(마트 바탕 등) 빼기 −10 → −60dB | `LowerScreenSound` `duckDb = -10f` |
+| 12/17 일기장부터 끝까지 미디어아트 바탕 판, 방 소리 빠짐 | `OriginalMediaArtFlowLowerLink` PadExtra에서 `|| Phase == "diary"` 지움 |

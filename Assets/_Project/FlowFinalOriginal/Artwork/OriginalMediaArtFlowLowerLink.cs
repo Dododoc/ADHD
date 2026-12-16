@@ -57,7 +57,7 @@ public sealed partial class OriginalMediaArtFlow
     {
         // 12/17 사용자: 보정 · 공간 고르기(풍경 질문) 때도 분기처럼 소리 — 바탕 판을 깔고, 바라보는 동안 응시 소리가 차오름
         bool survey = Phase != null && Phase.StartsWith("survey");
-        if (lower) lower.PadExtra = survey;
+        if (lower) lower.PadExtra = survey || Phase == "diary";   // 12/17: 일기장부터 끝(생각 공간만 남음)까지도 미디어아트 바탕 판, 방 소리는 빠짐
         if (survey && art && lower)
         {
             if (art.SurveyFocus(out int option, out float t01)) lower.GazeFocus(5000 + option, 4f * t01);

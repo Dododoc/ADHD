@@ -61,7 +61,7 @@ K0e-1	gen	Art/Video/A_1211/gen/K0e-1_dm25draft_n12_24.mp4	0	288	12/14 1+1 쪽 �
 K0f-1	gen	Art/Video/A_1211/clock_fix/K0f-1.mp4	0	192	12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0f-1.mp4) / 예전: {"file": "Art/Video/A_1211/gen_fix_mart/M3-2+K0f-1+K1-1_sd25_hand.mp4", "from": 84, "frames": 192, "note": "12/12 받은 영상(손 합성)"}
 K0g-1	gen	Art/Video/A_1211/clock_fix/K0g-1.mp4	0	264	12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0g-1.mp4)
 K0h-1	gen	Art/Video/A_1211/clock_fix/K0h-1.mp4	24	168	12/14 앞 1초(하얀 화면 폰을 든 장면) 자름 (사용자 승인) / 12/14 벽시계 15:02 → 15:39 (Tools/fix_wall_clock.py, 원본 Art/Video/clock_src/K0h-1.mp4) / 예전: {"file": "Art/Video/A_1211/gen_fix_mart/K0h-1+K1-1_sd25_hand.mp4", "from": 0, "frames": 192, "note": "12/11 받은 영상(손 합성), 예전 렌더 기준"}
-K0i-1	gen	Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4	84	240	12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)
+K0i-1	gen	Art/Video/A_1211/fix1217/K0i-1_nophone.mp4	0	163	12/17 사용자: 영상에 그려진 영어 전화 화면이 나오고 깜빡임이 두 번 → 폰이 올라오기 전 6.8초에서 자르고 K1-1f(검은 폰 + Unity 통화 화면)로 이음. 되돌리기: 이 항목 지우기 (units M4-2p+K0i-1)
 K0k-1	gen	Art/Video/A_1211/gen/K0k-1+K0k-2_dm25draft_b4_24.mp4	0	132	임시(12/14): 0~5초 좋음, 뒤는 카트를 도는 대신 다른 통로(선반 채우는 남자) · 고기 쪽을 보며 끝남
 K0k-1k	gen	Art/Video/A_1211/gen/M5-2k+K0k-1k_dm25draft_b3_24.mp4	216	96	드리미나 Draft (12/14 3차), 흠: 5.7~7초 어두운 소매 팔이 가까이 지나감
 K0k-3	gen	Art/Video/A_1211/gen/K0j-1_dm25draft_n11_24.mp4	384	84	12/16 속도 손질: 앞 6초(통화하며 걷기) 버림 (Tools/pace_1216.py). 12/14 사용자 승인(마트 점검): 예전 렌더(장난감 섬 → 계산대 20.5초) 대신 '장난감 섬에서 전화 받고 계산대로' 생성 영상의 10초 뒤(폰 든 채 통로 걷기 9.5초). 앞은 눈 깜빡임

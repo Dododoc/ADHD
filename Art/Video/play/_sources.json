@@ -481,11 +481,11 @@
  },
  "K0i-1": {
   "kind": "gen",
-  "file": "Art/Video/A_1211/gen/M4-2p+K0i-1_dm25draft_n7_24.mp4",
-  "from": 84,
-  "frames": 240,
-  "note": "12/14 캠핑 선반에서 전화 받고 계산대로 (2~3초 주머니 보려고 내려다봄)",
-  "mtime": 1797188035
+  "file": "Art/Video/A_1211/fix1217/K0i-1_nophone.mp4",
+  "from": 0,
+  "frames": 163,
+  "note": "12/17 사용자: 영상에 그려진 영어 전화 화면이 나오고 깜빡임이 두 번 → 폰이 올라오기 전 6.8초에서 자르고 K1-1f(검은 폰 + Unity 통화 화면)로 이음. 되돌리기: 이 항목 지우기 (units M4-2p+K0i-1)",
+  "mtime": 1797447482
  },
  "K0k-1": {
   "kind": "gen",

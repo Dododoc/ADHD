@@ -40,7 +40,7 @@ namespace ADHD.Flow
         const float MediaArtLockSeconds = 4f;           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
 
         [Header("생각 고르기 (12/15): 아래 소리 줄이기 · 바탕 판")]
-        [SerializeField] float duckDb = -10f;           // 고르는 동안 아래 화면 바탕 · 컷 소리
+        [SerializeField] float duckDb = -60f;           // 고르는 동안 아래 화면 바탕 · 컷 소리. 12/17 사용자: 분기 때 마트 소리는 빼기로 → -10 → -60 (안 들림)
         [SerializeField] float duckDownSeconds = 1f, duckUpSeconds = 1f;
         [Range(0f, 1f)] [SerializeField] float mediaPadVol = 1f, mediaGazeVol = 1f, mediaSelectVol = 1f;
 
