@@ -37,6 +37,7 @@ namespace ADHD.Ops
         readonly (string label, Action act, float hold)[] buttonDefs = new (string, Action, float)[ButtonCount];
         RectTransform[] buttons = new RectTransform[ButtonCount];
         Image[] buttonFill = new Image[ButtonCount];
+        Text[] buttonTexts = new Text[ButtonCount];   // 12/17: 판정 모드 버튼 글자를 상태에 맞게
         Font font;
 
         // 운영 화면 쪽 실제 커서 (ExhibitInputGuard가 채움)
@@ -137,7 +138,7 @@ namespace ADHD.Ops
             buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
             buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
             buttonDefs[8] = ("오늘 관객 기록 초기화 (2초)", VisitLog.ResetToday, 2f);   // 12/17 사용자
-            buttonDefs[9] = ("안경 관객 관대하게 (K)", FlowFinalOriginal.FlowRehearsal.ToggleGenerous, 0f);   // 12/17 사용자
+            buttonDefs[9] = ("판정: 기본 ▶ 후함으로 (K)", FlowFinalOriginal.FlowRehearsal.ToggleGenerous, 0f);   // 12/17 사용자
             float bw = (w - 20) / 2, bh = 64, by = RefH - 600;   // 12/17: 버튼 9개(맨 아래 기록 초기화), 아래 키 안내와 안 겹치게 40px 올림
             for (int i = 0; i < ButtonCount; i++)
             {
@@ -148,6 +149,7 @@ namespace ADHD.Ops
                 buttonFill[i] = Box(bg.rectTransform, new Rect(0, 0, 0, bh), new Color(.9f, .3f, .25f, .8f));
                 var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
                 t.text = buttonDefs[i].label;
+                buttonTexts[i] = t;
             }
             // 12/17: O로 숨겼을 때 운영 모니터에 다시 켜는 법만 작게
             hiddenHint = new GameObject("Operator Hidden Hint").AddComponent<Canvas>();
@@ -407,7 +409,12 @@ namespace ADHD.Ops
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
 
             title.text = scene == "FlowFinal" ? (flow && flow.EndWaiting ? "끝 — R 1초 꾹 = 다음 관객" : Friendly(phase)) : CalibrationState();
-            if (scene == "FlowFinal" && FlowFinalOriginal.FlowRehearsal.UsingEyes) title.text += FlowFinalOriginal.FlowRehearsal.GenerousNow ? "  ·  안경(관대) K" : "  ·  맨눈 K";   // 12/17: 판정 단계가 잘려 안 보였음 → 제목 줄에
+            // 12/17 사용자: 모드를 바꿔도 표시가 없어 된 건지 몰랐음 → 제목 줄에 늘, 바꾼 뒤 3초는 크게, 버튼 글자도 상태대로
+            bool gen = FlowFinalOriginal.FlowRehearsal.GenerousNow;
+            title.text += gen ? (FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? "  ·  판정: 후함(끊김 많아 자동)" : "  ·  판정: 후함") : "  ·  판정: 기본";
+            if (Time.unscaledTime - FlowFinalOriginal.FlowRehearsal.ModeChangedAt < 3f)
+                title.text = (FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "✔ 판정 모드 '후함'으로 바뀜" : "✔ 판정 모드 '기본'으로 바뀜") + "   " + title.text;
+            if (buttonTexts[9]) buttonTexts[9].text = FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "판정: 후함 ▶ 기본으로 (K)" : "판정: 기본 ▶ 후함으로 (K)";
             var sb = new System.Text.StringBuilder();
             if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
             sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
@@ -424,6 +431,8 @@ namespace ADHD.Ops
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.GenerousNow ? $"판정: 관대(안경){(FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? " · 끊김 많아 자동" : "")}  ·  K로 끄기" : "판정: 보통(맨눈)  ·  안경 관객이면 K");
             if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorDropoutKnown)
                 sb.AppendLine($"시선 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} (최근 4초, 얼굴은 잡힌 동안)");
+            if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorLearned != Vector2.zero)
+                sb.AppendLine($"선택으로 배운 치우침 보정 가로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.x:F0}px 세로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.y:F0}px");
             sb.AppendLine($"오늘 완주 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
             sb.AppendLine($"소리 {Mathf.RoundToInt(AudioListener.volume * 100)}%");
             status.text = sb.ToString();
@@ -448,7 +457,7 @@ namespace ADHD.Ops
             // 12/17 사용자: 키를 몰라 조작 못 하는 일이 없게 쓰는 키를 모두 적음
             footer.text = "1 시선 · 2 마우스 · 3 자세 맞추기\n" +
                           "R 1초 꾹 = 다음 관객\n" +
-                          "M 커서 · G 화면 격자 · O 이 화면 숨기기 · K 안경 관객(관대하게)\n" +
+                          "M 커서 · G 화면 격자 · O 이 화면 숨기기 · K 판정 기본/후함\n" +
                           (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기 · Ctrl+← → 장면 앞뒤 · Ctrl+Space 건너뛰기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
                           "Ctrl+Shift+Q 2초 꾹 = 프로그램 끄기\n" +
                           $"{DateTime.Now:HH:mm} · {fps:F0} fps";

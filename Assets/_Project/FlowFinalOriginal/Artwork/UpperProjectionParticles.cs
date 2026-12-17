@@ -1654,6 +1654,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         return true;
     }
     float nextBuildTry; int rebuildLettering;
+    readonly GazeDwellAssist marketAssist = new();   // 12/17 머무르면 가까운 생각
     bool EmptyMainWord() { for (int i = 0; i < BranchCount; i++) if (lettering.MainWord(i).Count == 0) return true; return false; }
     private void Update()
     {
@@ -2276,7 +2277,15 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 word=i;
                 break;
             }
+            // 12/17 사용자: 문구 근처 한곳에 1.2초 이상 머물면 가장 가까운 생각을 고름 (판정 범위를 넓히는 대신). 시선 모드만
+            if (FlowRehearsal.UsingEyes)
+            {
+                bool still=marketAssist.Still(pointer,now,new Vector2(.035f,.06f));
+                if (word<0 && still)
+                    word=GazeDwellAssist.Nearest(marketInk.Length,k=>marketInk[k],k=>marketInk[k].width>0 && MarketReadable(k) && IsMarketChoice(k),pointer,FlowRehearsal.AssistRadius);
+            }
         }
+        else marketAssist.Reset();
 
         if(FlowRehearsal.UsingEyes)
         {

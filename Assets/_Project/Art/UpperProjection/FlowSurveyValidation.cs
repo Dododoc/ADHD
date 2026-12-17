@@ -419,6 +419,16 @@ public sealed class FlowSurveyValidation : MonoBehaviour
             xs.Sort(); ys.Sort();
             return new Vector2(Mathf.Abs(xs[xs.Count / 2]) * width, Mathf.Abs(ys[ys.Count / 2]) * height);
         }
+        // 12/17: 점별 부호 있는 오차 중앙값(px) — 공통 치우침을 빼고 판정하려고
+        internal Vector2? SlotSignedErrorPx(int i)
+        {
+            var e = errors[i];
+            if (e.Count < 4) return null;
+            var xs = new List<float>(); var ys = new List<float>();
+            foreach (var v in e) { xs.Add(v.x); ys.Add(v.y); }
+            xs.Sort(); ys.Sort();
+            return new Vector2(xs[xs.Count / 2] * width, ys[ys.Count / 2] * height);
+        }
         internal float? BiasY()
         {
             if(ended<0 || width!=Screen.width || height!=Screen.height)return null;

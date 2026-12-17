@@ -443,16 +443,6 @@
    "prev": null
   },
   {
-   "id": "s_can_open_E52b",
-   "file": "Assets/_Project/Audio/SFX/sfx15_can_open.wav",
-   "cut": "E5-2b",
-   "at": 2.1,
-   "vol": 0.6,
-   "fin": 0.0,
-   "fout": 0.0,
-   "prev": null
-  },
-  {
    "id": "s_beep_K21_a",
    "file": "Assets/_Project/Audio/SFX/sfx15_scan_beep.wav",
    "cut": "K2-1",
@@ -590,11 +580,12 @@
    "id": "t16_pack_M2-2",
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "M2-2",
-   "at": 2.17,
+   "at": 2.03,
    "vol": 0.5,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.17
   },
   {
    "id": "t16_sip_M2-2m",
@@ -611,11 +602,12 @@
    "id": "t16_pack_M2-2m",
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "M2-2m",
-   "at": 2.17,
+   "at": 2.03,
    "vol": 0.5,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.17
   },
   {
    "id": "t16_sip_M2-2s",
@@ -632,11 +624,12 @@
    "id": "t16_pack_M2-2s",
    "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
    "cut": "M2-2s",
-   "at": 2.17,
+   "at": 2.03,
    "vol": 0.5,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.17
   },
   {
    "id": "t16_beep_K2-1a_a",
@@ -722,135 +715,133 @@
    "id": "t16_meat_K0a-1_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "K0a-1",
-   "at": 2.04,
+   "at": 2.03,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
    "prev": null,
-   "at_before_sync1217": 1.35
+   "at_before_sync1217": 1.35,
+   "at_round1_sync1217": 2.04
   },
   {
    "id": "t16_meat_M1-1_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-1",
-   "at": 4.6,
+   "at": 4.55,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 4.6,
+   "at_round1_sync1217": 4.6
   },
   {
    "id": "t16_meat_M1-1_1",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-1",
-   "at": 6.4,
+   "at": 6.2,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "t16_meat_M1-2_0",
-   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
-   "cut": "M1-2",
-   "at": 0.1,
-   "vol": 0.4,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "t16_meat_M1-2_1",
-   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
-   "cut": "M1-2",
-   "at": 2.4,
-   "vol": 0.4,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 6.4,
+   "at_round1_sync1217": 6.4
   },
   {
    "id": "t16_meat_M1-3_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-3",
-   "at": 2.7,
+   "at": 2.78,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
    "prev": null,
-   "at_before_sync1217": 2.4
+   "at_before_sync1217": 2.4,
+   "at_round1_sync1217": 2.7
   },
   {
    "id": "t16_meat_M1-3b_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-3b",
-   "at": 2.9,
+   "at": 2.45,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.9,
+   "at_round1_sync1217": 2.9
   },
   {
    "id": "t16_meat_M1-3b_1",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-3b",
-   "at": 4.1,
+   "at": 3.98,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 4.1,
+   "at_round1_sync1217": 4.1
   },
   {
    "id": "t16_meat_M1-3c_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-3c",
-   "at": 0.65,
+   "at": 0.62,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
    "prev": null,
-   "at_before_sync1217": 0.4
+   "at_before_sync1217": 0.4,
+   "at_round1_sync1217": 0.65
   },
   {
    "id": "t16_meat_M1-3c_1",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "M1-3c",
-   "at": 1.1,
+   "at": 1.12,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
    "prev": null,
-   "at_before_sync1217": 0.9
+   "at_before_sync1217": 0.9,
+   "at_round1_sync1217": 1.1
   },
   {
    "id": "t16_meat_K2f-1_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "K2f-1",
-   "at": 2.15,
+   "at": 2.26,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.15,
+   "at_round1_sync1217": 2.15
   },
   {
    "id": "t16_meat_K2f-1m_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "K2f-1m",
-   "at": 2.15,
+   "at": 2.32,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.15,
+   "at_round1_sync1217": 2.15
   },
   {
    "id": "t16_meat_K2f-1n_0",
    "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
    "cut": "K2f-1n",
-   "at": 2.15,
+   "at": 2.34,
    "vol": 0.4,
    "fin": 0,
    "fout": 0,
-   "prev": null
+   "prev": null,
+   "at_before_sync1217": 2.15,
+   "at_round1_sync1217": 2.15
   },
   {
    "id": "t16_pack_M23s",
@@ -880,16 +871,6 @@
    "cut": "K0k-1",
    "at": 0.8,
    "vol": 0.4,
-   "fin": 0,
-   "fout": 0,
-   "prev": null
-  },
-  {
-   "id": "t16_toy_M52k",
-   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
-   "cut": "M5-2k",
-   "at": 7.4,
-   "vol": 0.25,
    "fin": 0,
    "fout": 0,
    "prev": null
@@ -2087,16 +2068,64 @@
    "cut": "C6c-1",
    "at": 1.619,
    "vol": 0.6
+  },
+  {
+   "id": "s1217_pack_put_M2-2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2",
+   "at": 6.93,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "라면 봉지가 카트에 닿음 7.19초 (최고점 +0.26)"
+  },
+  {
+   "id": "s1217_pack_put_M2-2m",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2m",
+   "at": 7.56,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "라면 봉지가 카트에 닿음 7.82초 (최고점 +0.26)"
+  },
+  {
+   "id": "s1217_pack_put_M2-2s",
+   "file": "Assets/_Project/Audio/SFX/sfx16_pack_rustle.wav",
+   "cut": "M2-2s",
+   "at": 9.97,
+   "vol": 0.5,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "라면 봉지가 카트에 닿음 10.23초 (최고점 +0.26)"
+  },
+  {
+   "id": "s1217_can_pick_M6-2",
+   "file": "Assets/_Project/Audio/SFX/sfx16_can_set.wav",
+   "cut": "M6-2",
+   "at": 4.21,
+   "vol": 0.3,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "note": "첫 캔이 냉장고 선반에서 들림 4.36초 (최고점 +0.15)"
   }
  ],
  "_off_1217": [
+  "s_can_open_E52b",
   "s_door_open_O4",
   "s_gravel_K33",
   "s_gravel_K41",
   "t16_click_K32s",
   "t16_gravel_C6b1",
   "t16_gravel_C6c1",
+  "t16_meat_M1-2_0",
+  "t16_meat_M1-2_1",
   "t16_steps_M51",
+  "t16_toy_M52k",
   "v_V05_call_where_K0i-1",
   "w16_cart_K0a-1",
   "w16_cart_K0b-1",
@@ -2167,6 +2196,50 @@
    "prev": null,
    "note": "팀원 10.09초는 컷(10초)이 끝난 뒤라 안 울려서 9.85초로",
    "off_reason_1217": "달리는 차 안 · 앞 유리 보는 중에 문 닫는 쿵 소리(팀원 원래 10.09초=컷 끝 뒤라 안 울리던 것)"
+  },
+  {
+   "id": "s_can_open_E52b",
+   "file": "Assets/_Project/Audio/SFX/sfx15_can_open.wav",
+   "cut": "E5-2b",
+   "at": 2.1,
+   "vol": 0.6,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null,
+   "off_reason_1217": "캔을 따는 동작 없음, 든 캔을 내밀기만 함 (사용자: 내밀기만 하면 소리 X)"
+  },
+  {
+   "id": "t16_meat_M1-2_0",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-2",
+   "at": 0.1,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "off_reason_1217": "집거나 놓지 않고 두 팩을 든 채 들어 보기만 함"
+  },
+  {
+   "id": "t16_meat_M1-2_1",
+   "file": "Assets/_Project/Audio/SFX/sfx16_meat_crinkle.wav",
+   "cut": "M1-2",
+   "at": 2.4,
+   "vol": 0.4,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "off_reason_1217": "집거나 놓지 않고 두 팩을 든 채 들어 보기만 함"
+  },
+  {
+   "id": "t16_toy_M52k",
+   "file": "Assets/_Project/Audio/SFX/sfx16_toy_rattle.wav",
+   "cut": "M5-2k",
+   "at": 7.4,
+   "vol": 0.25,
+   "fin": 0,
+   "fout": 0,
+   "prev": null,
+   "off_reason_1217": "지나가는 사람 팔이 선반 쪽으로 뻗지만 상자를 집는 동작이 화면에 없음"
   }
  ]
 }

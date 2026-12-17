@@ -374,8 +374,20 @@ internal sealed class ThoughtFringe
         bool delivered, usingEyes;
         internal const int NearTail = -2;
 
-        internal int GazeRow(Vector2 pointer, float now) =>
-            PickRow(pointer,now,FlowRehearsal.UsingEyes);
+        // 12/17 사용자: 꼬리 생각도 근처 한곳에 1.2초 이상 머물면 가장 가까운 꼬리를 고름 (시선 모드, 가운데 원래 생각 칸은 제외)
+        readonly GazeDwellAssist tailAssist = new();
+        internal int GazeRow(Vector2 pointer, float now)
+        {
+            int row=PickRow(pointer,now,FlowRehearsal.UsingEyes);
+            if (!FlowRehearsal.UsingEyes || Active==null || Word<0) { tailAssist.Reset(); return row; }
+            bool still=tailAssist.Still(pointer,now,new Vector2(.035f,.06f));
+            if (row==-1 && still && !Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
+            {
+                var act=Active; float age=now-Since;
+                row=GazeDwellAssist.Nearest(act.Count,k=>act.Target(k,true),k=>act.Arrival(k,age)>=1,pointer,FlowRehearsal.AssistRadius*.8f);
+            }
+            return row;
+        }
 
         internal int PickRow(Vector2 pointer, float now, bool eyes)
         {

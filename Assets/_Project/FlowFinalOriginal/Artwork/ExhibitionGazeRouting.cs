@@ -33,7 +33,7 @@ public sealed class FlowRehearsal
     static readonly bool fixedGazeHits = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-fixedGazeHits") >= 0;
     // Branches use one margin per axis. Never compound calibration and live jitter.
     internal static Vector2 ChoiceHitScale => UsingEyes && !fixedGazeHits
-        ? Vector2.Max(Vector2.Max(Current.correction.HitScale, GazePad), Vector2.one*(Current.Generous ? 1.45f : 1.15f)) : Vector2.one;   // 12/17 사용자: 분기 기본 여유 맨눈 115% · 안경 130% (곱하지 않고 큰 값)
+        ? Vector2.Max(Vector2.Max(Current.correction.HitScale, GazePad), Vector2.one*(Current.Generous ? 1.3f : 1.1f)) : Vector2.one;   // 12/17 사용자: 분기 기본 여유 맨눈 115% · 안경 130% (곱하지 않고 큰 값)
     // 12/17 운영 화면 미리보기의 시선 동그라미 (화면 비율 0~1, 아래가 0). 읽기만 함
     internal static Vector2 OperatorGaze; internal static bool OperatorGazeGood; internal static float OperatorGazeTime = -1f;
     // 12/17 관람객별 판정 여유 (VisitorGazeSpread). 시선 모드일 때만 1이 아님. 운영 화면은 읽기만 함
@@ -43,21 +43,29 @@ public sealed class FlowRehearsal
     internal static bool OperatorPoor => UsingEyes && Current.spread.NeedsRecalibration;
     internal static int OperatorSpreadCount => UsingEyes ? Current.spread.Count : 0;
     readonly VisitorGazeSpread spread = new();
+    Vector2 learnedPx;   // 12/17 선택 학습 치우침 (화면 픽셀, 이 관객 동안)
+    readonly System.Collections.Generic.List<Vector2> learnSamples = new();
+    internal static Vector2 OperatorLearned;
     // 12/17 사용자: 보정 뒤 확인 단계. 점 3개 오차가 모두 150px 이내면 3초 뒤 자동 진행, 아니면 운영자가 Enter(진행) · 1(다시 보정)
     internal static string OperatorVerify = ""; internal static bool OperatorVerifyBad;
     bool verifyWaiting; double verifyAutoAt = -1, verifyGoodUntil = -1;
-    const float VerifyGoodPx = 150f;
+    const float VerifyGoodPx = 120f;
     void GradeVerify(global::FlowSurveyValidation.TransitionCheck check)
     {
+        // 12/17 사용자: "오차는 무조건 큼" → 세 점이 같은 방향으로 치우친 공통 치우침은 위치 보정 · 선택 학습이 고치므로 빼고,
+        // 점끼리 들쭉날쭉한 정도(공통 치우침을 뺀 나머지)로만 판정. 공통 치우침 크기는 따로 보여 줌
         var sb = new System.Text.StringBuilder();
-        float worst = 0f; bool missing = false;
+        var errs = new Vector2?[3]; bool missing = false; Vector2 sum = Vector2.zero; int got = 0;
+        for (int i = 0; i < 3; i++) { errs[i] = check.SlotSignedErrorPx(i); if (errs[i] == null) missing = true; else { sum += errs[i].Value; got++; } }
+        Vector2 common = got > 0 ? sum / got : Vector2.zero;
+        float worst = 0f;
         for (int i = 0; i < 3; i++)
         {
-            var e = check.SlotErrorPx(i);
-            if (e == null) { missing = true; sb.Append($"  점{i+1} 측정 안 됨"); continue; }
-            float m = e.Value.magnitude; worst = Mathf.Max(worst, m);
+            if (errs[i] == null) { sb.Append($"  점{i+1} 측정 안 됨"); continue; }
+            float m = (errs[i].Value - common).magnitude; worst = Mathf.Max(worst, m);
             sb.Append($"  점{i+1} {m:F0}px");
         }
+        sb.Append($"  (공통 치우침 {common.magnitude:F0}px, 자동으로 고침)");
         bool good = !missing && worst <= VerifyGoodPx;
         // 12/17 사용자: 풍경 질문을 보여 주며 막지 말고, 확인 단계로. 좋으면 바로 풍경 질문, 크면 풍경 질문 대신 대기 화면 →
         // 운영자 1 = 다시 보정(뒤에 점 확인 또 함) · Enter = 이대로 진행, 20초 동안 아무것도 안 누르면 이대로 진행
@@ -69,11 +77,14 @@ public sealed class FlowRehearsal
         Note("VERIFY " + OperatorVerify);
     }
     // 12/17 사용자: 안경 쓴 관객은 관대하게, 맨눈은 적당하게. 운영자 K(또는 버튼)로 켜고 끄거나, 시선 끊김이 25%를 넘으면 자동으로 켜짐. 이 관객 동안만
-    internal bool GenerousManual; bool generousAuto;
-    internal bool Generous => GenerousManual || generousAuto;
-    internal static bool GenerousNow => UsingEyes && Current.Generous;
-    internal static bool GenerousAutoNow => UsingEyes && Current.generousAuto;
-    internal static void ToggleGenerous() { if (Current != null) { Current.GenerousManual = !Current.GenerousManual; Debug.Log("[시선 여유] 안경 관객(관대하게) " + (Current.Generous ? "켬" : "끔")); } }
+    // 12/17 사용자: 판정 모드 기본 · 후함을 운영자가 켜고 끔(K · 버튼). 운영자가 정한 모드는 다음 관객에도 유지. 끊김이 많은 관객은 그 관객 동안만 자동 후함
+    internal static bool GenerousPinned; internal static float ModeChangedAt = -10f;
+    bool generousAuto;
+    internal bool Generous => GenerousPinned || generousAuto;
+    internal static bool GenerousNow => GenerousPinned || (UsingEyes && Current.generousAuto);
+    internal static bool GenerousAutoNow => !GenerousPinned && UsingEyes && Current.generousAuto;
+    internal static float AssistRadius => GenerousNow ? 2.5f : 2.0f;   // 머무르면 가까운 것 선택: 대상 칸 반 크기 대비 거리
+    internal static void ToggleGenerous() { GenerousPinned = !GenerousPinned; ModeChangedAt = Time.unscaledTime; Debug.Log("[시선 판정] 모드 " + (GenerousPinned ? "후함" : "기본")); }
     // 12/17 사용자: 안경(블루라이트 코팅) 반사로 시선이 자주 끊기는 관객을 운영자가 알아보게. 최근 4초, 얼굴이 잡힌 프레임만
     internal static float OperatorDropout; internal static bool OperatorDropoutKnown;
     readonly System.Collections.Generic.Queue<(float t,bool ok)> dropFrames = new();
@@ -151,7 +162,11 @@ public sealed class FlowRehearsal
         internal const double BlinkLink=.36;
         internal bool PausedBlink => pausedBlink;
         internal Vector2 SurveyStable = Vector2.one;
-        internal bool Generous;   // 12/17 안경 관객(관대한 판정)
+        internal bool Generous;   // 12/17 후함 모드
+        readonly GazeDwellAssist dwellAssist = new();   // 12/17 머무르면 가까운 답
+        int fixOption = -1; readonly System.Collections.Generic.List<Vector2> fixes = new();
+        Vector2? lockedDelta;   // 12/17 답이 정해진 순간 (답 중심 − 머문 위치 중앙값), 포인터 좌표
+        internal bool TakeLockedDelta(out Vector2 d) { d = lockedDelta ?? default; bool had = lockedDelta.HasValue; lockedDelta = null; return had; }
    // 12/17 공간 선택의 '머묾' 상자 배율 (관객별 흔들림, Capture가 정함)
         internal int Option => Valid || pausedBlink ? choice.Option : -1;
         internal float Seconds => Valid || pausedBlink ? choice.Seconds : 0;
@@ -171,6 +186,7 @@ public sealed class FlowRehearsal
         {
             window.Break();
             choice.Reset();
+            dwellAssist.Reset(); fixes.Clear(); fixOption=-1; lockedDelta=null;
             Valid=false;
             At=double.NegativeInfinity;
             previousId=0;
@@ -226,9 +242,9 @@ public sealed class FlowRehearsal
             if (Valid)
             {
                 var margin=Vector2.Scale(page.GazeMargin,GazePad);   // 12/17 보던 답을 놓치지 않는 여유만 관람객별로 (들어가는 칸은 그대로)
-                // 12/17 사용자: "처음 쳐다봐도 글자 근처에 머무르면 인식이 안 됨" → 칸 배율 대신 '가장 가까운 답'으로.
-                // 답 칸 중심까지의 거리(칸 반 크기로 나눈 타원 거리)가 R 안이면 가장 가까운 답. 하나만 고르므로 겹침 없음.
-                // R: 첫 질문(6개) 맨눈 1.8 · 안경 2.3, 다음 질문(3개) 맨눈 1.6 · 안경 2.0. 보던 답은 응시할수록 +30%.
+                // 12/17 사용자: 가장 가까운 답으로 판정하되 범위는 다시 줄임 (넓으면 엉뚱한 답이 잡힘). 답 칸 반 크기 대비 거리 R 안:
+                // 첫 질문(6개) 기본 1.25 · 후함 1.5, 다음 질문(3개) 기본 1.15 · 후함 1.35. 보던 답은 응시할수록 +30%.
+                // 그 밖이어도 한곳에 1.2초 이상 가만히 머물면 가까운 답(기본 2.0 · 후함 2.5 안)을 고름 = '머무르면 가까운 것이 선택'.
                 // 두 답의 중간쯤(가까운 쪽이 15% 이상 더 가깝지 않음)은 어느 쪽도 안 셈. 이미 보던 답은 유지
                 int n=page.Options.Length, best=-1, second=-1;
                 float dBest=float.MaxValue, dSecond=float.MaxValue;
@@ -240,9 +256,12 @@ public sealed class FlowRehearsal
                     if(e<dBest){second=best;dSecond=dBest;best=i;dBest=e;}
                     else if(e<dSecond){second=i;dSecond=e;}
                 }
-                float radius=n>=6 ? (Generous ? 2.3f : 1.8f) : (Generous ? 2.0f : 1.6f);
+                float radius=n>=6 ? (Generous ? 1.5f : 1.25f) : (Generous ? 1.35f : 1.15f);
                 if(best==choice.Option && seconds>0f) radius*=1f+.3f*Mathf.Clamp01(choice.Seconds/seconds);
-                bool clear=best>=0 && dBest<=radius && (best==choice.Option || second<0 || dSecond>=dBest*1.15f);
+                bool unique=best>=0 && (best==choice.Option || second<0 || dSecond>=dBest*1.15f);
+                bool still=dwellAssist.Still(Position,(float)t,new Vector2(.035f,.045f));
+                bool direct=unique && dBest<=radius;
+                bool clear=direct || (unique && still && dBest<=(Generous ? 2.5f : 2.0f));
                 for (int i=0;i<n;i++)
                 {
                     var cell=page.EntryRegion(i,true,true);
@@ -253,6 +272,12 @@ public sealed class FlowRehearsal
                         region=new Rect(cell.center-half,half*2f);
                     }
                     hit.Include(i,Position,region,margin,choice.Option);
+                }
+                // 12/17 선택 학습: 보던 답에 머무는 동안의 위치를 모아, 정해지는 순간 답 중심과의 차이를 넘김 (치우침 학습)
+                if(direct && best==choice.Option && best>=0)   // 12/17: 머무름 보조로 잡힌 위치는 학습에 안 씀 (옆 답이 가까워서 골라진 경우)
+                {
+                    if(fixOption!=best){fixOption=best;fixes.Clear();}
+                    fixes.Add(Position); if(fixes.Count>40) fixes.RemoveAt(0);
                 }
             }
 #if UNITY_EDITOR
@@ -272,7 +297,15 @@ public sealed class FlowRehearsal
             // (어느 답인지는 여전히 답 칸 안 · 1.15초 응시로 정함. 상자는 최대 160%)
             float sw=settings.stableWidth, sh=settings.stableHeight;
             settings.stableWidth=sw*SurveyStable.x; settings.stableHeight=sh*SurveyStable.y;
+            int lockedBefore=choice.Locked;
             choice.Step(new global::GazeChoiceSample(Position,Valid,t),hit,seconds,false,false,now,settings);
+            if(lockedBefore<0 && choice.Locked>=0 && choice.Locked==fixOption && fixes.Count>=5)
+            {   // 12/17 선택 학습용: 정해진 답 중심 − 머문 위치 중앙값
+                var xs=new System.Collections.Generic.List<float>(); var ys=new System.Collections.Generic.List<float>();
+                foreach(var f in fixes){xs.Add(f.x);ys.Add(f.y);} xs.Sort(); ys.Sort();
+                lockedDelta=page.EntryRegion(choice.Locked,true,true).center-new Vector2(xs[xs.Count/2],ys[ys.Count/2]);
+                fixes.Clear(); fixOption=-1;
+            }
             settings.stableWidth=sw; settings.stableHeight=sh;
             settings.releaseAfter=release;
         }
@@ -1055,6 +1088,12 @@ public sealed class FlowRehearsal
         // Survey answers can use the same independently verified
         // lateral correction as the branches, without snapping to a word.
         float offset=correction.Apply(ref uv,ref ok,isLower,scale,r,follow && (branch || page!=null));
+        if(ok && !isLower && learnedPx!=Vector2.zero)
+        {   // 12/17 선택 학습: 풍경 질문에서 배운 치우침을 위 화면 · 벽 시선에 되돌려 적용 (화면 픽셀 → 지금 좌표)
+            Vector2 space=wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size;
+            uv+=new Vector2(learnedPx.x/Mathf.Max(1f,space.x),learnedPx.y/Mathf.Max(1f,space.y));
+            ok=uv.x>=0 && uv.x<=1 && uv.y>=0 && uv.y<=1;
+        }
         // A pose fit needs three fresh frames after interruption. Do not let the
         // uncorrected warm-up coordinates dominate the recovered screen position.
         if(branch && !hadCorrection && correction.Used>=0) stream.Recenter();
@@ -1077,6 +1116,30 @@ public sealed class FlowRehearsal
         }
         stream.Generous=Generous;
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
+        if(stream.TakeLockedDelta(out var lockDelta))
+        {   // 12/17 사용자: 동그라미가 문구 오른쪽 위로 가 있는 관객 → 정해진 답으로 치우침을 배움 (60%씩, 축마다 최대 180px, 너무 큰 차이는 무시)
+            Vector2 space=wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size;
+            Vector2 px=Vector2.Scale(lockDelta,space);
+            if(Mathf.Abs(px.x)<=260f && Mathf.Abs(px.y)<=260f)
+            {   // 12/17 사용자: "잘못 골라진 답으로 배우면 계속 꼬임" → 답마다 '그때 필요했던 전체 치우침'(지금 보정 + 차이)을 모으고,
+                // 두 답 이상이 서로 100px 안으로 같은 방향일 때만 그 평균을 적용. 혼자 다른 답(잘못 고른 것)은 무시. 최대 150px
+                learnSamples.Add(learnedPx+px);
+                Vector2 bestMean=default; int bestCount=0;
+                foreach(var a in learnSamples)
+                {
+                    Vector2 sum=Vector2.zero; int c=0;
+                    foreach(var b in learnSamples) if((a-b).magnitude<=100f){sum+=b;c++;}
+                    if(c>bestCount){bestCount=c;bestMean=sum/c;}
+                }
+                if(bestCount>=2)
+                {
+                    learnedPx=new Vector2(Mathf.Clamp(bestMean.x,-150f,150f),Mathf.Clamp(bestMean.y,-150f,150f));
+                    OperatorLearned=learnedPx;
+                }
+                Debug.Log(System.FormattableString.Invariant($"[선택 학습] 차이 {px.x:F0},{px.y:F0}px · 모은 {learnSamples.Count}개 중 같은 방향 {bestCount}개 → 치우침 보정 {learnedPx.x:F0},{learnedPx.y:F0}px"));
+                Note(System.FormattableString.Invariant($"LEARN {px.x:F0},{px.y:F0} agree={bestCount}/{learnSamples.Count} -> {learnedPx.x:F0},{learnedPx.y:F0}"));
+            }
+        }
         if(stream.Valid && !isLower && !blink && !motion.Moving)
         {   // 12/17 관람객별 흔들림: 이번 점과 최근 중앙값의 차이를 화면 높이 비율로 (위 화면 좌표 · 벽 좌표 모두 픽셀로 맞춤)
             Vector2 px=wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size;
@@ -1145,7 +1208,7 @@ public sealed class FlowRehearsal
 #endif
             Note($"PHASE {phase} -> {flow.Phase} gaze={eyes} previous_samples={samples}/{received}");
             phase=flow.Phase;
-            if(phase=="survey/intro") { spread.Clear(); stream.SurveyStable=Vector2.one; OperatorSurveyStable=Vector2.one; }   // 12/17 다음 관객은 처음부터 다시 잼
+            if(phase=="survey/intro") { spread.Clear(); stream.SurveyStable=Vector2.one; OperatorSurveyStable=Vector2.one; learnedPx=Vector2.zero; OperatorLearned=Vector2.zero; learnSamples.Clear(); }   // 12/17 다음 관객은 처음부터 다시 잼
             samples=received=0;
             ResetRead();
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }

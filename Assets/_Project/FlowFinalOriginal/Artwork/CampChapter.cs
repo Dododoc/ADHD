@@ -591,7 +591,20 @@ internal sealed partial class CampChapter : MonoBehaviour
         float swell=eyes && i==focus ? preview.Inflation(focusAge/ChoiceDwellSeconds,PlaybackTime) : 0f;
         return new ThoughtFringe.MainTarget(choiceInk,i,swell,eyes,Vector2.zero);
     }
-    private int GazeThoughtAt(Vector2 pointer) => ChoiceAt(pointer,true);
+    // 12/17 사용자: 생각 근처 한곳에 1.2초 이상 머물면 가장 가까운 생각을 고름 (판정 범위를 넓히는 대신)
+    readonly GazeDwellAssist campAssist = new();
+    private int GazeThoughtAt(Vector2 pointer)
+    {
+        int hit=ChoiceAt(pointer,true);
+        if (!(pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1) || preview.Active!=null) { campAssist.Reset(); return hit; }
+        float now=PlaybackTime;
+        bool still=campAssist.Still(pointer,now,new Vector2(.035f,.06f));
+        if (hit<0 && still)
+            hit=GazeDwellAssist.Nearest(choiceInk.Length,k=>choiceInk[k],k=>k!=mainIndex && choiceInk[k].width>0 &&
+                (MarketEntrance ? now-selectionStarted>=BloomDelay(k)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f) : ChoiceArrival(k)>.55f),
+                pointer,FlowRehearsal.AssistRadius);
+        return hit;
+    }
     private int ThoughtAt(Vector2 pointer) => FlowRehearsal.UsingEyes ? GazeThoughtAt(pointer) : ChoiceAt(pointer,false);
 
     private int ChoiceAt(Vector2 pointer,bool eyes)
