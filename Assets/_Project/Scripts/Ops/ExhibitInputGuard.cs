@@ -79,9 +79,13 @@ namespace ADHD.Ops
             if (ExhibitOps.DebugKeys || device is not Keyboard kb) return;
             if (!ev.IsA<StateEvent>() && !ev.IsA<DeltaStateEvent>()) return;
             if (kb.rKey.ReadValueFromEvent(ev, out float r) && (r > .5f || kb.deviceId == rDevice)) { rDown = r > .5f; rDevice = kb.deviceId; }
+            // 12/17 사용자: 장면 앞뒤 넘기기(← → Space)는 Ctrl과 함께 누를 때만 (실수로 눌려 넘어가지 않게)
+            bool ctrl = (kb.leftCtrlKey.ReadValueFromEvent(ev, out float lc) && lc > .5f) || (kb.rightCtrlKey.ReadValueFromEvent(ev, out float rc) && rc > .5f);
+            bool flow = SceneManager.GetActiveScene().name == "FlowFinal";
             foreach (KeyControl key in kb.allKeys)
             {
                 if (key == null || Allowed(key.keyCode)) continue;
+                if (ctrl && flow && key.keyCode is Key.LeftArrow or Key.RightArrow or Key.Space) continue;
                 if (key.ReadValueFromEvent(ev, out float v) && v > 0f) key.WriteValueIntoEvent(0f, ev);
             }
         }

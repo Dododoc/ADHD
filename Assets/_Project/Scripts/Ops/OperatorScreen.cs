@@ -435,7 +435,7 @@ namespace ADHD.Ops
             footer.text = "1 시선 · 2 마우스 · 3 자세 맞추기\n" +
                           "R 1초 꾹 = 다음 관객\n" +
                           "M 커서 · G 화면 격자 · O 이 화면 숨기기\n" +
-                          (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
+                          (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기 · Ctrl+← → 장면 앞뒤 · Ctrl+Space 건너뛰기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
                           "Ctrl+Shift+Q 2초 꾹 = 프로그램 끄기\n" +
                           $"{DateTime.Now:HH:mm} · {fps:F0} fps";
         }

@@ -67,3 +67,4 @@
 | 12/17 운영 화면 관객 수는 완주(일기장까지)한 관객만 (기록 파일에는 모두) | `VisitLog` Completed 조건 두 곳 지움, OperatorScreen "오늘 완주 관객" → "오늘 관객" |
 | 12/17 공간 선택(풍경 질문) '머묾' 상자(최근 5점이 모여야 시간이 쌓이는 상자)를 관객 흔들림의 3배가 들어가게 100~160%, 흔들림 측정은 분기 문구를 볼 때만 고정 | `ExhibitionGazeRouting` Capture의 `if(page!=null)` 블록 · Stream.SurveyStable · Feed의 sw/sh 네 줄 · WallSurvey · OperatorSurveyStable 지움, spread.Add hold를 `thought.Owner>=0 \|\| stream.Option>=0 \|\| stream.Locked>=0`로, OperatorScreen "공간 머묾 허용" 지움 |
 | 12/17 공간 선택 응시 시간 모든 질문 2초 (예전 1.15초 · 움직임 질문 1.9초) | `UpperProjectionParticles.OpeningHoldSeconds` → `openingSurvey.ChoosingMovement ? 1.9f : 1.15f` |
+| 12/17 전시 빌드에서 Ctrl+← → Space로 장면 앞뒤 넘기기 (그냥 ← → Space는 계속 막음), 운영 화면 키 안내 | `ExhibitInputGuard.OnEvent`의 ctrl · flow 두 줄과 `if (ctrl && flow …) continue;` 지움, OperatorScreen 안내 문구 |
