@@ -45,7 +45,7 @@ public sealed class FlowRehearsal
     readonly VisitorGazeSpread spread = new();
     // 12/17 사용자: 보정 뒤 확인 단계. 점 3개 오차가 모두 150px 이내면 3초 뒤 자동 진행, 아니면 운영자가 Enter(진행) · 1(다시 보정)
     internal static string OperatorVerify = ""; internal static bool OperatorVerifyBad;
-    bool verifyWaiting; double verifyAutoAt = -1;
+    bool verifyWaiting; double verifyAutoAt = -1, verifyGoodUntil = -1;
     const float VerifyGoodPx = 150f;
     void GradeVerify(global::FlowSurveyValidation.TransitionCheck check)
     {
@@ -59,9 +59,11 @@ public sealed class FlowRehearsal
             sb.Append($"  점{i+1} {m:F0}px");
         }
         bool good = !missing && worst <= VerifyGoodPx;
-        verifyWaiting = !good; verifyAutoAt = good ? Now + 3 : -1;
+        // 12/17 사용자: 선택이 막혀 상호작용이 안 됐음 → 좋으면 바로 진행, 크면 최대 8초만 운영자를 기다린 뒤 자동 진행
+        verifyWaiting = false; verifyAutoAt = good ? -1 : Now + 8;
         OperatorVerifyBad = !good;
-        OperatorVerify = good ? $"보정 확인 좋음 (3초 뒤 자동 진행 · Enter 바로){sb}" : $"보정 확인: 오차 큼 — Enter 진행 · 1 다시 보정{sb}";
+        OperatorVerify = good ? $"보정 확인 좋음{sb}" : $"보정 오차 큼 — 8초 안에 1 = 다시 보정 · Enter = 바로 진행 (안 누르면 진행){sb}";
+        verifyGoodUntil = good ? Now + 6 : -1;
         Debug.Log("[보정 확인] " + OperatorVerify);
         Note("VERIFY " + OperatorVerify);
     }
@@ -1260,11 +1262,12 @@ public sealed class FlowRehearsal
             var kb=UnityEngine.InputSystem.Keyboard.current;
             if(kb!=null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
             { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify=""; OperatorVerifyBad=false; Note("VERIFY continue"); }
-            else if(verifyWaiting && kb!=null && (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame))
+            else if(kb!=null && (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame))
             { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify="다시 보정 중"; OperatorVerifyBad=false; Note("VERIFY recalibrate"); RecoverInPlace(); return false; }
             else return false;
         }
-        if(verifyAutoAt>0 && Now>=verifyAutoAt) { verifyAutoAt=-1; OperatorVerify=""; }
+        if(verifyAutoAt>0 && Now>=verifyAutoAt) { verifyAutoAt=-1; OperatorVerify=""; OperatorVerifyBad=false; Note("VERIFY auto-continue"); }
+        if(verifyGoodUntil>0 && Now>=verifyGoodUntil) { verifyGoodUntil=-1; OperatorVerify=""; }
         if(owner!=question)
         {
             ResetRead();

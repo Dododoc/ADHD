@@ -407,6 +407,7 @@ namespace ADHD.Ops
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
 
             title.text = scene == "FlowFinal" ? (flow && flow.EndWaiting ? "끝 — R 1초 꾹 = 다음 관객" : Friendly(phase)) : CalibrationState();
+            if (scene == "FlowFinal" && FlowFinalOriginal.FlowRehearsal.UsingEyes) title.text += FlowFinalOriginal.FlowRehearsal.GenerousNow ? "  ·  안경(관대) K" : "  ·  맨눈 K";   // 12/17: 판정 단계가 잘려 안 보였음 → 제목 줄에
             var sb = new System.Text.StringBuilder();
             if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
             sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
@@ -417,7 +418,7 @@ namespace ADHD.Ops
             {   // 12/17 관람객별 시선 흔들림과 판정 여유 (VisitorGazeSpread)
                 var pad = FlowFinalOriginal.FlowRehearsal.OperatorPad; var sp = FlowFinalOriginal.FlowRehearsal.OperatorSpread * Screen.height;
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.OperatorSpreadCount < 40 ? $"시선 흔들림 측정 중  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}"
-                    : $"시선 흔들림 가로 {sp.x:F0}px 세로 {sp.y:F0}px  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}" + (phase == "survey/intro" ? $"  ·  공간 머묾 허용 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}/{FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.y:P0}" : ""));
+                    : $"흔들림 {sp.x:F0}/{sp.y:F0}px · 여유 {pad.x:P0}/{pad.y:P0}" + (phase == "survey/intro" ? $" · 머묾 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}" : ""));   // 12/17: 짧게 (줄이 넘쳐 아래 줄이 잘렸음)
             }
             if (scene == "FlowFinal" && eyes)
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.GenerousNow ? $"판정: 관대(안경){(FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? " · 끊김 많아 자동" : "")}  ·  K로 끄기" : "판정: 보통(맨눈)  ·  안경 관객이면 K");
