@@ -66,7 +66,7 @@ namespace ADHD.Ops
         static bool Allowed(Key key) => key switch
         {
             Key.Digit1 or Key.Digit2 or Key.Digit3 or Key.Numpad1 or Key.Numpad2 or Key.Numpad3 => true,
-            Key.G or Key.M or Key.O or Key.Q => true,
+            Key.G or Key.M or Key.O or Key.Q or Key.K => true,   // 12/17 K = 안경 관객(관대한 판정)
             Key.UpArrow or Key.DownArrow => SceneManager.GetActiveScene().name == "FlowFinal",
             Key.LeftCtrl or Key.RightCtrl or Key.LeftShift or Key.RightShift or Key.LeftAlt or Key.RightAlt => true,
             Key.F2 => SceneManager.GetActiveScene().name != "FlowFinal",   // 보정 화면 운영 판만 (FlowFinal에선 화면 색 조절)

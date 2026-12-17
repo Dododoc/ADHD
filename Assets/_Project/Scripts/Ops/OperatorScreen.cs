@@ -32,7 +32,7 @@ namespace ADHD.Ops
         RawImage preview;
         RenderTexture shot;
         Text title, status, warn, footer;
-        const int ButtonCount = 9;
+        const int ButtonCount = 10;
         /// hold: 0이면 누르자마자, 아니면 그 초만큼 누르고 있어야 함
         readonly (string label, Action act, float hold)[] buttonDefs = new (string, Action, float)[ButtonCount];
         RectTransform[] buttons = new RectTransform[ButtonCount];
@@ -137,6 +137,7 @@ namespace ADHD.Ops
             buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
             buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
             buttonDefs[8] = ("오늘 관객 기록 초기화 (2초)", VisitLog.ResetToday, 2f);   // 12/17 사용자
+            buttonDefs[9] = ("안경 관객 관대하게 (K)", FlowFinalOriginal.FlowRehearsal.ToggleGenerous, 0f);   // 12/17 사용자
             float bw = (w - 20) / 2, bh = 64, by = RefH - 600;   // 12/17: 버튼 9개(맨 아래 기록 초기화), 아래 키 안내와 안 겹치게 40px 올림
             for (int i = 0; i < ButtonCount; i++)
             {
@@ -248,6 +249,7 @@ namespace ADHD.Ops
         {
             var kb = Keyboard.current;
             if (kb != null && kb.oKey.wasPressedThisFrame) { shown = !shown; canvas.enabled = shown; if (hiddenHint) hiddenHint.enabled = !shown; }
+            if (kb != null && kb.kKey.wasPressedThisFrame) FlowFinalOriginal.FlowRehearsal.ToggleGenerous();   // 12/17 안경 관객(관대한 판정) 켜고 끄기
             if (!shown) return;
             float dt = Time.unscaledDeltaTime;
             if (dt > 0) fps = Mathf.Lerp(fps, 1f / dt, .05f);
@@ -417,6 +419,8 @@ namespace ADHD.Ops
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.OperatorSpreadCount < 40 ? $"시선 흔들림 측정 중  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}"
                     : $"시선 흔들림 가로 {sp.x:F0}px 세로 {sp.y:F0}px  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}" + (phase == "survey/intro" ? $"  ·  공간 머묾 허용 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}/{FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.y:P0}" : ""));
             }
+            if (scene == "FlowFinal" && eyes)
+                sb.AppendLine(FlowFinalOriginal.FlowRehearsal.GenerousNow ? $"판정: 관대(안경){(FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? " · 끊김 많아 자동" : "")}  ·  K로 끄기" : "판정: 보통(맨눈)  ·  안경 관객이면 K");
             if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorDropoutKnown)
                 sb.AppendLine($"시선 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} (최근 4초, 얼굴은 잡힌 동안)");
             sb.AppendLine($"오늘 완주 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
@@ -441,7 +445,7 @@ namespace ADHD.Ops
             // 12/17 사용자: 키를 몰라 조작 못 하는 일이 없게 쓰는 키를 모두 적음
             footer.text = "1 시선 · 2 마우스 · 3 자세 맞추기\n" +
                           "R 1초 꾹 = 다음 관객\n" +
-                          "M 커서 · G 화면 격자 · O 이 화면 숨기기\n" +
+                          "M 커서 · G 화면 격자 · O 이 화면 숨기기 · K 안경 관객(관대하게)\n" +
                           (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기 · Ctrl+← → 장면 앞뒤 · Ctrl+Space 건너뛰기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
                           "Ctrl+Shift+Q 2초 꾹 = 프로그램 끄기\n" +
                           $"{DateTime.Now:HH:mm} · {fps:F0} fps";

@@ -97,3 +97,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자): `UpperProjectionParticles.OpeningHoldSeconds` 1.15/1.9초 → 모든 질문 2초 (머묾 상자를 넓힌 만큼 지나가는 시선 방지).
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` Stream의 GazeChoiceSettings releaseAfter 0.72 → 1.1초(공간 선택만, 분기 ResumeSeconds와 같게). Capture에서 얼굴이 잡힌 프레임 중 ok가 아닌 비율(최근 4초)을 운영 화면에 '시선 끊김 %'로.
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 공간 선택 판정에서 보던 답(choice.Option) 칸을 choice.Seconds/seconds에 비례해 최대 1.3배 (분기 swell과 같은 생각). 130%여도 세 질문 모두 다른 칸과 겹치지 않음.
+- 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 맨눈/안경 두 단계. ChoiceHitScale = Max(HitScale, GazePad, 1.15 또는 1.3). 공간 선택 EntryRegion을 기본 1.3/1.5(6개) · 1.15/1.3(3개)배, 보던 칸 +30%, 페이지별 겹침 한계(PageLimit) 안에서만. 안경 단계 = 운영자 K 또는 시선 끊김 25% 넘으면 자동, 이 관객 동안.
