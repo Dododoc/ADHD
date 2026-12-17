@@ -65,3 +65,4 @@
 | 12/17 계산대 → 차 장면 페이드(K3-1b) 때 가운데 카메라 모양 검은 구멍: 페이드 정도(FilmDip)를 합성에 넘겨 그만큼 영상 자리를 생각 공간으로 채움 | `LowerScreenCutFx` FilmDip 두 줄, `FilmAperture.cs` _Size.z의 `*(1f-film.FilmDip)` 지움 |
 | 12/17 오래 돌리면 영상이 사라질 때마다 검은 네모가 남음: 합성(가운데) 배치에서는 예전 검은 판(dipCover) · 검은 눈꺼풀을 매 프레임 끔, 6초 넘게 걸린 페이드 풂, Clear()에서 페이드 0 (주석 안에 들어가 있던 줄) | `LowerScreenCutFx.LidWatchdog` 맨 앞 블록 · dipSetAt 지움, `LowerScreen.Clear`의 `if (dipCover != null) SetDip(0f);` 줄 지움 |
 | 12/17 운영 화면 관객 수는 완주(일기장까지)한 관객만 (기록 파일에는 모두) | `VisitLog` Completed 조건 두 곳 지움, OperatorScreen "오늘 완주 관객" → "오늘 관객" |
+| 12/17 공간 선택(풍경 질문) '머묾' 상자(최근 5점이 모여야 시간이 쌓이는 상자)를 관객 흔들림의 3배가 들어가게 100~160%, 흔들림 측정은 분기 문구를 볼 때만 고정 | `ExhibitionGazeRouting` Capture의 `if(page!=null)` 블록 · Stream.SurveyStable · Feed의 sw/sh 네 줄 · WallSurvey · OperatorSurveyStable 지움, spread.Add hold를 `thought.Owner>=0 \|\| stream.Option>=0 \|\| stream.Locked>=0`로, OperatorScreen "공간 머묾 허용" 지움 |

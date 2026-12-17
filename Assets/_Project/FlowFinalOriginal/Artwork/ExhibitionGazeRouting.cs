@@ -43,6 +43,7 @@ public sealed class FlowRehearsal
     internal static bool OperatorPoor => UsingEyes && Current.spread.NeedsRecalibration;
     internal static int OperatorSpreadCount => UsingEyes ? Current.spread.Count : 0;
     readonly VisitorGazeSpread spread = new();
+    internal static Vector2 OperatorSurveyStable = Vector2.one;   // 12/17 운영 화면: 공간 선택 '머묾' 상자 배율
     internal bool FreshAfter(double cutoff) => displayGood && displayTime>cutoff;
     static System.IO.StreamWriter reportWriter;
     static string openReport;
@@ -90,6 +91,7 @@ public sealed class FlowRehearsal
         internal readonly global::GazeChoiceSettings settings = new();
         // One full-wall Y unit covers twice as many pixels as an upper-camera unit.
         readonly global::GazeChoiceSettings wallSurveySettings = new() { stableHeight = .07f };
+        internal global::GazeChoiceSettings WallSurvey => wallSurveySettings;
         readonly global::GazeChoice choice = new();
         internal int Locked => choice.Locked;
 #if UNITY_EDITOR
@@ -103,6 +105,7 @@ public sealed class FlowRehearsal
         // accrues during it and the normal .25s frame-age gate still applies.
         internal const double BlinkLink=.36;
         internal bool PausedBlink => pausedBlink;
+        internal Vector2 SurveyStable = Vector2.one;   // 12/17 공간 선택의 '머묾' 상자 배율 (관객별 흔들림, Capture가 정함)
         internal int Option => Valid || pausedBlink ? choice.Option : -1;
         internal float Seconds => Valid || pausedBlink ? choice.Seconds : 0;
         internal Vector2 Position { get; private set; }
@@ -192,7 +195,12 @@ public sealed class FlowRehearsal
             // verified blink alive through the return sample's camera latency.
             float release=settings.releaseAfter;
             if(pause || returning) settings.releaseAfter=Mathf.Max(release,(float)BlinkSpan+settings.maximumSampleAge);
+            // 12/17 사용자: 시선이 떨리는 관객은 공간 선택에서 '최근 5점이 작은 상자 안' 조건에 계속 걸림 → 관객별 흔들림만큼 상자만 넓힘
+            // (어느 답인지는 여전히 답 칸 안 · 1.15초 응시로 정함. 상자는 최대 160%)
+            float sw=settings.stableWidth, sh=settings.stableHeight;
+            settings.stableWidth=sw*SurveyStable.x; settings.stableHeight=sh*SurveyStable.y;
             choice.Step(new global::GazeChoiceSample(Position,Valid,t),hit,seconds,false,false,now,settings);
+            settings.stableWidth=sw; settings.stableHeight=sh;
             settings.releaseAfter=release;
         }
     }
@@ -984,13 +992,22 @@ public sealed class FlowRehearsal
         if(Exhibition && page!=null && double.IsFinite(stream.At) && r.sampleTime-stream.At>stream.settings.maximumGap)
             stats.surveyGaps++;
 #endif
+        if(page!=null)
+        {   // 12/17 공간 선택 '머묾' 상자: 흔들림(68% 백분위)의 3배가 들어가게, 100~160%. 40샘플 전에는 100%
+            var ss=page.AcrossWall ? stream.WallSurvey : stream.settings;
+            Vector2 boxPx=wallPointer ? new Vector2(ss.stableWidth*Screen.width,ss.stableHeight*Screen.height)
+                : Vector2.Scale(new Vector2(ss.stableWidth,ss.stableHeight),camera.pixelRect.size);
+            Vector2 need=spread.Count>=40 ? 3f*spread.Sigma*Screen.height : Vector2.zero;
+            stream.SurveyStable=new Vector2(Mathf.Clamp(need.x/Mathf.Max(1f,boxPx.x),1f,1.6f),Mathf.Clamp(need.y/Mathf.Max(1f,boxPx.y),1f,1.6f));
+            OperatorSurveyStable=stream.SurveyStable;
+        }
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
         if(stream.Valid && !isLower && !blink && !motion.Moving)
         {   // 12/17 관람객별 흔들림: 이번 점과 최근 중앙값의 차이를 화면 높이 비율로 (위 화면 좌표 · 벽 좌표 모두 픽셀로 맞춤)
             Vector2 px=wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size;
             Vector2 before=spread.Scale;
             spread.Add(Vector2.Scale(uv-stream.Position,px)/Mathf.Max(1f,Screen.height),
-                thought.Owner>=0 || stream.Option>=0 || stream.Locked>=0);
+                thought.Owner>=0);   // 12/17: 분기 문구를 보는 동안만 고정 (공간 선택에선 늘 답을 보고 있어 값이 안 생겼음)
             if(Mathf.Abs(spread.Scale.x-before.x)>.04f || Mathf.Abs(spread.Scale.y-before.y)>.04f)
                 Debug.Log(System.FormattableString.Invariant($"[시선 여유] 흔들림 가로 {spread.Sigma.x*Screen.height:F0}px 세로 {spread.Sigma.y*Screen.height:F0}px → 판정 여유 가로 {OperatorPad.x:P0} 세로 {OperatorPad.y:P0} (샘플 {spread.Count}, 재보정 권장 {spread.NeedsRecalibration})"));
         }
@@ -1052,7 +1069,7 @@ public sealed class FlowRehearsal
 #endif
             Note($"PHASE {phase} -> {flow.Phase} gaze={eyes} previous_samples={samples}/{received}");
             phase=flow.Phase;
-            if(phase=="survey/intro") spread.Clear();   // 12/17 다음 관객은 처음부터 다시 잼
+            if(phase=="survey/intro") { spread.Clear(); stream.SurveyStable=Vector2.one; OperatorSurveyStable=Vector2.one; }   // 12/17 다음 관객은 처음부터 다시 잼
             samples=received=0;
             ResetRead();
             if(phase=="diary" && source) { source.StopCamera(); Switch(false,"diary"); hintUntil=0; }

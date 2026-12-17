@@ -412,7 +412,7 @@ namespace ADHD.Ops
             {   // 12/17 관람객별 시선 흔들림과 판정 여유 (VisitorGazeSpread)
                 var pad = FlowFinalOriginal.FlowRehearsal.OperatorPad; var sp = FlowFinalOriginal.FlowRehearsal.OperatorSpread * Screen.height;
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.OperatorSpreadCount < 40 ? $"시선 흔들림 측정 중  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}"
-                    : $"시선 흔들림 가로 {sp.x:F0}px 세로 {sp.y:F0}px  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}");
+                    : $"시선 흔들림 가로 {sp.x:F0}px 세로 {sp.y:F0}px  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}" + (phase == "survey/intro" ? $"  ·  공간 머묾 허용 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}/{FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.y:P0}" : ""));
             }
             sb.AppendLine($"오늘 완주 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
             sb.AppendLine($"소리 {Mathf.RoundToInt(AudioListener.volume * 100)}%");
