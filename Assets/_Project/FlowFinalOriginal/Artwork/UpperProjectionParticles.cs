@@ -1119,7 +1119,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
 
     private const float OpeningRestPhase = .444f;
     // Give visitors time to see the wind or current before their hover becomes a choice.
-    private float OpeningHoldSeconds => openingSurvey.ChoosingMovement ? 1.9f : 1.15f;
+    private float OpeningHoldSeconds => 2f;   // 12/17 사용자: 머묾 상자를 관객별로 넓힌 만큼 지나가는 시선이 안 잡히게 모든 질문 2초 (예전 1.15초 · 움직임 1.9초)
     private const float OpeningDrainSeconds = 8.6f;
     private const float OpeningTransitionSeconds = OpeningDrainSeconds;
     private readonly ChoiceWave marketEntrance = new();

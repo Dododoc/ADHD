@@ -94,3 +94,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자): 관람객별 판정 여유. `ExhibitionGazeRouting.cs` Capture에서 stream.Feed 뒤 "이번 점 − 최근 중앙값"을 `VisitorGazeSpread`(Scripts/Flow, 새 파일)에 넣어 축별 흔들림(68% 백분위)을 잼 → `FlowRehearsal.GazePad`(1~1.25, 시선 모드만). `ThoughtFringe.MainTarget`(마트 · 캠핑 메인)과 `Target`(꼬리)의 시선 여유(pad)에만 곱함, 글자 잉크 · Exclusive · 3.3초 · 연속 프레임 조건은 그대로. 풍경 질문은 보던 답을 놓치지 않는 GazeMargin에만. 문구를 응시 중이면 값 고정, 40샘플 전엔 1, survey/intro에서 새로 잼.
 - 12/17 (Claude, 사용자): `FilmAperture.cs` 기본 불투명도 16/20 → 20/20(100%), Paint의 _Size.z에 (1 − 아래 화면 FilmDip)를 곱함 — 계산대→차 페이드 때 영상 자리가 검은 구멍으로 남았음.
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 공간 선택에서 GazeChoice 안정 상자(stableWidth/Height)를 관객 흔들림×3이 들어가게 1~1.6배 (Step 직전에만 바꾸고 되돌림). 아까 관객이 공간 선택을 눈으로 못 해 마우스로 고름. 흔들림 측정은 분기 문구를 볼 때만 고정.
+- 12/17 (Claude, 사용자): `UpperProjectionParticles.OpeningHoldSeconds` 1.15/1.9초 → 모든 질문 2초 (머묾 상자를 넓힌 만큼 지나가는 시선 방지).
