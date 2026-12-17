@@ -25,6 +25,18 @@ public sealed partial class OriginalMediaArtFlow
         age = 0;
         if (!gatherWordsAfterLandscape || CalibrationPaused || !art || !lower || !lower.IsHolding || playingCuts)
             return 0;
+        // 12/17 사용자: 꼬리 생각을 고를 때 응시 소리가 안 났음 → 꼬리 단계에서는 보는 꼬리를 따로 잡아(200 + 줄) 0부터 차오르게.
+        // 꼬리를 안 보면 0 (정해진 주 생각을 다시 잡아 소리가 남지 않게)
+        if (Phase == "mart/choose" && art.MarketTailStage)
+        {
+            if (!art.MarketTailFocus(out int row, out float held)) return 0;
+            age = held; return 200 + row;
+        }
+        if (Phase == "camp/choose" && camp && camp.TailStage)
+        {
+            if (!camp.TailFocus(out int row, out float held)) return 0;
+            age = held; return -(200 + row);
+        }
         if (Phase == "mart/choose" && art.CompanionMarketChoiceReady && art.HasMarketChoiceFocus)
         {
             age = art.ReadingSeconds;

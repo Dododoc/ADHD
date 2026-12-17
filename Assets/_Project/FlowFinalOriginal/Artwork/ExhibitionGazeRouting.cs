@@ -33,7 +33,7 @@ public sealed class FlowRehearsal
     static readonly bool fixedGazeHits = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-fixedGazeHits") >= 0;
     // Branches use one margin per axis. Never compound calibration and live jitter.
     internal static Vector2 ChoiceHitScale => UsingEyes && !fixedGazeHits
-        ? Vector2.Max(Vector2.Max(Current.correction.HitScale, GazePad), Vector2.one*(Current.Generous ? 1.3f : 1.15f)) : Vector2.one;   // 12/17 사용자: 분기 기본 여유 맨눈 115% · 안경 130% (곱하지 않고 큰 값)
+        ? Vector2.Max(Vector2.Max(Current.correction.HitScale, GazePad), Vector2.one*(Current.Generous ? 1.45f : 1.15f)) : Vector2.one;   // 12/17 사용자: 분기 기본 여유 맨눈 115% · 안경 130% (곱하지 않고 큰 값)
     // 12/17 운영 화면 미리보기의 시선 동그라미 (화면 비율 0~1, 아래가 0). 읽기만 함
     internal static Vector2 OperatorGaze; internal static bool OperatorGazeGood; internal static float OperatorGazeTime = -1f;
     // 12/17 관람객별 판정 여유 (VisitorGazeSpread). 시선 모드일 때만 1이 아님. 운영 화면은 읽기만 함
@@ -127,25 +127,7 @@ public sealed class FlowRehearsal
         internal bool PausedBlink => pausedBlink;
         internal Vector2 SurveyStable = Vector2.one;
         internal bool Generous;   // 12/17 안경 관객(관대한 판정)
-        // 12/17 사용자: 공간 선택 답 칸 키우기. 기본 칸: 첫 질문(6개) 맨눈 1.3 · 안경 1.5, 다음 질문(3개) 맨눈 1.15 · 안경 1.3.
-        // 보던 칸은 응시할수록 +30%까지. 페이지마다 답 칸이 서로 겹치기 직전 배율을 계산해 그 안에서만 키움
-        global::MindSpaceSurvey.Question limitPage; float pageLimit = 1f;
-        float PageLimit(global::MindSpaceSurvey.Question page)
-        {
-            if (limitPage == page) return pageLimit;
-            limitPage = page; pageLimit = 9f;
-            int n = page.Options.Length;
-            for (int i = 0; i < n; i++)
-            for (int j = 0; j < n; j++)
-            {
-                if (i == j) continue;
-                Rect a = page.EntryRegion(i, true, true), b = page.EntryRegion(j, true, true);
-                Vector2 d = a.center - b.center;
-                float sx = 2f*Mathf.Abs(d.x)/Mathf.Max(1e-4f, a.width+b.width), sy = 2f*Mathf.Abs(d.y)/Mathf.Max(1e-4f, a.height+b.height);
-                pageLimit = Mathf.Min(pageLimit, Mathf.Max(sx, sy));
-            }
-            return pageLimit;
-        }   // 12/17 공간 선택의 '머묾' 상자 배율 (관객별 흔들림, Capture가 정함)
+   // 12/17 공간 선택의 '머묾' 상자 배율 (관객별 흔들림, Capture가 정함)
         internal int Option => Valid || pausedBlink ? choice.Option : -1;
         internal float Seconds => Valid || pausedBlink ? choice.Seconds : 0;
         internal Vector2 Position { get; private set; }
@@ -219,16 +201,32 @@ public sealed class FlowRehearsal
             if (Valid)
             {
                 var margin=Vector2.Scale(page.GazeMargin,GazePad);   // 12/17 보던 답을 놓치지 않는 여유만 관람객별로 (들어가는 칸은 그대로)
-                for (int i=0;i<page.Options.Length;i++)
+                // 12/17 사용자: "처음 쳐다봐도 글자 근처에 머무르면 인식이 안 됨" → 칸 배율 대신 '가장 가까운 답'으로.
+                // 답 칸 중심까지의 거리(칸 반 크기로 나눈 타원 거리)가 R 안이면 가장 가까운 답. 하나만 고르므로 겹침 없음.
+                // R: 첫 질문(6개) 맨눈 1.8 · 안경 2.3, 다음 질문(3개) 맨눈 1.6 · 안경 2.0. 보던 답은 응시할수록 +30%.
+                // 두 답의 중간쯤(가까운 쪽이 15% 이상 더 가깝지 않음)은 어느 쪽도 안 셈. 이미 보던 답은 유지
+                int n=page.Options.Length, best=-1, second=-1;
+                float dBest=float.MaxValue, dSecond=float.MaxValue;
+                for (int i=0;i<n;i++)
                 {
-                    var region=page.EntryRegion(i,true,true);
-                    float limit=PageLimit(page);
-                    float baseScale=Mathf.Min(page.Options.Length>=6 ? (Generous ? 1.5f : 1.3f) : (Generous ? 1.3f : 1.15f), limit-.02f);
-                    float scale=Mathf.Max(1f,baseScale);
-                    if(i==choice.Option && seconds>0f)   // 분기처럼 응시할수록 보던 칸만 +30%까지 (다른 칸과 겹치기 전까지). 두 칸에 동시에 걸리면 어느 쪽도 안 셈
-                        scale=Mathf.Max(scale,Mathf.Min(scale*(1f+.3f*Mathf.Clamp01(choice.Seconds/seconds)),2f*limit-scale-.04f));
-                    Vector2 size=region.size*scale;
-                    region=new Rect(region.center-size*.5f,size);
+                    var cell=page.EntryRegion(i,true,true);
+                    Vector2 d=Position-cell.center;
+                    float e=new Vector2(d.x/Mathf.Max(1e-4f,cell.width*.5f),d.y/Mathf.Max(1e-4f,cell.height*.5f)).magnitude;
+                    if(e<dBest){second=best;dSecond=dBest;best=i;dBest=e;}
+                    else if(e<dSecond){second=i;dSecond=e;}
+                }
+                float radius=n>=6 ? (Generous ? 2.3f : 1.8f) : (Generous ? 2.0f : 1.6f);
+                if(best==choice.Option && seconds>0f) radius*=1f+.3f*Mathf.Clamp01(choice.Seconds/seconds);
+                bool clear=best>=0 && dBest<=radius && (best==choice.Option || second<0 || dSecond>=dBest*1.15f);
+                for (int i=0;i<n;i++)
+                {
+                    var cell=page.EntryRegion(i,true,true);
+                    Rect region=new Rect(cell.center,Vector2.zero);   // 고르지 않은 답: 판정 없음 (보던 답의 여유만 남김)
+                    if(clear && i==best)
+                    {   // 고른 답: 지금 점을 담는 칸 (중심 기준 오프셋은 그대로라 '머묾' 판정이 같음)
+                        Vector2 half=new Vector2(Mathf.Abs(Position.x-cell.center.x),Mathf.Abs(Position.y-cell.center.y))+Vector2.one*.002f;
+                        region=new Rect(cell.center-half,half*2f);
+                    }
                     hit.Include(i,Position,region,margin,choice.Option);
                 }
             }

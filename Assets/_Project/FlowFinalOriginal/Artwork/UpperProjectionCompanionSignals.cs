@@ -16,6 +16,8 @@ public sealed partial class UpperProjectionParticles
     internal event Action<int, int> CompanionMartHover;
     const int DemoMarketWord = 5;
     internal bool HasMarketChoiceFocus => dwellWord >= 0;
+    internal bool MarketTailStage => marketPreview.TailStage;   // 12/17 꼬리 응시 소리
+    internal bool MarketTailFocus(out int row, out float held) => marketPreview.TailFocus(out row, out held);
     internal bool CompanionMarketChoiceReady => stage == Stage.Main && fieldReleaseAt >= 0 &&
         properties != null && properties.GetFloat("_WashPhase") >= 1f;
 
@@ -116,6 +118,8 @@ internal sealed partial class CampChapter
     internal event Action<int,int> CompanionResult;
     internal bool IsChoosing => phase == Phase.Looking;
     internal bool HasChoiceFocus => focus >= 0;
+    internal bool TailStage => preview.TailStage;   // 12/17 꼬리 응시 소리
+    internal bool TailFocus(out int row, out float held) => preview.TailFocus(out row, out held);
 
     internal void CompanionDemoTick()
     {

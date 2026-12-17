@@ -36,7 +36,7 @@ namespace ADHD.Flow
         public const string MediaArtPadFile = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";   // 고르는 동안 바탕 판 (루프, -30 LUFS)
         public const string MediaArtGazeFile = "Assets/_Project/Audio/MediaArt/ma_gaze_air.wav";      // 응시 소리: 파일 초 = 바라본 초 (4초 응시에 맞춘 파일). 12/15 사용자: 경험치 느낌(ma_gaze_xp)은 버리고 바람 차오름 gz1_air_swell (끄려면 "")
         public const string MediaArtSelectFile = "Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav";    // 고르는 소리: 처음 생각이 정해진 순간(응시 4초) 한 번. 알갱이가 가운데로 날아가 1.2초에 내려앉음. 12/15 사용자 승인: 공기 휙 selw1_strainer (Freesound 742833, CC0)
-        public const string MediaArtCommitFile = "Assets/_Project/Audio/MediaArt/ma_commit_burst.wav";    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 12/15 사용자 승인: 바깥으로 퍼짐 cm1_burst_out
+        public const string MediaArtCommitFile = "Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav";   // 12/17 사용자: 깨지는 소리 같아 안 어울림 → 주 생각이 터질 때 소리(고르는 소리)와 같게. 예전 ma_commit_burst.wav    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 12/15 사용자 승인: 바깥으로 퍼짐 cm1_burst_out
         const float MediaArtLockSeconds = 4f;           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
 
         [Header("생각 고르기 (12/15): 아래 소리 줄이기 · 바탕 판")]
@@ -232,7 +232,9 @@ namespace ADHD.Flow
         {
             // 처음 생각이 정해진 순간: 위 화면엔 이벤트가 없어서, 같은 생각의 age가 4 아래에서 4로 올라서는 프레임을 잡음
             // (정해진 뒤 꼬리 생각을 고르는 동안 age는 4에 머묾 → 다시 울리지 않음)
-            if (key != 0 && key == lockKey && lockPrevAge >= 0f && lockPrevAge < MediaArtLockSeconds - 0.02f && age >= MediaArtLockSeconds - 0.02f)
+            // 12/17: 꼬리(200~299)는 다 차도 고르는 소리를 내지 않음 — 확정 소리(같은 휙)가 곧 울려 두 번 겹치지 않게
+            bool tailKey = Mathf.Abs(key) >= 200 && Mathf.Abs(key) < 300;
+            if (key != 0 && !tailKey && key == lockKey && lockPrevAge >= 0f && lockPrevAge < MediaArtLockSeconds - 0.02f && age >= MediaArtLockSeconds - 0.02f)
                 MediaArtSelected(key > 0 ? "mart" : "camp");
             lockKey = key; lockPrevAge = key != 0 ? age : -1f;
             if (string.IsNullOrEmpty(MediaArtGazeFile)) return;

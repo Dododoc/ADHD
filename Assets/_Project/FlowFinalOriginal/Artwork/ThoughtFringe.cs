@@ -357,6 +357,14 @@ internal sealed class ThoughtFringe
     // Both chapters share one set of fixed reading targets until a tail is chosen.
     internal sealed class Preview
     {
+        // 12/17 사용자: 꼬리 생각을 볼 때도 응시 소리. 꼬리 단계인지 · 지금 보는 꼬리와 쌓인 초 (읽기만)
+        internal bool TailStage => Active != null && selected < 0;
+        internal bool TailFocus(out int row, out float held)
+        {
+            row = -1; held = 0f;
+            if (Active == null || selected >= 0 || Active.focus < 0 || Active.held <= 0f) return false;
+            row = Active.focus; held = Active.held; return true;
+        }
         internal readonly BranchAssist Assist = new();
         internal int Word { get; private set; } = -1;
         internal ThoughtFringe Active { get; private set; }
