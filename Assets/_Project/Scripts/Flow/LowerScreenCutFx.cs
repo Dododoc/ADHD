@@ -366,6 +366,11 @@ namespace ADHD.Flow
                 if (dipCover != null && dipCover.color.a > 0f) dipCover.color = new Color(0, 0, 0, 0);
                 if (lidTopImg != null && lidTopImg.enabled) lidTopImg.enabled = false;
                 if (lidBottomImg != null && lidBottomImg.enabled) lidBottomImg.enabled = false;
+                // 12/17 사용자: 전시 화면에 검은 판이 남음 → 합성 배치에서는 영상 뒤 · 덮개 검은 판을 모두 매 프레임 투명으로
+                if (backImg) backImg.canvasRenderer.SetAlpha(0f);
+                if (dim) dim.canvasRenderer.SetAlpha(0f);
+                if (edgeImg) edgeImg.canvasRenderer.SetAlpha(0f);
+                if (curtain != null && curtain.color.a > 0f) { var cc = curtain.color; cc.a = 0f; curtain.color = cc; }
                 // 페이드가 끊겨(중간에 장면이 바뀌는 등) 6초 넘게 걸려 있으면 풂
                 if (FilmDip > 0f && Time.unscaledTime - dipSetAt > 6f) { Debug.LogWarning($"[깜빡임] 페이드가 걸린 채 멈춰 있어 풂 (컷 {shownCut})"); dipped = false; SetDip(0f); }
             }

@@ -72,3 +72,4 @@
 | 12/17 운영 화면 9번째 버튼 '오늘 관객 기록 초기화 (2초)': 오늘 파일을 visits_날짜_초기화시각.csv로 옮기고 0명부터, 버튼 묶음 40px 위 · 키 안내 칸 높이 150 | `OperatorScreen` ButtonCount 9 → 8 · buttonDefs[8] 지움 · by RefH-640 · footer 190, `VisitLog.ResetToday` 지움 |
 | 12/17 공간 선택 끊김 허용 0.72 → 1.1초(분기와 같게, 안경 반사 대비), 운영 화면 '시선 끊김 %'(최근 4초 · 얼굴 잡힌 프레임 중 눈 못 읽은 비율) + 35% 넘으면 안경 안내 경고 | `ExhibitionGazeRouting` Stream settings · wallSurveySettings의 `releaseAfter = 1.1f` 지움, NoteDropout · dropFrames · OperatorDropout* · `if(r.HasViewer) NoteDropout(ok);` 지움, OperatorScreen 끊김 줄 · 경고 줄 지움 |
 | 12/17 공간 선택: 보던 답 칸만 응시가 쌓일수록 커짐(2초 동안 최대 130%, 세 질문 모두 겹침 0 확인) | `ExhibitionGazeRouting` Stream.Feed의 for 안 `if(i==choice.Option && seconds>0f)` 블록 지우고 EntryRegion 그대로 Include |
+| 12/17 전시 화면에 검은 판이 남음: 합성 배치에서는 Back · Dim · 가장자리 판 · Curtain도 매 프레임 투명 | `LowerScreenCutFx.LidWatchdog`의 backImg · dim · edgeImg · curtain 네 줄 지움 |
