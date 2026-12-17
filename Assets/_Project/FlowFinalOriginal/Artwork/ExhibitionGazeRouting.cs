@@ -83,7 +83,8 @@ public sealed class FlowRehearsal
     internal bool Generous => GenerousPinned || generousAuto;
     internal static bool GenerousNow => GenerousPinned || (UsingEyes && Current.generousAuto);
     internal static bool GenerousAutoNow => !GenerousPinned && UsingEyes && Current.generousAuto;
-    internal static float AssistRadius => GenerousNow ? 2.5f : 2.0f;   // 머무르면 가까운 것 선택: 대상 칸 반 크기 대비 거리
+    internal static float AssistRadius => GenerousNow ? 2.5f : 2.0f;
+    internal static float StillTolPx => Mathf.Max(150f, 3f*Mathf.Max(OperatorSpread.x, OperatorSpread.y)*Screen.height);   // 12/17 머무름 둘레 px   // 머무르면 가까운 것 선택: 대상 칸 반 크기 대비 거리
     internal static void ToggleGenerous() { GenerousPinned = !GenerousPinned; ModeChangedAt = Time.unscaledTime; Debug.Log("[시선 판정] 모드 " + (GenerousPinned ? "후함" : "기본")); }
     // 12/17 사용자: 안경(블루라이트 코팅) 반사로 시선이 자주 끊기는 관객을 운영자가 알아보게. 최근 4초, 얼굴이 잡힌 프레임만
     internal static float OperatorDropout; internal static bool OperatorDropoutKnown;
@@ -163,6 +164,7 @@ public sealed class FlowRehearsal
         internal bool PausedBlink => pausedBlink;
         internal Vector2 SurveyStable = Vector2.one;
         internal bool Generous;   // 12/17 후함 모드
+        internal Vector2 StillTol = new(.06f, .07f);   // 12/17 머무름 둘레 (Capture가 관객 흔들림 · 좌표 크기로 정함)
         readonly GazeDwellAssist dwellAssist = new();   // 12/17 머무르면 가까운 답
         int fixOption = -1; readonly System.Collections.Generic.List<Vector2> fixes = new();
         Vector2? lockedDelta;   // 12/17 답이 정해진 순간 (답 중심 − 머문 위치 중앙값), 포인터 좌표
@@ -259,7 +261,7 @@ public sealed class FlowRehearsal
                 float radius=n>=6 ? (Generous ? 1.5f : 1.25f) : (Generous ? 1.35f : 1.15f);
                 if(best==choice.Option && seconds>0f) radius*=1f+.3f*Mathf.Clamp01(choice.Seconds/seconds);
                 bool unique=best>=0 && (best==choice.Option || second<0 || dSecond>=dBest*1.15f);
-                bool still=dwellAssist.Still(Position,(float)t,new Vector2(.035f,.045f));
+                bool still=dwellAssist.Still(Position,(float)t,StillTol);
                 bool direct=unique && dBest<=radius;
                 bool clear=direct || (unique && still && dBest<=(Generous ? 2.5f : 2.0f));
                 for (int i=0;i<n;i++)
@@ -1115,6 +1117,7 @@ public sealed class FlowRehearsal
             OperatorSurveyStable=stream.SurveyStable;
         }
         stream.Generous=Generous;
+        stream.StillTol=GazeDwellAssist.Tol(wallPointer ? new Vector2(Screen.width,Screen.height) : camera.pixelRect.size);
         stream.Feed(Now,r.id,r.sampleTime,r.ageAtRead,uv,ok,isLower ? null : page,holdSeconds,blink,branch && !isLower);
         if(stream.TakeLockedDelta(out var lockDelta))
         {   // 12/17 사용자: 동그라미가 문구 오른쪽 위로 가 있는 관객 → 정해진 답으로 치우침을 배움 (60%씩, 축마다 최대 180px, 너무 큰 차이는 무시)

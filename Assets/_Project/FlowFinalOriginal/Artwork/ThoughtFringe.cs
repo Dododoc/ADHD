@@ -380,7 +380,7 @@ internal sealed class ThoughtFringe
         {
             int row=PickRow(pointer,now,FlowRehearsal.UsingEyes);
             if (!FlowRehearsal.UsingEyes || Active==null || Word<0) { tailAssist.Reset(); return row; }
-            bool still=tailAssist.Still(pointer,now,new Vector2(.035f,.06f));
+            bool still=tailAssist.Still(pointer,now,GazeDwellAssist.Tol(new Vector2(Screen.width,Screen.height*.75f)));
             if (row==-1 && still && !Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
             {
                 var act=Active; float age=now-Since;

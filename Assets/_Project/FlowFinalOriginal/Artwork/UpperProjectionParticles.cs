@@ -2280,7 +2280,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             // 12/17 사용자: 문구 근처 한곳에 1.2초 이상 머물면 가장 가까운 생각을 고름 (판정 범위를 넓히는 대신). 시선 모드만
             if (FlowRehearsal.UsingEyes)
             {
-                bool still=marketAssist.Still(pointer,now,new Vector2(.035f,.06f));
+                bool still=marketAssist.Still(pointer,now,GazeDwellAssist.Tol(WallChoice ? new Vector2(Screen.width,Screen.height) : projectionCamera.pixelRect.size));
                 if (word<0 && still)
                     word=GazeDwellAssist.Nearest(marketInk.Length,k=>marketInk[k],k=>marketInk[k].width>0 && MarketReadable(k) && IsMarketChoice(k),pointer,FlowRehearsal.AssistRadius);
             }

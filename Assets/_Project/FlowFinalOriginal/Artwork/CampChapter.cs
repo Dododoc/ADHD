@@ -598,7 +598,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         int hit=ChoiceAt(pointer,true);
         if (!(pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1) || preview.Active!=null) { campAssist.Reset(); return hit; }
         float now=PlaybackTime;
-        bool still=campAssist.Still(pointer,now,new Vector2(.035f,.06f));
+        bool still=campAssist.Still(pointer,now,GazeDwellAssist.Tol(WallChoice || !projectionCamera ? new Vector2(Screen.width,Screen.height) : projectionCamera.pixelRect.size));
         if (hit<0 && still)
             hit=GazeDwellAssist.Nearest(choiceInk.Length,k=>choiceInk[k],k=>k!=mainIndex && choiceInk[k].width>0 &&
                 (MarketEntrance ? now-selectionStarted>=BloomDelay(k)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f) : ChoiceArrival(k)>.55f),

@@ -9,22 +9,37 @@ namespace FlowFinalOriginal
     internal sealed class GazeDwellAssist
     {
         internal const float StillSeconds = 1.2f;
-        Vector2 anchor;
-        float since = -1f;
+        // 12/17 사용자: "가만히 봐도 시선은 떨리는데, 아예 멈춰야 하면 발동이 안 됨" → '멈춤'이 아니라 '모여 있음'.
+        // 최근 StillSeconds 동안의 점 중 75% 이상이 그 중앙값 둘레(tol) 안이면 머무는 것으로 봄. 가끔 튀는 점은 무시.
+        readonly System.Collections.Generic.Queue<(float t, Vector2 p)> recent = new();
+        readonly System.Collections.Generic.List<float> xs = new(), ys = new();
         internal float StillFor { get; private set; }
 
-        internal void Reset() { since = -1f; StillFor = 0f; }
+        internal void Reset() { recent.Clear(); StillFor = 0f; }
 
-        // tol: 같은 자리로 보는 거리 (포인터 좌표, 가로 · 세로)
+        // tol: 중앙값에서 이만큼 안이면 같은 곳 (포인터 좌표, 가로 · 세로). Tol()로 관객 흔들림에 맞춘 값을 씀
         internal bool Still(Vector2 p, float now, Vector2 tol)
         {
-            if (since < 0f || Mathf.Abs(p.x - anchor.x) > tol.x || Mathf.Abs(p.y - anchor.y) > tol.y)
-            {
-                anchor = p; since = now; StillFor = 0f; return false;
-            }
-            anchor = Vector2.Lerp(anchor, p, .08f);
-            StillFor = now - since;
-            return StillFor >= StillSeconds;
+            recent.Enqueue((now, p));
+            while (recent.Count > 0 && now - recent.Peek().t > StillSeconds) recent.Dequeue();
+            float span = recent.Count > 0 ? now - recent.Peek().t : 0f;
+            if (recent.Count < 6 || span < StillSeconds * .9f) { StillFor = 0f; return false; }
+            xs.Clear(); ys.Clear();
+            foreach (var r in recent) { xs.Add(r.p.x); ys.Add(r.p.y); }
+            xs.Sort(); ys.Sort();
+            float mx = xs[xs.Count / 2], my = ys[ys.Count / 2];
+            int inside = 0;
+            foreach (var r in recent) if (Mathf.Abs(r.p.x - mx) <= tol.x && Mathf.Abs(r.p.y - my) <= tol.y) inside++;
+            bool still = inside >= recent.Count * .75f;
+            StillFor = still ? span : 0f;
+            return still;
+        }
+
+        // 둘레 크기: 기본 150px, 흔들림이 큰 관객은 흔들림(68% 백분위)의 3배까지. spacePx = 포인터 좌표 0~1이 차지하는 화면 픽셀
+        internal static Vector2 Tol(Vector2 spacePx)
+        {
+            float px = FlowRehearsal.StillTolPx;
+            return new Vector2(px / Mathf.Max(1f, spacePx.x), px / Mathf.Max(1f, spacePx.y));
         }
 
         internal static int Nearest(int count, Func<int, Rect> rect, Func<int, bool> usable, Vector2 p, float radius)
