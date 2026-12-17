@@ -59,10 +59,11 @@ public sealed class FlowRehearsal
             sb.Append($"  점{i+1} {m:F0}px");
         }
         bool good = !missing && worst <= VerifyGoodPx;
-        // 12/17 사용자: 선택이 막혀 상호작용이 안 됐음 → 좋으면 바로 진행, 크면 최대 8초만 운영자를 기다린 뒤 자동 진행
-        verifyWaiting = false; verifyAutoAt = good ? -1 : Now + 8;
+        // 12/17 사용자: 풍경 질문을 보여 주며 막지 말고, 확인 단계로. 좋으면 바로 풍경 질문, 크면 풍경 질문 대신 대기 화면 →
+        // 운영자 1 = 다시 보정(뒤에 점 확인 또 함) · Enter = 이대로 진행, 20초 동안 아무것도 안 누르면 이대로 진행
+        verifyWaiting = !good; verifyAutoAt = good ? -1 : Now + 20;
         OperatorVerifyBad = !good;
-        OperatorVerify = good ? $"보정 확인 좋음{sb}" : $"보정 오차 큼 — 8초 안에 1 = 다시 보정 · Enter = 바로 진행 (안 누르면 진행){sb}";
+        OperatorVerify = good ? $"보정 확인 좋음{sb}" : $"보정 오차 큼 — 1 = 다시 보정 · Enter = 이대로 진행 (20초 뒤 자동 진행){sb}";
         verifyGoodUntil = good ? Now + 6 : -1;
         Debug.Log("[보정 확인] " + OperatorVerify);
         Note("VERIFY " + OperatorVerify);
@@ -1208,7 +1209,7 @@ public sealed class FlowRehearsal
         flow.SetLowerGaze(stream.Position,fresh && below && !art.WallOpening);
     }
 
-    internal bool CheckingPose => pendingPost || post!=null || refreshing;
+    internal bool CheckingPose => pendingPost || post!=null || refreshing || verifyWaiting;   // 12/17: 보정 확인 대기 중엔 풍경 질문을 그리지 않음
     internal bool CanAssist(bool camp) => Exhibition && flow && !flow.AutoPilot &&
         !recovery && !CheckingPose && !flow.CalibrationPaused && flow.Artwork &&
         flow.Artwork.isActiveAndEnabled && flow.Phase==(camp ? "camp/choose" : "mart/choose");
@@ -1257,7 +1258,9 @@ public sealed class FlowRehearsal
             Note(System.FormattableString.Invariant($"POSE_FIT ready={correction.Active} y={bias:F7} scope=upper"));
             post=null;
         }
-        if(verifyWaiting || Now<verifyAutoAt)
+        if(verifyWaiting && Now>=verifyAutoAt)
+        { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify=""; OperatorVerifyBad=false; Note("VERIFY auto-continue"); }
+        if(verifyWaiting)
         {   // 12/17 사용자: 보정 확인 결과를 운영자가 보고 정함 (좋으면 3초 뒤 자동). Enter 진행 · 1 다시 보정
             var kb=UnityEngine.InputSystem.Keyboard.current;
             if(kb!=null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
@@ -1266,7 +1269,6 @@ public sealed class FlowRehearsal
             { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify="다시 보정 중"; OperatorVerifyBad=false; Note("VERIFY recalibrate"); RecoverInPlace(); return false; }
             else return false;
         }
-        if(verifyAutoAt>0 && Now>=verifyAutoAt) { verifyAutoAt=-1; OperatorVerify=""; OperatorVerifyBad=false; Note("VERIFY auto-continue"); }
         if(verifyGoodUntil>0 && Now>=verifyGoodUntil) { verifyGoodUntil=-1; OperatorVerify=""; }
         if(owner!=question)
         {
@@ -1289,7 +1291,8 @@ public sealed class FlowRehearsal
         return true;
     }
 
-    global::ExhibitionParticleWords headHint, choiceHint;
+    global::ExhibitionParticleWords headHint, choiceHint, verifyHint;
+    double verifyShownAt = -1; bool verifyHintFailed;
     double guideStarted = -1;
     void PaintEntryGuide()
     {
@@ -1308,6 +1311,16 @@ public sealed class FlowRehearsal
     {
         if (recovery) return;
         if (post!=null) {post.Draw(Now);return;}
+        if (verifyWaiting)
+        {   // 12/17 보정 확인 대기 화면: 보정 화면 안내와 같은 입자 글자 (ParticlePrelude/VerifyWait, Pretendard Bold, Tools/make_particle_phrase.py)
+            if (Event.current.type!=EventType.Repaint) return;
+            if (verifyShownAt < 0) verifyShownAt = Now;
+            float age=(float)(Now-verifyShownAt);
+            try { verifyHint ??= new global::ExhibitionParticleWords("VerifyWait"); verifyHint.DrawCaption(age, Mathf.SmoothStep(0f,1f,age/.8f), .5f, .026f); }
+            catch (System.Exception e) { if (!verifyHintFailed) { verifyHintFailed=true; Debug.LogWarning("[보정 확인] 입자 문구 못 그림: "+e.Message); } }
+            return;
+        }
+        verifyShownAt = -1;
         if (flow && flow.Phase == "survey/intro" && !returning.Waiting)
         {
             PaintEntryGuide();
