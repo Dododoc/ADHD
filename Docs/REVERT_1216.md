@@ -69,3 +69,4 @@
 | 12/17 공간 선택 응시 시간 모든 질문 2초 (예전 1.15초 · 움직임 질문 1.9초) | `UpperProjectionParticles.OpeningHoldSeconds` → `openingSurvey.ChoosingMovement ? 1.9f : 1.15f` |
 | 12/17 전시 빌드에서 Ctrl+← → Space로 장면 앞뒤 넘기기 (그냥 ← → Space는 계속 막음), 운영 화면 키 안내 | `ExhibitInputGuard.OnEvent`의 ctrl · flow 두 줄과 `if (ctrl && flow …) continue;` 지움, OperatorScreen 안내 문구 |
 | 12/17 운영 화면 웹캠 미리보기가 뿌옇던 것(Linear 색 공간에서 감마 두 번): 미리보기에만 sRGB→Linear 셰이더 | `OperatorScreen`의 camShader 두 줄 지우고 `Scripts/Ops/Resources/OpsWebcam.shader` 삭제 |
+| 12/17 운영 화면 9번째 버튼 '오늘 관객 기록 초기화 (2초)': 오늘 파일을 visits_날짜_초기화시각.csv로 옮기고 0명부터, 버튼 묶음 40px 위 · 키 안내 칸 높이 150 | `OperatorScreen` ButtonCount 9 → 8 · buttonDefs[8] 지움 · by RefH-640 · footer 190, `VisitLog.ResetToday` 지움 |

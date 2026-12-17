@@ -64,6 +64,19 @@ namespace ADHD.Ops
             catch (Exception e) { Debug.LogWarning("[Ops] 관객 기록 쓰기: " + e.Message); }
         }
 
+        /// 12/17 사용자: 운영 화면 '오늘 기록 초기화'(2초). 오늘 파일은 지우지 않고 visits_yyyyMMdd_초기화HHmmss.csv로 옮기고 0명부터
+        public static void ResetToday()
+        {
+            try
+            {
+                if (File.Exists(FilePath))
+                    File.Move(FilePath, Path.Combine(Application.persistentDataPath, $"visits_{DateTime.Now:yyyyMMdd}_초기화{DateTime.Now:HHmmss}.csv"));
+            }
+            catch (Exception e) { Debug.LogWarning("[Ops] 관객 기록 초기화: " + e.Message); }
+            day = DateTime.Now.ToString("yyyyMMdd"); TodayCount = 0; total = 0;
+            Debug.Log("[Ops] 오늘 관객 기록 초기화");
+        }
+
         /// 완주 = 마지막 단계가 일기장(diary)
         static bool Completed(string phase) => phase != null && phase.Trim().StartsWith("diary");
 

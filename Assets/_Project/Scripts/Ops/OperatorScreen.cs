@@ -32,7 +32,7 @@ namespace ADHD.Ops
         RawImage preview;
         RenderTexture shot;
         Text title, status, warn, footer;
-        const int ButtonCount = 8;
+        const int ButtonCount = 9;
         /// hold: 0이면 누르자마자, 아니면 그 초만큼 누르고 있어야 함
         readonly (string label, Action act, float hold)[] buttonDefs = new (string, Action, float)[ButtonCount];
         RectTransform[] buttons = new RectTransform[ButtonCount];
@@ -136,7 +136,8 @@ namespace ADHD.Ops
             buttonDefs[5] = ("소리 +", () => Volume(+.1f), 0f);
             buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
             buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
-            float bw = (w - 20) / 2, bh = 64, by = RefH - 640;   // 12/17: 버튼을 조금 낮춰 아래에 웹캠 미리보기 자리
+            buttonDefs[8] = ("오늘 관객 기록 초기화 (2초)", VisitLog.ResetToday, 2f);   // 12/17 사용자
+            float bw = (w - 20) / 2, bh = 64, by = RefH - 600;   // 12/17: 버튼 9개(맨 아래 기록 초기화), 아래 키 안내와 안 겹치게 40px 올림
             for (int i = 0; i < ButtonCount; i++)
             {
                 var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 12), bw, bh);
@@ -156,7 +157,7 @@ namespace ADHD.Ops
             var hl = Label((RectTransform)hiddenHint.transform, new Rect(20, 20, 900, 40), 24, TextAnchor.LowerLeft);
             hl.text = "운영 화면 숨김 · O 키로 다시 보이기"; hl.color = new Color(.55f, .55f, .6f);
             hiddenHint.enabled = false;
-            footer = Label(root, new Rect(x, 14, w - 336, 190), 17, TextAnchor.LowerLeft);
+            footer = Label(root, new Rect(x, 14, w - 336, 150), 17, TextAnchor.LowerLeft);
             footer.color = new Color(.72f, .72f, .76f);
             // 12/17: 웹캠 미리보기 (시선 추적이 이미 받는 영상을 그대로 보여 줌 — 카메라를 새로 열지 않음)
             var camBox = Box(root, new Rect(x + w - 320, 20, 320, 180), Color.black).rectTransform;
