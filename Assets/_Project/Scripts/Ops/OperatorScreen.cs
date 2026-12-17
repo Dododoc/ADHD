@@ -417,6 +417,8 @@ namespace ADHD.Ops
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.OperatorSpreadCount < 40 ? $"시선 흔들림 측정 중  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}"
                     : $"시선 흔들림 가로 {sp.x:F0}px 세로 {sp.y:F0}px  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}" + (phase == "survey/intro" ? $"  ·  공간 머묾 허용 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}/{FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.y:P0}" : ""));
             }
+            if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorDropoutKnown)
+                sb.AppendLine($"시선 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} (최근 4초, 얼굴은 잡힌 동안)");
             sb.AppendLine($"오늘 완주 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
             sb.AppendLine($"소리 {Mathf.RoundToInt(AudioListener.volume * 100)}%");
             status.text = sb.ToString();
@@ -427,6 +429,8 @@ namespace ADHD.Ops
             if (tracker && !tracker.HasCameraFrame && scene != "FlowFinal") w.AppendLine("⚠ 웹캠 영상 없음 — 연결 확인 · F2 카메라 바꾸기");
             if (tracker && tracker.Phase == UniGazeTracker.Stage.Error) w.AppendLine("⚠ 시선 추적 오류: " + tracker.Status);
             else if (tracker && !tracker.ModelReady && Time.unscaledTime > 90f) w.AppendLine("⚠ 시선 모델 준비 안 됨: " + tracker.Status + "  " + ExhibitOps.UniGazeNote);
+            if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorDropoutKnown && FlowFinalOriginal.FlowRehearsal.OperatorDropout > .35f)
+                w.AppendLine($"⚠ 시선이 자주 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} — 안경 반사일 수 있음: 안경 잠깐 벗기 · 조명 각도 · 안 되면 2 마우스");
             if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorPoor) w.AppendLine("⚠ 이 관객은 시선이 많이 흔들림 — 잘 안 골라지면 1 (시선 다시 맞추기) 또는 2 마우스");
             if (fps < LowFps) w.AppendLine($"⚠ 화면이 느림 {fps:F0} fps");
             var mw = Screen.mainWindowDisplayInfo;

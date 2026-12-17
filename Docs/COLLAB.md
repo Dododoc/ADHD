@@ -95,3 +95,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자): `FilmAperture.cs` 기본 불투명도 16/20 → 20/20(100%), Paint의 _Size.z에 (1 − 아래 화면 FilmDip)를 곱함 — 계산대→차 페이드 때 영상 자리가 검은 구멍으로 남았음.
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 공간 선택에서 GazeChoice 안정 상자(stableWidth/Height)를 관객 흔들림×3이 들어가게 1~1.6배 (Step 직전에만 바꾸고 되돌림). 아까 관객이 공간 선택을 눈으로 못 해 마우스로 고름. 흔들림 측정은 분기 문구를 볼 때만 고정.
 - 12/17 (Claude, 사용자): `UpperProjectionParticles.OpeningHoldSeconds` 1.15/1.9초 → 모든 질문 2초 (머묾 상자를 넓힌 만큼 지나가는 시선 방지).
+- 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` Stream의 GazeChoiceSettings releaseAfter 0.72 → 1.1초(공간 선택만, 분기 ResumeSeconds와 같게). Capture에서 얼굴이 잡힌 프레임 중 ok가 아닌 비율(최근 4초)을 운영 화면에 '시선 끊김 %'로.

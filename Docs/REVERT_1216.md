@@ -70,3 +70,4 @@
 | 12/17 전시 빌드에서 Ctrl+← → Space로 장면 앞뒤 넘기기 (그냥 ← → Space는 계속 막음), 운영 화면 키 안내 | `ExhibitInputGuard.OnEvent`의 ctrl · flow 두 줄과 `if (ctrl && flow …) continue;` 지움, OperatorScreen 안내 문구 |
 | 12/17 운영 화면 웹캠 미리보기가 뿌옇던 것(Linear 색 공간에서 감마 두 번): 미리보기에만 sRGB→Linear 셰이더 | `OperatorScreen`의 camShader 두 줄 지우고 `Scripts/Ops/Resources/OpsWebcam.shader` 삭제 |
 | 12/17 운영 화면 9번째 버튼 '오늘 관객 기록 초기화 (2초)': 오늘 파일을 visits_날짜_초기화시각.csv로 옮기고 0명부터, 버튼 묶음 40px 위 · 키 안내 칸 높이 150 | `OperatorScreen` ButtonCount 9 → 8 · buttonDefs[8] 지움 · by RefH-640 · footer 190, `VisitLog.ResetToday` 지움 |
+| 12/17 공간 선택 끊김 허용 0.72 → 1.1초(분기와 같게, 안경 반사 대비), 운영 화면 '시선 끊김 %'(최근 4초 · 얼굴 잡힌 프레임 중 눈 못 읽은 비율) + 35% 넘으면 안경 안내 경고 | `ExhibitionGazeRouting` Stream settings · wallSurveySettings의 `releaseAfter = 1.1f` 지움, NoteDropout · dropFrames · OperatorDropout* · `if(r.HasViewer) NoteDropout(ok);` 지움, OperatorScreen 끊김 줄 · 경고 줄 지움 |

@@ -43,6 +43,18 @@ public sealed class FlowRehearsal
     internal static bool OperatorPoor => UsingEyes && Current.spread.NeedsRecalibration;
     internal static int OperatorSpreadCount => UsingEyes ? Current.spread.Count : 0;
     readonly VisitorGazeSpread spread = new();
+    // 12/17 사용자: 안경(블루라이트 코팅) 반사로 시선이 자주 끊기는 관객을 운영자가 알아보게. 최근 4초, 얼굴이 잡힌 프레임만
+    internal static float OperatorDropout; internal static bool OperatorDropoutKnown;
+    readonly System.Collections.Generic.Queue<(float t,bool ok)> dropFrames = new();
+    void NoteDropout(bool ok)
+    {
+        float now=Time.unscaledTime;
+        dropFrames.Enqueue((now,ok));
+        while(dropFrames.Count>0 && now-dropFrames.Peek().t>4f) dropFrames.Dequeue();
+        int bad=0; foreach(var f in dropFrames) if(!f.ok) bad++;
+        OperatorDropoutKnown=dropFrames.Count>=15;
+        OperatorDropout=dropFrames.Count>0 ? (float)bad/dropFrames.Count : 0f;
+    }
     internal static Vector2 OperatorSurveyStable = Vector2.one;   // 12/17 운영 화면: 공간 선택 '머묾' 상자 배율
     internal bool FreshAfter(double cutoff) => displayGood && displayTime>cutoff;
     static System.IO.StreamWriter reportWriter;
@@ -88,9 +100,10 @@ public sealed class FlowRehearsal
     internal sealed class Stream
     {
         readonly global::WordFixationProbe window = new();
-        internal readonly global::GazeChoiceSettings settings = new();
+        // 12/17 사용자: 안경 반사 등으로 시선이 짧게 끊겨도 공간 선택이 0으로 돌아가지 않게 끊김 허용 0.72 → 1.1초 (분기 ThoughtClock.ResumeSeconds와 같게)
+        internal readonly global::GazeChoiceSettings settings = new() { releaseAfter = 1.1f };
         // One full-wall Y unit covers twice as many pixels as an upper-camera unit.
-        readonly global::GazeChoiceSettings wallSurveySettings = new() { stableHeight = .07f };
+        readonly global::GazeChoiceSettings wallSurveySettings = new() { stableHeight = .07f, releaseAfter = 1.1f };
         internal global::GazeChoiceSettings WallSurvey => wallSurveySettings;
         readonly global::GazeChoice choice = new();
         internal int Locked => choice.Locked;
@@ -904,6 +917,7 @@ public sealed class FlowRehearsal
         // The tracker callback can precede Tick on a handoff frame.
         if(wallPointer!=flow.Artwork.UsesWallPointer) return;
         bool ok=r.calibrated && r.valid && r.reason!="eyes-closed" && r.HasViewer && r.probeAvailable && float.IsFinite(r.probeX) && float.IsFinite(r.probeY);
+        if(r.HasViewer) NoteDropout(ok);   // 12/17 운영 화면 '시선 끊김 %' (얼굴은 잡혔는데 눈을 못 읽은 프레임 비율, 최근 4초)
         Vector2 screen=new Vector2((.5f+r.probeX)*Screen.width,(.5f-r.probeY)*Screen.height);
         Vector2 uv=default;
         bool isLower=false;
