@@ -26,6 +26,7 @@ namespace ADHD.EditorTools
         {
             "Assets/_Project/FlowFinalOriginal/Artwork/OriginalMediaArtFlow.cs",
             "Assets/_Project/Scripts/Flow/LowerScreenSound.cs",
+            "Assets/_Project/Scripts/Flow/ThinkAmbPlayer.cs",
         };
 
         static string Repo => Directory.GetParent(Application.dataPath).FullName.Replace('\\', '/');

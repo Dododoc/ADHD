@@ -384,7 +384,7 @@ internal sealed class ThoughtFringe
             if (row==-1 && still && !Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
             {
                 var act=Active; float age=now-Since;
-                row=GazeDwellAssist.Nearest(act.Count,k=>act.Target(k,true),k=>act.Arrival(k,age)>=1,pointer,FlowRehearsal.AssistRadius*.8f);
+                row=GazeDwellAssist.Nearest(act.Count,k=>act.Target(k,true),k=>act.Arrival(k,age)>=1,tailAssist.Center,FlowRehearsal.AssistRadius*.8f);   // 12/17 모인 곳 기준
             }
             return row;
         }

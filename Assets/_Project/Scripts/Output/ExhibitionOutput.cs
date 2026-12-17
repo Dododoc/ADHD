@@ -110,9 +110,20 @@ namespace ADHD.Output
         // 12/17 사용자: 보정 때부터 소리 — 분기 때 까는 바탕 판(ma_pad_warm_A)을 보정 화면에서도. 작품 씬으로 넘어가면 1.5초에 빠짐
         AudioSource calibPad; AudioListener padListener; bool calibPadLoading; float calibPadVol;
         const string PadRel = "Assets/_Project/Audio/MediaArt/ma_pad_warm_A.wav";
+        bool calibWasOn;
         void UpdateCalibrationPad()
         {
             bool on = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "ExhibitionCalibration";
+            if (ADHD.Flow.ThinkAmbPlayer.Enabled)
+            {   // 12/17: amb_think 처음(조용히 열림)부터. 풍경 질문이 같은 소리를 그대로 이어받음 (ThinkAmbPlayer 한 곳에서 틂)
+                if (on && !calibWasOn) ADHD.Flow.ThinkAmbPlayer.NewVisit();
+                calibWasOn = on;
+                calibPadVol = Mathf.MoveTowards(calibPadVol, on ? 1f : 0f, Time.unscaledDeltaTime / 1.5f);
+                if (calibPadVol > 0f) ADHD.Flow.ThinkAmbPlayer.Want("intro", calibPadVol);
+                if (padListener == null) { padListener = GetComponent<AudioListener>(); if (padListener == null) padListener = gameObject.AddComponent<AudioListener>(); }
+                if (padListener.enabled != on) padListener.enabled = on;
+                return;
+            }
             // 보정 장면에는 AudioListener가 없어 소리가 안 들렸음(콘솔 'no audio listeners') → 보정 장면에서만 켜는 리스너
             if (padListener == null) { padListener = GetComponent<AudioListener>(); if (padListener == null) padListener = gameObject.AddComponent<AudioListener>(); }
             if (padListener.enabled != on) padListener.enabled = on;

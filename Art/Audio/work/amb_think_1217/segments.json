@@ -1,0 +1,42 @@
+{
+ "intro": {
+  "from": 0,
+  "to": 100,
+  "loop_s": 97.0,
+  "lufs_before": -29.6,
+  "gain_db": -0.4,
+  "size_kb": 750
+ },
+ "mart": {
+  "from": 296,
+  "to": 386,
+  "loop_s": 87.0,
+  "lufs_before": -33.4,
+  "gain_db": 3.4,
+  "size_kb": 655
+ },
+ "camp": {
+  "from": 470,
+  "to": 560,
+  "loop_s": 87.0,
+  "lufs_before": -29.9,
+  "gain_db": -0.1,
+  "size_kb": 655
+ },
+ "diary": {
+  "from": 600,
+  "to": 660,
+  "loop_s": 57.0,
+  "lufs_before": -27.3,
+  "gain_db": 0.3,
+  "size_kb": 415
+ },
+ "end": {
+  "from": 680,
+  "to": 750,
+  "loop_s": 67.0,
+  "lufs_before": -32.9,
+  "gain_db": 2.9,
+  "size_kb": 511
+ }
+}

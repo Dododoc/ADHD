@@ -2282,7 +2282,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             {
                 bool still=marketAssist.Still(pointer,now,GazeDwellAssist.Tol(WallChoice ? new Vector2(Screen.width,Screen.height) : projectionCamera.pixelRect.size));
                 if (word<0 && still)
-                    word=GazeDwellAssist.Nearest(marketInk.Length,k=>marketInk[k],k=>marketInk[k].width>0 && MarketReadable(k) && IsMarketChoice(k),pointer,FlowRehearsal.AssistRadius);
+                    word=GazeDwellAssist.Nearest(marketInk.Length,k=>marketInk[k],k=>marketInk[k].width>0 && MarketReadable(k) && IsMarketChoice(k),marketAssist.Center,FlowRehearsal.AssistRadius);   // 12/17 튄 점이 아니라 모인 곳 기준
             }
         }
         else marketAssist.Reset();

@@ -37,7 +37,11 @@ namespace ADHD.Flow
         public const string MediaArtGazeFile = "Assets/_Project/Audio/MediaArt/ma_gaze_air.wav";      // 응시 소리: 파일 초 = 바라본 초 (4초 응시에 맞춘 파일). 12/15 사용자: 경험치 느낌(ma_gaze_xp)은 버리고 바람 차오름 gz1_air_swell (끄려면 "")
         public const string MediaArtSelectFile = "Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav";    // 고르는 소리: 처음 생각이 정해진 순간(응시 4초) 한 번. 알갱이가 가운데로 날아가 1.2초에 내려앉음. 12/15 사용자 승인: 공기 휙 selw1_strainer (Freesound 742833, CC0)
         public const string MediaArtCommitFile = "Assets/_Project/Audio/MediaArt/ma_select_whoosh.wav";   // 12/17 사용자: 깨지는 소리 같아 안 어울림 → 주 생각이 터질 때 소리(고르는 소리)와 같게. 예전 ma_commit_burst.wav    // 확정 소리: 꼬리까지 정해진 순간(위 화면 생각이 바깥으로 터짐) 한 번. 12/15 사용자 승인: 바깥으로 퍼짐 cm1_burst_out
-        const float MediaArtLockSeconds = 4f;           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
+        const float MediaArtLockSeconds = 4f;
+
+        // 12/17 사용자: 생각 공간 바탕은 ThinkAmbPlayer(amb_think 장면별 구간)로. 되돌리기: ThinkAmbPlayer.Enabled = false
+        /// 지금 장면: intro(보정 · 풍경 질문) · mart · camp · diary · end(끝 대기). 위 화면 흐름이 매 프레임 넣음
+        public string PadScene { get; set; } = "intro";           // = ThoughtFringe.ExhibitionDwell (위 화면 응시 시간)
 
         [Header("생각 고르기 (12/15): 아래 소리 줄이기 · 바탕 판")]
         [SerializeField] float duckDb = -60f;           // 고르는 동안 아래 화면 바탕 · 컷 소리. 12/17 사용자: 분기 때 마트 소리는 빼기로 → -10 → -60 (안 들림)
@@ -91,6 +95,7 @@ namespace ADHD.Flow
             }
             if (soundCut != null) PrepareSfx();
             foreach (var f in new[] { MediaArtPadFile, MediaArtGazeFile, MediaArtSelectFile, MediaArtCommitFile }) if (!string.IsNullOrEmpty(f)) RequestClip(f);
+            ThinkAmbPlayer.Preload();
             if (soundLog) Debug.Log($"[소리] 읽음: 사건 {sfxAll.Count} · 바탕 {ambAll.Count}");
         }
 
@@ -213,6 +218,7 @@ namespace ADHD.Flow
                 duckLogged = branch;
                 Debug.Log($"SOUND duck {(branch ? "down" : "up")} cut={CurrentCut} t={Time.time:0.00}");
             }
+            if (ThinkAmbPlayer.Enabled) { ThinkAmbPlayer.Want(PadScene ?? "intro", mediaPadVol * s * master); return; }   // 12/17 amb_think 장면별 구간
             if (string.IsNullOrEmpty(MediaArtPadFile)) return;
             if (!clipCache.ContainsKey(MediaArtPadFile)) RequestClip(MediaArtPadFile);
             if (padSrc == null) { padSrc = gameObject.AddComponent<AudioSource>(); padSrc.playOnAwake = false; padSrc.loop = true; padSrc.spatialBlend = 0f; padSrc.volume = 0f; }

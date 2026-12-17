@@ -14,6 +14,12 @@ namespace FlowFinalOriginal
         readonly System.Collections.Generic.Queue<(float t, Vector2 p)> recent = new();
         readonly System.Collections.Generic.List<float> xs = new(), ys = new();
         internal float StillFor { get; private set; }
+        /// 12/17 사용자: "안경 반사로 시선이 구석으로 튀거나 휙 움직일 때 근처 답이 저절로 골라지면 안 됨"
+        /// → 가까운 답은 지금 점이 아니라 '모인 곳의 중앙값'으로 재고(튄 점 하나로 옆 답이 잡히지 않게),
+        ///   지금 점이 모인 곳 밖(튐)이거나 화면 가장자리(카메라가 놓쳐 끝으로 붙은 값)면 보조하지 않음
+        internal Vector2 Center { get; private set; }
+        const float EdgeBand = .03f;   // 화면 끝 3% 안의 점은 믿지 않음 (추적이 놓치면 끝에 붙음)
+        static bool AtEdge(Vector2 p) => p.x < EdgeBand || p.x > 1f - EdgeBand || p.y < EdgeBand || p.y > 1f - EdgeBand;
 
         internal void Reset() { recent.Clear(); StillFor = 0f; }
 
@@ -30,7 +36,9 @@ namespace FlowFinalOriginal
             float mx = xs[xs.Count / 2], my = ys[ys.Count / 2];
             int inside = 0;
             foreach (var r in recent) if (Mathf.Abs(r.p.x - mx) <= tol.x && Mathf.Abs(r.p.y - my) <= tol.y) inside++;
-            bool still = inside >= recent.Count * .75f;
+            Center = new Vector2(mx, my);
+            bool now_in = Mathf.Abs(p.x - mx) <= tol.x && Mathf.Abs(p.y - my) <= tol.y;
+            bool still = inside >= recent.Count * .75f && now_in && !AtEdge(Center) && !AtEdge(p);
             StillFor = still ? span : 0f;
             return still;
         }

@@ -602,7 +602,7 @@ internal sealed partial class CampChapter : MonoBehaviour
         if (hit<0 && still)
             hit=GazeDwellAssist.Nearest(choiceInk.Length,k=>choiceInk[k],k=>k!=mainIndex && choiceInk[k].width>0 &&
                 (MarketEntrance ? now-selectionStarted>=BloomDelay(k)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f) : ChoiceArrival(k)>.55f),
-                pointer,FlowRehearsal.AssistRadius);
+                campAssist.Center,FlowRehearsal.AssistRadius);
         return hit;
     }
     private int ThoughtAt(Vector2 pointer) => FlowRehearsal.UsingEyes ? GazeThoughtAt(pointer) : ChoiceAt(pointer,false);

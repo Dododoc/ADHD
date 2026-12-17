@@ -263,7 +263,19 @@ public sealed class FlowRehearsal
                 bool unique=best>=0 && (best==choice.Option || second<0 || dSecond>=dBest*1.15f);
                 bool still=dwellAssist.Still(Position,(float)t,StillTol);
                 bool direct=unique && dBest<=radius;
-                bool clear=direct || (unique && still && dBest<=(Generous ? 2.5f : 2.0f));
+                bool clear=direct;
+                if(!direct && still)
+                {   // 12/17 머무름 보조: 지금 점(튈 수 있음)이 아니라 최근 1.2초 동안 모인 곳의 중앙값으로 가장 가까운 답을 잼
+                    Vector2 c=dwellAssist.Center; int ab=-1; float a1=float.MaxValue, a2=float.MaxValue;
+                    for (int i=0;i<n;i++)
+                    {
+                        var cell=page.EntryRegion(i,true,true);
+                        Vector2 d=c-cell.center;
+                        float e=new Vector2(d.x/Mathf.Max(1e-4f,cell.width*.5f),d.y/Mathf.Max(1e-4f,cell.height*.5f)).magnitude;
+                        if(e<a1){a2=a1;a1=e;ab=i;} else if(e<a2) a2=e;
+                    }
+                    if(ab>=0 && a1<=(Generous ? 2.5f : 2.0f) && (ab==choice.Option || a2>=a1*1.15f)){ best=ab; clear=true; }
+                }
                 for (int i=0;i<n;i++)
                 {
                     var cell=page.EntryRegion(i,true,true);
