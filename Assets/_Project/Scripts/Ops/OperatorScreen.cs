@@ -33,6 +33,13 @@ namespace ADHD.Ops
         RenderTexture shot;
         Text title, status, warn, footer;
         const int ButtonCount = 10;
+        const int BtnNext = 0, BtnGaze = 1, BtnMouse = 2, BtnMode = 3, BtnVolDown = 6, BtnVolUp = 7;
+        static readonly Color Card = new Color(.11f, .115f, .13f), Dim = new Color(.6f, .61f, .66f),
+            BtnBase = new Color(.18f, .19f, .22f), BtnHover = new Color(.27f, .29f, .34f), BtnDanger = new Color(.32f, .12f, .12f),
+            BtnPrimary = new Color(.13f, .25f, .38f), BtnOn = new Color(.52f, .36f, .08f),
+            WarnBg = new Color(.36f, .1f, .08f), GoodText = new Color(.55f, .85f, .6f), Amber = new Color(1f, .72f, .3f);
+        Text chipInput, chipMode; Image chipInputBg, chipModeBg, warnBg;
+        Color BaseColor(int i) => buttonDefs[i].hold > 0f && i != BtnNext ? BtnDanger : i == BtnNext ? BtnPrimary : BtnBase;
         /// hold: 0이면 누르자마자, 아니면 그 초만큼 누르고 있어야 함
         readonly (string label, Action act, float hold)[] buttonDefs = new (string, Action, float)[ButtonCount];
         RectTransform[] buttons = new RectTransform[ButtonCount];
@@ -116,41 +123,72 @@ namespace ADHD.Ops
             gazeDot.transform.SetParent(previewRt, false);
             var gr = (RectTransform)gazeDot.transform; gr.anchorMin = gr.anchorMax = Vector2.zero; gr.pivot = new Vector2(.5f, .5f); gr.sizeDelta = new Vector2(46, 46);
             gazeDot.texture = RingTexture(); gazeDot.raycastTarget = false; gazeDot.enabled = false;
-            var hint = Label(root, new Rect(20, 16, pw, 36), 22, TextAnchor.MiddleLeft);
-            hint.text = "↑ 마우스 모드: 생각을 클릭(또는 누르고 있기)하면 관객 화면에서 골라져요. 올려만 두면 아무 일 없음";
+            // 미리보기 아래 한 줄 (넘치면 글자가 줄어듦 — 미리보기를 덮지 않음)
+            var hint = Label(root, new Rect(20, 14, pw, 40), 20, TextAnchor.MiddleLeft);
+            hint.text = "↑ 마우스 모드: 미리보기에서 생각을 클릭하면 관객 화면에서 골라져요 (올려만 두면 아무 일 없음)";
             if (FlowFinalOriginal.BranchAssist.Enabled)
-                hint.text += "    ·    분기  QWE / ASD / ZXC    ·    Enter 이어서 선택    ·    Backspace 취소";
-            hint.color = new Color(.6f, .6f, .65f);
+                hint.text += "  ·  분기 QWE/ASD/ZXC · Enter 이어서 · Backspace 취소";
+            hint.color = Dim;
 
-            // 오른쪽: 상태 · 경고 · 버튼
+            // 12/17 사용자: 운영 화면 다듬기 — 오른쪽 열을 위에서부터 '지금 무엇이 · 문제가 · 숫자 · 조작 · 키'로, 칸끼리 겹치지 않게 고정 칸 + 글자 자동 줄임
             float x = 40 + pw, w = RefW - x - 20;
-            title = Label(root, new Rect(x, RefH - 70, w, 50), 34, TextAnchor.MiddleLeft);
-            status = Label(root, new Rect(x, RefH - 400, w, 320), 24, TextAnchor.UpperLeft);
-            warn = Label(root, new Rect(x, RefH - 560, w, 150), 26, TextAnchor.UpperLeft);
-            warn.color = new Color(1f, .45f, .35f);
+            const float CamW = 320, CamH = 180;
+            // ① 맨 위: 지금 단계 + 입력 · 판정 표시 (왼쪽) / 웹캠 (오른쪽)
+            float tw = w - CamW - 20;
+            title = Label(root, new Rect(x, RefH - 20 - 76, tw, 76), 32, TextAnchor.UpperLeft);
+            title.fontStyle = FontStyle.Bold;
+            chipInputBg = Box(root, new Rect(x, RefH - 20 - 76 - 10 - 44, tw, 44), Card);
+            chipInput = Label(chipInputBg.rectTransform, new Rect(14, 0, tw - 28, 44), 22, TextAnchor.MiddleLeft);
+            chipModeBg = Box(root, new Rect(x, RefH - 20 - 76 - 10 - 44 - 8 - 44, tw, 44), Card);
+            chipMode = Label(chipModeBg.rectTransform, new Rect(14, 0, tw - 28, 44), 22, TextAnchor.MiddleLeft);
+            var camBox = Box(root, new Rect(x + w - CamW, RefH - 20 - CamH, CamW, CamH), Color.black).rectTransform;
+            camView = new GameObject("Webcam").AddComponent<RawImage>();
+            camView.transform.SetParent(camBox, false);
+            Fill((RectTransform)camView.transform);
+            camView.raycastTarget = false; camView.enabled = false;
+            var camShader = Resources.Load<Shader>("OpsWebcam");   // 12/17: Linear 색 공간에서 웹캠이 뿌옇게 보이던 것 바로잡음
+            if (camShader != null && camShader.isSupported) camView.material = new Material(camShader) { hideFlags = HideFlags.HideAndDontSave };
+            camNote = Label(camBox, new Rect(10, 0, CamW - 20, CamH), 18, TextAnchor.MiddleCenter);
+            camNote.color = Dim; camNote.text = "웹캠 영상 없음";
+            float topBottom = RefH - 20 - CamH;   // 880
 
-            buttonDefs[0] = ("다음 관객 (1초 누르기)", ExhibitOps.RequestNextVisitor, ExhibitInputGuard.NextVisitorHold);
-            buttonDefs[1] = ("마우스로 (2)", () => TapKey(Key.Digit2), 0f);
-            buttonDefs[2] = ("시선 다시 (1)", () => TapKey(Key.Digit1), 0f);
-            buttonDefs[3] = ("자세 맞추기 (3)", () => TapKey(Key.Digit3), 0f);
-            buttonDefs[4] = ("소리 −", () => Volume(-.1f), 0f);
-            buttonDefs[5] = ("소리 +", () => Volume(+.1f), 0f);
-            buttonDefs[6] = ("화면 격자 (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
-            buttonDefs[7] = ("프로그램 다시 켜기 (2초)", ExhibitOps.RestartProgram, 2f);
-            buttonDefs[8] = ("오늘 관객 기록 초기화 (2초)", VisitLog.ResetToday, 2f);   // 12/17 사용자
-            buttonDefs[9] = ("판정: 기본 ▶ 후함으로 (K)", FlowFinalOriginal.FlowRehearsal.ToggleGenerous, 0f);   // 12/17 사용자
-            float bw = (w - 20) / 2, bh = 64, by = RefH - 600;   // 12/17: 버튼 9개(맨 아래 기록 초기화), 아래 키 안내와 안 겹치게 40px 올림
+            // ② 경고 (있을 때만 붉은 칸, 없으면 '문제 없음')
+            warnBg = Box(root, new Rect(x, topBottom - 14 - 150, w, 150), Card);
+            warn = Label(warnBg.rectTransform, new Rect(16, 8, w - 32, 134), 22, TextAnchor.UpperLeft);
+            // ③ 상태 숫자
+            var stBg = Box(root, new Rect(x, topBottom - 14 - 150 - 12 - 186, w, 186), Card);
+            status = Label(stBg.rectTransform, new Rect(16, 8, w - 32, 170), 20, TextAnchor.UpperLeft);
+            status.color = new Color(.82f, .83f, .86f);
+            float statusBottom = topBottom - 14 - 150 - 12 - 186;   // 518
+
+            // ④ 버튼 5줄 × 2: 자주 쓰는 것이 위, 길게 눌러야 하는(위험) 것은 맨 아래 줄
+            buttonDefs[BtnNext] = ("다음 관객  (R · 1초 누르기)", ExhibitOps.RequestNextVisitor, ExhibitInputGuard.NextVisitorHold);
+            buttonDefs[BtnGaze] = ("시선 다시 맞추기  (1)", () => TapKey(Key.Digit1), 0f);
+            buttonDefs[BtnMouse] = ("마우스로 고르기  (2)", () => TapKey(Key.Digit2), 0f);
+            buttonDefs[BtnMode] = ("판정 후함으로  (K)", FlowFinalOriginal.FlowRehearsal.ToggleGenerous, 0f);   // 12/17 사용자
+            buttonDefs[4] = ("자세 맞추기  (3)", () => TapKey(Key.Digit3), 0f);
+            buttonDefs[5] = ("화면 격자  (G)", () => { var o = ADHD.Output.ExhibitionOutput.Instance; if (o) o.SetGrid(!o.GridVisible); }, 0f);
+            buttonDefs[BtnVolDown] = ("소리 −", () => Volume(-.1f), 0f);
+            buttonDefs[BtnVolUp] = ("소리 +", () => Volume(+.1f), 0f);
+            buttonDefs[8] = ("오늘 관객 기록 초기화  (2초)", VisitLog.ResetToday, 2f);   // 12/17 사용자
+            buttonDefs[9] = ("프로그램 다시 켜기  (2초)", ExhibitOps.RestartProgram, 2f);
+            float bw = (w - 12) / 2, bh = 58, gap = 10, by = statusBottom - 14 - bh;   // 맨 윗줄 아래 끝
             for (int i = 0; i < ButtonCount; i++)
             {
-                var r = new Rect(x + (i % 2) * (bw + 20), by - (i / 2) * (bh + 12), bw, bh);
-                bool danger = buttonDefs[i].hold > 0f;
-                var bg = Box(root, r, danger ? new Color(.35f, .12f, .12f) : new Color(.18f, .19f, .22f));
+                var r = new Rect(x + (i % 2) * (bw + 12), by - (i / 2) * (bh + gap), bw, bh);
+                var bg = Box(root, r, BaseColor(i));
                 buttons[i] = bg.rectTransform;
-                buttonFill[i] = Box(bg.rectTransform, new Rect(0, 0, 0, bh), new Color(.9f, .3f, .25f, .8f));
-                var t = Label(bg.rectTransform, new Rect(0, 0, bw, bh), 26, TextAnchor.MiddleCenter);
+                buttonFill[i] = Box(bg.rectTransform, new Rect(0, 0, 0, bh), i == BtnNext ? new Color(.35f, .65f, 1f, .55f) : new Color(.9f, .3f, .25f, .8f));
+                var t = Label(bg.rectTransform, new Rect(10, 0, bw - 20, bh), 22, TextAnchor.MiddleCenter);
                 t.text = buttonDefs[i].label;
                 buttonTexts[i] = t;
             }
+            float buttonsBottom = by - 4 * (bh + gap);   // 172
+
+            // ⑤ 키 안내 (오른쪽 열 맨 아래, 버튼과 14px 띄움)
+            footer = Label(root, new Rect(x, 14, w, buttonsBottom - 14 - 14), 17, TextAnchor.LowerLeft);
+            footer.color = Dim;
+
             // 12/17: O로 숨겼을 때 운영 모니터에 다시 켜는 법만 작게
             hiddenHint = new GameObject("Operator Hidden Hint").AddComponent<Canvas>();
             hiddenHint.transform.SetParent(transform);
@@ -158,20 +196,8 @@ namespace ADHD.Ops
             var hs = hiddenHint.gameObject.AddComponent<CanvasScaler>();
             hs.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; hs.referenceResolution = new Vector2(RefW, RefH); hs.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             var hl = Label((RectTransform)hiddenHint.transform, new Rect(20, 20, 900, 40), 24, TextAnchor.LowerLeft);
-            hl.text = "운영 화면 숨김 · O 키로 다시 보이기"; hl.color = new Color(.55f, .55f, .6f);
+            hl.text = "운영 화면 숨김 · O 키로 다시 보이기"; hl.color = Dim;
             hiddenHint.enabled = false;
-            footer = Label(root, new Rect(x, 14, w - 336, 150), 17, TextAnchor.LowerLeft);
-            footer.color = new Color(.72f, .72f, .76f);
-            // 12/17: 웹캠 미리보기 (시선 추적이 이미 받는 영상을 그대로 보여 줌 — 카메라를 새로 열지 않음)
-            var camBox = Box(root, new Rect(x + w - 320, 20, 320, 180), Color.black).rectTransform;
-            camView = new GameObject("Webcam").AddComponent<RawImage>();
-            camView.transform.SetParent(camBox, false);
-            Fill((RectTransform)camView.transform);
-            camView.raycastTarget = false; camView.enabled = false;
-            var camShader = Resources.Load<Shader>("OpsWebcam");   // 12/17: Linear 색 공간에서 웹캠이 뿌옇게 보이던 것 바로잡음
-            if (camShader != null && camShader.isSupported) camView.material = new Material(camShader) { hideFlags = HideFlags.HideAndDontSave };
-            camNote = Label(camBox, new Rect(0, 0, 320, 180), 20, TextAnchor.MiddleCenter);
-            camNote.color = new Color(.6f, .6f, .65f); camNote.text = "웹캠 영상 없음";
         }
 
         const float ExhibitionWallAspect = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.WallHeight;
@@ -191,7 +217,9 @@ namespace ADHD.Ops
             t.transform.SetParent(parent, false);
             Place((RectTransform)t.transform, r);
             t.font = font; t.fontSize = size; t.alignment = a; t.color = new Color(.92f, .92f, .94f);
-            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+            // 12/17: 칸을 넘치면 글자가 줄어들고(최소 60%) 그래도 넘치면 잘림 — 옆 칸 · 미리보기를 덮지 않음
+            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true; t.resizeTextMaxSize = size; t.resizeTextMinSize = Mathf.Max(12, Mathf.RoundToInt(size * .6f));
             t.raycastTarget = false;
             return t;
         }
@@ -281,7 +309,11 @@ namespace ADHD.Ops
                 float prog = need <= 0f ? 0f : heldButton == i ? Mathf.Clamp01(heldTime / need) : 0f;
                 if (i == 0) prog = Mathf.Max(prog, ExhibitInputGuard.RHoldProgress);
                 buttonFill[i].rectTransform.sizeDelta = new Vector2(buttons[i].sizeDelta.x * prog, buttons[i].sizeDelta.y);
-                if (need <= 0f) buttons[i].GetComponent<Image>().color = i == over ? new Color(.28f, .3f, .36f) : new Color(.18f, .19f, .22f);
+                // 상태: 기본 · 올림(밝게) · 켜짐(판정 후함 · 지금 마우스 모드 = 주황) · 길게 누르는 중(채움)
+                bool on = (i == BtnMode && FlowFinalOriginal.FlowRehearsal.GenerousPinned) || (i == BtnMouse && SceneManager.GetActiveScene().name == "FlowFinal" && !FlowFinalOriginal.FlowRehearsal.UsingEyes);
+                var c = on ? BtnOn : BaseColor(i);
+                if (i == over) c = Color.Lerp(c, Color.white, .12f);
+                buttons[i].GetComponent<Image>().color = c;
             }
 
             UpdateStatus();
@@ -387,7 +419,7 @@ namespace ADHD.Ops
                 camView.uvRect = tex.videoVerticallyMirrored ? new Rect(0, 1, 1, -1) : new Rect(0, 0, 1, 1);
             }
             else if (camView.texture != null) camView.texture = null;   // 12/17: 마우스 모드 등으로 시선 추적이 카메라를 끄고 지우면 바로 놓음 (지워진 영상을 붙잡지 않게)
-            camNote.text = live ? "" : (tracker && tex ? "웹캠 연결 중…" : "웹캠 영상 없음 (마우스 모드 · 일기장에서는 꺼짐)");
+            camNote.text = live ? "" : (tracker && tex ? "웹캠 연결 중…" : "웹캠 꺼짐\n(마우스 모드 · 일기장에서는 꺼져요)");
         }
 
         void UpdateStatus()
@@ -408,18 +440,22 @@ namespace ADHD.Ops
             bool choosing = phase != null && phase.EndsWith("/choose");
             if (choosing) { if (chooseSince < 0) chooseSince = Time.unscaledTime; } else chooseSince = -1;
 
-            title.text = scene == "FlowFinal" ? (flow && flow.EndWaiting ? "끝 — R 1초 꾹 = 다음 관객" : Friendly(phase)) : CalibrationState();
-            // 12/17 사용자: 모드를 바꿔도 표시가 없어 된 건지 몰랐음 → 제목 줄에 늘, 바꾼 뒤 3초는 크게, 버튼 글자도 상태대로
+            title.text = scene == "FlowFinal" ? (flow && flow.EndWaiting ? "끝 — 다음 관객 (R 1초 누르기)" : Friendly(phase)) : CalibrationState();
+            // 12/17 사용자: 모드를 바꿔도 표시가 없어 된 건지 몰랐음 → 늘 보이는 판정 칸, 바꾼 뒤 3초는 주황으로 '바뀜'
             bool gen = FlowFinalOriginal.FlowRehearsal.GenerousNow;
-            title.text += gen ? (FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? "  ·  판정: 후함(끊김 많아 자동)" : "  ·  판정: 후함") : "  ·  판정: 기본";
-            if (Time.unscaledTime - FlowFinalOriginal.FlowRehearsal.ModeChangedAt < 3f)
-                title.text = (FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "✔ 판정 모드 '후함'으로 바뀜" : "✔ 판정 모드 '기본'으로 바뀜") + "   " + title.text;
-            if (buttonTexts[9]) buttonTexts[9].text = FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "판정: 후함 ▶ 기본으로 (K)" : "판정: 기본 ▶ 후함으로 (K)";
+            bool justChanged = Time.unscaledTime - FlowFinalOriginal.FlowRehearsal.ModeChangedAt < 3f;
+            chipMode.text = (gen ? (FlowFinalOriginal.FlowRehearsal.GenerousAutoNow && !FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "판정  후함 (끊김 많아 자동)" : "판정  후함 · 안경 관객") : "판정  기본")
+                + (justChanged ? "   ✔ 바뀜" : "");
+            chipMode.color = gen ? Amber : new Color(.85f, .86f, .9f);
+            chipModeBg.color = justChanged ? BtnOn : gen ? new Color(.24f, .18f, .08f) : Card;
+            chipInput.text = scene != "FlowFinal" ? "입력  보정 화면" : eyes ? "입력  ● 시선" : "입력  ○ 마우스";
+            chipInput.color = scene == "FlowFinal" && !eyes ? Amber : new Color(.85f, .86f, .9f);
+            if (buttonTexts[BtnMode]) buttonTexts[BtnMode].text = FlowFinalOriginal.FlowRehearsal.GenerousPinned ? "판정 기본으로  (K)" : "판정 후함으로  (K)";
+            if (buttonTexts[BtnVolDown]) buttonTexts[BtnVolDown].text = $"소리 −   ({Mathf.RoundToInt(AudioListener.volume * 100)}%)";
             var sb = new System.Text.StringBuilder();
-            if (visitStart >= 0) sb.AppendLine($"체험 {Clock(Time.unscaledTime - visitStart)}");
-            sb.AppendLine($"입력: {(scene != "FlowFinal" ? "-" : eyes ? "● 시선" : "○ 마우스 (미리보기 클릭으로 고르기)")}");
+            sb.AppendLine((visitStart >= 0 ? $"이번 관객 {Clock(Time.unscaledTime - visitStart)}  ·  " : "") + $"오늘 완주 {VisitLog.TodayCount}명 · 평균 {Clock(VisitLog.TodayAverage)}");
             if (tracker)
-                sb.AppendLine($"카메라: {(tracker.HasCameraFrame ? "정상" : "영상 없음")} {tracker.ActiveCameraName}  ·  얼굴 {(tracker.FaceReady ? "잡힘" : "없음")}  ·  모델 {(tracker.ModelReady ? "준비" : "준비 중")}");
+                sb.AppendLine($"웹캠 {(tracker.HasCameraFrame ? "정상" : "영상 없음")}  ·  얼굴 {(tracker.FaceReady ? "잡힘" : "없음")}  ·  시선 모델 {(tracker.ModelReady ? "준비됨" : "준비 중")}");
             else sb.AppendLine("시선 추적: 없음");
             if (scene == "FlowFinal" && eyes)
             {   // 12/17 관람객별 시선 흔들림과 판정 여유 (VisitorGazeSpread)
@@ -427,14 +463,10 @@ namespace ADHD.Ops
                 sb.AppendLine(FlowFinalOriginal.FlowRehearsal.OperatorSpreadCount < 40 ? $"시선 흔들림 측정 중  ·  판정 여유 가로 {pad.x:P0} 세로 {pad.y:P0}"
                     : $"흔들림 {sp.x:F0}/{sp.y:F0}px · 여유 {pad.x:P0}/{pad.y:P0}" + (phase == "survey/intro" ? $" · 머묾 {FlowFinalOriginal.FlowRehearsal.OperatorSurveyStable.x:P0}" : ""));   // 12/17: 짧게 (줄이 넘쳐 아래 줄이 잘렸음)
             }
-            if (scene == "FlowFinal" && eyes)
-                sb.AppendLine(FlowFinalOriginal.FlowRehearsal.GenerousNow ? $"판정: 관대(안경){(FlowFinalOriginal.FlowRehearsal.GenerousAutoNow ? " · 끊김 많아 자동" : "")}  ·  K로 끄기" : "판정: 보통(맨눈)  ·  안경 관객이면 K");
             if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorDropoutKnown)
-                sb.AppendLine($"시선 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} (최근 4초, 얼굴은 잡힌 동안)");
+                sb.AppendLine($"시선 끊김 {FlowFinalOriginal.FlowRehearsal.OperatorDropout:P0} (최근 4초)");
             if (scene == "FlowFinal" && eyes && FlowFinalOriginal.FlowRehearsal.OperatorLearned != Vector2.zero)
-                sb.AppendLine($"선택으로 배운 치우침 보정 가로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.x:F0}px 세로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.y:F0}px");
-            sb.AppendLine($"오늘 완주 관객 {VisitLog.TodayCount}명  ·  평균 {Clock(VisitLog.TodayAverage)}");
-            sb.AppendLine($"소리 {Mathf.RoundToInt(AudioListener.volume * 100)}%");
+                sb.AppendLine($"배운 치우침 보정 가로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.x:F0} · 세로 {FlowFinalOriginal.FlowRehearsal.OperatorLearned.y:F0}px");
             status.text = sb.ToString();
 
             var w = new System.Text.StringBuilder();
@@ -452,15 +484,18 @@ namespace ADHD.Ops
             var mw = Screen.mainWindowDisplayInfo;
             if (!Application.isEditor && (mw.width != 3840 || mw.height != 2160)) w.AppendLine($"⚠ 작품 창이 {mw.name} {mw.width}×{mw.height}에 떠 있음 — 프로젝터를 주 디스플레이 · 3840×2160으로 하고 다시 켜기");
             if (errors > 0) w.AppendLine($"에러 {errors}개: {lastError}");
-            warn.text = w.ToString();
+            var lines = w.ToString().TrimEnd().Split('\n');
+            bool anyWarn = lines.Length > 0 && lines[0].Length > 0;
+            if (anyWarn && lines.Length > 4) lines = new[] { lines[0], lines[1], lines[2], $"…그 밖에 {lines.Length - 3}개" };
+            warn.text = anyWarn ? string.Join("\n", lines) : "✓ 문제 없음";
+            warn.color = anyWarn ? new Color(1f, .62f, .52f) : GoodText;
+            warnBg.color = anyWarn ? WarnBg : Card;
 
             // 12/17 사용자: 키를 몰라 조작 못 하는 일이 없게 쓰는 키를 모두 적음
-            footer.text = "1 시선 · 2 마우스 · 3 자세 맞추기\n" +
-                          "R 1초 꾹 = 다음 관객\n" +
-                          "M 커서 · G 화면 격자 · O 이 화면 숨기기 · K 판정 기본/후함\n" +
-                          (scene == "FlowFinal" ? "↑ ↓ 가운데 영상 진하기 · Ctrl+← → 장면 앞뒤 · Ctrl+Space 건너뛰기\n" : "F2 카메라 바꾸기 (이 화면에서만)\n") +
-                          "Ctrl+Shift+Q 2초 꾹 = 프로그램 끄기\n" +
-                          $"{DateTime.Now:HH:mm} · {fps:F0} fps";
+            footer.text = "R 1초 누르기 = 다음 관객  ·  1 시선 다시  ·  2 마우스  ·  3 자세  ·  K 판정\n" +
+                          (scene == "FlowFinal" ? "↑↓ 가운데 영상 진하기  ·  Ctrl+←→ 장면 앞뒤  ·  Ctrl+Space 건너뛰기\n" : "F2 카메라 바꾸기 (보정 화면에서만)\n") +
+                          "M 커서  ·  G 화면 격자  ·  O 이 화면 숨기기  ·  Ctrl+Shift+Q 2초 = 끄기\n" +
+                          $"{DateTime.Now:HH:mm}  ·  {fps:F0} fps";
         }
 
         // 보정 화면: 대기(1번 키 또는 클릭) / 시선 맞추는 중
