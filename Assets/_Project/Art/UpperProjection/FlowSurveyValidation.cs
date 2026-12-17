@@ -408,6 +408,17 @@ public sealed class FlowSurveyValidation : MonoBehaviour
                 residuals[i].Add(.5f-r.probeY-Y);
             }
         }
+        // 12/17 사용자: 보정 확인 단계 — 지금 보는 점(0~2, 없으면 -1)과 점별 시선 오차(px, 표본 4개 미만이면 null). 읽기만
+        internal int Slot => index < 0 || ended >= 0 ? -1 : Mathf.Min(2, index);
+        internal Vector2? SlotErrorPx(int i)
+        {
+            var e = errors[i];
+            if (e.Count < 4) return null;
+            var xs = new List<float>(); var ys = new List<float>();
+            foreach (var v in e) { xs.Add(v.x); ys.Add(v.y); }
+            xs.Sort(); ys.Sort();
+            return new Vector2(Mathf.Abs(xs[xs.Count / 2]) * width, Mathf.Abs(ys[ys.Count / 2]) * height);
+        }
         internal float? BiasY()
         {
             if(ended<0 || width!=Screen.width || height!=Screen.height)return null;

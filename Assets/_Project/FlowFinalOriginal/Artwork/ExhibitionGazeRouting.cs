@@ -43,6 +43,28 @@ public sealed class FlowRehearsal
     internal static bool OperatorPoor => UsingEyes && Current.spread.NeedsRecalibration;
     internal static int OperatorSpreadCount => UsingEyes ? Current.spread.Count : 0;
     readonly VisitorGazeSpread spread = new();
+    // 12/17 사용자: 보정 뒤 확인 단계. 점 3개 오차가 모두 150px 이내면 3초 뒤 자동 진행, 아니면 운영자가 Enter(진행) · 1(다시 보정)
+    internal static string OperatorVerify = ""; internal static bool OperatorVerifyBad;
+    bool verifyWaiting; double verifyAutoAt = -1;
+    const float VerifyGoodPx = 150f;
+    void GradeVerify(global::FlowSurveyValidation.TransitionCheck check)
+    {
+        var sb = new System.Text.StringBuilder();
+        float worst = 0f; bool missing = false;
+        for (int i = 0; i < 3; i++)
+        {
+            var e = check.SlotErrorPx(i);
+            if (e == null) { missing = true; sb.Append($"  점{i+1} 측정 안 됨"); continue; }
+            float m = e.Value.magnitude; worst = Mathf.Max(worst, m);
+            sb.Append($"  점{i+1} {m:F0}px");
+        }
+        bool good = !missing && worst <= VerifyGoodPx;
+        verifyWaiting = !good; verifyAutoAt = good ? Now + 3 : -1;
+        OperatorVerifyBad = !good;
+        OperatorVerify = good ? $"보정 확인 좋음 (3초 뒤 자동 진행 · Enter 바로){sb}" : $"보정 확인: 오차 큼 — Enter 진행 · 1 다시 보정{sb}";
+        Debug.Log("[보정 확인] " + OperatorVerify);
+        Note("VERIFY " + OperatorVerify);
+    }
     // 12/17 사용자: 안경 쓴 관객은 관대하게, 맨눈은 적당하게. 운영자 K(또는 버튼)로 켜고 끄거나, 시선 끊김이 25%를 넘으면 자동으로 켜짐. 이 관객 동안만
     internal bool GenerousManual; bool generousAuto;
     internal bool Generous => GenerousManual || generousAuto;
@@ -1093,6 +1115,7 @@ public sealed class FlowRehearsal
             bool ready=input==global::ExhibitionCalibration.PointerMode.EyeTracking &&
                        source && source.IsCalibrated && source.GazeCoverage=="original-fit";
             Switch(ready,"recovery");
+            if(ready) pendingPost=true;   // 12/17: 다시 보정한 뒤에도 보정 확인 한 번 더
             flow.CalibrationPaused=false;
         });
     }
@@ -1209,7 +1232,14 @@ public sealed class FlowRehearsal
         }
         if(post!=null)
         {
-            if(!post.Finished(Now,source && source.IsCalibrated)) return false;
+            if(!post.Finished(Now,source && source.IsCalibrated))
+            {
+                int slot=post.Slot;
+                OperatorVerify=slot>=0 ? $"보정 확인 중 · 점 {slot+1}/3 을 보는 중" : "보정 확인 준비 중";
+                OperatorVerifyBad=false;
+                return false;
+            }
+            GradeVerify(post);
             var bias=post.BiasY();
             bool added=Paired && before!=null && correction.AddChecked(before);
             bool accepted=correction.AddChecked(post);
@@ -1225,6 +1255,16 @@ public sealed class FlowRehearsal
             Note(System.FormattableString.Invariant($"POSE_FIT ready={correction.Active} y={bias:F7} scope=upper"));
             post=null;
         }
+        if(verifyWaiting || Now<verifyAutoAt)
+        {   // 12/17 사용자: 보정 확인 결과를 운영자가 보고 정함 (좋으면 3초 뒤 자동). Enter 진행 · 1 다시 보정
+            var kb=UnityEngine.InputSystem.Keyboard.current;
+            if(kb!=null && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
+            { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify=""; OperatorVerifyBad=false; Note("VERIFY continue"); }
+            else if(verifyWaiting && kb!=null && (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame))
+            { verifyWaiting=false; verifyAutoAt=-1; OperatorVerify="다시 보정 중"; OperatorVerifyBad=false; Note("VERIFY recalibrate"); RecoverInPlace(); return false; }
+            else return false;
+        }
+        if(verifyAutoAt>0 && Now>=verifyAutoAt) { verifyAutoAt=-1; OperatorVerify=""; }
         if(owner!=question)
         {
             ResetRead();

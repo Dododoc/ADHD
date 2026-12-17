@@ -357,8 +357,26 @@ namespace ADHD.Flow
         float lidSetAt;
         /// 12/17 사용자: "어느 순간부터 이상한 카메라 모양으로 가려진 채 계속" — 깜빡이던 중 컷이 바뀌어 여는 동작이 끊기면 눈꺼풀이 반쯤 감긴 채 남음.
         /// 깜빡임 동작이 0.6초 넘게 눈꺼풀을 안 건드렸는데 반쯤 감겨 있으면 부드럽게 뜸. 다 감긴 채 4초 넘으면(영상도 멈춰 있음) 뜨고 재생.
+        // 12/17 진단: 빌드에서만 눈 감을 때 검은 네모가 보임 → 전시 모드에서 눈이 다 감기거나 페이드가 걸린 순간을 20초에 한 번(최대 10장)
+        // persistentDataPath/blink_시각.png로 찍고, 그때 상태를 Player.log에 한 줄. 사진에도 검으면 Unity 안, 깨끗하면 Unity 밖(매핑 · 전송)
+        float nextBlinkShot; int blinkShots;
+        void BlinkSnapshot()
+        {
+            if (!ADHD.Ops.ExhibitOps.ExhibitMode || blinkShots >= 10 || Time.unscaledTime < nextBlinkShot) return;
+            if (lidNow < .9f && FilmDip < .9f) return;
+            nextBlinkShot = Time.unscaledTime + 20f; blinkShots++;
+            string name = $"blink_{System.DateTime.Now:HHmmss}.png";
+            try { ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(Application.persistentDataPath, name)); } catch (System.Exception e) { Debug.LogWarning("[검은판 진단] 사진 실패: " + e.Message); }
+            Debug.Log($"[검은판 진단] {name} cut={shownCut} centred={Centred} lidT={lidTransparent} look={(look != null)} lid={lidNow:0.00} dip={FilmDip:0.00} dipped={dipped} " +
+                $"back={(backImg ? backImg.canvasRenderer.GetAlpha() : -1):0.00} dim={(dim ? dim.canvasRenderer.GetAlpha() : -1):0.00}/{(dim ? dim.color.a : -1):0.00} " +
+                $"edge={(edgeImg ? edgeImg.canvasRenderer.GetAlpha() : -1):0.00} dipCover={(dipCover ? dipCover.color.a : -1):0.00} curtain={(curtain ? curtain.color.a : -1):0.00} " +
+                $"lidImg={(lidTopImg && lidTopImg.enabled)}/{(lidBottomImg && lidBottomImg.enabled)} img={(imgStart ? imgStart.color.a : -1):0.00} fade={(imgFade ? imgFade.color.a : -1):0.00} " +
+                $"paint={FlowFinalOriginal.OriginalMediaArtFlow.DiagPaint} screen={Screen.width}x{Screen.height} displays={Display.displays.Length} api={SystemInfo.graphicsDeviceType}");
+        }
+
         void LidWatchdog()
         {
+            BlinkSnapshot();
             // 12/17 사용자: "돌리다 보면 영상이 사라질 때마다 검은 네모가 생기고 안 사라짐" — 가운데(합성) 배치가 아닌 순간에 깜빡이면
             // 예전 방식의 검은 판(dipCover) · 검은 눈꺼풀이 켜지고, 합성 배치로 돌아와도 아무도 끄지 않았음. 합성 배치에선 둘 다 쓰지 않으므로 늘 끔
             if (lidTransparent && Centred && look != null)

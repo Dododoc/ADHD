@@ -297,6 +297,8 @@ public sealed partial class OriginalMediaArtFlow
         GUI.color = previous;
     }
 
+    // 12/17 진단: 빌드에서만 보이는 검은 판 — 이 프레임 벽을 어떤 경로로 그렸는지 (LowerScreen 깜빡임 사진 기록이 읽음)
+    internal static string DiagPaint = "-";
     void OnGUI()
     {
         if (!lower || CalibrationPaused) return;
@@ -308,9 +310,10 @@ public sealed partial class OriginalMediaArtFlow
             {
                 var room=art ? art.VisitorLandscape : null;
                 if(room!=null && room.Wall && room.Aperture.Available)
-                    room.Aperture.Paint(room,lower);
-                else PaintWall(wall,Screen.width,Screen.height,room?.Wall);
+                { room.Aperture.Paint(room,lower); DiagPaint="합성"; }
+                else { PaintWall(wall,Screen.width,Screen.height,room?.Wall); DiagPaint=$"단순벽(room={(room!=null)} wall={(room!=null && room.Wall)} avail={(room!=null && room.Aperture.Available)})"; }
             }
+            else DiagPaint=$"건너뜀(wallOpening={(art && art.WallOpening)} wallPage={(art && art.WallPage)} phase={Phase})";
             if(art)
             {
                 art.OpeningFilm?.DrawRises();
