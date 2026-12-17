@@ -193,7 +193,15 @@ public sealed class FlowRehearsal
             {
                 var margin=Vector2.Scale(page.GazeMargin,GazePad);   // 12/17 보던 답을 놓치지 않는 여유만 관람객별로 (들어가는 칸은 그대로)
                 for (int i=0;i<page.Options.Length;i++)
-                    hit.Include(i,Position,page.EntryRegion(i,true,true),margin,choice.Option);
+                {
+                    var region=page.EntryRegion(i,true,true);
+                    if(i==choice.Option && seconds>0f)
+                    {   // 12/17 사용자: 분기처럼 응시할수록 보던 답 칸만 커짐 (2초 동안 최대 130%). 처음 들어갈 때는 그대로, 두 칸에 동시에 걸리면 어느 쪽도 안 셈
+                        Vector2 size=region.size*(1f+.3f*Mathf.Clamp01(choice.Seconds/seconds));
+                        region=new Rect(region.center-size*.5f,size);
+                    }
+                    hit.Include(i,Position,region,margin,choice.Option);
+                }
             }
 #if UNITY_EDITOR
             SurveyHit=hit.Id;

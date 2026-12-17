@@ -96,3 +96,4 @@ Unity 쪽: `Assets/_Project/Data/sound_cues.json`을 `LowerScreenSound.cs`(아�
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 공간 선택에서 GazeChoice 안정 상자(stableWidth/Height)를 관객 흔들림×3이 들어가게 1~1.6배 (Step 직전에만 바꾸고 되돌림). 아까 관객이 공간 선택을 눈으로 못 해 마우스로 고름. 흔들림 측정은 분기 문구를 볼 때만 고정.
 - 12/17 (Claude, 사용자): `UpperProjectionParticles.OpeningHoldSeconds` 1.15/1.9초 → 모든 질문 2초 (머묾 상자를 넓힌 만큼 지나가는 시선 방지).
 - 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` Stream의 GazeChoiceSettings releaseAfter 0.72 → 1.1초(공간 선택만, 분기 ResumeSeconds와 같게). Capture에서 얼굴이 잡힌 프레임 중 ok가 아닌 비율(최근 4초)을 운영 화면에 '시선 끊김 %'로.
+- 12/17 (Claude, 사용자): `ExhibitionGazeRouting.cs` 공간 선택 판정에서 보던 답(choice.Option) 칸을 choice.Seconds/seconds에 비례해 최대 1.3배 (분기 swell과 같은 생각). 130%여도 세 질문 모두 다른 칸과 겹치지 않음.
