@@ -164,6 +164,8 @@ namespace ADHD.Ops
             camView.transform.SetParent(camBox, false);
             Fill((RectTransform)camView.transform);
             camView.raycastTarget = false; camView.enabled = false;
+            var camShader = Resources.Load<Shader>("OpsWebcam");   // 12/17: Linear 색 공간에서 웹캠이 뿌옇게 보이던 것 바로잡음
+            if (camShader != null && camShader.isSupported) camView.material = new Material(camShader) { hideFlags = HideFlags.HideAndDontSave };
             camNote = Label(camBox, new Rect(0, 0, 320, 180), 20, TextAnchor.MiddleCenter);
             camNote.color = new Color(.6f, .6f, .65f); camNote.text = "웹캠 영상 없음";
         }
