@@ -63,3 +63,5 @@
 | 12/17 접시 장면: 접시 달라는 말 뒤 바로 마시멜로를 집어 생각을 읽을 틈이 없음 → 상자 위 접시 · 봉지만 보이는 2.17~2.79초를 3~3.5배 느리게(E6-1 3초 → 4.67초), "접시… 저기 있네" 2.0초 · "어? 마시멜로다"를 E6-2 0.15초 → E6-1 3.5초(손 들어오기 직전) | play_sources E6-1 · E6-1d를 `E6-12_m2v1216_24c.mp4 from 0 frames 72`로 되돌리고 build_play, flow.json upper_thoughts E6-1/E6-1d 접시 t 1.9 dur 2.4, "어? 마시멜로다"를 E6-2/E6-2d t 0.15로 (백업 `scratchpad/flow_before_e6.json`) |
 | 12/17 가운데 영상 불투명도 기본 80% → 100% (생각 공간 빛줄기가 영상 위로 비치지 않게) | `FilmAperture.cs` DefaultSteps 20 → 16 |
 | 12/17 계산대 → 차 장면 페이드(K3-1b) 때 가운데 카메라 모양 검은 구멍: 페이드 정도(FilmDip)를 합성에 넘겨 그만큼 영상 자리를 생각 공간으로 채움 | `LowerScreenCutFx` FilmDip 두 줄, `FilmAperture.cs` _Size.z의 `*(1f-film.FilmDip)` 지움 |
+| 12/17 오래 돌리면 영상이 사라질 때마다 검은 네모가 남음: 합성(가운데) 배치에서는 예전 검은 판(dipCover) · 검은 눈꺼풀을 매 프레임 끔, 6초 넘게 걸린 페이드 풂, Clear()에서 페이드 0 (주석 안에 들어가 있던 줄) | `LowerScreenCutFx.LidWatchdog` 맨 앞 블록 · dipSetAt 지움, `LowerScreen.Clear`의 `if (dipCover != null) SetDip(0f);` 줄 지움 |
+| 12/17 운영 화면 관객 수는 완주(일기장까지)한 관객만 (기록 파일에는 모두) | `VisitLog` Completed 조건 두 곳 지움, OperatorScreen "오늘 완주 관객" → "오늘 관객" |

@@ -336,9 +336,11 @@ namespace ADHD.Flow
 
         /// 12/17: 페이드(dip)로 영상이 투명해진 정도. 합성(FilmAperture)이 이만큼 영상 자리를 비우지 않고 생각 공간으로 채움 (안 그러면 카메라 모양 검은 구멍)
         internal float FilmDip { get; private set; }
+        float dipSetAt;
         void SetDip(float a)
         {
             a = Mathf.Clamp01(a);
+            dipSetAt = Time.unscaledTime;
             FilmDip = lidTransparent && Centred && look != null ? a : 0f;
             if (lidTransparent && Centred && look != null)
             {   // 12/17: 가운데 배치에서는 까맣게 덮지 않고 영상이 투명해짐 (뒤 생각 공간이 보임)
@@ -357,6 +359,16 @@ namespace ADHD.Flow
         /// 깜빡임 동작이 0.6초 넘게 눈꺼풀을 안 건드렸는데 반쯤 감겨 있으면 부드럽게 뜸. 다 감긴 채 4초 넘으면(영상도 멈춰 있음) 뜨고 재생.
         void LidWatchdog()
         {
+            // 12/17 사용자: "돌리다 보면 영상이 사라질 때마다 검은 네모가 생기고 안 사라짐" — 가운데(합성) 배치가 아닌 순간에 깜빡이면
+            // 예전 방식의 검은 판(dipCover) · 검은 눈꺼풀이 켜지고, 합성 배치로 돌아와도 아무도 끄지 않았음. 합성 배치에선 둘 다 쓰지 않으므로 늘 끔
+            if (lidTransparent && Centred && look != null)
+            {
+                if (dipCover != null && dipCover.color.a > 0f) dipCover.color = new Color(0, 0, 0, 0);
+                if (lidTopImg != null && lidTopImg.enabled) lidTopImg.enabled = false;
+                if (lidBottomImg != null && lidBottomImg.enabled) lidBottomImg.enabled = false;
+                // 페이드가 끊겨(중간에 장면이 바뀌는 등) 6초 넘게 걸려 있으면 풂
+                if (FilmDip > 0f && Time.unscaledTime - dipSetAt > 6f) { Debug.LogWarning($"[깜빡임] 페이드가 걸린 채 멈춰 있어 풂 (컷 {shownCut})"); dipped = false; SetDip(0f); }
+            }
             if (lidTop == null || lidNow <= 0f) return;
             float idle = Time.unscaledTime - lidSetAt;
             if (!lidsClosed && idle > 0.6f) { SetLids(Mathf.MoveTowards(lidNow, 0f, Time.unscaledDeltaTime * 3f), true); if (lidNow <= 0f) SetBlur(0f); }

@@ -37,7 +37,8 @@ namespace ADHD.Ops
                 foreach (var line in File.ReadAllLines(FilePath))
                 {
                     var c = line.Split(',');
-                    if (c.Length >= 2 && float.TryParse(c[1], out float s)) { TodayCount++; total += s; }
+                    // 12/17 사용자: 끝까지 완주(일기장까지)한 관객만 셈. 테스트 · 다시 시작은 기록만 남고 세지 않음
+                    if (c.Length >= 3 && Completed(c[2]) && float.TryParse(c[1], out float s)) { TodayCount++; total += s; }
                 }
             }
             catch (Exception e) { Debug.LogWarning("[Ops] 관객 기록 읽기: " + e.Message); }
@@ -58,10 +59,13 @@ namespace ADHD.Ops
             float len = Time.unscaledTime - start; start = -1;
             if (len < 20f) return;   // 시험 · 잘못 들어간 것
             if (day != DateTime.Now.ToString("yyyyMMdd")) Load();
-            TodayCount++; total += len;
+            if (Completed(lastPhase)) { TodayCount++; total += len; }   // 12/17: 완주한 관객만 셈 (기록 파일에는 모두 남김)
             try { File.AppendAllText(FilePath, $"{startClock:HH:mm:ss},{len:F0},{lastPhase.Replace(',', ' ')},{why}\n"); }
             catch (Exception e) { Debug.LogWarning("[Ops] 관객 기록 쓰기: " + e.Message); }
         }
+
+        /// 완주 = 마지막 단계가 일기장(diary)
+        static bool Completed(string phase) => phase != null && phase.Trim().StartsWith("diary");
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() { TodayCount = 0; total = 0; start = -1; lastPhase = ""; }

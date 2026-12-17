@@ -930,7 +930,8 @@ namespace ADHD.Flow
         {
             StopHoldVideo();
             seenCuts.Clear(); backPending = false;
-            StopCutFx(); dipped = false; prevFxCut = null;   // 12/15: 지운 뒤 첫 컷이 예전 컷과의 이음새 연출(cue)을 잘못 받지 않게 if (dipCover != null) SetDip(0f);
+            StopCutFx(); dipped = false; prevFxCut = null;   // 12/15: 지운 뒤 첫 컷이 예전 컷과의 이음새 연출(cue)을 잘못 받지 않게
+            if (dipCover != null) SetDip(0f);   // 12/17: 이 줄이 주석 안에 들어가 있어 지워도 페이드가 남았음
             SetPhotoMark(false);
             diary.alpha = 0;
             HideDiaryInk();
