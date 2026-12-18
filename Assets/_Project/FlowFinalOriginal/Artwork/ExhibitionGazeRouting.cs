@@ -1181,6 +1181,7 @@ public sealed class FlowRehearsal
     // Only a deliberate 1 after a hard loss requests a new fit.
     void RecoverInPlace()
     {
+        if (recovery) return;   // 12/18: 같은 프레임에 두 번 열리지 않게
         if (source) source.SurveyFrameChecked-=Capture;
         flow.CalibrationPaused=true;
         ClearPre();
@@ -1233,10 +1234,12 @@ public sealed class FlowRehearsal
         if (key.HasValue) assistQuietUntil=0;
         if(!returning.Waiting && CheckRefresh(key,art))return;
         if(key==ExhibitionCalibration.PointerMode.Mouse && eyes) Switch(false,"key2");
-        if(key==ExhibitionCalibration.PointerMode.EyeTracking && !eyes && phase!="diary")
+        // 12/18 사용자: "1번이 중간에 시선 보정하는 걸로 알고 있는데 안 됨" — 예전엔 마우스 모드일 때만(보정이 있으면 시선으로만 바꿈) 받았음.
+        // 이제 일기장이 아니면 시선 · 마우스 어느 때든 1 = 그 자리에서 9점 다시 보정 (끝나면 보정 확인 한 번 더). 보정 확인 대기 중의 1은 ReadQuestion이 받음
+        if(key==ExhibitionCalibration.PointerMode.EyeTracking && phase!="diary" && !verifyWaiting)
         {
-            if(source && source.IsCalibrated && source.GazeCoverage=="original-fit") Switch(true,"key1");
-            else { RecoverInPlace(); return; }
+            Note($"KEY1 recalibrate phase={phase} eyes={eyes}");
+            RecoverInPlace(); return;
         }
         if (!eyes) return;
         if (!source || !source.IsCalibrated || flow.AutoPilot)
