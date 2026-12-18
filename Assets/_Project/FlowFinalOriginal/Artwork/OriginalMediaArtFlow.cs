@@ -325,6 +325,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
 
     IEnumerator Run(StoryPart start = StoryPart.Survey)
     {
+        if (lower) lower.NextEnding = null;
         for (var part = start; (int)part <= (int)StoryPart.Ending; part++)
         {
             switch (part)
@@ -387,6 +388,7 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
                 case StoryPart.CampResult:
                     Phase="camp/result";
                     var initial = data["camp"]["initial"][campMain];
+                    lower.NextEnding = EndingId();   // 12/18: 탄 고기 장면의 키친타월 부탁은 그것을 잊는 엔딩(E1)일 때만
                     Say("캠핑 결과: "+CampTailNode["result"]+" / "+CampTail[campTail]+" / "+CampThoughts.TailWords(campMain,campTail).Replace('\n',' '));
                     yield return Play(ChoiceClips(initial, CampTail[campTail], CampTailNode)
                         .Concat(Items(CampTailNode["burnt"] ?? data["sequences"]["burnt"])).ToList());
@@ -443,11 +445,17 @@ public sealed partial class OriginalMediaArtFlow : MonoBehaviour
         while(!previewDone)yield return null;
     }
 
+    string EndingId()
+    {
+        var result = data["camp"]["results"][(string)CampTailNode["result"]];
+        return (string)data["ending_rule"][(string)result["family"]][(string)MarketResultNode["type"]];
+    }
+
     IEnumerator PlayEnding()
     {
         var result = data["camp"]["results"][(string)CampTailNode["result"]];
         var market = MarketResultNode;
-        string endingId=(string)data["ending_rule"][(string)result["family"]][(string)market["type"]];
+        string endingId=EndingId();
         var ending=data["endings"][endingId];
         var endingClips=Items(ending["clips"]);
         if((string)market["extra"]=="맥주"&&ending["맥주"]!=null)endingClips=Items(ending["맥주"]);

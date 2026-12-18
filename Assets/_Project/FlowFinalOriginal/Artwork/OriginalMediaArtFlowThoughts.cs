@@ -112,6 +112,7 @@ public sealed partial class OriginalMediaArtFlow
                 if (row["at"] != null ? t01 < (float)row["at"] : seconds < (float)(row["t"] ?? 0f)) continue;
                 flowFired.Add(i);
                 if (approach && (bool?)row["only_result"] == true) continue;
+                if (!lower.EndingAllows((string)row["only_ending"], null)) continue;   // 12/18: "키친타월 키친타월…"은 E1로 갈 때만
                 string text = ((string)row["text"] ?? "").Replace(" / ", "\n");
                 if (text.Length == 0) continue;
                 string side = (string)row["pos"];

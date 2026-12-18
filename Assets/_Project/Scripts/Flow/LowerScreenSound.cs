@@ -27,7 +27,13 @@ namespace ADHD.Flow
 
         const string SoundCuesPath = "Assets/_Project/Data/sound_cues.json";
 
-        class Sfx { public string id, file, cut, prev; public float at, vol = 1f, fin, fout; }
+        class Sfx { public string id, file, cut, prev, onlyEnding, skipEnding; public float at, vol = 1f, fin, fout; }
+        /// 12/18 사용자: "키친타월 좀 갖다줘"가 안 나와야 할 곳에도 나옴 — 그 부탁을 받는 엔딩(E1)이 아닐 때는 뺀다.
+        /// 캠핑 결과가 정해질 때 흐름이 다음 엔딩을 넣음(null = 아직 모름 → 예전처럼 다 틂). sound_cues의 only_ending · skip_ending, upper_thoughts의 only_ending이 이것을 봄
+        public string NextEnding { get; set; }
+        public bool EndingAllows(string only, string skip) =>
+            (string.IsNullOrEmpty(only) || NextEnding == null || NextEnding == only) &&
+            (string.IsNullOrEmpty(skip) || (NextEnding != null && NextEnding != skip));
         class Amb { public string id, file; public HashSet<string> cuts = new(); public float vol = 1f, fade = 1.5f; public AudioSource src; public float cur; }
         class Voice { public AudioSource src; public float vol, fin, fout, t, len; public bool on, external, talk; }   // external = PlaySfxNow (위 화면 사건, 덕킹 안 함) · talk = 대사 파일(Art/Audio/voice/) → 바탕을 voiceDuckDb만큼 줄임
 
@@ -81,7 +87,7 @@ namespace ADHD.Flow
             catch (System.Exception e) { Debug.LogWarning("[소리] sound_cues.json을 못 읽음: " + e.Message); return; }
             foreach (var o in (root["sfx"] as JArray ?? new JArray()).OfType<JObject>())
             {
-                var s = new Sfx { id = (string)o["id"], file = (string)o["file"], cut = (string)o["cut"], prev = (string)o["prev"],
+                var s = new Sfx { id = (string)o["id"], file = (string)o["file"], cut = (string)o["cut"], prev = (string)o["prev"], onlyEnding = (string)o["only_ending"], skipEnding = (string)o["skip_ending"],
                                   at = (float?)o["at"] ?? 0f, vol = (float?)o["vol"] ?? 1f, fin = (float?)o["fin"] ?? 0f, fout = (float?)o["fout"] ?? 0f };
                 if (!string.IsNullOrEmpty(s.file) && !string.IsNullOrEmpty(s.cut)) { sfxAll.Add(s); RequestClip(s.file); }
             }
@@ -133,7 +139,7 @@ namespace ADHD.Flow
         {
             sfxPending.Clear();
             foreach (var s in sfxAll)
-                if (s.cut == soundCut && (string.IsNullOrEmpty(s.prev) || s.prev == soundPrevCut) && s.at >= soundClock - 0.05f) sfxPending.Add(s);
+                if (s.cut == soundCut && (string.IsNullOrEmpty(s.prev) || s.prev == soundPrevCut) && s.at >= soundClock - 0.05f && EndingAllows(s.onlyEnding, s.skipEnding)) sfxPending.Add(s);
         }
 
         /// 12/15 컷 시계 밖에서 나는 대사: cue_before 멈춤("cue>" + 다음 컷). sound_cues.json의 cut이 key와 같은 사건을 바로 튼다 (at은 무시)

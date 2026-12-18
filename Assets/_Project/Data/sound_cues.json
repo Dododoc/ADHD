@@ -1309,12 +1309,26 @@
    "id": "v_V17_B_newbatch_T-3",
    "file": "Art/Audio/voice/V17_B_newbatch.mp3",
    "cut": "T-3",
+   "only_ending": "E1",
    "at": 2.2,
    "vol": 1.0,
    "fin": 0.0,
    "fout": 0.0,
    "prev": null,
    "at_before_1217": 0.3
+  },
+  {
+   "id": "v_V17t_B_newbatch_noask_T-3",
+   "file": "Art/Audio/voice/V17t_B_newbatch_noask.mp3",
+   "cut": "T-3",
+   "at": 2.2,
+   "vol": 1.0,
+   "fin": 0.0,
+   "fout": 0.0,
+   "prev": null,
+   "at_before_1217": 0.3,
+   "skip_ending": "E1",
+   "note": "12/18 E1이 아닐 때: \"그거 버리고 새로 굽자.\"까지만 (V17 0~1.78초)"
   },
   {
    "id": "v_V17s_B_sigh_T-3",
