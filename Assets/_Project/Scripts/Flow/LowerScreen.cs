@@ -189,7 +189,10 @@ namespace ADHD.Flow
             if (!lowerTexts) { showCutLabel = false; markPhotoCuts = false; }   // 개발용 라벨도 기본 끔 (H로 잠깐 켤 수 있음)
             backImg = UiKit.Fill("Back", frame, new Color(0.02f, 0.012f, 0.01f, 1f));   // 12/15: 위 화면 바탕색 — 꺼져 있을 때 경계선 안 보이게
             if (lookShader == null) lookShader = Shader.Find("ADHD/LowerLook");
+            // 12/18: 이름으로만 찾던 셰이더가 빌드에서 빠져(look 없음) 눈 감을 때 예전 검은 판이 영상 창 모양으로 보였음 → Resources로 옮기고 거기서도 읽음
+            if (lookShader == null) lookShader = Resources.Load<Shader>("LowerLook");
             if (lookShader != null) look = new Material(lookShader) { hideFlags = HideFlags.HideAndDontSave };
+            else Debug.LogError("[Lower] ADHD/LowerLook 셰이더가 없음 — 투명 눈꺼풀이 꺼지고 검은 판이 보일 수 있음");
             imgStart = MakeRaw("Start"); imgEnd = MakeRaw("End"); imgFade = MakeRaw("Fade");
             BuildCall();
             BuildPhone();      // 12/14: 아이폰처럼 그린 폰 화면 (LowerScreenPhone.cs)
