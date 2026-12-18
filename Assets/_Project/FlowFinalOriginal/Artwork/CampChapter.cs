@@ -598,12 +598,22 @@ internal sealed partial class CampChapter : MonoBehaviour
         int hit=ChoiceAt(pointer,true);
         if (!(pointer.x>=0 && pointer.x<=1 && pointer.y>=0 && pointer.y<=1) || preview.Active!=null) { campAssist.Reset(); return hit; }
         float now=PlaybackTime;
+        if (hit<0 && !OnBackgroundPhrase(pointer,now))   // 12/18: 풍경 질문처럼 가까운 생각 (칸 1.25배 안, 애매하면 안 셈)
+            hit=GazeDwellAssist.Closest(choiceInk.Length,k=>ChoiceTarget(k,true).Area,k=>k!=mainIndex && choiceInk[k].width>0 &&
+                (MarketEntrance ? now-selectionStarted>=BloomDelay(k)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f) : ChoiceArrival(k)>.55f),
+                pointer,focus);
         bool still=campAssist.Still(pointer,now,GazeDwellAssist.Tol(WallChoice || !projectionCamera ? new Vector2(Screen.width,Screen.height) : projectionCamera.pixelRect.size));
         if (hit<0 && still)
             hit=GazeDwellAssist.Nearest(choiceInk.Length,k=>choiceInk[k],k=>k!=mainIndex && choiceInk[k].width>0 &&
                 (MarketEntrance ? now-selectionStarted>=BloomDelay(k)+(HasWallField ? ThoughtFringe.GatherSeconds : 2.85f) : ChoiceArrival(k)>.55f),
                 campAssist.Center,FlowRehearsal.AssistRadius);
         return hit;
+    }
+    private bool OnBackgroundPhrase(Vector2 pointer,float now)
+    {
+        for(int j=0;j<backgroundSizes.Length;j++)
+            if(ThoughtFringe.Centered(PhrasePosition(mainHitSizes.Length+j,now),backgroundSizes[j]+new Vector2(.012f,.024f)).Contains(pointer)) return true;
+        return false;
     }
     private int ThoughtAt(Vector2 pointer) => FlowRehearsal.UsingEyes ? GazeThoughtAt(pointer) : ChoiceAt(pointer,false);
 

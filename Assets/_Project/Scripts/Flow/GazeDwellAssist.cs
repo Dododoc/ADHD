@@ -50,6 +50,30 @@ namespace FlowFinalOriginal
             return new Vector2(px / Mathf.Max(1f, spacePx.x), px / Mathf.Max(1f, spacePx.y));
         }
 
+        // 12/18 사용자: "공간 선택 다음 선택 장면들이 판정이 다른 느낌 → 모두 비슷하게". 풍경 질문과 같은 방식:
+        // 칸(판정 상자) 반 크기로 나눈 거리가 1.25(후함 1.5) 안인 가장 가까운 대상. 보던 대상은 1.3배까지 유지.
+        // 두 대상의 중간쯤(가까운 쪽이 15% 이상 더 가깝지 않음)은 보던 대상이 아니면 안 셈. 칸 사이 빈 곳도 가까운 쪽으로 들어감
+        internal static float ChoiceRadius => FlowRehearsal.GenerousNow ? 1.5f : 1.25f;
+        internal static int Closest(int count, Func<int, Rect> rect, Func<int, bool> usable, Vector2 p, int current)
+        {
+            int best = -1; float dBest = float.MaxValue, dSecond = float.MaxValue;
+            for (int i = 0; i < count; i++)
+            {
+                if (!usable(i)) continue;
+                var r = rect(i);
+                if (r.width <= 0f || r.height <= 0f) continue;
+                Vector2 d = p - r.center;
+                float e = new Vector2(d.x / (r.width * .5f), d.y / (r.height * .5f)).magnitude;
+                if (e < dBest) { dSecond = dBest; dBest = e; best = i; }
+                else if (e < dSecond) dSecond = e;
+            }
+            if (best < 0) return -1;
+            float radius = ChoiceRadius * (best == current ? 1.3f : 1f);
+            if (dBest > radius) return -1;
+            if (best != current && dSecond < float.MaxValue && dSecond < dBest * 1.15f) return -1;
+            return best;
+        }
+
         internal static int Nearest(int count, Func<int, Rect> rect, Func<int, bool> usable, Vector2 p, float radius)
         {
             int best = -1; float dBest = float.MaxValue, dSecond = float.MaxValue;

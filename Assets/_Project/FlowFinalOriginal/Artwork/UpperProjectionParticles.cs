@@ -1262,7 +1262,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
         }
         if(now<nextOpeningPageAt) return;
         bool locked=FlowRehearsal.Current.ReadQuestion(openingSurvey.Page,OpeningHoldSeconds,out openingOption,out openingHold);
-        if(openingOption>=0 && openingSurvey.ChoosingDestination && openingHold>=.16f)
+        if(openingOption>=0 && openingSurvey.ChoosingDestination)   // 12/18 사용자: 보는 답에 따라 공간 미리보기 바로 (예전 0.16초 뒤)
             openingLandscape.PreviewFamily(openingSurvey.Preview(openingOption),GetComponent<MarketThoughtChat>(),elapsed);
         if(locked)
         {
@@ -1301,7 +1301,7 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
             if (option >= 0)
             {
                 openingHold = now - focusSince;
-                if (openingSurvey.ChoosingDestination && (clicked || openingHold >= .16f))
+                if (openingSurvey.ChoosingDestination)   // 12/18: 바로 (예전 0.16초 뒤)
                     openingLandscape.PreviewFamily(openingSurvey.Preview(option), GetComponent<MarketThoughtChat>(), elapsed);
                 if (clicked || openingHold >= OpeningHoldSeconds)
                 {
@@ -2278,6 +2278,8 @@ public sealed partial class UpperProjectionParticles : MonoBehaviour
                 break;
             }
             // 12/17 사용자: 문구 근처 한곳에 1.2초 이상 머물면 가장 가까운 생각을 고름 (판정 범위를 넓히는 대신). 시선 모드만
+            if (FlowRehearsal.UsingEyes && word<0)   // 12/18: 풍경 질문처럼 가까운 생각 (칸 1.25배 안, 애매하면 안 셈)
+                word=GazeDwellAssist.Closest(marketInk.Length,k=>MarketTarget(k,true,now).Area,k=>marketInk[k].width>0 && MarketReadable(k) && IsMarketChoice(k),pointer,dwellWord);
             if (FlowRehearsal.UsingEyes)
             {
                 bool still=marketAssist.Still(pointer,now,GazeDwellAssist.Tol(WallChoice ? new Vector2(Screen.width,Screen.height) : projectionCamera.pixelRect.size));

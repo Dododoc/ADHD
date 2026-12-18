@@ -11,7 +11,7 @@ internal sealed class ThoughtFringe
     // Keep the same 900-unit type grid vertically. Only the page width changes.
     internal const float WidthRatio = ADHD.Output.ExhibitionOutput.WallWidth / (float)ADHD.Output.ExhibitionOutput.FilmWidth;
     internal static readonly Vector2 CanvasSize = new(1600 * WidthRatio, 900);
-    internal const float ExhibitionDwell = 3.3f;
+    internal const float ExhibitionDwell = 2.5f;   // 12/18 사용자: 풍경 질문(2초)과 비슷하게 (예전 3.3초). 되돌리기: 3.3f
     // Seconds since each phrase's cue, shared by both wall shaders and hit tests.
     internal const float GatherSeconds = 4.95f;
     const float FirstCue = .20f, CueStep = .42f;
@@ -380,8 +380,14 @@ internal sealed class ThoughtFringe
         {
             int row=PickRow(pointer,now,FlowRehearsal.UsingEyes);
             if (!FlowRehearsal.UsingEyes || Active==null || Word<0) { tailAssist.Reset(); return row; }
+            if (row==-1 && !Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
+            {   // 12/18: 풍경 질문처럼 가까운 꼬리 (칸 1.25배 안, 애매하면 안 셈, 가운데 원래 생각 칸은 제외)
+                var act=Active; float age=now-Since;
+                int near=GazeDwellAssist.Closest(act.Count,k=>act.Target(k,true),k=>act.Arrival(k,age)>=1,pointer,act.focus);
+                if (near>=0) row=near;
+            }
             bool still=tailAssist.Still(pointer,now,GazeDwellAssist.Tol(new Vector2(Screen.width,Screen.height*.75f)));
-            if (row==-1 && still && !Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
+            if (row==-1 && still &&!Padded(Centered(Hub,Active.ParentSize),.020f,.035f).Contains(pointer))
             {
                 var act=Active; float age=now-Since;
                 row=GazeDwellAssist.Nearest(act.Count,k=>act.Target(k,true),k=>act.Arrival(k,age)>=1,tailAssist.Center,FlowRehearsal.AssistRadius*.8f);   // 12/17 모인 곳 기준
