@@ -82,11 +82,15 @@
 4. 장면별 컴포넌트 → 절반 크기 미리보기 → 사용자 확인.
 5. 소리 → 최종 렌더 → 검수(글자 넘침 · 자막 규칙 · 음량 · 프레임 시트).
 
-## 6. 아직 모르는 것
+## 6. 사용자에게 확인받은 것 (12/20)
 
-- 엔드 카드에 넣을 팀원 이름 · 역할 (`src/content.ts`의 `CREDITS.team`, 비어 있으면 그 줄은 안 나옴).
-- 구조 장면 아랫줄의 사용 기술 표기(`SYSTEM.foot`)가 맞는지.
-- 체험 방법 첫 컷에서 '웹캠'이라고 표시한 물건(삼각대 위 장치)이 실제 시선용 웹캠이 맞는지.
+- 엔드 카드 팀원 · 역할(`src/content.ts`의 `CREDITS.team`): 사용자가 준 이름 · 역할을 다듬어 넣음. 문구는 제안이라 사용자가 보고 확정. 'DP'는 '전시 연출'로 풀어 씀.
+- 체험 방법 첫 컷의 삼각대 위 장치는 시선용 웹캠이 맞음.
+- 사용 기술(코드로 확인, `SYSTEM.foot` · `CREDITS.tech`에 반영):
+  - 위 화면 미디어아트는 **VFX Graph가 아님**(패키지 없음, `.vfx` 0개, ParticleSystem도 안 씀). URP 17.6에서 직접 짠 셰이더(`.shader` 45 · `.hlsl` 29 · `.compute` 2)와 `DrawProcedural`로 점 수만~십수만 개를 GPU에서 그림.
+  - 시선: Unity `WebCamTexture` → 따로 도는 파이썬 작업자(UniGaze 모델)에 프레임을 넘겨 추정 → 9점 보정 → 머리 · 커서 필터 → 2.5초 응시 선택.
+  - 아래 화면: `VideoPlayer` + 마지막 색 보정 셰이더(`LowerLook`). 영상 원본은 Blender 렌더 → Seedance 영상 편집.
+  - 출력: KlakSpout로 2496×2160 한 장을 TouchDesigner에 보내고, TouchDesigner는 매핑만.
 
 ## 7. 지금 상태와 남은 일 (12/19 밤)
 
@@ -109,8 +113,13 @@
 
 다시 만드는 법 (`D:/Projects/ADHD/explainer/`, 자세한 것은 그 폴더의 `README.md`)
 - 글 · 장면 길이: `src/content.ts`만 고침. 장면 안 시간표는 각 `src/scenes/*.tsx` 맨 위의 `*_T`.
-- 보면서 고치기 `npm run studio`, 반 크기 미리보기 `npm run preview`, 최종 `npm run final`(렌더 + 음량 -16 LUFS 맞춤).
+- 보면서 고치기 `npm run studio`. 이 PC(16GB)는 한 번에 렌더하면 메모리가 모자라 멈추므로 조각 렌더를 씀: 반 크기 미리보기 `bash tools/render_chunks.sh preview`, 최종 `bash tools/render_chunks.sh master` 뒤 `npm run finish`(음량 -16 LUFS 맞춤). 글 · 장면을 고친 뒤에는 앞에 `FRESH=1`.
+
+미리보기 검수 (12/20 새벽, `out/preview.mp4` 960×540 · 123.3초)
+- 화면: 프레임 시트로 전 구간을 봄. 글자 잘림 · 겹침 없음, 갈래 지도 · 마지막 질문 배경 · 엔드 카드 크레딧 정상.
+- 소리: 바탕음 `ma_think_intro.ogg`가 처음 22초 동안 -44 LUFS로 아주 작아 훅 · 제목이 무음에 가까웠음 → 26초 지점부터 쓰게 고침(음량 폭 15.8 → 3.2 LU). 확정 효과음은 45.3초 · 64.7초에 설계대로 울림. 스치는 효과음은 묻혀서 올림.
+- 음량 맞춤(`tools/finish.mjs`): loudnorm은 피크 때문에 구간별 자동 조절로 바뀌어 출렁이므로, 전체를 같은 만큼 올리고 피크만 리미터로 누르는 방식으로 바꿈. 미리보기 결과 -16.1 LUFS, 트루 피크 -2.2 dBTP.
 
 남은 일
-- 사용자 확인: 미리보기를 보고 문장 · 컷 길이 · 위 '6. 아직 모르는 것' 세 가지.
+- 사용자 확인: 미리보기를 보고 문장 · 컷 길이 · 크레딧 문구.
 - 확인 뒤 최종 렌더 → 구글 드라이브에 올리기(사용자).
