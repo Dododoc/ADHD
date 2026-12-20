@@ -22,6 +22,9 @@
 
 ## 시작하기 (팀원)
 
+실제 아이트래킹을 사용할 PC는 [UniGazeRuntime 설치](UniGazeRuntime/README.md)에 따라
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\UniGazeRuntime\setup.ps1`을 한 번 실행합니다.
+
 자세한 순서는 `Docs/MEMBER.md`. 요약:
 1. 설치: Unity Hub, **README 맨 아래에 적힌 Unity 버전과 똑같은 버전**, Git for Windows, GitHub Desktop
 2. GitHub 초대 수락 → GitHub Desktop으로 clone

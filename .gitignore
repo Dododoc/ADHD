@@ -17,8 +17,40 @@ crashlytics-buildid.txt
 *.aab
 *.unitypackage
 
-# Portable exhibition runtime with Python, native libraries, and model weights.
-/UniGazeRuntime/
+# Runtime source is versioned; machine-specific dependencies/data are not.
+/UniGazeRuntime.zip
+/UniGazeRuntime/python/
+/UniGazeRuntime/.venv/
+/UniGazeRuntime/.cache/
+/UniGazeRuntime/.setup/
+/UniGazeRuntime/models/
+/UniGazeRuntime/laptop_inference/packages/
+/UniGazeRuntime/laptop_inference/ir/
+/UniGazeRuntime/laptop_inference/cache/
+/UniGazeRuntime/web/
+/UniGazeRuntime/1
+/UniGazeRuntime/**/__pycache__/
+/UniGazeRuntime/**/*.pyc
+/UniGazeRuntime/**/camera.json
+/UniGazeRuntime/**/*.log
+/UniGazeRuntime/**/*.pem
+/UniGazeRuntime/vendor/**
+!/UniGazeRuntime/vendor/UniGaze/
+!/UniGazeRuntime/vendor/UniGaze/LICENSE.txt
+!/UniGazeRuntime/vendor/UniGaze/unigaze_easy/
+!/UniGazeRuntime/vendor/UniGaze/unigaze_easy/LICENSE
+!/UniGazeRuntime/vendor/UniGaze/unigaze_easy/src/
+!/UniGazeRuntime/vendor/UniGaze/unigaze_easy/src/unigaze/
+!/UniGazeRuntime/vendor/UniGaze/unigaze_easy/src/unigaze/**
+!/UniGazeRuntime/vendor/UniGaze/unigaze/
+!/UniGazeRuntime/vendor/UniGaze/unigaze/.gitignore
+!/UniGazeRuntime/vendor/UniGaze/unigaze/data/
+!/UniGazeRuntime/vendor/UniGaze/unigaze/data/face_model.txt
+!/UniGazeRuntime/vendor/UniGaze/unigaze/gazelib/
+!/UniGazeRuntime/vendor/UniGaze/unigaze/gazelib/**
+/UniGazeRuntime/vendor/**/__pycache__/
+/UniGazeRuntime/vendor/**/*.pyc
+/UniGazeRuntime/vendor/**/*.ipynb
 
 # IDE
 .vs/
