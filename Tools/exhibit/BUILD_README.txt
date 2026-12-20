@@ -1,7 +1,13 @@
 ﻿ADHD 전시 빌드 — 처음 한 번 할 일 (팀원 PC)
 
 1. 이 폴더를 통째로 D:\ADHD_Build\ 같은 짧은 경로에 둔다. (안의 Art, Assets 폴더도 지우면 안 됨: 영상 · 소리)
-2. 시선폴더_찾기.bat 더블클릭 → "찾음: ..."이 초록 글로 뜨는지 확인. (unigaze_path.txt가 생김)
+2. 작동하는 PC의 UniGazeRuntime 폴더를 이 빌드의 ADHD.exe 옆에 통째로 복사한다.
+   - Git pull만으로는 이 폴더가 설치되지 않는다(.gitignore에서 별도 관리).
+   - python\python.exe, 모델 가중치, vendor 의존성, unity_worker.py, flow_visitor.py,
+     visitor_track.py, FlowFinalOriginal\unity_worker.py, FriendOriginal\unity_worker.py 포함.
+   - .venv만 복사하는 방식은 원래 PC의 Python 경로에 의존하므로 권장하지 않는다.
+   - 시선폴더_찾기.bat 더블클릭 → 필수 파일이 있는 경우에만 초록 글 "찾음: ..." 및 unigaze_path.txt 생성.
+   - 파일 확인이 성공해도 실제 9점 보정(운영 키 1)까지 테스트해야 한다.
 3. Windows 설정 → 디스플레이
    - 프로젝터: "이 디스플레이를 주 디스플레이로 만들기", 해상도 3840×2160, 배율은 그대로
    - 운영 모니터: "디스플레이 확장"
