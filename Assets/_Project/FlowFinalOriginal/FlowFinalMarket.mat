@@ -27,7 +27,19 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _OpeningThreads:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RoomLight:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _RuneAtlas:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SideMemory:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
@@ -39,16 +51,26 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _WordMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _GlyphOpacity: 0.11
     - _InkProgress: 0
     - _MorphProgress: 0
     - _ObjectIndex: 0
+    - _ReadBlur: 0
+    - _ReadInflate: 0
+    - _ReadMain: -1
     - _Reveal: 1
+    - _TailBloomAge: -1
+    - _ThoughtAge: -1
     m_Colors:
     - _ArtworkPointer: {r: 0, g: 0, b: 1.65, a: 0}
     - _MaskSize: {r: 13.44, g: 7.56, b: 0, a: 0}
+    - _ReadCenter: {r: 0, g: 0, b: 0, a: 0}
     - _ThoughtColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
